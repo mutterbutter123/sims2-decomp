@@ -7029,6 +7029,30 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioSoundPlaylist.cpp": {
+  "category": "game",
+  "functions": {
+   "??$?0_K@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@_KPAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@_KPAX@std@@@1@$$QA_K@Z": "a0234079",
+   "??$_Emplace@_K@?$list@_KV?$allocator@_K@std@@@std@@QAEPAU?$_List_node@_KPAX@1@QAU21@$$QA_K@Z": "a02340c1",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@_KPAX@std@@@std@@@?$_List_node@_KPAX@std@@SAXAAV?$allocator@U?$_List_node@_KPAX@std@@@1@PAU01@@Z": "a0218351",
+   "??_GcTSAudioSoundPlaylist@@UAEPAXI@Z": "a02341c8",
+   "?Add@cTSAudioSoundPlaylist@@UAE_NII@Z": "a02341e7",
+   "?ClearFlags@cTSAudioSoundPlaylist@@UAEXI@Z": "a023420e",
+   "?GetNext@cTSAudioSoundPlaylist@@UAE_KXZ": "a023425d",
+   "?QueryInterface@cTSAudioSoundPlaylist@@UAE_NIPAPAX@Z": "a02342c6",
+   "?Remove@cTSAudioSoundPlaylist@@UAE_NII@Z": "a02343b8",
+   "?RemoveAll@cTSAudioSoundPlaylist@@UAE_NXZ": "a02343ff",
+   "?Reset@cTSAudioSoundPlaylist@@UAEXXZ": "a0234418",
+   "?SetFlags@cTSAudioSoundPlaylist@@UAEXI@Z": "a0234430",
+   "?Shutdown@cTSAudioSoundPlaylist@@UAE_NXZ": "a023443a",
+   "?clear@?$list@_KV?$allocator@_K@std@@@std@@QAEXXZ": "a0225a90",
+   "?erase@?$list@_KV?$allocator@_K@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@_K@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@_K@std@@@std@@@2@@Z": "a0234441"
+  },
+  "locals": {
+   "__ehhandler$??$?0_K@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@_KPAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@_KPAX@std@@@1@$$QA_K@Z": "a0d202a6"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSBadge.cpp": {
   "category": "game",
   "functions": {
