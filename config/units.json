@@ -13552,6 +13552,19 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolUndoableObject.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolUndoableObject@@UAEPAXI@Z": "a06b5a89",
+   "?DoMessage@cTSUserToolUndoableObject@@UAE_NPAVcIGZMessage2@@@Z": "a06b5b9c",
+   "?ResetSelf@cTSUserToolUndoableObject@@UAEJXZ": "a06b6168",
+   "?Shutdown@cTSUserToolUndoableObject@@UAE_NXZ": "a06b643a"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSUserToolUndoableObject@@UAE_NPAVcIGZMessage2@@@Z": "a0d2005d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolUndoableWallpaper.cpp": {
   "category": "game",
   "functions": {
