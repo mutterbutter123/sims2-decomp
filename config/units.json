@@ -10172,6 +10172,33 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSTreeSim.cpp": {
+  "category": "game",
+  "functions": {
+   "?ClearError@cTSTreeSim@@UAEXXZ": "a05761d0",
+   "?ClearTreeResultCache@cTSTreeSim@@UAEXE@Z": "a05761e0",
+   "?GetCurrentNode@cTSTreeSim@@UAEXPAFPAG@Z": "a0577060",
+   "?GetCurrentPrimitive@cTSTreeSim@@UAEFXZ": "a05770e0",
+   "?GetHighLevelAction@cTSTreeSim@@UAEPAVcITSTreeStackElem@@XZ": "a05772e0",
+   "?GetMainSimElem@cTSTreeSim@@UAEPAVcITSTreeStackElem@@XZ": "a0577220",
+   "?GetMaxIterations@cTSTreeSim@@UAEJXZ": "a0577360",
+   "?GetNthElem@cTSTreeSim@@UAEPAVcITSTreeStackElem@@F@Z": "a0577370",
+   "?HandleBreakpoint@cTSTreeSim@@UAEXPAVcITSTreeStackElem@@PAVcITSBehaviorNode@@@Z": "a0577810",
+   "?IsExecutingInMainSim@cTSTreeSim@@UAE_NXZ": "a05772b0",
+   "?IsStackEmpty@cTSTreeSim@@UAE_NXZ": "a05761f0",
+   "?QueryInterface@cTSTreeSim@@UAE_NIPAPAX@Z": "a0577af0",
+   "?Reset@cTSTreeSim@@UAEXPAVcITSBehavior@@FF@Z": "a0577e10",
+   "?ResetTicksOffset@cTSTreeSim@@UAEXXZ": "a0577e70",
+   "?SetMaxIterations@cTSTreeSim@@UAEXJ@Z": "a05782d0",
+   "?SetStack@cTSTreeSim@@UAEXJJ@Z": "a05779d0",
+   "?Shutdown@cTSTreeSim@@UAEXXZ": "a0578450",
+   "?sInMainSim@cTSTreeSim@@UAE_NXZ": "a05779b0"
+  },
+  "locals": {
+   "__ehhandler$?GetCurrentPrimitive@cTSTreeSim@@UAEFXZ": "a0d48ba5"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSTreeStackElem.cpp": {
   "category": "game",
   "functions": {
