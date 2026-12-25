@@ -4684,6 +4684,39 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cHitDebugInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "??$?0ABQAVcHitSourceFile@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@PAVcHitSourceFile@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@PAVcHitSourceFile@@PAX@std@@@1@ABQAVcHitSourceFile@@@Z": "a01af754",
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Emplace@ABQAVcHitSourceFile@@@?$list@PAVcHitSourceFile@@V?$allocator@PAVcHitSourceFile@@@std@@@std@@QAEPAU?$_List_node@PAVcHitSourceFile@@PAX@1@QAU21@ABQAVcHitSourceFile@@@Z": "a01c4609",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBDI@Z": "a0144e13",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cRZString@@QAE@ABVcIGZString@@@Z": "a0144f2a",
+   "??0cRZString@@QAE@XZ": "a0144f5b",
+   "?AddSourceFile@cHitDebugInfo@@UAEXABVcIGZString@@PAEJ@Z": "a0b31681",
+   "?AddSourceLine@cHitDebugInfo@@UAEXJJ@Z": "a0b316ea",
+   "?GetDataAddressFromEntryPoint@cHitDebugInfo@@UAE_NIPAPAE@Z": "a0b31711",
+   "?GetDataAddressFromFilenameAndLineNum@cHitDebugInfo@@UAE_NABVcIGZString@@JPAPAE@Z": "a0b3176a",
+   "?GetFilenameAndLineNumFromDataAddress@cHitDebugInfo@@UAE_NPAEAAVcIGZString@@AAJ@Z": "a0b317d5",
+   "?GetHitFilenameFromEntryPoint@cHitDebugInfo@@UAE_NIAAVcIGZString@@@Z": "a0b31817",
+   "?GetServicePriority@cHitDebugInfo@@UAEJXZ": "a0b31865",
+   "?LoadSymbolFile@cHitDebugInfo@@UAE_NABVcIGZString@@@Z": "a0b31b28",
+   "?QueryInterface@cHitDebugInfo@@UAE_NIPAPAX@Z": "a0b31bed",
+   "?Release@cHitDebugInfo@@UAEIXZ": "a0b31c4e",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "_sscanf": "a0242ec5"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cHitList.cpp": {
   "category": "game",
   "functions": {
