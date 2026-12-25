@@ -538,7 +538,7 @@ public:
     virtual void Target262();
     virtual void Target263();
     virtual void Target264();
-    virtual std::vector<uint32>* GetNeighborList(int index);  // guess
+    virtual std::vector<unsigned long>* GetNeighborList(int index);  // guess
 };
 
 class cTSResourceString : public cRZString {  // guess
@@ -694,7 +694,7 @@ bool cTSWinProcPhoneBookNeighbors::onBtnClickedID(cIGZWin* window, const cGZMess
 bool cTSWinProcPhoneBookNeighbors::OnOk() {
     if (!cTSWinProcPhoneBookDialog::OnOk()) return false;
     if (!mTarget) return false;
-    std::vector<uint32>* list = mTarget->GetNeighborList(0);
+    std::vector<unsigned long>* list = mTarget->GetNeighborList(0);
     if (list) {
         list->clear();
         list->push_back(GetSelectedNeighborID());
