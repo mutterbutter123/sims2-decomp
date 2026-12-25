@@ -18519,6 +18519,19 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcProductGrid.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcProductGrid@@UAE@XZ": "a07d8c9e",
+   "??_GcTSWinProcProductGrid@@UAEPAXI@Z": "a07d8cb7",
+   "?CreateThumbnail@cTSWinProcProductGrid@@UAEPAVcTSCatalogThumbnail@@XZ": "a07d8cde",
+   "?QueryInterface@cTSWinProcProductGrid@@UAE_NIPAPAX@Z": "a07d8d10"
+  },
+  "locals": {
+   "__ehhandler$?CreateThumbnail@cTSWinProcProductGrid@@UAEPAVcTSCatalogThumbnail@@XZ": "a0d5aed7"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcProductPopup.cpp": {
   "category": "game",
   "functions": {
