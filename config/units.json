@@ -9506,6 +9506,28 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolUndoable.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolUndoable@@UAEPAXI@Z": "a078ed3c",
+   "?CommitIt@cTSUserToolUndoable@@UAEJXZ": "a078ef38",
+   "?Cost@cTSUserToolUndoable@@UAEJXZ": "a078efdb",
+   "?Init@cTSUserToolUndoable@@UAE_NXZ": "a078f080",
+   "?PostUndoMessage@cTSUserToolUndoable@@UAEXI@Z": "a078f558",
+   "?QueryInterface@cTSUserToolUndoable@@UAE_NIPAPAX@Z": "a078f110",
+   "?RedoIt@cTSUserToolUndoable@@UAEJXZ": "a078f178",
+   "?Release@cTSUserToolUndoable@@UAEIXZ": "a078f218",
+   "?ResetIt@cTSUserToolUndoable@@UAEJXZ": "a078f27f",
+   "?SetCost@cTSUserToolUndoable@@UAEXJ@Z": "a078f360",
+   "?Shutdown@cTSUserToolUndoable@@UAE_NXZ": "a078f377",
+   "?TotalCost@cTSUserToolUndoable@@UAEJXZ": "a078f403",
+   "?UndoIt@cTSUserToolUndoable@@UAEJXZ": "a078f494"
+  },
+  "locals": {
+   "__ehhandler$?PostUndoMessage@cTSUserToolUndoable@@UAEXI@Z": "a0d1b5b4"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolWallpaper.cpp": {
   "category": "game",
   "copies": {
