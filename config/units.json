@@ -15424,6 +15424,48 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcFamilyDetails.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Destroy_range@V?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@@std@@YAXPAV?$cRefHolder@VcITSSimDisplay@@@@QAV1@AAV?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@0@@Z": "a02226cc",
+   "??$_Emplace_back_with_unused_capacity@ABV?$cRefHolder@VcITSObject@@@@@?$vector@V?$cRefHolder@VcITSObject@@@@V?$allocator@V?$cRefHolder@VcITSObject@@@@@std@@@std@@AAEAAV?$cRefHolder@VcITSObject@@@@ABV2@@Z": "a0243a5b",
+   "??$_Emplace_back_with_unused_capacity@ABV?$cRefHolder@VcITSSimDisplay@@@@@?$vector@V?$cRefHolder@VcITSSimDisplay@@@@V?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@@std@@AAEAAV?$cRefHolder@VcITSSimDisplay@@@@ABV2@@Z": "a0243a5b",
+   "??$_Emplace_reallocate@ABV?$cRefHolder@VcITSSimDisplay@@@@@?$vector@V?$cRefHolder@VcITSSimDisplay@@@@V?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@@std@@AAEPAV?$cRefHolder@VcITSSimDisplay@@@@QAV2@ABV2@@Z": "a02226e7",
+   "??$_Uninitialized_copy@PAV?$cRefHolder@VcITSSimDisplay@@@@PAV1@V?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@@std@@YAPAV?$cRefHolder@VcITSSimDisplay@@@@PAV1@00AAV?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@0@@Z": "a02228b4",
+   "??$_Uninitialized_move@PAV?$cRefHolder@VcITSSimDisplay@@@@V?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@@std@@YAPAV?$cRefHolder@VcITSSimDisplay@@@@QAV1@0PAV1@AAV?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@0@@Z": "a02228b4",
+   "??0?$vector@V?$cRefHolder@VcITSObject@@@@V?$allocator@V?$cRefHolder@VcITSObject@@@@@std@@@std@@QAE@XZ": "a01ba8d2",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cTSWinProcFamilyDetails@@QAE@XZ": "a07b2816",
+   "??1?$vector@V?$cRefHolder@VcITSObject@@@@V?$allocator@V?$cRefHolder@VcITSObject@@@@@std@@@std@@QAE@XZ": "a0222c08",
+   "??_G?$cRefHolder@VcITSSimDisplay@@@@QAEPAXI@Z": "a021450d",
+   "??_GcTSWinProcFamilyDetails@@UAEPAXI@Z": "a07b2b89",
+   "?QueryInterface@cTSWinProcFamilyDetails@@UAE_NIPAPAX@Z": "a07b6e92",
+   "?SetFamily@cTSWinProcFamilyDetails@@UAEXPAVcITSFamily@@@Z": "a07b767c",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$vector@V?$cRefHolder@VcITSSimDisplay@@@@V?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@@std@@ABEII@Z": "a014396a",
+   "?_Change_array@?$vector@V?$cRefHolder@VcITSSimDisplay@@@@V?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@@std@@AAEXQAV?$cRefHolder@VcITSSimDisplay@@@@II@Z": "a0225811",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Xlength@?$vector@V?$cRefHolder@VcITSSimDisplay@@@@V?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@@std@@CAXXZ": "a01443b0",
+   "?allocate@?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@QAEPAV?$cRefHolder@VcITSSimDisplay@@@@I@Z": "a01443c6",
+   "?clear@?$vector@V?$cRefHolder@VcITSSimDisplay@@@@V?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@@std@@QAEXXZ": "a0225aac",
+   "?deallocate@?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@QAEXQAV?$cRefHolder@VcITSSimDisplay@@@@I@Z": "a01444cd",
+   "?onAttach@cTSWinProcFamilyDetails@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b8621",
+   "?onDetach@cTSWinProcFamilyDetails@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b8c2c"
+  },
+  "locals": {
+   "__ehhandler$??$_Emplace_reallocate@ABV?$cRefHolder@VcITSSimDisplay@@@@@?$vector@V?$cRefHolder@VcITSSimDisplay@@@@V?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@@std@@AAEPAV?$cRefHolder@VcITSSimDisplay@@@@QAV2@ABV2@@Z": "a0d20cc2",
+   "__ehhandler$??$_Uninitialized_copy@PAV?$cRefHolder@VcITSSimDisplay@@@@PAV1@V?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@@std@@YAPAV?$cRefHolder@VcITSSimDisplay@@@@PAV1@00AAV?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@0@@Z": "a0d20cf6",
+   "__ehhandler$??$_Uninitialized_move@PAV?$cRefHolder@VcITSSimDisplay@@@@V?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@@std@@YAPAV?$cRefHolder@VcITSSimDisplay@@@@QAV1@0PAV1@AAV?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@0@@Z": "a0d20cf6",
+   "__ehhandler$??0cTSWinProcFamilyDetails@@QAE@XZ": "a0d68ef8",
+   "__ehhandler$??_G?$cRefHolder@VcITSSimDisplay@@@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?SetFamily@cTSWinProcFamilyDetails@@UAEXPAVcITSFamily@@@Z": "a0d18d8d",
+   "__ehhandler$?onAttach@cTSWinProcFamilyDetails@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d69574"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcFamilyThumbnail.cpp": {
   "category": "game",
   "functions": {
