@@ -9848,6 +9848,40 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolFireplace.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@UtFireplaceLinkInfo@@PAX@std@@@std@@@?$_List_node@UtFireplaceLinkInfo@@PAX@std@@SAXAAV?$allocator@U?$_List_node@UtFireplaceLinkInfo@@PAX@std@@@1@PAU01@@Z": "a01adf40",
+   "??0?$list@UtFireplaceLinkInfo@@V?$allocator@UtFireplaceLinkInfo@@@std@@@std@@QAE@XZ": "a023b6ef",
+   "??_G?$cRefHolder@VcTSUserToolUndoableObject@@@@QAEPAXI@Z": "a021450d",
+   "??_GcTSUserToolFireplace@@UAEPAXI@Z": "a069b9bd",
+   "?Deactivate@cTSUserToolFireplace@@UAEXXZ": "a069b9df",
+   "?DeleteObject@cTSUserToolFireplace@@UAEXXZ": "a069ccdb",
+   "?DropObject@cTSUserToolFireplace@@UAE_NXZ": "a069ecf6",
+   "?GetID@cTSUserToolFireplace@@UAEIXZ": "a069d481",
+   "?Grabbable@cTSUserToolFireplace@@UAE_NPAVcIObject@@@Z": "a069d813",
+   "?Init@cTSUserToolFireplace@@UAE_NPAVcIGZVariant@@@Z": "a069d900",
+   "?OnDrag@cTSUserToolFireplace@@UAEXABUcTSLocation@@@Z": "a069e23f",
+   "?OnRelease@cTSUserToolFireplace@@UAEXABUcTSLocation@@@Z": "a069e25f",
+   "?RefreshCursor@cTSUserToolFireplace@@UAEXXZ": "a069e65d",
+   "?Rotate@cTSUserToolFireplace@@UAE_NH@Z": "a069fdb1",
+   "?TryDirection@cTSUserToolFireplace@@UAE_NABH@Z": "a069f2e5",
+   "?UpdateObjectState@cTSUserToolFireplace@@UAEXXZ": "a069ec4c",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Reset_map@?$deque@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEXXZ": "a06669d6",
+   "?_Tidy@?$deque@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEXXZ": "a069feb2",
+   "?pop_back@?$deque@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@QAEXXZ": "a069fed4"
+  },
+  "locals": {
+   "__ehhandler$??_G?$cRefHolder@VcTSUserToolUndoableObject@@@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?DeleteObject@cTSUserToolFireplace@@UAEXXZ": "a0d58d73",
+   "__ehhandler$?DropObject@cTSUserToolFireplace@@UAE_NXZ": "a0d58ec4",
+   "__ehhandler$?Init@cTSUserToolFireplace@@UAE_NPAVcIGZVariant@@@Z": "a0d24b7d",
+   "__ehhandler$?OnRelease@cTSUserToolFireplace@@UAEXABUcTSLocation@@@Z": "a0d58e41"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolFloorPattern.cpp": {
   "category": "game",
   "functions": {
