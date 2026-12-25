@@ -16236,6 +16236,19 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcMemoryDescr.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcMemoryDescription@@UAEPAXI@Z": "a0788333",
+   "?GetWindowID@cTSWinProcMemoryDescription@@UAEIXZ": "a07884da",
+   "?OnHide@cTSWinProcMemoryDescription@@UAEXXZ": "a0780674",
+   "?QueryInterface@cTSWinProcMemoryDescription@@UAE_NIPAPAX@Z": "a0788cf6",
+   "?onAttach@cTSWinProcMemoryDescription@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07892a2",
+   "?onDetach@cTSWinProcMemoryDescription@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a078950a"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcMemoryThumbnail.cpp": {
   "category": "game",
   "functions": {
