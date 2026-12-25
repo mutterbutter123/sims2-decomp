@@ -12340,6 +12340,32 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcPanelMemories.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@VcMemoryRef@@@std@@@std@@YAXPAVcMemoryRef@@QAV1@AAV?$allocator@VcMemoryRef@@@0@@Z": "a02226cc",
+   "??_GcMemoryRef@@QAEPAXI@Z": "a021450d",
+   "??_GcTSWinProcPanelMemories@@UAEPAXI@Z": "a0788374",
+   "?CreateThumbnail@cTSWinProcPanelMemories@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0788396",
+   "?DoWinProcMessage0@cTSWinProcPanelMemories@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07884a4",
+   "?HideThumbnail@cTSWinProcPanelMemories@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a078856d",
+   "?Init@cTSWinProcPanelMemories@@UAE_NPAX0@Z": "a07893a6",
+   "?QueryInterface@cTSWinProcPanelMemories@@UAE_NIPAPAX@Z": "a0788d8e",
+   "?RefreshPanel@cTSWinProcPanelMemories@@UAEXXZ": "a0788e06",
+   "?SetThumbnailItem@cTSWinProcPanelMemories@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0788fe5",
+   "?Shutdown@cTSWinProcPanelMemories@@UAE_NPAX0@Z": "a078955e",
+   "?clear@?$vector@VcMemoryRef@@V?$allocator@VcMemoryRef@@@std@@@std@@QAEXXZ": "a0225aac",
+   "?onCommand@cTSWinProcPanelMemories@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0789476"
+  },
+  "locals": {
+   "__ehhandler$??_GcMemoryRef@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?CreateThumbnail@cTSWinProcPanelMemories@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d55a7d",
+   "__ehhandler$?HideThumbnail@cTSWinProcPanelMemories@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d1ff9d",
+   "__ehhandler$?SetThumbnailItem@cTSWinProcPanelMemories@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d",
+   "__ehhandler$?onCommand@cTSWinProcPanelMemories@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d671eb"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcPanelRelationships.cpp": {
   "category": "game",
   "functions": {
