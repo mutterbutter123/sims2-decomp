@@ -14607,6 +14607,17 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcAddToInventory.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcAddToInventoryPanel@@UAEPAXI@Z": "a06682ad",
+   "?onAttach@cTSWinProcAddToInventoryPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066ecf6",
+   "?onBtnClickedID@cTSWinProcAddToInventoryPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066f4dc",
+   "?onDetach@cTSWinProcAddToInventoryPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066fcbf"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcAdoptPetDialog.cpp": {
   "category": "game",
   "functions": {
