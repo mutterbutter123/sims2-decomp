@@ -2363,6 +2363,24 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZTransientBuffer.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZTransientBuffer@@UAEPAXI@Z": "a08c7950",
+   "?DiscardBuffer@cGZTransientBuffer@@UAEXXZ": "a08c7420",
+   "?FreeColorSurface@cGZTransientBuffer@@UAE_NXZ": "a08c7580",
+   "?QueryInterface@cGZTransientBuffer@@UAE_NIPAPAX@Z": "a08c72c0",
+   "?QueryInterfaceAggregate@cGZTransientBuffer@@UAE_NIPAPAX@Z": "a08c72d0",
+   "?Release@cGZTransientBuffer@@UAEIXZ": "a08c7290",
+   "?RestoreBuffer@cGZTransientBuffer@@UAE_NXZ": "a08c7450",
+   "?SetAutoRestoreHook@cGZTransientBuffer@@UAEXPAVcIGZTransientBufferHook@@@Z": "a08c7480",
+   "?SetBuffer@cGZTransientBuffer@@UAEXPAXHKKW4eColorType@cGZBufferColorType@@PAVcIGZUnknown@@@Z": "a08c7360"
+  },
+  "locals": {
+   "?__global_delete@@YAXPAXI@Z": "a0140fe0"
+  },
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZUIScriptService.cpp": {
   "category": "game",
   "functions": {
