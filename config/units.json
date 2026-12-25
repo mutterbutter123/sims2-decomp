@@ -7122,6 +7122,26 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSBehaviorNode.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetBreak@cTSBehaviorNode@@UAE_NXZ": "a046a270",
+   "?GetGZCLSID@cTSBehaviorNode@@UAEIXZ": "a046a110",
+   "?GetParameter@cTSBehaviorNode@@UAEFJ@Z": "a046bc80",
+   "?GetTreeID@cTSBehaviorNode@@UAEFXZ": "a046c100",
+   "?GetXPrimParam@cTSBehaviorNode@@UAE?AUXPrimParam@@XZ": "a046c330",
+   "?QueryInterface@cTSBehaviorNode@@UAE_NIPAPAX@Z": "a046d0b0",
+   "?Read@cTSBehaviorNode@@UAE_NAAVcIGZIStream@@J@Z": "a046d2b0",
+   "?Release@cTSBehaviorNode@@UAEIXZ": "a046dbc0",
+   "?SetBreak@cTSBehaviorNode@@UAEX_N@Z": "a046de60",
+   "?SetParameter@cTSBehaviorNode@@UAEXJF@Z": "a046e180",
+   "?SetTreeID@cTSBehaviorNode@@UAEXF@Z": "a046e300",
+   "?SetXPrimParam@cTSBehaviorNode@@UAEXAAUXPrimParam@@@Z": "a046e3c0",
+   "?Write@cTSBehaviorNode@@UAE_NAAVcIGZOStream@@@Z": "a046ef30"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSBusinessInfo.cpp": {
   "category": "game",
   "functions": {
