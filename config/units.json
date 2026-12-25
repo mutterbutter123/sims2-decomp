@@ -9890,6 +9890,24 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolAwning.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolAwning@@UAEPAXI@Z": "a06980a6",
+   "?Activate@cTSUserToolAwning@@UAEXXZ": "a06981b5",
+   "?CallHost19@cTSUserToolAwning@@UAEXXZ": "a0698134",
+   "?Deactivate@cTSUserToolAwning@@UAEXXZ": "a06980c8",
+   "?GetID@cTSUserToolAwning@@UAEIXZ": "a069831b",
+   "?Init@cTSUserToolAwning@@UAE_NPAVcIGZVariant@@@Z": "a0698329",
+   "?OnClick@cTSUserToolAwning@@UAEXABUcTSLocation@@@Z": "a06989ea",
+   "?OnHover@cTSUserToolAwning@@UAEXABUcTSLocation@@@Z": "a06968e9",
+   "?OnRelease@cTSUserToolAwning@@UAEXABUcTSLocation@@@Z": "a0698c62",
+   "?Shutdown@cTSUserToolAwning@@UAE_NXZ": "a0699721",
+   "?StateChange@cTSUserToolAwning@@UAEXI@Z": "a06997b8"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolElevator.cpp": {
   "category": "game",
   "functions": {
