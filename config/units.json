@@ -7,6 +7,21 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/GZServices.cpp": {
+  "category": "game",
+  "functions": {
+   "?GZFontSys@@YAPAVcIGZFontSys@@XZ": "a09c5baa",
+   "?GZLanguageManager@@YAPAVcIGZLanguageManager@@XZ": "a09c5a5d",
+   "?GetGZMessageSink@@YAPAVcIGZMessageSink@@XZ": "a09c5bd6",
+   "?GetGraphicSystem@@YAPAVcIGZGraphicSystem@@XZ": "a09c5a05",
+   "?GetHitMan@@YAPAVcIHitMan@@XZ": "a09c5a31",
+   "?GetMessageServer@@YAPAVcIGZMessageServer@@XZ": "a09c5a89",
+   "?GetMessageTarget@@YAPAVcIGZMessageTarget@@XZ": "a09c5ab4",
+   "?GetSound@@YAPAVcTSSound@@XZ": "a09c5b7e"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/GetSystemCodePage.cpp": {
   "category": "game",
   "functions": {
@@ -6788,6 +6803,46 @@
   },
   "locals": {},
   "profile": "cpp_size"
+ },
+ "src/TS/TSServices.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cCurrentLotRef@@QAE@XZ": "a020dd6f",
+   "??0cGraphicsRef@@QAE@XZ": "a020dcdb",
+   "??0cLanguageSystemPtr@@QAE@XZ": "a020db44",
+   "??0cModeSourceRef@@QAE@XZ": "a020dd4a",
+   "??0cNeighborhoodSystemRef@@QAE@XZ": "a020dc91",
+   "??0cPersonGlobalsRef@@QAE@XZ": "a020dd00",
+   "??0cResourceManagerPtr@@QAE@XZ": "a020db69",
+   "??0cSimulatorModeRef@@QAE@XZ": "a020dcb6",
+   "??0cWinMgrRef@@QAE@XZ": "a020dbd8",
+   "?GetCurrentLot@@YAPAVcITSLot@@XZ": "a020e0b2",
+   "?GetDialogSource@@YAPAVcITSDialogSource@@XZ": "a020e031",
+   "?GetGameMode@@YAPAVcTSGameMode@@XZ": "a020df9a",
+   "?GetGraphics@@YAPAVcITSGraphics@@XZ": "a020defb",
+   "?GetLanguageSystem@@YAPAVcITSLanguageSystem@@XZ": "a020de26",
+   "?GetNeighborhoodSystem@@YAPAVcITSNeighborhoodSystem@@XZ": "a020ddfb",
+   "?GetPathManager@@YAPAVcITSPathManager@@XZ": "a020dee0",
+   "?GetPersonGlobals@@YAPAVcTSPersonGlobals@@XZ": "a020df6f",
+   "?GetResourceManager@@YAPAVcIGZPersistResourceManager@@XZ": "a020deb5",
+   "?GetScene@@YAPAVcTSScene@@XZ": "a020df51",
+   "?GetSimulatorMode@@YAPAVcTSSimulatorMode@@XZ": "a020de51",
+   "?GetTSGlobals@@YAPAVcITSGlobals@@XZ": "a020dde0",
+   "?GetTuning@@YAPAVcITSTuning@@XZ": "a020ddbf",
+   "?GetUIRoot@@YAPAVcITSUIRoot@@XZ": "a020e087"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
+ "src/TS/TSSoundServices.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetSoundDataCache@@YAPAVISoundDataCache@@XZ": "a023668c",
+   "?GetSoundLookup@@YAPAVITSSoundLookup@@XZ": "a0236634",
+   "?GetSoundManager@@YAPAVcITSSoundManager@@XZ": "a02366b8"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
  },
  "src/TS/cEdithMTObject.cpp": {
   "category": "game",
@@ -18418,6 +18473,18 @@
   "locals": {
    "__ehhandler$?SetPerson@cTSWinSimView@@UAEXPAVcIGZUnknown@@II@Z": "a0d1e5dd"
   },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cUIParams.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetBool@cUIParams@@QAE_NPBD@Z": "a0744b68",
+   "?GetFloat@cUIParams@@QAEMPBD@Z": "a0744c97",
+   "?GetInt@cUIParams@@QAEHPBD_N@Z": "a0744e3c",
+   "?Load@cUIParams@@QAE_NPAVcIGZWin@@@Z": "a0744e65",
+   "?Load@cUIParams@@QAE_NPAVcIGZWin@@I@Z": "a0744e87"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "third_party/lua-5.0/src/lapi.c": {
