@@ -15344,6 +15344,31 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcFridgeDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@FF@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@FF@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@FF@std@@PAX@std@@@1@@Z": "a01c024b",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@FF@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@FF@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@FF@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@FF@std@@PAX@1@@Z": "a01c026b",
+   "??1cTSWinProcFridgeStorageDialog@@UAE@XZ": "a06fd72b",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@FF@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
+   "??_GcTSWinProcFridgeStorageDialog@@UAEPAXI@Z": "a06fd772",
+   "?GetUIScriptID@cTSWinProcFridgeStorageDialog@@UAEIXZ": "a06fd910",
+   "?OnAdd@cTSWinProcFridgeStorageDialog@@UAEXXZ": "a06fd916",
+   "?OnOk@cTSWinProcFridgeStorageDialog@@UAE_NXZ": "a06fd990",
+   "?OnShow@cTSWinProcFridgeStorageDialog@@UAEXXZ": "a06fdb26",
+   "?QueryInterface@cTSWinProcFridgeStorageDialog@@UAE_NIPAPAX@Z": "a06fdb7a",
+   "?UpdateButtons@cTSWinProcFridgeStorageDialog@@UAEXXZ": "a06fdbc7",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@FF@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@FF@std@@PAX@2@PAU32@@Z": "a014409f",
+   "?onAttach@cTSWinProcFridgeStorageDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fdbfa"
+  },
+  "locals": {
+   "__ehhandler$?OnOk@cTSWinProcFridgeStorageDialog@@UAE_NXZ": "a0d5e03a",
+   "__ehhandler$?onAttach@cTSWinProcFridgeStorageDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5e083"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcGameTipsGrid.cpp": {
   "category": "game",
   "functions": {
