@@ -10013,6 +10013,7 @@
    "?QueryInterface@cTSNHoodTerrain@@W7AE_NIPAPAX@Z": "a04b0602",
    "?QueryInterface@cTSNHoodTerrain@@WBA@AE_NIPAPAX@Z": "a04b060a",
    "?QueryInterface@cTSNHoodTerrain@@WM@AE_NIPAPAX@Z": "a04b0612",
+   "?Save@cTSNHoodTerrain@@UAE_NXZ": "a04b1e40",
    "?SetKey@cTSNHoodTerrain@@UAE_NABUcResourceKey@@@Z": "a04b21d0",
    "?SetTerrainType@cTSNHoodTerrain@@UAE_NABVcIGZString@@@Z": "a04b24b0",
    "?SetTriangleHideStatus@cTSNHoodTerrain@@UAEXAAUtTriangle@@_N1@Z": "a04b25a0",
@@ -10029,6 +10030,7 @@
   },
   "locals": {
    "__ehhandler$??_GcTSNHoodTerrain@@UAEPAXI@Z": "a0d18b40",
+   "__ehhandler$?Save@cTSNHoodTerrain@@UAE_NXZ": "a0d1f0ad",
    "__ehhandler$?Unknown41@cTSNHoodTerrain@@UAEXABUcTerrainRect@@M@Z": "a0d39178",
    "__ehhandler$?Unknown42@cTSNHoodTerrain@@UAEXABUcTerrainRect@@M@Z": "a0d39178",
    "__ehhandler$?Write@?$c2DArray@E@nTSWorld@@UAE_NAAVcIGZOStream@@@Z": "a0d1ba9d",
