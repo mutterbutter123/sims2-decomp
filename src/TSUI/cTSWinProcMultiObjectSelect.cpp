@@ -820,7 +820,6 @@ bool cTSWinProcMultiObjectSelectDialog::Show() {
     return mWindow != 0;
 }
 
-// Not matching yet
 bool cTSWinProcMultiObjectSelectDialog::GetAndConfigureDefaultListBox(uint32 id, uint32 iid,
                                                                       void** out) {
     if (mWindow) {
@@ -828,7 +827,8 @@ bool cTSWinProcMultiObjectSelectDialog::GetAndConfigureDefaultListBox(uint32 id,
         if (mWindow->GetChildAsRecursive(id, 0xac17ce2e, (void**)list.AsPPObj())) {
             list->SetFont(mFont);
             list->SetStyle(mListStyle);
-            list->SetVisibleRows(list->AsIGZWin()->GetHeight() / list->GetRowHeight());
+            cIGZWin* listWindow = list->AsIGZWin();
+            list->SetVisibleRows(listWindow->GetHeight() / list->GetRowHeight());
             list->SetSorting(true);
             list->SetColors(true, 0, mColorB, mColorA,
                             mColorC, 3);
