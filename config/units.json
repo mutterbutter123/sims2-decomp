@@ -18071,6 +18071,23 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcReputationDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcReputationDialog@@UAEPAXI@Z": "a0780ade",
+   "?DoWinProcMessage@cTSWinProcReputationDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0780b00",
+   "?GetWindowID@cTSWinProcReputationDialog@@UAEIXZ": "a0780b36",
+   "?OnHide@cTSWinProcReputationDialog@@UAEXXZ": "a0780b3c",
+   "?QueryInterface@cTSWinProcReputationDialog@@UAE_NIPAPAX@Z": "a0780b4f",
+   "?SetPerson@cTSWinProcReputationDialog@@UAEXPAVcITSPerson@@@Z": "a0780ba2",
+   "?onAttach@cTSWinProcReputationDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0781017",
+   "?onDetach@cTSWinProcReputationDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07811d3"
+  },
+  "locals": {
+   "__ehhandler$?onAttach@cTSWinProcReputationDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5f732"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcRequiredText.cpp": {
   "category": "game",
   "functions": {
