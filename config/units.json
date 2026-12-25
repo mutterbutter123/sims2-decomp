@@ -13305,6 +13305,24 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolInventoryObject.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolInventoryObject@@UAEPAXI@Z": "a0679cfa",
+   "?GetID@cTSUserToolInventoryObject@@UAEIXZ": "a067b9b1",
+   "?KeyCommand@cTSUserToolInventoryObject@@UAE_NPAVcIGZMessage2@@_N@Z": "a067c261",
+   "?RemoveObject@cTSUserToolObject@@UAE_NPAVcITSObject@@@Z": "a067f659",
+   "?SendObjectMessage@cTSUserToolObject@@UAEXPAVcITSObject@@@Z": "a067a8cc",
+   "?SetupUndoableMessageData@cTSUserToolInventoryObject@@UAEXPAVcTSUserToolUndoableObject@@@Z": "a067ef36",
+   "?SnapPosition@cTSUserToolObject@@UAE?AUcVector3@@ABU2@@Z": "a067f496",
+   "?UpdateEffect@cTSUserToolObject@@UAEXXZ": "a067a9b6"
+  },
+  "locals": {
+   "__ehhandler$?KeyCommand@cTSUserToolInventoryObject@@UAE_NPAVcIGZMessage2@@_N@Z": "a0d4a699",
+   "__ehhandler$?SendObjectMessage@cTSUserToolObject@@UAEXPAVcITSObject@@@Z": "a0d1b5b4"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolModularStairs.cpp": {
   "category": "game",
   "functions": {
