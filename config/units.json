@@ -15243,7 +15243,12 @@
  "src/TSUI/cTSWinProcLivePetPanel.cpp": {
   "category": "game",
   "functions": {
-   "?Refresh@cTSWinProcLivePetPanel@@UAEXXZ": "a064552a"
+   "??_GcTSWinProcLivePetPanel@@UAEPAXI@Z": "a0645138",
+   "?QueryInterface@cTSWinProcLivePetPanel@@UAE_NIPAPAX@Z": "a06454c7",
+   "?Refresh@cTSWinProcLivePetPanel@@UAEXXZ": "a064552a",
+   "?onBtnClickedID@cTSWinProcLivePetPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0645ff7",
+   "?onDetach@cTSWinProcLivePetPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06461a7",
+   "?onSelPersonChanged@cTSWinProcLivePetPanel@@UAE_NXZ": "a0646465"
   },
   "locals": {},
   "profile": "cpp_size"
