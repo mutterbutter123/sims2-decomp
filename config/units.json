@@ -284,6 +284,34 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZCOM.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Find@I@?$_Tree@V?$_Tmap_traits@IUcClassEntry@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcClassEntry@@@std@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@U?$pair@$$CBIUcClassEntry@@@std@@PAX@1@ABI@Z": "a0144c35",
+   "??$_Find_lower_bound@I@?$_Tree@V?$_Tmap_traits@IUcClassEntry@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcClassEntry@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBIUcClassEntry@@@std@@PAX@std@@@1@ABI@Z": "a0144c95",
+   "??$_Lower_bound_duplicate@I@?$_Tree@V?$_Tmap_traits@IUcClassEntry@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcClassEntry@@@std@@@3@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@U?$pair@$$CBIUcClassEntry@@@std@@PAX@1@ABI@Z": "a0144d39",
+   "??0cRZString@@QAE@XZ": "a0144f5b",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@VcGZCOMLibrary@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
+   "?CanUnloadLibrary@cGZCOM@@QAE_NAAVcGZCOMLibrary@@@Z": "a01452ff",
+   "?CreateGuid@cGZCOM@@UAE_NPAI@Z": "a0145325",
+   "?CreateGuids@cGZCOM@@UAE_NPAII@Z": "a01453ab",
+   "?EnumerateLibraries@cGZCOM@@UAEIPAPAVcIGZCOMLibrary@@AAI@Z": "a014548b",
+   "?EnumerateLibraries@cGZCOM@@UAEXP6A_NPAVcIGZCOMLibrary@@PAX@Z1@Z": "a01454e7",
+   "?FreeUnusedLibraries@cGZCOM@@UAEXXZ": "a01455a6",
+   "?GetClassObject@cGZCOM@@UAE_NIIPAPAX@Z": "a0145702",
+   "?QueryInterface@cGZCOM@@UAE_NIPAPAX@Z": "a0145b14",
+   "?RealInit@cGZCOM@@UAE_NXZ": "a0145b7e",
+   "?RealShutdown@cGZCOM@@UAEXXZ": "a0145be4",
+   "?Release@cGZCOM@@UAEIXZ": "a0145bfc",
+   "?SetServiceRunning@cGZCOM@@UAEX_N@Z": "a0145c1c",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Min@?$_Tree_val@U?$_Tree_simple_types@VcGZCOMLibrary@@@std@@@std@@SAPAU?$_Tree_node@VcGZCOMLibrary@@PAX@2@PAU32@@Z": "a014409f",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZClipboardManager.cpp": {
   "category": "game",
   "functions": {
