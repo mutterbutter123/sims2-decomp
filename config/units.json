@@ -1781,6 +1781,23 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZScriptableControlSet.cpp": {
+  "category": "game",
+  "functions": {
+   "?ControlEvent@cGZScriptableControlSet@@UAE_NAAUcRZPoint@@K@Z": "a085c084",
+   "?GetByID@cGZScriptableControlSet@@UAEPAVcIGZScriptableControl@@I@Z": "a085c155",
+   "?GetByIDAsIGZWin@cGZScriptableControlSet@@UAEPAVcIGZWin@@I@Z": "a085c18f",
+   "?GetByIndexAsIGZWin@cGZScriptableControlSet@@UAEPAVcIGZWin@@I@Z": "a085c1d0",
+   "?Insert@cGZScriptableControlSet@@UAE_NPAVcIGZScriptableControl@@@Z": "a085c211",
+   "?QueryInterface@cGZScriptableControlSet@@UAE_NIPAPAX@Z": "a085c388",
+   "?Release@cGZScriptableControlSet@@UAEIXZ": "a085c3dc",
+   "?Render@cGZScriptableControlSet@@UAE_NPAVcIGZGDriver@@@Z": "a085c3fb",
+   "?SetOwner@cGZScriptableControlSet@@UAEXPAVcIGZScriptableControlSet@@@Z": "a085c453",
+   "?ThroughClass@cGZScriptableControlSet@@UAE_NIPAVcIGZVariant@@@Z": "a085c481"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZSndEa.cpp": {
   "category": "game",
   "functions": {
