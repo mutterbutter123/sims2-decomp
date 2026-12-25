@@ -15677,6 +15677,33 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcBuyContainedPetDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??_GcTSWinProcPurchaseContainedPetDialog@@UAEPAXI@Z": "a06fd1d5",
+   "?DoWinProcMessage@cTSWinProcPurchaseContainedPetDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06fd1f4",
+   "?GetUIScriptID@cTSWinProcPurchaseContainedPetDialog@@UAEIXZ": "a06fd27d",
+   "?OnOk@cTSWinProcPurchaseContainedPetDialog@@UAE_NXZ": "a06fd283",
+   "?QueryInterface@cTSWinProcPurchaseContainedPetDialog@@UAE_NIPAPAX@Z": "a06fd413",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?onAttach@cTSWinProcPurchaseContainedPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fd460"
+  },
+  "locals": {
+   "__ehhandler$?OnOk@cTSWinProcPurchaseContainedPetDialog@@UAE_NXZ": "a0d5dfd7",
+   "__ehhandler$?onAttach@cTSWinProcPurchaseContainedPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5e000"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcBuyPanel.cpp": {
   "category": "game",
   "functions": {
