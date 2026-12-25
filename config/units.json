@@ -1654,6 +1654,29 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZRealtimeDebugDisplay.cpp": {
+  "category": "game",
+  "functions": {
+   "??$?0ABQAVcDebugDisplayItem@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@PAVcDebugDisplayItem@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@PAVcDebugDisplayItem@@PAX@std@@@1@ABQAVcDebugDisplayItem@@@Z": "a01af754",
+   "??$?0PAVcDebugDisplayItem@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@PAVcDebugDisplayItem@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@PAVcDebugDisplayItem@@PAX@std@@@1@$$QAPAVcDebugDisplayItem@@@Z": "a01af754",
+   "??$_Emplace@ABQAVcDebugDisplayItem@@@?$list@PAVcDebugDisplayItem@@V?$allocator@PAVcDebugDisplayItem@@@std@@@std@@QAEPAU?$_List_node@PAVcDebugDisplayItem@@PAX@1@QAU21@ABQAVcDebugDisplayItem@@@Z": "a01c4609",
+   "??$_Emplace@PAVcDebugDisplayItem@@@?$list@PAVcDebugDisplayItem@@V?$allocator@PAVcDebugDisplayItem@@@std@@@std@@QAEPAU?$_List_node@PAVcDebugDisplayItem@@PAX@1@QAU21@$$QAPAVcDebugDisplayItem@@@Z": "a01c4609",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@PAVcDebugDisplayItem@@PAX@std@@@std@@@?$_List_node@PAVcDebugDisplayItem@@PAX@std@@SAXAAV?$allocator@U?$_List_node@PAVcDebugDisplayItem@@PAX@std@@@1@PAU01@@Z": "a01af7ef",
+   "?AddBarGraph@cGZRealtimeDebugDisplay@@UAE_NPAMI@Z": "a09705dc",
+   "?AddBarGraph@cGZRealtimeDebugDisplay@@UAE_NPAMIPAPAVcIGZString@@I@Z": "a0970669",
+   "?AddLine@cGZRealtimeDebugDisplay@@UAE_NPAVcIGZString@@@Z": "a09706fc",
+   "?AddStripMeter@cGZRealtimeDebugDisplay@@UAE_NPAMI@Z": "a097078b",
+   "?AddStripMeter@cGZRealtimeDebugDisplay@@UAE_NPAMIPAPAVcIGZString@@I@Z": "a0970818",
+   "?Hide@cGZRealtimeDebugDisplay@@UAEXXZ": "a09708a7",
+   "?Init@cGZRealtimeDebugDisplay@@UAE_NXZ": "a09708f7",
+   "?QueryInterface@cGZRealtimeDebugDisplay@@UAE_NIPAPAX@Z": "a09709a3",
+   "?Show@cGZRealtimeDebugDisplay@@UAEXXZ": "a0970c12",
+   "?Shutdown@cGZRealtimeDebugDisplay@@UAE_NXZ": "a0970c63",
+   "?clear@?$list@PAVcDebugDisplayItem@@V?$allocator@PAVcDebugDisplayItem@@@std@@@std@@QAEXXZ": "a0232e3b"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZSndEa.cpp": {
   "category": "game",
   "functions": {
