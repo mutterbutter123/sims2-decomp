@@ -5174,6 +5174,38 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZFastCompression3.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??_GcRZFastCompression3@@UAEPAXI@Z": "a09cc0da",
+   "?CompressData@cRZFastCompression3@@UAE_NPBXKPAEAAK@Z": "a09cc0f9",
+   "?DecompressData@cRZFastCompression3@@UAE_NPBEKPAXKAAK@Z": "a09cc174",
+   "?GetCompressionVersionString@cRZFastCompression3@@UAEXAAVcIGZString@@@Z": "a09cc1ed",
+   "?GetLengthOfCompressedData@cRZFastCompression3@@UAEIPBE@Z": "a09cc229",
+   "?GetLengthOfDecompressedData@cRZFastCompression3@@UAEIPBE@Z": "a09cc26f",
+   "?GetMaxLengthRequiredForCompressedData@cRZFastCompression3@@UAEIK@Z": "a09cc2bd",
+   "?QueryInterface@cRZFastCompression3@@UAE_NIPAPAX@Z": "a09cc2d1",
+   "?Release@cRZFastCompression3@@UAEIXZ": "a09cc309",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0"
+  },
+  "locals": {
+   "__ehhandler$?CompressData@cRZFastCompression3@@UAE_NPBXKPAEAAK@Z": "a0d6ef90",
+   "__ehhandler$?DecompressData@cRZFastCompression3@@UAE_NPBEKPAXKAAK@Z": "a0d6ef9c",
+   "__ehhandler$?GetLengthOfCompressedData@cRZFastCompression3@@UAEIPBE@Z": "a0d6efa8",
+   "__ehhandler$?GetLengthOfDecompressedData@cRZFastCompression3@@UAEIPBE@Z": "a0d6efb4"
+  },
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZFile.cpp": {
   "category": "game",
   "functions": {
