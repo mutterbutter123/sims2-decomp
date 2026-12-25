@@ -16220,6 +16220,7 @@
    "?GetNewTerrainType@cTSWinProcNeighborhoodImport@@UAEXPAVcIGZString@@@Z": "a07d1f38",
    "?GetSC4FilePathForImport@cTSWinProcNeighborhoodImport@@UAEXPAVcIGZString@@@Z": "a07d1fa2",
    "?Initialize@cTSWinProcNeighborhoodImport@@UAE_NPAPAVcIGZScriptableControlSet@@II@Z": "a07d1fdc",
+   "?Show@cTSWinProcNeighborhoodImport@@UAEHXZ": "a07d2b4a",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
@@ -16233,6 +16234,7 @@
   "locals": {
    "__ehhandler$?GetAndConfigureDefaultListBox@cTSWinProcNeighborhoodImport@@UAE_NIIPAPAX@Z": "a0d1fe37",
    "__ehhandler$?Initialize@cTSWinProcNeighborhoodImport@@UAE_NPAPAVcIGZScriptableControlSet@@II@Z": "a0d6b1ff",
+   "__ehhandler$?Show@cTSWinProcNeighborhoodImport@@UAEHXZ": "a0d6b2e1",
    "__ehhandler$?onCommand@cTSWinProcNeighborhoodImport@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d6b46e"
   },
   "profile": "cpp_size"
