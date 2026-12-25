@@ -12052,6 +12052,27 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUIBitmapManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@PAX@std@@@1@PAU01@@Z": "a05ff64c",
+   "??_GcTSUIBitmapManager@@UAEPAXI@Z": "a0724812",
+   "?GZUIScriptLoadString@cTSUIBitmapManager@@UAEPAVcIGZString@@ABUcGZPersistResourceKey@@@Z": "a0724bcc",
+   "?GZUIScriptLoadString@cTSUIBitmapManager@@UAE_NABUcGZPersistResourceKey@@AAVcIGZString@@@Z": "a0724bf6",
+   "?Init@cTSUIBitmapManager@@UAE_NXZ": "a0724c6c",
+   "?OnTick@cTSUIBitmapManager@@UAE_NI@Z": "a0724cb3",
+   "?QueryInterface@cTSUIBitmapManager@@UAE_NIPAPAX@Z": "a0724d07",
+   "?Shutdown@cTSUIBitmapManager@@UAE_NXZ": "a0725078",
+   "?clear@?$list@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@V?$allocator@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@@2@@std@@QAEXXZ": "a0601805",
+   "?erase@?$list@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@V?$allocator@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@@2@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@@std@@@std@@@2@@Z": "a07250f5"
+  },
+  "locals": {
+   "__ehhandler$?GZUIScriptLoadString@cTSUIBitmapManager@@UAE_NABUcGZPersistResourceKey@@AAVcIGZString@@@Z": "a0d1f6bd",
+   "__ehhandler$?Init@cTSUIBitmapManager@@UAE_NXZ": "a0d1bd7d",
+   "__ehhandler$?Shutdown@cTSUIBitmapManager@@UAE_NXZ": "a0d1bd7d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUIBridge.cpp": {
   "category": "game",
   "functions": {
