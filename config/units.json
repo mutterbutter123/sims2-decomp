@@ -5836,6 +5836,21 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZSerializableStream.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cRZSerializableStream@@UAE@XZ": "a09cbd43",
+   "??_GcRZSerializableStream@@UAEPAXI@Z": "a09cbd79",
+   "?GetVoid@cRZSerializableStream@@UAE_NPAXI@Z": "a09cbda0",
+   "?Init@cRZSerializableStream@@UAE_N_N@Z": "a09cbdee",
+   "?Read@cRZSerializableStream@@UAE_NAAVcIGZIStream@@@Z": "a09cbe85",
+   "?SetVoid@cRZSerializableStream@@UAE_NPBXI@Z": "a09cbeed",
+   "?Shutdown@cRZSerializableStream@@UAE_NXZ": "a09cbf2f",
+   "?Write@cRZSerializableStream@@UAE_NAAVcIGZOStream@@@Z": "a09cbfab"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZString.cpp": {
   "category": "game",
   "functions": {
