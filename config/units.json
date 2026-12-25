@@ -4326,6 +4326,27 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinTextTicker.cpp": {
+  "category": "game",
+  "functions": {
+   "??$?0ABQAUTickerMessage@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@PAUTickerMessage@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@PAUTickerMessage@@PAX@std@@@1@ABQAUTickerMessage@@@Z": "a01af754",
+   "??$_Emplace@ABQAUTickerMessage@@@?$list@PAUTickerMessage@@V?$allocator@PAUTickerMessage@@@std@@@std@@QAEPAU?$_List_node@PAUTickerMessage@@PAX@1@QAU21@ABQAUTickerMessage@@@Z": "a01c4609",
+   "?AddMessage@cGZWinTextTicker@@UAEIPAVcIGZString@@IIIP6AXIPAX@Z1@Z": "a0960164",
+   "?AddMessage@cGZWinTextTicker@@UAEIPAVcIGZString@@IIIPBUcGZMessage@@@Z": "a09601d5",
+   "?AddMessageInternal@cGZWinTextTicker@@UAEXPAUTickerMessage@@@Z": "a0960244",
+   "?ClearQueue@cGZWinTextTicker@@UAE_NXZ": "a09602f2",
+   "?Init@cGZWinTextTicker@@UAE_NXZ": "a096079b",
+   "?QueryInterface@cGZWinTextTicker@@UAE_NIPAPAX@Z": "a09608b2",
+   "?RemoveMessage@cGZWinTextTicker@@UAE_NI@Z": "a09608e4",
+   "?SetFont@cGZWinTextTicker@@UAE_NPAVcIGZFont@@@Z": "a0960928",
+   "?Shutdown@cGZWinTextTicker@@UAE_NXZ": "a096096d",
+   "?_Unchecked_erase@?$list@PAUTickerMessage@@V?$allocator@PAUTickerMessage@@@std@@@std@@AAEPAU?$_List_node@PAUTickerMessage@@PAX@2@QAU32@@Z": "a01ce5a4",
+   "?advanceMessage@cGZWinTextTicker@@UAEXXZ": "a0960769",
+   "?erase@?$list@PAUTickerMessage@@V?$allocator@PAUTickerMessage@@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@PAUTickerMessage@@@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@PAUTickerMessage@@@std@@@std@@@2@@Z": "a01ce31e"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinTreeView.cpp": {
   "category": "game",
   "functions": {
