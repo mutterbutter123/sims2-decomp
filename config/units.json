@@ -7681,6 +7681,32 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSBehaviorConstants.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBJF@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJF@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBJF@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBJF@std@@PAX@1@@Z": "a01d1480",
+   "??$_Find_lower_bound@J@?$_Tree@V?$_Tmap_traits@JFU?$less@J@std@@V?$allocator@U?$pair@$$CBJF@std@@@2@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBJF@std@@PAX@std@@@1@ABJ@Z": "a01d5d80",
+   "??$insert@$0A@$0A@@?$_Tree@V?$_Tmap_traits@JFU?$less@J@std@@V?$allocator@U?$pair@$$CBJF@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJF@std@@@std@@@std@@@std@@_N@1@$$QAU?$pair@$$CBJF@1@@Z": "a0469480",
+   "??1?$_Tree@V?$_Tmap_traits@JFU?$less@J@std@@V?$allocator@U?$pair@$$CBJF@std@@@2@$0A@@std@@@std@@QAE@XZ": "a01d1fd0",
+   "??_GcTSBehaviorConstants@@UAEPAXI@Z": "a0469600",
+   "?GetGZCLSID@cTSBehaviorConstants@@UAEIXZ": "a046a100",
+   "?GetName@cTSBehaviorConstants@@UAE_NAAVcIGZString@@@Z": "a046a840",
+   "?GetValue@cTSBehaviorConstants@@UAEFJ@Z": "a046c2e0",
+   "?QueryInterface@cTSBehaviorConstants@@UAE_NIPAPAX@Z": "a046d050",
+   "?Read@cTSBehaviorConstants@@UAE_NAAVcIGZIStream@@@Z": "a046d120",
+   "?Release@cTSBehaviorConstants@@UAEIXZ": "a01efc60",
+   "?SetName@cTSBehaviorConstants@@UAEXABVcIGZString@@@Z": "a046e160",
+   "?SetValue@cTSBehaviorConstants@@UAEXJF@Z": "a046e350",
+   "?ValueExists@cTSBehaviorConstants@@UAE_NJ@Z": "a046ee20",
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJF@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBJF@std@@PAX@2@U?$_Tree_id@PAU?$_Tree_node@U?$pair@$$CBJF@std@@PAX@std@@@2@QAU32@@Z": "a0148bb0",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+  },
+  "locals": {
+   "__ehhandler$??$insert@$0A@$0A@@?$_Tree@V?$_Tmap_traits@JFU?$less@J@std@@V?$allocator@U?$pair@$$CBJF@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJF@std@@@std@@@std@@@std@@_N@1@$$QAU?$pair@$$CBJF@1@@Z": "a0d1bdfd",
+   "__ehhandler$?Read@cTSBehaviorConstants@@UAE_NAAVcIGZIStream@@@Z": "a0d3cabd"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSBehaviorNode.cpp": {
   "category": "game",
   "functions": {
