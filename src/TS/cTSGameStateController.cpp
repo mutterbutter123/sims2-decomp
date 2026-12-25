@@ -513,6 +513,7 @@ public:
     virtual void ResetTutorialEpisode(const cITSLotInfo* lot);  // guess
     virtual ~cTSGameStateController();
     virtual bool DoMessage(cIGZMessage2* message);
+    int GetID();  // guess
 
     uint32 mRefCount;                                       // 0x08
     cTSMessageRegistration mMessages;                       // 0x0c
@@ -858,4 +859,16 @@ cITSPersistContext* cTSGameStateController::GetPersistContext(unsigned long id) 
 
 void cTSGameStateController::ResetTutorialEpisode(const cITSLotInfo* lot) {
     if (mTutorialResetter) mTutorialResetter->ResetEpisode(lot);
+}
+
+cITSLotInfo* cTSGameStateController::NextLotInfo() {
+    return mNextLot;
+}
+
+int cTSGameStateController::GetID() {
+    return 0xbea1c24;
+}
+
+cTSGameStateController* CreateGameStateController() {  // guess
+    return new cTSGameStateController;
 }
