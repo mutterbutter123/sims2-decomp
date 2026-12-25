@@ -14777,6 +14777,18 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUISimEditorLite.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUISimEditorLite@@UAEPAXI@Z": "a05eb2b0",
+   "?QueryInterface@cTSUISimEditorLite@@UAE_NIPAPAX@Z": "a05eb60f",
+   "?SetCurrentSim@cTSUISimEditorLite@@UAEXPAX@Z": "a05eb58b",
+   "?SetHairColor@cTSUISimEditorLite@@UAEXI@Z": "a05eba0e",
+   "?UpdateModel@cTSUISimEditorLite@@UAEX_N0@Z": "a05ebad9"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUIThumbFactoryContext.cpp": {
   "category": "game",
   "functions": {

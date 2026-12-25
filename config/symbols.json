@@ -6343,6 +6343,7 @@
  "?UpdateLot@cTSWinProcPickNeighborhoodLocationDialog@@QAEXXZ": "a06e3b7c",
  "?UpdateLotRect@cTSUserToolPlaceNewLot@@QAEXXZ": "a06ac7dd",
  "?UpdateMode@cTSWinProcBuildBusinessPanel@@QAEX_N@Z": "a06f3312",
+ "?UpdateModel@cTSUISimEditorBase@@UAEX_N0@Z": "a0755627",
  "?UpdateMoney@cTSWinProcSendSimsToCollege@@QAEXXZ": "a07bf43f",
  "?UpdateMood@cTSWinProcLivePetPanel@@QAEX_N0@Z": "a0646308",
  "?UpdateMood@cTSWinProcSimChooserThumbnail@@QAEXXZ": "a063145b",
