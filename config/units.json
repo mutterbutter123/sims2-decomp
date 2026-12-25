@@ -845,6 +845,31 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZDrawContextRenderToBuffer.cpp": {
+  "category": "game",
+  "functions": {
+   "?ClearBltTiling@cGZDrawContextRenderToBuffer@@UAEXXZ": "a08c84b0",
+   "?Draw@cGZDrawContextRenderToBuffer@@UAEJW4eDrawingOp@cIGZDrawContextEngine@@PBMJ@Z": "a08c86a0",
+   "?Flush@cGZDrawContextRenderToBuffer@@UAEXXZ": "a08c8130",
+   "?Init@cGZDrawContextRenderToBuffer@@UAE_NPAVcIGZUnknown@@@Z": "a08c7ee0",
+   "?LockTarget@cGZDrawContextRenderToBuffer@@UAE_NAAUcGZBufferSurfaceDesc@@_N@Z": "a08c8650",
+   "?QueryInterface@cGZDrawContextRenderToBuffer@@UAE_NIPAPAX@Z": "a08c7eb0",
+   "?Release@cGZDrawContextRenderToBuffer@@UAEIXZ": "a08c7e60",
+   "?Resume@cGZDrawContextRenderToBuffer@@UAEXXZ": "a08c8640",
+   "?SetAlphaBlend@cGZDrawContextRenderToBuffer@@UAEXJ@Z": "a08c84e0",
+   "?SetAlphaMode@cGZDrawContextRenderToBuffer@@UAEX_N@Z": "a08c84f0",
+   "?SetAntialiasing@cGZDrawContextRenderToBuffer@@UAEX_N@Z": "a08c8510",
+   "?SetBltModulate@cGZDrawContextRenderToBuffer@@UAEX_N@Z": "a08c8500",
+   "?SetBltTiling@cGZDrawContextRenderToBuffer@@UAEXABUcRZRect@@@Z": "a08c84c0",
+   "?SetClipRect@cGZDrawContextRenderToBuffer@@UAEXABUcRZRect@@@Z": "a08c8140",
+   "?SetColorTable@cGZDrawContextRenderToBuffer@@UAEXJJPBI@Z": "a08c8150",
+   "?Shutdown@cGZDrawContextRenderToBuffer@@UAEXXZ": "a08c80d0",
+   "?Suspend@cGZDrawContextRenderToBuffer@@UAEXXZ": "a08c8630",
+   "?UnlockTarget@cGZDrawContextRenderToBuffer@@UAEXXZ": "a08c8690"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDrawContextRenderToHardware.cpp": {
   "category": "game",
   "functions": {
