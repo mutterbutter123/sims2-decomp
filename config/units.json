@@ -16721,6 +16721,26 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcPanelWantsFears.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@std@@@std@@YAXPAV?$cRZAutoRefCount@VcIGZWin@@@@QAV1@AAV?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@0@@Z": "a02226cc",
+   "??_G?$cRZAutoRefCount@VcIGZWin@@@@QAEPAXI@Z": "a021450d",
+   "??_GcTSWinProcPanelWantsAndFears@@UAEPAXI@Z": "a0662e14",
+   "?AsUCPSubPanel@cTSWinProcPanelWantsAndFears@@UAEPAVcITSWinProcUCPSubPanel@@XZ": "a0662e77",
+   "?QueryInterface@cTSWinProcPanelWantsAndFears@@UAE_NIPAPAX@Z": "a0664653",
+   "?SetNeighborID@cTSWinProcPanelWantsAndFears@@UAEXF@Z": "a0664b24",
+   "?SetShowInfoPopupUpwards@cTSWinProcPanelWantsAndFears@@UAEX_N@Z": "a0664bac",
+   "?SetUseRedBgForPopup@cTSWinProcPanelWantsAndFears@@UAEX_N@Z": "a0664b92",
+   "?SetUseWideInfoPoup@cTSWinProcPanelWantsAndFears@@UAEX_N@Z": "a0664b6a",
+   "?Shutdown@cTSWinProcPanelWantsAndFears@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0667313",
+   "?clear@?$vector@V?$cRZAutoRefCount@VcIGZWin@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@std@@@std@@QAEXXZ": "a0225aac"
+  },
+  "locals": {
+   "__ehhandler$??_G?$cRZAutoRefCount@VcIGZWin@@@@QAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcPhoneBookDialog.cpp": {
   "category": "game",
   "functions": {
