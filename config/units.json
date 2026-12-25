@@ -6373,6 +6373,17 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSCameraMouseController.cpp": {
+  "category": "game",
+  "functions": {
+   "?ObjectPosition@cTSCameraMouseController@@UAE?AUcVector3@@XZ": "a0cc05c0",
+   "?SetCOI@cTSCameraMouseController@@UAEXABUcVector3@@@Z": "a0cc09c0",
+   "?SetCOIOffset@cTSCameraMouseController@@UAEXABUcVector3@@@Z": "a0cc09a0",
+   "?SetDesiredObjectPosition@cTSCameraMouseController@@UAEXABUcVector3@@@Z": "a0cc0a20"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSCameraSmoothSims1Controller.cpp": {
   "category": "game",
   "functions": {
