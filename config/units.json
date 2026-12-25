@@ -7722,6 +7722,20 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSObjectProbe.cpp": {
+  "category": "game",
+  "functions": {
+   "?BeginPrim@cTSObjectProbe@@UAEXXZ": "a04dde30",
+   "?BeginSim@cTSObjectProbe@@UAEXXZ": "a04ddec0",
+   "?CountTickSamples@cTSObjectProbe@@UAEJXZ": "a04de2b0",
+   "?EndAnim@cTSObjectProbe@@UAEXXZ": "a04de2d0",
+   "?GetNthTickSample@cTSObjectProbe@@UAEPAUcTSProbeFrame@@J@Z": "a04dea20",
+   "?QueryInterface@cTSObjectProbe@@UAE_NIPAPAX@Z": "a04dea80",
+   "?Resume@cTSObjectProbe@@UAEXXZ": "a04deae0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSObjectSelector.cpp": {
   "category": "game",
   "copies": {
