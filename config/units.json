@@ -8071,6 +8071,22 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSCommonPoolWater.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSCommonPoolWater@@UAEPAXI@Z": "a0cbba60",
+   "?Init@cTSCommonPoolWater@@UAE_NXZ": "a0cbd7d0",
+   "?QueryInterface@cTSCommonPoolWater@@UAE_NIPAPAX@Z": "a0cbd8d0",
+   "?Release@cTSCommonPoolWater@@UAEIXZ": "a0cbd930",
+   "?SetSimulationParams@cTSCommonPoolWater@@UAEXABUcSimulationParams@cITSCommonPoolWater@@@Z": "a0cbd950",
+   "?SetSize@cTSCommonPoolWater@@UAEXHH@Z": "a0cbd9e0",
+   "?Update@cTSCommonPoolWater@@UAEXM@Z": "a0cbdd40"
+  },
+  "locals": {
+   "__ehhandler$?Init@cTSCommonPoolWater@@UAE_NXZ": "a0d89f73"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSContentRegistry.cpp": {
   "category": "game",
   "functions": {
