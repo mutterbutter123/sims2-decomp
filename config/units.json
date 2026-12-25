@@ -11937,6 +11937,32 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcCollSortDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@UcCollectionRef@@@std@@@std@@YAXPAUcCollectionRef@@QAU1@AAV?$allocator@UcCollectionRef@@@0@@Z": "a02226cc",
+   "??_GcCollectionRef@@QAEPAXI@Z": "a021450d",
+   "??_GcTSWinProcCollectionsSortDialog@@UAEPAXI@Z": "a07bb336",
+   "?DoMove@cTSWinProcCollectionsSortDialog@@UAEIIW4eMoveDir@cTSWinProcSortDialog@@@Z": "a07bb355",
+   "?GetSelName@cTSWinProcCollectionsSortDialog@@UAE_NAAVcRZString@@@Z": "a07bb438",
+   "?GetSelectedCollection@cTSWinProcCollectionsSortDialog@@UAE_NAAUcGZPersistResourceKey@@@Z": "a07bb404",
+   "?GetUIScriptID@cTSWinProcCollectionsSortDialog@@UAEIXZ": "a07baf2a",
+   "?QueryInterface@cTSWinProcCollectionsSortDialog@@UAE_NIPAPAX@Z": "a07bb45a",
+   "?Reset@cTSWinProcCollectionsSortDialog@@UAEXXZ": "a07bb49f",
+   "?SelectCollection@cTSWinProcCollectionsSortDialog@@UAEXABUcGZPersistResourceKey@@@Z": "a07bb4a7",
+   "?SetFilter@cTSWinProcCollectionsSortDialog@@UAEXPAVcITSBinFilter@@@Z": "a07bb4b9",
+   "?UpdateData@cTSWinProcCollectionsSortDialog@@UAEXXZ": "a07bb4d4",
+   "?clear@?$vector@UcCollectionRef@@V?$allocator@UcCollectionRef@@@std@@@std@@QAEXXZ": "a0225aac",
+   "?onAttach@cTSWinProcCollectionsSortDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07bb587",
+   "?onDetach@cTSWinProcCollectionsSortDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07bb655"
+  },
+  "locals": {
+   "__ehhandler$??_GcCollectionRef@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?UpdateData@cTSWinProcCollectionsSortDialog@@UAEXXZ": "a0d1fdfd",
+   "__ehhandler$?onAttach@cTSWinProcCollectionsSortDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d697a3"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcCollectionDialog.cpp": {
   "category": "game",
   "functions": {
