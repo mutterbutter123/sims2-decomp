@@ -10043,6 +10043,33 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSObjectTypeAttributeManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@@std@@PAX@1@@Z": "a01fc790",
+   "??$_Find_lower_bound@I@?$_Tree@V?$_Tmap_traits@IV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@@std@@PAX@std@@@1@ABI@Z": "a01463b0",
+   "??E?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@@std@@@std@@@std@@@std@@QAEAAV01@XZ": "a015dc50",
+   "??_GcTSObjectTypeAttributeManager@@UAEPAXI@Z": "a04d8a30",
+   "?AddAndOverrideAttrsFrom@cTSObjectTypeAttributeManager@@UAEXPAVcITSObjectTypeAttributeManager@@@Z": "a04d8a80",
+   "?Attr@cTSObjectTypeAttributeManager@@UAEPAVcIEdithObjectTypeAttribute@@I@Z": "a04d8b10",
+   "?GetGZCLSID@cTSObjectTypeAttributeManager@@UAEIXZ": "a04d8c20",
+   "?QueryInterface@cTSObjectTypeAttributeManager@@UAE_NIPAPAX@Z": "a04d8c30",
+   "?Read@cTSObjectTypeAttributeManager@@UAE_NAAVcIGZIStream@@@Z": "a04d8ca0",
+   "?Save@cTSObjectTypeAttributeManager@@UAE_NXZ": "a04d8e20",
+   "?SetAttr@cTSObjectTypeAttributeManager@@UAE_NPAVcIEdithObjectTypeAttribute@@@Z": "a04d8ed0",
+   "?Unload@cTSObjectTypeAttributeManager@@UAEXXZ": "a04d9030",
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@@std@@PAX@2@U?$_Tree_id@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@@std@@PAX@std@@@2@QAU32@@Z": "a0148bb0",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+  },
+  "locals": {
+   "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcIEdithObjectTypeAttribute@@@@@std@@PAX@1@@Z": "a0d18e90",
+   "__ehhandler$?AddAndOverrideAttrsFrom@cTSObjectTypeAttributeManager@@UAEXPAVcITSObjectTypeAttributeManager@@@Z": "a0d18d8d",
+   "__ehhandler$?Read@cTSObjectTypeAttributeManager@@UAE_NAAVcIGZIStream@@@Z": "a0d1e584",
+   "__ehhandler$?Save@cTSObjectTypeAttributeManager@@UAE_NXZ": "a0d18d8d",
+   "__ehhandler$?SetAttr@cTSObjectTypeAttributeManager@@UAE_NPAVcIEdithObjectTypeAttribute@@@Z": "a0d4240d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSObjectTypeList.cpp": {
   "category": "game",
   "functions": {
