@@ -13854,6 +13854,25 @@
   },
   "profile": "cpp"
  },
+ "src/TSUI/OptionsPanelGameTips.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@@std@@PAX@1@@Z": "a0653f17",
+   "??$_Freenode@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBIV?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@@std@@PAX@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@@std@@PAX@std@@@1@PAU01@@Z": "a0653f48",
+   "??_GcTSWinProcOptionsPanelGameTips@@UAEPAXI@Z": "a0654866",
+   "?DoWinProcMessage@cTSWinProcOptionsPanelGameTips@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06548a1",
+   "?QueryInterface@cTSWinProcOptionsPanelGameTips@@UAE_NIPAPAX@Z": "a0654aa1",
+   "?RefreshPanel@cTSWinProcOptionsPanelGameTips@@UAEXXZ": "a0654af6",
+   "?clear@?$_Tree@V?$_Tmap_traits@IV?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@@std@@@2@$0A@@std@@@std@@QAEXXZ": "a0654df0",
+   "?onAttach@cTSWinProcOptionsPanelGameTips@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0654e0e",
+   "?onCommand@cTSWinProcOptionsPanelGameTips@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0655018",
+   "?onDetach@cTSWinProcOptionsPanelGameTips@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a065503c"
+  },
+  "locals": {
+   "__ehhandler$?onAttach@cTSWinProcOptionsPanelGameTips@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d54b8f"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/PanelOptionsNeighborhoodName.cpp": {
   "category": "game",
   "functions": {
