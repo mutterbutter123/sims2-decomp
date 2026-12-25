@@ -17785,6 +17785,26 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcPetVanityDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcPetVanityDialog@@UAE@XZ": "a06fc44b",
+   "??_GcTSWinProcPetVanityDialog@@UAEPAXI@Z": "a06fc486",
+   "?GetExitMessageID@cTSWinProcPetVanityDialog@@UAEIXZ": "a06fc4f7",
+   "?GetStartPageID@cTSWinProcPetVanityDialog@@UAEIXZ": "a06fc4f1",
+   "?GetUIScriptID@cTSWinProcPetVanityDialog@@UAEIXZ": "a06fc4fd",
+   "?OnActivateComp@cTSWinProcPetVanityDialog@@QAEXI@Z": "a06fc503",
+   "?OnButtonPressed@cTSWinProcPetVanityDialog@@UAE_NI@Z": "a06fc527",
+   "?OnOk@cTSWinProcPetVanityDialog@@UAE_NXZ": "a06fc555",
+   "?QueryInterface@cTSWinProcPetVanityDialog@@UAE_NIPAPAX@Z": "a06fc59f",
+   "?UpdateButtons@cTSWinProcPetVanityDialog@@QAEXXZ": "a06fc700",
+   "?onAttach@cTSWinProcPetVanityDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fc739"
+  },
+  "locals": {
+   "__ehhandler$?OnOk@cTSWinProcPetVanityDialog@@UAE_NXZ": "a0d4cf9f"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcPhoneBookDialog.cpp": {
   "category": "game",
   "functions": {
