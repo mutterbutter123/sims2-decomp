@@ -10615,6 +10615,31 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcMaterialCatalog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcMaterialCatalog@@UAEPAXI@Z": "a07c22fc",
+   "?CreateThumbnail@cTSWinProcMaterialCatalog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a07c233d",
+   "?GetItemCount@cTSWinProcMaterialCatalog@@UAEIXZ": "a077f9e3",
+   "?GetMaterial@cTSWinProcMaterialCatalog@@UAEPAVcITSModelMaterialEntry@@I@Z": "a07c2456",
+   "?GetSelectedMaterial@cTSWinProcMaterialCatalog@@UAEPAVcITSModelMaterialEntry@@XZ": "a07c2473",
+   "?Hide@cTSWinProcMaterialCatalog@@UAE_NXZ": "a07c2491",
+   "?HideThumbnail@cTSWinProcMaterialCatalog@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a07c24a9",
+   "?Init@cTSWinProcMaterialCatalog@@UAE_NPAX0@Z": "a06e10d0",
+   "?LoadAvailableMaterials@cTSWinProcMaterialCatalog@@UAE_NPAVcITSObjectSelector@@ABVcIGZString@@1@Z": "a07c2511",
+   "?QueryInterface@cTSWinProcMaterialCatalog@@UAE_NIPAPAX@Z": "a07c2a42",
+   "?SetSelectedMaterial@cTSWinProcMaterialCatalog@@UAE_NPAVcITSModelMaterialEntry@@@Z": "a07c2db0",
+   "?SetThumbnailItem@cTSWinProcMaterialCatalog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a07c2f45",
+   "?Show@cTSWinProcMaterialCatalog@@UAE_NXZ": "a07c3001",
+   "?onCommand@cTSWinProcMaterialCatalog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07c3378"
+  },
+  "locals": {
+   "__ehhandler$?CreateThumbnail@cTSWinProcMaterialCatalog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d55a7d",
+   "__ehhandler$?HideThumbnail@cTSWinProcMaterialCatalog@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d1ff9d",
+   "__ehhandler$?SetThumbnailItem@cTSWinProcMaterialCatalog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcNameSongDialog.cpp": {
   "category": "game",
   "functions": {
