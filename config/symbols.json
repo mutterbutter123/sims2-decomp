@@ -3468,6 +3468,7 @@
  "?Append@cRZString@@UAEPAVcIGZString@@ABV2@@Z": "a01acabf",
  "?ApplyChanges@cTSWinProcOptionsPanelPerformance@@QAEXXZ": "a064c42a",
  "?ApplyClipRect@cGZDrawContextRenderToHardware@@QAEXXZ": "a08ba660",
+ "?ApplyGrowth@cTSPerson@@QAEXM@Z": "a0545b80",
  "?ApplySelection@cTSWinProcCustomClothingDialog@@QAEXXZ": "a071383e",
  "?ApplyStyleFlag@cGZWinGen@@QAE_NI@Z": "a0939fd8",
  "?ApplyTerrainSculptBrush@cTSUserToolTerrainSculpt@@QAEXABUcTSLocation@@@Z": "a068f6e4",

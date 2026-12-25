@@ -11146,6 +11146,8 @@
  "src/TS/cTSPerson_e.cpp": {
   "category": "game",
   "functions": {
+   "?ApplyAgeGrowth@cTSPerson@@UAEXXZ": "a0523f40",
+   "?ClearVacationCollectibleUnlock@cTSPerson@@UAEXI@Z": "a0512d50",
    "?CreateObjectFromPersonalInventoryItem@cTSPerson@@UAEHJ@Z": "a0512e80",
    "?GetControllingObject@cTSPerson@@UAEPAVcITSObject@@XZ": "a0518d40",
    "?GetInterruptBlockingPrimitive@cTSPerson@@UAE_NXZ": "a0519790",
@@ -11154,6 +11156,7 @@
    "?GetLastFBAStackVars@cTSPerson@@UAEPAFXZ": "a0519c30",
    "?HasObjectReference@cTSPerson@@UAE_NF@Z": "a051b7f0",
    "?InterruptDecision@cTSPerson@@UAEX_N@Z": "a051bd70",
+   "?IsVacationCollectibleUnlocked@cTSPerson@@UAE_NI@Z": "a051c1e0",
    "?Method149@cTSPerson@@UAEXI@Z": "a05126f0",
    "?Method154@cTSPerson@@UAEHI@Z": "a0512df0",
    "?Method157@cTSPerson@@UAE_NII@Z": "a0519430",
@@ -11166,7 +11169,9 @@
    "?PersonalTimeMinutePassed@cTSPerson@@UAEXXZ": "a051e840",
    "?SetInterruptBlockingPrimitive@cTSPerson@@UAEX_N@Z": "a0520a00",
    "?SetReachObjectID@cTSPerson@@UAEXF@Z": "a0520880",
-   "?SetReachSurfaceObjectID@cTSPerson@@UAEXF@Z": "a0520860"
+   "?SetReachSurfaceObjectID@cTSPerson@@UAEXF@Z": "a0520860",
+   "?SetVacationUnlocks@cTSPerson@@UAEXHI@Z": "a05212c0",
+   "?UnlockVacationCollectible@cTSPerson@@UAEXI@Z": "a0522430"
   },
   "locals": {
    "__ehhandler$?CreateObjectFromPersonalInventoryItem@cTSPerson@@UAEHJ@Z": "a0d456ed",
