@@ -13480,6 +13480,22 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcFoodJudgingDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcFoodJudgingTableDialog@@UAEPAXI@Z": "a07150b0",
+   "?DoWinProcMessage@cTSWinProcFoodJudgingTableDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0700cdc",
+   "?GetUIScriptID@cTSWinProcFoodJudgingTableDialog@@UAEIXZ": "a0700d41",
+   "?OnOk@cTSWinProcFoodJudgingTableDialog@@UAE_NXZ": "a0700d47",
+   "?QueryInterface@cTSWinProcFoodJudgingTableDialog@@UAE_NIPAPAX@Z": "a07151bd",
+   "?onAttach@cTSWinProcFoodJudgingTableDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0700e89",
+   "?onDetach@cTSWinProcFoodJudgingTableDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f529b"
+  },
+  "locals": {
+   "__ehhandler$?onAttach@cTSWinProcFoodJudgingTableDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5e2ad"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcGameTipsGrid.cpp": {
   "category": "game",
   "functions": {
