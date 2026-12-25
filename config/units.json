@@ -15708,6 +15708,24 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcModalProgress.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSWinProcModalProgressDialog@@QAE@I@Z": "a079ae17",
+   "??_GcTSWinProcModalProgressDialog@@UAEPAXI@Z": "a079aece",
+   "?DoMessage@cTSWinProcModalProgressDialog@@UAE_NPAVcIGZMessage2@@@Z": "a079aeed",
+   "?QueryInterface@cTSWinProcModalProgressDialog@@UAE_NIPAPAX@Z": "a079af1c",
+   "?Show@cTSWinProcModalProgressDialog@@UAE_NXZ": "a079af78",
+   "?onAttach@cTSWinProcModalProgressDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a079b16b",
+   "?onDetach@cTSWinProcModalProgressDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a079b198",
+   "?onTick@cTSWinProcModalProgressDialog@@UAE_NPAVcIGZWin@@@Z": "a079b1c6"
+  },
+  "locals": {
+   "__ehhandler$??0cTSWinProcModalProgressDialog@@QAE@I@Z": "a0d4bc59",
+   "__ehhandler$?Show@cTSWinProcModalProgressDialog@@UAE_NXZ": "a0d67fee"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcModalSelection.cpp": {
   "category": "game",
   "functions": {
