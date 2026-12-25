@@ -17945,6 +17945,23 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcPanelPersonality.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcPanelPersonality@@UAEPAXI@Z": "a065c737",
+   "?DoMessage@cTSWinProcPanelPersonality@@UAE_NPAVcIGZMessage2@@@Z": "a065c9f1",
+   "?DoWinProcMessage@cTSWinProcPanelPersonality@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a065cab8",
+   "?QueryInterface@cTSWinProcPanelPersonality@@UAE_NIPAPAX@Z": "a065cb63",
+   "?RefreshPanel@cTSWinProcPanelPersonality@@UAEXXZ": "a065cbc7",
+   "?Shutdown@cTSWinProcPanelPersonality@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a065d215",
+   "?onCommand@cTSWinProcPanelPersonality@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a065d1d4",
+   "?onSelectedPersonChanged@cTSWinProcPanelPersonality@@QAE_NXZ": "a065d2be"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSWinProcPanelPersonality@@UAE_NPAVcIGZMessage2@@@Z": "a0d2077d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcPanelPetCareer.cpp": {
   "category": "game",
   "functions": {
