@@ -12187,6 +12187,37 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcInventoryNew.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??_GcTSWinProcInventoryNew@@UAEPAXI@Z": "a0668370",
+   "?CreateThumbnail@cTSWinProcInventoryNew@@UAEPAVcTSWinProcInventoryThumbnail@@XZ": "a0669591",
+   "?GetItemCount@cTSWinProcInventoryNew@@UAEHXZ": "a0669e74",
+   "?GetObjectCount@cTSWinProcInventoryNew@@UAEHPAVcITSObject@@I@Z": "a0669307",
+   "?GetSelectedValue@cTSWinProcInventoryNew@@UAEHXZ": "a0669d9f",
+   "?IsItemLocked@cTSWinProcInventoryNew@@UAE_NI@Z": "a066a38b",
+   "?IsItemTrashable@cTSWinProcInventoryNew@@UAE_NI@Z": "a066a398",
+   "?LoadInventoryItems@cTSWinProcInventoryNew@@UAEXXZ": "a066b82e",
+   "?QueryInterface@cTSWinProcInventoryNew@@UAE_NIPAPAX@Z": "a066b686",
+   "?SetThumbnailItem@cTSWinProcInventoryNew@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@I@Z": "a066e1d3",
+   "?UpdateTrashcanButton@cTSWinProcInventoryNew@@UAEXXZ": "a066ea35",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?onAttach@cTSWinProcInventoryNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066f02a",
+   "?onDetach@cTSWinProcInventoryNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066fe0c",
+   "?onThumbnailClicked@cTSWinProcInventoryNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066f5ca"
+  },
+  "locals": {
+   "__ehhandler$?CreateThumbnail@cTSWinProcInventoryNew@@UAEPAVcTSWinProcInventoryThumbnail@@XZ": "a0d50747",
+   "__ehhandler$?GetSelectedValue@cTSWinProcInventoryNew@@UAEHXZ": "a0d1fdfd",
+   "__ehhandler$?SetThumbnailItem@cTSWinProcInventoryNew@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@I@Z": "a0d56641",
+   "__ehhandler$?UpdateTrashcanButton@cTSWinProcInventoryNew@@UAEXXZ": "a0d1fdfd",
+   "__ehhandler$?onAttach@cTSWinProcInventoryNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d566a0",
+   "__ehhandler$?onThumbnailClicked@cTSWinProcInventoryNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4a699"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcJewelryGrid.cpp": {
   "category": "game",
   "functions": {
