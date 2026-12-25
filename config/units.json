@@ -9933,6 +9933,30 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolTerrainSculpt.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolTerrainSculpt@@UAEPAXI@Z": "a068effa",
+   "?Activate@cTSUserToolTerrainSculpt@@UAEXXZ": "a068f14f",
+   "?DoMessage@cTSUserToolTerrainSculpt@@UAE_NPAVcIGZMessage2@@@Z": "a068f15f",
+   "?GetID@cTSUserToolTerrainSculpt@@UAEIXZ": "a068f221",
+   "?InitBrushContext@cTSUserToolTerrainSculpt@@UAEXABUcTSLocation@@@Z": "a068f3a4",
+   "?LowerBrushFn@cTSUserToolTerrainSculpt@@UAE_NJJABUcTerrainBrushContext@@@Z": "a068f3fa",
+   "?OnClick@cTSUserToolTerrainSculpt@@UAEXABUcTSLocation@@@Z": "a068f4cf",
+   "?OnDrag@cTSUserToolTerrainSculpt@@UAEXABUcTSLocation@@@Z": "a068f604",
+   "?OnRelease@cTSUserToolTerrainSculpt@@UAEXABUcTSLocation@@@Z": "a068f65b",
+   "?OnTimer@cTSUserToolTerrainSculpt@@UAEXABUcTSLocation@@@Z": "a068f653",
+   "?RaiseBrushFn@cTSUserToolTerrainSculpt@@UAE_NJJABUcTerrainBrushContext@@@Z": "a068f74e",
+   "?Shutdown@cTSUserToolTerrainSculpt@@UAE_NXZ": "a068fa7e",
+   "?StateChange@cTSUserToolTerrainSculpt@@UAEXI@Z": "a068fd17",
+   "?UpdateCursorNow@cTSUserToolTerrainSculpt@@UAEXXZ": "a068f6ce"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSUserToolTerrainSculpt@@UAE_NPAVcIGZMessage2@@@Z": "a0d1f6bd",
+   "__ehhandler$?OnClick@cTSUserToolTerrainSculpt@@UAEXABUcTSLocation@@@Z": "a0d5840d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolUndoable.cpp": {
   "category": "game",
   "functions": {
