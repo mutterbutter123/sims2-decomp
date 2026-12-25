@@ -3207,6 +3207,33 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cGZWinIMEComposition.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cGZWinIMEComposition@@UAEIXZ": "a096cdb6",
+   "?Composition12@cGZWinIMEComposition@@UAEXXZ": "a096d283",
+   "?Composition13@cGZWinIMEComposition@@UAEXXZ": "a096dead",
+   "?Composition14@cGZWinIMEComposition@@UAEXXZ": "a096d2dd",
+   "?Composition15@cGZWinIMEComposition@@UAEXXZ": "a096e1bc",
+   "?Composition20@cGZWinIMEComposition@@UAEXXZ": "a096dd16",
+   "?GetCompositionFontColor@cGZWinIMEComposition@@UAE_NJAAI@Z": "a096d2a0",
+   "?GetText@cGZWinIMEComposition@@UAEXXZ": "a096d2c7",
+   "?GetTextGutterX@cGZWinIMEComposition@@UAEIXZ": "a096d339",
+   "?GetTextGutterY@cGZWinIMEComposition@@UAEIXZ": "a096d34b",
+   "?Init@cGZWinIMEComposition@@UAE_NXZ": "a096d71f",
+   "?QueryInterface@cGZWinIMEComposition@@UAE_NIPAPAX@Z": "a096dbb2",
+   "?Release@cGZWinIMEComposition@@UAEIXZ": "a096dca9",
+   "?SetCaretColor@cGZWinIMEComposition@@UAEXABI@Z": "a096d26d",
+   "?SetCaretColorValue@cGZWinIMEComposition@@UAEXI@Z": "a096de8f",
+   "?SetCompositionFontColor@cGZWinIMEComposition@@UAE_NJI@Z": "a096dfa7",
+   "?SetFont@cGZWinIMEComposition@@UAEXPAVcIGZFont@@@Z": "a096e1a6",
+   "?SetTextGutterX@cGZWinIMEComposition@@UAEXI@Z": "a096e1d2",
+   "?SetTextGutterY@cGZWinIMEComposition@@UAEXI@Z": "a096e1e8",
+   "?Shutdown@cGZWinIMEComposition@@UAE_NXZ": "a096ea9a"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinLineInput.cpp": {
   "category": "game",
   "functions": {
