@@ -1293,6 +1293,22 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZLegacyControl.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZLegacyControl@@UAEPAXI@Z": "a085da06",
+   "?GetArea@cGZLegacyControl@@UAE_NAAUcRZRect@@@Z": "a0863b87",
+   "?GetID@cGZLegacyControl@@UAEIXZ": "a0863df4",
+   "?GetVocabulary@cGZLegacyControl@@UAEPAVcIGZScriptVocab@@XZ": "a0863dee",
+   "?QueryInterface@cGZLegacyControl@@UAE_NIPAPAX@Z": "a086dd98",
+   "?Release@cGZLegacyControl@@UAEIXZ": "a086dec9",
+   "?SetArea@cGZLegacyControl@@UAE_NAAUcRZRect@@@Z": "a086def0",
+   "?SetID@cGZLegacyControl@@UAEXI@Z": "a086dfc2",
+   "?SetParent@cGZLegacyControl@@UAE_NPAVcIGZScriptableControl@@@Z": "a086e211"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZLua5.cpp": {
   "category": "game",
   "functions": {
