@@ -13162,6 +13162,18 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolEvictFamily.cpp": {
+  "category": "game",
+  "functions": {
+   "?Init@cTSUserToolEvictFamily@@UAE_NPAVcIGZVariant@@@Z": "a068a971",
+   "?KeyCommand@cTSUserToolEvictFamily@@UAE_NPAVcIGZMessage2@@_N@Z": "a068a9f1",
+   "?Shutdown@cTSUserToolEvictFamily@@UAE_NXZ": "a068abbc"
+  },
+  "locals": {
+   "__ehhandler$?KeyCommand@cTSUserToolEvictFamily@@UAE_NPAVcIGZMessage2@@_N@Z": "a0d1b65a"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolEyedropper.cpp": {
   "category": "game",
   "functions": {
