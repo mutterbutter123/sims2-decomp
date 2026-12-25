@@ -14883,6 +14883,34 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcContainedPetGrid.cpp": {
+  "category": "game",
+  "copies": {
+   "?_Tidy@?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@AAEXXZ": "a022586c"
+  },
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Destroy_range@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@YAXPAV?$cRZAutoRefCount@VcIGZUnknown@@@@QAV1@AAV?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@0@@Z": "a02226cc",
+   "??1cTSWinProcPurchaseContainedPetGrid@@UAE@XZ": "a07c7700",
+   "??_G?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAXI@Z": "a021450d",
+   "??_GcTSWinProcPurchaseContainedPetGrid@@UAEPAXI@Z": "a07c77b1",
+   "?CreateThumbnail@cTSWinProcPurchaseContainedPetGrid@@UAEPAVcTSWinProcContainedPetThumbnail@@XZ": "a07c7a1c",
+   "?GetItemCount@cTSWinProcPurchaseContainedPetGrid@@UAEIXZ": "a07c7a61",
+   "?Init@cTSWinProcPurchaseContainedPetGrid@@UAE_NPAX0@Z": "a07c7d9b",
+   "?QueryInterface@cTSWinProcPurchaseContainedPetGrid@@UAE_NIPAPAX@Z": "a07c7abf",
+   "?Refresh@cTSWinProcPurchaseContainedPetGrid@@UAEXXZ": "a07c7afd",
+   "?SetThumbnailItem@cTSWinProcPurchaseContainedPetGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a07c7cea",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@AAEXXZ": "a022586c"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcPurchaseContainedPetGrid@@UAE@XZ": "a0d18b00",
+   "__ehhandler$??_G?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?CreateThumbnail@cTSWinProcPurchaseContainedPetGrid@@UAEPAVcTSWinProcContainedPetThumbnail@@XZ": "a0d50b25",
+   "__ehhandler$?SetThumbnailItem@cTSWinProcPurchaseContainedPetGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2005d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcCustomClothingDlg.cpp": {
   "category": "game",
   "functions": {
