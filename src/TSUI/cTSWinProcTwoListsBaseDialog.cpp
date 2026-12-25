@@ -489,7 +489,7 @@ public:
     virtual void Object262();
     virtual void Object263();
     virtual void Object264();
-    virtual std::vector<unsigned long>* GetList(int index);  // guess
+    virtual std::vector<short>* GetList(int index);  // guess
 };
 
 cWinPtr<cITSPerson> QueryPerson(cITSObject* object, uint32 iid, int flags);  // guess
@@ -618,7 +618,7 @@ bool cTSWinProcTwoListsBaseDialog::OnButtonPressed(uint32 id) {
 bool cTSWinProcTwoListsBaseDialog::OnOk() {
     cITSObject* object = reinterpret_cast<cITSObject*>(mUnknown1c);
     if (object) {
-        std::vector<unsigned long>* list = object->GetList(0);
+        std::vector<short>* list = object->GetList(0);
         if (list) {
             list->clear();
             size_t count = mSelections[1].size();

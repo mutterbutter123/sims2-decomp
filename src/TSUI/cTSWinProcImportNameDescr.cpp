@@ -371,6 +371,7 @@ public:
 class cTSResourceString : public cRZString {  // guess
 public:
     cTSResourceString(uint32 table, uint32 index, uint32 group, uint32 type);
+    int mUnknown20[5];  // guess
 };
 
 cIGZMessageSink* GetGZMessageSink();  // guess
