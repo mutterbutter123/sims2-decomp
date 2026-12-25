@@ -12716,6 +12716,24 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcGameTipsGrid.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcGameTipsGrid@@UAE@XZ": "a077c021",
+   "??_GcTSWinProcGameTipsGrid@@UAEPAXI@Z": "a077c059",
+   "?ContainsItem@cTSWinProcGameTipsGrid@@UAE_NI@Z": "a077c07b",
+   "?CreateThumbnail@cTSWinProcGameTipsGrid@@UAEPAVcTSWinProcGameTipThumbnail@@XZ": "a077c08d",
+   "?FindItemIndex@cTSWinProcGameTipsGrid@@UAEHI@Z": "a077c0dd",
+   "?QueryInterface@cTSWinProcGameTipsGrid@@UAE_NIPAPAX@Z": "a077c202",
+   "?Refresh@cTSWinProcGameTipsGrid@@UAEXXZ": "a077c2c0",
+   "?_Xrange@?$vector@PAVcITSGameTip@@V?$allocator@PAVcITSGameTip@@@std@@@std@@CAXXZ": "a01ef450",
+   "?at@?$vector@PAVcITSGameTip@@V?$allocator@PAVcITSGameTip@@@std@@@std@@QBEABQAVcITSGameTip@@I@Z": "a060d971"
+  },
+  "locals": {
+   "__ehhandler$?CreateThumbnail@cTSWinProcGameTipsGrid@@UAEPAVcTSWinProcGameTipThumbnail@@XZ": "a0d662c8"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcGiveGiftCatalog.cpp": {
   "category": "game",
   "functions": {
