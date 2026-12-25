@@ -12301,6 +12301,20 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSToolUndoFloorPattern.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSUserToolUndoableFloorPattern@@UAE@XZ": "a06b7525",
+   "??_GcTSUserToolUndoableFloorPattern@@UAEPAXI@Z": "a06b7545",
+   "?CommitSelf@cTSUserToolUndoableFloorPattern@@UAEJXZ": "a06b7b5f",
+   "?ResetSelf@cTSUserToolUndoableFloorPattern@@UAEJXZ": "a06b7d6b",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@UcFloorTileChange@@V?$allocator@UcFloorTileChange@@@std@@@std@@AAEXXZ": "a06b7ef1"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSTradeableRewardsService.cpp": {
   "category": "game",
   "functions": {
