@@ -14377,6 +14377,7 @@
   "category": "game",
   "functions": {
    "??_GcTSWinProcGraphicsOptionsDialog@@UAEPAXI@Z": "a07ae935",
+   "?DoWinProcMessage@cTSWinProcGraphicsOptionsDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07af3ae",
    "?Initialize@cTSWinProcGraphicsOptionsDialog@@UAE_NPAPAVcIGZWin@@@Z": "a07af45b",
    "?QueryInterface@cTSWinProcGraphicsOptionsDialog@@UAE_NIPAPAX@Z": "a07af847",
    "?Show@cTSWinProcGraphicsOptionsDialog@@UAEXXZ": "a07afb98",

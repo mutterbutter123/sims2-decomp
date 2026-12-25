@@ -330,16 +330,14 @@ bool cTSWinProcGraphicsOptionsDialog::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-// Not matching yet
 bool cTSWinProcGraphicsOptionsDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     switch (message.mType) {
     case 0xa2bf8ad3:
         if (mWindow) {
             cIGZWin* child = mWindow->GetChildByID(0xc000);
             if (child) {
-                int top = -10 - child->GetHeight();
-                int left = -10 - child->GetWidth();
-                child->SetArea(window->GetWidth() + left, window->GetHeight() + top,
+                child->SetArea(window->GetWidth() + (-10 - child->GetWidth()),
+                               window->GetHeight() + (-10 - child->GetHeight()),
                                window->GetWidth() - 10, window->GetHeight() - 10);
             }
         }
@@ -359,9 +357,11 @@ bool cTSWinProcGraphicsOptionsDialog::onAttach(cIGZWin* window, const cGZMessage
     for (std::list<std::string, cRZAllocator<std::string> >::iterator it = files.begin(); it != files.end(); ++it) {
         path.assign(it->c_str());
         if (cRZFile::FileExists(path)) {
-            cRZIniFile ini;
-            ini.SetPath(path);
-            ini.EnumEntries(cRZString("DialogEntries"), AddDialogEntry, this);
+            {
+                cRZIniFile ini;
+                ini.SetPath(path);
+                ini.EnumEntries(cRZString("DialogEntries"), AddDialogEntry, this);
+            }
             RefreshOptions();
             return true;
         }
