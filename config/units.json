@@ -13451,6 +13451,32 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TSUI/cTSWinCheatConsole.cpp": {
+  "category": "game",
+  "functions": {
+   "??_EcTSWinCheatConsole@@WM@AEPAXI@Z": "a0ca9fe9",
+   "?AddRef@cTSWinCheatConsole@@UAEIXZ": "a0caa090",
+   "?ClearLog@cTSWinCheatConsole@@UAE_NXZ": "a0caa0c0",
+   "?Flush@cTSWinCheatConsole@@UAEXXZ": "a0cab8e0",
+   "?GetWindow@cTSWinCheatConsole@@UAEPAVcIGZWin@@XZ": "a0caab60",
+   "?IsVisible@cTSWinCheatConsole@@UAE_NXZ": "a0cab560",
+   "?QueryInterface@cTSWinCheatConsole@@UAE_NIPAPAX@Z": "a0cabbf0",
+   "?Release@cTSWinCheatConsole@@UAEIXZ": "a0cabc70",
+   "?SetHistoryFile@cTSWinCheatConsole@@UAEXPBD@Z": "a0cabe30",
+   "?SetRZCharStr@cTSWinCheatConsole@@UAE_NPBD@Z": "a0cabe70",
+   "?SetUnixStyleHistory@cTSWinCheatConsole@@UAEX_N@Z": "a0cabf00",
+   "?Show@cTSWinCheatConsole@@UAE_N_N@Z": "a0cabf10",
+   "?ToggleOutputWindow@cTSWinCheatConsole@@UAE_NXZ": "a0cac140",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a01603f0"
+  },
+  "locals": {
+   "??_EcTSWinCheatConsole@@UAEPAXI@Z": "a0caa060",
+   "__ehhandler$?Flush@cTSWinCheatConsole@@UAEXXZ": "a0d1cbad",
+   "__ehhandler$?SetRZCharStr@cTSWinCheatConsole@@UAE_NPBD@Z": "a0d1b9ed"
+  },
+  "profile": "cpp"
+ },
  "src/TSUI/cTSWinPersonHead.cpp": {
   "category": "game",
   "functions": {
