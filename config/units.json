@@ -6996,6 +6996,21 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSAttractionManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetInfoByID@cTSAttractionManager@@UAEPBUcTurnOnOffInfo@cITSAttractionManager@@I@Z": "a0458e60",
+   "?GetTurnOffsForNeighbor@cTSAttractionManager@@UAE_NJAAV?$vector@PBUcTurnOnOffInfo@cITSAttractionManager@@V?$allocator@PBUcTurnOnOffInfo@cITSAttractionManager@@@std@@@std@@@Z": "a0458e80",
+   "?GetTurnOnsForNeighbor@cTSAttractionManager@@UAE_NJAAV?$vector@PBUcTurnOnOffInfo@cITSAttractionManager@@V?$allocator@PBUcTurnOnOffInfo@cITSAttractionManager@@@std@@@std@@@Z": "a0458f30",
+   "?GetTurnOnsOffs@cTSAttractionManager@@UAEXAAV?$vector@PBUcTurnOnOffInfo@cITSAttractionManager@@V?$allocator@PBUcTurnOnOffInfo@cITSAttractionManager@@@std@@@std@@@Z": "a0458fe0",
+   "?GetTurnOnsOffsForBitField@cTSAttractionManager@@UAEXJGAAV?$vector@PBUcTurnOnOffInfo@cITSAttractionManager@@V?$allocator@PBUcTurnOnOffInfo@cITSAttractionManager@@@std@@@std@@@Z": "a0459040",
+   "?QueryInterface@cTSAttractionManager@@UAE_NIPAPAX@Z": "a045a000",
+   "?SetBitsFromInfo@cTSAttractionManager@@UAEXPBUcTurnOnOffInfo@cITSAttractionManager@@_NAAF22@Z": "a045a030",
+   "?Shutdown@cTSAttractionManager@@UAE_NXZ": "a045a0d0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSAudioAmbienceManager.cpp": {
   "category": "game",
   "functions": {

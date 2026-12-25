@@ -285,6 +285,7 @@
  "??$_Emplace_reallocate@ABQAVcIGZBufferHardwareCache@@@?$vector@PAVcIGZBufferHardwareCache@@V?$allocator@PAVcIGZBufferHardwareCache@@@std@@@std@@AAEPAPAVcIGZBufferHardwareCache@@QAPAV2@ABQAV2@@Z": "a08c0ad0",
  "??$_Emplace_reallocate@ABQAVcITSDataContainer@@@?$vector@PAVcITSDataContainer@@V?$allocator@PAVcITSDataContainer@@@std@@@std@@AAEPAPAVcITSDataContainer@@QAPAV2@ABQAV2@@Z": "a038c800",
  "??$_Emplace_reallocate@ABQAVcITSObjectSelector@@@?$vector@PAVcITSObjectSelector@@V?$allocator@PAVcITSObjectSelector@@@std@@@std@@AAEPAPAVcITSObjectSelector@@QAPAV2@ABQAV2@@Z": "a01461c0",
+ "??$_Emplace_reallocate@ABQBUcTurnOnOffInfo@cITSAttractionManager@@@?$vector@PBUcTurnOnOffInfo@cITSAttractionManager@@V?$allocator@PBUcTurnOnOffInfo@cITSAttractionManager@@@std@@@std@@AAEPAPBUcTurnOnOffInfo@cITSAttractionManager@@QAPBU23@ABQBU23@@Z": "a038c800",
  "??$_Emplace_reallocate@ABUHoleRecord@@@?$vector@UHoleRecord@@V?$allocator@UHoleRecord@@@std@@@std@@AAEPAUHoleRecord@@QAU2@ABU2@@Z": "a09a33d0",
  "??$_Emplace_reallocate@ABUImage@cGZWinTreeView@@@?$vector@UImage@cGZWinTreeView@@V?$allocator@UImage@cGZWinTreeView@@@std@@@std@@AAEPAUImage@cGZWinTreeView@@QAU23@ABU23@@Z": "a093ac9c",
  "??$_Emplace_reallocate@ABUcCustomResourceKey@@@?$vector@UcCustomResourceKey@@V?$allocator@UcCustomResourceKey@@@std@@@std@@AAEPAUcCustomResourceKey@@QAU2@ABU2@@Z": "a041de60",
