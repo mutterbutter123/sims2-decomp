@@ -15955,6 +15955,21 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcTwoListsBaseDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcTwoListsBaseDialog@@UAEPAXI@Z": "a07c6433",
+   "?OnButtonPressed@cTSWinProcTwoListsBaseDialog@@UAE_NI@Z": "a07c6526",
+   "?OnOk@cTSWinProcTwoListsBaseDialog@@UAE_NXZ": "a07c65b0",
+   "?OnShow@cTSWinProcTwoListsBaseDialog@@UAEXXZ": "a07c662b",
+   "?onCommand@cTSWinProcTwoListsBaseDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c69b7",
+   "?onDetach@cTSWinProcTwoListsBaseDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c69e8"
+  },
+  "locals": {
+   "__ehhandler$?OnShow@cTSWinProcTwoListsBaseDialog@@UAEXXZ": "a0d54167"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcUCP.cpp": {
   "category": "game",
   "functions": {
