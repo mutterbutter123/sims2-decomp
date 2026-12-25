@@ -14642,6 +14642,7 @@
    "?Init@cTSUIPauseIndicator@@UAE_NXZ": "a0774ee6",
    "?QueryInterface@cTSUIPauseIndicator@@UAE_NIPAPAX@Z": "a0775169",
    "?Release@cTSUIPauseIndicator@@UAEIXZ": "a077518b",
+   "?SetMode@cTSUIPauseIndicator@@UAEXK@Z": "a0775483",
    "?SetVisible@cTSUIPauseIndicator@@UAE_N_N@Z": "a07754b4",
    "?Shutdown@cTSUIPauseIndicator@@UAE_NXZ": "a07755d2"
   },

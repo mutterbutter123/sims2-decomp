@@ -34,7 +34,7 @@ public:
     virtual void Win72(); virtual void Win73(); virtual void Win74(); virtual void Win75(); virtual void Win76();
     virtual void Win77(); virtual void Win78(); virtual void Win79(); virtual void Win80(); virtual void Win81();
     virtual void Win82();
-    virtual long SetFlag(long flag, long value);  // guess
+    virtual long SetFlag(long flag, bool value);  // guess
     virtual void ShowWindow(int value);           // guess
     virtual void HideWindow();                    // guess
     virtual void Win86(); virtual void Win87(); virtual void Win88(); virtual void Win89(); virtual void Win90();
@@ -250,7 +250,6 @@ bool cTSUIPauseIndicator::SetVisible(bool visible) {
     return true;
 }
 
-// Not matching yet
 void cTSUIPauseIndicator::SetMode(unsigned long mode) {
     mMode = mode;
     if (mButton) mButton->AsIGZWin()->SetFlag(2, mMode == 1);
