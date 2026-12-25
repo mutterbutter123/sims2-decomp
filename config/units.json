@@ -7274,13 +7274,38 @@
  "src/TS/cTSAudioEventModManager.cpp": {
   "category": "game",
   "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Destroy_range@V?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@std@@@std@@YAXPAV?$cSndRef@VcITSAudioEventModifier@@@@QAV1@AAV?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@0@@Z": "a02226cc",
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CB_KI@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KI@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CB_KI@std@@PAX@std@@@1@@Z": "a0225b4f",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CB_KI@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KI@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CB_KI@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CB_KI@std@@PAX@1@@Z": "a0225b6f",
    "??$_Resize@U_Value_init_tag@std@@@?$vector@V?$cSndRef@VcITSAudioEventModifier@@@@V?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a0225c12",
+   "??$_Resize_reallocate@U_Value_init_tag@std@@@?$vector@V?$cSndRef@VcITSAudioEventModifier@@@@V?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a0225c6d",
    "??$_Uninitialized_value_construct_n@V?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@std@@@std@@YAPAV?$cSndRef@VcITSAudioEventModifier@@@@PAV1@IAAV?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@0@@Z": "a0225dc9",
-   "??_G?$cSndRef@VcITSAudioEventModifier@@@@QAEPAXI@Z": "a021450d"
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??1cTSAudioEventModManager@@UAE@XZ": "a0225f6d",
+   "??_G?$cSndRef@VcITSAudioEventModifier@@@@QAEPAXI@Z": "a021450d",
+   "??_GcTSAudioEventModManager@@UAEPAXI@Z": "a0226010",
+   "?DoMessage@cTSAudioEventModManager@@UAE_NPAVcIGZMessage2@@@Z": "a022602f",
+   "?RegisterEventModifier@cTSAudioEventModManager@@UAE_NIAAVcITSAudioEventModifier@@@Z": "a02268d3",
+   "?Release@cTSAudioEventModManager@@UAEIXZ": "a022691d",
+   "?Shutdown@cTSAudioEventModManager@@UAE_NXZ": "a0226940",
+   "?UnregisterEventModifier@cTSAudioEventModManager@@UAE_NI@Z": "a0226974",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$vector@V?$cSndRef@VcITSAudioEventModifier@@@@V?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@std@@@std@@ABEII@Z": "a014396a",
+   "?_Change_array@?$vector@V?$cSndRef@VcITSAudioEventModifier@@@@V?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@std@@@std@@AAEXQAV?$cSndRef@VcITSAudioEventModifier@@@@II@Z": "a0225811",
+   "?_RemoveAllEventModifiers@cTSAudioEventModManager@@QAEXXZ": "a02272e3",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy@?$vector@V?$cSndRef@VcITSAudioEventModifier@@@@V?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@std@@@std@@AAEXXZ": "a022586c",
+   "?_Xlength@?$vector@V?$cSndRef@VcITSAudioEventModifier@@@@V?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@std@@@std@@CAXXZ": "a01443b0",
+   "?allocate@?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@std@@QAEPAV?$cSndRef@VcITSAudioEventModifier@@@@I@Z": "a01443c6",
+   "?clear@?$vector@V?$cSndRef@VcITSAudioEventModifier@@@@V?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@std@@@std@@QAEXXZ": "a0225aac",
+   "?deallocate@?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@std@@QAEXQAV?$cSndRef@VcITSAudioEventModifier@@@@I@Z": "a01444cd"
   },
   "locals": {
+   "__ehhandler$??$_Resize_reallocate@U_Value_init_tag@std@@@?$vector@V?$cSndRef@VcITSAudioEventModifier@@@@V?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a0d21154",
+   "__ehhandler$??1cTSAudioEventModManager@@UAE@XZ": "a0d18e90",
    "__ehhandler$??_G?$cSndRef@VcITSAudioEventModifier@@@@QAEPAXI@Z": "a0d18e90"
   },
   "profile": "cpp_size"
