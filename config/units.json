@@ -15204,6 +15204,31 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcHoodLearn.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@@std@@YAXPAV?$cRefHolder@VcITSTutorialEpisode@@@@QAV1@AAV?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@0@@Z": "a02226cc",
+   "??_G?$cRefHolder@VcITSTutorialEpisode@@@@QAEPAXI@Z": "a021450d",
+   "??_GcTSWinProcNeighborhoodLearn@@UAEPAXI@Z": "a07d075a",
+   "?DoWinProcMessage@cTSWinProcNeighborhoodLearn@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07d077c",
+   "?GetAndConfigureDefaultListBox@cTSWinProcNeighborhoodLearn@@UAE_NIIPAPAX@Z": "a07d0804",
+   "?Initialize@cTSWinProcNeighborhoodLearn@@UAE_NPAPAVcIGZWin@@@Z": "a07d0959",
+   "?QueryInterface@cTSWinProcNeighborhoodLearn@@UAE_NIPAPAX@Z": "a07d0c36",
+   "?RecalcLayout@cTSWinProcNeighborhoodLearn@@UAEXXZ": "a07d0c7b",
+   "?Show@cTSWinProcNeighborhoodLearn@@UAEHXZ": "a07d0d45",
+   "?clear@?$vector@V?$cRefHolder@VcITSTutorialEpisode@@@@V?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@@std@@QAEXXZ": "a0225aac",
+   "?onBtnClickedID@cTSWinProcNeighborhoodLearn@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d118b",
+   "?onDetach@cTSWinProcNeighborhoodLearn@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d1419"
+  },
+  "locals": {
+   "__ehhandler$??_G?$cRefHolder@VcITSTutorialEpisode@@@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?GetAndConfigureDefaultListBox@cTSWinProcNeighborhoodLearn@@UAE_NIIPAPAX@Z": "a0d1fe37",
+   "__ehhandler$?Initialize@cTSWinProcNeighborhoodLearn@@UAE_NPAPAVcIGZWin@@@Z": "a0d2077d",
+   "__ehhandler$?RecalcLayout@cTSWinProcNeighborhoodLearn@@UAEXXZ": "a0d1bd7d",
+   "__ehhandler$?Show@cTSWinProcNeighborhoodLearn@@UAEHXZ": "a0d1bd7d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcHoodPreview.cpp": {
   "category": "game",
   "functions": {
