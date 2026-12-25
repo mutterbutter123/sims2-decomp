@@ -9205,8 +9205,10 @@
    "?QueryInterface@cTSTreeConstants@@UAE_NIPAPAX@Z": "a044c910",
    "?Read@cTSTreeConstants@@UAE_NAAVcIGZIStream@@@Z": "a044caa0",
    "?Release@cTSTreeConstants@@UAEIXZ": "a044cc80",
+   "?Save@cTSTreeConstants@@UAEHPAVcITSObjectFileRefs@@F@Z": "a044cd40",
    "?Save@cTSTreeConstants@@UAEHXZ": "a044cf80",
    "?SetName@cTSTreeConstants@@UAEXABVcIGZString@@@Z": "a044cfd0",
+   "?SwapUIOrder@cTSTreeConstants@@UAEXJJ@Z": "a044d010",
    "?Write@cTSTreeConstants@@UAE_NAAVcIGZOStream@@@Z": "a044d0d0",
    "?clear@?$vector@V?$cObjectRef@VcIGZUnknown@@@@V?$allocator@V?$cObjectRef@VcIGZUnknown@@@@@std@@@std@@QAEXXZ": "a0176f00",
    "?clear@?$vector@V?$tProductPtr@VcTSTreeConstant@@@@V?$allocator@V?$tProductPtr@VcTSTreeConstant@@@@@std@@@std@@QAEXXZ": "a0176f00"
@@ -9218,6 +9220,7 @@
    "__ehhandler$?GetUIMap@cTSTreeConstants@@UAEAAV?$vector@V?$cObjectRef@VcIGZUnknown@@@@V?$allocator@V?$cObjectRef@VcIGZUnknown@@@@@std@@@std@@XZ": "a0d1f0ad",
    "__ehhandler$?Load@cTSTreeConstants@@UAEHPAVcITSObjectFileRefs@@F@Z": "a0d3b7f5",
    "__ehhandler$?Read@cTSTreeConstants@@UAE_NAAVcIGZIStream@@@Z": "a0d3b82c",
+   "__ehhandler$?Save@cTSTreeConstants@@UAEHPAVcITSObjectFileRefs@@F@Z": "a0d18c5d",
    "__ehhandler$?Write@cTSTreeConstants@@UAE_NAAVcIGZOStream@@@Z": "a0d19104",
    "__ehhandler$?clear@?$vector@V?$cObjectRef@VcIGZUnknown@@@@V?$allocator@V?$cObjectRef@VcIGZUnknown@@@@@std@@@std@@QAEXXZ": "a0d18e90",
    "__ehhandler$?clear@?$vector@V?$tProductPtr@VcTSTreeConstant@@@@V?$allocator@V?$tProductPtr@VcTSTreeConstant@@@@@std@@@std@@QAEXXZ": "a0d18e90"
