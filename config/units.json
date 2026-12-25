@@ -16903,6 +16903,7 @@
    "?OnOk@cTSWinProcSetMajorDialog@@UAE_NXZ": "a06de340",
    "?QueryInterface@cTSWinProcSetMajorDialog@@UAE_NIPAPAX@Z": "a06de896",
    "?Show@cTSWinProcSetMajorDialog@@UAE_NXZ": "a06de250",
+   "?onBtnClickedID@cTSWinProcSetMajorDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06df183",
    "?onDetach@cTSWinProcSetMajorDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06df1cd"
   },
   "locals": {

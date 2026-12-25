@@ -466,16 +466,15 @@ bool cTSWinProcSetMajorDialog::onTick(cIGZWin* window) {
         float value = mSlide.mValue;
         mLastTime = now;
         mPanel->Move((int)value, mPanel->GetTop());
-        cIGZWin* parent = mPanel->GetParentWindow();
-        uint32 width = mPanel->GetBounds().mRight + parent->GetLeft();
+        cIGZWin* panel = mPanel;
+        uint32 width = panel->GetParentWindow()->GetLeft() + panel->GetBounds().mRight;
         if (width < mMinWidth) width = mMinWidth;
         if (width != mWindow->GetWidth()) mWindow->SetWidth(width);
-        if (mSlide.mValue == mSlide.mTarget) mbSliding = false;
+        mbSliding = mSlide.mValue != mSlide.mTarget;
     }
     return true;
 }
 
-// Not matching yet
 bool cTSWinProcSetMajorDialog::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
     if (window) {
         uint32 id = message.mData2;
@@ -484,11 +483,9 @@ bool cTSWinProcSetMajorDialog::onBtnClickedID(cIGZWin* window, const cGZMessage&
         } else {
             switch (id) {
             case 0xd000:
-                OnOk();
-                break;
+                return OnOk();
             case 0x10000:
-                OnCancel();
-                break;
+                return OnCancel();
             }
         }
     }
