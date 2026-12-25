@@ -10614,6 +10614,25 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSRenderTargetTextureManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSRenderTargetTextureManager@@QAE@XZ": "a0cbec40",
+   "??1?$vector@UcPageInfo@@V?$allocator@UcPageInfo@@@std@@@std@@QAE@XZ": "a0cbed50",
+   "??1cTSRenderTargetTextureManager@@UAE@XZ": "a0cbee00",
+   "?DoMessage@cTSRenderTargetTextureManager@@UAE_NPAVcIGZMessage2@@@Z": "a0cbf300",
+   "?Init@cTSRenderTargetTextureManager@@UAE_NXZ": "a0cbf3f0",
+   "?QueryInterface@cTSRenderTargetTextureManager@@UAE_NIPAPAX@Z": "a0cbf420",
+   "?RectTexels@cTSRenderTargetTextureManager@@UAE_NUcTSRenderTargetRectID@@PAVcRZRect@@@Z": "a0cbf480",
+   "?RectTextureHandle@cTSRenderTargetTextureManager@@UAEIUcTSRenderTargetRectID@@@Z": "a0cbf5c0",
+   "?ReleaseRect@cTSRenderTargetTextureManager@@UAE_NUcTSRenderTargetRectID@@@Z": "a0cbf670",
+   "?Shutdown@cTSRenderTargetTextureManager@@UAE_NXZ": "a0cbf6d0"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSRenderTargetTextureManager@@UAE_NPAVcIGZMessage2@@@Z": "a0d1ff9d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSResourceFactoryTreeTable.cpp": {
   "category": "game",
   "functions": {
