@@ -15659,6 +15659,25 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinSimView.cpp": {
+  "category": "game",
+  "functions": {
+   "?AsITSWinSceneDBShape@cTSWinSimView@@UAEPAVcITSWinSceneDBShape@@XZ": "a05c2503",
+   "?IncrementUpAxisRotation@cTSWinSimView@@UAEXM@Z": "a0627a07",
+   "?Init@cTSWinSimView@@UAE_NXZ": "a0627a26",
+   "?QueryInterface@cTSWinSimView@@UAE_NIPAPAX@Z": "a0627d2b",
+   "?SetCameraTranslationFactor@cTSWinSimView@@UAE_NM@Z": "a0627dcc",
+   "?SetCameraZoom@cTSWinSimView@@UAE_NMM_N@Z": "a0627ddc",
+   "?SetPerson@cTSWinSimView@@UAEXPAVcIGZUnknown@@II@Z": "a062866b",
+   "?Shutdown@cTSWinSimView@@UAE_NXZ": "a062877e",
+   "?UpdateCursor@cTSWinSimView@@UAEXXZ": "a06287a3",
+   "?UpdateSkeleton@cTSWinSimView@@UAEXXZ": "a0627958"
+  },
+  "locals": {
+   "__ehhandler$?SetPerson@cTSWinSimView@@UAEXPAVcIGZUnknown@@II@Z": "a0d1e5dd"
+  },
+  "profile": "cpp_size"
+ },
  "third_party/lua-5.0/src/lapi.c": {
   "category": "library",
   "functions": {
