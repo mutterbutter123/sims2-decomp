@@ -17550,6 +17550,20 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcPaintingDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcCustomPaintingDialog@@UAEPAXI@Z": "a06f86a6",
+   "?DoWinProcMessage@cTSWinProcCustomPaintingDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f886d",
+   "?GetUIScriptID@cTSWinProcCustomPaintingDialog@@UAEIXZ": "a06f8915",
+   "?OnOk@cTSWinProcCustomPaintingDialog@@UAE_NXZ": "a06f8ef4",
+   "?QueryInterface@cTSWinProcCustomPaintingDialog@@UAE_NIPAPAX@Z": "a06f8f74",
+   "?onAttach@cTSWinProcCustomPaintingDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f929c",
+   "?onCommand@cTSWinProcCustomPaintingDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f9385"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcPanelChemistry.cpp": {
   "category": "game",
   "functions": {
