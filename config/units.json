@@ -15556,6 +15556,24 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcCollarGrid.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcCollarGrid@@UAEPAXI@Z": "a07c57ec",
+   "?Init@cTSWinProcCollarGrid@@UAE_NPAX0@Z": "a077c3c5",
+   "?MakeCollarThumbnail@cTSWinProcCollarGrid@@UAEPAVcTSWinProcCollarThumbnail@@XZ": "a07c582d",
+   "?QueryInterface@cTSWinProcCollarGrid@@UAE_NIPAPAX@Z": "a07c598d",
+   "?SetThumbnailItem@cTSWinProcCollarGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a07c5b3d",
+   "?Shutdown@cTSWinProcCollarGrid@@UAE_NPAX0@Z": "a077c3da",
+   "?_Xrange@?$vector@V?$cRZAutoRefCount@VcITSMeshOverlayEntry@nTSCASCore@@@@V?$allocator@V?$cRZAutoRefCount@VcITSMeshOverlayEntry@nTSCASCore@@@@@std@@@std@@CAXXZ": "a01ef450",
+   "?at@?$vector@V?$cRZAutoRefCount@VcITSMeshOverlayEntry@nTSCASCore@@@@V?$allocator@V?$cRZAutoRefCount@VcITSMeshOverlayEntry@nTSCASCore@@@@@std@@@std@@QAEAAV?$cRZAutoRefCount@VcITSMeshOverlayEntry@nTSCASCore@@@@I@Z": "a060d971"
+  },
+  "locals": {
+   "__ehhandler$?MakeCollarThumbnail@cTSWinProcCollarGrid@@UAEPAVcTSWinProcCollarThumbnail@@XZ": "a0d6a4ab",
+   "__ehhandler$?SetThumbnailItem@cTSWinProcCollarGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2005d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcCollarThumbnail.cpp": {
   "category": "game",
   "functions": {
