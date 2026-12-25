@@ -454,6 +454,21 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZDBPFIndexCompressed.cpp": {
+  "category": "game",
+  "functions": {
+   "?FindRecord@cGZDBPFIndexCompressed@@UAEPAUcGZDBRecordInfo@@ABUcGZPersistResourceKey@@_N1@Z": "a09ab1a0",
+   "?GetFarthestFileExtent@cGZDBPFIndexCompressed@@UAEIXZ": "a09abbc0",
+   "?GetMemoryFootprint@cGZDBPFIndexCompressed@@UAEIXZ": "a09ac6f0",
+   "?GetTotalCompressedBytes@cGZDBPFIndexCompressed@@UAEIXZ": "a09acbc0",
+   "?GetTotalDecompressedBytes@cGZDBPFIndexCompressed@@UAEIXZ": "a09acc50",
+   "?SetDecompressedSize@cGZDBPFIndexCompressed@@UAEXABUcGZPersistResourceKey@@I@Z": "a09afd00",
+   "?Validate@cGZDBPFIndexCompressed@@UAE_NII@Z": "a09b0b60",
+   "?ValidateFreeSpace@cGZDBPFIndexCompressed@@UAE_NII@Z": "a09b0a40"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDBPFIndexModifiable.cpp": {
   "category": "game",
   "functions": {
