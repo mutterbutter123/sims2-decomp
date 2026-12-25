@@ -13565,6 +13565,41 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolUndoableStairs.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Destroy_range@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAXPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@QAV1@AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a02226cc",
+   "??$_Emplace_reallocate@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@QAV2@$$QAV2@@Z": "a02226e7",
+   "??$_Uninitialized_copy@PAV?$cRefHolder@VcTSUserToolUndoableObject@@@@PAV1@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@PAV1@00AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a02228b4",
+   "??$_Uninitialized_move@PAV?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@QAV1@0PAV1@AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a02228b4",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??_G?$cRefHolder@VcTSUserToolUndoableObject@@@@QAEPAXI@Z": "a021450d",
+   "??_GcTSUserToolUndoableModularStairs@@UAEPAXI@Z": "a06bd4fe",
+   "?AddObject@cTSUserToolUndoableModularStairs@@UAE_NIABUcTSLocation@@ABUtDirection@@MJ_N2F@Z": "a06bd51d",
+   "?CommitSelf@cTSUserToolUndoableModularStairs@@UAEJXZ": "a06bd6a4",
+   "?LinkedObject@cTSUserToolUndoableModularStairs@@UAEPAVcITSObject@@I@Z": "a06bd971",
+   "?ResetSelf@cTSUserToolUndoableModularStairs@@UAEJXZ": "a06bdbb4",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@ABEII@Z": "a014396a",
+   "?_Change_array@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEXQAV?$cRefHolder@VcTSUserToolUndoableObject@@@@II@Z": "a0225811",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Xlength@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@CAXXZ": "a01443b0",
+   "?allocate@?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@QAEPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@I@Z": "a01443c6",
+   "?clear@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@QAEXXZ": "a0225aac",
+   "?deallocate@?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@QAEXQAV?$cRefHolder@VcTSUserToolUndoableObject@@@@I@Z": "a01444cd"
+  },
+  "locals": {
+   "__ehhandler$??$_Emplace_reallocate@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@QAV2@$$QAV2@@Z": "a0d20cc2",
+   "__ehhandler$??$_Uninitialized_copy@PAV?$cRefHolder@VcTSUserToolUndoableObject@@@@PAV1@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@PAV1@00AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a0d20cf6",
+   "__ehhandler$??$_Uninitialized_move@PAV?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@QAV1@0PAV1@AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a0d20cf6",
+   "__ehhandler$??_G?$cRefHolder@VcTSUserToolUndoableObject@@@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?AddObject@cTSUserToolUndoableModularStairs@@UAE_NIABUcTSLocation@@ABUtDirection@@MJ_N2F@Z": "a0d58f47"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolUndoableWallpaper.cpp": {
   "category": "game",
   "functions": {
