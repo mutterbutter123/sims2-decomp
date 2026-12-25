@@ -15925,6 +15925,23 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcTutorialDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcTutorialDialog@@UAEPAXI@Z": "a07ca17b",
+   "?Initialize@cTSWinProcTutorialDialog@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a07ca19a",
+   "?QueryInterface@cTSWinProcTutorialDialog@@UAE_NIPAPAX@Z": "a07ca25c",
+   "?onAttach@cTSWinProcTutorialDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07ca8d4",
+   "?onBtnClickedID@cTSWinProcTutorialDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07ca9ce",
+   "?onCommand@cTSWinProcTutorialDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07caa01",
+   "?onDetach@cTSWinProcTutorialDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07caa46"
+  },
+  "locals": {
+   "__ehhandler$?Initialize@cTSWinProcTutorialDialog@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a0d2077d",
+   "__ehhandler$?onAttach@cTSWinProcTutorialDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d6a924"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcUCP.cpp": {
   "category": "game",
   "functions": {
