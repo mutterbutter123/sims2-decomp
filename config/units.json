@@ -4232,6 +4232,43 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cHitMp3DecoderDataSource.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcHitMp3Decoder@@QAEPAXI@Z": "a0b381cd",
+   "??_GcHitMp3DecoderDataSource@@UAEPAXI@Z": "a0b38200",
+   "?ClearDataIsValidSet@cHitMp3DecoderDataSource@@UAEXXZ": "a0b38de2",
+   "?Close@cHitMp3DecoderDataSource@@UAE_NXZ": "a0b38225",
+   "?DataIsValid@cHitMp3DecoderDataSource@@UAE_NXZ": "a0b382f1",
+   "?GetPath@cHitMp3DecoderDataSource@@UAE_NAAVcIGZString@@@Z": "a0b386e2",
+   "?GetPosition@cHitMp3DecoderDataSource@@UAEIXZ": "a0b386fe",
+   "?GetSize@cHitMp3DecoderDataSource@@UAEIXZ": "a0b38623",
+   "?GetWaveFormat@cHitMp3DecoderDataSource@@UAEPAUcGZWaveFormat@@XZ": "a0b3870c",
+   "?IsOpen@cHitMp3DecoderDataSource@@UAE_NXZ": "a0b38713",
+   "?QueryInterface@cHitMp3DecoderDataSource@@UAE_NIPAPAX@Z": "a0b389f4",
+   "?ReadInput@cHitMp3DecoderDataSource@@UAE_NPAXI@Z": "a0b38a1a",
+   "?Release@cHitMp3DecoderDataSource@@UAEIXZ": "a0b38db1",
+   "?Rewind@cHitMp3DecoderDataSource@@UAE_NXZ": "a0b38ca3",
+   "?SetDataIsValid@cHitMp3DecoderDataSource@@UAE_N_N@Z": "a0b38dea",
+   "?SetPath@cHitMp3DecoderDataSource@@UAE_NPBD@Z": "a0b38e03",
+   "?SetPosition@cHitMp3DecoderDataSource@@UAE_NI@Z": "a0b38e1a",
+   "?SetRecord@cHitMp3DecoderDataSource@@UAEXPAVcIGZPersistDBSerialRecord@@@Z": "a0b38e33"
+  },
+  "locals": {
+   "?__global_delete@@YAXPAXI@Z": "a0140fe0"
+  },
+  "profile": "cpp_size_noeh_fp"
+ },
+ "src/GZ/cHitMp3DecoderDataSource_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?Open@cHitMp3DecoderDataSource@@UAE_NXZ": "a0b3871a"
+  },
+  "locals": {
+   "__ehhandler$?Open@cHitMp3DecoderDataSource@@UAE_NXZ": "a0d79ba7"
+  },
+  "profile": "cpp_size"
+ },
  "src/GZ/cHitTrackPlayer.cpp": {
   "category": "game",
   "functions": {
