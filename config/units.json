@@ -11795,6 +11795,28 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSimChooserThumb.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcSimChooserThumbnail@@UAEPAXI@Z": "a062f7d3",
+   "?DoMessage@cTSWinProcSimChooserThumbnail@@UAE_NPAVcIGZMessage2@@@Z": "a062f84e",
+   "?DoWinProcMessage@cTSWinProcSimChooserThumbnail@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a062f987",
+   "?Init@cTSWinProcSimChooserThumbnail@@UAE_NPAX0@Z": "a0631a41",
+   "?QueryInterface@cTSWinProcSimChooserThumbnail@@UAE_NIPAPAX@Z": "a062fcb5",
+   "?SetPerson@cTSWinProcSimChooserThumbnail@@UAEXPAVcITSPerson@@@Z": "a062fffc",
+   "?SetSelected@cTSWinProcSimChooserThumbnail@@UAEX_N@Z": "a063009e",
+   "?Shutdown@cTSWinProcSimChooserThumbnail@@UAE_NPAX0@Z": "a0631e01",
+   "?onBtnClicked@cTSWinProcSimChooserThumbnail@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0631c47",
+   "?onBtnRightClicked@cTSWinProcSimChooserThumbnail@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0631cf4",
+   "?onCommand@cTSWinProcSimChooserThumbnail@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0631d6e",
+   "?onTick@cTSWinProcSimChooserThumbnail@@UAE_NPAVcIGZWin@@@Z": "a0631e6f"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSWinProcSimChooserThumbnail@@UAE_NPAVcIGZMessage2@@@Z": "a0d21a36",
+   "__ehhandler$?Init@cTSWinProcSimChooserThumbnail@@UAE_NPAX0@Z": "a0d4f3c3"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSimlessLotValueUI.cpp": {
   "category": "game",
   "functions": {
