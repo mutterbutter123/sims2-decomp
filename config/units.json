@@ -12977,6 +12977,31 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcReagentGrid.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@std@@@std@@YAXPAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@0@QAU10@AAV?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@0@@Z": "a063de7a",
+   "??1?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@QAE@XZ": "a06069a8",
+   "??1cTSWinProcReagentGrid@@UAE@XZ": "a071b9a7",
+   "??4?$vector@V?$cRZAutoRefCount@VcITSReagent@@@@V?$allocator@V?$cRZAutoRefCount@VcITSReagent@@@@@std@@@std@@QAEAAV01@ABV01@@Z": "a071bd6f",
+   "??_GcTSWinProcReagentGrid@@UAEPAXI@Z": "a071bd92",
+   "?Clear@cTSWinProcReagentGrid@@UAEXXZ": "a071c13f",
+   "?CreateThumbnail@cTSWinProcReagentGrid@@UAEPAVcTSWinProcReagentThumbnail@@XZ": "a071be0c",
+   "?GetThumbnailScriptID@cTSWinProcReagentGrid@@UAEIXZ": "a071bede",
+   "?QueryInterface@cTSWinProcReagentGrid@@UAE_NIPAPAX@Z": "a071c053",
+   "?SetItemLimit@cTSWinProcReagentGrid@@UAEXI@Z": "a071c6c9",
+   "?SetReagents@cTSWinProcReagentGrid@@UAEXABV?$vector@V?$cRZAutoRefCount@VcITSReagent@@@@V?$allocator@V?$cRZAutoRefCount@VcITSReagent@@@@@std@@@std@@@Z": "a071c622",
+   "?Shutdown@cTSWinProcReagentGrid@@UAE_NPAX0@Z": "a071d1b6",
+   "?clear@?$_Tree@V?$_Tmap_traits@IPAVcITSWinProcReagentThumbnail@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVcITSWinProcReagentThumbnail@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a05eaff9",
+   "?clear@?$vector@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@V?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@2@@std@@QAEXXZ": "a06cf329"
+  },
+  "locals": {
+   "__ehhandler$??1?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@QAE@XZ": "a0d18b50",
+   "__ehhandler$??1cTSWinProcReagentGrid@@UAE@XZ": "a0d18e90",
+   "__ehhandler$?CreateThumbnail@cTSWinProcReagentGrid@@UAEPAVcTSWinProcReagentThumbnail@@XZ": "a0d4f2b1"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcRequiredText.cpp": {
   "category": "game",
   "functions": {
