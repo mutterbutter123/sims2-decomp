@@ -7055,6 +7055,27 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSMotives.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSMotives@@UAEPAXI@Z": "a04366a0",
+   "?GetMotive@cTSMotives@@UAEMJ@Z": "a0436830",
+   "?GetMotiveRef@cTSMotives@@UAEPAMJ@Z": "a0436890",
+   "?GetOldMotive@cTSMotives@@UAEMJ@Z": "a04368b0",
+   "?GetOldMotiveRef@cTSMotives@@UAEPAMJ@Z": "a04368e0",
+   "?Init@cTSMotives@@UAEXXZ": "a0436900",
+   "?IsMotiveUsed@cTSMotives@@UAE_NJ@Z": "a0436c20",
+   "?QueryInterface@cTSMotives@@UAE_NIPAPAX@Z": "a0436ca0",
+   "?Release@cTSMotives@@UAEIXZ": "a0436cd0",
+   "?SetMotive@cTSMotives@@UAEXJM@Z": "a0436d30",
+   "?SetOldMotive@cTSMotives@@UAEXJM@Z": "a0436d60",
+   "?UpdateMetaMood@cTSMotives@@UAEXXZ": "a0437380"
+  },
+  "locals": {
+   "__ehhandler$??_GcTSMotives@@UAEPAXI@Z": "a0d1e040"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSNHoodDataContext.cpp": {
   "category": "game",
   "copies": {
