@@ -15108,6 +15108,21 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcCustomDraftDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcCustomDraftDialog@@UAEPAXI@Z": "a06f9552",
+   "?DoWinProcMessage@cTSWinProcCustomDraftDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f959c",
+   "?GetUIScriptID@cTSWinProcCustomDraftDialog@@UAEIXZ": "a06f9602",
+   "?OnOk@cTSWinProcCustomDraftDialog@@UAE_NXZ": "a06f98ea",
+   "?QueryInterface@cTSWinProcCustomDraftDialog@@UAE_NIPAPAX@Z": "a06f9948",
+   "?onAttach@cTSWinProcCustomDraftDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f9bcb",
+   "?onCommand@cTSWinProcCustomDraftDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f9cb4",
+   "?onDetach@cTSWinProcCustomDraftDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f93a6"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcDatingScoreMeter.cpp": {
   "category": "game",
   "functions": {
