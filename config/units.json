@@ -14728,6 +14728,20 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUIThumbnailFactoryFamily.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUIThumbnailFactoryFamily@@UAEPAXI@Z": "a072f487",
+   "?Animate@cTSUIThumbnailFactoryFamily@@UAE_NXZ": "a072f95b",
+   "?DoMessage@cTSUIThumbnailFactoryFamily@@UAE_NPAVcIGZMessage2@@@Z": "a072fcff",
+   "?Init@cTSUIThumbnailFactoryFamily@@UAE_NXZ": "a0730bf8",
+   "?Shutdown@cTSUIThumbnailFactoryFamily@@UAE_NXZ": "a0731e2d"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSUIThumbnailFactoryFamily@@UAE_NPAVcIGZMessage2@@@Z": "a0d613c4"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUIThumbnailFactoryScene.cpp": {
   "category": "game",
   "functions": {
