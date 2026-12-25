@@ -11564,6 +11564,33 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcPanelRelationships.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@VcNeighborRef@@@std@@@std@@YAXPAVcNeighborRef@@QAV1@AAV?$allocator@VcNeighborRef@@@0@@Z": "a02226cc",
+   "??_GcNeighborRef@@QAEPAXI@Z": "a021450d",
+   "??_GcTSWinProcPanelRelationships@@UAEPAXI@Z": "a065eaaa",
+   "?CreateThumbnail@cTSWinProcPanelRelationships@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a065eb10",
+   "?DoWinProcMessage0@cTSWinProcPanelRelationships@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a065ec21",
+   "?DoWinProcMessage@cTSWinProcPanelRelationships@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06613d6",
+   "?HideThumbnail@cTSWinProcPanelRelationships@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a065f3a4",
+   "?Init@cTSWinProcPanelRelationships@@UAE_NPAX0@Z": "a0660eb4",
+   "?QueryInterface@cTSWinProcPanelRelationships@@UAE_NIPAPAX@Z": "a065fb34",
+   "?RefreshPanel@cTSWinProcPanelRelationships@@UAEXXZ": "a065fc44",
+   "?SetThumbnailItem@cTSWinProcPanelRelationships@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a06600a3",
+   "?Shutdown@cTSWinProcPanelRelationships@@UAE_NPAX0@Z": "a0661649",
+   "?clear@?$vector@VcNeighborRef@@V?$allocator@VcNeighborRef@@@std@@@std@@QAEXXZ": "a0225aac",
+   "?onCommand@cTSWinProcPanelRelationships@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0661459",
+   "?onResize@cTSWinProcPanelRelationships@@UAEXXZ": "a0661797"
+  },
+  "locals": {
+   "__ehhandler$??_GcNeighborRef@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?CreateThumbnail@cTSWinProcPanelRelationships@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d5586a",
+   "__ehhandler$?HideThumbnail@cTSWinProcPanelRelationships@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d1ff9d",
+   "__ehhandler$?SetThumbnailItem@cTSWinProcPanelRelationships@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcPanelRewards.cpp": {
   "category": "game",
   "functions": {
