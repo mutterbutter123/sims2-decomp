@@ -15785,9 +15785,33 @@
  "src/TSUI/cTSWinProcInventory.cpp": {
   "category": "game",
   "functions": {
-   "?Clear@cTSWinProcInventory@@UAEXXZ": "a0668d96"
+   "??_GcTSWinProcInventory@@UAEPAXI@Z": "a066834e",
+   "?CleanupObjectList@cTSWinProcInventory@@UAEXXZ": "a066a3d7",
+   "?Clear@cTSWinProcInventory@@UAEXXZ": "a0668d96",
+   "?CommitChanges@cTSWinProcInventory@@UAEXXZ": "a066908f",
+   "?CreateThumbnail@cTSWinProcInventory@@UAEPAVcTSWinProcInventoryPanelThumbnail@@XZ": "a066955f",
+   "?GetItemCount@cTSWinProcInventory@@UAEHXZ": "a0669e64",
+   "?GetSelectedObject@cTSWinProcInventory@@UAEPAVcITSObject@@XZ": "a06695c3",
+   "?GetSelection@cTSWinProcInventory@@UAEFXZ": "a0669646",
+   "?GetSourceCount@cTSWinProcInventory@@UAEIXZ": "a066ff36",
+   "?HideThumbnail@cTSWinProcInventory@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a066a30e",
+   "?IsEmpty@cTSWinProcInventory@@UAE_NXZ": "a066a36c",
+   "?QueryInterface@cTSWinProcInventory@@UAE_NIPAPAX@Z": "a066b63d",
+   "?SetOpen@cTSWinProcInventory@@UAEX_NF@Z": "a066d723",
+   "?SetSelection@cTSWinProcInventory@@UAEXF@Z": "a066d714",
+   "?SetTrashMode@cTSWinProcInventory@@UAEX_N@Z": "a066d090",
+   "?UpdateTrashcanButton@cTSWinProcInventory@@UAEXXZ": "a066e941",
+   "?onDetach@cTSWinProcInventory@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066fdae",
+   "?onThumbnailClicked@cTSWinProcInventory@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066f513"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?CleanupObjectList@cTSWinProcInventory@@UAEXXZ": "a0d56474",
+   "__ehhandler$?CreateThumbnail@cTSWinProcInventory@@UAEPAVcTSWinProcInventoryPanelThumbnail@@XZ": "a0d50747",
+   "__ehhandler$?GetSelectedObject@cTSWinProcInventory@@UAEPAVcITSObject@@XZ": "a0d1fe37",
+   "__ehhandler$?HideThumbnail@cTSWinProcInventory@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d1ff9d",
+   "__ehhandler$?UpdateTrashcanButton@cTSWinProcInventory@@UAEXXZ": "a0d1fdfd",
+   "__ehhandler$?onThumbnailClicked@cTSWinProcInventory@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4a699"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcInventoryGrid.cpp": {
