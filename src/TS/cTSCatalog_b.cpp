@@ -1159,7 +1159,7 @@ bool cTSCatalog::DeleteTerrainPaintProduct(cITSProductTerrainPaint* product) {
 extern const char gEmptyName[];  // guess
 
 static bool PatternLess(cITSProductPattern* a, cITSProductPattern* b) {  // guess
-    return strcmp(a->GetSortName(), b->GetSortName()) < 0;
+    return _stricmp(a->GetSortName(), b->GetSortName()) < 0;
 }
 
 void cTSCatalog::AddPatternProduct(tProductPatternType type, cITSProductPattern* pattern) {
@@ -1182,11 +1182,11 @@ bool cTSCatalog::DeletePatternProduct(cITSProductPattern* pattern) {
     tProductPatternType type = pattern->GetType();
     tPatternMap::iterator it = mPatternMaps[type == 1 ? 1 : 0].find(pattern->GetName());
     if (it != mPatternMaps[type == 1 ? 1 : 0].end()) {
-        for (tPatterns::iterator entry = mPatterns[type == 1 ? 1 : 0].begin();
-             entry != mPatterns[type == 1 ? 1 : 0].end(); ++entry) {
+        tPatterns& list = mPatterns[type == 1 ? 1 : 0];
+        for (tPatterns::iterator entry = list.begin(); entry != list.end(); ++entry) {
             if (*entry == pattern) {
                 mPatternMaps[type == 1 ? 1 : 0].erase(it);
-                mPatterns[type == 1 ? 1 : 0].erase(entry);
+                list.erase(entry);
                 return true;
             }
         }
@@ -1214,12 +1214,11 @@ int cTSCatalog::Unknown65() {
 bool cTSCatalog::Unknown69(cITSProductFence* product) {
     tFenceMap::iterator it = mUnknown16C.find(product->GetID());
     if (it != mUnknown16C.end()) {
-        tFences::iterator end = mUnknownC4.end();
-        tFences& fences = mUnknownC4;
-        for (tFences::iterator entry = fences.begin(); entry != end; ++entry) {
+        tFences& list = mUnknownC4;
+        for (tFences::iterator entry = list.begin(); entry != list.end(); ++entry) {
             if (*entry == product) {
                 mUnknown16C.erase(it);
-                fences.erase(entry);
+                list.erase(entry);
                 return true;
             }
         }
@@ -1242,12 +1241,11 @@ cITSProductFence* cTSCatalog::Unknown73() {
 bool cTSCatalog::Unknown74(cITSProductFence* product) {
     tFenceMap::iterator it = mUnknown174.find(product->GetID());
     if (it != mUnknown174.end()) {
-        tFenceMap& map = mUnknown174;
-        tFences::iterator entry, end;
-        for (entry = mUnknownD0.begin(), end = mUnknownD0.end(); entry != end; ++entry) {
+        tFences& list = mUnknownD0;
+        for (tFences::iterator entry = list.begin(); entry != list.end(); ++entry) {
             if (*entry == product) {
-                map.erase(it);
-                mUnknownD0.erase(entry);
+                mUnknown174.erase(it);
+                list.erase(entry);
                 return true;
             }
         }
