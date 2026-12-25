@@ -7,9 +7,20 @@
 struct cVector3 {  // guess
     cVector3() {}
     cVector3(float a, float b, float c) : x(a), y(b), z(c) {}
+    cVector3 operator*(float scale) const { return cVector3(x * scale, y * scale, z * scale); }
+    float Length() const { return (float)sqrt((double)(x * x + y * y + z * z)); }
     float x, y, z;
 };
 struct cQuaternion {  // guess
+    __forceinline cQuaternion(const cVector3& axis, float angle) {
+        cVector3 unit = axis * (1.0f / axis.Length());
+        float half = angle * 0.5f;
+        cVector3 part = unit * (float)sin((double)half);
+        x = part.x;
+        y = part.y;
+        z = part.z;
+        w = (float)cos((double)half);
+    }
     float x, y, z, w;
 };
 struct cRZPoint { int x, y; };
@@ -279,15 +290,7 @@ bool cTSUserToolCurvedPool::KeyCommand(cIGZMessage2* message, bool handled) {
                 mRotation = (mRotation + 6) % 8;
             else
                 mRotation = (mRotation + 2) % 8;
-            float angle = RotationToAngle(mRotation);
-            float scale = 1.0f / (float)sqrt(kUpAxis.x * kUpAxis.x + kUpAxis.y * kUpAxis.y + kUpAxis.z * kUpAxis.z);
-            float half = angle * 0.5f;
-            float s = (float)sin(half);
-            cQuaternion rotation;
-            rotation.x = kUpAxis.x * scale * s;
-            rotation.y = kUpAxis.y * scale * s;
-            rotation.z = kUpAxis.z * scale * s;
-            rotation.w = (float)cos(half);
+            cQuaternion rotation(kUpAxis, RotationToAngle(mRotation));
             cVector3 position;
             LocationToPosition(&position, mLocation);
             mbValid = CanPlaceCurvedPool();
