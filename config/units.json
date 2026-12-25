@@ -550,6 +550,22 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZDBReadRecordPackedFile.cpp": {
+  "category": "game",
+  "functions": {
+   "??_EcGZDBReadRecordPackedFile@@W3AEPAXI@Z": "a09a76c6",
+   "?BytesInBuffer@cGZDBReadRecordPackedFile@@UAEIXZ": "a09a8050",
+   "?DoPostClose@cGZDBReadRecordPackedFile@@UAEXXZ": "a09a9ff0",
+   "?ReadBufferSpan@cGZDBReadRecordPackedFile@@UAE_NPAXI@Z": "a09ae500",
+   "?ReadFileSpan@cGZDBReadRecordPackedFile@@UAE_NPAXII@Z": "a09af120",
+   "?SeekRelative@cGZDBReadRecordPackedFile@@UAE_NJ@Z": "a09afb10",
+   "?SetFieldVoid@cGZDBReadRecordPackedFile@@UAE_NPBXI@Z": "a09afdf0"
+  },
+  "locals": {
+   "??_EcGZDBReadRecordPackedFile@@UAEPAXI@Z": "a09a78e0"
+  },
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDBSDFRecord.cpp": {
   "category": "game",
   "functions": {
