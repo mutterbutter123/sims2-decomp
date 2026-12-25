@@ -11446,6 +11446,24 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolFloorVisibility.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolFloorVisibility@@UAEPAXI@Z": "a0699ad9",
+   "?Activate@cTSUserToolFloorVisibility@@UAEXXZ": "a0699b33",
+   "?GetID@cTSUserToolFloorVisibility@@UAEIXZ": "a0699b7b",
+   "?Init@cTSUserToolFloorVisibility@@UAE_NPAVcIGZVariant@@@Z": "a0699b81",
+   "?OnClick@cTSUserToolFloorVisibility@@UAEXABUcTSLocation@@@Z": "a0699bc1",
+   "?OnDrag@cTSUserToolFloorVisibility@@UAEXABUcTSLocation@@@Z": "a0699c13",
+   "?OnHover@cTSUserToolFloorVisibility@@UAEXABUcTSLocation@@@Z": "a0699c1b",
+   "?OnRelease@cTSUserToolFloorVisibility@@UAEXABUcTSLocation@@@Z": "a0699c65",
+   "?StateChange@cTSUserToolFloorVisibility@@UAEXI@Z": "a0699ccc",
+   "?Tool12@cTSUserToolFloorVisibility@@UAEXXZ": "a0699d0d",
+   "?UpdateWorldState@cTSUserToolFloorVisibility@@UAEXXZ": "a0699cf5"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolModularStairs.cpp": {
   "category": "game",
   "functions": {
