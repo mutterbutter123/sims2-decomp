@@ -9529,6 +9529,22 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolTerrainPaint.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolTerrainPaint@@UAEPAXI@Z": "a0690032",
+   "?Activate@cTSUserToolTerrainPaint@@UAEXXZ": "a06901f4",
+   "?CallHost19@cTSUserToolTerrainPaint@@UAEXXZ": "a0690054",
+   "?GetID@cTSUserToolTerrainPaint@@UAEIXZ": "a06903f0",
+   "?OnMoveLocation@cTSUserToolTerrainPaint@@UAEXABUcTSLocation@@@Z": "a0690797",
+   "?PaintRemoveBrushFn@cTSUserToolTerrainPaint@@UAE_NJJABUcTerrainBrushContext@@@Z": "a0690a53",
+   "?SetBrushWidthChoice@cTSUserToolTerrainPaint@@UAEXI@Z": "a0690609",
+   "?Shutdown@cTSUserToolTerrainPaint@@UAE_NXZ": "a0690dad",
+   "?UpdateCursorNow@cTSUserToolTerrainPaint@@UAEXXZ": "a0690867"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolUndoable.cpp": {
   "category": "game",
   "functions": {
