@@ -7977,6 +7977,24 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSCameraSmoothFPController.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cTSCameraSmoothFirstPersonController@@UAEIXZ": "a0b4e420",
+   "?Behavior05@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$R4CMA@BA@PPPPPPPM@BA@AEXIII@Z": "a0b4f84b",
+   "?Behavior06@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$R4CMA@BA@PPPPPPPM@BA@AEXIII@Z": "a0b4eb06",
+   "?Behavior08@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$R4CMA@BA@PPPPPPPM@BA@AEXIII@Z": "a0b4e7a3",
+   "?Behavior09@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$R4CMA@BA@PPPPPPPM@BA@AEXIII@Z": "a0b4e856",
+   "?Behavior11@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$R4CMA@BA@PPPPPPPM@BA@AEXXZ": "a0b4ef51",
+   "?HandleNotification@cTSCameraSmoothFirstPersonController@@UAEXKKABUcIEventHeader@nGZEvent@@PAVcIAbstractBehaviorType@3@@Z": "a0b4eca0",
+   "?QueryInterface@cTSCameraSmoothFirstPersonController@@UAE_NIPAPAX@Z": "a0b4f260",
+   "?Release@cTSCameraSmoothFirstPersonController@@UAEIXZ": "a0b4f3f0"
+  },
+  "locals": {
+   "__ehhandler$?HandleNotification@cTSCameraSmoothFirstPersonController@@UAEXKKABUcIEventHeader@nGZEvent@@PAVcIAbstractBehaviorType@3@@Z": "a0d1961d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSCameraSmoothSims1Controller.cpp": {
   "category": "game",
   "functions": {
