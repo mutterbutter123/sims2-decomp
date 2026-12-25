@@ -13634,6 +13634,23 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinActionQueueIcon.cpp": {
+  "category": "game",
+  "functions": {
+   "?Hide@cTSWinActionQueueIcon@@UAE_NXZ": "a07ad88b",
+   "?Init@cTSWinActionQueueIcon@@UAE_NXZ": "a07ad8bc",
+   "?IsEqual@cTSWinActionQueueIcon@@UAE_NPAVcITSInteraction@@@Z": "a07adc5a",
+   "?IsSubAction@cTSWinActionQueueIcon@@UAE_NXZ": "a07adc87",
+   "?QueryInterface@cTSWinActionQueueIcon@@UAE_NIPAPAX@Z": "a07addbb",
+   "?SetHilighted@cTSWinActionQueueIcon@@UAEX_N@Z": "a07ae492",
+   "?Show@cTSWinActionQueueIcon@@UAE_NXZ": "a07ae50c",
+   "?Shutdown@cTSWinActionQueueIcon@@UAE_NXZ": "a07ae5a3"
+  },
+  "locals": {
+   "__ehhandler$?Init@cTSWinActionQueueIcon@@UAE_NXZ": "a0d688b7"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinCalloutBox.cpp": {
   "category": "game",
   "functions": {
