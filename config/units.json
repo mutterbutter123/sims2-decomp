@@ -11549,6 +11549,24 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSSlotLoader.cpp": {
+  "category": "game",
+  "functions": {
+   "??1?$vector@V?$cRZAutoRefCount@VcITSSlotDescriptor@@@@V?$allocator@V?$cRZAutoRefCount@VcITSSlotDescriptor@@@@@std@@@std@@QAE@XZ": "a014c060",
+   "??_GcTSSlotLoader@@UAEPAXI@Z": "a04daee0",
+   "?LoadJustDescriptors@cTSSlotLoader@@UAE_NF@Z": "a04dbdb0",
+   "?QueryInterface@cTSSlotLoader@@UAE_NIPAPAX@Z": "a04dbf30",
+   "?Release@cTSSlotLoader@@UAEIXZ": "a04dc560",
+   "?SaveJustDescriptors@cTSSlotLoader@@UAE_NFAAV?$vector@V?$cRZAutoRefCount@VcITSSlotDescriptor@@@@V?$allocator@V?$cRZAutoRefCount@VcITSSlotDescriptor@@@@@std@@@std@@@Z": "a04dc580",
+   "?Write@cTSSlotLoader@@UAE_NAAVcIGZOStream@@@Z": "a04dcc10"
+  },
+  "locals": {
+   "__ehhandler$??1?$vector@V?$cRZAutoRefCount@VcITSSlotDescriptor@@@@V?$allocator@V?$cRZAutoRefCount@VcITSSlotDescriptor@@@@@std@@@std@@QAE@XZ": "a0d18e90",
+   "__ehhandler$??_GcTSSlotLoader@@UAEPAXI@Z": "a0d18b50",
+   "__ehhandler$?Write@cTSSlotLoader@@UAE_NAAVcIGZOStream@@@Z": "a0d19104"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSStringSet.cpp": {
   "category": "game",
   "functions": {
