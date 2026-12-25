@@ -3853,6 +3853,7 @@
    "?ClearCellRect@cGZWinGrid@@UAE_NJJJJ@Z": "a0941720",
    "?ClearSelection@cGZWinGrid@@UAE_NXZ": "a0941818",
    "?DisposeOfAllCellData@cGZWinGrid@@QAE_NXZ": "a09420f9",
+   "?DoMessage@cGZWinGrid@@UAE_NAAUcGZMessage@@@Z": "a09426a1",
    "?DrawCell@cGZWinGrid@@QAEXPAUGridCellDrawInfo@@@Z": "a0942c43",
    "?EnableFixedRanges@cGZWinGrid@@UAE_N_N0@Z": "a0942d31",
    "?EnableHeaders@cGZWinGrid@@UAE_N_N0@Z": "a0942d76",

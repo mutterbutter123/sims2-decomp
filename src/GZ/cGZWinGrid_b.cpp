@@ -4,7 +4,11 @@
 #include <map>
 #include <string.h>
 
-struct cGZMessage;
+struct cGZMessage {  // guess
+    uint32 mType;
+    uint32 mData1;
+    uint32 mData2;
+};
 class cIGZBuffer;
 
 template <class T>
@@ -353,7 +357,7 @@ public:
     virtual cIGZWin* AsIGZWin();
     virtual void Scroll4();
     virtual void Scroll5();
-    virtual void Scroll6();
+    virtual long GetPosition();  // guess
     virtual void Scroll7();
     virtual void Scroll8();
     virtual void Scroll9();
@@ -756,8 +760,50 @@ public:
     virtual bool GetCellRect(long column, long row, cRZRect& rect) = 0;
 };
 
+// Owning pointer whose out-parameter accessor drops the old reference.
+template <class T>
+class cRZGridOutPtr {  // guess
+public:
+    cRZGridOutPtr() : mPtr(0) {}
+    ~cRZGridOutPtr() {
+        if (mPtr) mPtr->Release();
+    }
+    T** AsPPObj() {
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+        return &mPtr;
+    }
+    operator T*() const { return mPtr; }
+    T* mPtr;
+};
+
+class cTSSound {  // guess
+public:
+    virtual void Sound00();
+    virtual void Sound01();
+    virtual void Sound02();
+    virtual void Sound03();
+    virtual void Sound04();
+    virtual void Sound05();
+    virtual void Sound06();
+    virtual void Sound07();
+    virtual void Sound08();
+    virtual void Sound09();
+    virtual void Sound10();
+    virtual void Sound11();
+    virtual bool Play(cIGZUnknown* channel);  // guess
+    virtual bool CreateChannel(int type, uint32 iid, cIGZUnknown** channel, long id, int a, int b,
+                               int c);  // guess
+};
+
+cTSSound* GetSound();
+
 class cGZWinGrid : public cIGZWinGrid, public cGZWin {
 public:
+    virtual bool DoMessage(cGZMessage& message);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -2008,3 +2054,44 @@ long cRZSparseMatrix<T>::GetMaxX(long& y) {
 
 template bool cRZSparseMatrix<cIGZWinGrid::CellData*>::GetRowMinMaxX(long, long&, long&);
 template bool cRZSparseMatrix<cIGZWinGrid::CellData*>::GetColumnMinMaxY(long, long&, long&);
+
+// Not matching yet
+bool cGZWinGrid::PlayEventSound(long index) {
+    if (mEventSounds[index]) {
+        cTSSound* sound = GetSound();
+        if (sound) {
+            bool result = false;
+            cRZGridOutPtr<cIGZUnknown> channel;
+            if (sound->CreateChannel(5, 0x5b523ba4, channel.AsPPObj(), mEventSounds[index], 0, 0, 0) &&
+                channel)
+                result = sound->Play(channel);
+            return result;
+        }
+    }
+    return false;
+}
+
+bool cGZWinGrid::DoMessage(cGZMessage& message) {
+    if (message.mType == 3 && message.mData1 == 0x887113a3) {
+        if (message.mData2 == 0x1a7c4511) {
+            if (mVerticalScrollBar) {
+                long position = mVerticalScrollBar->GetPosition();
+                if (position != mFirstRow) {
+                    mFirstRow = position;
+                    mInvalid = true;
+                    SetScrollBarValues();
+                }
+            }
+        } else if (message.mData2 == 0x1a7c4510) {
+            if (mHorizontalScrollBar) {
+                long position = mHorizontalScrollBar->GetPosition();
+                if (position != mFirstColumn) {
+                    mFirstColumn = position;
+                    mInvalid = true;
+                    SetScrollBarValues();
+                }
+            }
+        }
+    }
+    return cIGZWin::DoMessage(message);
+}
