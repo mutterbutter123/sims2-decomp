@@ -13081,6 +13081,17 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolPlaceNewLot.cpp": {
+  "category": "game",
+  "functions": {
+   "?Init@cTSUserToolPlaceNewLot@@UAE_NPAVcIGZVariant@@@Z": "a06abfdc",
+   "?SetLocation@cTSUserToolPlaceNewLot@@UAEXJJ@Z": "a06ac753",
+   "?SetRotation@cTSUserToolPlaceNewLot@@UAEXJ@Z": "a06ac775",
+   "?Shutdown@cTSUserToolPlaceNewLot@@UAE_NXZ": "a06ac795"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolPlopNHoodObject.cpp": {
   "category": "game",
   "functions": {
