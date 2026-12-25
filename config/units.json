@@ -14662,6 +14662,24 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcBulldozeDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcBulldozeDialog@@UAEPAXI@Z": "a07b007b",
+   "?Initialize@cTSWinProcBulldozeDialog@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a07b03ed",
+   "?QueryInterface@cTSWinProcBulldozeDialog@@UAE_NIPAPAX@Z": "a07b04af",
+   "?Show@cTSWinProcBulldozeDialog@@UAEHPBVcIGZString@@@Z": "a07b04f4",
+   "?onAttach@cTSWinProcBulldozeDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b060b",
+   "?onBtnClickedID@cTSWinProcBulldozeDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b0702",
+   "?onCommand@cTSWinProcBulldozeDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a05d6cc9",
+   "?onDetach@cTSWinProcBulldozeDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b0765"
+  },
+  "locals": {
+   "__ehhandler$?Initialize@cTSWinProcBulldozeDialog@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a0d2077d",
+   "__ehhandler$?Show@cTSWinProcBulldozeDialog@@UAEHPBVcIGZString@@@Z": "a0d1bd7d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcCASSimChooser.cpp": {
   "category": "game",
   "functions": {
