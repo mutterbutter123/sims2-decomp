@@ -12517,6 +12517,23 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcCustomClothingDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Find@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a06cfa87",
+   "??_GcTSWinProcCustomClothingDialog@@UAEPAXI@Z": "a07129c3",
+   "?DoWinProcMessage@cTSWinProcCustomClothingDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07129fc",
+   "?HasKey@cTSWinProcCustomClothingDialog@@UAE_NABUcGZPersistResourceKey@@@Z": "a0712ba6",
+   "?OnCancel@cTSWinProcCustomClothingDialog@@UAE_NXZ": "a0713485",
+   "?OnOk@cTSWinProcCustomClothingDialog@@UAE_NXZ": "a07134ac",
+   "?QueryInterface@cTSWinProcCustomClothingDialog@@UAE_NIPAPAX@Z": "a07137c3",
+   "?SelectCategory@cTSWinProcCustomClothingDialog@@UAE_NI@Z": "a07134d8",
+   "?onAttach@cTSWinProcCustomClothingDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071473f",
+   "?onDetach@cTSWinProcCustomClothingDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0714ae4"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcDatingScoreMeter.cpp": {
   "category": "game",
   "functions": {
