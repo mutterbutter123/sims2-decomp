@@ -14148,6 +14148,28 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcObjectDesignDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcMaterialRef@@QAEPAXI@Z": "a021450d",
+   "??_GcTSWinProcObjectDesignDialog@@UAEPAXI@Z": "a07b8dff",
+   "?DoWinProcMessage@cTSWinProcObjectDesignDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07b8e67",
+   "?GetSelectedMaterial1@cTSWinProcObjectDesignDialog@@UAEPAVcIGZUnknown@@XZ": "a07b8f06",
+   "?GetSelectedMaterial2@cTSWinProcObjectDesignDialog@@UAEPAVcIGZUnknown@@XZ": "a07b8f3c",
+   "?Initialize@cTSWinProcObjectDesignDialog@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a07b8f72",
+   "?QueryInterface@cTSWinProcObjectDesignDialog@@UAE_NIPAPAX@Z": "a07b9034",
+   "?erase@?$vector@VcMaterialRef@@V?$allocator@VcMaterialRef@@@std@@@std@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@VcMaterialRef@@@std@@@std@@@2@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@VcMaterialRef@@@std@@@std@@@2@@Z": "a0603b26",
+   "?onAttach@cTSWinProcObjectDesignDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b9691",
+   "?onDetach@cTSWinProcObjectDesignDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b9b03"
+  },
+  "locals": {
+   "__ehhandler$??_GcMaterialRef@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?DoWinProcMessage@cTSWinProcObjectDesignDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d1d79d",
+   "__ehhandler$?Initialize@cTSWinProcObjectDesignDialog@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a0d2077d",
+   "__ehhandler$?onAttach@cTSWinProcObjectDesignDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d69686"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcObjectThumbnail.cpp": {
   "category": "game",
   "functions": {
