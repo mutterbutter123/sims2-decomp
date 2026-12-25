@@ -18705,6 +18705,25 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcTurnOnOffDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcSelectTurnOnOffDialog@@UAE@XZ": "a075d43b",
+   "??_GcTSWinProcSelectTurnOnOffDialog@@UAEPAXI@Z": "a075d4af",
+   "?CreateThumbnail@cTSWinProcSelectTurnOnOffDialog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a075d4f0",
+   "?Load@cTSWinProcSelectTurnOnOffDialog@@UAE_NPAPAVcIGZWin@@@Z": "a075d5fe",
+   "?SetThumbnailItem@cTSWinProcSelectTurnOnOffDialog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a075d8da",
+   "?_Tidy@?$vector@PAUcTurnOnOffTrait@@V?$cRZAllocator@PAUcTurnOnOffTrait@@@@@std@@AAEXXZ": "a05ef0cd",
+   "?onBtnClickedID@cTSWinProcSelectTurnOnOffDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075db77",
+   "?onCommand@cTSWinProcSelectTurnOnOffDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075dbdf"
+  },
+  "locals": {
+   "__ehhandler$?CreateThumbnail@cTSWinProcSelectTurnOnOffDialog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d63e0d",
+   "__ehhandler$?Load@cTSWinProcSelectTurnOnOffDialog@@UAE_NPAPAVcIGZWin@@@Z": "a0d2077d",
+   "__ehhandler$?_Tidy@?$vector@PAUcTurnOnOffTrait@@V?$cRZAllocator@PAUcTurnOnOffTrait@@@@@std@@AAEXXZ": "a0d18a50"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcTurnOnOffDlgThumb.cpp": {
   "category": "game",
   "functions": {
