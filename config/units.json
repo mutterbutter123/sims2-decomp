@@ -1825,6 +1825,21 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZPersistResourceFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZPersistResourceFactory@@UAEPAXI@Z": "a09b6080",
+   "?CreateInstance@cGZPersistResourceFactory@@UAE_NAAVcIGZPersistDBRecord@@IPAPAX@Z": "a01f62f0",
+   "?CreateInstance@cGZPersistResourceFactory@@UAE_NAAVcIGZPersistDBRecord@@IPAPAXIPAVcIGZUnknown@@@Z": "a09b60e0",
+   "?CreateInstance@cGZPersistResourceFactory@@UAE_NIIPAPAXIPAVcIGZUnknown@@@Z": "a09b61b0",
+   "?QueryInterface@cGZPersistResourceFactory@@UAE_NIPAPAX@Z": "a09b61d0",
+   "?Read@cGZPersistResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBRecord@@@Z": "a09b6200",
+   "?Release@cGZPersistResourceFactory@@UAEIXZ": "a09b6290",
+   "?Write@cGZPersistResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBRecord@@@Z": "a09b62d0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZPersistResourceManager.cpp": {
   "category": "game",
   "functions": {
