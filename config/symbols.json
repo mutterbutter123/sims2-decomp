@@ -4334,6 +4334,7 @@
  "?SetServiceRunning@cRZSystemService@@QAEX_N@Z": "a01b9690",
  "?SetSim@cTSWinProcSimThumbnail@@QAEXJ_N@Z": "a07daa41",
  "?SetSizeRelatedParameters@cTSNHoodTerrain@@QAEXII@Z": "a04b2200",
+ "?SetSourceBufferAreaFromWindowArea@cGZWinBMP@@QAEXABUcRZRect@@@Z": "a0937942",
  "?SetState@cWebState@@QAEXH@Z": "a01ce551",
  "?SetStyle@cTSWinProcGrid@@QAEXI_N@Z": "a0747d0e",
  "?SetTSFlag@@YAXPAX_N@Z": "a01aa148",

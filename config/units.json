@@ -2838,6 +2838,21 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cGZWinBMP.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetAlphaBlending@cGZWinBMP@@UAEXAA_NAAM@Z": "a0937789",
+   "?GetBMP@cGZWinBMP@@UAE_NIPAPAX@Z": "a093779e",
+   "?Init@cGZWinBMP@@UAE_NXZ": "a09377bb",
+   "?QueryInterface@cGZWinBMP@@UAE_NIPAPAX@Z": "a0937837",
+   "?SetAlphaBlending@cGZWinBMP@@UAEX_NM@Z": "a0937870",
+   "?SetBMP@cGZWinBMP@@UAEXPAVcIGZBuffer@@@Z": "a0937898",
+   "?SetImageArea@cGZWinBMP@@UAEXAAUcRZRect@@@Z": "a09378e6",
+   "?SetWinBMPFlag@cGZWinBMP@@UAEXJ_N@Z": "a09379c0"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinBtn.cpp": {
   "category": "game",
   "functions": {
