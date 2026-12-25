@@ -17330,6 +17330,20 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinReiaPlayer.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetSize@cTSWinReiaPlayer@@UAE_NAAUcRZPoint@@@Z": "a07412be",
+   "?Init@cTSWinReiaPlayer@@UAE_NXZ": "a07412d2",
+   "?IsPlaying@cTSWinReiaPlayer@@UAE_NXZ": "a07412f5",
+   "?QueryInterface@cTSWinReiaPlayer@@UAE_NIPAPAX@Z": "a0741357",
+   "?SetFrame@cTSWinReiaPlayer@@UAEXI@Z": "a0741390",
+   "?SetSource@cTSWinReiaPlayer@@UAEXPBXK@Z": "a07413af",
+   "?Shutdown@cTSWinReiaPlayer@@UAE_NXZ": "a0741597"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinSimView.cpp": {
   "category": "game",
   "functions": {
