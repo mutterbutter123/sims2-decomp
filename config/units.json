@@ -5645,6 +5645,30 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cEdithObjectDefinition.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcEdithObjectDefinition@@UAEPAXI@Z": "a041b510",
+   "?AddRef@cEdithObjectDefinition@@UAEIXZ": "a041b5a0",
+   "?GetFieldAddress@cEdithObjectDefinition@@UAEPAXI@Z": "a041b5b0",
+   "?GetFieldByTag@cEdithObjectDefinition@@UAEJI@Z": "a041b670",
+   "?GetFieldByTag@cEdithObjectDefinition@@UAE_NIAAJ@Z": "a041b690",
+   "?GetFieldByTagSint16@cEdithObjectDefinition@@UAEJI@Z": "a041b6e0",
+   "?GetFlag1@cEdithObjectDefinition@@UAE_NXZ": "a0416330",
+   "?GetFlag2@cEdithObjectDefinition@@UAE_NXZ": "a0416170",
+   "?GetMultiTileOffsets@cEdithObjectDefinition@@UAEXPAH0@Z": "a041b700",
+   "?GetName@cEdithObjectDefinition@@UAE_NAAVcIGZString@@@Z": "a041b720",
+   "?GetSubIndex@cEdithObjectDefinition@@UAEHHH@Z": "a041b740",
+   "?IsMultiTileMaster@cEdithObjectDefinition@@UAE_NXZ": "a0416340",
+   "?IsSingleTile@cEdithObjectDefinition@@UAE_NXZ": "a0416360",
+   "?QueryInterface@cEdithObjectDefinition@@UAE_NIPAPAX@Z": "a041b760",
+   "?Release@cEdithObjectDefinition@@UAEIXZ": "a041b8f0",
+   "?SetFieldByTag@cEdithObjectDefinition@@UAE_NIJ@Z": "a041b910",
+   "?SetName@cEdithObjectDefinition@@UAEXABVcIGZString@@@Z": "a041b960"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cEdithObjectModule.cpp": {
   "category": "game",
   "functions": {
