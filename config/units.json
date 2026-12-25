@@ -9961,6 +9961,19 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSNHoodRoadWithModel.cpp": {
+  "category": "game",
+  "functions": {
+   "?AsRoadOccupant@cTSNHoodRoadOccupantWithModel@@UAEPAVcITSNHoodRoadOccupant@@XZ": "a0558d90",
+   "?GetModelName@cTSNHoodRoadOccupantWithModel@@UAEXAAVcIGZString@@@Z": "a0559810",
+   "?QueryInterface@cTSNHoodRoadOccupantWithModel@@UAE_NIPAPAX@Z": "a0559ec0",
+   "?Read@cTSNHoodRoadOccupantWithModel@@UAE_NAAVcIGZIStream@@E@Z": "a055a480",
+   "?SetOrientation@cTSNHoodRoadOccupantWithModel@@UAEXABUcQuaternion@@@Z": "a01f0e70",
+   "?SetPosition@cTSNHoodRoadOccupantWithModel@@UAEXABUcVector3@@@Z": "a055a710"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSNHoodTerrain.cpp": {
   "category": "game",
   "functions": {
