@@ -11228,6 +11228,36 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSewClothingDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Emplace@ABUcGZPersistResourceKey@@@?$list@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@std@@@std@@QAEPAU?$_List_node@UcGZPersistResourceKey@@PAX@1@QAU21@ABUcGZPersistResourceKey@@@Z": "a022ac3a",
+   "??$_Find@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a06cfa87",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@UcGZPersistResourceKey@@PAX@std@@@std@@@?$_List_node@UcGZPersistResourceKey@@PAX@std@@SAXAAV?$allocator@U?$_List_node@UcGZPersistResourceKey@@PAX@std@@@1@PAU01@@Z": "a022acf0",
+   "??_GcTSWinProcSewClothingDialog@@UAEPAXI@Z": "a070fe1e",
+   "?ApplyClothingChoice@cTSWinProcSewClothingDialog@@UAE?AUcGZPersistResourceKey@@H@Z": "a0710407",
+   "?DoWinProcMessage@cTSWinProcSewClothingDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07122f3",
+   "?GetIsInFamilyClothingBin@cTSWinProcSewClothingDialog@@UAE_NABUcGZPersistResourceKey@@@Z": "a0710885",
+   "?OnCancel@cTSWinProcSewClothingDialog@@UAE_NXZ": "a0710971",
+   "?OnOk@cTSWinProcSewClothingDialog@@UAE_NXZ": "a0710998",
+   "?QueryInterface@cTSWinProcSewClothingDialog@@UAE_NIPAPAX@Z": "a0710b2d",
+   "?Refresh@cTSWinProcSewClothingDialog@@UAEX_N@Z": "a0710c29",
+   "?Show@cTSWinProcSewClothingDialog@@UAE_NXZ": "a07108a7",
+   "?ShowGrid@cTSWinProcSewClothingDialog@@UAE_NI@Z": "a07118e5",
+   "?Shutdown@cTSWinProcSewClothingDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a071265a",
+   "?UpdateGridSettings@cTSWinProcSewClothingDialog@@UAEXXZ": "a0711917",
+   "?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a022ea36",
+   "?clear@?$list@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@std@@@std@@QAEXXZ": "a022eaa0"
+  },
+  "locals": {
+   "__ehhandler$??$_Emplace@ABUcGZPersistResourceKey@@@?$list@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@std@@@std@@QAEPAU?$_List_node@UcGZPersistResourceKey@@PAX@1@QAU21@ABUcGZPersistResourceKey@@@Z": "a0d216ad",
+   "__ehhandler$?ApplyClothingChoice@cTSWinProcSewClothingDialog@@UAE?AUcGZPersistResourceKey@@H@Z": "a0d5b442",
+   "__ehhandler$?Refresh@cTSWinProcSewClothingDialog@@UAEX_N@Z": "a0d5b49d",
+   "__ehhandler$?Show@cTSWinProcSewClothingDialog@@UAE_NXZ": "a0d54167",
+   "__ehhandler$?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a0d18a50"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSnapshotBin.cpp": {
   "category": "game",
   "functions": {
