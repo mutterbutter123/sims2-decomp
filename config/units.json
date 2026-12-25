@@ -13582,6 +13582,20 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolWater.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolWater@@UAEPAXI@Z": "a06910dc",
+   "?ApplyBrush@cTSUserToolWater@@UAE_NJJABUtBrushContext@@@Z": "a06918dc",
+   "?DoMessage@cTSUserToolWater@@UAE_NPAVcIGZMessage2@@@Z": "a0691204",
+   "?SetBrushWidthChoice@cTSUserToolWater@@UAEXI@Z": "a069148b",
+   "?Shutdown@cTSUserToolWater@@UAE_NXZ": "a069175d"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSUserToolWater@@UAE_NPAVcIGZMessage2@@@Z": "a0d1f6bd"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSVisualEffect.cpp": {
   "category": "game",
   "functions": {
