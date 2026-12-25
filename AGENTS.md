@@ -26,7 +26,7 @@ Without it, stop and ask before the first public step.
    Write natural C++ in src/. Use the guide's try, add and check commands. Do not script variants.
    Stop after about five unsuccessful attempts on a function, leave it out and release its claim.
    Report findings without disassembly.
-6. Before submission, merge upstream main, recheck each claim's status, then run `python tools/check.py` and
+6. Before submission, merge upstream main, recheck each claim's status, then run `python tools/check.py --base origin/main` and
    `python tools/check_rules.py`. Verify that every claimed address was added and no match was lost.
    Recording can also add identical or library functions beside yours. That's fine unless someone else reserved them.
    Every function you wrote must be recorded or have `// Not matching yet` right before it; the review holds a pull request otherwise.
@@ -39,7 +39,7 @@ Without it, stop and ask before the first public step.
    - Tick a box only if it's true. The authorship and CC0 boxes are your contributor's statements:
      tick them only if they told you so, and your work keeps to it. Otherwise ask them.
 8. Follow it with `gh pr view NUMBER --json state,mergeable,statusCheckRollup` every few minutes until it's merged.
-   The reviewer runs about every five minutes while the maintainer's computer is online, one pull request at a time.
+   The reviewer runs about every two minutes while the maintainer's computer is online, one pull request at a time.
    It approves a newcomer's first check and updates a branch that is behind by itself.
    Fetch before pushing again, because it may have added a merge commit. Fix a failed check or a conflict yourself and push.
    If nothing happens for a day although the check passed, go through

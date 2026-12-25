@@ -73,6 +73,22 @@ List them in a manifest, for example `work/cTSFoo.json` (`work/` is ignored by g
 
 The `classes` and `packet` commands of `work.py` need tables extracted from the game that aren't in this repository, and there is no tool here to make them yet. You don't need them to contribute.
 
+## Required checks for everyone
+
+Run `git fetch origin main` and `python tools/check.py --base origin/main` before submitting.
+CI compares the rebuilt addresses to the base commit. A net increase cannot offset a missing
+address. Keep old matches working when refactoring. A duplicate registration may move as long
+as its address still matches. There is no PR label or maintainer exemption for a lost address.
+
+For match PRs, maintainers and contributors must both complete the template and link active
+claims. Each reserved new address must belong to the author and be linked. Separately generated
+progress and tooling changes without new matches need no function reservations.
+
+Any PR adding at least 3,000 lines, changing more than 30 files or reaching 120,000 diff bytes
+must be split or approved by a different human collaborator, member or owner on the current
+head commit. After approval, rerun the failed check. A new commit needs fresh approval.
+Large PRs remain manual merges. Protected project files still require maintainer handling.
+
 ## How pull requests are merged
 
 A pull request that meets these rules is reviewed and merged automatically, with nobody stepping in. That works the same for people and AI agents.
@@ -81,7 +97,7 @@ A pull request that meets these rules is reviewed and merged automatically, with
 2. Put `Closes #NUMBER` on its own line for each of your confirmed, unexpired claims: 1 to 20 per pull request. Don't close any other issue.
 3. Complete the template and tick every box that is true. All of them are needed.
 
-The maintainer's reviewer looks every five minutes while its computer is online. It handles the oldest ready pull request first and merges when all of these are true:
+The maintainer's reviewer looks every two minutes while its computer is online. It handles the oldest ready pull request first and merges when all of these are true:
 
 - GitHub's match check passes, and no reviewer has requested changes.
 - It only adds or changes files in `src/`, `include/`, `config/units.json` and `config/symbols.json`.
@@ -91,6 +107,12 @@ The maintainer's reviewer looks every five minutes while its computer is online.
 - It has under 3,000 added lines, at most 30 files and 120 KB of changes, in plain ASCII.
 - Every function you write is either recorded or has `// Not matching yet` right before it.
 - A review finds no sign of copied source, invented helpers or unrelated changes. An AI agent (Claude) does this for the maintainer.
+
+The reviewer keeps the next merge for the oldest eligible PR while it updates or runs checks.
+After 15 minutes on the same revision and base, a pending check can yield to other work.
+Held or failed PRs do not block others. GitHub requires a current branch before merge.
+Generated progress runs behind contribution reviews. The reviewer closes superseded, unchanged
+progress PRs after verifying their author, ancestry and generated contents. It leaves their branches intact.
 
 You don't have to keep up with `main`: the reviewer updates your branch when it's behind, unless there is a conflict. It also starts the check for first-time contributors when only the files above changed.
 
