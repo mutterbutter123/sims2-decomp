@@ -180,10 +180,7 @@ public:
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
     uint32 mUnknown0c;  // guess
     uint32 mUnknown10;  // guess
-};
 
-class cTSWinProcBaseUIDialog : public cTSWinProcBaseDialog {  // guess
-public:
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);  // guess
     virtual uint32 GetUIScriptID();              // guess
@@ -192,7 +189,7 @@ public:
     virtual void OnCancel();                     // guess
 };
 
-class cTSWinProcSortDialog : public cTSWinProcBaseUIDialog {
+class cTSWinProcSortDialog : public cTSWinProcBaseDialog {
 public:
     enum eMoveDir { kMoveDir0, kMoveDir1, kMoveDir2, kMoveDir3 };  // guess
 

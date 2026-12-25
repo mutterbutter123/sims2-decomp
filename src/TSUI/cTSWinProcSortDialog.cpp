@@ -168,10 +168,7 @@ public:
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
     uint32 mUnknown0c;  // guess
     uint32 mUnknown10;  // guess
-};
 
-class cTSWinProcBaseUIDialog : public cTSWinProcBaseDialog {  // guess
-public:
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);  // guess
     virtual uint32 GetUIScriptID();              // guess
@@ -180,7 +177,7 @@ public:
     virtual void OnCancel();                     // guess
 };
 
-class cTSWinProcSortDialog : public cTSWinProcBaseUIDialog {
+class cTSWinProcSortDialog : public cTSWinProcBaseDialog {
 public:
     enum eMoveDir { kMoveDir0, kMoveDir1, kMoveDir2, kMoveDir3 };  // guess
 
@@ -226,7 +223,7 @@ bool cTSWinProcSortDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message
 }
 
 bool cTSWinProcSortDialog::onAttach(cIGZWin* window, const cGZMessage& message) {
-    if (!cTSWinProcBaseUIDialog::onAttach(window, message)) return false;
+    if (!cTSWinProcBaseDialog::onAttach(window, message)) return false;
     mDialog->GetChildAs(0x100000c1, 0x22ba0121, (void**)mLeftButton.AsPPObj());
     mDialog->GetChildAs(0x100000c2, 0x22ba0121, (void**)mUpButton.AsPPObj());
     mDialog->GetChildAs(0x100000c3, 0x22ba0121, (void**)mRightButton.AsPPObj());
@@ -245,7 +242,7 @@ bool cTSWinProcSortDialog::onDetach(cIGZWin* window, const cGZMessage& message) 
     mGrid = 0;
     mCaptionWin = 0;
     mSelNameWin = 0;
-    return cTSWinProcBaseUIDialog::onDetach(window, message);
+    return cTSWinProcBaseDialog::onDetach(window, message);
 }
 
 bool cTSWinProcSortDialog::onKeyDown(cIGZWin* window, const cGZMessage& message) {
@@ -288,7 +285,7 @@ bool cTSWinProcSortDialog::OnButtonPressed(uint32 id) {
         OnCancel();
         return true;
     default:
-        return cTSWinProcBaseUIDialog::OnButtonPressed(id);
+        return cTSWinProcBaseDialog::OnButtonPressed(id);
     }
 }
 

@@ -69,7 +69,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
 
-    void SetCompositionStringData(uint16* text, uint32 length);  // guess
+    virtual bool SetCompositionString(uint16* text, uint32 length);  // guess
 
     char mUnknown20[9];                       // guess
     bool mbEnabled;                           // 0x29  guess
@@ -170,7 +170,7 @@ bool cGZWinIMEServerW32::SetCompositionString(uint16* text, uint32 length) {
     if (mHwnd) {
         HIMC context = ImmGetContext(mHwnd);
         if (ImmSetCompositionStringW(context, SCS_SETSTR, text, length * 2, 0, 0)) {
-            SetCompositionStringData(text, length);
+            cGZWinIMEServer::SetCompositionString(text, length);
             return true;
         }
     }

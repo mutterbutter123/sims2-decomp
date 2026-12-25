@@ -184,9 +184,9 @@ public:
     uint32 mUnknown08[5];
 };
 
-class cTSNewNeighborhoodBase1 {  // guess
+class cRZUnknown {  // guess
 public:
-    cTSNewNeighborhoodBase1();
+    cRZUnknown();
     virtual void Base00();
     uint32 mUnknown04;  // guess
 };
@@ -265,7 +265,7 @@ public:
 
 class cIGZResourceFactoryBase : public cIGZUnknown {};  // guess
 
-class cMaterialEntryFactory : public cIGZResourceFactoryBase, public cTSNewNeighborhoodBase1 {  // guess
+class cMaterialEntryFactory : public cIGZResourceFactoryBase, public cRZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();

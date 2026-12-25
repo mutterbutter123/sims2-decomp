@@ -516,17 +516,17 @@ public:
     virtual bool GetService(uint32 iid, void** out);  // guess
 };
 
-class cTSUndoManagerBase {  // guess
+class cTSUCPStateBase {  // guess
 public:
     virtual void Base00();
     uint32 m4;
 };
 
-class cITSUndoManager : public cIGZUnknown {};  // guess
+class cITSUCPState : public cIGZUnknown {};  // guess
 
-class cTSUndoManager : public cTSUndoManagerBase, public cITSUndoManager {  // guess
+class cTSUCPState : public cTSUCPStateBase, public cITSUCPState {  // guess
 public:
-    cTSUndoManager();
+    cTSUCPState();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -575,7 +575,7 @@ public:
     virtual void Toolbar11();
     virtual void SetUCPWindow(cIGZWin* window) = 0;
     virtual uint32 GetSelectedSim() = 0;
-    virtual cITSUndoManager* GetUserToolUndoManager() = 0;
+    virtual cITSUCPState* GetUserToolUndoManager() = 0;
     virtual cIGZWin* GetCachedWindow(uint32 id) = 0;
     virtual void SetMode(int mode, bool unpause, bool playSound) = 0;
     virtual void SetSimulatorPaused(bool paused, bool playSound) = 0;
@@ -706,7 +706,7 @@ public:
     virtual bool InitForNewLot();
     virtual void SetUCPWindow(cIGZWin* window);
     virtual uint32 GetSelectedSim();  // guess
-    virtual cITSUndoManager* GetUserToolUndoManager();  // guess
+    virtual cITSUCPState* GetUserToolUndoManager();  // guess
     virtual cIGZWin* GetCachedWindow(uint32 id);  // guess
     virtual void SetMode(int mode, bool unpause, bool playSound);
     virtual void SetSimulatorPaused(bool paused, bool playSound);
@@ -753,7 +753,7 @@ public:
     char pad90[0x1a];
     bool mIgnoreFocus;            // guess
     char padab[0x39];
-    cRZAutoRefCount<cITSUndoManager> mUndoManager;  // guess
+    cRZAutoRefCount<cITSUCPState> mUndoManager;  // guess
 };
 
 bool cTSMainToolbar::QueryInterface(uint32 id, void** out) {
@@ -823,8 +823,8 @@ uint32 cTSMainToolbar::GetSelectedSim() {
     return mSimChooser ? mSimChooser->GetSelectedSim() : 0;
 }
 
-cITSUndoManager* cTSMainToolbar::GetUserToolUndoManager() {
-    if (!mUndoManager) mUndoManager = new cTSUndoManager;
+cITSUCPState* cTSMainToolbar::GetUserToolUndoManager() {
+    if (!mUndoManager) mUndoManager = new cTSUCPState;
     return mUndoManager;
 }
 
