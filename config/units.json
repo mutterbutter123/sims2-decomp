@@ -9269,16 +9269,22 @@
   },
   "functions": {
    "??$erase@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@std@@$0A@@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcTSResourceInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@4@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@1@V21@@Z": "a01fb250",
+   "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
    "?CanCacheResource@cTSPersistCacheStrategyGenerational@@UAE_NABUcGZPersistResourceKey@@@Z": "a01fb790",
+   "?FlushCache@cTSPersistCacheStrategyGenerational@@UAEXXZ": "a01fb7b0",
    "?ForceGarbageCollection@cTSPersistCacheStrategyGenerational@@UAE_NXZ": "a01fb830",
    "?GarbageCollectTick@cTSPersistCacheStrategyGenerational@@UAEX_N@Z": "a01fbd90",
+   "?GetCachedResourceList@cTSPersistCacheStrategyGenerational@@UAEIPAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@PAVcIGZPersistResourceKeyFilter@@@Z": "a01fbde0",
    "?GetCachedResourceListForType@cTSPersistCacheStrategyGenerational@@UAEIPAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@I@Z": "a01fbe70",
+   "?GetResource@cTSPersistCacheStrategyGenerational@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistResource@@@Z": "a01fbf00",
    "?HasCachedResource@cTSPersistCacheStrategyGenerational@@UAE_NABUcGZPersistResourceKey@@@Z": "a01fbff0",
    "?OnIdle@cTSPersistCacheStrategyGenerational@@UAE_NI@Z": "a01fc040",
    "?Release@cTSPersistCacheStrategyGenerational@@UAEIXZ": "a01fc090",
    "?SetBehavior@cTSPersistCacheStrategyGenerational@@UAEXW4CachingBehavior@1@@Z": "a01fc0a0",
    "?Shutdown@cTSPersistCacheStrategyGenerational@@UAEXXZ": "a01fc140",
-   "?UncacheResource@cTSPersistCacheStrategyGenerational@@UAE_NABUcGZPersistResourceKey@@@Z": "a01fc160"
+   "?UncacheResource@cTSPersistCacheStrategyGenerational@@UAE_NABUcGZPersistResourceKey@@@Z": "a01fc160",
+   "?clear@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcTSResourceInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@4@$0A@@std@@@std@@QAEXXZ": "a01fc2f0",
+   "?splice@?$list@UcTSResourceEntry@@V?$allocator@UcTSResourceEntry@@@std@@@std@@QAEXV?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@UcTSResourceEntry@@@std@@@std@@@2@AAV12@0@Z": "a01fc360"
   },
   "locals": {
    "__ehhandler$?GetCachedResourceListForType@cTSPersistCacheStrategyGenerational@@UAEIPAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@I@Z": "a0d1d79d"

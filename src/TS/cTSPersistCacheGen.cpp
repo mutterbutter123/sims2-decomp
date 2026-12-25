@@ -43,6 +43,13 @@ class cIGZPersistResource : public cIGZUnknown {  // guess
 public:
     virtual cGZPersistResourceKey GetKey();                 // guess
     virtual void SetKey(const cGZPersistResourceKey& key);  // guess
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual uint32 GetRefCount();  // guess
 };
 
 class cIGZPersistResourceKeyFilter : public cIGZUnknown {
@@ -116,8 +123,6 @@ public:
 };
 
 struct cTSResourceEntry {  // guess
-    cTSResourceEntry(cIGZPersistResource* resource, uint32 time)  // guess
-        : mpResource(resource), mGeneration(0), mAge(0), mbUsed(true), mTime(time) {}
 
     cIGZPersistResource* mpResource;  // guess
     unsigned char mGeneration;        // guess
@@ -135,9 +140,10 @@ struct cTSResourceInfo {
 typedef std::unordered_map<cGZPersistResourceKey, cTSResourceInfo, cGZPersistResourceKeyHash> tInfoMap;
 
 struct cTSGarbageCollectionLimits {  // guess
-    uint32 mUnknown00;
-    uint32 mLimit;      // guess
-    uint32 mTicks[8];   // guess
+    uint32 mMinIdleTime;  // guess
+    uint32 mLimit;        // guess
+    uint32 mTicks[4];     // guess
+    uint32 mMaxAges[4];   // guess
 };
 
 extern const cTSGarbageCollectionLimits kLimits0;  // guess
@@ -178,7 +184,7 @@ public:
     cRZFilterRef<cIGZPersistResourceKeyFilter> mpFilter;  // guess
     uint32 mTime;                                // guess
     uint32 mCount;                               // guess
-    uint32 mUnknown58;                           // guess
+    uint32 mMinCount;                            // guess
     const cTSGarbageCollectionLimits* mpLimits;  // guess
     uint32 mCounters[4];                         // guess
     bool mbGarbageCollectionActive;              // guess
@@ -193,7 +199,6 @@ void cTSPersistCacheStrategyGenerational::Shutdown() {
     FlushCache();
 }
 
-// Not matching yet
 bool cTSPersistCacheStrategyGenerational::GetResource(const cGZPersistResourceKey& key,
                                                       cIGZPersistResource** out) {
     bool result = false;
@@ -212,13 +217,14 @@ bool cTSPersistCacheStrategyGenerational::GetResource(const cGZPersistResourceKe
             mResources.erase(it);
             return false;
         }
-        result = true;
-        entry->mTime = mTime;
-        entry->mbUsed = true;
+        cTSResourceEntry& used = *entry;
+        used.mTime = mTime;
+        used.mbUsed = true;
         list.splice(list.end(), list, entry);
         it->second.mEntry = --list.end();
         *out = entry->mpResource;
         (*out)->AddRef();
+        result = true;
     }
     return result;
 }
@@ -226,12 +232,15 @@ bool cTSPersistCacheStrategyGenerational::GetResource(const cGZPersistResourceKe
 // Not matching yet
 bool cTSPersistCacheStrategyGenerational::CacheResource(const cGZPersistResourceKey& key,
                                                         cIGZPersistResource& resource) {
-    if (mResources.find(key) == mResources.end()) {
+    tInfoMap::iterator it = mResources.find(key);
+    if (it == mResources.end()) {
         resource.AddRef();
         resource.SetKey(key);
-        mGenerations[0].push_back(cTSResourceEntry(&resource, mTime));
+        cTSResourceEntry entry = {&resource, 0, 0, true, mTime};
+        mGenerations[0].push_back(entry);
         mCount++;
-        mResources[key].mEntry = --mGenerations[0].end();
+        tEntryList::iterator last = --mGenerations[0].end();
+        mResources[key].mEntry = last;
         return true;
     }
     return false;
@@ -261,12 +270,11 @@ bool cTSPersistCacheStrategyGenerational::CanCacheResource(const cGZPersistResou
     return !mpFilter || mpFilter->IsKeyIncluded(key);
 }
 
-// Not matching yet
 uint32 cTSPersistCacheStrategyGenerational::GetCachedResourceList(
     tKeyList* list, cIGZPersistResourceKeyFilter* filter) {
     uint32 count = 0;
-    tInfoMap::iterator end = mResources.end();
-    for (tInfoMap::iterator it = mResources.begin(); it != end; ++it) {
+    tInfoMap::iterator it, end;
+    for (it = mResources.begin(), end = mResources.end(); it != end; ++it) {
         cGZPersistResourceKey key = it->second.mEntry->mpResource->GetKey();
         if (!filter || filter->IsKeyIncluded(key)) {
             if (list) list->push_back(key);
@@ -296,11 +304,11 @@ bool cTSPersistCacheStrategyGenerational::ForceGarbageCollection() {
     return count != 0;
 }
 
-// Not matching yet
 void cTSPersistCacheStrategyGenerational::FlushCache() {
     for (int i = 0; i < 4; i++) {
         tEntryList& list = mGenerations[i];
-        for (tEntryList::iterator it = list.begin(), end = list.end(); it != end; ++it) it->mpResource->Release();
+        tEntryList::iterator it, end;
+        for (it = list.begin(), end = list.end(); it != end; ++it) it->mpResource->Release();
         list.clear();
     }
     mResources.clear();
@@ -328,4 +336,76 @@ void cTSPersistCacheStrategyGenerational::GarbageCollectTick(bool force) {
         mCounters[i] = 0;
     }
     GarbageCollect(i + 1, false, mpLimits->mLimit);
+}
+
+// Not matching yet
+bool cTSPersistCacheStrategyGenerational::GarbageCollect(int generations, bool all,
+                                                         unsigned long limit) {
+    int collected = 0;
+    if (!all && mCount <= mMinCount) return false;
+
+    int count = generations <= 4 ? generations : 4;
+    uint32 minIdleTime = mpLimits->mMinIdleTime;
+    for (int i = 0; i < count; i++) {
+        tEntryList& list = mGenerations[i];
+        unsigned char maxAge = (unsigned char)mpLimits->mMaxAges[i];
+        unsigned long remaining = limit;
+        tEntryList::iterator it, end;
+        it = list.begin();
+        end = list.end();
+        while (it != end) {
+            if (remaining-- == 0) {
+                list.splice(list.end(), list, list.begin(), it);
+                break;
+            }
+            cIGZPersistResource* resource = it->mpResource;
+            if (resource->GetRefCount() <= 1) {
+                if (it->mbUsed) {
+                    it->mbUsed = false;
+                    it->mTime = mTime;
+                }
+                if (all || mTime - it->mTime > minIdleTime) {
+                    collected++;
+                    cGZPersistResourceKey key = resource->GetKey();
+                    tInfoMap::iterator found = mResources.find(key);
+                    if (found != mResources.end() && found->second.mEntry == it) {
+                        mResources.erase(found);
+                    } else {
+                        tInfoMap::iterator info, last;
+                        for (info = mResources.begin(), last = mResources.end(); info != last;) {
+                            if (info->second.mEntry == it) {
+                                mResources.erase(info++);
+                            } else {
+                                ++info;
+                            }
+                        }
+                    }
+                    resource->Release();
+                    it->mpResource = 0;
+                    it = list.erase(it);
+                    mCount--;
+                    if (!all && mCount <= mMinCount) {
+                        mTime++;
+                        return collected != 0;
+                    }
+                    continue;
+                }
+            } else if (!it->mbUsed) {
+                it->mbUsed = true;
+            }
+            tEntryList::iterator next = it;
+            ++next;
+            if (i < 3 && ++it->mAge >= maxAge) {
+                tEntryList& older = mGenerations[i + 1];
+                older.splice(older.end(), list, it);
+                tEntryList::iterator last = --older.end();
+                mResources[resource->GetKey()].mEntry = last;
+                it->mGeneration = i + 1;
+                it->mAge = 0;
+            }
+            it = next;
+        }
+    }
+    mTime++;
+    return collected != 0;
 }
