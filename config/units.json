@@ -17626,6 +17626,17 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcTraitsCtrl.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcTraitsCtrl@@UAEPAXI@Z": "a075e255",
+   "?DoWinProcMessage@cTSWinProcTraitsCtrl@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a075e274",
+   "?onAttach@cTSWinProcTraitsCtrl@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a075e467",
+   "?onDetach@cTSWinProcTraitsCtrl@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a075e483"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcTryOnDialog.cpp": {
   "category": "game",
   "functions": {
