@@ -1944,6 +1944,35 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZSndInstanceCache.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Emplace@ABI@?$list@IV?$cRZAllocator@I@@@std@@QAEPAU?$_List_node@IPAX@1@QAU21@ABI@Z": "a0b271ea",
+   "??$_Find@I@?$_Tree@V?$_Tmap_traits@IPAV?$list@IV?$cRZAllocator@I@@@std@@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@2@$0A@@std@@@std@@ABEPAU?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@1@ABI@Z": "a0144c35",
+   "??$_Find_lower_bound@I@?$_Tree@V?$_Tmap_traits@IPAV?$list@IV?$cRZAllocator@I@@@std@@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@2@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@std@@@1@ABI@Z": "a0144c95",
+   "??$_Lower_bound_duplicate@I@?$_Tree@V?$_Tmap_traits@IPAV?$list@IV?$cRZAllocator@I@@@std@@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@2@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@1@ABI@Z": "a0144d39",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
+   "??_GcGZSndInstanceCache@@UAEPAXI@Z": "a0b2732d",
+   "?AddInstance@cGZSndInstanceCache@@UAE_NII@Z": "a0b2734c",
+   "?FindFirstObjectFromInstance@cGZSndInstanceCache@@UAE_NIAAI@Z": "a0b273ea",
+   "?GetObjectInstanceIdList@cGZSndInstanceCache@@UAEPAV?$list@IV?$cRZAllocator@I@@@std@@I@Z": "a0b27436",
+   "?HasInstance@cGZSndInstanceCache@@UAE_NII@Z": "a0b27455",
+   "?HasObject@cGZSndInstanceCache@@UAE_NI@Z": "a0b27470",
+   "?QueryInterface@cGZSndInstanceCache@@UAE_NIPAPAX@Z": "a0b27489",
+   "?Release@cGZSndInstanceCache@@UAEIXZ": "a0b274ad",
+   "?RemoveAllInstances@cGZSndInstanceCache@@UAE_NI@Z": "a0b274c4",
+   "?RemoveInstance@cGZSndInstanceCache@@UAE_NII@Z": "a0b27515",
+   "?RemoveObject@cGZSndInstanceCache@@UAE_NI@Z": "a0b27541",
+   "?_Erase_unchecked@?$_Tree@V?$_Tmap_traits@IPAV?$list@IV?$cRZAllocator@I@@@std@@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@2@$0A@@std@@@std@@AAEPAU?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a0715240",
+   "?_Extract@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a0143b4e",
+   "?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@2@@Z": "a014405e",
+   "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@2@PAU32@@Z": "a014409f",
+   "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@2@@Z": "a014411f",
+   "?erase@?$list@IV?$cRZAllocator@I@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@I@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@I@std@@@std@@@2@@Z": "a0b27581"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZSndMgr.cpp": {
   "category": "game",
   "functions": {
