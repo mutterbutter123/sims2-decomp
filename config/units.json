@@ -4212,6 +4212,22 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZXmlWriter.cpp": {
+  "category": "game",
+  "functions": {
+   "?AppendAttribute@cGZXmlWriter@@UAE_NPBD0@Z": "a09c540f",
+   "?BeginElement@cGZXmlWriter@@UAE_NPBD@Z": "a09c548c",
+   "?BeginProcessingInstruction@cGZXmlWriter@@UAE_NPBD@Z": "a09c54eb",
+   "?EndElement@cGZXmlWriter@@UAE_NPBD@Z": "a09c557f",
+   "?Release@cGZXmlWriter@@UAEIXZ": "a09c56b1",
+   "?WriteCDATA@cGZXmlWriter@@UAE_NPBD@Z": "a09c56ee",
+   "?WriteCharData@cGZXmlWriter@@UAE_NPBD@Z": "a09c5739",
+   "?WriteComment@cGZXmlWriter@@UAE_NPBD@Z": "a09c5761",
+   "?WriteXmlHeader@cGZXmlWriter@@UAE_NXZ": "a09c5906"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cHTMLDocument.cpp": {
   "category": "game",
   "functions": {
