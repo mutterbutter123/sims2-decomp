@@ -13081,6 +13081,20 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolPlaceFromInv.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsOKToPlaceLot@cTSUserToolPlaceLotFromInventory@@UAE_NXZ": "a06ace49",
+   "?KeyCommand@cTSUserToolPlaceLotFromInventory@@UAE_NPAVcIGZMessage2@@_N@Z": "a06acefa",
+   "?PlaceLot@cTSUserToolPlaceLotFromInventory@@UAE_NABVcIGZString@@H@Z": "a06ad1ab",
+   "?QueryInterface@cTSUserToolPlaceLotFromInventory@@UAE_NIPAPAX@Z": "a06ac530",
+   "?SetLocation@cTSUserToolPlaceLotFromInventory@@UAEXJJ@Z": "a06ad4e0",
+   "?SetRotation@cTSUserToolPlaceLotFromInventory@@UAEXJ@Z": "a06ad51f",
+   "?Shutdown@cTSUserToolPlaceLotFromInventory@@UAE_NXZ": "a06ad52a"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolPlaceNewLot.cpp": {
   "category": "game",
   "functions": {
