@@ -4963,6 +4963,41 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZNetStreamSSLSocket.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Reallocate_for@V<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@IV<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@Z": "a0141a25",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "?Accept@cRZNetStreamSSLSocket@@UAE_NPAJPAUcRZSocketAddress@@PA_N@Z": "a0c6534f",
+   "?CloseSocket@cRZNetStreamSSLSocket@@UAE_NXZ": "a0c65402",
+   "?CreateSocket@cRZNetStreamSSLSocket@@UAE_NXZ": "a0c65511",
+   "?DoConnect@cRZNetStreamSSLSocket@@UAE_NPA_NK@Z": "a0c65448",
+   "?FinalRelease@cRZNetStreamSSLSocket@@UAEXXZ": "a0c65591",
+   "?GetPeerDNSName@cRZNetStreamSSLSocket@@UAEXAAVcIGZString@@@Z": "a0c655b1",
+   "?QueryInterface@cRZNetStreamSSLSocket@@UAE_NIPAPAX@Z": "a0c65689",
+   "?Receive@cRZNetStreamSSLSocket@@UAE_NPAXPAJ@Z": "a0c656bb",
+   "?Release@cRZNetStreamSSLSocket@@UAEIXZ": "a0c65711",
+   "?Send@cRZNetStreamSSLSocket@@UAE_NPBXPAJH@Z": "a0c658dc",
+   "?SetContext@cRZNetStreamSSLSocket@@UAE_NPAUSSL@@@Z": "a0c65876",
+   "?SetPeerDNSName@cRZNetStreamSSLSocket@@UAEXABVcIGZString@@@Z": "a0c65882",
+   "?SetSSLManager@cRZNetStreamSSLSocket@@UAE_NPAVcIGZNetSSLManager@@@Z": "a0c658aa",
+   "?Shutdown@cRZNetStreamSSLSocket@@UAE_NXZ": "a0c658bb",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402"
+  },
+  "locals": {
+   "__ehhandler$?Accept@cRZNetStreamSSLSocket@@UAE_NPAJPAUcRZSocketAddress@@PA_N@Z": "a0d1967d",
+   "__ehhandler$?DoConnect@cRZNetStreamSSLSocket@@UAE_NPA_NK@Z": "a0d1967d"
+  },
+  "profile": "cpp_size"
+ },
  "src/GZ/cRZOFStream.cpp": {
   "category": "game",
   "functions": {
