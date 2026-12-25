@@ -11337,6 +11337,32 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcOptionsPanelSound.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcOptionsPanelSound@@UAEPAXI@Z": "a064e3f7",
+   "?DoMessage@cTSWinProcOptionsPanelSound@@UAE_NPAVcIGZMessage2@@@Z": "a064e419",
+   "?PauseMusic@cTSWinProcOptionsPanelSound@@UAEX_N@Z": "a064e808",
+   "?QueryInterface@cTSWinProcOptionsPanelSound@@UAE_NIPAPAX@Z": "a064e886",
+   "?SelectPanel@cTSWinProcOptionsPanelSound@@UAEXI@Z": "a064f30d",
+   "?SetVisible@cTSWinProcOptionsPanelSound@@UAEX_N@Z": "a064f14d",
+   "?StartSound@cTSWinProcOptionsPanelSound@@UAEXIII@Z": "a064f24c",
+   "?StopSound@cTSWinProcOptionsPanelSound@@UAEXI@Z": "a064f2b5",
+   "?ToggleCategoryButton@cTSWinProcOptionsPanelSound@@UAEXI@Z": "a064f39a",
+   "?TogglePanelButton@cTSWinProcOptionsPanelSound@@UAEXI@Z": "a064f0fe",
+   "?onDetach@cTSWinProcOptionsPanelSound@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0650ac6"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSWinProcOptionsPanelSound@@UAE_NPAVcIGZMessage2@@@Z": "a0d53f9a",
+   "__ehhandler$?PauseMusic@cTSWinProcOptionsPanelSound@@UAEX_N@Z": "a0d1bd7d",
+   "__ehhandler$?SelectPanel@cTSWinProcOptionsPanelSound@@UAEXI@Z": "a0d1fdfd",
+   "__ehhandler$?StartSound@cTSWinProcOptionsPanelSound@@UAEXIII@Z": "a0d1bd7d",
+   "__ehhandler$?StopSound@cTSWinProcOptionsPanelSound@@UAEXI@Z": "a0d1bd7d",
+   "__ehhandler$?ToggleCategoryButton@cTSWinProcOptionsPanelSound@@UAEXI@Z": "a0d1fdfd",
+   "__ehhandler$?onDetach@cTSWinProcOptionsPanelSound@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d1bd7d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcOptionsPerformance.cpp": {
   "category": "game",
   "functions": {
