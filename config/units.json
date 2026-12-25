@@ -7535,6 +7535,32 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSNHoodRoadOccupant.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate_at_least_helper@V?$allocator@UtAddOnPart@cITSNHoodRoadOccupant@@@std@@@std@@YAPAUtAddOnPart@cITSNHoodRoadOccupant@@AAV?$allocator@UtAddOnPart@cITSNHoodRoadOccupant@@@0@AAI@Z": "a05586a0",
+   "??$_Emplace_reallocate@ABUtAddOnPart@cITSNHoodRoadOccupant@@@?$vector@UtAddOnPart@cITSNHoodRoadOccupant@@V?$allocator@UtAddOnPart@cITSNHoodRoadOccupant@@@std@@@std@@AAEPAUtAddOnPart@cITSNHoodRoadOccupant@@QAU23@ABU23@@Z": "a05586f0",
+   "?AddAddOnPart@cTSNHoodRoadOccupant@@UAEXABUtAddOnPart@cITSNHoodRoadOccupant@@@Z": "a0558d10",
+   "?FlattenToTerrain@cTSNHoodRoadOccupant@@UAEXXZ": "a05592c0",
+   "?GetAddOnPart@cTSNHoodRoadOccupant@@UAE_NKAAUtAddOnPart@cITSNHoodRoadOccupant@@@Z": "a0559340",
+   "?GetPiece@cTSNHoodRoadOccupant@@UAEXPAE0@Z": "a0559930",
+   "?GetQuadVertices@cTSNHoodRoadOccupant@@UAEXPAUtRoadVertex@@@Z": "a05598e0",
+   "?GetSameHeightVertices@cTSNHoodRoadOccupant@@UAEXABUcRZPoint@@AAV?$vector@UcRZPoint@@V?$allocator@UcRZPoint@@@std@@@std@@@Z": "a0559950",
+   "?IsAnIntersectionOrBend@cTSNHoodRoadOccupant@@UAE_NXZ": "a0559cf0",
+   "?IsConnectedToRoadAtEdge@cTSNHoodRoadOccupant@@UAE_NW4eRectEdgeType@@@Z": "a0559d40",
+   "?IsSmooth@cTSNHoodRoadOccupant@@UAE_NXZ": "a0558d70",
+   "?NumAddOnParts@cTSNHoodRoadOccupant@@UAEIXZ": "a0559d60",
+   "?SetAlphaBlendingNeeded@cTSNHoodRoadOccupant@@UAEX_N@Z": "a055a7c0",
+   "?SetConnectedEdges@cTSNHoodRoadOccupant@@UAEXE@Z": "a055a580",
+   "?SetPiece@cTSNHoodRoadOccupant@@UAEXEE@Z": "a055a7a0",
+   "?SetQuadVertices@cTSNHoodRoadOccupant@@UAEXPAUtRoadVertex@@@Z": "a055a730",
+   "?SetSmooth@cTSNHoodRoadOccupant@@UAEX_N@Z": "a055a560",
+   "?_Change_array@?$vector@UtAddOnPart@cITSNHoodRoadOccupant@@V?$allocator@UtAddOnPart@cITSNHoodRoadOccupant@@@std@@@std@@AAEXQAUtAddOnPart@cITSNHoodRoadOccupant@@II@Z": "a055aab0",
+   "?_Xlength@?$vector@UtAddOnPart@cITSNHoodRoadOccupant@@V?$allocator@UtAddOnPart@cITSNHoodRoadOccupant@@@std@@@std@@CAXXZ": "a01443b0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSNHoodTerrain.cpp": {
   "category": "game",
   "functions": {
