@@ -18697,6 +18697,19 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcPhoneGroupDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Emplace_one_at_back@F@?$vector@FV?$allocator@F@std@@@std@@AAEAAF$$QAF@Z": "a06df2de",
+   "??_GcTSWinProcPhoneGroupDialog@@UAEPAXI@Z": "a06ea8e7",
+   "?InitMembersListBox@cTSWinProcPhoneGroupDialog@@UAEXXZ": "a06eab2e",
+   "?OnOk@cTSWinProcPhoneGroupDialog@@UAE_NXZ": "a06eac1e",
+   "?QueryInterface@cTSWinProcPhoneGroupDialog@@UAE_NIPAPAX@Z": "a06eacf8",
+   "?UpdateMaxMembersCaption@cTSWinProcPhoneGroupDialog@@UAEXXZ": "a06eadb0"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcPhoneServices.cpp": {
   "category": "game",
   "functions": {
