@@ -11338,6 +11338,26 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcTryOnDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Find@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a06cfa87",
+   "??_GcTSWinProcClothingTryOnDialog@@UAEPAXI@Z": "a06d3dc7",
+   "?DoWinProcMessage@cTSWinProcClothingTryOnDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06d58de",
+   "?EnableOkButton@cTSWinProcClothingTryOnDialog@@UAEX_N@Z": "a06d3f8e",
+   "?GetIsInFamilyClothingBin@cTSWinProcClothingTryOnDialog@@UAE_NABUcGZPersistResourceKey@@@Z": "a06d412f",
+   "?OnCancel@cTSWinProcClothingTryOnDialog@@UAE_NXZ": "a06d4211",
+   "?OnOk@cTSWinProcClothingTryOnDialog@@UAE_NXZ": "a06d4235",
+   "?QueryInterface@cTSWinProcClothingTryOnDialog@@UAE_NIPAPAX@Z": "a06d4270",
+   "?Show@cTSWinProcClothingTryOnDialog@@UAE_NXZ": "a06d4147",
+   "?Shutdown@cTSWinProcClothingTryOnDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06d5bae",
+   "?SyncGrids@cTSWinProcClothingTryOnDialog@@UAEXXZ": "a06d5379"
+  },
+  "locals": {
+   "__ehhandler$?Show@cTSWinProcClothingTryOnDialog@@UAE_NXZ": "a0d54167"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcVacationBenefits.cpp": {
   "category": "game",
   "functions": {
