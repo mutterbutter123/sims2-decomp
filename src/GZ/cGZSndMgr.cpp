@@ -1,9 +1,33 @@
+#include <exception>
+#include <xmemory>
+
+#undef _TRY_BEGIN
+#define _TRY_BEGIN { if (1) {
+#undef _CATCH
+#define _CATCH(x) } else if (0) {
+#undef _CATCH_ALL
+#define _CATCH_ALL } else if (0) {
+#undef _CATCH_END
+#define _CATCH_END } }
+#undef _RERAISE
+#define _RERAISE
+#undef _THROW
+#define _THROW(...) (__VA_ARGS__)._Raise()
+
 #include <list>
 #include <map>
+#include <string.h>
 #include <unordered_map>
 
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+
+namespace std {
+template <>
+size_t _Hash_representation<long>(const long& key);
+template <>
+size_t _Hash_representation<unsigned int>(const unsigned int& key);
+}
 
 typedef unsigned long long uint64;
 
@@ -632,4 +656,152 @@ void cGZSndMgr::DoUpdate(uint32 unknown) {
     if (!mAutoPlay.empty() && !mAutoPlay.front()->IsPlaying())
         mAutoPlay.pop_front();
     mutex->Unlock();
+}
+
+struct cSndPod24 {  // guess
+    uint64 mData[3];
+    bool operator==(const cSndPod24&) const;
+    bool operator<(const cSndPod24&) const;
+};
+template class std::list<cSndPod24>;
+
+struct cSndPod16 {  // guess
+    cSndRef<cIGZSnd> mRef;
+    uint32 mPad0;
+    uint64 mPad1;
+    bool operator==(const cSndPod16&) const;
+    bool operator<(const cSndPod16&) const;
+};
+template class std::list<cSndPod16>;
+
+struct cSndMapValue16 {  // guess
+    uint64 mA;
+    uint64 mB;
+    bool operator==(const cSndMapValue16&) const;
+    bool operator<(const cSndMapValue16&) const;
+};
+template class std::unordered_map<long, cSndMapValue16>;
+
+template class std::map<unsigned long long, unsigned long long>;
+
+template class std::vector<cRZString>;
+
+class cSndDtor8 {  // guess
+public:
+    virtual ~cSndDtor8();
+    uint32 mUnknown04;
+};
+
+class cSndDtor20 {  // guess
+public:
+    virtual ~cSndDtor20();
+    char mUnknown04[0x10];
+};
+
+cSndDtor8::~cSndDtor8() {
+    GetSound();
+    GetSound();
+    GetSound();
+    GetSound();
+    GetSound();
+}
+cSndDtor20::~cSndDtor20() {
+    GetSound();
+    GetSound();
+    GetSound();
+    GetSound();
+    GetSound();
+}
+
+class cIGZServiceManager {  // guess
+public:
+    virtual void S00();
+    virtual void S01();
+    virtual void S02();
+    virtual void S03();
+    virtual void S04();
+    virtual bool S05(uint32 a, uint32 b, void** out);
+};
+cIGZServiceManager* GetServiceManager();
+
+class cSndMgrPtr {  // guess
+public:
+    cSndMgrPtr();
+    void* mPtr;
+};
+
+cSndMgrPtr::cSndMgrPtr() {
+    mPtr = 0;
+    cIGZServiceManager* mgr = GetServiceManager();
+    if (mgr)
+        mgr->S05(0x56b906e, 0x9af5e924, &mPtr);
+}
+
+class cSndSubBuf {  // guess
+public:
+    char* mBegin;
+    char* mEnd;
+    char* mEndCap;
+    char* At(long index);
+};
+
+class cSndBufCopy {  // guess
+public:
+    char mUnknown00[8];
+    cSndSubBuf mData;
+    uint32 mLength;
+    bool Copy(char* dest, uint32 start, uint32 count);
+};
+
+bool cSndBufCopy::Copy(char* dest, uint32 start, uint32 count) {
+    uint32 avail = mLength - start;
+    uint32 n = count < avail ? count : avail;
+    if (n != count)
+        return false;
+    memmove(dest, mData.At(start), n);
+    return true;
+}
+
+struct cSndVec4Nontrivial {  // guess
+    uint32 mPtr;
+    ~cSndVec4Nontrivial();
+    bool operator==(const cSndVec4Nontrivial&) const;
+    bool operator<(const cSndVec4Nontrivial&) const;
+};
+template class std::vector<cSndVec4Nontrivial>;
+
+class cIGZMessageTarget2 {  // guess
+public:
+    virtual void M00();
+};
+
+template <class T>
+class cRZAutoPtr {  // guess
+public:
+    cRZAutoPtr() : mPtr(0) {}
+    cRZAutoPtr(const cRZAutoPtr& o) : mPtr(o.mPtr) {}
+    cRZAutoPtr& operator=(const cRZAutoPtr& o) { mPtr = o.mPtr; return *this; }
+    ~cRZAutoPtr() {}
+    bool operator==(const cRZAutoPtr&) const { return false; }
+    bool operator<(const cRZAutoPtr&) const { return false; }
+    T* mPtr;
+};
+
+typedef std::unordered_map<uint32, std::list<cRZAutoPtr<cIGZMessageTarget2> > > cSndForeignMap;  // guess
+template class std::unordered_map<uint32, std::list<cRZAutoPtr<cIGZMessageTarget2> > >;
+
+unsigned char gSndRefVtable[4];  // guess
+class cSndRefObj2 {  // guess
+public:
+    uint32 mField0;
+    uint32 mRefCount;
+    ~cSndRefObj2() { mField0 = (uint32)&gSndRefVtable[0]; }
+    uint32 Release();
+};
+uint32 cSndRefObj2::Release() {
+    if (--mRefCount == 0) {
+        delete this;
+        return 0;
+    }
+    return mRefCount;
 }
