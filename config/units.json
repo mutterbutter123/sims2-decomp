@@ -8864,6 +8864,29 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSPersistCacheGen.cpp": {
+  "category": "game",
+  "copies": {
+   "??$erase@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@std@@$0A@@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcTSResourceInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@4@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@1@V21@@Z": "a01fb250"
+  },
+  "functions": {
+   "??$erase@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@std@@$0A@@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcTSResourceInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@4@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@1@V21@@Z": "a01fb250",
+   "?CanCacheResource@cTSPersistCacheStrategyGenerational@@UAE_NABUcGZPersistResourceKey@@@Z": "a01fb790",
+   "?ForceGarbageCollection@cTSPersistCacheStrategyGenerational@@UAE_NXZ": "a01fb830",
+   "?GarbageCollectTick@cTSPersistCacheStrategyGenerational@@UAEX_N@Z": "a01fbd90",
+   "?GetCachedResourceListForType@cTSPersistCacheStrategyGenerational@@UAEIPAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@I@Z": "a01fbe70",
+   "?HasCachedResource@cTSPersistCacheStrategyGenerational@@UAE_NABUcGZPersistResourceKey@@@Z": "a01fbff0",
+   "?OnIdle@cTSPersistCacheStrategyGenerational@@UAE_NI@Z": "a01fc040",
+   "?Release@cTSPersistCacheStrategyGenerational@@UAEIXZ": "a01fc090",
+   "?SetBehavior@cTSPersistCacheStrategyGenerational@@UAEXW4CachingBehavior@1@@Z": "a01fc0a0",
+   "?Shutdown@cTSPersistCacheStrategyGenerational@@UAEXXZ": "a01fc140",
+   "?UncacheResource@cTSPersistCacheStrategyGenerational@@UAE_NABUcGZPersistResourceKey@@@Z": "a01fc160"
+  },
+  "locals": {
+   "__ehhandler$?GetCachedResourceListForType@cTSPersistCacheStrategyGenerational@@UAEIPAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@I@Z": "a0d1d79d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSPersistContext.cpp": {
   "category": "game",
   "functions": {
@@ -11640,6 +11663,27 @@
    "__ehhandler$?SetThumbnailID@cTSWinProcAlbumShotsBin@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d1ff9d",
    "__ehhandler$?SetThumbnailItem@cTSWinProcAlbumShotsBin@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d",
    "__ehhandler$?onCommand@cTSWinProcAlbumShotsBin@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d1b65a"
+  },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSWinProcAspirationDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Emplace@I@?$list@IV?$cRZAllocator@I@@@std@@QAEPAU?$_List_node@IPAX@1@QAU21@$$QAI@Z": "a05ed3a8",
+   "??_GcTSWinProcSetAspirationDialog@@UAEPAXI@Z": "a06dc219",
+   "?OnCancel@cTSWinProcSetAspirationDialog@@UAE_NXZ": "a06dc5ad",
+   "?OnChangeTurnOnOff@cTSWinProcSetAspirationDialog@@UAE_NH@Z": "a06dc5d4",
+   "?QueryInterface@cTSWinProcSetAspirationDialog@@UAE_NIPAPAX@Z": "a06dc9ca",
+   "?Show@cTSWinProcSetAspirationDialog@@UAE_NXZ": "a06dc4e2",
+   "?Shutdown@cTSWinProcSetAspirationDialog@@UAE_NPAVcIGZWin@@PAUcGZMessage@@@Z": "a06ddd14",
+   "?Validate@cTSWinProcSetAspirationDialog@@UAE_NXZ": "a06dd2e6",
+   "?onBtnClickedID@cTSWinProcSetAspirationDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06ddbc4",
+   "?onCommand@cTSWinProcSetAspirationDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06ddc90"
+  },
+  "locals": {
+   "__ehhandler$??$_Emplace@I@?$list@IV?$cRZAllocator@I@@@std@@QAEPAU?$_List_node@IPAX@1@QAU21@$$QAI@Z": "a0d18d70",
+   "__ehhandler$?OnChangeTurnOnOff@cTSWinProcSetAspirationDialog@@UAE_NH@Z": "a0d5bd52",
+   "__ehhandler$?Show@cTSWinProcSetAspirationDialog@@UAE_NXZ": "a0d54167"
   },
   "profile": "cpp_size"
  },
