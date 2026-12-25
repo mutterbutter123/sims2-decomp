@@ -17451,6 +17451,17 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcTurnOnOffDlgThumb.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcTurnOnOffDialogThumbnail@@UAEPAXI@Z": "a075d4d1",
+   "?onAttach@cTSWinProcTurnOnOffDialogThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075db4d",
+   "?onBtnClickedID@cTSWinProcTurnOnOffDialogThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075dbb1",
+   "?onDetach@cTSWinProcTurnOnOffDialogThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075dc3b"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcTutProgress.cpp": {
   "category": "game",
   "functions": {
