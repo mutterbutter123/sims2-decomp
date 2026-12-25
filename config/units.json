@@ -13523,6 +13523,22 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolUndoableWallpaper.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@PAX@1@@Z": "a06bbd77",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
+   "??_GcTSUserToolUndoableWallpaper@@UAEPAXI@Z": "a06bbf30",
+   "?CommitSelf@cTSUserToolUndoableWallpaper@@UAEJXZ": "a06bc190",
+   "?RedoSelf@cTSUserToolUndoableWallpaper@@UAEJXZ": "a06bc2f7",
+   "?ResetSelf@cTSUserToolUndoableWallpaper@@UAEJXZ": "a06bc30c",
+   "?UndoSelf@cTSUserToolUndoableWallpaper@@UAEJXZ": "a06bc38f",
+   "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@PAX@2@PAU32@@Z": "a014409f",
+   "?clear@?$_Tree@V?$_Tmap_traits@UcWallLocator@@UcWallPatternChangeEntry@@U?$less@UcWallLocator@@@std@@V?$allocator@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@@4@$0A@@std@@@std@@QAEXXZ": "a06bc410"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolWallpaper.cpp": {
   "category": "game",
   "copies": {
