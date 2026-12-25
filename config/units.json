@@ -18533,6 +18533,24 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcProductCustomLite.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??_GcTSWinProcProductCustomizationLiteDialog@@UAEPAXI@Z": "a071a214",
+   "?DoModal@cTSWinProcProductCustomizationLiteDialog@@UAE_NXZ": "a071a4d7",
+   "?QueryInterface@cTSWinProcProductCustomizationLiteDialog@@UAE_NIPAPAX@Z": "a071a7b0",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?onAttach@cTSWinProcProductCustomizationLiteDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071ac13",
+   "?onCommand@cTSWinProcProductCustomizationLiteDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071ae81"
+  },
+  "locals": {
+   "__ehhandler$?DoModal@cTSWinProcProductCustomizationLiteDialog@@UAE_NXZ": "a0d5ce1e",
+   "__ehhandler$?onAttach@cTSWinProcProductCustomizationLiteDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d570e5"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcProductGrid.cpp": {
   "category": "game",
   "functions": {
