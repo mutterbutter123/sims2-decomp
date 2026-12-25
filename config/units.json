@@ -15925,6 +15925,19 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcTutProgress.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcTutorialProgressDialog@@UAEPAXI@Z": "a07c881d",
+   "?DoWinProcMessage@cTSWinProcTutorialProgressDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07c883c",
+   "?SetProgressDisplayVisibility@cTSWinProcTutorialProgressDialog@@UAEX_N@Z": "a07c8924",
+   "?Shutdown@cTSWinProcTutorialProgressDialog@@UAE_NXZ": "a07c9348",
+   "?onAttach@cTSWinProcTutorialProgressDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c9350",
+   "?onCommand@cTSWinProcTutorialProgressDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c9361"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcTutorialDialog.cpp": {
   "category": "game",
   "functions": {
