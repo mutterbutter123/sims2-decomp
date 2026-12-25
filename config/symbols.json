@@ -4273,6 +4273,7 @@
  "?QueryInterface@cRZSystemService@@UAE_NIPAPAX@Z": "a01b9650",
  "?QueryInterface@cRZUnknown@@UAE_NIPAPAX@Z": "a01b945c",
  "?QueryInterface@cRZWinProc4@@UAE_NIPAPAX@Z": "a0b6e020",
+ "?QueryInterface@cTSAnimTable@@UAE_NIPAPAX@Z": "a01efc00",
  "?QueryInterface@cTSAudioEvent@@UAE_NIPAPAX@Z": "a021071b",
  "?QueryInterface@cTSAudioSoundInstance@@UAE_NIPAPAX@Z": "a0230721",
  "?QueryInterface@cTSCameraGenericController@@UAE_NIPAPAX@Z": "a0b4d880",
