@@ -8545,6 +8545,29 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSPersistCacheGen.cpp": {
+  "category": "game",
+  "copies": {
+   "??$erase@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@std@@$0A@@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcTSResourceInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@4@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@1@V21@@Z": "a01fb250"
+  },
+  "functions": {
+   "??$erase@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@std@@$0A@@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcTSResourceInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@4@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@1@V21@@Z": "a01fb250",
+   "?CanCacheResource@cTSPersistCacheStrategyGenerational@@UAE_NABUcGZPersistResourceKey@@@Z": "a01fb790",
+   "?ForceGarbageCollection@cTSPersistCacheStrategyGenerational@@UAE_NXZ": "a01fb830",
+   "?GarbageCollectTick@cTSPersistCacheStrategyGenerational@@UAEX_N@Z": "a01fbd90",
+   "?GetCachedResourceListForType@cTSPersistCacheStrategyGenerational@@UAEIPAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@I@Z": "a01fbe70",
+   "?HasCachedResource@cTSPersistCacheStrategyGenerational@@UAE_NABUcGZPersistResourceKey@@@Z": "a01fbff0",
+   "?OnIdle@cTSPersistCacheStrategyGenerational@@UAE_NI@Z": "a01fc040",
+   "?Release@cTSPersistCacheStrategyGenerational@@UAEIXZ": "a01fc090",
+   "?SetBehavior@cTSPersistCacheStrategyGenerational@@UAEXW4CachingBehavior@1@@Z": "a01fc0a0",
+   "?Shutdown@cTSPersistCacheStrategyGenerational@@UAEXXZ": "a01fc140",
+   "?UncacheResource@cTSPersistCacheStrategyGenerational@@UAE_NABUcGZPersistResourceKey@@@Z": "a01fc160"
+  },
+  "locals": {
+   "__ehhandler$?GetCachedResourceListForType@cTSPersistCacheStrategyGenerational@@UAEIPAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@I@Z": "a0d1d79d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSPersistContext.cpp": {
   "category": "game",
   "functions": {
