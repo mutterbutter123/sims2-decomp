@@ -15295,6 +15295,27 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcMakePetDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcMakePetDialog@@UAE@XZ": "a06fbb26",
+   "??_GcTSWinProcMakePetDialog@@UAEPAXI@Z": "a06fbbcf",
+   "?Close@cTSWinProcMakePetDialog@@UAE_NXZ": "a06fbc7a",
+   "?GetExitMessageID@cTSWinProcMakePetDialog@@UAEIXZ": "a06fbc6e",
+   "?GetUIScriptID@cTSWinProcMakePetDialog@@UAEIXZ": "a06fbc74",
+   "?OnButtonPressed@cTSWinProcMakePetDialog@@UAE_NI@Z": "a06fbcda",
+   "?OnCancel@cTSWinProcMakePetDialog@@UAE_NXZ": "a06fbd70",
+   "?QueryInterface@cTSWinProcMakePetDialog@@UAE_NIPAPAX@Z": "a06fc021",
+   "?onAttach@cTSWinProcMakePetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fc308",
+   "?onDetach@cTSWinProcMakePetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fc3e2"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcMakePetDialog@@UAE@XZ": "a0d18e90",
+   "__ehhandler$?OnCancel@cTSWinProcMakePetDialog@@UAE_NXZ": "a0d4cf9f",
+   "__ehhandler$?onAttach@cTSWinProcMakePetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4bd6d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcManageGroups.cpp": {
   "category": "game",
   "functions": {
