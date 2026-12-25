@@ -7583,7 +7583,17 @@
  "src/TS/cTSAudioSoundMultiPlaylist.cpp": {
   "category": "game",
   "functions": {
-   "?GetSoundCount@cTSAudioSoundMultiPlaylist@@UAEHXZ": "a02345a0"
+   "??1cTSAudioSoundMultiPlaylist@@UAE@XZ": "a02344ce",
+   "??_GcTSAudioSoundMultiPlaylist@@UAEPAXI@Z": "a02344ee",
+   "?Add@cTSAudioSoundMultiPlaylist@@UAE_NII@Z": "a023455d",
+   "?ClearFlags@cTSAudioSoundMultiPlaylist@@UAEXI@Z": "a0234577",
+   "?GetSoundCount@cTSAudioSoundMultiPlaylist@@UAEHXZ": "a02345a0",
+   "?QueryInterface@cTSAudioSoundMultiPlaylist@@UAE_NIPAPAX@Z": "a0234656",
+   "?Randomize@cTSAudioSoundMultiPlaylist@@UAEXXZ": "a0234696",
+   "?Remove@cTSAudioSoundMultiPlaylist@@UAE_NII@Z": "a02346ba",
+   "?RemoveAll@cTSAudioSoundMultiPlaylist@@UAE_NXZ": "a023471c",
+   "?_Tidy@?$list@PAVcITSAudioSoundPlaylist@@V?$allocator@PAVcITSAudioSoundPlaylist@@@std@@@std@@AAEXXZ": "a0217d42",
+   "?clear@?$list@PAVcITSAudioSoundPlaylist@@V?$allocator@PAVcITSAudioSoundPlaylist@@@std@@@std@@QAEXXZ": "a0234773"
   },
   "locals": {},
   "profile": "cpp_size"
