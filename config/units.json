@@ -9769,6 +9769,34 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUINotificationService.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??_GcTSUINotificationService@@UAEPAXI@Z": "a06c23b1",
+   "?DoMessage@cTSUINotificationService@@UAE_NPAVcIGZMessage2@@@Z": "a06c23d0",
+   "?EndNotification@cTSUINotificationService@@UAE_NF@Z": "a06c248a",
+   "?Init@cTSUINotificationService@@UAE_NXZ": "a06c24de",
+   "?ModifyTextNotification@cTSUINotificationService@@UAE_NFABVcIGZString@@PAVcITSObjectSelector@@F_N@Z": "a06c2534",
+   "?OnTick@cTSUINotificationService@@UAE_NJ@Z": "a06c261d",
+   "?QueryInterface@cTSUINotificationService@@UAE_NIPAPAX@Z": "a06c262e",
+   "?RemoveAllNotifications@cTSUINotificationService@@UAEXXZ": "a06c267b",
+   "?SetNotificationEventTree@cTSUINotificationService@@UAE_NFFF@Z": "a06c2688",
+   "?SetNotificationPriority@cTSUINotificationService@@UAE_NFW4tPriority@cITSWinNotification@@@Z": "a06c26b4",
+   "?SetNotificationTimeOut@cTSUINotificationService@@UAE_NFK@Z": "a06c26fd",
+   "?SetVisible@cTSUINotificationService@@UAEX_N@Z": "a06c2746",
+   "?ShowTextNotification@cTSUINotificationService@@UAEFW4tType@cITSWinTextNotification@@ABVcIGZString@@PAVcITSObjectSelector@@F@Z": "a06c2755",
+   "?Shutdown@cTSUINotificationService@@UAE_NXZ": "a06c281e",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSUINotificationService@@UAE_NPAVcIGZMessage2@@@Z": "a0d54c71",
+   "__ehhandler$?ModifyTextNotification@cTSUINotificationService@@UAE_NFABVcIGZString@@PAVcITSObjectSelector@@F_N@Z": "a0d5a869",
+   "__ehhandler$?ShowTextNotification@cTSUINotificationService@@UAEFW4tType@cITSWinTextNotification@@ABVcIGZString@@PAVcITSObjectSelector@@F@Z": "a0d1fe37"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolElevator.cpp": {
   "category": "game",
   "functions": {
