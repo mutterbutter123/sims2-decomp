@@ -19016,6 +19016,23 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcWriteNovelDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcWriteNovelDialog@@UAE@XZ": "a071679b",
+   "??_GcTSWinProcWriteNovelDialog@@UAEPAXI@Z": "a07167fa",
+   "?DoMessage@cTSWinProcWriteNovelDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0716ef3",
+   "?GetUIScriptID@cTSWinProcWriteNovelDialog@@UAEIXZ": "a0716ff2",
+   "?OnOk@cTSWinProcWriteNovelDialog@@UAE_NXZ": "a07170d6",
+   "?OnShow@cTSWinProcWriteNovelDialog@@UAEXXZ": "a071711e",
+   "?QueryInterface@cTSWinProcWriteNovelDialog@@UAE_NIPAPAX@Z": "a0717135",
+   "?onAttach@cTSWinProcWriteNovelDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0717911"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcWriteNovelDialog@@UAE@XZ": "a0d18e90"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinReiaPlayer.cpp": {
   "category": "game",
   "functions": {
