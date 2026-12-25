@@ -16301,6 +16301,33 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSeasonSequenceDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "??1?$cWinRef@VcIGZWin@@@@QAE@XZ": "a01cbd45",
+   "??1cTSWinProcSeasonSequenceUIDialog@@UAE@XZ": "a07d8033",
+   "??_GcTSWinProcSeasonSequenceUIDialog@@UAEPAXI@Z": "a07d809f",
+   "?GetNeighborhoodInfo@cTSWinProcSeasonSequenceUIDialog@@QAEPAVcITSNeighborhoodInfo@@XZ": "a07d80be",
+   "?GetOwner@cTSWinProcSeasonSequenceUIDialog@@UAEPAVcIGZWin@@XZ": "a07d8120",
+   "?GetQuadrant@cTSWinProcSeasonSequenceUIDialog@@QAEHI@Z": "a07d8124",
+   "?GetSeasonFromID@cTSWinProcSeasonSequenceUIDialog@@QAEHI@Z": "a07d8154",
+   "?GetUIScriptID@cTSWinProcSeasonSequenceUIDialog@@UAEIXZ": "a07d818a",
+   "?Initialize@cTSWinProcSeasonSequenceUIDialog@@UAEXPAPAVcIGZScriptableControlSet@@HI@Z": "a07d8256",
+   "?OnButtonPressed@cTSWinProcSeasonSequenceUIDialog@@UAE_NI@Z": "a07d8261",
+   "?OnQuadrantButtonPressed@cTSWinProcSeasonSequenceUIDialog@@QAE_NI@Z": "a07d8320",
+   "?QueryInterface@cTSWinProcSeasonSequenceUIDialog@@UAE_NIPAPAX@Z": "a07d8448",
+   "?SetPopoutVisible@cTSWinProcSeasonSequenceUIDialog@@QAE_NH_N@Z": "a07d84a4",
+   "?SetQuadrantSeason@cTSWinProcSeasonSequenceUIDialog@@QAE_NHI@Z": "a07d84cd",
+   "?Show@cTSWinProcSeasonSequenceUIDialog@@UAEX_N0@Z": "a07d84fc",
+   "?onDetach@cTSWinProcSeasonSequenceUIDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d8687"
+  },
+  "locals": {
+   "__ehhandler$??1?$cWinRef@VcIGZWin@@@@QAE@XZ": "a0d18a50",
+   "__ehhandler$??1cTSWinProcSeasonSequenceUIDialog@@UAE@XZ": "a0d18a50",
+   "__ehhandler$?GetNeighborhoodInfo@cTSWinProcSeasonSequenceUIDialog@@QAEPAVcITSNeighborhoodInfo@@XZ": "a0d190bd"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSelectCollDlg.cpp": {
   "category": "game",
   "functions": {
