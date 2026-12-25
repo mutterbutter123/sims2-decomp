@@ -9460,6 +9460,29 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolModularStairs.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolModularStairs@@UAEPAXI@Z": "a0699eed",
+   "?Activate@cTSUserToolModularStairs@@UAEXXZ": "a069a269",
+   "?Deactivate@cTSUserToolModularStairs@@UAEXXZ": "a0699f0f",
+   "?GetID@cTSUserToolModularStairs@@UAEIXZ": "a069a3b3",
+   "?KeyCommand@cTSUserToolModularStairs@@UAE_NPAVcIGZMessage2@@_N@Z": "a069a773",
+   "?OnButtonUp@cTSUserToolModularStairs@@UAEXABUcRZPoint@@@Z": "a069a889",
+   "?OnClick@cTSUserToolModularStairs@@UAEXABUcTSLocation@@@Z": "a069ab77",
+   "?OnDrag@cTSUserToolModularStairs@@UAEXABUcTSLocation@@@Z": "a069a942",
+   "?OnMoveLocation@cTSUserToolModularStairs@@UAEXABUcTSLocation@@@Z": "a069a9c2",
+   "?OnMovePoint@cTSUserToolModularStairs@@UAEXABUcRZPoint@@@Z": "a069aada",
+   "?OnTimer@cTSUserToolModularStairs@@UAEXH@Z": "a069aab0",
+   "?Shutdown@cTSUserToolModularStairs@@UAE_NXZ": "a069b0b2",
+   "?StateChange@cTSUserToolModularStairs@@UAEXI@Z": "a069b11a"
+  },
+  "locals": {
+   "__ehhandler$?KeyCommand@cTSUserToolModularStairs@@UAE_NPAVcIGZMessage2@@_N@Z": "a0d4a699",
+   "__ehhandler$?OnButtonUp@cTSUserToolModularStairs@@UAEXABUcRZPoint@@@Z": "a0d589ca"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolObject.cpp": {
   "category": "game",
   "functions": {
