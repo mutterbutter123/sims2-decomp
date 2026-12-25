@@ -9344,6 +9344,24 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSOverlay.cpp": {
+  "category": "game",
+  "functions": {
+   "??_EcTSOverlay@@W3AEPAXI@Z": "a0bda33e",
+   "?Alpha@cTSOverlay@@UAEMXZ": "a0bdabc0",
+   "?Color@cTSOverlay@@UAE?AUcVector3@@XZ": "a0bdad70",
+   "?IsEnabled@cTSOverlay@@UAE_NXZ": "a0bdb1d0",
+   "?SetEnabled@cTSOverlay@@UAEX_N@Z": "a0bdb5a0",
+   "?SetTexture@cTSOverlay@@UAEXPBD@Z": "a0bdb650",
+   "?SetUserFlags@cTSOverlay@@UAEXG@Z": "a0bdb6c0",
+   "?UserFlags@cTSOverlay@@UAEGXZ": "a0bdc470"
+  },
+  "locals": {
+   "??_EcTSOverlay@@UAEPAXI@Z": "a0bda3d0",
+   "__ehhandler$?SetTexture@cTSOverlay@@UAEXPBD@Z": "a0d354ad"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSPatternCatalog.cpp": {
   "category": "game",
   "functions": {
