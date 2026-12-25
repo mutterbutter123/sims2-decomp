@@ -13454,6 +13454,18 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolStandardAction.cpp": {
+  "category": "game",
+  "functions": {
+   "?DoMessage@cTSUserToolStandardAction@@UAE_NPAVcIGZMessage2@@@Z": "a068bdb7",
+   "?Init@cTSUserToolStandardAction@@UAE_NPAVcIGZVariant@@@Z": "a068c50a",
+   "?Shutdown@cTSUserToolStandardAction@@UAE_NXZ": "a068e207"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSUserToolStandardAction@@UAE_NPAVcIGZMessage2@@@Z": "a0d4027d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolTerrainPaint.cpp": {
   "category": "game",
   "functions": {
