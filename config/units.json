@@ -2598,6 +2598,21 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZSndSegmentDataSourceUTalk.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZSndSegmentDataSourceUTalk@@UAEPAXI@Z": "a0b28954",
+   "?Close@cGZSndSegmentDataSourceUTalk@@UAE_NXZ": "a0b28976",
+   "?DataIsValid@cGZSndSegmentDataSourceUTalk@@UAE_NXZ": "a0b289d0",
+   "?Lock@cGZSndSegmentDataSourceUTalk@@UAE_NPAPAEPAK@Z": "a0b289f7",
+   "?Open@cGZSndSegmentDataSourceUTalk@@UAE_NXZ": "a0b28a6d",
+   "?Release@cGZSndSegmentDataSourceUTalk@@UAEIXZ": "a0b22bf1",
+   "?SetDataIsValid@cGZSndSegmentDataSourceUTalk@@UAE_N_N@Z": "a0b28c5e",
+   "?Unlock@cGZSndSegmentDataSourceUTalk@@UAE_NXZ": "a0b28c6e"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/GZ/cGZSndSegmentWavDataSource.cpp": {
   "category": "game",
   "functions": {
