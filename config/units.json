@@ -13438,6 +13438,25 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSelectCollDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcSelectCollectionDialog@@UAEPAXI@Z": "a07bb729",
+   "?GetSelectedCollection@cTSWinProcSelectCollectionDialog@@UAEIXZ": "a07bb748",
+   "?Initialize@cTSWinProcSelectCollectionDialog@@UAE_NPAPAVcIGZWin@@@Z": "a07bb757",
+   "?QueryInterface@cTSWinProcSelectCollectionDialog@@UAE_NIPAPAX@Z": "a07bb819",
+   "?SetCollectionType@cTSWinProcSelectCollectionDialog@@UAEXI@Z": "a07bb85e",
+   "?SetShowMaxisCreated@cTSWinProcSelectCollectionDialog@@UAEX_N@Z": "a07bb875",
+   "?onAttach@cTSWinProcSelectCollectionDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07bb9f5",
+   "?onBtnClickedID@cTSWinProcSelectCollectionDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07bba91",
+   "?onCommand@cTSWinProcSelectCollectionDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07bbac3"
+  },
+  "locals": {
+   "__ehhandler$?Initialize@cTSWinProcSelectCollectionDialog@@UAE_NPAPAVcIGZWin@@@Z": "a0d2077d",
+   "__ehhandler$?onAttach@cTSWinProcSelectCollectionDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d697c4"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSelectItemsDialog.cpp": {
   "category": "game",
   "functions": {
