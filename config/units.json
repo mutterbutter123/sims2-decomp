@@ -16112,6 +16112,7 @@
    "?clear@?$vector@V?$cRefHolder@VcITSSimDisplay@@@@V?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@@std@@QAEXXZ": "a0225aac",
    "?deallocate@?$allocator@V?$cRefHolder@VcITSSimDisplay@@@@@std@@QAEXQAV?$cRefHolder@VcITSSimDisplay@@@@I@Z": "a01444cd",
    "?onAttach@cTSWinProcFamilyDetails@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b8621",
+   "?onBtnClickedID@cTSWinProcFamilyDetails@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b8bec",
    "?onDetach@cTSWinProcFamilyDetails@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b8c2c"
   },
   "locals": {

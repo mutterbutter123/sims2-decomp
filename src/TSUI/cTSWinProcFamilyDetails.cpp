@@ -382,14 +382,14 @@ bool cTSWinProcFamilyDetails::onDetach(cIGZWin* window, const cGZMessage& messag
     return cRZWinProc4::onDetach(window, message);
 }
 
-// Not matching yet
 bool cTSWinProcFamilyDetails::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
     if (window) {
         uint32 clicked = message.mData2;
         uint32 first = mWindow->GetID() + 1;
-        if (clicked < first || clicked >= first + 8) return false;
-        mSelectedIndex = clicked - first;
-        RefreshFamilyDetails();
+        if (clicked >= first && clicked < first + 8) {
+            mSelectedIndex = clicked - first;
+            RefreshFamilyDetails();
+        }
         return true;
     }
     return false;
