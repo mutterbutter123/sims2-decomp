@@ -13854,6 +13854,22 @@
   },
   "profile": "cpp"
  },
+ "src/TSUI/GraphicsOptionsDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcGraphicsOptionsDialog@@UAEPAXI@Z": "a07ae935",
+   "?Initialize@cTSWinProcGraphicsOptionsDialog@@UAE_NPAPAVcIGZWin@@@Z": "a07af45b",
+   "?QueryInterface@cTSWinProcGraphicsOptionsDialog@@UAE_NIPAPAX@Z": "a07af847",
+   "?Show@cTSWinProcGraphicsOptionsDialog@@UAEXXZ": "a07afb98",
+   "?onCommand@cTSWinProcGraphicsOptionsDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07afebb",
+   "?onDetach@cTSWinProcGraphicsOptionsDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07afeee"
+  },
+  "locals": {
+   "__ehhandler$?Initialize@cTSWinProcGraphicsOptionsDialog@@UAE_NPAPAVcIGZWin@@@Z": "a0d53c55",
+   "__ehhandler$?Show@cTSWinProcGraphicsOptionsDialog@@UAEXXZ": "a0d1bd7d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/OptionsPanelCredits.cpp": {
   "category": "game",
   "functions": {
