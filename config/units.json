@@ -14960,6 +14960,16 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcAspirationDescr.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcAspirationDescription@@UAEPAXI@Z": "a0759b73",
+   "?GetWindowID@cTSWinProcAspirationDescription@@UAEIXZ": "a0759c1d",
+   "?QueryInterface@cTSWinProcAspirationDescription@@UAE_NIPAPAX@Z": "a075c26c"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcAspirationDialog.cpp": {
   "category": "game",
   "functions": {
