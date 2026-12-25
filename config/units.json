@@ -15286,6 +15286,24 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcCareerCatalog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcCareerRewardsCatalog@@UAEPAXI@Z": "a066832c",
+   "?CreateThumbnail@cTSWinProcCareerRewardsCatalog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0669451",
+   "?DoWinProcMessage0@cTSWinProcCareerRewardsCatalog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06699d3",
+   "?Refresh@cTSWinProcCareerRewardsCatalog@@UAEXXZ": "a066bb6a",
+   "?SetThumbnailID@cTSWinProcCareerRewardsCatalog@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a066de8b",
+   "?SetThumbnailItem@cTSWinProcCareerRewardsCatalog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a066dfcd",
+   "?onCommand@cTSWinProcCareerRewardsCatalog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a066fb81"
+  },
+  "locals": {
+   "__ehhandler$?CreateThumbnail@cTSWinProcCareerRewardsCatalog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d5638a",
+   "__ehhandler$?SetThumbnailID@cTSWinProcCareerRewardsCatalog@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d1ff9d",
+   "__ehhandler$?SetThumbnailItem@cTSWinProcCareerRewardsCatalog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcCareerThumb.cpp": {
   "category": "game",
   "functions": {
