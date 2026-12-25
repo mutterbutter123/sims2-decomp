@@ -17810,6 +17810,26 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcPhoneBookServices.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Emplace_one_at_back@F@?$vector@FV?$allocator@F@std@@@std@@AAEAAF$$QAF@Z": "a06df2de",
+   "??_GcTSWinProcPhoneBookServices@@UAEPAXI@Z": "a06df42f",
+   "?AddAvailableServices@cTSWinProcPhoneBookServices@@UAEXXZ": "a06df512",
+   "?AsITSWinProcPhoneBookDialog@cTSWinProcPhoneBookServices@@UAEPAVcITSWinProcPhoneBookDialog@@XZ": "a06df598",
+   "?OnOk@cTSWinProcPhoneBookServices@@UAE_NXZ": "a06df64b",
+   "?PreShow@cTSWinProcPhoneBookServices@@UAE_NXZ": "a06df6a7",
+   "?QueryInterface@cTSWinProcPhoneBookServices@@UAE_NIPAPAX@Z": "a06df771",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?onAttach@cTSWinProcPhoneBookServices@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06df7d7"
+  },
+  "locals": {
+   "__ehhandler$?PreShow@cTSWinProcPhoneBookServices@@UAE_NXZ": "a0d22ead"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcPhoneServices.cpp": {
   "category": "game",
   "functions": {
