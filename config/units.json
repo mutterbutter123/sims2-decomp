@@ -14404,6 +14404,27 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcPhoneBookNbrs.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??_GcTSWinProcPhoneBookNeighbors@@UAEPAXI@Z": "a06dff0f",
+   "?OnOk@cTSWinProcPhoneBookNeighbors@@UAE_NXZ": "a06e0148",
+   "?PreShow@cTSWinProcPhoneBookNeighbors@@UAE_NXZ": "a06e019f",
+   "?QueryInterface@cTSWinProcPhoneBookNeighbors@@UAE_NIPAPAX@Z": "a06e02fa",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?onAttach@cTSWinProcPhoneBookNeighbors@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06e11a8",
+   "?onBtnClickedID@cTSWinProcPhoneBookNeighbors@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06e1313",
+   "?onCommand@cTSWinProcPhoneBookNeighbors@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06e14f2",
+   "?onDetach@cTSWinProcPhoneBookNeighbors@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06e15e9"
+  },
+  "locals": {
+   "__ehhandler$?PreShow@cTSWinProcPhoneBookNeighbors@@UAE_NXZ": "a0d22ead",
+   "__ehhandler$?onAttach@cTSWinProcPhoneBookNeighbors@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5c2b4"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcPlaceLotDialog.cpp": {
   "category": "game",
   "functions": {
