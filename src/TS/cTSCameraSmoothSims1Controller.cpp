@@ -27,6 +27,9 @@ public:
     bool operator!=(const cRZAllocator&) const { return false; }
 };
 
+inline float MaxOf(float a, float b) { return a > b ? a : b; }  // guess
+inline float MinOf(float a, float b) { return a < b ? a : b; }  // guess
+
 struct cVector3 {  // guess
     cVector3() {}
     explicit cVector3(float value) {
@@ -40,6 +43,10 @@ struct cVector3 {  // guess
 
     cVector3 operator+(const cVector3& o) const { return cVector3(v[0] + o.v[0], v[1] + o.v[1], v[2] + o.v[2]); }
     cVector3 operator-(const cVector3& o) const { return cVector3(v[0] - o.v[0], v[1] - o.v[1], v[2] - o.v[2]); }
+    cVector3& operator-=(const cVector3& o) {
+        for (int i = 0; i < 3; i++) v[i] -= o.v[i];
+        return *this;
+    }
     float Length() const { return (float)sqrt((double)(v[0] * v[0] + v[1] * v[1] + v[2] * v[2])); }
 
     float v[3];
@@ -51,6 +58,9 @@ inline cVector3 operator*(cVector3 a, float scale) {
 
 struct cQuaternion {  // guess
     cQuaternion() : x(0.0f), y(0.0f), z(0.0f), w(1.0f) {}
+    cQuaternion(float x_, float y_, float z_, float w_) : x(x_), y(y_), z(z_), w(w_) {}
+
+    cQuaternion operator-() const { return cQuaternion(-x, -y, -z, -w); }
 
     cQuaternion& operator*=(const cQuaternion& o);
     cQuaternion operator*(const cQuaternion& o) const {
@@ -67,9 +77,62 @@ struct cMatrix3 {  // guess
     float m[9];
 };
 
+inline cVector3 operator*(const cMatrix3& a, const cVector3& b) {
+    return cVector3(a.m[0] * b.v[0] + a.m[1] * b.v[1] + a.m[2] * b.v[2],
+                    a.m[3] * b.v[0] + a.m[4] * b.v[1] + a.m[5] * b.v[2],
+                    a.m[6] * b.v[0] + a.m[7] * b.v[1] + a.m[8] * b.v[2]);
+}
+
+struct cTransform {  // guess
+    cTransform(const cQuaternion& rotation, const cVector3& translation)
+        : mTranslation(translation), mRotation(rotation) {}
+
+    cVector3 mTranslation;  // guess
+    cQuaternion mRotation;  // guess
+};
+
+// Turns the bits of a float into a number that sorts the same way.
+__forceinline int FloatToOrdered(float f) {  // guess
+    union {
+        float f;
+        uint32 u;
+    } c;
+    c.f = f;
+    uint32 sign = c.u >> 31;
+    c.u ^= (0u - sign) >> 1;
+    c.u += sign;
+    return c.u;
+}
+
+__forceinline bool AlmostEqual(float a, float b) {  // guess
+    int diff = FloatToOrdered(a) - FloatToOrdered(b);
+    return (diff >> 5) == (diff < 0 ? -1 : 0);
+}
+
+__forceinline bool AlmostEqual(const cVector3& a, const cVector3& b) {  // guess
+    return AlmostEqual(a.v[0], b.v[0]) && AlmostEqual(a.v[1], b.v[1]) && AlmostEqual(a.v[2], b.v[2]);
+}
+
+__forceinline bool AlmostEqual(const cQuaternion& a, const cQuaternion& b) {  // guess
+    return AlmostEqual(a.x, b.x) && AlmostEqual(a.y, b.y) && AlmostEqual(a.z, b.z) && AlmostEqual(a.w, b.w);
+}
+
+__forceinline bool AlmostEqual(const cTransform& a, const cTransform& b) {  // guess
+    return AlmostEqual(a.mTranslation, b.mTranslation) &&
+           (AlmostEqual(a.mRotation, b.mRotation) || AlmostEqual(a.mRotation, -b.mRotation));
+}
+
+cVector3 QuaternionToEuler(const cQuaternion& rotation);            // guess
+cMatrix3 EulerToMatrix(float x, float y, float z);                  // guess
 cMatrix3 LookAlong(const cVector3& direction, const cVector3& up);  // guess
 cQuaternion MatrixToQuaternion(const cMatrix3& matrix);             // guess
 extern const cVector3 kUpVector;                                    // guess
+
+inline cMatrix3 LookFromTo(const cVector3& from, const cVector3& to) {  // guess
+    cVector3 direction;
+    direction = to - from;
+    return LookAlong(direction, kUpVector);
+}
 
 typedef std::vector<float, cRZAllocator<float>> cRZFloatVector;  // guess
 
@@ -134,6 +197,7 @@ struct cSmoothedAngle {  // guess
         mPrevious = other.mPrevious;
         Set(other.mCurrent);
     }
+    void SetPrevious(float value) { mPrevious = value; }
     void Commit() { mPrevious = mCurrent; }
     float Value(bool current) const { return current ? mPrevious : mCurrent; }
 };
@@ -147,7 +211,15 @@ public:
     ~cRefHolder() {
         if (mPtr) mPtr->Release();
     }
-    cRefHolder& operator=(T* other);
+    cRefHolder& operator=(T* other) {
+        T* old = mPtr;
+        if (other != old) {
+            if (other) other->AddRef();
+            mPtr = other;
+            if (old) old->Release();
+        }
+        return *this;
+    }
 
     T* mPtr;
 };
@@ -172,7 +244,8 @@ public:
     virtual void Server00();
     virtual void Server01();
     virtual void Server02();
-    virtual bool Post(cTSWantMessage* message);  // guess
+    virtual bool Post(cTSWantMessage* message);                 // guess
+    virtual bool Send(cTSWantMessage* message, uint32 unused);  // guess
 };
 cTSMessageServer* GetMessageServer();
 
@@ -191,8 +264,154 @@ public:
 };
 
 namespace nGZSceneGraph {
-class cIViewerRefNode;
-class cICompositionTreeNode;
+struct cViewSpec {  // guess
+    uint32 mUnknown00[15];
+    float mFOV;  // guess
+};
+
+class cIViewerRefNode : public cIGZUnknown {
+public:
+    virtual void Viewer003();
+    virtual void Viewer004();
+    virtual void Viewer005();
+    virtual void Viewer006();
+    virtual void Viewer007();
+    virtual void Viewer008();
+    virtual void Viewer009();
+    virtual void Viewer010();
+    virtual void Viewer011();
+    virtual void Viewer012();
+    virtual void Viewer013();
+    virtual void Viewer014();
+    virtual void Viewer015();
+    virtual void Viewer016();
+    virtual void Viewer017();
+    virtual void Viewer018();
+    virtual void Viewer019();
+    virtual void Viewer020();
+    virtual void Viewer021();
+    virtual void Viewer022();
+    virtual void Viewer023();
+    virtual void Viewer024();
+    virtual void Viewer025();
+    virtual void Viewer026();
+    virtual void Viewer027();
+    virtual void Viewer028();
+    virtual void Viewer029();
+    virtual void Viewer030();
+    virtual void Viewer031();
+    virtual void Viewer032();
+    virtual void Viewer033();
+    virtual void Viewer034();
+    virtual void Viewer035();
+    virtual void Viewer036();
+    virtual void Viewer037();
+    virtual void Viewer038();
+    virtual void Viewer039();
+    virtual void Viewer040();
+    virtual void Viewer041();
+    virtual void Viewer042();
+    virtual void Viewer043();
+    virtual void Viewer044();
+    virtual void Viewer045();
+    virtual void Viewer046();
+    virtual void Viewer047();
+    virtual void Viewer048();
+    virtual void Viewer049();
+    virtual void Viewer050();
+    virtual void Viewer051();
+    virtual void Viewer052();
+    virtual cTransform GetTransform();                      // guess
+    virtual void Viewer054();
+    virtual void Viewer055();
+    virtual void Viewer056();
+    virtual void Viewer057();
+    virtual void Viewer058();
+    virtual void Viewer059();
+    virtual void Viewer060();
+    virtual void Viewer061();
+    virtual void Viewer062();
+    virtual void SetTransform(const cTransform& transform);  // guess
+    virtual void Viewer064();
+    virtual void Viewer065();
+    virtual void Viewer066();
+    virtual void Viewer067();
+    virtual void Viewer068();
+    virtual void Viewer069();
+    virtual void Viewer070();
+    virtual void Viewer071();
+    virtual void Viewer072();
+    virtual void Viewer073();
+    virtual void Viewer074();
+    virtual void Viewer075();
+    virtual void Viewer076();
+    virtual void Viewer077();
+    virtual void Viewer078();
+    virtual void Viewer079();
+    virtual void Viewer080();
+    virtual void Viewer081();
+    virtual void Viewer082();
+    virtual void Viewer083();
+    virtual void Viewer084();
+    virtual void Viewer085();
+    virtual void Viewer086();
+    virtual void Viewer087();
+    virtual void Viewer088();
+    virtual void Viewer089();
+    virtual void Viewer090();
+    virtual void Viewer091();
+    virtual void Viewer092();
+    virtual void Viewer093();
+    virtual void Viewer094();
+    virtual void Viewer095();
+    virtual void Viewer096();
+    virtual void Viewer097();
+    virtual void Viewer098();
+    virtual void Viewer099();
+    virtual void Viewer100();
+    virtual void Viewer101();
+    virtual void Viewer102();
+    virtual void Viewer103();
+    virtual void Viewer104();
+    virtual void Viewer105();
+    virtual void Viewer106();
+    virtual void Viewer107();
+    virtual void Viewer108();
+    virtual void Viewer109();
+    virtual void Viewer110();
+    virtual void Viewer111();
+    virtual void Viewer112();
+    virtual void Viewer113();
+    virtual void Viewer114();
+    virtual void Viewer115();
+    virtual void Viewer116();
+    virtual void Viewer117();
+    virtual void Viewer118();
+    virtual void Viewer119();
+    virtual void Viewer120();
+    virtual void Viewer121();
+    virtual void Viewer122();
+    virtual void Viewer123();
+    virtual void Viewer124();
+    virtual void Viewer125();
+    virtual void Viewer126();
+    virtual void Viewer127();
+    virtual void Viewer128();
+    virtual void Viewer129();
+    virtual void Viewer130();
+    virtual void Viewer131();
+    virtual void Viewer132();
+    virtual void Viewer133();
+    virtual void Viewer134();
+    virtual void Viewer135();
+    virtual void Viewer136();
+    virtual void Viewer137();
+    virtual void Viewer138();
+    virtual const cViewSpec& GetViewSpec(int index);         // guess
+    virtual cTransform GetWorldTransform(int index);         // guess
+};
+
+class cICompositionTreeNode : public cIGZUnknown {};
 }
 
 namespace nGZEvent {
@@ -242,8 +461,8 @@ public:
     virtual void Camera11() = 0;  // guess
     virtual void Camera12() = 0;  // guess
     virtual void FillDeviceMap(nGZEvent::cIInputDeviceMap* map) = 0;
-    virtual void Camera14() = 0;  // guess
-    virtual void Camera15() = 0;  // guess
+    virtual cVector3 Translation() = 0;
+    virtual cQuaternion Orientation() = 0;
     virtual void Camera16() = 0;  // guess
     virtual void Camera17() = 0;  // guess
     virtual void Camera18() = 0;  // guess
@@ -303,15 +522,15 @@ public:
     virtual void Camera11();
     virtual void Camera12();
     virtual void FillDeviceMap(nGZEvent::cIInputDeviceMap* map);
-    virtual void Camera14();
-    virtual void Camera15();
+    virtual cVector3 Translation();
+    virtual cQuaternion Orientation();
     virtual void Camera16();
     virtual void Camera17();
     virtual void Camera18();
     virtual bool DoMessage(cIGZMessage2* message);
 
-    virtual void Controller00();  // guess
-    virtual void Controller01();  // guess
+    virtual void SetTranslation(const cVector3& translation);
+    virtual void SetOrientation(const cQuaternion& orientation);
     virtual void Controller02();  // guess
 
     int mUnknown08[20];  // guess
@@ -363,7 +582,8 @@ public:
     virtual float CurrentDistance() = 0;
     virtual float CurrentNearClip() = 0;
     virtual float CurrentFarClip() = 0;
-    virtual void SetActive(bool active, const nGZSceneGraph::cIViewerRefNode* viewer, unsigned long time) = 0;
+    virtual void TransformCameraViewer(nGZSceneGraph::cIViewerRefNode* viewer, const cVector3& translation,
+                                       const cQuaternion& orientation) = 0;
     virtual const tSavedCameraPosition& GetSavedCamera() = 0;
     virtual void SetSavedCamera(const tSavedCameraPosition& saved) = 0;
 };
@@ -433,7 +653,8 @@ public:
     virtual float CurrentDistance();
     virtual float CurrentNearClip();
     virtual float CurrentFarClip();
-    virtual void SetActive(bool active, const nGZSceneGraph::cIViewerRefNode* viewer, unsigned long time);
+    virtual void TransformCameraViewer(nGZSceneGraph::cIViewerRefNode* viewer, const cVector3& translation,
+                                       const cQuaternion& orientation);
     virtual const tSavedCameraPosition& GetSavedCamera();
     virtual void SetSavedCamera(const tSavedCameraPosition& saved);
 
@@ -552,8 +773,22 @@ void cTSCameraSmoothSims1Controller::SetAdjustableCameraPitch(bool adjustable) {
     mbAdjustablePitch = adjustable;
 }
 
+// Not matching yet
+void cTSCameraSmoothSims1Controller::SetSubject(nGZSceneGraph::cICompositionTreeNode* node, const char* name,
+                                                unsigned long id) {
+    mSubjectNode = node;
+    mSubjectTarget = 0;
+    mSubjectName = name ? name : "";
+    mUnknown1dc = id;
+}
+
 void cTSCameraSmoothSims1Controller::SetSubjectOffset(const cVector3& offset) {
     mSubjectOffset = offset;
+}
+
+void cTSCameraSmoothSims1Controller::SetZoomLevels(const cRZFloatVector& distances, const cRZFloatVector& other) {
+    mZoomDistances = distances;
+    mZoomLevelValues = other;
 }
 
 // Not matching yet
@@ -565,12 +800,30 @@ void cTSCameraSmoothSims1Controller::SetCurrentZoomLevel(unsigned long level) {
     mbFlag200 = false;
 }
 
+void cTSCameraSmoothSims1Controller::SetClipPlanes(const cRZFloatVector& nearClips, const cRZFloatVector& farClips) {
+    mNearClips = nearClips;
+    mFarClips = farClips;
+}
+
+void cTSCameraSmoothSims1Controller::SetPitchAngles(const cRZFloatVector& low, const cRZFloatVector& high) {
+    mLowPitches.clear();
+    mHighPitches.clear();
+    for (uint32 i = 0; i < low.size(); i++) {
+        mLowPitches.push_back(low[i] * (3.14159265f / 180.0f));
+        mHighPitches.push_back(high[i] * (3.14159265f / 180.0f));
+    }
+}
+
 void cTSCameraSmoothSims1Controller::SetViewSlope(float slope) {
     mViewSlope = slope;
 }
 
 void cTSCameraSmoothSims1Controller::SetWheelScaling(float scaling) {
     mWheelScaling = scaling;
+}
+
+void cTSCameraSmoothSims1Controller::SetOrientations(const cRZFloatVector& orientations) {
+    mOrientations = orientations;
 }
 
 // Not matching yet
@@ -593,6 +846,16 @@ void cTSCameraSmoothSims1Controller::SetZoomDuration(unsigned long duration) {
 
 void cTSCameraSmoothSims1Controller::SetSpinDuration(unsigned long duration) {
     mHeading.mDuration = duration;
+}
+
+void cTSCameraSmoothSims1Controller::SetEdgeConstraints(float left, float top, float right, float bottom) {
+    if (left + right < 1.0f && top + bottom < 1.0f) {
+        mEdgeConstraints.clear();
+        mEdgeConstraints.push_back(left);
+        mEdgeConstraints.push_back(top);
+        mEdgeConstraints.push_back(right);
+        mEdgeConstraints.push_back(bottom);
+    }
 }
 
 bool cTSCameraSmoothSims1Controller::Tracking() {
@@ -728,6 +991,60 @@ void cTSCameraSmoothSims1Controller::MatchThisControllerWith(const cITSCameraSmo
 }
 
 // Not matching yet
+void cTSCameraSmoothSims1Controller::MatchThisControllerWith(const nGZSceneGraph::cIViewerRefNode* node) {
+    nGZSceneGraph::cIViewerRefNode* viewer = const_cast<nGZSceneGraph::cIViewerRefNode*>(node);
+    cVector3 position = viewer->GetWorldTransform(0).mTranslation;
+    cQuaternion rotation = viewer->GetWorldTransform(0).mRotation;
+    float fov = viewer->GetViewSpec(0).mFOV;
+    cVector3 angles = QuaternionToEuler(rotation);
+    float pitch = -angles.v[0];
+    float slope;
+    mOrientation = cQuaternion(0.0f, 0.0f, 0.0f, 1.0f);
+    mHeadingOffset = 0.0f;
+    if (mbAdjustablePitch && mLowPitches.size() && mHighPitches.size()) {
+        slope = MinOf(mHighPitches.back(), MaxOf(mLowPitches.back(), pitch));
+    } else {
+        slope = mViewSlope;
+        angles.v[0] = -slope;
+    }
+    float heading = angles.v[2] - 3.14159265f * 0.5f;
+    mHeading.SetPrevious(heading);
+    mHeading.Set(heading);
+    mSmoothed128.SetPrevious(fov);
+    mSmoothed128.Set(fov);
+    float distance = (position.v[2] - mSubjectOffset.v[2]) / (float)sin((double)slope);
+    mDistance = ClampDistanceAlongCurve(distance);
+    mZoomDistance.SetPrevious(mDistance);
+    mZoomDistance.Set(mDistance);
+    cMatrix3 matrix = EulerToMatrix(angles.v[0], 0.0f, angles.v[2]);
+    position = matrix * cVector3(0.0f, mDistance, 0.0f) + position;
+    position -= mSubjectOffset;
+    position.v[2] = 0.0f;
+    mSubject.SetPrevious(position);
+    mSubject.Set(position);
+    uint32 level;
+    uint32 last = mZoomDistances.size() - 1;
+    for (level = 0; level < last; level++) {
+        if (mDistance >= mZoomDistances[level]) break;
+    }
+    SetCurrentZoomLevel(level);
+    mbFlag200 = true;
+    float t = (mZoomDistances[mMode] - mDistance) / (mZoomDistances[mMode] - mZoomDistances[mMode + 1]);
+    float low = mLowPitches[mMode] - (mLowPitches[mMode] - mLowPitches[mMode + 1]) * t;
+    float high = mHighPitches[mMode] - (mHighPitches[mMode] - mHighPitches[mMode + 1]) * t;
+    float fraction = slope;
+    if (fraction < low) fraction = low;
+    if (fraction > high) fraction = high;
+    fraction = (fraction - low) / (high - low);
+    mPitch.SetPrevious(fraction);
+    mPitch.Set(fraction);
+    if (!mNearClips.empty() && !mFarClips.empty()) {
+        mNearClip.Set(mNearClips[mMode]);
+        mFarClip.Set(mFarClips[mMode]);
+    }
+    CommitSmoothing();
+}
+
 void cTSCameraSmoothSims1Controller::ZoomInterpolationParamsFromDistanceAlongCurve(
     unsigned long* low, unsigned long* high, float* t, float distance) {
     unsigned long lowIndex;
@@ -735,8 +1052,8 @@ void cTSCameraSmoothSims1Controller::ZoomInterpolationParamsFromDistanceAlongCur
     float fraction;
     unsigned long count = mZoomDistances.size();
     if (count < 2) {
-        lowIndex = 0;
         highIndex = 0;
+        lowIndex = 0;
         fraction = 0.0f;
     } else {
         unsigned long i;
@@ -744,8 +1061,8 @@ void cTSCameraSmoothSims1Controller::ZoomInterpolationParamsFromDistanceAlongCur
             if (distance >= mZoomDistances[i]) break;
         }
         lowIndex = i ? i - 1 : i;
-        highIndex = count - 1;
-        if (lowIndex + 1 < count) highIndex = lowIndex + 1;
+        highIndex = lowIndex + 1;
+        if (highIndex >= count) highIndex = count - 1;
         fraction = (mZoomDistances[lowIndex] - distance)
                  / (mZoomDistances[lowIndex] - mZoomDistances[highIndex]);
         fraction = 0.0f > fraction ? 0.0f : fraction;
@@ -775,7 +1092,6 @@ bool cTSCameraSmoothSims1Controller::DoMessage(cGZMessage& message) {
     return true;
 }
 
-// Not matching yet
 void cTSCameraSmoothSims1Controller::ViewerPositionAndOrientationFromDistanceAlongCurve(
     cVector3* position, cQuaternion* orientation, float distance, bool current) {
     float slope = mViewSlope;
@@ -788,15 +1104,14 @@ void cTSCameraSmoothSims1Controller::ViewerPositionAndOrientationFromDistanceAlo
         float highPitch = mHighPitches[low] + (mHighPitches[high] - mHighPitches[low]) * t;
         slope = (float)tan((double)(lowPitch + (highPitch - lowPitch) * mPitch.Value(current)));
     }
-    distance /= (float)sqrt((double)(slope * slope + 1.0f));
+    float radius = distance / (float)sqrt((double)(slope * slope + 1.0f));
     cVector3 subject = mSubject.Value(current) + mSubjectOffset;
     float heading = mHeading.Value(current);
-    position->v[0] = (float)cos((double)(heading + mHeadingOffset)) * distance + subject.v[0];
-    position->v[1] = (float)sin((double)(heading + mHeadingOffset)) * distance + subject.v[1];
-    position->v[2] = distance * slope + subject.v[2];
-    cVector3 direction;
-    direction = subject - *position;
-    *orientation = mOrientation * MatrixToQuaternion(LookAlong(direction, kUpVector));
+    position->v[0] = (float)cos((double)(heading + mHeadingOffset)) * radius + subject.v[0];
+    position->v[1] = (float)sin((double)(heading + mHeadingOffset)) * radius + subject.v[1];
+    position->v[2] = radius * slope + subject.v[2];
+    cMatrix3 look = LookFromTo(*position, subject);
+    *orientation = mOrientation * MatrixToQuaternion(look);
 }
 
 float cTSCameraSmoothSims1Controller::Zoom() {
@@ -809,6 +1124,26 @@ float cTSCameraSmoothSims1Controller::Zoom() {
     if (distance > farthest) return 0.0f;
     if (nearest > distance) return 1.0f;
     return 1.0f - (distance - nearest) / range;
+}
+
+// Not matching yet
+void cTSCameraSmoothSims1Controller::TransformCameraViewer(nGZSceneGraph::cIViewerRefNode* viewer,
+                                                           const cVector3& translation,
+                                                           const cQuaternion& orientation) {
+    SetTranslation(translation);
+    SetOrientation(orientation);
+    if (viewer) {
+        cTransform transform(Orientation(), Translation());
+        if (!AlmostEqual(transform, viewer->GetTransform())) {
+            viewer->SetTransform(transform);
+            cTSMessageServer* server = GetMessageServer();
+            if (server) {
+                cCameraMessageHolder message(new cTSWantMessage);
+                message->SetType(0xad07f2ce);
+                server->Send(message, 0);
+            }
+        }
+    }
 }
 
 const tSavedCameraPosition& cTSCameraSmoothSims1Controller::GetSavedCamera() {
