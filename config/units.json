@@ -9841,6 +9841,28 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSOverlayManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@VcTSOverlayRef@@PAX@std@@@std@@@?$_List_node@VcTSOverlayRef@@PAX@std@@SAXAAV?$allocator@U?$_List_node@VcTSOverlayRef@@PAX@std@@@1@PAU01@@Z": "a046f6d0",
+   "??1cTSOverlayManager@@UAE@XZ": "a0bda200",
+   "??_EcTSOverlayManager@@W7AEPAXI@Z": "a0bda346",
+   "?GetStatsString@cTSOverlayManager@@UAEXAAVcIGZString@@@Z": "a0bdb170",
+   "?Init@cTSOverlayManager@@UAE_NXZ": "a0bdb190",
+   "?QueryInterface@cTSOverlayManager@@UAE_NIPAPAX@Z": "a0bdb350",
+   "?RemoveOverlay@cTSOverlayManager@@UAEXPAVcITSOverlay@@@Z": "a0bdb390",
+   "?SetDimensions@cTSOverlayManager@@UAEXMII@Z": "a0bdb4d0",
+   "?SetDimensions@cTSOverlayManager@@UAEXMMMII@Z": "a0bdb500",
+   "?Shutdown@cTSOverlayManager@@UAE_NXZ": "a0bdb6d0"
+  },
+  "locals": {
+   "??_EcTSOverlayManager@@UAEPAXI@Z": "a0bda420",
+   "__ehhandler$??$_Free_non_head@V?$allocator@U?$_List_node@VcTSOverlayRef@@PAX@std@@@std@@@?$_List_node@VcTSOverlayRef@@PAX@std@@SAXAAV?$allocator@U?$_List_node@VcTSOverlayRef@@PAX@std@@@1@PAU01@@Z": "a0d18e90",
+   "__ehhandler$??1cTSOverlayManager@@UAE@XZ": "a0d18e90",
+   "__ehhandler$?RemoveOverlay@cTSOverlayManager@@UAEXPAVcITSOverlay@@@Z": "a0d18d70"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSPatternCatalog.cpp": {
   "category": "game",
   "functions": {
