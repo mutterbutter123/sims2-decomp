@@ -15246,6 +15246,23 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcEditPlaylistDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcEditCustomPlaylistDialog@@UAEPAXI@Z": "a0717f64",
+   "?DoMessage@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAVcIGZMessage2@@@Z": "a07183a8",
+   "?OnButton@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0719e25",
+   "?QueryInterface@cTSWinProcEditCustomPlaylistDialog@@UAE_NIPAPAX@Z": "a0719466",
+   "?Show@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAPAVcIGZDialogWindow@@@Z": "a07189c0",
+   "?onAttach@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0719d30",
+   "?onDetach@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071a074"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAVcIGZMessage2@@@Z": "a0d1f6bd",
+   "__ehhandler$?Show@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAPAVcIGZDialogWindow@@@Z": "a0d2077d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcEnthusiasmThumb.cpp": {
   "category": "game",
   "functions": {
