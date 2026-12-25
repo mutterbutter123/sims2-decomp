@@ -20009,6 +20009,19 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcZodiacCtrl.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcZodiacCtrl@@UAE@XZ": "a075e4ec",
+   "??_GcTSWinProcZodiacCtrl@@UAEPAXI@Z": "a075e536",
+   "?OnButtonClicked@cTSWinProcZodiacCtrl@@UAEXI@Z": "a075e5d1",
+   "?onDetach@cTSWinProcZodiacCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075e6b8"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcZodiacCtrl@@UAE@XZ": "a0d18e90"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinReiaPlayer.cpp": {
   "category": "game",
   "functions": {
