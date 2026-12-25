@@ -17231,6 +17231,16 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSeasonProgress.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcSeasonProgressionCtrl@@UAEPAXI@Z": "a07d4619",
+   "?onCommand@cTSWinProcSeasonProgressionCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d4e52",
+   "?onDetach@cTSWinProcSeasonProgressionCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d4e6e"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSeasonSequenceDlg.cpp": {
   "category": "game",
   "functions": {
