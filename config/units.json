@@ -3556,6 +3556,26 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinOutline.cpp": {
+  "category": "game",
+  "functions": {
+   "?DoMessage@cGZWinOutline@@UAE_NAAUcGZMessage@@@Z": "a095f65d",
+   "?GetDarkOutlineColor@cGZWinOutline@@UAEIXZ": "a095fa59",
+   "?GetFillColor@cGZWinOutline@@UAEIXZ": "a095fa51",
+   "?GetLightOutlineColor@cGZWinOutline@@UAEIXZ": "a095fa23",
+   "?GetPolyCount@cGZWinOutline@@UAEJXZ": "a095fa87",
+   "?GetShapePoly@cGZWinOutline@@UAE_NPAUcRZPoint@@@Z": "a095fa9b",
+   "?GetVertexBounds@cGZWinOutline@@UAEXAAUcRZRect@@@Z": "a06abfc7",
+   "?QueryInterface@cGZWinOutline@@UAE_NIPAPAX@Z": "a095fb0b",
+   "?ResizeToFitVertexBounds@cGZWinOutline@@UAEX_N@Z": "a095fb35",
+   "?SetColor@cGZWinOutline@@UAEXHJJJ@Z": "a095fbdf",
+   "?SetDarkOutlineColor@cGZWinOutline@@UAEXI@Z": "a095fca1",
+   "?SetFillColor@cGZWinOutline@@UAEXI@Z": "a095fc91",
+   "?SetLightOutlineColor@cGZWinOutline@@UAEXI@Z": "a095fc53"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinPieMenu.cpp": {
   "category": "game",
   "functions": {

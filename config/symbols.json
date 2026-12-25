@@ -2939,6 +2939,7 @@
  "?GetView@cTSUserToolObject@@QAEPAVcITSCamera@@XZ": "a01674d0",
  "?GetView@cTSUserToolObject@@QAEPAVcTSPlacementView@@XZ": "a01674d0",
  "?GetWallTile@@YA?AUcWallTile@@ABUcWallLocator@@@Z": "a07eed90",
+ "?GetWinFillColor@cGZWin@@QAEIXZ": "a09316c1",
  "?GetWindowCaption@@YA_NPAVcIGZWin@@AAVcRZString@@@Z": "a0b60b80",
  "?GetZodiacSignName@@YAPBDH@Z": "a0c0c42e",
  "?GoalLess@@YA_NABUcTSRouteGoal@@0@Z": "a04e8280",
