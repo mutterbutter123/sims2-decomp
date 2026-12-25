@@ -13360,6 +13360,16 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolNHoodEyedropper.cpp": {
+  "category": "game",
+  "functions": {
+   "?Init@cTSUserToolNHoodEyedropper@@UAE_NPAVcIGZVariant@@@Z": "a06c0879",
+   "?KeyCommand@cTSUserToolNHoodEyedropper@@UAE_NPAVcIGZMessage2@@_N@Z": "a06c08b4",
+   "?Shutdown@cTSUserToolNHoodEyedropper@@UAE_NXZ": "a06c0afc"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolObject.cpp": {
   "category": "game",
   "functions": {
