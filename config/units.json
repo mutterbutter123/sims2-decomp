@@ -12834,6 +12834,28 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcInventoryGrid.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinProcInventoryGrid@@UAE@XZ": "a07c8082",
+   "??_GcTSWinProcInventoryGrid@@UAEPAXI@Z": "a07c80e8",
+   "?CreateThumbnail@cTSWinProcInventoryGrid@@UAEPAVcTSWinProcInventoryGridThumbnail@@XZ": "a07c818e",
+   "?GetItemCount@cTSWinProcInventoryGrid@@UAEIXZ": "a07c81c0",
+   "?Init@cTSWinProcInventoryGrid@@UAE_NPAX0@Z": "a07c849c",
+   "?QueryInterface@cTSWinProcInventoryGrid@@UAE_NIPAPAX@Z": "a07c8224",
+   "?Reset@cTSWinProcInventoryGrid@@UAEX_N@Z": "a07c8175",
+   "?Shutdown@cTSWinProcInventoryGrid@@UAE_NPAX0@Z": "a07c8500",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@GV?$allocator@G@std@@@std@@AAEXXZ": "a06e9dd1"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcInventoryGrid@@UAE@XZ": "a0d18e90",
+   "__ehhandler$?CreateThumbnail@cTSWinProcInventoryGrid@@UAEPAVcTSWinProcInventoryGridThumbnail@@XZ": "a0d2226f",
+   "__ehhandler$?Init@cTSWinProcInventoryGrid@@UAE_NPAX0@Z": "a0d566a0"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcInventoryNew.cpp": {
   "category": "game",
   "functions": {
