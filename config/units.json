@@ -776,6 +776,29 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZDrawContextRenderToHardware.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZDrawContextRenderToHardware@@UAEPAXI@Z": "a08baf80",
+   "?AddRef@cGZDrawContextRenderToHardware@@UAEIXZ": "a08b8290",
+   "?Draw@cGZDrawContextRenderToHardware@@UAEHHPBMJ@Z": "a08b8b70",
+   "?GetCanvasArea@cGZDrawContextRenderToHardware@@UAEXAAUcRZRect@@@Z": "a08b8380",
+   "?Init@cGZDrawContextRenderToHardware@@UAE_NPAVcIGZUnknown@@@Z": "a08b82f0",
+   "?QueryInterface@cGZDrawContextRenderToHardware@@UAE_NIPAPAX@Z": "a08b82c0",
+   "?Release@cGZDrawContextRenderToHardware@@UAEIXZ": "a08b82a0",
+   "?Resume@cGZDrawContextRenderToHardware@@UAEXXZ": "a08b8b60",
+   "?SetAlphaBlend@cGZDrawContextRenderToHardware@@UAEXH@Z": "a08b8ab0",
+   "?SetAlphaMode@cGZDrawContextRenderToHardware@@UAEX_N@Z": "a08b8af0",
+   "?SetAntialiasing@cGZDrawContextRenderToHardware@@UAEX_N@Z": "a08b8b10",
+   "?SetBltModulate@cGZDrawContextRenderToHardware@@UAEX_N@Z": "a08b8b00",
+   "?SetBltTiling@cGZDrawContextRenderToHardware@@UAEXABUcRZRect@@@Z": "a08b89a0",
+   "?SetClipRect@cGZDrawContextRenderToHardware@@UAEXABUcRZRect@@@Z": "a08b8520",
+   "?SetColorTable@cGZDrawContextRenderToHardware@@UAEXJJPBK@Z": "a08b85d0",
+   "?Suspend@cGZDrawContextRenderToHardware@@UAEXXZ": "a08b8b40"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDrawSystem.cpp": {
   "category": "game",
   "functions": {
