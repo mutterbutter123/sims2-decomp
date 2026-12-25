@@ -15328,6 +15328,20 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcFindRoommateDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcFindRoommateDialog@@UAEPAXI@Z": "a071eb74",
+   "?AsITSObjectDialog@cTSWinProcFindRoommateDialog@@UAEPAVcITSObjectDialog@@XZ": "a01490a0",
+   "?OnButton@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fbd9",
+   "?QueryInterface@cTSWinProcFindRoommateDialog@@UAE_NIPAPAX@Z": "a071f49a",
+   "?onAttach@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fb15",
+   "?onCommand@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fc19",
+   "?onDetach@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fc85"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcFoodJudgingDlg.cpp": {
   "category": "game",
   "functions": {
