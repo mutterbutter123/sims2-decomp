@@ -10746,6 +10746,37 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcAlbumBlogBin.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$cRZAllocator@V?$cWinPtr@VcIAlbumEntry@@@@@@@std@@YAXPAV?$cWinPtr@VcIAlbumEntry@@@@QAV1@AAV?$cRZAllocator@V?$cWinPtr@VcIAlbumEntry@@@@@@@Z": "a02226cc",
+   "??_G?$cWinPtr@VcIAlbumEntry@@@@QAEPAXI@Z": "a021450d",
+   "??_GcTSWinProcAlbumBlogBin@@UAEPAXI@Z": "a0764e4b",
+   "?CreateThumbnail@cTSWinProcAlbumBlogBin@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0764e8c",
+   "?DoMessage@cTSWinProcAlbumBlogBin@@UAE_NPAVcIGZMessage2@@@Z": "a0764f9a",
+   "?GetItemCount@cTSWinProcAlbumBlogBin@@UAEIXZ": "a05da144",
+   "?Hide@cTSWinProcAlbumBlogBin@@UAEXXZ": "a076525a",
+   "?Init@cTSWinProcAlbumBlogBin@@UAE_NPAX0@Z": "a07659cb",
+   "?IsVisible@cTSWinProcAlbumBlogBin@@UAE_NXZ": "a076526a",
+   "?QueryInterface@cTSWinProcAlbumBlogBin@@UAE_NIPAPAX@Z": "a07653f1",
+   "?RefreshThumbnails@cTSWinProcAlbumBlogBin@@UAEXI@Z": "a0765770",
+   "?SetThumbnailID@cTSWinProcAlbumBlogBin@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a076587b",
+   "?SetThumbnailItem@cTSWinProcAlbumBlogBin@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a07658e7",
+   "?Show@cTSWinProcAlbumBlogBin@@UAEXXZ": "a0765984",
+   "?Shutdown@cTSWinProcAlbumBlogBin@@UAE_NPAX0@Z": "a0765ca9",
+   "?UpdateAlbumBlogBin@cTSWinProcAlbumBlogBin@@UAEXXZ": "a0765996",
+   "?clear@?$vector@V?$cWinPtr@VcIAlbumEntry@@@@V?$cRZAllocator@V?$cWinPtr@VcIAlbumEntry@@@@@@@std@@QAEXXZ": "a0225aac",
+   "?onCommand@cTSWinProcAlbumBlogBin@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0765b97"
+  },
+  "locals": {
+   "__ehhandler$??_G?$cWinPtr@VcIAlbumEntry@@@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?CreateThumbnail@cTSWinProcAlbumBlogBin@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d4c540",
+   "__ehhandler$?SetThumbnailID@cTSWinProcAlbumBlogBin@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d1ff9d",
+   "__ehhandler$?SetThumbnailItem@cTSWinProcAlbumBlogBin@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d",
+   "__ehhandler$?onCommand@cTSWinProcAlbumBlogBin@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d1b65a"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcAlbumShotsBin.cpp": {
   "category": "game",
   "functions": {
