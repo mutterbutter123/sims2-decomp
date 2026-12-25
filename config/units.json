@@ -8404,6 +8404,37 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSPatternCatalog.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSCANHEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSCANHEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSCANHEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSCANHEntry@@@@@std@@PAX@1@@Z": "a01fc790",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSFenceEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSFenceEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSFenceEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSFenceEntry@@@@@std@@PAX@1@@Z": "a01fc790",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSProductPatternEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSProductPatternEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSProductPatternEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSProductPatternEntry@@@@@std@@PAX@1@@Z": "a01fc790",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@PAX@1@@Z": "a01fc790",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@PAX@1@@Z": "a01fc790",
+   "??E?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSProductPatternEntry@@@@@std@@@std@@@std@@@std@@QAEAAV01@XZ": "a015dc50",
+   "?DeleteEntry@cTSPatternCatalog@@UAE_NPAVcITSPatternEntryBase@@@Z": "a0ca1280",
+   "?ParseCatalog@cTSPatternCatalog@@UAEIXZ": "a0ca2a40",
+   "?QueryCANHProducts@cTSPatternCatalog@@UAEXAAV?$vector@PBVcITSCANHEntry@@V?$allocator@PBVcITSCANHEntry@@@std@@@std@@@Z": "a0ca2f10",
+   "?QueryFences@cTSPatternCatalog@@UAEXAAV?$vector@PBVcITSFenceEntry@@V?$allocator@PBVcITSFenceEntry@@@std@@@std@@@Z": "a0ca3240",
+   "?QueryInterface@cTSPatternCatalog@@UAE_NIPAPAX@Z": "a0ca3060",
+   "?QueryProductPatternsByType@cTSPatternCatalog@@UAEXAAV?$vector@PBVcITSProductPatternEntry@@V?$allocator@PBVcITSProductPatternEntry@@@std@@@std@@I@Z": "a0ca3170",
+   "?QueryRoofPatterns@cTSPatternCatalog@@UAEXAAV?$vector@PBVcITSRoofPatternEntry@@V?$allocator@PBVcITSRoofPatternEntry@@@std@@@std@@@Z": "a0ca2e70",
+   "?QueryTerrainPaints@cTSPatternCatalog@@UAEXAAV?$vector@PBVcITSTerrainPaintEntry@@V?$allocator@PBVcITSTerrainPaintEntry@@@std@@@std@@@Z": "a0ca32e0",
+   "?RemoveAllEntries@cTSPatternCatalog@@UAEXXZ": "a0ca4630",
+   "?Shutdown@cTSPatternCatalog@@UAE_NXZ": "a0ca4970"
+  },
+  "locals": {
+   "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSCANHEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSCANHEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSCANHEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSCANHEntry@@@@@std@@PAX@1@@Z": "a0d18e90",
+   "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSFenceEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSFenceEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSFenceEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSFenceEntry@@@@@std@@PAX@1@@Z": "a0d18e90",
+   "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSProductPatternEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSProductPatternEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSProductPatternEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSProductPatternEntry@@@@@std@@PAX@1@@Z": "a0d18e90",
+   "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@PAX@1@@Z": "a0d18e90",
+   "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@PAX@1@@Z": "a0d18e90",
+   "__ehhandler$?DeleteEntry@cTSPatternCatalog@@UAE_NPAVcITSPatternEntryBase@@@Z": "a0d87e5d",
+   "__ehhandler$?ParseCatalog@cTSPatternCatalog@@UAEIXZ": "a0d8828d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSPersistContext.cpp": {
   "category": "game",
   "functions": {
