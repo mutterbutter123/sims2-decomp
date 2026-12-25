@@ -13498,6 +13498,36 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSimChooser.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@PAX@std@@@1@PAU01@@Z": "a0606801",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcITSPerson@@@@PAX@std@@@std@@@?$_List_node@V?$cRZAutoRefCount@VcITSPerson@@@@PAX@std@@SAXAAV?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcITSPerson@@@@PAX@std@@@1@PAU01@@Z": "a0213db2",
+   "??$_Freenode@V?$allocator@U?$_List_node@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@PAX@std@@@1@PAU01@@Z": "a0606828",
+   "??$_Freenode@V?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcITSPerson@@@@PAX@std@@@std@@@?$_List_node@V?$cRZAutoRefCount@VcITSPerson@@@@PAX@std@@SAXAAV?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcITSPerson@@@@PAX@std@@@1@PAU01@@Z": "a0213e55",
+   "??0?$list@V?$cRZAutoRefCount@VcITSPerson@@@@V?$allocator@V?$cRZAutoRefCount@VcITSPerson@@@@@std@@@std@@QAE@XZ": "a0141d1c",
+   "??1?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@QAE@XZ": "a06069a8",
+   "??_G?$cRZAutoRefCount@VcITSPerson@@@@QAEPAXI@Z": "a021450d",
+   "??_GcTSWinProcSimChooser@@UAEPAXI@Z": "a062f7b4",
+   "?Attach@cTSWinProcSimChooser@@UAE_NPAVcIGZWin@@@Z": "a062f7f5",
+   "?Detach@cTSWinProcSimChooser@@UAE_NXZ": "a062f823",
+   "?DoWinProcMessage@cTSWinProcSimChooser@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a062f94e",
+   "?HasPets@cTSWinProcSimChooser@@UAE_NXZ": "a062fc50",
+   "?Hide@cTSWinProcSimChooser@@UAEXXZ": "a062fc60",
+   "?QueryInterface@cTSWinProcSimChooser@@UAE_NIPAPAX@Z": "a062fc70",
+   "?Refresh@cTSWinProcSimChooser@@UAEXXZ": "a062fd11",
+   "?Reposition@cTSWinProcSimChooser@@UAEXXZ": "a062fdeb",
+   "?Show@cTSWinProcSimChooser@@UAEXXZ": "a06300de",
+   "?clear@?$list@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@V?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@@2@@std@@QAEXXZ": "a0607aa3",
+   "?onDetach@cTSWinProcSimChooser@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0631d9e"
+  },
+  "locals": {
+   "__ehhandler$??1?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@QAE@XZ": "a0d18b50",
+   "__ehhandler$??_G?$cRZAutoRefCount@VcITSPerson@@@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?Refresh@cTSWinProcSimChooser@@UAEXXZ": "a0d5240c"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSimChooserThumb.cpp": {
   "category": "game",
   "functions": {
