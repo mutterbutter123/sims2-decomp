@@ -12502,6 +12502,28 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolStairsRailing.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSUserToolStairsRailing@@QAE@XZ": "a06b2c5a",
+   "??_GcTSUserToolStairsRailing@@UAEPAXI@Z": "a06b2cf6",
+   "?AbortOperation@cTSUserToolStairsRailing@@UAEXXZ": "a06b2d15",
+   "?Deactivate@cTSUserToolStairsRailing@@UAEXXZ": "a06b3029",
+   "?GetID@cTSUserToolStairsRailing@@UAEIXZ": "a06b3081",
+   "?Init@cTSUserToolStairsRailing@@UAE_NPAVcIGZVariant@@@Z": "a06b3087",
+   "?IsOnPickedSide@cTSUserToolStairsRailing@@SA_NPAVcITSStairsObject@@ABUcVector3@@@Z": "a06b3279",
+   "?OnButtonDown@cTSUserToolStairsRailing@@UAEXABUcRZPoint@@@Z": "a06b31a4",
+   "?OnButtonUp@cTSUserToolStairsRailing@@UAEXABUcRZPoint@@@Z": "a06b31bb",
+   "?OnMove@cTSUserToolStairsRailing@@UAEXABUcRZPoint@@@Z": "a06b3262",
+   "?Shutdown@cTSUserToolStairsRailing@@UAE_NXZ": "a06b32f7",
+   "?StateChange@cTSUserToolStairsRailing@@UAEXI@Z": "a06b3330",
+   "?Update@cTSUserToolStairsRailing@@QAEXXZ": "a06b3361"
+  },
+  "locals": {
+   "__ehhandler$??0cTSUserToolStairsRailing@@QAE@XZ": "a0d59fa2"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolTerrainPaint.cpp": {
   "category": "game",
   "functions": {
