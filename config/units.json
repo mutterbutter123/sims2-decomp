@@ -7927,6 +7927,31 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSCameraMayaController.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSCameraMayaController@@QAE@XZ": "a0cc12b0",
+   "??_GcTSCameraMayaController@@UAEPAXI@Z": "a0cc1480",
+   "?Behavior03@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$R4PA@BA@PPPPPPPM@BA@AEXIIII@Z": "a0cc1bc4",
+   "?Behavior05@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$R4PA@BA@PPPPPPPM@BA@AEXIII@Z": "a0cc1f16",
+   "?Behavior06@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$R4PA@BA@PPPPPPPM@BA@AEXIII@Z": "a0cc1b12",
+   "?Behavior08@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$R4PA@BA@PPPPPPPM@BA@AEXIII@Z": "a0cc1815",
+   "?Behavior09@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$R4PA@BA@PPPPPPPM@BA@AEXIII@Z": "a0cc182c",
+   "?Behavior11@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$R4PA@BA@PPPPPPPM@BA@AEXXZ": "a0cc1d35"
+  },
+  "locals": {
+   "__ehhandler$??0cTSCameraMayaController@@QAE@XZ": "a0d8a1c4"
+  },
+  "profile": "cpp"
+ },
+ "src/TS/cTSCameraMayaController_b.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSCameraMayaController@@UAE@XZ": "a0cc13d0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSCameraMouseController.cpp": {
   "category": "game",
   "functions": {
