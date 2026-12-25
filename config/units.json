@@ -14394,6 +14394,21 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/OptionsPanelCamera.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcOptionsPanelCamera@@UAEPAXI@Z": "a0651941",
+   "?DoMessage@cTSWinProcOptionsPanelCamera@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0651968",
+   "?IsKeyDigit@cTSWinProcOptionsPanelCamera@@UAE_NI@Z": "a0651caa",
+   "?QueryInterface@cTSWinProcOptionsPanelCamera@@UAE_NIPAPAX@Z": "a0651cbd",
+   "?ToggleButton@cTSWinProcOptionsPanelCamera@@UAEXI@Z": "a0652569",
+   "?onDetach@cTSWinProcOptionsPanelCamera@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0653216"
+  },
+  "locals": {
+   "__ehhandler$?ToggleButton@cTSWinProcOptionsPanelCamera@@UAEXI@Z": "a0d4c36b"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/OptionsPanelCredits.cpp": {
   "category": "game",
   "functions": {
