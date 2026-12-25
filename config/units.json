@@ -15000,6 +15000,20 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcHireEmployeesDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcHireEmployeesDialog@@UAEPAXI@Z": "a06ec520",
+   "?QueryInterface@cTSWinProcHireEmployeesDialog@@UAE_NIPAPAX@Z": "a06ed125",
+   "?clear@?$_Tree@V?$_Tmap_traits@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@$0A@@std@@@std@@QAEXXZ": "a06edbb8",
+   "?onAttach@cTSWinProcHireEmployeesDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06edbd6",
+   "?onBtnClickedID@cTSWinProcHireEmployeesDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06edc95",
+   "?onCommand@cTSWinProcHireEmployeesDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06edcde",
+   "?onDetach@cTSWinProcHireEmployeesDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06edd4a"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcImportNameDescr.cpp": {
   "category": "game",
   "functions": {
