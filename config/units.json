@@ -10963,6 +10963,27 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSShoppingCartBase.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@UcGZPersistResourceKey@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@UcGZPersistResourceKey@@PAX@std@@@1@PAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@@Z": "a01d5b10",
+   "??$_Find_lower_bound@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@UcGZPersistResourceKey@@PAX@std@@@1@ABUcGZPersistResourceKey@@@Z": "a01d5d10",
+   "??$distance@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@U_Iterator_base0@2@@std@@@std@@YAHV?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@U_Iterator_base0@2@@0@0@Z": "a0314e60",
+   "??1?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@QAE@XZ": "a01d9650",
+   "??_GcTSShoppingCartBase@@UAEPAXI@Z": "a047f2a0",
+   "?Contains@cTSShoppingCartBase@@UAE_NABUcGZPersistResourceKey@@@Z": "a047f810",
+   "?GetContent@cTSShoppingCartBase@@UAEXAAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@@Z": "a047fad0",
+   "?GetTotal@cTSShoppingCartBase@@UAEJXZ": "a047fb30",
+   "?IsInFamilyBin@cTSShoppingCartBase@@UAE_NABUcGZPersistResourceKey@@@Z": "a047fd90",
+   "?SetFlags@cTSShoppingCartBase@@UAEXI_N@Z": "a0480090",
+   "?SetOwner@cTSShoppingCartBase@@UAEXF@Z": "a04800c0",
+   "?SetOwner@cTSShoppingCartBase@@UAEXPAVcITSPerson@@@Z": "a0480140"
+  },
+  "locals": {
+   "__ehhandler$??_GcTSShoppingCartBase@@UAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSSimSystem.cpp": {
   "category": "game",
   "functions": {
