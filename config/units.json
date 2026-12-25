@@ -9118,6 +9118,24 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSMotiveCurveSet.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSMotiveCurveSet@@UAEPAXI@Z": "a047e320",
+   "?GetCurveCount@cTSMotiveCurveSet@@UAEJXZ": "a047e430",
+   "?LoadCurveFromTableNum@cTSMotiveCurveSet@@UAEXH@Z": "a047e470",
+   "?LoadFromFile@cTSMotiveCurveSet@@UAEXPAVcITSObjectFileRefs@@F@Z": "a047e710",
+   "?PrintMotiveGraph@cTSMotiveCurveSet@@UAEXPBD@Z": "a047e8a0",
+   "?QueryInterface@cTSMotiveCurveSet@@UAE_NIPAPAX@Z": "a047eae0",
+   "?Release@cTSMotiveCurveSet@@UAEIXZ": "a047eb20",
+   "___local_stdio_printf_options": "a0144845",
+   "_fprintf": "a046f6a0"
+  },
+  "locals": {
+   "__ehhandler$?PrintMotiveGraph@cTSMotiveCurveSet@@UAEXPBD@Z": "a0d28efd"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSMotives.cpp": {
   "category": "game",
   "functions": {
