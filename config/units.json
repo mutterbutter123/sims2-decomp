@@ -14636,7 +14636,14 @@
  "src/TSUI/cTSUserToolDeckFoundation.cpp": {
   "category": "game",
   "functions": {
-   "?Shutdown@cTSUserToolDeckFoundation@@UAE_NXZ": "a0697d28"
+   "??_GcTSUserToolDeckFoundation@@UAEPAXI@Z": "a06935b9",
+   "?Activate@cTSUserToolDeckFoundation@@UAEXXZ": "a0693da4",
+   "?CallHost19@cTSUserToolDeckFoundation@@UAEXXZ": "a0693651",
+   "?Deactivate@cTSUserToolDeckFoundation@@UAEXXZ": "a06935db",
+   "?GetID@cTSUserToolDeckFoundation@@UAEIXZ": "a0693eec",
+   "?OnClick@cTSUserToolDeckFoundation@@UAEXABUcTSLocation@@@Z": "a0696698",
+   "?Shutdown@cTSUserToolDeckFoundation@@UAE_NXZ": "a0697d28",
+   "?StateChange@cTSUserToolDeckFoundation@@UAEXI@Z": "a0697dd8"
   },
   "locals": {},
   "profile": "cpp_size"
