@@ -6,10 +6,10 @@
 
 class cTSCrc128 {
 public:
-    cTSCrc128() {
+    cTSCrc128() {  // Not matching yet
         for (int i = 3; i >= 0; i--) mData[i] = 0;
     }
-    bool operator==(const cTSCrc128& o) const {
+    bool operator==(const cTSCrc128& o) const {  // Not matching yet
         return mData[0] == o.mData[0] && mData[1] == o.mData[1] && mData[2] == o.mData[2] && mData[3] == o.mData[3];
     }
 
