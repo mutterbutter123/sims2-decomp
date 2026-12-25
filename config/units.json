@@ -11891,6 +11891,43 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSTutorialParser.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Destroy_range@V?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@@std@@YAXPAV?$cRefHolder@VcITSTutorialEpisode@@@@QAV1@AAV?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@0@@Z": "a02226cc",
+   "??$_Emplace_back_with_unused_capacity@V?$cRefHolder@VcITSTutorialEpisode@@@@@?$vector@V?$cRefHolder@VcITSTutorialEpisode@@@@V?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@@std@@AAEAAV?$cRefHolder@VcITSTutorialEpisode@@@@$$QAV2@@Z": "a0243a5b",
+   "??$_Emplace_reallocate@V?$cRefHolder@VcITSTutorialEpisode@@@@@?$vector@V?$cRefHolder@VcITSTutorialEpisode@@@@V?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@@std@@AAEPAV?$cRefHolder@VcITSTutorialEpisode@@@@QAV2@$$QAV2@@Z": "a02226e7",
+   "??$_Uninitialized_copy@PAV?$cRefHolder@VcITSTutorialEpisode@@@@PAV1@V?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@@std@@YAPAV?$cRefHolder@VcITSTutorialEpisode@@@@PAV1@00AAV?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@0@@Z": "a02228b4",
+   "??$_Uninitialized_move@PAV?$cRefHolder@VcITSTutorialEpisode@@@@V?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@@std@@YAPAV?$cRefHolder@VcITSTutorialEpisode@@@@QAV1@0PAV1@AAV?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@0@@Z": "a02228b4",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??_G?$cRefHolder@VcITSTutorialEpisode@@@@QAEPAXI@Z": "a021450d",
+   "??_GcTSTutorialParser@@UAEPAXI@Z": "a07c9525",
+   "?AddEpisode@cTSTutorialParser@@UAE_NXZ": "a07c9547",
+   "?GetEpisode@cTSTutorialParser@@UAEPAVcITSTutorialEpisode@@J@Z": "a07c9af1",
+   "?GetEpisodeCount@cTSTutorialParser@@UAEJXZ": "a07c9b14",
+   "?GetLastEpisode@cTSTutorialParser@@UAEPAVcITSTutorialEpisode@@XZ": "a07c9b24",
+   "?GetText@cTSTutorialParser@@UAE_NJAAVcIGZString@@@Z": "a07c9b44",
+   "?SetTextResource@cTSTutorialParser@@UAE_NPBDJ@Z": "a07c9fdf",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$vector@V?$cRefHolder@VcITSTutorialEpisode@@@@V?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@@std@@ABEII@Z": "a014396a",
+   "?_Change_array@?$vector@V?$cRefHolder@VcITSTutorialEpisode@@@@V?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@@std@@AAEXQAV?$cRefHolder@VcITSTutorialEpisode@@@@II@Z": "a0225811",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Xlength@?$vector@V?$cRefHolder@VcITSTutorialEpisode@@@@V?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@@std@@CAXXZ": "a01443b0",
+   "?allocate@?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@QAEPAV?$cRefHolder@VcITSTutorialEpisode@@@@I@Z": "a01443c6",
+   "?deallocate@?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@QAEXQAV?$cRefHolder@VcITSTutorialEpisode@@@@I@Z": "a01444cd"
+  },
+  "locals": {
+   "__ehhandler$??$_Emplace_reallocate@V?$cRefHolder@VcITSTutorialEpisode@@@@@?$vector@V?$cRefHolder@VcITSTutorialEpisode@@@@V?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@@std@@AAEPAV?$cRefHolder@VcITSTutorialEpisode@@@@QAV2@$$QAV2@@Z": "a0d20cc2",
+   "__ehhandler$??$_Uninitialized_copy@PAV?$cRefHolder@VcITSTutorialEpisode@@@@PAV1@V?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@@std@@YAPAV?$cRefHolder@VcITSTutorialEpisode@@@@PAV1@00AAV?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@0@@Z": "a0d20cf6",
+   "__ehhandler$??$_Uninitialized_move@PAV?$cRefHolder@VcITSTutorialEpisode@@@@V?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@std@@@std@@YAPAV?$cRefHolder@VcITSTutorialEpisode@@@@QAV1@0PAV1@AAV?$allocator@V?$cRefHolder@VcITSTutorialEpisode@@@@@0@@Z": "a0d20cf6",
+   "__ehhandler$??_G?$cRefHolder@VcITSTutorialEpisode@@@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?AddEpisode@cTSTutorialParser@@UAE_NXZ": "a0d6a78f"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUCPState.cpp": {
   "category": "game",
   "functions": {
