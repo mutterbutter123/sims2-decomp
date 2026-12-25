@@ -14914,6 +14914,23 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcAspRewardThumb.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcAspirationRewardThumbnail@@UAEPAXI@Z": "a06682cc",
+   "?QueryInterface@cTSWinProcAspirationRewardThumbnail@@UAE_NIPAPAX@Z": "a066b558",
+   "?SetRewardProduct@cTSWinProcAspirationRewardThumbnail@@UAEXPAVcITSProduct@@_N@Z": "a066d7ad",
+   "?SetSelected@cTSWinProcAspirationRewardThumbnail@@UAEX_N@Z": "a066dc9d",
+   "?onAttach@cTSWinProcAspirationRewardThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066ed3e",
+   "?onCommand@cTSWinProcAspirationRewardThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066f99a",
+   "?onDetach@cTSWinProcAspirationRewardThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066fcdc"
+  },
+  "locals": {
+   "__ehhandler$?SetRewardProduct@cTSWinProcAspirationRewardThumbnail@@UAEXPAVcITSProduct@@_N@Z": "a0d18c5d",
+   "__ehhandler$?onAttach@cTSWinProcAspirationRewardThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d1ff9d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcAspRewardsCatalog.cpp": {
   "category": "game",
   "functions": {
