@@ -12955,6 +12955,24 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcAdoptPetDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcAdoptPetDialog@@UAEPAXI@Z": "a06fb1e6",
+   "?DoWinProcMessage@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06fb208",
+   "?GetUIScriptID@cTSWinProcAdoptPetDialog@@UAEIXZ": "a06fb290",
+   "?OnButtonPressed@cTSWinProcAdoptPetDialog@@UAE_NI@Z": "a06fb3c1",
+   "?OnOk@cTSWinProcAdoptPetDialog@@UAE_NXZ": "a06fb405",
+   "?QueryInterface@cTSWinProcAdoptPetDialog@@UAE_NIPAPAX@Z": "a06fb4bb",
+   "?UpdateDialog@cTSWinProcAdoptPetDialog@@UAEXXZ": "a06fb462",
+   "?onAttach@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fb8a1",
+   "?onCommand@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fba9b"
+  },
+  "locals": {
+   "__ehhandler$?onAttach@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5de62"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcAlbumBlogBin.cpp": {
   "category": "game",
   "functions": {
