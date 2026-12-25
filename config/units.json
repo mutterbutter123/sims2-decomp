@@ -13417,6 +13417,21 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolRoofAngle.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolRoofAngle@@UAEPAXI@Z": "a06b53c6",
+   "?Activate@cTSUserToolRoofAngle@@UAEXXZ": "a06b53f0",
+   "?CallHost19@cTSUserToolRoofAngle@@UAEXXZ": "a06b53e8",
+   "?GetID@cTSUserToolRoofAngle@@UAEIXZ": "a06b542d",
+   "?Init@cTSUserToolRoofAngle@@UAE_NPAVcIGZVariant@@@Z": "a06b5437",
+   "?OnButtonUp@cTSUserToolRoofAngle@@UAEXABUcRZPoint@@@Z": "a06b546f",
+   "?Shutdown@cTSUserToolRoofAngle@@UAE_NXZ": "a06b55ce",
+   "?UpdateEll@cTSUserToolRoofAngle@@UAEXJJ@Z": "a06b55ed"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolStairsRailing.cpp": {
   "category": "game",
   "functions": {
