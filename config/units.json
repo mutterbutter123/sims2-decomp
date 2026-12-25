@@ -9434,6 +9434,18 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSNHoodUserToolBase.cpp": {
+  "category": "game",
+  "functions": {
+   "?Activate@cTSNHoodUserToolBase@@UAE_N_N@Z": "a0799ab3",
+   "?MouseEvent@cTSNHoodUserToolBase@@UAE_NIIABUcRZPoint@@_N@Z": "a079a1d5",
+   "?QueryInterface@cTSNHoodUserToolBase@@UAE_NIPAPAX@Z": "a079aa1d",
+   "?Release@cTSNHoodUserToolBase@@UAEIXZ": "a060e708",
+   "?Shutdown@cTSNHoodUserToolBase@@UAE_NXZ": "a079ac49"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSNeighbor.cpp": {
   "category": "game",
   "functions": {
