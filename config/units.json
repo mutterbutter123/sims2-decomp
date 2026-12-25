@@ -13347,6 +13347,28 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSKissingPointsCodesGrid.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@UcKissingPointsCodeRef@@@std@@@std@@YAXPAUcKissingPointsCodeRef@@QAU1@AAV?$allocator@UcKissingPointsCodeRef@@@0@@Z": "a02226cc",
+   "??_GcKissingPointsCodeRef@@QAEPAXI@Z": "a021450d",
+   "??_GcTSKissingPointsCodesGrid@@UAEPAXI@Z": "a07d9956",
+   "?CreateThumbnail@cTSKissingPointsCodesGrid@@UAEPAVcTSKissingPointsCodeThumbnail@@XZ": "a07d9978",
+   "?Init@cTSKissingPointsCodesGrid@@UAE_NPAX0@Z": "a07d9e1d",
+   "?QueryInterface@cTSKissingPointsCodesGrid@@UAE_NIPAPAX@Z": "a07d9a63",
+   "?Refresh@cTSKissingPointsCodesGrid@@UAEXXZ": "a07d9c49",
+   "?SetThumbnailItem@cTSKissingPointsCodesGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a07d9d0a",
+   "?Shutdown@cTSKissingPointsCodesGrid@@UAE_NPAX0@Z": "a07d9e7c",
+   "?clear@?$vector@UcKissingPointsCodeRef@@V?$allocator@UcKissingPointsCodeRef@@@std@@@std@@QAEXXZ": "a0225aac"
+  },
+  "locals": {
+   "__ehhandler$??_GcKissingPointsCodeRef@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?CreateThumbnail@cTSKissingPointsCodesGrid@@UAEPAVcTSKissingPointsCodeThumbnail@@XZ": "a0d221c5",
+   "__ehhandler$?Refresh@cTSKissingPointsCodesGrid@@UAEXXZ": "a0d1fdfd",
+   "__ehhandler$?SetThumbnailItem@cTSKissingPointsCodesGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d1f6bd"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSMainToolbar.cpp": {
   "category": "game",
   "functions": {
