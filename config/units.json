@@ -8148,6 +8148,23 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSConfigurationManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetOption@cTSConfigurationManager@@UAEXPBDAAH@Z": "a0cd1560",
+   "?GetOptionDefault@cTSConfigurationManager@@UAEXPBDAAH@Z": "a0cd1650",
+   "?Init@cTSConfigurationManager@@UAE_NXZ": "a0cd1ab0",
+   "?IsValidDevice@cTSConfigurationManager@@UAE_NJ@Z": "a0cd1be0",
+   "?QueryInterface@cTSConfigurationManager@@UAE_NIPAPAX@Z": "a0cd3cc0",
+   "?SetPropertyDefaults@cTSConfigurationManager@@UAEXPAVcIGZPropertySet@@@Z": "a0cd4ec0",
+   "?SetStartupDeviceNum@cTSConfigurationManager@@UAEXJ@Z": "a07c4ff0",
+   "?Shutdown@cTSConfigurationManager@@UAE_NXZ": "a0cd5540"
+  },
+  "locals": {
+   "__ehhandler$?Init@cTSConfigurationManager@@UAE_NXZ": "a0d1bd7d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSContentRegistry.cpp": {
   "category": "game",
   "functions": {
