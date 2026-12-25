@@ -14279,6 +14279,27 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinBtn.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cTSWinBtn@@UAEIXZ": "a06288ed",
+   "?AddRef@cTSWinBtn@@W3AEIXZ": "a06288f5",
+   "?AddRef@cTSWinBtn@@W7AEIXZ": "a06288fd",
+   "?QueryInterface@cTSWinBtn@@UAE_NIPAPAX@Z": "a0628ec4",
+   "?QueryInterface@cTSWinBtn@@W3AE_NIPAPAX@Z": "a0628ee6",
+   "?QueryInterface@cTSWinBtn@@W7AE_NIPAPAX@Z": "a0628eee",
+   "?Release@cTSWinBtn@@UAEIXZ": "a0628ef6",
+   "?Release@cTSWinBtn@@W3AEIXZ": "a0628efe",
+   "?Release@cTSWinBtn@@W7AEIXZ": "a0628f06",
+   "?SetExpandParameters@cTSWinBtn@@UAEXJMM@Z": "a0628f16",
+   "?SetMinChange@cTSWinBtn@@UAEXM@Z": "a0628f53",
+   "?SetSteps@cTSWinBtn@@UAEXK@Z": "a0628f73",
+   "?SetStyle@cTSWinBtn@@UAE_NJPAVcIGZBuffer@@PBUcRZRect@@@Z": "a0628f80",
+   "?Shutdown@cTSWinBtn@@UAE_NXZ": "a0629078"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinCalloutBox.cpp": {
   "category": "game",
   "functions": {
