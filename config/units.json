@@ -1848,6 +1848,19 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZPersistDirectoryWatcher.cpp": {
+  "category": "game",
+  "functions": {
+   "?Directory@cGZPersistDirectoryWatcher@@UAE_NAAVcIGZString@@@Z": "a09c15a0",
+   "?IsStarted@cGZPersistDirectoryWatcher@@UAE_NXZ": "a09c1690",
+   "?SetMessageTarget@cGZPersistDirectoryWatcher@@UAEXPAVcIGZMessageTarget2@@@Z": "a09c1900",
+   "?Shutdown@cGZPersistDirectoryWatcher@@UAE_NXZ": "a09c1930",
+   "?Start@cGZPersistDirectoryWatcher@@UAE_NXZ": "a09c1970",
+   "?Stop@cGZPersistDirectoryWatcher@@UAE_NXZ": "a09c19f0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZPersistResourceFactory.cpp": {
   "category": "game",
   "functions": {
