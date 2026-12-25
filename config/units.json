@@ -9865,6 +9865,18 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSNHoodFloraOccupant.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetModelName@cTSNHoodFloraOccupant@@UAE_NAAVcIGZString@@@Z": "a05597e0",
+   "?QueryInterface@cTSNHoodFloraOccupant@@UAE_NIPAPAX@Z": "a0559d70",
+   "?Read@cTSNHoodFloraOccupant@@UAE_NAAVcIGZIStream@@E@Z": "a0559f50",
+   "?SetFloraProduct@cTSNHoodFloraOccupant@@UAEXPAVcITSProductNeighborhoodObject@@@Z": "a055a590",
+   "?SetRotation@cTSNHoodFloraOccupant@@UAEXM@Z": "a055a770"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSNHoodOccupantManager.cpp": {
   "category": "game",
   "functions": {
