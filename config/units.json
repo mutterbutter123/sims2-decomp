@@ -15262,6 +15262,21 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcCreatePhotoAlbum.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSWinProcCreatePhotoAlbum@@QAE@XZ": "a07091f5",
+   "??_GcTSWinProcCreatePhotoAlbum@@UAEPAXI@Z": "a0709436",
+   "?AsITSObjectDialog@cTSWinProcCreatePhotoAlbum@@UAEPAVcITSObjectDialog@@XZ": "a0709921",
+   "?QueryInterface@cTSWinProcCreatePhotoAlbum@@UAE_NIPAPAX@Z": "a070a0aa",
+   "?onBtnClickedID@cTSWinProcCreatePhotoAlbum@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070b038",
+   "?onCommand@cTSWinProcCreatePhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070b0b6"
+  },
+  "locals": {
+   "__ehhandler$??0cTSWinProcCreatePhotoAlbum@@QAE@XZ": "a0d5e9e1"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcCustomClothingDlg.cpp": {
   "category": "game",
   "functions": {
