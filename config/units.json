@@ -14404,6 +14404,33 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcPlaceLotDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??_GcTSWinProcPlaceLotDialog@@UAEPAXI@Z": "a07b088f",
+   "?DoMessage@cTSWinProcPlaceLotDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07b08ae",
+   "?DoWinProcMessage@cTSWinProcPlaceLotDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07b0a43",
+   "?GetLotZoneType@cTSWinProcPlaceLotDialog@@UAEHXZ": "a07b0c8e",
+   "?Initialize@cTSWinProcPlaceLotDialog@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a07b0cbc",
+   "?LotName@cTSWinProcPlaceLotDialog@@UAEXAAVcIGZString@@@Z": "a07b0d7e",
+   "?QueryInterface@cTSWinProcPlaceLotDialog@@UAE_NIPAPAX@Z": "a07b0d90",
+   "?Show@cTSWinProcPlaceLotDialog@@UAE_NXZ": "a07b0ddd",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Deallocate_for_capacity@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@CAXAAV?$allocator@_W@2@QA_WI@Z": "a01ad923",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?onDetach@cTSWinProcPlaceLotDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b1738",
+   "?onKeyDown@cTSWinProcPlaceLotDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b17bf"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSWinProcPlaceLotDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d68c03",
+   "__ehhandler$?DoWinProcMessage@cTSWinProcPlaceLotDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d68c2c",
+   "__ehhandler$?Initialize@cTSWinProcPlaceLotDialog@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a0d2077d",
+   "__ehhandler$?Show@cTSWinProcPlaceLotDialog@@UAE_NXZ": "a0d68c55",
+   "__ehhandler$?onDetach@cTSWinProcPlaceLotDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d1bd7d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcPopup.cpp": {
   "category": "game",
   "functions": {
