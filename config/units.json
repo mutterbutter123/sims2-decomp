@@ -18204,6 +18204,23 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcShoppingCart.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Emplace_one_at_back@H@?$vector@HV?$allocator@H@std@@@std@@AAEAAH$$QAH@Z": "a05d33ae",
+   "??$_Resize@U_Value_init_tag@std@@@?$vector@HV?$allocator@H@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a06675cf",
+   "??_GcTSWinProcShoppingCart@@UAEPAXI@Z": "a0668411",
+   "?CreateObjectFromInventoryItem@cTSWinProcShoppingCart@@UAEHPAVcITSPerson@@J@Z": "a0669325",
+   "?GetInventory@cTSWinProcShoppingCart@@UAEPAVcTSInventory@@XZ": "a0669dfb",
+   "?QueryInterface@cTSWinProcShoppingCart@@UAE_NIPAPAX@Z": "a066b7e5",
+   "?UpdateTrashcanButton@cTSWinProcShoppingCart@@UAEXXZ": "a066eb27",
+   "?onThumbnailClicked@cTSWinProcShoppingCart@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066f911"
+  },
+  "locals": {
+   "__ehhandler$?UpdateTrashcanButton@cTSWinProcShoppingCart@@UAEXXZ": "a0d1fdfd"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSimChooser.cpp": {
   "category": "game",
   "functions": {
