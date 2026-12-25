@@ -14769,6 +14769,19 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUIScriptBufferLoader.cpp": {
+  "category": "game",
+  "functions": {
+   "?Attach@cTSUIScriptDelayedBufferLoader@@UAEXPAVcIGZTransientBuffer@@@Z": "a0724850",
+   "?Detach@cTSUIScriptDelayedBufferLoader@@UAEXPAVcIGZTransientBuffer@@@Z": "a072488c",
+   "?QueryInterface@cTSUIScriptDelayedBufferLoader@@UAE_NIPAPAX@Z": "a0724d4c"
+  },
+  "locals": {
+   "__ehhandler$?Attach@cTSUIScriptDelayedBufferLoader@@UAEXPAVcIGZTransientBuffer@@@Z": "a0d18bbd",
+   "__ehhandler$?Detach@cTSUIScriptDelayedBufferLoader@@UAEXPAVcIGZTransientBuffer@@@Z": "a0d18bbd"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUIService.cpp": {
   "category": "game",
   "functions": {
