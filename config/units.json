@@ -9004,15 +9004,21 @@
  "src/TS/cTSObjectProbe.cpp": {
   "category": "game",
   "functions": {
+   "?BeginLoco@cTSObjectProbe@@UAEXXZ": "a04dde70",
    "?BeginPrim@cTSObjectProbe@@UAEXXZ": "a04dde30",
    "?BeginSim@cTSObjectProbe@@UAEXXZ": "a04ddec0",
+   "?BeginTree@cTSObjectProbe@@UAEXAAVcRZString@@FF_N@Z": "a04de010",
    "?CountTickSamples@cTSObjectProbe@@UAEJXZ": "a04de2b0",
    "?EndAnim@cTSObjectProbe@@UAEXXZ": "a04de2d0",
+   "?EndTree@cTSObjectProbe@@UAEXXZ": "a04de640",
    "?GetNthTickSample@cTSObjectProbe@@UAEPAUcTSProbeFrame@@J@Z": "a04dea20",
    "?QueryInterface@cTSObjectProbe@@UAE_NIPAPAX@Z": "a04dea80",
-   "?Resume@cTSObjectProbe@@UAEXXZ": "a04deae0"
+   "?Resume@cTSObjectProbe@@UAEXXZ": "a04deae0",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?BeginTree@cTSObjectProbe@@UAEXAAVcRZString@@FF_N@Z": "a0d426f0"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSObjectSelector.cpp": {
