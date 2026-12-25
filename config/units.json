@@ -18771,6 +18771,19 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSellPanel.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcSellPanel@@UAE@XZ": "a063d976",
+   "??_GcTSWinProcSellPanel@@UAEPAXI@Z": "a063d98f",
+   "?QueryInterface@cTSWinProcSellPanel@@UAE_NIPAPAX@Z": "a063d9f1",
+   "?onBtnClickedID@cTSWinProcSellPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a063dde4"
+  },
+  "locals": {
+   "__ehhandler$?onBtnClickedID@cTSWinProcSellPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4a699"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSendSimsToCollege.cpp": {
   "category": "game",
   "functions": {
