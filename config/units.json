@@ -3021,6 +3021,25 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinFolderRow.cpp": {
+  "category": "game",
+  "functions": {
+   "?CanThisTabBeAdded@cGZWinFolderRow@@UAE_NPBVcIGZString@@@Z": "a096b82b",
+   "?ClearSelection@cGZWinFolderRow@@UAEXXZ": "a096b8a5",
+   "?CurrentTabsWidth@cGZWinFolderRow@@QAEHXZ": "a096b8ad",
+   "?GetSelectedTabID@cGZWinFolderRow@@UAE_NAAK@Z": "a096be7e",
+   "?GetSelectedTabName@cGZWinFolderRow@@UAE_NAAVcIGZString@@@Z": "a096beab",
+   "?Init@cGZWinFolderRow@@UAE_NXZ": "a096bedc",
+   "?QueryInterface@cGZWinFolderRow@@UAE_NIPAPAX@Z": "a096c003",
+   "?SelectTab@cGZWinFolderRow@@UAE_NABVcIGZString@@@Z": "a096c3d5",
+   "?SelectTab@cGZWinFolderRow@@UAE_NK@Z": "a096c417",
+   "?SetFont@cGZWinFolderRow@@UAEXPAVcIGZFont@@@Z": "a096c448",
+   "?Shutdown@cGZWinFolderRow@@UAE_NXZ": "a096c695",
+   "?StretchToFit@cGZWinFolderRow@@UAE_NXZ": "a096c6eb"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinFolders.cpp": {
   "category": "game",
   "functions": {

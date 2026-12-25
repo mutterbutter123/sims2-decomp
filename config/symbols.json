@@ -2912,6 +2912,7 @@
  "?CreateSocket@cRZNetSocket@@UAE_NXZ": "a0999cb2",
  "?CreateSound@cHitChannel@@QAEXXZ": "a0b31e70",
  "?CreateTileOutlines@cTSUserToolFireplace@@QAEXXZ": "a069ea0f",
+ "?CurrentTabsWidth@cGZWinFolderRow@@QAEHXZ": "a096b8ad",
  "?Data@cRZString@@UBEPBDXZ": "a01acd4f",
  "?Deactivate@cTSUserToolBuyBuild@@UAEXXZ": "a0140fe0",
  "?Deactivate@cTSUserToolObject@@UAEXXZ": "a0679d98",
