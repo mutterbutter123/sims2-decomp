@@ -13348,6 +13348,23 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcDressEmployeeDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcDressEmployeeDialog@@UAEPAXI@Z": "a06ef0ab",
+   "?AsITSObjectDialog@cTSWinProcDressEmployeeDialog@@UAEPAVcITSObjectDialog@@XZ": "a06ef146",
+   "?DoWinProcMessage@cTSWinProcDressEmployeeDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06ef49c",
+   "?GetUIScriptID@cTSWinProcDressEmployeeDialog@@UAEIXZ": "a06ef688",
+   "?OnOk@cTSWinProcDressEmployeeDialog@@UAE_NXZ": "a06ef7c4",
+   "?QueryInterface@cTSWinProcDressEmployeeDialog@@UAE_NIPAPAX@Z": "a06ef836",
+   "?clear@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@QAEXXZ": "a022ea82",
+   "?onAttach@cTSWinProcDressEmployeeDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06eff84",
+   "?onCommand@cTSWinProcDressEmployeeDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f004d",
+   "?onDetach@cTSWinProcDressEmployeeDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f00b5"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcFamilyCatalog.cpp": {
   "category": "game",
   "functions": {
