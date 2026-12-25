@@ -3318,6 +3318,24 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinFlatRect.cpp": {
+  "category": "game",
+  "functions": {
+   "?AutoSize@cGZWinFlatRect@@UAE_NABUcRZRect@@@Z": "a093a478",
+   "?GetOutlineColor@cGZWinFlatRect@@UAEXJAAE00@Z": "a093a6d2",
+   "?GetOutlineColors@cGZWinFlatRect@@UAEXAAK000@Z": "a093a749",
+   "?GetOutlineFlag@cGZWinFlatRect@@UAE_NJ@Z": "a093a7db",
+   "?QueryInterface@cGZWinFlatRect@@UAE_NIPAPAX@Z": "a093a7f2",
+   "?SetFillColor@cGZWinFlatRect@@UAEXEEE@Z": "a093a829",
+   "?SetFillColor@cGZWinFlatRect@@UAEXJ@Z": "a093a8fd",
+   "?SetOutlineColor@cGZWinFlatRect@@UAEXJEEE@Z": "a093a857",
+   "?SetOutlineColors@cGZWinFlatRect@@UAEXKKKK@Z": "a093a939",
+   "?SetOutlineFlags@cGZWinFlatRect@@UAE_NJ@Z": "a093aa2d",
+   "?SetSizeMode@cGZWinFlatRect@@UAE_NJ@Z": "a093ab40"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinFolderRow.cpp": {
   "category": "game",
   "functions": {
