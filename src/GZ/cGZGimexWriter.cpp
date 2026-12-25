@@ -176,12 +176,12 @@ bool cGZGimexWriter::SetOutput(cIGZFile* file) {
 bool cGZGimexWriter::BeginWrite(const char* path, uint32 type) {
     if (mbOpen || !GetOutput())
         return false;
-    gGimexCriticalSection.Unlock();
+    gGimexCriticalSection.Lock();
     mType = GimexFindType(path, 0);
     if (!mType)
         return false;
     bool result = DoBeginWrite(type);
-    gGimexCriticalSection.Lock();
+    gGimexCriticalSection.Unlock();
     return result;
 }
 
@@ -196,27 +196,27 @@ bool cGZGimexWriter::BeginWrite(uint32 destination, uint32 type) {
             cRZString name(*GetOutput()->GetPath());
             if (!name.empty()) {
                 cRZPath path(name);
-                gGimexCriticalSection.Unlock();
+                gGimexCriticalSection.Lock();
                 if (GimexFindType(path.GetPathString().c_str(), 0)) {
                     opened = true;
                     mType = GimexGetType();
                 }
-                gGimexCriticalSection.Lock();
+                gGimexCriticalSection.Unlock();
             }
         }
         if (!opened)
             return false;
     }
-    gGimexCriticalSection.Unlock();
+    gGimexCriticalSection.Lock();
     GimexSetType(mType);
     bool result = DoBeginWrite(type);
-    gGimexCriticalSection.Lock();
+    gGimexCriticalSection.Unlock();
     return result;
 }
 
 bool cGZGimexWriter::PutFramePixels(cGZGimexInfo* info, void* pixels, uint32 pitch) {
     if (mbOpen) {
-        gGimexCriticalSection.Unlock();
+        gGimexCriticalSection.Lock();
         switch (mType) {
         case 1:
             break;
@@ -226,7 +226,7 @@ bool cGZGimexWriter::PutFramePixels(cGZGimexInfo* info, void* pixels, uint32 pit
         }
         GimexSetType(mType);
         bool result = GimexWriteFrame(mpStream, info, pixels, pitch);
-        gGimexCriticalSection.Lock();
+        gGimexCriticalSection.Unlock();
         return result;
     }
     return false;
@@ -237,10 +237,10 @@ bool cGZGimexWriter::EndWrite() {
         return false;
     bool result = false;
     if (mpStream) {
-        gGimexCriticalSection.Unlock();
+        gGimexCriticalSection.Lock();
         GimexSetType(mType);
         result = GimexCloseWrite(mpStream);
-        gGimexCriticalSection.Lock();
+        gGimexCriticalSection.Unlock();
     }
     mType = 0;
     mpStream = 0;

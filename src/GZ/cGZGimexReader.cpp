@@ -177,13 +177,13 @@ bool cGZGimexReader::BeginRead(const char* path, uint32& count) {
     if (mbOpen || !GetInput())
         return false;
     bool result = false;
-    gGimexCriticalSection.Unlock();
+    gGimexCriticalSection.Lock();
     int type = GimexFindType(path, 0);
     if (type) {
         mType = type;
         result = DoBeginRead(count);
     }
-    gGimexCriticalSection.Lock();
+    gGimexCriticalSection.Unlock();
     return result;
 }
 
@@ -200,12 +200,12 @@ bool cGZGimexReader::BeginRead(uint32 source, uint32& count) {
             cRZString name(*GetInput()->GetPath());
             if (!name.empty()) {
                 cRZPath path(name);
-                gGimexCriticalSection.Unlock();
+                gGimexCriticalSection.Lock();
                 if (GimexFindType(path.GetPathString().c_str(), 0)) {
                     opened = true;
                     mType = GimexGetType();
                 }
-                gGimexCriticalSection.Lock();
+                gGimexCriticalSection.Unlock();
             }
         }
         if (!opened) {
@@ -213,10 +213,10 @@ bool cGZGimexReader::BeginRead(uint32 source, uint32& count) {
                 return false;
             int bestType = 0;
             for (; i < 0x32; i++) {
-                gGimexCriticalSection.Unlock();
+                gGimexCriticalSection.Lock();
                 GimexSetType(i);
                 int score = GimexIdentify(GetInput());
-                gGimexCriticalSection.Lock();
+                gGimexCriticalSection.Unlock();
                 if (score > bestScore) {
                     bestScore = score;
                     bestType = i;
@@ -227,27 +227,27 @@ bool cGZGimexReader::BeginRead(uint32 source, uint32& count) {
             mType = bestType;
         }
     }
-    gGimexCriticalSection.Unlock();
+    gGimexCriticalSection.Lock();
     GimexSetType(mType);
     bool result = DoBeginRead(count);
-    gGimexCriticalSection.Lock();
+    gGimexCriticalSection.Unlock();
     return result;
 }
 
 cGZGimexInfo* cGZGimexReader::GetFrameInfo(uint32 index) {
-    gGimexCriticalSection.Unlock();
+    gGimexCriticalSection.Lock();
     GimexSetType(mType);
     cGZGimexInfo* info = GimexGetInfo(mpStream, index);
-    gGimexCriticalSection.Lock();
+    gGimexCriticalSection.Unlock();
     return info;
 }
 
 bool cGZGimexReader::GetFramePixels(cGZGimexInfo* info, void* pixels, uint32 pitch) {
     if (mbOpen) {
-        gGimexCriticalSection.Unlock();
+        gGimexCriticalSection.Lock();
         GimexSetType(mType);
         bool result = GimexReadFrame(mpStream, info, pixels, pitch);
-        gGimexCriticalSection.Lock();
+        gGimexCriticalSection.Unlock();
         return result;
     }
     return false;
@@ -258,10 +258,10 @@ bool cGZGimexReader::EndRead() {
         return false;
     bool result = false;
     if (mpStream) {
-        gGimexCriticalSection.Unlock();
+        gGimexCriticalSection.Lock();
         GimexSetType(mType);
         result = GimexCloseRead(mpStream);
-        gGimexCriticalSection.Lock();
+        gGimexCriticalSection.Unlock();
     }
     mpStream = 0;
     mType = 0;
