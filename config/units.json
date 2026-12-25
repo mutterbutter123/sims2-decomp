@@ -519,7 +519,6 @@
    "?QueryInterface@cGZDBSDFRecord@@W7AE_NIPAPAX@Z": "a09a263f",
    "?QueryInterface@cGZDBSDFRecord@@WCE@AE_NIPAPAX@Z": "a09a2647",
    "?QueryInterface@cGZDBSDFRecord@@WDE@AE_NIPAPAX@Z": "a09a264f",
-   "?Read@cGZDBSDFRecord@@UAEIPAXI@Z": "a09a2740",
    "?Release@cGZDBSDFRecord@@UAEIXZ": "a09a2780",
    "?Release@cGZDBSDFRecord@@W3AEIXZ": "a09a2788",
    "?Release@cGZDBSDFRecord@@W7AEIXZ": "a09a2790",
@@ -535,8 +534,7 @@
    "?SetFieldVoid@cGZDBSDFRecord@@W7AE_NPBXI@Z": "a09a290e",
    "?SetSize@cGZDBSDFRecord@@UAE_NI@Z": "a09a2a40",
    "?SetSize@cGZDBSDFRecord@@W3AE_NI@Z": "a09a2a56",
-   "?Tell@cGZDBSDFRecord@@UAE_NAAI@Z": "a09a2ba0",
-   "?Write@cGZDBSDFRecord@@UAEIPBXI@Z": "a09a2bd0"
+   "?Tell@cGZDBSDFRecord@@UAE_NAAI@Z": "a09a2ba0"
   },
   "locals": {},
   "profile": "cpp_noeh"
