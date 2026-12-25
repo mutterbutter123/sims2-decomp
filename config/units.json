@@ -15747,6 +15747,32 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcMultiObjectSelect.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Find@I@?$_Tree@V?$_Tmap_traits@IPAUcObjectEntry@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUcObjectEntry@@@std@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@U?$pair@$$CBIPAUcObjectEntry@@@std@@PAX@1@ABI@Z": "a0144c35",
+   "??$_Find_lower_bound@I@?$_Tree@V?$_Tmap_traits@IPAUcObjectEntry@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUcObjectEntry@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBIPAUcObjectEntry@@@std@@PAX@std@@@1@ABI@Z": "a0144c95",
+   "??$_Lower_bound_duplicate@I@?$_Tree@V?$_Tmap_traits@IPAUcObjectEntry@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUcObjectEntry@@@std@@@3@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@U?$pair@$$CBIPAUcObjectEntry@@@std@@PAX@1@ABI@Z": "a0144d39",
+   "??$_Sort_heap_unchecked@PAVcNeighborRef@@UcCompareNames@@@std@@YAXPAVcNeighborRef@@0UcCompareNames@@@Z": "a06f612f",
+   "??$_Sort_unchecked@PAVcNeighborRef@@UcCompareNames@@@std@@YAXPAVcNeighborRef@@0HUcCompareNames@@@Z": "a06f6161",
+   "??$sort@V?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@VcNeighborRef@@@std@@@std@@@std@@UcCompareNames@@@std@@YAXV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@VcNeighborRef@@@std@@@std@@@0@0UcCompareNames@@@Z": "a06f6293",
+   "??_GcTSWinProcMultiObjectSelectDialog@@UAEPAXI@Z": "a06f66bf",
+   "?GetObjectEntryByGUID@cTSWinProcMultiObjectSelectDialog@@UAEPAUcObjectEntry@@I@Z": "a06f6d22",
+   "?OnCancel@cTSWinProcMultiObjectSelectDialog@@UAE_NXZ": "a06f6ef7",
+   "?QueryInterface@cTSWinProcMultiObjectSelectDialog@@UAE_NIPAPAX@Z": "a06f7395",
+   "?Show@cTSWinProcMultiObjectSelectDialog@@UAE_NXZ": "a06f6de7",
+   "?SortObjectListByName@cTSWinProcMultiObjectSelectDialog@@UAEXXZ": "a06f7c8d",
+   "?clear@?$_Tree@V?$_Tmap_traits@IPAUcObjectEntry@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUcObjectEntry@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a0217ec1",
+   "?clear@?$vector@VcNeighborRef@@V?$allocator@VcNeighborRef@@@std@@@std@@QAEXXZ": "a0225aac",
+   "?onBtnClickedID@cTSWinProcMultiObjectSelectDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f81e9",
+   "?onCommand@cTSWinProcMultiObjectSelectDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f8355",
+   "?onDetach@cTSWinProcMultiObjectSelectDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f8446"
+  },
+  "locals": {
+   "__ehhandler$?Show@cTSWinProcMultiObjectSelectDialog@@UAE_NXZ": "a0d54167"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcNameSongDialog.cpp": {
   "category": "game",
   "functions": {
