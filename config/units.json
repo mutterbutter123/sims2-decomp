@@ -7830,6 +7830,21 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSCheatSystem.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSCheatSystem@@UAEPAXI@Z": "a0cbe160",
+   "?AsParser@cTSCheatSystem@@UAEPAVcIBaseParser@nGZCommandParser@@XZ": "a0cbe190",
+   "?Cheat04@cTSCheatSystem@@UAEXXZ": "a0cbe690",
+   "?Cheat05@cTSCheatSystem@@UAEXXZ": "a0cbe6f0",
+   "?Cheat06@cTSCheatSystem@@UAEXXZ": "a0cbe6d0",
+   "?Init@cTSCheatSystem@@UAE_NXZ": "a0cbe240",
+   "?QueryInterface@cTSCheatSystem@@UAE_NIPAPAX@Z": "a0cbe630",
+   "?Shutdown@cTSCheatSystem@@UAE_NXZ": "a0cbe6c0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSContentRegistry.cpp": {
   "category": "game",
   "functions": {
