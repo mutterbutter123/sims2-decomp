@@ -17922,6 +17922,22 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcPickHoodDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcPickNeighborhoodLocationDialog@@UAEPAXI@Z": "a06e324c",
+   "?OnCancel@cTSWinProcPickNeighborhoodLocationDialog@@UAE_NXZ": "a06e4f32",
+   "?QueryInterface@cTSWinProcPickNeighborhoodLocationDialog@@UAE_NIPAPAX@Z": "a06e526b",
+   "?Show@cTSWinProcPickNeighborhoodLocationDialog@@UAE_NXZ": "a06e4d3b",
+   "?onBtnClickedID@cTSWinProcPickNeighborhoodLocationDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06e6026",
+   "?onCommand@cTSWinProcPickNeighborhoodLocationDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06e6056",
+   "?onDetach@cTSWinProcPickNeighborhoodLocationDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06e628d"
+  },
+  "locals": {
+   "__ehhandler$?Show@cTSWinProcPickNeighborhoodLocationDialog@@UAE_NXZ": "a0d54167"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcPlaceLotDialog.cpp": {
   "category": "game",
   "functions": {
