@@ -15973,11 +15973,13 @@
    "?QueryInterface@cTSWinProcEditCustomPlaylistDialog@@UAE_NIPAPAX@Z": "a0719466",
    "?Show@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAPAVcIGZDialogWindow@@@Z": "a07189c0",
    "?onAttach@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0719d30",
+   "?onCommand@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0719efe",
    "?onDetach@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071a074"
   },
   "locals": {
    "__ehhandler$?DoMessage@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAVcIGZMessage2@@@Z": "a0d1f6bd",
-   "__ehhandler$?Show@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAPAVcIGZDialogWindow@@@Z": "a0d2077d"
+   "__ehhandler$?Show@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAPAVcIGZDialogWindow@@@Z": "a0d2077d",
+   "__ehhandler$?onCommand@cTSWinProcEditCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5fc3e"
   },
   "profile": "cpp_size"
  },

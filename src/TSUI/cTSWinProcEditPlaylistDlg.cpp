@@ -614,7 +614,6 @@ bool cTSWinProcEditCustomPlaylistDialog::onDetach(cIGZWin* window, const cGZMess
     return true;
 }
 
-// Not matching yet
 bool cTSWinProcEditCustomPlaylistDialog::onCommand(cIGZWin* window, const cGZMessage& message) {
     switch (message.mData1) {
     default:
@@ -635,9 +634,11 @@ bool cTSWinProcEditCustomPlaylistDialog::onCommand(cIGZWin* window, const cGZMes
                     cVariantBool value(true);
                     player->SetGroupEnabled(4, value.mValue);
                 }
-                cRZSettingKey key("SoundMasterGroupMusicEnabled");
-                cVariantBool value(true);
-                settings->SetSetting(key, value);
+                {
+                    cRZSettingKey key("SoundMasterGroupMusicEnabled");
+                    cVariantBool value(true);
+                    settings->SetSetting(key, value);
+                }
             }
             OnTrackCommand(message.mData2, message.mData3, message.mData2);
         }
