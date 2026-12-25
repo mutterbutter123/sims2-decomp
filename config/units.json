@@ -10867,7 +10867,21 @@
  "src/TS/cTSPiecewiseFunction.cpp": {
   "category": "game",
   "functions": {
-   "??_GcTSPiecewiseFunction@@UAEPAXI@Z": "a047e350"
+   "??$_Reallocate@$0A@@?$vector@MV?$allocator@M@std@@@std@@AAEXAAI@Z": "a0171f20",
+   "??$_Reallocate@$0A@@?$vector@UcPoint@@V?$allocator@UcPoint@@@std@@@std@@AAEXAAI@Z": "a014b290",
+   "??_GcTSPiecewiseFunction@@UAEPAXI@Z": "a047e350",
+   "?AddPoint@cTSPiecewiseFunction@@UAEXABUcPoint@@@Z": "a054ba70",
+   "?AddPointsFromText@cTSPiecewiseFunction@@UAEXPBD@Z": "a054ba80",
+   "?GetRange@cTSPiecewiseFunction@@UAE?AUcTSInterval@@XZ": "a054bcd0",
+   "?GetType@cTSPiecewiseFunction@@UAEJXZ": "a054bd40",
+   "?NumPoints@cTSPiecewiseFunction@@UAEJXZ": "a054be50",
+   "?Point@cTSPiecewiseFunction@@UAE?AUcPoint@@I@Z": "a054c1e0",
+   "?QueryInterface@cTSPiecewiseFunction@@UAE_NIPAPAX@Z": "a054c220",
+   "?RemoveRef@cTSPiecewiseFunction@@UAEIXZ": "a054c250",
+   "?Reset@cTSPiecewiseFunction@@UAEXXZ": "a054c260",
+   "?SetMaxPoints@cTSPiecewiseFunction@@UAEXJ@Z": "a054c280",
+   "?_Xlength@?$vector@MV?$allocator@M@std@@@std@@CAXXZ": "a01443b0",
+   "?_Xlength@?$vector@UcPoint@@V?$allocator@UcPoint@@@std@@@std@@CAXXZ": "a01443b0"
   },
   "locals": {},
   "profile": "cpp"
