@@ -16,6 +16,26 @@ struct cMatrix4 {  // guess (nGZNumerics::cSqMatrix<4>)
 };
 
 struct cVector2 {  // guess (nGZNumerics::cVector<2>)
+    cVector2() {}
+    cVector2(float x, float y) {
+        v[0] = x;
+        v[1] = y;
+    }
+    cVector2& operator+=(const cVector2& other) {
+        v[0] += other.v[0];
+        v[1] += other.v[1];
+        return *this;
+    }
+    cVector2& operator-=(const cVector2& other) {
+        v[0] -= other.v[0];
+        v[1] -= other.v[1];
+        return *this;
+    }
+    cVector2& operator*=(float scale) {
+        v[0] *= scale;
+        v[1] *= scale;
+        return *this;
+    }
     float v[2];
 };
 
@@ -31,9 +51,26 @@ struct cTSCellRect {  // guess
     uint32 mLeft, mTop, mRight, mBottom;  // guess
 };
 
-void SetOverlayTexCoords(cMatrix4* matrix);                          // guess
-void SetOverlayTexCoords(cMatrix4* matrix, cVector2 a, cVector2 b);  // guess
-void SetOverlayColors(cMatrix4* matrix);                             // guess
+void SetOverlayTransform(cMatrix4* matrix, cVector2 scale, cVector2 center);  // guess
+
+void SetOverlayColors(cMatrix4* matrix) {  // guess
+    SetOverlayTransform(matrix, cVector2(0.25f, 0.25f), cVector2(0.5f, 0.5f));
+}
+
+void SetOverlayTexCoords(cMatrix4* matrix) {  // guess
+    cVector2 half(0.5f, 0.5f);
+    SetOverlayTransform(matrix, half, half);
+}
+
+// Not matching yet
+void SetOverlayTexCoords(cMatrix4* matrix, cVector2 a, cVector2 b) {  // guess
+    cVector2 half = b;
+    half -= a;
+    half *= 0.5f;
+    cVector2 center = a;
+    center += half;
+    SetOverlayTransform(matrix, half, center);
+}
 
 class cSceneImage {  // guess
 public:
@@ -150,7 +187,6 @@ public:
     void Clear() {  // guess
         mPosition.v[0] = 0.0f;
         mPosition.v[1] = 0.0f;
-        mPosition.v[2] = 0.0f;
         mSize = 1.0f;
         mRotation = 0.0f;
         mScale.v[0] = 1.0f;
@@ -280,7 +316,6 @@ bool cTSOverlayManager::Shutdown() {
     return true;
 }
 
-// Not matching yet
 cTSDecal* cTSOverlayManager::AddDecal(const char* name, const cVector3& position, float size, float rotation) {
     cTSDecal* decal = new cTSDecal;
     decal->Clear();
