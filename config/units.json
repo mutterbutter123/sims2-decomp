@@ -13568,6 +13568,16 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolUndoableWater.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolUndoableWater@@UAEPAXI@Z": "a06ba60a",
+   "?RedoSelf@cTSUserToolUndoableWater@@UAEJXZ": "a06ba958",
+   "?UndoSelf@cTSUserToolUndoableWater@@UAEJXZ": "a06baa2e"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolWall.cpp": {
   "category": "game",
   "functions": {
