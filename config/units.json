@@ -13462,6 +13462,20 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUIThumbnailFactorySimHead.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUIThumbnailFactorySimHead@@UAEPAXI@Z": "a072ccb1",
+   "?CreateInstance@cTSUIThumbnailFactorySimHead@@UAE_NAAVcIGZPersistDBRecord@@IPAPAXIPAVcIGZUnknown@@@Z": "a072cce8",
+   "?CreateNewThumbnail@cTSUIThumbnailFactorySimHead@@UAE_NKPAVcIGZUnknown@@_KKPAPAX@Z": "a072cd64",
+   "?CreateThumbnail@cTSUIThumbnailFactorySimHead@@UAE_N_KKPAPAX@Z": "a07cbf2e",
+   "?Init@cTSUIThumbnailFactorySimHead@@UAE_NXZ": "a072cf83",
+   "?ReleaseScene@cTSUIThumbnailFactorySimHead@@UAEX_K@Z": "a072cfd7",
+   "?Shutdown@cTSUIThumbnailFactorySimHead@@UAE_NXZ": "a072ddd1"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUIThumbnailService.cpp": {
   "category": "game",
   "functions": {
