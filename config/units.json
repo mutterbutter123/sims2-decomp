@@ -15209,6 +15209,24 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcCustomPlaylistDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcCustomPlaylistDialog@@UAEPAXI@Z": "a077b3ed",
+   "?DoMessage@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZMessage2@@@Z": "a077b60e",
+   "?OnButton@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a077bec7",
+   "?QueryInterface@cTSWinProcCustomPlaylistDialog@@UAE_NIPAPAX@Z": "a077ba56",
+   "?Show@cTSWinProcCustomPlaylistDialog@@UAE_NPAPAVcIGZDialogWindow@@@Z": "a077b8f6",
+   "?onAttach@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a077bc1a",
+   "?onCommand@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a077bf47"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZMessage2@@@Z": "a0d1f6bd",
+   "__ehhandler$?Show@cTSWinProcCustomPlaylistDialog@@UAE_NPAPAVcIGZDialogWindow@@@Z": "a0d2077d",
+   "__ehhandler$?onAttach@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d228ad"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcDatingScoreMeter.cpp": {
   "category": "game",
   "functions": {
