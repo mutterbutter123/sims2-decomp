@@ -14782,6 +14782,16 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUIThumbnailFactoryCAS.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUIThumbnailFactoryCAS@@UAEPAXI@Z": "a0738bdf",
+   "?Init@cTSUIThumbnailFactoryCAS@@UAE_NXZ": "a073993a",
+   "?Shutdown@cTSUIThumbnailFactoryCAS@@UAE_NXZ": "a073ab1b"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUIThumbnailFactoryFamily.cpp": {
   "category": "game",
   "functions": {
