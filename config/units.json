@@ -2416,6 +2416,25 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZSndSegmentWavDataSource.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cGZSndSegmentWavDataSource@@UAE@XZ": "a0b22c79",
+   "??_GcGZSndSegmentWavDataSource@@UAEPAXI@Z": "a0b22c8c",
+   "?Close@cGZSndSegmentWavDataSource@@UAE_NXZ": "a0b22cab",
+   "?DataIsValid@cGZSndSegmentWavDataSource@@UAE_NXZ": "a0b22cd5",
+   "?Lock@cGZSndSegmentWavDataSource@@UAE_NPAPAEPAK@Z": "a0b22d57",
+   "?Open@cGZSndSegmentWavDataSource@@UAE_NXZ": "a0b22d85",
+   "?ReadPart@cGZSndSegmentWavDataSource@@UAEIPAEJ@Z": "a0b22e1e",
+   "?Rewind@cGZSndSegmentWavDataSource@@UAE_NXZ": "a0b22e76",
+   "?SetDataIsValid@cGZSndSegmentWavDataSource@@UAE_N_N@Z": "a0b22e84",
+   "?SetPosition@cGZSndSegmentWavDataSource@@UAE_NK@Z": "a0b22e94",
+   "?Shutdown@cGZSndSegmentWavDataSource@@UAE_NXZ": "a0b22eb2",
+   "?Unlock@cGZSndSegmentWavDataSource@@UAE_NXZ": "a0b22ed5"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZSndSys.cpp": {
   "category": "game",
   "functions": {
