@@ -15413,6 +15413,20 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcChooseBreedDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcChooseBreedDialog@@UAEPAXI@Z": "a06fc839",
+   "?GetUIScriptID@cTSWinProcChooseBreedDialog@@UAEIXZ": "a06fc8ac",
+   "?OnOk@cTSWinProcChooseBreedDialog@@UAE_NXZ": "a06fc9dc",
+   "?QueryInterface@cTSWinProcChooseBreedDialog@@UAE_NIPAPAX@Z": "a06fca18",
+   "?onAttach@cTSWinProcChooseBreedDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fcbf5"
+  },
+  "locals": {
+   "__ehhandler$?onAttach@cTSWinProcChooseBreedDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5df30"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcClothingDialog.cpp": {
   "category": "game",
   "functions": {
