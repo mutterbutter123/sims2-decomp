@@ -4977,6 +4977,7 @@
  "?OnDecrease@cTSWinProcEnthusiasmThumbnail@@QAEXXZ": "a078a4b7",
  "?OnDeleteContent@cTSWinProcCatalog@@QAE_NXZ": "a0751c3b",
  "?OnDrag@cTSUserToolObject@@UAEXABUcTSLocation@@@Z": "a067d1bd",
+ "?OnGridSelChanged@cTSWinProcTwoGridsDialogBase@@QAEXI@Z": "a07c7edb",
  "?OnHire@cTSWinProcHireEmployeesDialog@@QAE_NXZ": "a06ece9d",
  "?OnHover@cTSWinProcCatalog@@QAE_NXZ": "a07517eb",
  "?OnIdle@cRZSystemService@@UAE_NI@Z": "a0148260",
