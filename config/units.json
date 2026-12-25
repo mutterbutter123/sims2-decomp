@@ -8178,6 +8178,22 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSGameTip.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSGameTip@@UAEPAXI@Z": "a0cb5ae0",
+   "?GetGZCLSID@cTSGameTip@@UAEIXZ": "a0cb5dc0",
+   "?GetID@cTSGameTip@@UAEIXZ": "a0cb6080",
+   "?GetName@cTSGameTip@@UAE_NAAVcIGZString@@@Z": "a0cb6090",
+   "?GetText@cTSGameTip@@UAE_NAAVcIGZString@@@Z": "a0cb6130",
+   "?GetTitle@cTSGameTip@@UAE_NAAVcIGZString@@@Z": "a0cb60e0",
+   "?QueryInterface@cTSGameTip@@UAE_NIPAPAX@Z": "a0cb62d0",
+   "?Read@cTSGameTip@@UAE_NAAVcIGZIStream@@@Z": "a0cb6370",
+   "?Write@cTSGameTip@@UAE_NAAVcIGZOStream@@@Z": "a0cb6e20"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSGameTipService.cpp": {
   "category": "game",
   "functions": {
