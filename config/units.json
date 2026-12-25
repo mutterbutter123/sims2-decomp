@@ -18445,6 +18445,26 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSendSimsToCollege.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cWinPtr@VcITSPerson@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cWinPtr@VcITSPerson@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cWinPtr@VcITSPerson@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cWinPtr@VcITSPerson@@@@@std@@PAX@1@@Z": "a0213d81",
+   "??$_Freenode@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cWinPtr@VcITSPerson@@@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBIV?$cWinPtr@VcITSPerson@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cWinPtr@VcITSPerson@@@@@std@@PAX@std@@@1@PAU01@@Z": "a0213e70",
+   "??_G?$pair@$$CBIV?$cWinPtr@VcITSPerson@@@@@std@@QAEPAXI@Z": "a021455d",
+   "??_GcTSWinProcSendSimsToCollege@@UAEPAXI@Z": "a07bdf59",
+   "?DoMessage@cTSWinProcSendSimsToCollege@@UAE_NAAUcGZMessage@@@Z": "a07be802",
+   "?DoWinProcMessage@cTSWinProcSendSimsToCollege@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07be838",
+   "?QueryInterface@cTSWinProcSendSimsToCollege@@UAE_NIPAPAX@Z": "a07bed89",
+   "?clear@?$_Tree@V?$_Tmap_traits@IV?$cWinPtr@VcITSPerson@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cWinPtr@VcITSPerson@@@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a0217ec1",
+   "?onBtnClickedID@cTSWinProcSendSimsToCollege@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07bfbfb",
+   "?onCommand@cTSWinProcSendSimsToCollege@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07bfd67",
+   "?onDetach@cTSWinProcSendSimsToCollege@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07bfe72"
+  },
+  "locals": {
+   "__ehhandler$??_G?$pair@$$CBIV?$cWinPtr@VcITSPerson@@@@@std@@QAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSetMajorDialog.cpp": {
   "category": "game",
   "functions": {
