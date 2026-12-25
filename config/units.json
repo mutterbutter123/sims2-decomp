@@ -11788,6 +11788,26 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcDatingScoreMeter.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcDatingScoreMeter@@UAEPAXI@Z": "a062b13e",
+   "?DoMessage@cTSWinProcDatingScoreMeter@@UAE_NPAVcIGZMessage2@@@Z": "a062b160",
+   "?DoWinProcMessage@cTSWinProcDatingScoreMeter@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a062b249",
+   "?Initialize@cTSWinProcDatingScoreMeter@@UAE_NW4tMeterMode@cITSWinProcDatingScoreMeter@@@Z": "a062b2fa",
+   "?Position@cTSWinProcDatingScoreMeter@@UAEXXZ": "a062b363",
+   "?QueryInterface@cTSWinProcDatingScoreMeter@@UAE_NIPAPAX@Z": "a062b3f2",
+   "?SetActive@cTSWinProcDatingScoreMeter@@UAEX_N0@Z": "a062b460",
+   "?SetUCPVisible@cTSWinProcDatingScoreMeter@@UAEX_N@Z": "a062b83e",
+   "?onBtnClickedID@cTSWinProcDatingScoreMeter@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a062cf52",
+   "?onDetach@cTSWinProcDatingScoreMeter@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a062d028",
+   "?onTick@cTSWinProcDatingScoreMeter@@UAE_NPAVcIGZWin@@@Z": "a062d171"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSWinProcDatingScoreMeter@@UAE_NPAVcIGZMessage2@@@Z": "a0d4c572"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcFamilyCatalog.cpp": {
   "category": "game",
   "functions": {
