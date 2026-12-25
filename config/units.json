@@ -14977,6 +14977,27 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcChemistryThumb.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0cTSWinProcChemistryThumbnail@@QAE@XZ": "a07895b3",
+   "??_GcTSWinProcChemistryThumbnail@@UAEPAXI@Z": "a078973f",
+   "?QueryInterface@cTSWinProcChemistryThumbnail@@UAE_NIPAPAX@Z": "a06dca26",
+   "?SetChemistry@cTSWinProcChemistryThumbnail@@UAEXPBUcTurnOnOffInfo@@@Z": "a0789a85",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?onAttach@cTSWinProcChemistryThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0789c5f",
+   "?onCommand@cTSWinProcChemistryThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0789efa",
+   "?onDetach@cTSWinProcChemistryThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0789f45"
+  },
+  "locals": {
+   "__ehhandler$??0cTSWinProcChemistryThumbnail@@QAE@XZ": "a0d55a0c",
+   "__ehhandler$?SetChemistry@cTSWinProcChemistryThumbnail@@UAEXPBUcTurnOnOffInfo@@@Z": "a0d5be59",
+   "__ehhandler$?onAttach@cTSWinProcChemistryThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d3f395"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcClothingDialog.cpp": {
   "category": "game",
   "functions": {
