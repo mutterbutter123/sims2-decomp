@@ -9918,6 +9918,21 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSObjectGroup.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSObjectGroup@@UAEPAXI@Z": "a05499e0",
+   "?AddObjectID@cTSObjectGroup@@UAEXF@Z": "a0549a50",
+   "?NumObjectIDs@cTSObjectGroup@@UAEJXZ": "a0549a80",
+   "?ObjectIDAtIndex@cTSObjectGroup@@UAEFJ@Z": "a0549a90",
+   "?QueryInterface@cTSObjectGroup@@UAE_NIPAPAX@Z": "a0549aa0",
+   "?Read@cTSObjectGroup@@UAE_NAAVcIGZIStream@@@Z": "a0549ad0",
+   "?RemoveObjectID@cTSObjectGroup@@UAEXF@Z": "a0549b40",
+   "?Write@cTSObjectGroup@@UAE_NAAVcIGZOStream@@@Z": "a0549b80"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSObjectProbe.cpp": {
   "category": "game",
   "functions": {
