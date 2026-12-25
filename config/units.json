@@ -13568,6 +13568,20 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolWall.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolWall@@UAEPAXI@Z": "a0691b00",
+   "?Activate@cTSUserToolWall@@UAEXXZ": "a0691e3c",
+   "?Deactivate@cTSUserToolWall@@UAEXXZ": "a0691b22",
+   "?GetID@cTSUserToolWall@@UAEIXZ": "a0691f3f",
+   "?OnMove@cTSUserToolWall@@UAEXABUcTSLocation@@@Z": "a06925e0",
+   "?Shutdown@cTSUserToolWall@@UAE_NXZ": "a0692aae",
+   "?StateChange@cTSUserToolWall@@UAEXI@Z": "a0692b00"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolWallpaper.cpp": {
   "category": "game",
   "copies": {
