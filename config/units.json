@@ -17974,6 +17974,26 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcProductPopup.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcProductDescriptionPopup@@UAEPAXI@Z": "a07815a3",
+   "?OnHide@cTSWinProcProductDescriptionPopup@@UAEXXZ": "a07818cb",
+   "?QueryInterface@cTSWinProcProductDescriptionPopup@@UAE_NIPAPAX@Z": "a0783110",
+   "?RePosition@cTSWinProcProductDescriptionPopup@@UAEXXZ": "a0783163",
+   "?SetOverridePrice@cTSWinProcProductDescriptionPopup@@UAEXJ@Z": "a0783279",
+   "?SetProduct@cTSWinProcProductDescriptionPopup@@UAEXPAVcITSThumbnailAnimator@@_N@Z": "a0783287",
+   "?SetWholesale@cTSWinProcProductDescriptionPopup@@UAEX_N@Z": "a07832a4",
+   "?onBtnClickedID@cTSWinProcProductDescriptionPopup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0783bc5",
+   "?onCommand@cTSWinProcProductDescriptionPopup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0783c05",
+   "?onDetach@cTSWinProcProductDescriptionPopup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0783d27"
+  },
+  "locals": {
+   "__ehhandler$?RePosition@cTSWinProcProductDescriptionPopup@@UAEXXZ": "a0d1fdfd",
+   "__ehhandler$?onCommand@cTSWinProcProductDescriptionPopup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5c1d1"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcProductSortDialog.cpp": {
   "category": "game",
   "functions": {
