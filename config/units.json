@@ -14081,6 +14081,23 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUIPauseIndicator.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUIPauseIndicator@@UAEPAXI@Z": "a0774cae",
+   "?Attach@cTSUIPauseIndicator@@UAE_NPAVcIGZWin@@@Z": "a0774ccd",
+   "?Detach@cTSUIPauseIndicator@@UAE_NXZ": "a0774e10",
+   "?Init@cTSUIPauseIndicator@@UAE_NXZ": "a0774ee6",
+   "?QueryInterface@cTSUIPauseIndicator@@UAE_NIPAPAX@Z": "a0775169",
+   "?Release@cTSUIPauseIndicator@@UAEIXZ": "a077518b",
+   "?SetVisible@cTSUIPauseIndicator@@UAE_N_N@Z": "a07754b4",
+   "?Shutdown@cTSUIPauseIndicator@@UAE_NXZ": "a07755d2"
+  },
+  "locals": {
+   "__ehhandler$?Init@cTSUIPauseIndicator@@UAE_NXZ": "a0d65a8c"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUIService.cpp": {
   "category": "game",
   "functions": {
