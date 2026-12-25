@@ -2636,6 +2636,26 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinDragAndDropManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@std@@@?$_List_node@VcDialogRef@@PAX@std@@SAXAAV?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@1@PAU01@@Z": "a0213db2",
+   "??$_Freenode@V?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@std@@@?$_List_node@VcDialogRef@@PAX@std@@SAXAAV?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@1@PAU01@@Z": "a0213e55",
+   "?AddDropSourceProxy@cGZWinDragAndDropManager@@UAE_NIPAVcIGZWin@@_N@Z": "a096f509",
+   "?CancelDrag@cGZWinDragAndDropManager@@UAE_NXZ": "a096f9f1",
+   "?CreateDragData@cGZWinDragAndDropManager@@UAEXPAVcDragData@@IAAVcRZVariant@@PAVcIGZWin@@JJJPAVcIGZBuffer@@3@Z": "a096f778",
+   "?Drop@cGZWinDragAndDropManager@@UAE_NXZ": "a096f6ca",
+   "?Init@cGZWinDragAndDropManager@@UAE_NXZ": "a096ffcd",
+   "?IsDragging@cGZWinDragAndDropManager@@UAE_NXZ": "a0970052",
+   "?QueryInterface@cGZWinDragAndDropManager@@UAE_NIPAPAX@Z": "a0970065",
+   "?SetDragData@cGZWinDragAndDropManager@@UAEXPAVcDragData@@@Z": "a0970280",
+   "?Shutdown@cGZWinDragAndDropManager@@UAE_NXZ": "a0970291",
+   "?StartDrag@cGZWinDragAndDropManager@@UAE_NPAVcDragData@@_N@Z": "a0970342",
+   "?clear@?$list@VcDialogRef@@V?$allocator@VcDialogRef@@@std@@@std@@QAEXXZ": "a0234773"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinFileBrowser.cpp": {
   "category": "game",
   "functions": {
