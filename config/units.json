@@ -10600,6 +10600,21 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSParticlesEffect.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetChainEffect@cTSParticlesEffect@@UAEXPAVcITSComponentEffect@@@Z": "a0bbd0a0",
+   "?SetIsVisible@cTSParticlesEffect@@UAEX_N@Z": "a0bbd380",
+   "?SetUnknownParam@cTSParticlesEffect@@UAE_NHPAVcIGZUnknown@@@Z": "a0bbdc90",
+   "?Shutdown@cTSParticlesEffect@@UAEXXZ": "a0bc07e0",
+   "?Stop@cTSParticlesEffect@@UAEXH@Z": "a0bc0b90",
+   "?SwitchDescription@cTSParticlesEffect@@UAEXPAVcITSComponentDescription@@@Z": "a0bc0c20"
+  },
+  "locals": {
+   "__ehhandler$?SetUnknownParam@cTSParticlesEffect@@UAE_NHPAVcIGZUnknown@@@Z": "a0d1ff9d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSPatternCatalog.cpp": {
   "category": "game",
   "functions": {
