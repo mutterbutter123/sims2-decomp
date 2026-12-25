@@ -18227,6 +18227,27 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSetWageDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcSetWageDialog@@UAE@XZ": "a06f5308",
+   "??_GcTSWinProcSetWageDialog@@UAEPAXI@Z": "a06f5321",
+   "?InitGUI@cTSWinProcSetWageDialog@@UAEXXZ": "a06f547f",
+   "?QueryInterface@cTSWinProcSetWageDialog@@UAE_NIPAPAX@Z": "a06f54bf",
+   "?UpdateControls@cTSWinProcSetWageDialog@@UAEXXZ": "a06f5523"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSWinProcSetWageDialog_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?PriceLevelToWage@@YAHH@Z": "a06f54b9",
+   "?WageToPriceLevel@@YAHH@Z": "a06f5599"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSewClothingDialog.cpp": {
   "category": "game",
   "functions": {
