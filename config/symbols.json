@@ -2096,6 +2096,8 @@
  "??_7cMaterialKeyFilter@@6B@": "a0ebac30",
  "??_7cParamBase@@6B@": "a0d9ca58",
  "??_7cParamFloat@@6B@": "a0db07f4",
+ "??_7cPatternEntryFactory@@6BcIGZResourceFactoryBase@@@": "a0e91d0c",
+ "??_7cPatternEntryFactory@@6BcTSNewNeighborhoodBase1@@@": "a0e91d2c",
  "??_7cPatternKeyFilter@@6B@": "a0eb5238",
  "??_7cPersistKeyFilter@@6B@": "a0e91fe4",
  "??_7cPropertyFloat32@@6B@": "a0da3d70",
