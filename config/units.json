@@ -13056,6 +13056,38 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSortDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??_GcTSWinProcSortDialog@@UAEPAXI@Z": "a07d8f77",
+   "?DoWinProcMessage@cTSWinProcSortDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07d8fe0",
+   "?OnButtonPressed@cTSWinProcSortDialog@@UAE_NI@Z": "a07d9014",
+   "?OnMove@cTSWinProcSortDialog@@UAEXW4eMoveDir@1@@Z": "a07d906d",
+   "?UpdateButtons@cTSWinProcSortDialog@@UAEXXZ": "a07d90b5",
+   "?UpdateCaption@cTSWinProcSortDialog@@UAEXXZ": "a07d9111",
+   "?UpdateControls@cTSWinProcSortDialog@@UAEXXZ": "a07d9170",
+   "?UpdateSelName@cTSWinProcSortDialog@@UAEXXZ": "a07d9186",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?onAttach@cTSWinProcSortDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d921b",
+   "?onDetach@cTSWinProcSortDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d9349",
+   "?onKeyDown@cTSWinProcSortDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d93a2"
+  },
+  "locals": {
+   "__ehhandler$?UpdateCaption@cTSWinProcSortDialog@@UAEXXZ": "a0d1967d",
+   "__ehhandler$?UpdateSelName@cTSWinProcSortDialog@@UAEXXZ": "a0d1ce65"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcStepFillBar.cpp": {
   "category": "game",
   "functions": {
