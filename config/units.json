@@ -7134,6 +7134,23 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cEvenTriangleFirstGable.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddTexCoordIndicesToPolygon@cEvenTriangleFirstGable@@UAEXXZ": "a07a3022",
+   "?ComputeBaseTextureIndex@cEvenTriangleFirstGable@@UAEXXZ": "a07a52b1",
+   "?GetMaxElevation@cEvenTriangleFirstGable@@UAEMXZ": "a07a7906",
+   "?SetTextureSelectionNormal@cEvenTriangleFirstGable@@UAEXUcVector3@@@Z": "a07a8bd3",
+   "?TexCoordIndex@cEvenTriangleFirstGable@@QAEJJ_N@Z": "a07a7b92",
+   "?TexCoordIndicesForNormalNegativeX@cEvenTriangleFirstGable@@UAEXXZ": "a07a8be4",
+   "?TexCoordIndicesForNormalNegativeY@cEvenTriangleFirstGable@@UAEXXZ": "a07a8d8c",
+   "?TexCoordIndicesForNormalPositiveX@cEvenTriangleFirstGable@@UAEXXZ": "a07a8eca",
+   "?TexCoordIndicesForNormalPositiveY@cEvenTriangleFirstGable@@UAEXXZ": "a07a9008",
+   "?UpdatePeakInfo@cEvenTriangleFirstGable@@UAEHXZ": "a07a9754"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cSLTokenRecord.cpp": {
   "category": "game",
   "functions": {
