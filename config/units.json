@@ -13451,6 +13451,24 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TSUI/cTSWinPersonHead.cpp": {
+  "category": "game",
+  "functions": {
+   "?HighlightForSelectedPerson@cTSWinPersonHead@@UAE_N_N@Z": "a05c29bf",
+   "?Init@cTSWinPersonHead@@UAE_NXZ": "a05c29ee",
+   "?QueryInterface@cTSWinPersonHead@@UAE_NIPAPAX@Z": "a05c2a6d",
+   "?SetAutoCache@cTSWinPersonHead@@UAE_N_N@Z": "a05c2b60",
+   "?SetBaseHeadRotation@cTSWinPersonHead@@UAEXABUcQuaternion@@@Z": "a05c2b3e",
+   "?SetHeadFOV@cTSWinPersonHead@@UAE_NM@Z": "a05c2b50",
+   "?SetLookAtMode@cTSWinPersonHead@@UAEX_N@Z": "a05c2b30",
+   "?SetLookAtPoint@cTSWinPersonHead@@UAE_NJJ@Z": "a05c32e7",
+   "?SetOutfitData@cTSWinPersonHead@@UAEXPAVcIGZUnknown@@II@Z": "a05c3314",
+   "?SetSelected@cTSWinPersonHead@@UAE_N_N@Z": "a05c32d5",
+   "?Shutdown@cTSWinPersonHead@@UAE_NXZ": "a05c3af6"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinPictureDialog.cpp": {
   "category": "game",
   "copies": {
