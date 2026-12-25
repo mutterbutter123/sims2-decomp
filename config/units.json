@@ -13559,6 +13559,37 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinPieMenu.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Reallocate_for@V<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@IV<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@Z": "a0141a25",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z": "a014205a",
+   "?DoMessage@cTSWinPieMenu@@UAE_NAAUcGZMessage@@@Z": "a05c8058",
+   "?EnableFacialExpressions@cTSWinPieMenu@@UAE_N_N@Z": "a05c8fac",
+   "?QueryInterface@cTSWinPieMenu@@UAE_NIPAPAX@Z": "a05c8b96",
+   "?SetMenuDepth@cTSWinPieMenu@@UAEXK@Z": "a05c8be0",
+   "?SetOrigin@cTSWinPieMenu@@UAE_NJJ@Z": "a05c8bed",
+   "?SetPersonOrigin@cTSWinPieMenu@@UAE_NJJ@Z": "a05c8f93",
+   "?SetPersonSize@cTSWinPieMenu@@UAE_NJJ@Z": "a05c8f7a",
+   "?SetSpawned@cTSWinPieMenu@@UAE_N_N@Z": "a05c80f0",
+   "?SetSubmenu@cTSWinPieMenu@@UAE_NPAVcIGZString@@W4tItemColor@cITSWinPieMenu@@PAVcITSInteraction@@G@Z": "a05c8fbb",
+   "?Shutdown@cTSWinPieMenu@@UAE_NXZ": "a05c9023",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402"
+  },
+  "locals": {
+   "__ehhandler$?SetSubmenu@cTSWinPieMenu@@UAE_NPAVcIGZString@@W4tItemColor@cITSWinPieMenu@@PAVcITSInteraction@@G@Z": "a0d1967d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcAdoptPetDialog.cpp": {
   "category": "game",
   "functions": {

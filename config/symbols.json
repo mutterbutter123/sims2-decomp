@@ -5837,6 +5837,7 @@
  "?clear@?$list@UcFolder@cGZWinFolders@@V?$allocator@UcFolder@cGZWinFolders@@@std@@@std@@QAEXXZ": "a096c7ab",
  "?clear@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@std@@@std@@QAEXXZ": "a022eaa0",
  "?clear@?$list@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@std@@@std@@QAEXXZ": "a022eaa0",
+ "?clear@?$list@UcPieData@@V?$allocator@UcPieData@@@std@@@std@@QAEXXZ": "a05c9402",
  "?clear@?$list@UcTSMusicCategory@@V?$allocator@UcTSMusicCategory@@@std@@@std@@QAEXXZ": "a0217edf",
  "?clear@?$list@V?$cRZAutoPtr@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoPtr@VcIGZMessage2@@@@@std@@@std@@QAEXXZ": "a01444b1",
  "?clear@?$list@V?$cRZAutoRefCount@VcIGZSystemService@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZSystemService@@@@@std@@@std@@QAEXXZ": "a01444b1",
