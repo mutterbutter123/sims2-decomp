@@ -7436,6 +7436,24 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSMaterialCatalog.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddUnpackedMaterialsDirectory@cTSMaterialCatalog@@UAE_NPBDPAPAVcIGZPersistDBSegment@@@Z": "a0d05900",
+   "?DoMessage@cTSMaterialCatalog@@UAE_NPAVcIGZMessage2@@@Z": "a0d06250",
+   "?Init@cTSMaterialCatalog@@UAE_NXZ": "a0d069b0",
+   "?ParseCatalog@cTSMaterialCatalog@@UAEIXZ": "a0d06ba0",
+   "?QueryInterface@cTSMaterialCatalog@@UAE_NIPAPAX@Z": "a0d06f80",
+   "?Shutdown@cTSMaterialCatalog@@UAE_NXZ": "a0d07eb0"
+  },
+  "locals": {
+   "__ehhandler$?AddUnpackedMaterialsDirectory@cTSMaterialCatalog@@UAE_NPBDPAPAVcIGZPersistDBSegment@@@Z": "a0d8da3d",
+   "__ehhandler$?DoMessage@cTSMaterialCatalog@@UAE_NPAVcIGZMessage2@@@Z": "a0d2005d",
+   "__ehhandler$?Init@cTSMaterialCatalog@@UAE_NXZ": "a0d7df7c",
+   "__ehhandler$?ParseCatalog@cTSMaterialCatalog@@UAEIXZ": "a0d8dc25"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSMotives.cpp": {
   "category": "game",
   "functions": {
