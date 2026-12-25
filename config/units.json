@@ -5387,6 +5387,20 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZCallbackTimer.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZCallbackTimer@@UAEPAXI@Z": "a09cd02c",
+   "?EnableSharedTimerUse@cRZCallbackTimer@@UAE_N_N@Z": "a09cd04b",
+   "?SetPeriod@cRZCallbackTimer@@UAE_NK@Z": "a09cd19d",
+   "?SetResolution@cRZCallbackTimer@@UAE_NK@Z": "a09cd1f3",
+   "?StartOneShot@cRZCallbackTimer@@UAE_NKPAVcIGZUnknown@@@Z": "a09cd249",
+   "?StartPeriodic@cRZCallbackTimer@@UAE_NKPAVcIGZUnknown@@@Z": "a09cd2b7",
+   "?Stop@cRZCallbackTimer@@UAE_NXZ": "a09cd32b"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZCmdLine.cpp": {
   "category": "game",
   "functions": {
