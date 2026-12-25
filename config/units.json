@@ -10917,6 +10917,21 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolBuyBuild.cpp": {
+  "category": "game",
+  "functions": {
+   "?CheckToolState@cTSUserToolBase@@QAE_NH@Z": "a078e121",
+   "?GetCursorData@cTSUserToolBuyBuild@@QAE_NHPAPAVcIGZUnknown@@@Z": "a078e74e",
+   "?HideCursorA@cTSUserToolBase@@QAEXXZ": "a078e149",
+   "?HideCursorB@cTSUserToolBase@@QAEXXZ": "a078e154",
+   "?KeyCommand@cTSUserToolBuyBuild@@UAE_NPAVcIGZMessage2@@_N@Z": "a078e56c",
+   "?OnButtonUp@cTSUserToolBuyBuild@@UAEXABUcRZPoint@@@Z": "a078e747",
+   "?SetToolFloat@cTSUserToolBase@@QAEXM@Z": "a078e7fd",
+   "?SetToolState@cTSUserToolBase@@QAEXH@Z": "a078e7c8"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolElevator.cpp": {
   "category": "game",
   "functions": {
@@ -11052,6 +11067,21 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolGroundCursor.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsCursorLoaded@cTSUserToolGroundCursor@@QAE_NXZ": "a079b92a",
+   "?MoveCursor@cTSUserToolGroundCursor@@QAEXPBUcPosition@@@Z": "a079b948",
+   "?RotateCursor@cTSUserToolGroundCursor@@QAEXABUcQuaternion@@@Z": "a079b939",
+   "?SetCursorEffect@cTSUserToolGroundCursor@@QAEXPBD@Z": "a079ba03",
+   "?SetCursorScale@cTSUserToolGroundCursor@@QAEXM@Z": "a079ba13",
+   "?Shutdown@cTSUserToolGroundCursor@@UAE_NXZ": "a079ba72",
+   "?StartCursor@cTSUserToolGroundCursor@@QAEXXZ": "a079ba55",
+   "?StopCursor@cTSUserToolGroundCursor@@QAEXXZ": "a079b90d"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolModularStairs.cpp": {
   "category": "game",
   "functions": {
@@ -11096,6 +11126,17 @@
   "locals": {
    "__ehhandler$?ShowCursor@cTSUserToolObject@@UAEX_N@Z": "a0d1fdfd"
   },
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSUserToolOneButton.cpp": {
+  "category": "game",
+  "functions": {
+   "?CaptureMouse@cTSUserToolBase@@QAEXXZ": "a078db29",
+   "?ToolUnknown07@cTSUserToolBase@@UAE_N_N@Z": "a078d5f3",
+   "?ToolUnknown07@cTSUserToolOneButton@@UAE_N_N@Z": "a078dc46",
+   "?ToolUnknown09@cTSUserToolOneButton@@UAE_NHHPBUcRZPoint@@_N@Z": "a078dc62"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolPlopNHoodObject.cpp": {
