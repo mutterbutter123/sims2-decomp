@@ -7106,6 +7106,22 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSBehavior.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetGroupId@cTSBehavior@@UAEIF@Z": "a046a730",
+   "?GetGroupIdByClass@cTSBehavior@@UAEIF@Z": "a046a780",
+   "?Init@cTSBehavior@@UAE_NJPAVcIEdithLanguage@@PAVcITSObjectFileRef@@11@Z": "a046c350",
+   "?QueryInterface@cTSBehavior@@UAE_NIPAPAX@Z": "a046d020",
+   "?RefreshBreakpoints@cTSBehavior@@UAEXXZ": "a046d7c0",
+   "?Release@cTSBehavior@@UAEIXZ": "a046dba0",
+   "?SetGlobalFile@cTSBehavior@@UAEXIPAVcITSObjectFileRef@@@Z": "a046e0e0",
+   "?SetPrivateFile@cTSBehavior@@UAEXIPAVcITSObjectFileRef@@@Z": "a046e270",
+   "?SetSemiGlobalFile@cTSBehavior@@UAEXIPAVcITSObjectFileRef@@@Z": "a046e2b0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSBusinessInfo.cpp": {
   "category": "game",
   "functions": {
