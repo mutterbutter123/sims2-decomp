@@ -6149,6 +6149,23 @@
   },
   "profile": "cpp_size"
  },
+ "src/GZ/cRZNetStreamSocket.cpp": {
+  "category": "game",
+  "functions": {
+   "??_EcRZNetStreamSocket@@W3AEPAXI@Z": "a09999f6",
+   "??_GcRZNetStreamSocket@@UAEPAXI@Z": "a0999a3f",
+   "?Connect@cRZNetStreamSocket@@UAE_NAA_NK@Z": "a0999be3",
+   "?DoMessage@cRZNetStreamSocket@@UAE_NPAVcIGZMessage2@@@Z": "a0999d32",
+   "?Peek@cRZNetStreamSocket@@UAE_NPAXAAJ@Z": "a099ad15",
+   "?Write@cRZNetStreamSocket@@UAE_NPBXAAJH@Z": "a099b686",
+   "?WriteOOB@cRZNetStreamSocket@@UAE_NPBXAAJH@Z": "a099b6f1"
+  },
+  "locals": {
+   "??_EcRZNetStreamSocket@@UAEPAXI@Z": "a0999a3f",
+   "__ehhandler$?Connect@cRZNetStreamSocket@@UAE_NAA_NK@Z": "a0d6ecff"
+  },
+  "profile": "cpp_size"
+ },
  "src/GZ/cRZOFStream.cpp": {
   "category": "game",
   "functions": {
