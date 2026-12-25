@@ -3595,6 +3595,28 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinScrollbar.cpp": {
+  "category": "game",
+  "functions": {
+   "?AsIGZWinSlider@cGZWinScrollbar@@UAEPAVcIGZWinSlider@@XZ": "a0958777",
+   "?GetImage@cGZWinScrollbar@@UAE_NAAUcRZRect@@AAPAVcIGZBuffer@@AAJ@Z": "a0958c11",
+   "?GetLineCount@cGZWinScrollbar@@UAEIXZ": "a0958d26",
+   "?GetMinMax@cGZWinScrollbar@@UAE_NAAJ0@Z": "a0958c63",
+   "?GetMinMaxInfo@cGZWinScrollbar@@UAE_NAAUcRZRect@@@Z": "a0958c7a",
+   "?GetOrientation@cGZWinScrollbar@@UAEJXZ": "a0958d09",
+   "?GetPageAndLineSize@cGZWinScrollbar@@UAEXAAJ0@Z": "a0958c39",
+   "?GetPageCount@cGZWinScrollbar@@UAEIXZ": "a0958c4e",
+   "?ImageSetup@cGZWinScrollbar@@UAE_NABUcRZRect@@PAVcIGZBuffer@@J@Z": "a0958e25",
+   "?QueryInterface@cGZWinScrollbar@@UAE_NIPAPAX@Z": "a0958f1a",
+   "?SetLineCount@cGZWinScrollbar@@UAE_NJ@Z": "a09590e7",
+   "?SetMinMax@cGZWinScrollbar@@UAE_NJJ@Z": "a0959099",
+   "?SetOrientation@cGZWinScrollbar@@UAE_NJ@Z": "a09590b9",
+   "?SetPageAndLineSize@cGZWinScrollbar@@UAEXJJ@Z": "a095903b",
+   "?SetPageCount@cGZWinScrollbar@@UAE_NJ@Z": "a095906d"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinScrollbar2.cpp": {
   "category": "game",
   "functions": {

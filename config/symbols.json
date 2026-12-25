@@ -3227,6 +3227,7 @@
  "?QueryInterface@cGZWinFileBrowser@@UAE_NIPAPAX@Z": "a0967419",
  "?QueryInterface@cGZWinFlatRect@@UAE_NIPAPAX@Z": "a093a7f2",
  "?QueryInterface@cGZWinGrid@@UAE_NIPAPAX@Z": "a09467ee",
+ "?QueryInterface@cGZWinSlider@@UAE_NIPAPAX@Z": "a0957fe3",
  "?QueryInterface@cGZWinTextEdit@@UAE_NIPAPAX@Z": "a095079a",
  "?QueryInterface@cGZWinTreeView@@UAE_NIPAPAX@Z": "a093e4fa",
  "?QueryInterface@cHitControlGroup@@UAE_NIPAPAX@Z": "a0b2e181",
