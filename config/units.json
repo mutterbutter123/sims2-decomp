@@ -284,6 +284,24 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZBufferResourceFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZBufferResourceFactory@@UAEPAXI@Z": "a09c1e40",
+   "?PopWriteVersion@cGZBufferResourceFactory@@UAE_NXZ": "a09c3800",
+   "?PushWriteVersion@cGZBufferResourceFactory@@UAE_NI@Z": "a09c3820",
+   "?QueryInterface@cGZBufferResourceFactory@@UAE_NIPAPAX@Z": "a09c3920",
+   "?SaveToFile@cGZBufferResourceFactory@@UAE_NABVcIGZString@@PAVcIGZBuffer@@@Z": "a09c3960",
+   "?SaveToSerialRecord@cGZBufferResourceFactory@@UAE_NPAVcIGZBuffer@@PAVcIGZPersistDBSerialRecord@@@Z": "a09c3b60",
+   "?SerialRead@cGZBufferResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a09c3c90",
+   "?SerialWrite@cGZBufferResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a09c3cf0",
+   "?SetBuffer@cGZBufferResource@@UAE_NPAVcIGZBuffer@@@Z": "a09c3d60",
+   "?SetColorType@cGZBufferResourceFactory@@UAEXABUcGZBufferColorType@@@Z": "a09c3d90",
+   "?Write@cGZBufferResource@@UAE_NPAVcIGZPersistDBSerialRecord@@I@Z": "a09c3af0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZCOM.cpp": {
   "category": "game",
   "functions": {
