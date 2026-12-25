@@ -15204,6 +15204,32 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcHoodPreview.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUcPreviewButton@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUcPreviewButton@@@std@@@std@@@std@@@0@0ABV10@@Z": "a0141b97",
+   "??_GcTSWinProcNeighborhoodPreview@@UAEPAXI@Z": "a07cf3e7",
+   "?DoWinProcMessage@cTSWinProcNeighborhoodPreview@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07cf406",
+   "?Initialize@cTSWinProcNeighborhoodPreview@@UAE_NPAPAVcIGZWin@@@Z": "a07cf4b6",
+   "?QueryInterface@cTSWinProcNeighborhoodPreview@@UAE_NIPAPAX@Z": "a07cf578",
+   "?RecalcLayout@cTSWinProcNeighborhoodPreview@@UAEXXZ": "a07cf5bd",
+   "?SetNeighborhoodInfo@cTSWinProcNeighborhoodPreview@@UAEXPAVcITSNeighborhoodInfo@@@Z": "a07cf67f",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?clear@?$_Hash@V?$_Umap_traits@IUcPreviewButton@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIUcPreviewButton@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a07cffdd",
+   "?clear@?$list@U?$pair@$$CBIUcPreviewButton@@@std@@V?$allocator@U?$pair@$$CBIUcPreviewButton@@@std@@@2@@std@@QAEXXZ": "a07d0027",
+   "?onAttach@cTSWinProcNeighborhoodPreview@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d0043",
+   "?onDetach@cTSWinProcNeighborhoodPreview@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d0508"
+  },
+  "locals": {
+   "__ehhandler$?DoWinProcMessage@cTSWinProcNeighborhoodPreview@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d228ad",
+   "__ehhandler$?Initialize@cTSWinProcNeighborhoodPreview@@UAE_NPAPAVcIGZWin@@@Z": "a0d2077d",
+   "__ehhandler$?RecalcLayout@cTSWinProcNeighborhoodPreview@@UAEXXZ": "a0d1bd7d",
+   "__ehhandler$?onAttach@cTSWinProcNeighborhoodPreview@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d6af1a"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcImportNameDescr.cpp": {
   "category": "game",
   "functions": {
