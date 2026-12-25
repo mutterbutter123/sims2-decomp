@@ -13024,6 +13024,24 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcMotiveBar.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcMotiveBar@@UAEPAXI@Z": "a062287a",
+   "?DoMessage@cTSWinProcMotiveBar@@UAE_NPAVcIGZMessage2@@@Z": "a0622a6a",
+   "?DoWinProcMessage@cTSWinProcMotiveBar@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0622b36",
+   "?QueryInterface@cTSWinProcMotiveBar@@UAE_NIPAPAX@Z": "a0622da1",
+   "?Refresh@cTSWinProcMotiveBar@@UAEXXZ": "a0622e4a",
+   "?SetPersonDataAsMotiveID@cTSWinProcMotiveBar@@UAEXI@Z": "a0623471",
+   "?onCommand@cTSWinProcMotiveBar@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0623e49",
+   "?onDetach@cTSWinProcMotiveBar@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0623ec1",
+   "?onTick@cTSWinProcMotiveBar@@UAE_NPAVcIGZWin@@@Z": "a0623f37"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSWinProcMotiveBar@@UAE_NPAVcIGZMessage2@@@Z": "a0d2077d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcNameSongDialog.cpp": {
   "category": "game",
   "functions": {
