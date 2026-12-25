@@ -17133,6 +17133,20 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcNameArchiveDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcNameArchiveDialog@@UAEPAXI@Z": "a075df17",
+   "?GetUIScriptID@cTSWinProcNameArchiveDialog@@UAEIXZ": "a075df91",
+   "?OnOk@cTSWinProcNameArchiveDialog@@UAE_NXZ": "a075df97",
+   "?Show@cTSWinProcNameArchiveDialog@@UAE_NXZ": "a075e000",
+   "?UpdateControls@cTSWinProcNameArchiveDialog@@UAEXXZ": "a075e010",
+   "?onAttach@cTSWinProcNameArchiveDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075e06f",
+   "?onDetach@cTSWinProcNameArchiveDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075e10c"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcNameLotDialog.cpp": {
   "category": "game",
   "functions": {
