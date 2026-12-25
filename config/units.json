@@ -11316,6 +11316,25 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolCurvedPool.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolCurvedPool@@UAEPAXI@Z": "a06a89f4",
+   "?Activate@cTSUserToolCurvedPool@@UAEXXZ": "a06a93d8",
+   "?CallHost19@cTSUserToolCurvedPool@@UAEXXZ": "a078eb3c",
+   "?Deactivate@cTSUserToolCurvedPool@@UAEXXZ": "a06a8a16",
+   "?GetID@cTSUserToolCurvedPool@@UAEIXZ": "a06a9682",
+   "?Init@cTSUserToolCurvedPool@@UAE_NPAVcIGZVariant@@@Z": "a06a9688",
+   "?OnClick@cTSUserToolCurvedPool@@UAEXABUcTSLocation@@@Z": "a06a9b96",
+   "?OnDrag@cTSUserToolCurvedPool@@UAEXABUcTSLocation@@@Z": "a06a9ba0",
+   "?OnHover@cTSUserToolCurvedPool@@UAEXABUcTSLocation@@@Z": "a06a9c8a",
+   "?OnRelease@cTSUserToolCurvedPool@@UAEXABUcTSLocation@@@Z": "a06a9cf3",
+   "?Shutdown@cTSUserToolCurvedPool@@UAE_NXZ": "a06a9ebe",
+   "?StateChange@cTSUserToolCurvedPool@@UAEXI@Z": "a06a9ee5"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolElevator.cpp": {
   "category": "game",
   "functions": {
