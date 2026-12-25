@@ -646,6 +646,26 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZDBSerialRecordAsIGZFile.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZDBSerialRecordAsIGZFile@@UAEPAXI@Z": "a09a7b30",
+   "?Close@cGZDBSerialRecordAsIGZFile@@UAE_NXZ": "a09a8090",
+   "?QueryInterface@cGZDBSerialRecordAsIGZFile@@UAE_NIPAPAX@Z": "a09adad0",
+   "?Read@cGZDBSerialRecordAsIGZFile@@UAE_NPAXK@Z": "a09ae4e0",
+   "?Release@cGZDBSerialRecordAsIGZFile@@UAEIXZ": "a09af990",
+   "?Seek@cGZDBSerialRecordAsIGZFile@@UAEJJJ@Z": "a09af9c0",
+   "?SeekToBegin@cGZDBSerialRecordAsIGZFile@@UAEJXZ": "a09afbe0",
+   "?SeekToEnd@cGZDBSerialRecordAsIGZFile@@UAEJXZ": "a09afc10",
+   "?SeekToPosition@cGZDBSerialRecordAsIGZFile@@UAEJK@Z": "a09afc50",
+   "?SeekToRelativePosition@cGZDBSerialRecordAsIGZFile@@UAEJJ@Z": "a09afc80",
+   "?SetDBSerialRecord@cGZDBSerialRecordAsIGZFile@@UAE_NPAVcIGZPersistDBSerialRecord@@@Z": "a09afcd0",
+   "?Write@cGZDBSerialRecordAsIGZFile@@UAE_NPBXK@Z": "a09b1180",
+   "?WriteWithCount@cGZDBSerialRecordAsIGZFile@@UAE_NPBXAAK@Z": "a09b26b0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDrawContext.cpp": {
   "category": "game",
   "functions": {

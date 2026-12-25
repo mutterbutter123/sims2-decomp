@@ -1665,6 +1665,8 @@
  "??_7cGZCommandParameterSet@@6B@": "a0eca57c",
  "??_7cGZDBRecordFile@@6BcIGZFile@@@": "a0e5fbd0",
  "??_7cGZDBRecordFile@@6BcIGZUnknown@@@": "a0e5fbb0",
+ "??_7cGZDBSerialRecordAsIGZFile@@6BcIGZDBSerialRecordAsIGZFile@@@": "a0e5fbb0",
+ "??_7cGZDBSerialRecordAsIGZFile@@6BcIGZFile@@@": "a0e5fbd0",
  "??_7cGZFontSys@@6BcIGZFontSys@@@": "a0e50968",
  "??_7cGZFontSys@@6BcIGZSystemService@@@": "a0e509d0",
  "??_7cGZGimexFactory@@6BcGZPersistResourceFactory@@@": "a0e4a4bc",
