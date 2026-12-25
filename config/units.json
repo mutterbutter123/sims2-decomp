@@ -12075,6 +12075,22 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcClothingThumbnail.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcClothingThumbnail@@UAEPAXI@Z": "a06cffea",
+   "?IsSelected@cTSWinProcClothingThumbnail@@UAE_NXZ": "a06d0bc9",
+   "?QueryInterface@cTSWinProcClothingThumbnail@@UAE_NIPAPAX@Z": "a06d110f",
+   "?SetClothingKey@cTSWinProcClothingThumbnail@@UAEXABUcGZPersistResourceKey@@@Z": "a06d1cda",
+   "?SetEnabled@cTSWinProcClothingThumbnail@@UAEX_N@Z": "a06d1d0a",
+   "?SetSelected@cTSWinProcClothingThumbnail@@UAEX_N@Z": "a06d234a",
+   "?onAttach@cTSWinProcClothingThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06d3488",
+   "?onCommand@cTSWinProcClothingThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06d38c0",
+   "?onDetach@cTSWinProcClothingThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06d39c8"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcCollSortDialog.cpp": {
   "category": "game",
   "functions": {
