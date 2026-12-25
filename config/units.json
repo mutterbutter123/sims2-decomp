@@ -10,6 +10,12 @@
  "src/GZ/GZServices.cpp": {
   "category": "game",
   "functions": {
+   "??0cGraphicSystemRef@@QAE@XZ": "a07ae7f4",
+   "??0cHitManRef@@QAE@XZ": "a022b0b2",
+   "??0cMessageServerPtr@@QAE@XZ": "a01c02bf",
+   "??0cMessageServerRef@@QAE@XZ": "a0762db4",
+   "??0cSndViewManagerRef@@QAE@XZ": "a020db8e",
+   "??0cWinFactoryRef@@QAE@XZ": "a020dbb3",
    "?GZFontSys@@YAPAVcIGZFontSys@@XZ": "a09c5baa",
    "?GZLanguageManager@@YAPAVcIGZLanguageManager@@XZ": "a09c5a5d",
    "?GetGZMessageSink@@YAPAVcIGZMessageSink@@XZ": "a09c5bd6",
@@ -6453,6 +6459,16 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZStopwatch.cpp": {
+  "category": "game",
+  "functions": {
+   "?Restart@cRZStopwatch@@QAEXXZ": "a01c95ec",
+   "?Start@cRZStopwatch@@QAEXXZ": "a01c982b",
+   "?Stop@cRZStopwatch@@QAEXXZ": "a01c9842"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZString.cpp": {
   "category": "game",
   "functions": {
@@ -6804,6 +6820,25 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/TSLocation.cpp": {
+  "category": "game",
+  "functions": {
+   "?DirectionFromData@@YAHG@Z": "a07dcde0",
+   "?DirectionToRadians@@YAMG@Z": "a07dcdb0",
+   "?GetCurrent@cLocationIterator@@QAE?AUcTSTileLocation@@XZ": "a07f19e0",
+   "?GetCurrent@cTSTileIterator@@QAE?AUcTSTileLocation@@XZ": "a07f1a10",
+   "?GetSlotOffset@@YAPAUcVector3@@PAU1@PAVcITSSlot@@@Z": "a07dd0d0",
+   "?LocationToPosition@@YA?AUcVector3@@ABUcTSLocation@@@Z": "a07dddc0",
+   "?Next@cTSTileIterator@@QAEAAV1@XZ": "a07f1840",
+   "?PackedToTile@@YAPAUcTSTileLocation@@PAU1@ABUcTSPackedTile@@@Z": "a07dcb60",
+   "?PositionToLocation@@YA?AUcTSLocation@@ABUcVector3@@@Z": "a07ddd90",
+   "?SlotFacingToDirection@@YAHF@Z": "a07dcf10",
+   "?TileToLocation@@YA?AUcTSLocation@@ABUFTilePt@@H@Z": "a07dcc50",
+   "?TileToPosition@@YA?AUcVector2@@ABUFTilePt@@@Z": "a07dcc90"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/TSServices.cpp": {
   "category": "game",
   "functions": {
@@ -6834,9 +6869,30 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/TSServices_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?EffectsSystem@@YAPAVcIGZEffectsSystem@@XZ": "a0b38f60",
+   "?GetCollectionManager@@YAPAVcITSCollectionManager@@XZ": "a0b38e50",
+   "?GetCursorManager@@YAPAVcTSCursorManager@@XZ": "a0b38ea0",
+   "?GetGameTipService@@YAPAVcITSGameTipService@@XZ": "a0b39020",
+   "?GetMaterialCatalog@@YAPAVcITSMaterialCatalog@@XZ": "a0b39070",
+   "?GetRegistry@cITSStateRegistryOwner@@SAPAVcITSStateRegistry@@XZ": "a0b39110",
+   "?GetResourceUser@@YAPAVcITSResourceUser@@XZ": "a0b38f10",
+   "?GetSegmentManager@@YAPAVcITSSegmentManager@@XZ": "a0b38fb0",
+   "?GetStateRegistry@@YAPAVcITSStateRegistryOwner@@XZ": "a0b390c0",
+   "?GetTradeableRewardsService@@YAPAVcITSTradeableRewardsService@@XZ": "a0b39160"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/TS/TSSoundServices.cpp": {
   "category": "game",
   "functions": {
+   "??0cMusicPlayerRef@@QAE@XZ": "a02365e3",
+   "??0cSongListsRef@@QAE@XZ": "a02365be",
+   "??0cSoundDataCacheRef@@QAE@XZ": "a0213f5c",
+   "??0cSoundLookupRef@@QAE@XZ": "a0236574",
    "?GetSoundDataCache@@YAPAVISoundDataCache@@XZ": "a023668c",
    "?GetSoundLookup@@YAPAVITSSoundLookup@@XZ": "a0236634",
    "?GetSoundManager@@YAPAVcITSSoundManager@@XZ": "a02366b8"
@@ -7409,6 +7465,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cFlagSet.cpp": {
+  "category": "game",
+  "functions": {
+   "?Test@cFlagSet@@QAE_NI@Z": "a0232ee8"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/TS/cSLTokenRecord.cpp": {
   "category": "game",
   "functions": {
@@ -7494,6 +7558,14 @@
   },
   "locals": {},
   "profile": "cpp_noeh"
+ },
+ "src/TS/cSculptTool.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetSeaLevel@cSculptTool@@QAEXM@Z": "a06b55bd"
+  },
+  "locals": {},
+  "profile": "cpp_size"
  },
  "src/TS/cTSAnimTable.cpp": {
   "category": "game",
@@ -14168,6 +14240,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSCatalogThumbnail.cpp": {
+  "category": "game",
+  "functions": {
+   "?Hide@cTSCatalogThumbnail@@QAEXXZ": "a07ce303"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/TSUI/cTSKissingPointsCodesGrid.cpp": {
   "category": "game",
   "functions": {
@@ -14287,6 +14367,14 @@
    "__ehhandler$?UnlockSim@cTSMainToolbar@@UAEXXZ": "a0d1b5b4"
   },
   "profile": "cpp_size"
+ },
+ "src/TSUI/cTSSeasonDial.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetSeason@cTSSeasonDial@@QAE_NJ@Z": "a07d4c2e"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
  },
  "src/TSUI/cTSUIModeCinematic.cpp": {
   "category": "game",
