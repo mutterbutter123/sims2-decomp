@@ -14017,6 +14017,15 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/PanelSimology_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetSubPanelButtonID@cTSWinProcPanelSimology@@QAEJJ@Z": "a067075b",
+   "?GetSubPanelIndex@cTSWinProcPanelSimology@@QAEJJ@Z": "a06707f0"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/PhoneBookThumbnail.cpp": {
   "category": "game",
   "functions": {
@@ -16701,6 +16710,25 @@
   },
   "locals": {
    "__ehhandler$?DoMessage@cTSWinProcPanelSatisfaction@@UAE_NPAVcIGZMessage2@@@Z": "a0d2077d"
+  },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSWinProcPanelSimology.cpp": {
+  "category": "game",
+  "functions": {
+   "??1?$cRZAutoRefCount@VcITSWinProcUCPSubPanel@@@@QAE@XZ": "a01cbd45",
+   "??1cTSWinProcPanelSimology@@UAE@XZ": "a067069f",
+   "??_GcTSWinProcPanelSimology@@UAEPAXI@Z": "a06706f9",
+   "?Init@cTSWinProcPanelSimology@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0670a2c",
+   "?QueryInterface@cTSWinProcPanelSimology@@UAE_NIPAPAX@Z": "a06707f8",
+   "?RefreshPanel@cTSWinProcPanelSimology@@UAEXXZ": "a0670845",
+   "?Shutdown@cTSWinProcPanelSimology@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0670c97",
+   "?onCommand@cTSWinProcPanelSimology@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0670c4e"
+  },
+  "locals": {
+   "__ehhandler$??1?$cRZAutoRefCount@VcITSWinProcUCPSubPanel@@@@QAE@XZ": "a0d18a50",
+   "__ehhandler$??1cTSWinProcPanelSimology@@UAE@XZ": "a0d18a50",
+   "__ehhandler$?Init@cTSWinProcPanelSimology@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d568ba"
   },
   "profile": "cpp_size"
  },
