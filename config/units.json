@@ -17191,6 +17191,27 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSimGridThumbnail.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@@1@@Z": "a0213d61",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@1@@Z": "a0213d81",
+   "??$_Freenode@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@@1@PAU01@@Z": "a0213e70",
+   "??1cTSWinProcSimGridThumbnail@@UAE@XZ": "a07c6e13",
+   "??_G?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@QAEPAXI@Z": "a021455d",
+   "??_GcTSWinProcSimGridThumbnail@@UAEPAXI@Z": "a07c6e88",
+   "?QueryInterface@cTSWinProcSimGridThumbnail@@UAE_NIPAPAX@Z": "a07da88c",
+   "?clear@?$_Tree@V?$_Tmap_traits@IV?$cRZAutoRefCount@VcIGZUnknown@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a0217ec1",
+   "?onAttach@cTSWinProcSimGridThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07daa57",
+   "?onDetach@cTSWinProcSimGridThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07daaf6"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcSimGridThumbnail@@UAE@XZ": "a0d18e90",
+   "__ehhandler$??_G?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?onAttach@cTSWinProcSimGridThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4bd6d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSimlessLotValueUI.cpp": {
   "category": "game",
   "functions": {
