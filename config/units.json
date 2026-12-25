@@ -12946,6 +12946,32 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcLearnedBehaviors.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinProcLearnedBehaviorsGrid@@UAE@XZ": "a077f841",
+   "??_GcTSWinProcLearnedBehaviorsGrid@@UAEPAXI@Z": "a077f949",
+   "?CreateThumbnail@cTSWinProcLearnedBehaviorsGrid@@UAEPAVcTSWinProcLearnedBehaviorThumbnail@@XZ": "a077f96b",
+   "?FindItemIndex@cTSWinProcLearnedBehaviorsGrid@@UAEHI@Z": "a077f99f",
+   "?Init@cTSWinProcLearnedBehaviorsGrid@@UAE_NPAX0@Z": "a077fe99",
+   "?QueryInterface@cTSWinProcLearnedBehaviorsGrid@@UAE_NIPAPAX@Z": "a077fb04",
+   "?Refresh@cTSWinProcLearnedBehaviorsGrid@@UAEXXZ": "a077fb42",
+   "?SetThumbnailItem@cTSWinProcLearnedBehaviorsGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a077fd6b",
+   "?Shutdown@cTSWinProcLearnedBehaviorsGrid@@UAE_NPAX0@Z": "a077ff81",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?onThumbnailClicked@cTSWinProcLearnedBehaviorsGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a077ffc1"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcLearnedBehaviorsGrid@@UAE@XZ": "a0d18b00",
+   "__ehhandler$?CreateThumbnail@cTSWinProcLearnedBehaviorsGrid@@UAEPAVcTSWinProcLearnedBehaviorThumbnail@@XZ": "a0d50747",
+   "__ehhandler$?Init@cTSWinProcLearnedBehaviorsGrid@@UAE_NPAX0@Z": "a0d4c667",
+   "__ehhandler$?Refresh@cTSWinProcLearnedBehaviorsGrid@@UAEXXZ": "a0d666b3",
+   "__ehhandler$?SetThumbnailItem@cTSWinProcLearnedBehaviorsGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2005d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcLivePanel.cpp": {
   "category": "game",
   "functions": {
