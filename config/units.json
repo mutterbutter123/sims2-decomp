@@ -3827,6 +3827,38 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinIMEServer.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Reallocate_for@V<lambda_03628ca18370b1f44a99b655e704819b>@@PB_W@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@AAEAAV01@IV<lambda_03628ca18370b1f44a99b655e704819b>@@PB_W@Z": "a01c0ab6",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??_EcGZWinIMEServer@@W7AEPAXI@Z": "a096cd0e",
+   "?GetCandidateListActive@cGZWinIMEServer@@UAE_NXZ": "a06ef784",
+   "?Init@cGZWinIMEServer@@UAE_NXZ": "a096d9c9",
+   "?QueryInterface@cGZWinIMEServer@@UAE_NIPAPAX@Z": "a096dc53",
+   "?Release@cGZWinIMEServer@@UAEIXZ": "a096dcf1",
+   "?SetCandidateListActive@cGZWinIMEServer@@UAE_N_N@Z": "a096ddf8",
+   "?SetCandidateListSelection@cGZWinIMEServer@@UAE_NI@Z": "a096de64",
+   "?SetCompositionActive@cGZWinIMEServer@@UAE_N_N@Z": "a096dec3",
+   "?SetCompositionString@cGZWinIMEServer@@UAE_NPAGI@Z": "a096e0ec",
+   "?SetEnabled@cGZWinIMEServer@@UAEX_N@Z": "a096e179",
+   "?Shutdown@cGZWinIMEServer@@UAE_NXZ": "a096ec45",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@CAIIII@Z": "a01ad8aa",
+   "?_Deallocate_for_capacity@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@CAXAAV?$allocator@_W@2@QA_WI@Z": "a01ad923",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?allocate@?$allocator@_W@std@@QAEPA_WI@Z": "a0145d02",
+   "?assign@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QAEAAV12@QB_WI@Z": "a01c3ce0"
+  },
+  "locals": {
+   "??_EcGZWinIMEServer@@UAEPAXI@Z": "a096cd79"
+  },
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinIMEServerW32.cpp": {
   "category": "game",
   "functions": {
