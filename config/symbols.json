@@ -1570,6 +1570,7 @@
  "??1cGZDrawContext@@QAE@XZ": "a08bb120",
  "??1cGZDrawContextRenderToHardware@@UAE@XZ": "a08b8140",
  "??1cGZExpatXmlParser@@UAE@XZ": "a01ab54b",
+ "??1cGZFont@@UAE@XZ": "a090a94e",
  "??1cGZFontSys@@UAE@XZ": "a090f85c",
  "??1cGZFrameHistory@@QAE@XZ": "a0140fe0",
  "??1cGZGimexReader@@UAE@XZ": "a087b4ee",

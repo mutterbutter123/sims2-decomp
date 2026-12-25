@@ -1031,6 +1031,7 @@
   "category": "game",
   "functions": {
    "??$_Free_non_head@V?$allocator@U?$_List_node@PAEPAX@std@@@std@@@?$_List_node@PAEPAX@std@@SAXAAV?$allocator@U?$_List_node@PAEPAX@std@@@1@PAU01@@Z": "a01af7ef",
+   "??_GcGZFont@@UAEPAXI@Z": "a090a9f1",
    "?CalculateNumberOfLines@cGZFont@@UAEKPBXKK@Z": "a090b070",
    "?CalculateTextArea@cGZFont@@UAE_NPBXKAAUcRZRect@@JJJ@Z": "a090b1e9",
    "?CalculateWidthOfLines@cGZFont@@UAEKPBXKK@Z": "a090b39e",
@@ -1039,6 +1040,7 @@
    "?Clear@cGZCharCache@@QAEXXZ": "a090b6ba",
    "?ConvertCharToUnicode@cGZFont@@QAEIPBXKPAK@Z": "a090b6e1",
    "?FinalRelease@cGZFont@@QAEXXZ": "a090c7a4",
+   "?FormatForEllipsis@cGZFont@@UAEIAAVcIGZString@@ABV2@ABUcRZRect@@_N@Z": "a090c8a5",
    "?GetAdvanceScaling@cGZFont@@UBEXAAM0@Z": "a090cbb9",
    "?GetAdvanceWidth@cGZFont@@UAEJPBXK@Z": "a090cbd2",
    "?GetCharData@cGZFont@@UAEPAUCachedBitmapData@@I@Z": "a090cc39",
@@ -1051,6 +1053,7 @@
    "?GetSizeBelowBaseline@cGZFont@@UAEJXZ": "a090d0d2",
    "?GetSpacingAdjustment@cGZFont@@UBEXAAJ0@Z": "a090d0ef",
    "?GetStringVisibleWidth@cGZFont@@UAEKPBXKAAK@Z": "a090d128",
+   "?GetXOffset@cGZFont@@UAEJPBXK@Z": "a090d672",
    "?IsCharAvailable@cGZFont@@UAE_NPBXK@Z": "a090d9e5",
    "?IsCharEncodingAvailable@cGZFont@@UBE_NJ@Z": "a090da72",
    "?IsSpaceCharacter@@YA_NI@Z": "a090da7d",
@@ -1075,7 +1078,9 @@
    "?Shutdown@cGZFont@@UAE_NXZ": "a090ead5",
    "?TextArea@cGZFont@@UAEXPBXKAAUcRZRect@@@Z": "a090eb40",
    "?Unknown17@cGZFont@@UBEMXZ": "a090cc1d",
+   "?Unknown56@cGZFont@@UAE_NI@Z": "a090dd58",
    "?Unknown57@cGZFont@@UAE_NI@Z": "a090eb7b",
+   "?Unknown61@cGZFont@@UAEPAVcGZCharCache@@XZ": "a090cc25",
    "?clear@?$list@PAEV?$allocator@PAE@std@@@std@@QAEXXZ": "a0232e3b"
   },
   "locals": {
