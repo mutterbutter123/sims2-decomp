@@ -15980,6 +15980,18 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcGridThumbnail.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcGridThumbnail@@UAEPAXI@Z": "a0601ef9",
+   "?QueryInterface@cTSWinProcGridThumbnail@@UAE_NIPAPAX@Z": "a075dc5b",
+   "?onAttach@cTSWinProcGridThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075dd0a",
+   "?onCommand@cTSWinProcGridThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075dd91",
+   "?onDetach@cTSWinProcGridThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075de32"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcGroupNameDialog.cpp": {
   "category": "game",
   "functions": {
