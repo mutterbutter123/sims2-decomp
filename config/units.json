@@ -16918,6 +16918,7 @@
    "?DoWinProcMessage@cTSWinProcSetPriceDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06edf01",
    "?InitGUI@cTSWinProcSetPriceDialog@@UAEXXZ": "a06ee2d7",
    "?QueryInterface@cTSWinProcSetPriceDialog@@UAE_NIPAPAX@Z": "a06ee626",
+   "?UpdateControls@cTSWinProcSetPriceDialog@@UAEXXZ": "a06ee709",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onCommand@cTSWinProcSetPriceDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06eef07",

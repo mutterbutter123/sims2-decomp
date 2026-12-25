@@ -237,7 +237,6 @@ bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, i
 void ReleaseManageExtra(cIGZUnknown* window, int flags);                          // guess
 void UpdateThumbnailButton(cIGZWin* window, uint32 id, bool state, uint32 flags);  // guess
 bool IsPriceText(cRZString& text);                                                // guess
-bool IsToolPaused();
 
 class cITSObjectDialog : public cIGZUnknown {};              // guess
 class cITSWinProcSetPriceDialog : public cITSObjectDialog {};  // guess
@@ -267,6 +266,7 @@ public:
     void ToggleButton(uint32 id, bool state);    // guess
     void SetPriceLevelButton(int level);         // guess
     uint32 GetPriceLevel();                      // guess
+    bool IsToolPaused();                         // guess
 
     uint32 mUnknown0c;                            // guess
     cRZAutoRefCount<cIGZWin> mWindow;             // guess
@@ -329,12 +329,6 @@ void cTSWinProcSetPriceDialog::InitGUI() {
 bool cTSWinProcSetPriceDialog::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
     if (window) {
         switch (message.mData2) {
-        default:
-            if (message.mData2 >= 0xa1000 && message.mData2 <= 0xa1007) {
-                SetPriceLevelButton(message.mData2 - 0xa1000);
-                return true;
-            }
-            break;
         case 0xacb50208:
             OnOK();
             mStatus = 2;
@@ -352,24 +346,23 @@ bool cTSWinProcSetPriceDialog::onBtnClickedID(cIGZWin* window, const cGZMessage&
             BtnPressed(1);
             return true;
         case 0xa000a:
-            if (GetPriceLevel() == 8)
-                mPriceLevel = mLastPriceLevel;
-            else
-                mPriceLevel = 8;
+            mPriceLevel = GetPriceLevel() == 8 ? mLastPriceLevel : 8;
             UpdateControls();
+            return true;
+        }
+        if (message.mData2 >= 0xa1000 && message.mData2 <= 0xa1007) {
+            SetPriceLevelButton(message.mData2 - 0xa1000);
             return true;
         }
     }
     return false;
 }
 
-// Not matching yet
 void cTSWinProcSetPriceDialog::UpdateControls() {
     uint32 level = GetPriceLevel();
-    bool preset = level != 8;
     bool custom = level == 8;
-    UpdateThumbnailButton(mPanel, 0xd06255dd, preset, 0);
-    UpdateThumbnailButton(mPanel, 0xa0002, preset, 0);
+    UpdateThumbnailButton(mPanel, 0xd06255dd, level != 8, 0);
+    UpdateThumbnailButton(mPanel, 0xa0002, level != 8, 0);
     UpdateThumbnailButton(mPanel, 0xaa000, custom, 0);
     UpdateThumbnailButton(mPanel, 0xa3008, custom, 0);
     if (IsToolPaused()) ToggleButton(0xa000a, custom);
@@ -393,7 +386,6 @@ bool cTSWinProcSetPriceDialog::Show() {
                 if (child->QueryInterface(0x5386d516, reinterpret_cast<void**>(want.AsPPObj())))
                     return want->Attach(static_cast<cRZWinProc4*>(this));
             }
-            return false;
         }
         return false;
     }
