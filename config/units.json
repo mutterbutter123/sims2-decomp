@@ -14799,6 +14799,25 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcStackInvPopup.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcStackableInventoryPopup@@UAEPAXI@Z": "a0784f02",
+   "?DoWinProcMessage@cTSWinProcStackableInventoryPopup@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0784f24",
+   "?OnHide@cTSWinProcStackableInventoryPopup@@UAEXXZ": "a0784f49",
+   "?OnShow@cTSWinProcStackableInventoryPopup@@UAEXXZ": "a0784f75",
+   "?QueryInterface@cTSWinProcStackableInventoryPopup@@UAE_NIPAPAX@Z": "a0785232",
+   "?SetCommunityLotMode@cTSWinProcStackableInventoryPopup@@UAEX_N@Z": "a0785268",
+   "?SetProduct@cTSWinProcStackableInventoryPopup@@UAEXPAVcTSInventory@@ABVcTSTokenGroup@@@Z": "a0785275",
+   "?onAttach@cTSWinProcStackableInventoryPopup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0785f22",
+   "?onDetach@cTSWinProcStackableInventoryPopup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0785fdf"
+  },
+  "locals": {
+   "__ehhandler$?OnShow@cTSWinProcStackableInventoryPopup@@UAEXXZ": "a0d66d81",
+   "__ehhandler$?onAttach@cTSWinProcStackableInventoryPopup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5e2ad"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcStepFillBar.cpp": {
   "category": "game",
   "functions": {
