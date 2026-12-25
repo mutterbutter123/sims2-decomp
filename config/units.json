@@ -9065,6 +9065,39 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSTreeTable.cpp": {
+  "category": "game",
+  "functions": {
+   "??1?$vector@V?$cRefHolder@VcITSTreeTableEntry@@@@V?$allocator@V?$cRefHolder@VcITSTreeTableEntry@@@@@std@@@std@@QAE@XZ": "a014c060",
+   "??_GcTSTreeTable@@UAEPAXI@Z": "a0431220",
+   "?AddEntry@cTSTreeTable@@UAEJFF@Z": "a0431410",
+   "?CleanEntries@cTSTreeTable@@UAEXXZ": "a0431560",
+   "?ExportTreeTableData@cTSTreeTable@@UAEJPAVcRZOFStream@@J@Z": "a0431fd0",
+   "?GetEntryByIndex@cTSTreeTable@@UAEPAVcITSTreeTableEntry@@J@Z": "a0432e60",
+   "?GetEntryByTreeID@cTSTreeTable@@UAEPAVcITSTreeTableEntry@@FF@Z": "a0432ea0",
+   "?GetGZCLSID@cTSTreeTable@@UAEIXZ": "a04328c0",
+   "?GetKey@cTSTreeTable@@UAEXAAUcGZPersistResourceKey@@@Z": "a04330a0",
+   "?GetNthEntry@cTSTreeTable@@UAEPAVcITSTreeTableEntry@@J@Z": "a0433100",
+   "?Init@cTSTreeTable@@UAE_NJ@Z": "a0433680",
+   "?QueryInterface@cTSTreeTable@@UAE_NIPAPAX@Z": "a04339f0",
+   "?Release@cTSTreeTable@@UAEIXZ": "a04343e0",
+   "?RemoveEntry@cTSTreeTable@@UAEJPAVcITSTreeTableEntry@@@Z": "a0434420",
+   "?ResourceWrite@cTSTreeTable@@UAE_NAAVcIGZPersistDBRecord@@@Z": "a0434ab0",
+   "?SetKey@cTSTreeTable@@UAE_NABUcGZPersistResourceKey@@@Z": "a04352a0",
+   "?SetName@cTSTreeTable@@UAEXABVcIGZString@@@Z": "a0435370",
+   "?Table07@cTSTreeTable@@UAEXXZ": "a0433080",
+   "?Write@cTSTreeTable@@UAE_NAAVcIGZOStream@@@Z": "a04356d0"
+  },
+  "locals": {
+   "__ehhandler$??1?$vector@V?$cRefHolder@VcITSTreeTableEntry@@@@V?$allocator@V?$cRefHolder@VcITSTreeTableEntry@@@@@std@@@std@@QAE@XZ": "a0d18e90",
+   "__ehhandler$??_GcTSTreeTable@@UAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?AddEntry@cTSTreeTable@@UAEJFF@Z": "a0d3a4ac",
+   "__ehhandler$?RemoveEntry@cTSTreeTable@@UAEJPAVcITSTreeTableEntry@@@Z": "a0d18d70",
+   "__ehhandler$?ResourceWrite@cTSTreeTable@@UAE_NAAVcIGZPersistDBRecord@@@Z": "a0d3a705",
+   "__ehhandler$?Write@cTSTreeTable@@UAE_NAAVcIGZOStream@@@Z": "a0d1e584"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSTutorialManager.cpp": {
   "category": "game",
   "functions": {
