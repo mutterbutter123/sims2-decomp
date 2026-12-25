@@ -7081,7 +7081,12 @@
  "src/TS/cTSFloatConstants.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSFloatConstants@@QAE@XZ": "a04df0c0",
+   "??1?$vector@VcTSFloatConstant@@V?$allocator@VcTSFloatConstant@@@std@@@std@@QAE@XZ": "a04df130",
    "??1cTSFloatConstant@@QAE@XZ": "a04df1c0",
+   "??1cTSFloatConstants@@UAE@XZ": "a04df260",
+   "??_GcTSFloatConstants@@UAEPAXI@Z": "a04df2a0",
+   "?CreateTSFloatConstants@@YAPAVcITSFloatConstants@@XZ": "a04df2d0",
    "?Get@cTSFloatConstants@@UAEMPBDM_N@Z": "a04df320",
    "?GetDescription@cTSFloatConstants@@UAEPBDPBD@Z": "a04df380",
    "?GetGZCLSID@cTSFloatConstants@@UAEIXZ": "a04df3f0",
