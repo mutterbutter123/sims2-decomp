@@ -1969,6 +1969,18 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZPersistBufferResFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZPersistBufferResourceFactory@@UAEPAXI@Z": "a09b6650",
+   "?CreateInstance@cGZPersistBufferResourceFactory@@UAE_NIIPAPAX@Z": "a09b6710",
+   "?CreateInstance@cGZPersistBufferResourceFactory@@UAE_NIIPAPAXIPAVcIGZUnknown@@@Z": "a09b6740",
+   "?QueryInterface@cGZPersistBufferResourceFactory@@UAE_NIPAPAX@Z": "a09b7d00",
+   "?SetColorType@cGZPersistBufferResourceFactory@@UAEXUcGZColorFormat@@@Z": "a09b8120"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZPersistBufferResource.cpp": {
   "category": "game",
   "functions": {
