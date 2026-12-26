@@ -406,6 +406,16 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZCOMLibrary.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZCOMLibrary@@UAEPAXI@Z": "a0145133",
+   "?QueryInterface@cGZCOMLibrary@@UAE_NIPAPAX@Z": "a0145b46",
+   "?Release@cGZCOMLibrary@@UAEIXZ": "a0145c14"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZClipboardManager.cpp": {
   "category": "game",
   "functions": {
