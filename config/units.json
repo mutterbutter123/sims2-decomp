@@ -9554,6 +9554,36 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cMaterialNameCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetName@cBindShaderProgramConstantsCommand@@UAEPBDXZ": "a0ad9590",
+   "?GetName@cColorScalarCommand@@UAEPBDXZ": "a0ad95a0",
+   "?GetName@cColorWriteEnableCommand@@UAEPBDXZ": "a0ad95b0",
+   "?GetName@cDefaultStateCommand@@UAEPBDXZ": "a0ad95e0",
+   "?GetName@cFFMaterialCoefCommand@@UAEPBDXZ": "a0ad9660",
+   "?GetName@cFFTextureMatrixCommand@@UAEPBDXZ": "a0ad96a0",
+   "?GetName@cPassCommand@@UAEPBDXZ": "a0ad9780",
+   "?GetName@cPreCreateCommand@@UAEPBDXZ": "a0ad9790",
+   "?GetName@cRenderTargetCommand@@UAEPBDXZ": "a0ad9890",
+   "?GetName@cSamplerCommand@@UAEPBDXZ": "a0ad98a0",
+   "?GetName@cShaderCommand@@UAEPBDXZ": "a0ad98d0",
+   "?GetName@cShaderProgramCommand@@UAEPBDXZ": "a0ad98f0",
+   "?GetName@cSupportedRenderShaderContextsCommand@@UAEPBDXZ": "a0ad9960",
+   "?GetName@cTextureBlendCommand@@UAEPBDXZ": "a0ad9990",
+   "?GetName@cTextureCommand@@UAEPBDXZ": "a0ad99a0",
+   "?GetName@cTextureFilterCommand@@UAEPBDXZ": "a0ad99b0",
+   "?GetName@cTextureMatrixAnimationCommand@@UAEPBDXZ": "a0ad99d0",
+   "?GetName@cTextureMipFilterCommand@@UAEPBDXZ": "a0ad99e0",
+   "?GetName@cTextureMipFilterHintCommand@@UAEPBDXZ": "a0ad99f0",
+   "?GetName@cTextureTileAnimationCommand@@UAEPBDXZ": "a0ad9a00",
+   "?GetName@cUserLightCommand@@UAEPBDXZ": "a03a5980",
+   "?GetName@cValidateRenderShaderContextCommand@@UAEPBDXZ": "a0ad9a20",
+   "?GetName@cVertexFormatPredicateCommand@@UAEPBDXZ": "a0ad9a30"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cMaterialPassCommands.cpp": {
   "category": "game",
   "functions": {
