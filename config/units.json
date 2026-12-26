@@ -8021,8 +8021,11 @@
  "src/GZ/cRZStringResourceFactory.cpp": {
   "category": "game",
   "functions": {
+   "??_GcRZStringResource@@UAEPAXI@Z": "a01eb120",
+   "?AddRef@cRZStringResource@@UAEIXZ": "a01eb500",
    "?CreateInstance@cRZStringResourceFactory@@UAE_NIIPAPAX@Z": "a09b6330",
    "?QueryInterface@cRZStringResource@@UAE_NIPAPAX@Z": "a09b63d0",
+   "?Release@cRZStringResource@@UAEIXZ": "a01ee2e0",
    "?SerialRead@cRZStringResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a09b6400",
    "?SerialWrite@cRZStringResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a09b6450"
   },
