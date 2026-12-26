@@ -8893,6 +8893,15 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cEvenTriangleSecondHipped.cpp": {
+  "category": "game",
+  "functions": {
+   "?UpdateDiagonalInfo@cEvenTriangleSecondHipped@@UAEHXZ": "a07a9318",
+   "?UpdateTextureMirrorForTwoDiagonalVertices@cEvenTriangleSecondHipped@@UAEXXZ": "a07a9bd4"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cEventModifierBase.cpp": {
   "category": "game",
   "functions": {
