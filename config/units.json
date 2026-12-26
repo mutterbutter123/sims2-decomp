@@ -6159,6 +6159,34 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZMemoryReport.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Emplace_one_at_back@ABQAVcMemoryModule@@@?$vector@PAVcMemoryModule@@V?$allocator@PAVcMemoryModule@@@std@@@std@@AAEAAPAVcMemoryModule@@ABQAV2@@Z": "a0c68511",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cRZString@@QAE@XZ": "a0144f5b",
+   "??_GcRZMemoryReport@@UAEPAXI@Z": "a0c69955",
+   "?Alloc@cRZMemoryReport@@UAEXJJJ@Z": "a0c69a1e",
+   "?Free@cRZMemoryReport@@UAEXJJJ@Z": "a0c69e56",
+   "?GetReportTypeMask@cRZMemoryReport@@UAEJPBD@Z": "a0c6a573",
+   "?GetStackDump@cRZMemoryReport@@UAEXAAVcIGZString@@KK_N@Z": "a0c6a768",
+   "?RegisterModule@cRZMemoryReport@@UAEXPBDAAJ_N2JPAVcRZMemoryHook@@@Z": "a0c6aca2",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?_Xlength@?$vector@PAVcMemoryModule@@V?$allocator@PAVcMemoryModule@@@std@@@std@@CAXXZ": "a01443b0",
+   "?reserve@?$vector@PAVcMemoryModule@@V?$allocator@PAVcMemoryModule@@@std@@@std@@QAEXI@Z": "a0c6c7fb"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZMessage2Standard.cpp": {
   "category": "game",
   "functions": {
