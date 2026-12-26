@@ -12978,6 +12978,20 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSSaveGameInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSSaveGameInfo@@UAEPAXI@Z": "a0cd7a80",
+   "?Load@cTSSaveGameInfo@@UAE_NII@Z": "a0cd7ed0",
+   "?Release@cTSSaveGameInfo@@UAEIXZ": "a0cd8750",
+   "?Save@cTSSaveGameInfo@@UAE_NII@Z": "a0cd8770"
+  },
+  "locals": {
+   "__ehhandler$?Load@cTSSaveGameInfo@@UAE_NII@Z": "a0d18bbd",
+   "__ehhandler$?Save@cTSSaveGameInfo@@UAE_NII@Z": "a0d8b6a5"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSSequenceEffect.cpp": {
   "category": "game",
   "functions": {
