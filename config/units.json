@@ -19560,6 +19560,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcCustomerGrid.cpp": {
+  "category": "game",
+  "functions": {
+   "?DoMessage@cTSWinProcCustomerGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f230f"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcDatingScoreMeter.cpp": {
   "category": "game",
   "functions": {
