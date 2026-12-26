@@ -7664,6 +7664,7 @@
    "?Release@cRZNetSocket@@UAEIXZ": "a099afef",
    "?Release@cRZNetStreamSocket@@UAEIXZ": "a099afdf",
    "?Release@cRZNetStreamSocket@@W3AEIXZ": "a099afe7",
+   "?Report@cRZSocketError@@UAEXPAX@Z": "a099a0ac",
    "?SendToAddr@cRZNetDatagramSocket@@UAE_NPBXPAJ@Z": "a099b603",
    "?Set@cRZSocketError@@UAEHH@Z": "a099a83b",
    "?SetAsyncNotificationTarget@cRZNetSocket@@UAE_NPAVcIGZMessageTarget2@@@Z": "a099b007",
