@@ -5393,6 +5393,32 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cHTMLContainerElement.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Copy_memmove@PAPAVcHTMLElement@@PAPAV1@@std@@YAPAPAVcHTMLElement@@PAPAV1@00@Z": "a01ab36d",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Emplace_one_at_back@ABQAVcHTMLElement@@@?$vector@PAVcHTMLElement@@V?$allocator@PAVcHTMLElement@@@std@@@std@@AAEAAPAVcHTMLElement@@ABQAV2@@Z": "a097d975",
+   "??$_Emplace_reallocate@ABQAVcHTMLElement@@@?$vector@PAVcHTMLElement@@V?$allocator@PAVcHTMLElement@@@std@@@std@@AAEPAPAVcHTMLElement@@QAPAV2@ABQAV2@@Z": "a097d9d1",
+   "??$_Uninitialized_move@PAPAVcHTMLElement@@V?$allocator@PAVcHTMLElement@@@std@@@std@@YAPAPAVcHTMLElement@@QAPAV1@0PAPAV1@AAV?$allocator@PAVcHTMLElement@@@0@@Z": "a097dd73",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??_GcHTMLContainerElement@@UAEPAXI@Z": "a097e5f6",
+   "?Draw@cHTMLContainerElement@@UAEXAAVcHTMLDrawContext@@@Z": "a0989f06",
+   "?Insert@cHTMLContainerElement@@UAEXPAVcHTMLElement@@@Z": "a0989247",
+   "?Layout@cHTMLContainerElement@@UAEXAAVcHTMLDrawContext@@@Z": "a098a7a2",
+   "?Pick@cHTMLContainerElement@@UAEHAAPAVcHTMLElement@@JJ@Z": "a098925a",
+   "?_Calculate_growth@?$vector@PAVcHTMLElement@@V?$allocator@PAVcHTMLElement@@@std@@@std@@ABEII@Z": "a09874da",
+   "?_Change_array@?$vector@PAVcHTMLElement@@V?$allocator@PAVcHTMLElement@@@std@@@std@@AAEXQAPAVcHTMLElement@@II@Z": "a0987537",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Xlength@?$vector@PAVcHTMLElement@@V?$allocator@PAVcHTMLElement@@@std@@@std@@CAXXZ": "a01443b0",
+   "?allocate@?$allocator@PAVcHTMLElement@@@std@@QAEPAPAVcHTMLElement@@I@Z": "a01ac03b",
+   "?deallocate@?$allocator@PAVcHTMLElement@@@std@@QAEXQAPAVcHTMLElement@@I@Z": "a0987e6b"
+  },
+  "locals": {
+   "__ehhandler$??$_Emplace_reallocate@ABQAVcHTMLElement@@@?$vector@PAVcHTMLElement@@V?$allocator@PAVcHTMLElement@@@std@@@std@@AAEPAPAVcHTMLElement@@QAPAV2@ABQAV2@@Z": "a0d6e4fc"
+  },
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cHTMLDocument.cpp": {
   "category": "game",
   "functions": {
