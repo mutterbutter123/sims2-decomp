@@ -7441,6 +7441,17 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZStringResourceFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "?CreateInstance@cRZStringResourceFactory@@UAE_NIIPAPAX@Z": "a09b6330",
+   "?QueryInterface@cRZStringResource@@UAE_NIPAPAX@Z": "a09b63d0",
+   "?SerialRead@cRZStringResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a09b6400",
+   "?SerialWrite@cRZStringResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a09b6450"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cRZStringVector.cpp": {
   "category": "game",
   "functions": {
