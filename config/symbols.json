@@ -2009,6 +2009,7 @@
  "??1cPlacementErrorList@@QAE@XZ": "a07f04e0",
  "??1cPropertySetPtr@@QAE@XZ": "a01cbd79",
  "??1cPropertySetStreamer@@QAE@XZ": "a0241f2c",
+ "??1cPropertySetUint32XmlReader@@UAE@XZ": "a0b29fd8",
  "??1cRZCallbackThread@@UAE@XZ": "a09cfac2",
  "??1cRZCallbackTimer@@UAE@XZ": "a09ccfa9",
  "??1cRZClipboard@@UAE@XZ": "a0c6d3c1",
