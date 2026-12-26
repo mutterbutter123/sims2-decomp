@@ -11832,6 +11832,15 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSMemoryInstance.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSMemoryInstance@@UAEPAXI@Z": "a0557700",
+   "?QueryInterface@cTSMemoryInstance@@UAE_NIPAPAX@Z": "a05578c0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSMemorySimulator.cpp": {
   "category": "game",
   "functions": {
