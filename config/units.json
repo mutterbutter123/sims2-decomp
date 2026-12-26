@@ -7778,6 +7778,17 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZSlabAllocator.cpp": {
+  "category": "game",
+  "functions": {
+   "?AllocBlock@cRZSlabAllocatorLarge@@UAEPAXAAUBlock@?$cRZSlabAllocator@$0O@$0BA@@@@Z": "a01be007",
+   "?AllocBlock@cRZSlabAllocatorSmall@@UAEPAXAAUBlock@?$cRZSlabAllocator@$08$0O@@@@Z": "a01be01e",
+   "?FreeBlock@cRZSlabAllocatorLarge@@UAEXAAUBlock@?$cRZSlabAllocator@$0O@$0BA@@@PAX@Z": "a01be216",
+   "?FreeBlock@cRZSlabAllocatorSmall@@UAEXAAUBlock@?$cRZSlabAllocator@$08$0O@@@PAX@Z": "a01be22a"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZStopwatch.cpp": {
   "category": "game",
   "functions": {
