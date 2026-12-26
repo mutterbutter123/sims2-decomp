@@ -17625,6 +17625,15 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUICommand.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUICommand@@UAEPAXI@Z": "a073c55e",
+   "?QueryInterface@cTSUICommand@@UAE_NIPAPAX@Z": "a073c8aa"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUICommandTarget.cpp": {
   "category": "game",
   "functions": {
