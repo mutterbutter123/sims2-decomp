@@ -8373,6 +8373,7 @@
  "src/TS/cTSAudioEvent_b.cpp": {
   "category": "game",
   "functions": {
+   "??_EcTSAudioEvent@@W7AEPAXI@Z": "a021019d",
    "?AddRef@cTSAudioEvent@@UAEIXZ": "a02101f2",
    "?AddRef@cTSAudioEvent@@W3AEIXZ": "a02101fc",
    "?AddRef@cTSAudioEvent@@W7AEIXZ": "a0210204",
@@ -8428,6 +8429,7 @@
    "?UnknownV19@cITSAudioEvent@@UAE_NI@Z": "a0210544"
   },
   "locals": {
+   "??_EcTSAudioEvent@@UAEPAXI@Z": "a02101c5",
    "__ehhandler$?GetExtra@cTSAudioEvent@@UAE_NIPAPAX@Z": "a0d1f814",
    "__ehhandler$?GetFloat32@cTSAudioEvent@@UAEMI@Z": "a0d1f82d",
    "__ehhandler$?GetSint32@cTSAudioEvent@@UAEJI@Z": "a0d1f82d",
@@ -8446,6 +8448,14 @@
    "__ehhandler$?UnknownE25@cTSAudioEvent@@UAEIXZ": "a0d1f814"
   },
   "profile": "cpp_size"
+ },
+ "src/TS/cTSAudioEvent_c.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSAudioEvent@@UAE_NIPAPAX@Z": "a021071b"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
  },
  "src/TS/cTSAudioListener.cpp": {
   "category": "game",
