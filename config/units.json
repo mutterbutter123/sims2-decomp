@@ -9408,6 +9408,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSArchiveWriter.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSArchiveWriter@@UAEPAXI@Z": "a0cc9d50"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSArchiveXMLHandler.cpp": {
   "category": "game",
   "functions": {

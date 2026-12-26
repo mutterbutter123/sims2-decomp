@@ -2187,6 +2187,7 @@
  "??1cTSAlbumEntryLoader@@UAE@XZ": "a07600ce",
  "??1cTSAlbumLoader@@UAE@XZ": "a0760163",
  "??1cTSArchiveReader@@UAE@XZ": "a0cc98a0",
+ "??1cTSArchiveWriter@@UAE@XZ": "a0cc9a90",
  "??1cTSArchiveXMLHandler@@UAE@XZ": "a0cc9b90",
  "??1cTSAttributeWriter@@QAE@XZ": "a055c730",
  "??1cTSAudioAmbienceGlobalTuningPrimitive@@UAE@XZ": "a0243c67",
