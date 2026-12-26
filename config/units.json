@@ -23348,6 +23348,7 @@
    "?QueryInterface@cTSWinProcManageBusiness@@UAE_NIPAPAX@Z": "a06f2e28",
    "?Refresh@cTSWinProcCustomerThumbnail@@UAEXXZ": "a06f306d",
    "?Refresh@cTSWinProcSimThumbnail@@UAEXXZ": "a06f3103",
+   "?Release@cTSWinProcManageBusiness@@UAEIXZ": "a06f31d5",
    "?Reset@cTSWinProcGrid@@UAEX_N@Z": "a0746819",
    "?Select@cTSWinProcGrid@@QAE_NH_N00@Z": "a0747d8b",
    "?SetCustomFlag@cTSWinProcGrid@@UAEX_N@Z": "a07467e0",
