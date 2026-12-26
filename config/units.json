@@ -2264,6 +2264,23 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZPropertySetFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cGZPropertySetFactory@@UAE_NIPAPAX@Z": "a0c14428",
+   "?QueryInterface@cGZPropertySetFactory@@W3AE_NIPAPAX@Z": "a0c1444a"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
+ "src/GZ/cGZPropertySetFactory_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?CreateInstance@cGZPropertySetFactory@@UAE_NAAVcIGZPersistDBRecord@@IPAPAXIPAVcIGZUnknown@@@Z": "a0c2bd36"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cGZPropertySetString.cpp": {
   "category": "game",
   "functions": {

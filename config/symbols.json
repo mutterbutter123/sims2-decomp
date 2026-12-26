@@ -5814,6 +5814,7 @@
  "?QueryInterface@cGZPersistResource@@UAE_NIPAPAX@Z": "a0437e30",
  "?QueryInterface@cGZPersistResourceFactory@@UAE_NIPAPAX@Z": "a09b61d0",
  "?QueryInterface@cGZPersistResourceManager@@UAE_NIPAPAX@Z": "a09b5100",
+ "?QueryInterface@cGZPropertySetFactory@@UAE_NIPAPAX@Z": "a0c14428",
  "?QueryInterface@cGZSndEa3d@@UAE_NIPAPAX@Z": "a0b15817",
  "?QueryInterface@cGZSndEa@@UAE_NIPAPAX@Z": "a0b146c1",
  "?QueryInterface@cGZSndEaRenderer@@UAE_NIPAPAX@Z": "a0b133f0",
