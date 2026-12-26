@@ -11859,6 +11859,15 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSMissingObject.cpp": {
+  "category": "game",
+  "functions": {
+   "?Init@cTSMissingObject@@UAE_NABVcIGZString@@JJFJJ@Z": "a04cbb70",
+   "?QueryInterface@cTSMissingObject@@UAE_NIPAPAX@Z": "a04cbbb0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSModelEffect.cpp": {
   "category": "game",
   "functions": {
