@@ -237,6 +237,8 @@ cITSGraphics* GetGraphics() {
     return gGraphics;
 }
 
+// The game's symbols name the cache cServicePtr<cITSSimSystem, 0x9a353ce8, 0xfa353cdb>::sPtr
+// and the service ref cGraphicsRef; the accessor's own name returns cITSApplication*.
 cITSApplication* GetApplication() {
     if (!tSimSystemPtr::sPtr) tSimSystemPtr::sPtr = static_cast<cITSSimSystem*>(cGraphicsRef().mPtr);
     return reinterpret_cast<cITSApplication*>(tSimSystemPtr::sPtr);
