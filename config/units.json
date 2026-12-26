@@ -9927,6 +9927,37 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cSettingCheats.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cRZString@@QAE@PBD@Z": "a014116d",
+   "?Execute@cAgingCheat@@UAEXPAVcICommandArguments@@@Z": "a076ed93",
+   "?Execute@cBugJarTimeDecayCheat@@UAEXPAVcICommandArguments@@@Z": "a076eff4",
+   "?Execute@cDisablePuppyKittenAgingCheat@@UAEXPAVcICommandArguments@@@Z": "a0770490",
+   "?Execute@cShowHeadlinesCheat@@UAEXPAVcICommandArguments@@@Z": "a07712ec",
+   "?GetName@cAgingCheat@@UAEPBDXZ": "a0771fa6",
+   "?GetName@cBloomCheat@@UAEPBDXZ": "a0771fac",
+   "?GetName@cBugJarTimeDecayCheat@@UAEPBDXZ": "a0771fb2",
+   "?GetName@cDisablePuppyKittenAgingCheat@@UAEPBDXZ": "a0771fe2",
+   "?GetName@cShowHeadlinesCheat@@UAEPBDXZ": "a077201e",
+   "?GetName@cVignetteCheat@@UAEPBDXZ": "a0772042",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cAgingCheat@@UAEXPAVcICommandArguments@@@Z": "a0d6531c",
+   "__ehhandler$?Execute@cBugJarTimeDecayCheat@@UAEXPAVcICommandArguments@@@Z": "a0d6531c",
+   "__ehhandler$?Execute@cDisablePuppyKittenAgingCheat@@UAEXPAVcICommandArguments@@@Z": "a0d6531c",
+   "__ehhandler$?Execute@cShowHeadlinesCheat@@UAEXPAVcICommandArguments@@@Z": "a0d6555d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAlbumEntryLoader.cpp": {
   "category": "game",
   "functions": {
