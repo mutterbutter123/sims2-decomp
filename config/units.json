@@ -14615,6 +14615,19 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSTextureRecipeImageData.cpp": {
+  "category": "game",
+  "functions": {
+   "?DataSize@cTSTextureRecipeImageData@@UAEIXZ": "a0cc42e0",
+   "?Height@cTSTextureRecipeImageData@@UAEII@Z": "a0cc4370",
+   "?Pitch@cTSTextureRecipeImageData@@UAEII@Z": "a0cc43c0",
+   "?PixelARGB@cTSTextureRecipeImageData@@UAE?AUcColorARGB@@III@Z": "a0cc43d0",
+   "?QueryInterface@cTSTextureRecipeImageData@@UAE_NIPAPAX@Z": "a0cc4420",
+   "?Width@cTSTextureRecipeImageData@@UAEII@Z": "a0cc4930"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSToolUndoFloorElev.cpp": {
   "category": "game",
   "functions": {
