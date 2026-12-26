@@ -321,6 +321,15 @@ public:
     bool SetValueFromString(const cIGZString& str, unsigned long type);
 };
 
+cRZVariant::cRZVariant(const cRZVariant& that) {
+    mValue.words[0] = 0;
+    mValue.words[1] = 0;
+    mRefCount = 0;
+    mType = 0;
+    mCount = 0;
+    *this = that;
+}
+
 cRZVariant::cRZVariant(bool val) {
     mValue.words[0] = 0;
     mValue.b = val;
