@@ -7847,6 +7847,7 @@
  "src/TS/cSLTokenRecord.cpp": {
   "category": "game",
   "functions": {
+   "??_GcSLTokenRecord@@UAEPAXI@Z": "a09b9f40",
    "?GetCookie@cSLTokenRecord@@UAEIXZ": "a09ba790",
    "?GetFieldFloat32@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@AAMI@Z": "a09ba910",
    "?GetFieldFloat64@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@AANI@Z": "a09baa10",
@@ -7863,10 +7864,11 @@
    "?SetFieldSint16@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@ABCI@Z": "a09bbf70",
    "?SetFieldSint32@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@ABFI@Z": "a09bbd40",
    "?SetFieldUint16@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@ABEI@Z": "a09bbde0",
-   "?SetFieldUint32@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@ABGI@Z": "a09bbd90"
+   "?SetFieldUint32@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@ABGI@Z": "a09bbd90",
+   "?SetTokenString@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@AAVcIGZString@@@Z": "a09bc010"
   },
   "locals": {},
-  "profile": "cpp"
+  "profile": "cpp_noeh"
  },
  "src/TS/cSLTokenSerialRecordIO.cpp": {
   "category": "game",
