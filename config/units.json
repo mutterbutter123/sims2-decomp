@@ -9265,6 +9265,19 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cPropCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetDescription@cBoolPropCommand@@UAEPBDI@Z": "a0b3b4d0",
+   "?GetDescription@cFloatPropCommand@@UAEPBDI@Z": "a0b3b4f0",
+   "?GetDescription@cListPropNamesCommand@@UAEPBDI@Z": "a0b3b500",
+   "?GetDescription@cSintPropCommand@@UAEPBDI@Z": "a0b3b530",
+   "?GetDescription@cUintPropCommand@@UAEPBDI@Z": "a0b3b550",
+   "?GetName@cListPropNamesCommand@@UAEPBDXZ": "a0b3bb70"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cRSCNumTransformsFunction.cpp": {
   "category": "game",
   "functions": {
