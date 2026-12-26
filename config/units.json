@@ -11093,6 +11093,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSConfigChangeManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSConfigurationChangeManager@@UAE_NIPAPAX@Z": "a0cd6bd0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSConfigTargets.cpp": {
   "category": "game",
   "functions": {

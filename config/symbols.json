@@ -6042,6 +6042,7 @@
  "?QuaternionToEuler@@YA?AUcVector3@@ABUcQuaternion@@@Z": "a01a77c0",
  "?QueryInterface@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE_NIPAPAX@Z": "a0a3bde0",
  "?QueryInterface@?$cAbstractBehaviorTypeT@VcITSCameraControllerManager@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE_NIPAPAX@Z": "a0148310",
+ "?QueryInterface@?$cAbstractBehaviorTypeT@VcITSConfigurationChangeManager@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE_NIPAPAX@Z": "a0148310",
  "?QueryInterface@?$cGZPropertySetT@U?$cKeyUint32TraitsT@K$0?BEEOPDCD@$0GLLCCPDM@@@@@UAE_NIPAPAX@Z": "a01bf44d",
  "?QueryInterface@cAbstractBehaviorTypeBase@@UAE_NIPAPAX@Z": "a01aa007",
  "?QueryInterface@cEdithMTObject@@UAE_NIPAPAX@Z": "a0548830",
