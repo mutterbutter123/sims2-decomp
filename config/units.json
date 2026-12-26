@@ -9600,6 +9600,16 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cTSAudioResourcePlaylist.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAudioResourceSoundPlaylist@@UAEPAXI@Z": "a0242f46",
+   "?QueryInterface@cTSAudioResourceSoundPlaylist@@UAE_NIPAPAX@Z": "a0242f85",
+   "?Write@cTSAudioResourceSoundPlaylist@@UAE_NAAVcIGZOStream@@IPAVcIGZUnknown@@@Z": "a0243110"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioSoundInstance.cpp": {
   "category": "game",
   "functions": {
