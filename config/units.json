@@ -13071,6 +13071,7 @@
    "?FilterByExp@cTSObjectTypeList@@UAEXPBD@Z": "a04cc8f0",
    "?FilterByFile@cTSObjectTypeList@@UAEXPAVcITSObjectFileRef@@@Z": "a04cc910",
    "?FindIndex@cTSObjectTypeList@@UAEPAVcITSObjectSelector@@I@Z": "a04cca30",
+   "?FindSelectorIndex@cTSObjectTypeList@@UAEJI@Z": "a04cc920",
    "?GetNthType@cTSObjectTypeList@@UAEPAVcITSObjectSelector@@J@Z": "a04cca90",
    "?QueryInterface@cTSObjectTypeList@@UAE_NIPAPAX@Z": "a04ccdc0",
    "?RemoveAllFilters@cTSObjectTypeList@@UAEXXZ": "a04ccdf0",
