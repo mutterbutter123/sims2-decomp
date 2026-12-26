@@ -7278,6 +7278,17 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZOStream.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cRZOStream@@UAE_NIPAPAX@Z": "a01b5f6c",
+   "?SetFloat32@cRZOStream@@UAE_NM@Z": "a01b5ffc",
+   "?SetFloat64@cRZOStream@@UAE_NN@Z": "a01b608b",
+   "?SetGZSerializable@cRZOStream@@UAE_NABVcIGZSerializable@@@Z": "a01b60fc"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZRect.cpp": {
   "category": "game",
   "functions": {
