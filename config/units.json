@@ -18831,6 +18831,7 @@
    "?QueryInterface@cTSWinProcCatalog@@WBGA@AE_NIPAPAX@Z": "a07520a8",
    "?QueryInterface@cTSWinProcCatalog@@WBGE@AE_NIPAPAX@Z": "a07520b3",
    "?QueryInterface@cTSWinProcCatalog@@WM@AE_NIPAPAX@Z": "a07520be",
+   "?SetCommunityLotMode@cTSWinProcCatalog@@UAEX_N@Z": "a07520ef",
    "?SetThumbnailItem@cTSWinProcCatalog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRefHolder@VcIGZUnknown@@@@@std@@I@Z": "a07521ed",
    "?Shutdown@cTSWinProcCatalog@@UAE_NPAX0@Z": "a0752890",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
