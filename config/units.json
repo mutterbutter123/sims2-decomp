@@ -14897,6 +14897,15 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSTargetSlot.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSTargetSlot@@UAEPAXI@Z": "a04daf60",
+   "?QueryInterface@cTSTargetSlot@@UAE_NIPAPAX@Z": "a04dbf70"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSTestMap.cpp": {
   "category": "game",
   "functions": {
