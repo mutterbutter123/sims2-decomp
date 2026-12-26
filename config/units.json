@@ -2335,7 +2335,9 @@
   "category": "game",
   "functions": {
    "??_GcGZPersistResource@@UAEPAXI@Z": "a09b6050",
+   "??_GcGZPersistResourceKeyFilter@@UAEPAXI@Z": "a01d23e0",
    "?AddRef@cGZPersistResource@@UAEIXZ": "a099ba50",
+   "?QueryInterface@cGZPersistResourceKeyFilter@@UAE_NIPAPAX@Z": "a099b760",
    "?Release@cGZPersistResource@@UAEIXZ": "a09b6260",
    "?SetKey@cGZPersistResource@@UAE_NABUcGZPersistResourceKey@@@Z": "a04f3d80",
    "?SetType@cGZPersistResource@@UAE_NI@Z": "a01eeb70"
