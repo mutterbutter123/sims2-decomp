@@ -6950,6 +6950,7 @@
  "?SetBGDisabledColor@cTSWinListBoxRow@@QAEXUcRZColor@@_N@Z": "a0b69e90",
  "?SetBGHilitedColor@cTSWinListBoxRow@@QAEXUcRZColor@@_N@Z": "a0b69f10",
  "?SetBGNormalColor@cTSWinListBoxRow@@QAEXUcRZColor@@_N@Z": "a0b69ed0",
+ "?SetBackgroundBitmap@cGZWinGen@@UAE_NW4BGBltType@cIGZWinGen@@PAVcIGZBuffer@@@Z": "a0939045",
  "?SetBehavior@cTSWinProcLearnedBehaviorThumbnail@@QAEXPAVcITSLearnedBehavior@@_N@Z": "a07d52d1",
  "?SetBinaryFloat32@cRZOFStream@@QAE_NM@Z": "a01b5ffc",
  "?SetBinaryFloat64@cRZOFStream@@QAE_NN@Z": "a01b608b",

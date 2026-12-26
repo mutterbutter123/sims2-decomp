@@ -20217,6 +20217,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinGenTransl.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetBackgroundBitmap@cTSWinGenTransl@@UAE_NW4BGBltType@cIGZWinGen@@PAVcIGZBuffer@@@Z": "a062a3c5"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinMultiIconCalloutBox.cpp": {
   "category": "game",
   "functions": {
