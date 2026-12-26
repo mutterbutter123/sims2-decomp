@@ -14409,6 +14409,17 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSPersistResourceImpl.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetKey@cTSPersistResourceImpl@@UAE?AUcGZPersistResourceKey@@XZ": "a0437d70",
+   "?NumStateBytes@cTSPlaneCollider@@UAEIXZ": "a0bdf690",
+   "?QueryInterface@cTSPersistResourceImpl@@UAE_NIPAPAX@Z": "a0437e30",
+   "?SetKey@cTSPersistResourceImpl@@UAE_NABUcGZPersistResourceKey@@@Z": "a0437fb0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSPersistSpeculativeLoader.cpp": {
   "category": "game",
   "functions": {
