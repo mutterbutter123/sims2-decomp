@@ -14283,6 +14283,15 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSScreenEffect.cpp": {
+  "category": "game",
+  "functions": {
+   "?Start@cTSScreenEffect@@UAEXH@Z": "a0c09e40",
+   "?Stop@cTSScreenEffect@@UAEXH@Z": "a0c09e90"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSSequenceEffect.cpp": {
   "category": "game",
   "functions": {
