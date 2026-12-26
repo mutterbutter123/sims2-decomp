@@ -19292,6 +19292,21 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUIControlDtors.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUIDaysOfWeekCtrl@@UAEPAXI@Z": "a077f3c5",
+   "??_GcTSUILearnedBehaviorsListCtrl@@UAEPAXI@Z": "a078007b",
+   "??_GcTSUIMultiButton@@UAEPAXI@Z": "a07d45fa",
+   "??_GcTSUISimCtrl@@UAEPAXI@Z": "a077f908",
+   "??_GcTSUISimViewCtrl@@UAEPAXI@Z": "a07c3f82",
+   "??_GcTSUISimpleThumbnail@@UAEPAXI@Z": "a07c5cfa",
+   "??_GcTSUISkillsCtrl@@UAEPAXI@Z": "a07c3555",
+   "??_GcTSUITraitsCtrl@@UAEPAXI@Z": "a07c6acb"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUIGroupInfo.cpp": {
   "category": "game",
   "copies": {
