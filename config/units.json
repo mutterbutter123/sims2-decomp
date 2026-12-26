@@ -16988,6 +16988,20 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUIWinHandler.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@PAVcTSUITabGroup@@PAX@std@@@std@@@?$_List_node@PAVcTSUITabGroup@@PAX@std@@SAXAAV?$allocator@U?$_List_node@PAVcTSUITabGroup@@PAX@std@@@1@PAU01@@Z": "a01af7ef",
+   "?DoMessage@cTSUIWinHandler@@UAE_NAAUcGZMessage@@@Z": "a0755b04",
+   "?Init@cTSUIWinHandler@@UAE_NXZ": "a0755d11",
+   "?QueryInterface@cTSUIWinHandler@@UAE_NIPAPAX@Z": "a0755d3c",
+   "?SetPropertyValue@cTSUIWinHandler@@UAEXPBD0@Z": "a0755de0",
+   "?Shutdown@cTSUIWinHandler@@UAE_NXZ": "a0755de8",
+   "?clear@?$list@PAVcTSUITabGroup@@V?$allocator@PAVcTSUITabGroup@@@std@@@std@@QAEXXZ": "a0232e3b"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUserToolDeckFoundation.cpp": {
   "category": "game",
   "functions": {
