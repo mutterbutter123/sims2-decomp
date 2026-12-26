@@ -3025,6 +3025,7 @@
    "?GetSound@cGZSndMgr@@UAE_NAAVcIGZString@@IPAVcIGZVariant@@IPAPAX@Z": "a0b25ad1",
    "?GetSound@cGZSndMgr@@UAE_NIIIPAVcIGZVariant@@IPAPAX@Z": "a0b25b22",
    "?Init@cGZSndMgr@@UAE_NXZ": "a0b25c00",
+   "?QueryInterface@cCompletionObj@@UAE_NIPAPAX@Z": "a0b2523a",
    "?QueryInterface@cGZSndMgr@@UAE_NIPAPAX@Z": "a0b25c7f",
    "?QueryInterface@cGZSndMgr@@W3AE_NIPAPAX@Z": "a0b25cb6",
    "?QueryInterface@cGZSndMgr@@WBM@AE_NIPAPAX@Z": "a0b25cbe",
