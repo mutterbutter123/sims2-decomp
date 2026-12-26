@@ -8348,6 +8348,15 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cEMStitcherModifier.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcEMSkillLevel@@UAEPAXI@Z": "a023f4d2",
+   "?ModifyEvent@cEMStitcherModifier@@UAE_NPAVcITSAudioEvent@@AAI@Z": "a02418c1"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cEdithLanguage.cpp": {
   "category": "game",
   "functions": {

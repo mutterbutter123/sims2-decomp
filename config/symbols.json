@@ -2014,6 +2014,7 @@
  "??1cDrawSystemPtr@@QAE@XZ": "a01466e0",
  "??1cEMAliasModifier@@UAE@XZ": "a023f3ac",
  "??1cEMObjectQualityEffect@@UAE@XZ": "a023f3f0",
+ "??1cEMSkillLevel@@UAE@XZ": "a023f40b",
  "??1cEffectKey@@QAE@XZ": "a0257860",
  "??1cEventModifierBase@@UAE@XZ": "a023f437",
  "??1cFontFamily@@QAE@XZ": "a090f842",
