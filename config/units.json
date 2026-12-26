@@ -9061,6 +9061,19 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSAudioAmbienceGlobalTuning.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAudioAmbienceGlobalTuningPrimitive@@UAEPAXI@Z": "a0243cb2",
+   "?GetClassId@cTSAudioAmbienceGlobalTuningPrimitive@@UAEIXZ": "a0243cd1",
+   "?Init@cTSAudioAmbienceGlobalTuningPrimitive@@UAE_NXZ": "a0243ce0",
+   "?Shutdown@cTSAudioAmbienceGlobalTuningPrimitive@@UAE_NXZ": "a0243d1b",
+   "?Tick@cTSAudioAmbienceGlobalTuningPrimitive@@UAEXI@Z": "a0243d3d",
+   "?Value@cTSAudioAmbienceGlobalTuningPrimitive@@UAEMXZ": "a0243d4c"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioAmbienceLayer.cpp": {
   "category": "game",
   "functions": {
