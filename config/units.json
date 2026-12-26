@@ -11435,6 +11435,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSConfigDeviceSettings.cpp": {
+  "category": "game",
+  "functions": {
+   "?HandleNotification@cTSConfigDeviceSettings@@UAEXIIABUcIEventHeader@@PAVcIAbstractBehaviorType@@@Z": "a0b6ee20"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSConfigTargets.cpp": {
   "category": "game",
   "functions": {

@@ -5791,6 +5791,7 @@
  "?HandleButtonSave@cTSWinProcFamilyTree@@QAE_NPAVcIGZWin@@I@Z": "a05d100e",
  "?HandleCommand@cTSWinProcManageBusiness@@QAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f49e0",
  "?HandleNotification@?$cAbstractBehaviorTypeT@VcITSCameraSmoothFirstPersonController@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEXKKABUcIEventHeader@2@PAVcIAbstractBehaviorType@2@@Z": "a0b4ec50",
+ "?HandleNotification@cAbstractBehaviorTypeBase@@UAEXIIABUcIEventHeader@@PAVcIAbstractBehaviorType@@@Z": "a0b6ede0",
  "?HandleNotification@cAbstractBehaviorTypeBase@@UAE_NIIIPAX@Z": "a01a9e32",
  "?HandleOrderAlbum@cTSWinProcCreatePhotoAlbum@@QAEXXZ": "a070a116",
  "?HandleOrderPrint@cTSWinProcCreatePhotoAlbum@@QAEXXZ": "a0709460",
