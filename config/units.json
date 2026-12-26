@@ -6818,6 +6818,7 @@
  "src/GZ/cRZCriticalSection.cpp": {
   "category": "game",
   "functions": {
+   "?CriticalSection00@cRZCriticalSection@@UAEKXZ": "a01af6e2",
    "?Lock@cRZCriticalSection@@UAEXXZ": "a01af6ce",
    "?Unlock@cRZCriticalSection@@UAEKXZ": "a01af715"
   },
