@@ -9356,6 +9356,23 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSEnvScoreManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSEnvironmentScoreManager@@UAEPAXI@Z": "a045a290",
+   "?AddRef@cTSEnvironmentScoreManager@@UAEIXZ": "a045a3a0",
+   "?GetEnvironmentRoomID@cTSEnvironmentScoreManager@@UAEJFABUcPoint@@@Z": "a045a870",
+   "?InitTuningCurves@cTSEnvironmentScoreManager@@UAEXXZ": "a045ad30",
+   "?QueryInterface@cTSEnvironmentScoreManager@@UAE_NIPAPAX@Z": "a045b560",
+   "?Release@cTSEnvironmentScoreManager@@UAEIXZ": "a045b5a0",
+   "?SetTuningConstant@cTSEnvironmentScoreManager@@UAEXJM@Z": "a045b730",
+   "?Shutdown@cTSEnvironmentScoreManager@@UAEXXZ": "a045b840"
+  },
+  "locals": {
+   "__ehhandler$?InitTuningCurves@cTSEnvironmentScoreManager@@UAEXXZ": "a0d3bd0c"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSExpenseReport.cpp": {
   "category": "game",
   "functions": {
