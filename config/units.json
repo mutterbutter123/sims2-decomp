@@ -6507,6 +6507,16 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZFTPClientLowLevel.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZFTPClientLowLevel@@UAEPAXI@Z": "a0994c3e",
+   "?FinalRelease@cRZFTPClientLowLevel@@UAEXXZ": "a099766b",
+   "?Release@cRZFTPClientLowLevel@@UAEIXZ": "a0997ea6"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZFastCompression3.cpp": {
   "category": "game",
   "functions": {
