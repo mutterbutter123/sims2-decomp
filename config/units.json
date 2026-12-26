@@ -10692,6 +10692,15 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSBehaviorSinks.cpp": {
+  "category": "game",
+  "functions": {
+   "?HandleRequest@cTSMainToolbarEventSink@@UAE_NIII@Z": "a061e4a1",
+   "?PartInfo@cTSParticlesGeometry@@UAEPAXH@Z": "a0a441a0"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSBehaviorTree.cpp": {
   "category": "game",
   "functions": {
