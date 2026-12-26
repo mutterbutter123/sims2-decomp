@@ -25121,6 +25121,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcPhoneBookNbrs_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetNextMode@cTSWinProcPhoneBookNeighbors@@QAEII@Z": "a06e10b0"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcPhoneBookParty.cpp": {
   "category": "game",
   "functions": {
