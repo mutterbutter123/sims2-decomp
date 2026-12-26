@@ -9524,6 +9524,16 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioMusicPlayingInst.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAudioMusicPlayingInstance@@UAEPAXI@Z": "a0238e60",
+   "?DoEvent@cTSAudioMusicPlayingInstance@@UAE_NPAVcIGZSndEventStd@@@Z": "a0238e82",
+   "?QueryInterface@cTSAudioMusicPlayingInstance@@UAE_NIPAPAX@Z": "a0239105"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioObjectUpdateDemon.cpp": {
   "category": "game",
   "functions": {

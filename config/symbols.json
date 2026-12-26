@@ -2136,6 +2136,7 @@
  "??1cTSAudioCustomPlaylistManager@@QAE@XZ": "a023a88a",
  "??1cTSAudioEventHandler@@UAE@XZ": "a0212f56",
  "??1cTSAudioEventModManager@@UAE@XZ": "a0225f6d",
+ "??1cTSAudioMusicPlayingInstance@@UAE@XZ": "a0238e00",
  "??1cTSAudioResourceFactory@@UAE@XZ": "a022eae2",
  "??1cTSAudioResourceSoundMetaData@@UAE@XZ": "a0241fb0",
  "??1cTSAudioResourceSoundPlaylist@@UAE@XZ": "a0242f26",
