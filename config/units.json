@@ -1843,6 +1843,27 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZPersistBufferResource.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZPersistBufferResource@@UAEPAXI@Z": "a09b6630",
+   "?DebugClassTag@cGZPersistBufferResource@@UAE_NAAVcIGZString@@@Z": "a09b67b0",
+   "?GetBuffer@cGZPersistBufferResource@@UAEPAVcIGZBuffer@@XZ": "a09b6910",
+   "?GetBufferAs@cGZPersistBufferResource@@UAE_NIPAPAX@Z": "a09b68f0",
+   "?QueryInterface@cGZPersistBufferResource@@UAE_NIPAPAX@Z": "a09b7c80",
+   "?SetBuffer@cGZPersistBufferResource@@UAEXPAVcIGZBuffer@@@Z": "a09b80f0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
+ "src/GZ/cGZPersistBufferResource_b.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cGZPersistBufferResource@@UAE@XZ": "a09b6590"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZPersistCacheStrategyBasic.cpp": {
   "category": "game",
   "functions": {
