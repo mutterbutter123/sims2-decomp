@@ -11658,6 +11658,15 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSModelEffect.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetIsVisible@cTSModelEffect@@UAEX_N@Z": "a0c069c0",
+   "?Shutdown@cTSModelEffect@@UAEXXZ": "a0c06b80"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSMotiveCurveSet.cpp": {
   "category": "game",
   "functions": {

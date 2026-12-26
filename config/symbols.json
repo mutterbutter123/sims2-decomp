@@ -6453,6 +6453,7 @@
  "?SetMaxItems@cTSWinProcGrid@@QAEXI@Z": "a0739a30",
  "?SetMode@cTSWinProcAdoptPetDialog@@QAEXW4eMode@1@@Z": "a06fb5df",
  "?SetMode@cTSWinProcPhoneBookNeighbors@@QAEXI@Z": "a06e068d",
+ "?SetModelVisible@@YAXPAVcITSModel@@_N@Z": "a0c066a0",
  "?SetName@cTSCameraGenericController@@UAEXPBD@Z": "a0b4dac0",
  "?SetName@cTSModelMaterialEntryBase@@QAEXPBD@Z": "a0b81cf0",
  "?SetNeighbor@cTSAttributeWriter@@QAEXPAVcTSNeighbor@@@Z": "a04043a0",
