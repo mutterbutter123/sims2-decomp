@@ -649,3 +649,28 @@ void cGZWinSpinner::calc_image_area() {
         mImageY = area.mTop;
     }
 }
+
+bool cGZWinSpinner::set_spinner_flag(long flag, bool value) {
+    if (value) mFlags |= flag;
+    else mFlags &= ~flag;
+
+    switch (flag) {
+    case 1:
+    case 2:
+        Invalidate();
+        break;
+    case 0x2000:
+        if (value) mFlags &= ~0x4000u;
+        set_caption_from_value();
+        break;
+    case 0x4000:
+        if (value) mFlags &= ~0x2000u;
+        set_caption_from_value();
+        break;
+    case 0x8000:
+        calc_image_area();
+        requery_area();
+        break;
+    }
+    return true;
+}

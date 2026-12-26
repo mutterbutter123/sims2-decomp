@@ -5527,7 +5527,8 @@
    "?SetValue@cGZWinSpinner@@UAE_NJ@Z": "a095d46e",
    "?Shutdown@cGZWinSpinner@@UAE_NXZ": "a095d4c8",
    "?calc_image_area@cGZWinSpinner@@QAEXXZ": "a095d4f5",
-   "?requery_area@cGZWinSpinner@@QAEXXZ": "a095d869"
+   "?requery_area@cGZWinSpinner@@QAEXXZ": "a095d869",
+   "?set_spinner_flag@cGZWinSpinner@@QAE_NJ_N@Z": "a095d94f"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -5635,6 +5636,7 @@
    "?GetLineCount@cGZWinTextEdit@@UAEIXZ": "a094f83e",
    "?GetOutlineUse@cGZWinTextEdit@@UAEXAA_NAAI@Z": "a094f84f",
    "?GetScrollX@cGZWinTextEdit@@QAEJXZ": "a094f51f",
+   "?GetText@cGZWinTextEdit@@UAEXAAVcIGZString@@@Z": "a01c1c61",
    "?GetText@cGZWinTextEdit@@UAEXPADAAI@Z": "a094fa47",
    "?GetTextArea@cGZWinTextEdit@@UAEXAAUcRZRect@@@Z": "a094fa6c",
    "?HasPrompt@cGZWinTextEdit@@UAE_NXZ": "a094fa9e",
@@ -7963,6 +7965,8 @@
   "category": "game",
   "functions": {
    "??8cRZRect@@QBE_NABU0@@Z": "a02144da",
+   "?Contains@cRZRect@@QBE_NABUcRZPoint@@@Z": "a085c340",
+   "?Contains@cRZRect@@QBE_NJJ@Z": "a05bbc56",
    "?PtInRect@cRZRect@@QBE_NJJ@Z": "a05c8b6d"
   },
   "locals": {},
@@ -8580,6 +8584,7 @@
    "?GetScene@@YAPAVcTSScene@@XZ": "a020df51",
    "?GetSimulatorMode@@YAPAVcTSSimulatorMode@@XZ": "a020de51",
    "?GetTSGlobals@@YAPAVcITSGlobals@@XZ": "a020dde0",
+   "?GetTSSubsystem@@YAPAVcIGZWin@@XZ": "a0212e61",
    "?GetTuning@@YAPAVcITSTuning@@XZ": "a020ddbf",
    "?GetUIRoot@@YAPAVcITSUIRoot@@XZ": "a020e087"
   },
