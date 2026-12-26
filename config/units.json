@@ -11480,6 +11480,19 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSLoadLotController.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@PAX@1@@Z": "a05b4570",
+   "??_GcTSLoadLotController@@UAEPAXI@Z": "a0c42608",
+   "?Init@cTSLoadLotController@@UAE_NXZ": "a0c3de9a",
+   "?QueryInterface@cTSLoadLotController@@UAE_NIPAPAX@Z": "a0c3e271",
+   "?Shutdown@cTSLoadLotController@@UAE_NXZ": "a0c44ae0",
+   "?clear@?$_Tree@V?$_Tmap_traits@JPAVcITSSelectThumbnail@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a06cbec5"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSLot.cpp": {
   "category": "game",
   "functions": {
