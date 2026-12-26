@@ -174,7 +174,20 @@ The maintainer's reviewer looks every two minutes while its computer is online. 
 - Every box in the pull request text is ticked.
 - It has under 3,000 added lines, at most 30 files and 120 KB of changes, in plain ASCII.
 - Every function you write is either recorded or has `// Not matching yet` right before it.
-- A review finds no sign of copied source, invented helpers or unrelated changes. An AI agent (Claude) does this for the maintainer.
+- A review finds no sign of copied source, invented helpers or unrelated changes. The maintainer's reviewer applies the same criteria to all authors.
+
+The reviewer tries Claude Sonnet, GPT-6.2 Sol and DeepSeek V4.1 Flash (OpenCode Go)
+in that order, moving providers named in the AI disclosure to the end. Before each
+review or automated correction it checks the provider's subscription usage. It skips
+providers with missing readings or **15% or less remaining in any window**. A request
+already in flight or usage elsewhere can still consume part of that reserve.
+
+The source status names the reviewer. When all providers are unavailable, review
+stays pending for a maintainer and retries on later scans. No action is required from
+the contributor. A hold stays with the exact diff across provider changes. An unclear
+answer cannot pass or trigger a second opinion. Push a corrected diff to get a new review.
+The maintainer runs a trusted local copy of `tools/reviewer_policy.py`. CI tests the
+policy with simulated usage and has no access to the reviewer's provider accounts.
 
 The reviewer keeps the next merge for the oldest eligible PR while it updates or runs checks.
 After 15 minutes on the same revision and base, a pending check can yield to other work.
