@@ -16168,6 +16168,47 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSTutorialCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "?Execute@cAutoMoveInFamilyCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c965d",
+   "?Execute@cEpisodeDescriptionCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9675",
+   "?Execute@cEpisodeGroupCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9720",
+   "?Execute@cEpisodeTitleCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9867",
+   "?Execute@cLotNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9912",
+   "?Execute@cNeighborhoodPrefixCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9979",
+   "?Execute@cNewEpisodeCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c99e0",
+   "?Execute@cRewardObjectCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9a53",
+   "?Execute@cTextResourceCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9a83",
+   "?GetName@cAutoMoveInFamilyCommand@@UAEPBDXZ": "a07c9e64",
+   "?GetName@cEpisodeDescriptionCommand@@UAEPBDXZ": "a07c9e6a",
+   "?GetName@cEpisodeGroupCommand@@UAEPBDXZ": "a07c9e70",
+   "?GetName@cEpisodeTitleCommand@@UAEPBDXZ": "a07c9e7c",
+   "?GetName@cLotNameCommand@@UAEPBDXZ": "a07c9e82",
+   "?GetName@cNeighborhoodPrefixCommand@@UAEPBDXZ": "a07c9e88",
+   "?GetName@cNewEpisodeCommand@@UAEPBDXZ": "a07c9e8e",
+   "?GetName@cRewardObjectCommand@@UAEPBDXZ": "a07c9e94",
+   "?GetName@cTextResourceCommand@@UAEPBDXZ": "a07c9e9a",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cEpisodeDescriptionCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d28efd",
+   "__ehhandler$?Execute@cEpisodeTitleCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d28efd",
+   "__ehhandler$?Execute@cLotNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d1967d",
+   "__ehhandler$?Execute@cNeighborhoodPrefixCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d1967d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSTutorialManager.cpp": {
   "category": "game",
   "functions": {
