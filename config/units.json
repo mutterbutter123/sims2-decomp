@@ -3408,6 +3408,15 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZTimerService.cpp": {
+  "category": "game",
+  "functions": {
+   "?Init@cGZTimerService@@UAE_NXZ": "a0c6d174",
+   "?QueryInterface@cGZTimerService@@UAE_NIPAPAX@Z": "a0c6d1d3"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZTransientBuffer.cpp": {
   "category": "game",
   "functions": {
