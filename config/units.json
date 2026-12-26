@@ -5490,6 +5490,17 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cHTMLTD.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcHTMLTD@@UAEPAXI@Z": "a0988e5c",
+   "?BeginImageDownload@cHTMLTD@@UAEXPAVcHTMLImageSource@@@Z": "a0988f2b",
+   "?Layout@cHTMLTD@@UAEXAAVcHTMLDrawContext@@@Z": "a098afe1",
+   "?SetBitmap@cHTMLTD@@UAE_NPAVcIGZBuffer@@PBVcRZString@@PAX@Z": "a0989506"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cHitChannel.cpp": {
   "category": "game",
   "functions": {
