@@ -99,6 +99,7 @@ public:
 };
 
 void RegisterNotification(cIGZWin* window, uint32 id, void* data);  // guess
+void ReleaseManageExtra(cIGZUnknown* object, int extra);  // guess
 
 class cITSObjectDialog : public cIGZUnknown {};  // guess
 
@@ -227,4 +228,11 @@ bool cTSWinProcFindRoommateDialog::OnButton(cIGZWin* window, const cGZMessage& m
 
 cITSObjectDialog* cTSWinProcFindRoommateDialog::AsITSObjectDialog() {
     return this;
+}
+
+bool cTSWinProcFindRoommateDialog::OnCancel() {
+    if (!mWindow) return false;
+    ReleaseManageExtra(mWindow, 0);
+    mUnknown94[0] = 4;
+    return true;
 }
