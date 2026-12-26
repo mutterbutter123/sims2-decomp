@@ -16675,6 +16675,7 @@
    "?Release@cTSWantSimulator@@W7AEIXZ": "a0494822",
    "?Release@cTSWantSimulatorTuningLoader@@UAEIXZ": "a0494830",
    "?RequestUpdate@cTSWantSimulator@@UAEXFHH@Z": "a04944c0",
+   "?SetLevel@cTSWantSimulator@@UAEXPAVcITSPerson@@H@Z": "a0495fa0",
    "?SetNumWantLocks@cTSWantSimulator@@UAEXFK@Z": "a04962c0",
    "?SetSlots@cTSWantSimulator@@UAEXPAVcITSPerson@@HH@Z": "a0496290",
    "?SkipCheck@cTSWantSimulator@@UAE_NXZ": "a0496920",
