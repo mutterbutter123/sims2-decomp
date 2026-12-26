@@ -8552,6 +8552,18 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioResMemSerialRecord.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetFieldVoid@cTSAudioResourceMemorySerialRecord@@UAE_NPAXI@Z": "a022c876",
+   "?GetSize@cTSAudioResourceMemorySerialRecord@@UAEIXZ": "a022ca1e",
+   "?SeekAbsolute@cTSAudioResourceMemorySerialRecord@@UAE_NI@Z": "a022e5fa",
+   "?SeekRelative@cTSAudioResourceMemorySerialRecord@@UAE_NJ@Z": "a022e622",
+   "?SetFieldVoid@cTSAudioResourceMemorySerialRecord@@UAE_NPAXI@Z": "a022e648"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioResSoundMetaData.cpp": {
   "category": "game",
   "functions": {
