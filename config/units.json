@@ -7960,6 +7960,22 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioResSoundMetaData.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAudioResourceSoundMetaData@@UAEPAXI@Z": "a0242007",
+   "?GetKey@cTSAudioResourceSoundMetaData@@UAE?AUcGZPersistResourceKey@@XZ": "a0242036",
+   "?QueryInterface@cTSAudioResourceSoundMetaData@@UAE_NIPAPAX@Z": "a02424fa",
+   "?Read@cTSAudioResourceSoundMetaData@@UAE_NAAVcIGZIStream@@IPAVcIGZUnknown@@@Z": "a02427be",
+   "?SetKey@cTSAudioResourceSoundMetaData@@UAE_NABUcGZPersistResourceKey@@@Z": "a0242862",
+   "?Write@cTSAudioResourceSoundMetaData@@UAE_NAAVcIGZOStream@@IPAVcIGZUnknown@@@Z": "a0242e50"
+  },
+  "locals": {
+   "__ehhandler$?Read@cTSAudioResourceSoundMetaData@@UAE_NAAVcIGZIStream@@IPAVcIGZUnknown@@@Z": "a0d23296",
+   "__ehhandler$?Write@cTSAudioResourceSoundMetaData@@UAE_NAAVcIGZOStream@@IPAVcIGZUnknown@@@Z": "a0d23296"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioResourceBuffer.cpp": {
   "category": "game",
   "functions": {
