@@ -8867,6 +8867,15 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cEvenTriangleSecondGable.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetMaxElevation@cEvenTriangleSecondGable@@UAEMXZ": "a07a7a63",
+   "?UpdatePeakInfo@cEvenTriangleSecondGable@@UAEHXZ": "a07a97e7"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cEventModifierBase.cpp": {
   "category": "game",
   "functions": {
