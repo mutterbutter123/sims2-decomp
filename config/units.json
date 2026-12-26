@@ -20162,6 +20162,16 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinAnimationRecorder.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetFilename@cTSWinAnimationRecorder@@UAEPBXXZ": "a0776028",
+   "?QueryInterface@cTSWinAnimationRecorder@@UAE_NIPAPAX@Z": "a07762b5",
+   "?Shutdown@cTSWinAnimationRecorder@@UAE_NXZ": "a07763a2"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinBtn.cpp": {
   "category": "game",
   "functions": {
