@@ -2994,6 +2994,7 @@
  "??_7cGZDrawContextSpanFiller565@@6B@": "a0e4f490",
  "??_7cGZDrawContextSpanFiller8@@6B@": "a0e4f4c8",
  "??_7cGZDrawFontRenderer@@6B@": "a0e4f09c",
+ "??_7cGZDummyWinProc@@6B@": "a0e49270",
  "??_7cGZExpatTester@@6BcIGZExpatCommentHandler@@@": "a0da24c0",
  "??_7cGZExpatTester@@6BcIGZExpatContentHandler@@@": "a0da2484",
  "??_7cGZExpatTester@@6BcIGZExpatDefaultHandler@@@": "a0da24d4",
