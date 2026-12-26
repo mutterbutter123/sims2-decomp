@@ -2424,6 +2424,16 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZRTDEntry.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZRTDEntry@@UAEPAXI@Z": "a097057f",
+   "?AddRef@cGZRTDEntry@@UAEIXZ": "a097077e",
+   "?Release@cGZRTDEntry@@UAEIXZ": "a09709dd"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZRealtimeDebugDisplay.cpp": {
   "category": "game",
   "functions": {
