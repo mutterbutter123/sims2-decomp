@@ -1111,6 +1111,7 @@
  "??$_Resize_reallocate@U_Value_init_tag@std@@@?$vector@PAVcIGZSystemService@@V?$allocator@PAVcIGZSystemService@@@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a096c834",
  "??$_Resize_reallocate@U_Value_init_tag@std@@@?$vector@UImage@cGZWinTreeView@@V?$allocator@UImage@cGZWinTreeView@@@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a093ae1f",
  "??$_Resize_reallocate@U_Value_init_tag@std@@@?$vector@UcTSObjectPartData@@V?$allocator@UcTSObjectPartData@@@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a052c050",
+ "??$_Resize_reallocate@U_Value_init_tag@std@@@?$vector@V?$cAutoRef@VcITSEffectMap@@@@V?$allocator@V?$cAutoRef@VcITSEffectMap@@@@@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a02941e0",
  "??$_Resize_reallocate@U_Value_init_tag@std@@@?$vector@V?$cSndRef@VcITSAudioEventModifier@@@@V?$allocator@V?$cSndRef@VcITSAudioEventModifier@@@@@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a0225c6d",
  "??$_Resize_reallocate@U_Value_init_tag@std@@@?$vector@V?$cThumbRef@VcTSWinProcChemistryThumbnail@@@@V?$allocator@V?$cThumbRef@VcTSWinProcChemistryThumbnail@@@@@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a0225c6d",
  "??$_Resize_reallocate@U_Value_init_tag@std@@@?$vector@V?$vector@PAUcGZFileFilter@@V?$allocator@PAUcGZFileFilter@@@std@@@std@@V?$allocator@V?$vector@PAUcGZFileFilter@@V?$allocator@PAUcGZFileFilter@@@std@@@std@@@2@@std@@AAEXIABU_Value_init_tag@1@@Z": "a0961ff3",

@@ -10862,6 +10862,21 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSEffectsMaps.cpp": {
+  "category": "game",
+  "functions": {
+   "?EffectMap@cTSEffectsMaps@@UAEPAVcITSEffectMap@@H@Z": "a0bd9670",
+   "?Init@cTSEffectsMaps@@UAE_NXZ": "a0bd9850",
+   "?QueryInterface@cTSEffectsMaps@@UAE_NIPAPAX@Z": "a0bd99a0",
+   "?SetEffectMap@cTSEffectsMaps@@UAEXHPAVcITSEffectMap@@@Z": "a0bd9a00",
+   "?Shutdown@cTSEffectsMaps@@UAE_NXZ": "a0bd9b00"
+  },
+  "locals": {
+   "__ehhandler$?SetEffectMap@cTSEffectsMaps@@UAEXHPAVcITSEffectMap@@@Z": "a0d29210",
+   "__ehhandler$?Shutdown@cTSEffectsMaps@@UAE_NXZ": "a0d18d70"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSEffectsResource.cpp": {
   "category": "game",
   "functions": {
