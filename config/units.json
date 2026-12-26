@@ -909,6 +909,9 @@
  "src/GZ/cGZDrawContext.cpp": {
   "category": "game",
   "functions": {
+   "??$_Emplace_reallocate@ABUcDrawState@@@?$vector@UcDrawState@@V?$allocator@UcDrawState@@@std@@@std@@AAEPAUcDrawState@@QAU2@ABU2@@Z": "a08bf920",
+   "??$_Emplace_reallocate@ABUcTransform@@@?$vector@UcTransform@@V?$allocator@UcTransform@@@std@@@std@@AAEPAUcTransform@@QAU2@ABU2@@Z": "a08bfaf0",
+   "??$_Uninitialized_move@PAUcTransform@@V?$allocator@UcTransform@@@std@@@std@@YAPAUcTransform@@QAU1@0PAU1@AAV?$allocator@UcTransform@@@0@@Z": "a08baf10",
    "?AddRef@cGZDrawContext@@UAEIXZ": "a08bb330",
    "?Blt@cGZDrawContext@@UAEXPAVcIGZBuffer@@ABUcRZRect@@1@Z": "a08bbca0",
    "?BltTiled@cGZDrawContext@@UAEXPAVcIGZBuffer@@ABUcRZRect@@1JJ@Z": "a08bbd90",
@@ -918,6 +921,10 @@
    "?Clip@cGZDrawContext@@UAEXABUcRZRect@@@Z": "a08bb410",
    "?ClipAbsolute@cGZDrawContext@@UAEXABUcRZRect@@@Z": "a08bb460",
    "?ClipReset@cGZDrawContext@@UAEXXZ": "a08bb3e0",
+   "?Context41@cGZDrawContext@@UAEXXZ": "a08bba60",
+   "?Context47@cGZDrawContext@@UAE_NXZ": "a08bbed0",
+   "?Context48@cGZDrawContext@@UAEXXZ": "a08bbee0",
+   "?DrawNoTransform@cGZDrawContext@@UAEXW4eDrawingOp@cIGZDrawContext@@PBMJ@Z": "a08bbeb0",
    "?Ellipse@cGZDrawContext@@UAEXJJJJ@Z": "a08bbbe0",
    "?Fill@cGZDrawContext@@UAEXABUcRZRect@@@Z": "a08bbbb0",
    "?FillEllipse@cGZDrawContext@@UAEXJJJJ@Z": "a08bbc40",
@@ -925,6 +932,7 @@
    "?GetClipRect@cGZDrawContext@@UAE?AUcRZRect@@XZ": "a08bb5b0",
    "?GetOrigin@cGZDrawContext@@UAE?AUcRZPoint@@XZ": "a08bb5c0",
    "?GetTransformStackDepth@cGZDrawContext@@UAEJXZ": "a08bb5e0",
+   "?IsSuspended@cGZDrawContext@@UAE_NXZ": "a08bba70",
    "?IsTargetAttached@cGZDrawContext@@UAE_NXZ": "a08bb600",
    "?Line@cGZDrawContext@@UAEXJJJJ@Z": "a08bbb40",
    "?Offset@cGZDrawContext@@UAEXABUcRZPoint@@@Z": "a08bb480",
@@ -938,6 +946,7 @@
    "?Release@cGZDrawContext@@UAEIXZ": "a08bb340",
    "?ResetTiling@cGZDrawContext@@UAEXXZ": "a08bb8d0",
    "?ResetToDefaultState@cGZDrawContext@@UAEXXZ": "a08bb7e0",
+   "?Resume@cGZDrawContext@@UAEXXZ": "a08bbaa0",
    "?SetBlt@cGZDrawContext@@UAEXPAVcIGZUnknown@@MMMM@Z": "a08bb970",
    "?SetBltTiling@cGZDrawContext@@UAEXABUcRZRect@@@Z": "a08bba10",
    "?SetColor@cGZDrawContext@@UAEXI@Z": "a08bb830",
@@ -948,9 +957,17 @@
    "?SetState46@cGZDrawContext@@UAEX_N@Z": "a08bb880",
    "?SetState48@cGZDrawContext@@UAEXI@Z": "a08bb870",
    "?SetTarget@cGZDrawContext@@UAEXPAVcIGZBuffer@@@Z": "a08bb610",
-   "?SetTiling@cGZDrawContext@@UAEXPAVcIGZUnknown@@MM@Z": "a08bb8f0"
+   "?SetTiling@cGZDrawContext@@UAEXPAVcIGZUnknown@@MM@Z": "a08bb8f0",
+   "?Suspend@cGZDrawContext@@UAEXXZ": "a08bba80",
+   "?_Xlength@?$vector@UcDrawState@@V?$allocator@UcDrawState@@@std@@@std@@CAXXZ": "a01443b0",
+   "?_Xlength@?$vector@UcTransform@@V?$allocator@UcTransform@@@std@@@std@@CAXXZ": "a01443b0",
+   "?deallocate@?$allocator@UcDrawState@@@std@@QAEXQAUcDrawState@@I@Z": "a02f2010",
+   "?deallocate@?$allocator@UcTransform@@@std@@QAEXQAUcTransform@@I@Z": "a08bafb0"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??$_Emplace_reallocate@ABUcDrawState@@@?$vector@UcDrawState@@V?$allocator@UcDrawState@@@std@@@std@@AAEPAUcDrawState@@QAU2@ABU2@@Z": "a0d6e400",
+   "__ehhandler$??$_Emplace_reallocate@ABUcTransform@@@?$vector@UcTransform@@V?$allocator@UcTransform@@@std@@@std@@AAEPAUcTransform@@QAU2@ABU2@@Z": "a0d6e410"
+  },
   "profile": "cpp_noeh"
  },
  "src/GZ/cGZDrawContextAsBuffer.cpp": {
