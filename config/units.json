@@ -7922,6 +7922,26 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cHitSegmentChannelCreator.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcHitSegmentDataSourceChannelCreator@@UAEPAXI@Z": "a0b2a00e",
+   "?AddSoundDef@cHitSegmentDataSourceChannelCreator@@UAE_NIIII@Z": "a0b2a66c",
+   "?CreateSoundChannel@cHitSegmentDataSourceChannelCreator@@UAE_NIIIIIPAPAX@Z": "a0b2a06b",
+   "?RegisterSndDefParser@cHitSegmentDataSourceChannelCreator@@UAE_NPAVcIGZUnknown@@@Z": "a0b2a694",
+   "?Release@cHitSegmentDataSourceChannelCreator@@UAEIXZ": "a0213a7f"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
+ "src/TS/cHitSegmentChannelCreator_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cHitSegmentDataSourceChannelCreator@@UAE_NIPAPAX@Z": "a0b2a5a9"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/TS/cSLTokenRecord.cpp": {
   "category": "game",
   "functions": {
