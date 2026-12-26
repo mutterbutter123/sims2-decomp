@@ -12088,6 +12088,15 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSLotStats.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSLotStats@@UAE_NIPAPAX@Z": "a049a110",
+   "?Release@cTSLotStats@@UAEIXZ": "a044cc60"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSLuaScriptParser.cpp": {
   "category": "game",
   "functions": {
