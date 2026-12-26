@@ -1995,6 +1995,7 @@
  "??1?$vector@V?$cRefHolder@VcITSTreeTableEntry@@@@V?$allocator@V?$cRefHolder@VcITSTreeTableEntry@@@@@std@@@std@@QAE@XZ": "a014c060",
  "??1?$vector@V?$cTreeRef@VcITSTreeStackElem@@@@V?$allocator@V?$cTreeRef@VcITSTreeStackElem@@@@@std@@@std@@QAE@XZ": "a014c060",
  "??1?$vector@V?$tProductPtr@VcTSTreeConstant@@@@V?$allocator@V?$tProductPtr@VcTSTreeConstant@@@@@std@@@std@@QAE@XZ": "a014c060",
+ "??1?$vector@VcTSFamilyHistoryItem@@V?$allocator@VcTSFamilyHistoryItem@@@std@@@std@@QAE@XZ": "a049b600",
  "??1?$vector@VcTSFloatConstant@@V?$allocator@VcTSFloatConstant@@@std@@@std@@QAE@XZ": "a04df130",
  "??1?$vector@VcTSInteractionRef@@V?$allocator@VcTSInteractionRef@@@std@@@std@@QAE@XZ": "a014c060",
  "??1?$vector@VcTSMotiveCurve@@V?$allocator@VcTSMotiveCurve@@@std@@@std@@QAE@XZ": "a047e260",

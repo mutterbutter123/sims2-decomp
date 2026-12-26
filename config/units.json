@@ -12037,6 +12037,7 @@
    "??1?$vector@V?$tFamilyPtr@VcITSFamilyItem@@@@V?$cRZAllocator@V?$tFamilyPtr@VcITSFamilyItem@@@@@@@std@@QAE@XZ": "a01f1f70",
    "??4?$tFamilyPtr@VcITSFamilyItem@@@@QAEAAV0@ABV0@@Z": "a0257cb0",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$tFamilyPtr@VcITSFamilyItem@@@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
+   "??_GcTSFamilyHistory@@UAEPAXI@Z": "a049ba80",
    "?AddClothing@cTSFamily@@UAEXPAVcIGZUnknown@@@Z": "a049bfd0",
    "?AddFriend@cTSFamily@@UAEXI@Z": "a049c5d0",
    "?AddJewelry@cTSFamily@@UAEXPAVcIGZUnknown@@@Z": "a049c900",
