@@ -5632,6 +5632,7 @@
    "?GetLineCount@cGZWinTextEdit@@UAEIXZ": "a094f83e",
    "?GetOutlineUse@cGZWinTextEdit@@UAEXAA_NAAI@Z": "a094f84f",
    "?GetScrollX@cGZWinTextEdit@@QAEJXZ": "a094f51f",
+   "?GetText@cGZWinTextEdit@@UAEXAAVcIGZString@@@Z": "a01c1c61",
    "?GetText@cGZWinTextEdit@@UAEXPADAAI@Z": "a094fa47",
    "?GetTextArea@cGZWinTextEdit@@UAEXAAUcRZRect@@@Z": "a094fa6c",
    "?HasPrompt@cGZWinTextEdit@@UAE_NXZ": "a094fa9e",

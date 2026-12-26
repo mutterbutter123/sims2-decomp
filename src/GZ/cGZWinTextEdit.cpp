@@ -466,8 +466,8 @@ public:
     virtual void Edit43();
     virtual void SetTextGutterY(uint32 gutter);
     virtual bool ResizeWindowForExactLineHeights();
+    virtual void GetText(cIGZString& text);
     virtual void GetText(char* buffer, uint32& length);
-    virtual void Edit47();
     virtual void Edit48();
     virtual void Edit49();
     virtual bool SetText(const char* text, uint32 length, bool notify);
@@ -612,6 +612,7 @@ public:
     virtual void SetTextGutterX(uint32 gutter);
     virtual void SetTextGutterY(uint32 gutter);
     virtual bool ResizeWindowForExactLineHeights();
+    virtual void GetText(cIGZString& text);
     virtual void GetText(char* buffer, uint32& length);
     virtual bool SetText(const char* text, uint32 length, bool notify);
     virtual bool SetText(const cIGZString& text, bool notify);
@@ -1233,6 +1234,10 @@ void cGZWinTextEdit::SetTextGutterY(uint32 gutter) {
 void cGZWinTextEdit::GetText(char* buffer, uint32& length) {
     if (length > mText.size()) length = mText.size();
     mText.copy(buffer, length, 0);
+}
+
+void cGZWinTextEdit::GetText(cIGZString& text) {
+    text.FromChar(mText.c_str(), mText.size());
 }
 
 bool cGZWinTextEdit::SetText(const cIGZString& text, bool notify) {
