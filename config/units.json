@@ -10324,6 +10324,15 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioQueryFrames.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSAudioAmbiencePartitionPrimitiveBase@@UAE_NIPAPAX@Z": "a024399d",
+   "?QueryInterface@cTSAudioEventModManager@@UAE_NIPAPAX@Z": "a0226878"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/TS/cTSAudioResMemSerialRecord.cpp": {
   "category": "game",
   "functions": {
