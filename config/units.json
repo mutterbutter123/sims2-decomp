@@ -2663,6 +2663,20 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cGZWin.cpp": {
+  "category": "game",
+  "functions": {
+   "?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z": "a0930c91",
+   "?GetWinFillColor@cGZWin@@QAEIXZ": "a09316c1",
+   "?Init@cGZWin@@UAE_NXZ": "a09317d9",
+   "?Release@cGZWin@@UAEIXZ": "a0932619",
+   "?Win119@cGZWin@@UAEXI@Z": "a0932c3a",
+   "?Win120@cGZWin@@UAEXJJJ@Z": "a0932c18",
+   "?Win84@cGZWin@@UAEXI@Z": "a09330b0"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinBtn.cpp": {
   "category": "game",
   "functions": {
@@ -5137,6 +5151,7 @@
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??0cRZString@@QAE@XZ": "a0144f5b",
+   "??1cRZIFStream@@UAE@XZ": "a01b528c",
    "??_GcRZIFStream@@UAEPAXI@Z": "a01b576f",
    "?GetBinarySint64@cRZIFStream@@QAE_NAA_J@Z": "a01b5da9",
    "?GetFloat32@cRZIFStream@@UAE_NAAM@Z": "a01b5952",
