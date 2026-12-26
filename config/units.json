@@ -7968,6 +7968,18 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/TS/cSLTokenResourceFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcSLTokenResourceFactory@@UAEPAXI@Z": "a09b9f70",
+   "?CreateInstance@cSLTokenResourceFactory@@UAE_NIIPAPAX@Z": "a09ba640",
+   "?ReadCookie@cSLTokenResourceFactory@@UAEIAAVcIGZPersistDBSerialRecord@@@Z": "a09bb5b0",
+   "?SerialRead@cSLTokenResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a09bbae0",
+   "?SerialWrite@cSLTokenResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a09bbb80"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/TS/cSLTokenSerialRecordIO.cpp": {
   "category": "game",
   "functions": {
