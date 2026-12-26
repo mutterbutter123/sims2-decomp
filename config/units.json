@@ -8867,6 +8867,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cEvenTriangleFirstHalfHipped.cpp": {
+  "category": "game",
+  "functions": {
+   "?UpdateDiagonalInfo@cEvenTriangleFirstHalfHipped@@UAEHXZ": "a07a90dc"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cEvenTriangleFirstMansard.cpp": {
   "category": "game",
   "functions": {

@@ -5654,6 +5654,7 @@
  "?IsFireplaceObject@@YA_NPAVcITSObject@@@Z": "a069dd2e",
  "?IsFloorRoofType@@YA_NH@Z": "a07a7e44",
  "?IsGlassRoof@cTSUserToolRoof@@QAE_NH@Z": "a06a8525",
+ "?IsHalfHippedDiagonalVertex@@YA_NIIII_N0@Z": "a07a7c44",
  "?IsHobbyEnthusiasm@@YA_NPAVcIGZUnknown@@I@Z": "a054b450",
  "?IsInPage@cTSWinProcGrid@@QAE_NI@Z": "a074708e",
  "?IsInstalled@cPackageInfo@@QBE_NXZ": "a0ccb2b0",
