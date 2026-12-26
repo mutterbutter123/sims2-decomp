@@ -16433,6 +16433,28 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUICheats.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "?Execute@cFilmGrainCheat@@UAEXPAVcICommandArguments@@@Z": "a0770779",
+   "?Execute@cIntegrationVersionCheat@@UAEXPAVcICommandArguments@@@Z": "a0770d2d",
+   "?Execute@cLetterboxCheat@@UAEXPAVcICommandArguments@@@Z": "a0770dac",
+   "?GetDescription@cIntegrationVersionCheat@@UAEPBDI@Z": "a076ed33",
+   "?GetName@cFilmGrainCheat@@UAEPBDXZ": "a0771fee",
+   "?GetName@cIntegrationVersionCheat@@UAEPBDXZ": "a0772000",
+   "?GetName@cLetterboxCheat@@UAEPBDXZ": "a0772006",
+   "?GetName@cUnlockCareerRewardsCheat@@UAEPBDXZ": "a077203c",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cFilmGrainCheat@@UAEXPAVcICommandArguments@@@Z": "a0d1bd7d",
+   "__ehhandler$?Execute@cIntegrationVersionCheat@@UAEXPAVcICommandArguments@@@Z": "a0d28f1d",
+   "__ehhandler$?Execute@cLetterboxCheat@@UAEXPAVcICommandArguments@@@Z": "a0d1bd7d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUICollectionsSupport.cpp": {
   "category": "game",
   "functions": {
