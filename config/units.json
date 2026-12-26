@@ -9583,11 +9583,17 @@
  "src/TS/cTSAlbumLoader.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??_GcTSAlbumLoader@@UAEPAXI@Z": "a076020e",
    "?AddRef@cTSAlbumLoader@@UAEIXZ": "a0165e30",
-   "?HandleCharData@cTSAlbumLoader@@UAE_NPBDI@Z": "a07602bc"
+   "?HandleCharData@cTSAlbumLoader@@UAE_NPBDI@Z": "a07602bc",
+   "?HandleDefault@cTSAlbumLoader@@UAE_NPBDI@Z": "a07602e8",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?HandleDefault@cTSAlbumLoader@@UAE_NPBDI@Z": "a0d1967d"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSAlbumLoader_b.cpp": {
