@@ -3315,6 +3315,8 @@
  "??_7cTSArchiveDesc@@6BcITSArchiveDesc@@@": "a0dcdf08",
  "??_7cTSArchiveDesc@@6BcRZUnknown@@@": "a0dcdeec",
  "??_7cTSArchiveReader@@6B@": "a0eb9084",
+ "??_7cTSArchiver@@6BcITSArchiver@@@": "a0dcdf40",
+ "??_7cTSArchiver@@6BcRZUnknown@@@": "a0dcdf24",
  "??_7cTSAudioEventModManager@@6BcIGZMessageTarget2@@@": "a0daa5d4",
  "??_7cTSAudioEventModManager@@6BcITSAudioEventModManager@@@": "a0daa5b0",
  "??_7cTSAudioSoundInstance@@6BcITSAudioSoundInstance@@@": "a0dab620",

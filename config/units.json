@@ -9412,6 +9412,17 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSArchiver.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSArchiver@@UAEPAXI@Z": "a04efce0",
+   "?QueryInterface@cTSArchiver@@UAE_NIPAPAX@Z": "a04f08a0"
+  },
+  "locals": {
+   "__ehhandler$??_GcTSArchiver@@UAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSAttractionManager.cpp": {
   "category": "game",
   "functions": {
