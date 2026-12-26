@@ -8233,6 +8233,20 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cEMObjectQualityEffect.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??_GcEMObjectQualityEffect@@UAEPAXI@Z": "a023f4b3",
+   "?Init@cEMObjectQualityEffect@@UAE_NXZ": "a0240418",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
+  },
+  "locals": {
+   "__ehhandler$?Init@cEMObjectQualityEffect@@UAE_NXZ": "a0d1ce65"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cEdithLanguage.cpp": {
   "category": "game",
   "functions": {
