@@ -14410,7 +14410,13 @@
    "?SetUnknown68@cTSRoute@@QAEXF@Z": "a04e7d30",
    "?SetWalkingStyle@cTSRoute@@UAEXF@Z": "a04e7e60",
    "?SortGoals@cTSRoute@@UAEXXZ": "a04e8100",
-   "?TotalPathLength@cTSRoute@@UAEMXZ": "a04e82a0"
+   "?TotalPathLength@cTSRoute@@UAEMXZ": "a04e82a0",
+   "?Unknown107@cTSRoute@@UAEXF@Z": "a04e7d20",
+   "?Unknown111@cTSRoute@@UAEX_N@Z": "a04e7f20",
+   "?Unknown112@cTSRoute@@UAE_NXZ": "a04e5010",
+   "?Unknown113@cTSRoute@@UAEX_N@Z": "a04e7ec0",
+   "?Unknown114@cTSRoute@@UAE_NXZ": "a04e42f0",
+   "?Unknown116@cTSRoute@@UAEFXZ": "a04e42e0"
   },
   "locals": {},
   "profile": "cpp"
