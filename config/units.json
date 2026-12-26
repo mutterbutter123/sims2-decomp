@@ -8142,6 +8142,16 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cRZWinProc4.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZWinProc4@@UAEPAXI@Z": "a0b6d940",
+   "?QueryInterface@cRZWinProc4@@UAE_NIPAPAX@Z": "a0b6e020",
+   "?Release@cRZWinProc4@@UAEIXZ": "a0b6e050"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cWaveXA.cpp": {
   "category": "game",
   "functions": {
