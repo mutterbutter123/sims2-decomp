@@ -16831,6 +16831,20 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcGrabLeftoverDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcGrabLeftoverDialog@@UAE@XZ": "a0700bed",
+   "??_GcTSWinProcGrabLeftoverDialog@@UAEPAXI@Z": "a0700c45",
+   "?QueryInterface@cTSWinProcGrabLeftoverDialog@@UAE_NIPAPAX@Z": "a0700e1a",
+   "?UpdateButtons@cTSWinProcGrabLeftoverDialog@@UAEXXZ": "a0700d7f"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcGrabLeftoverDialog@@UAE@XZ": "a0d18e90",
+   "__ehhandler$?UpdateButtons@cTSWinProcGrabLeftoverDialog@@UAEXXZ": "a0d5e284"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcGradientFillBar.cpp": {
   "category": "game",
   "functions": {
