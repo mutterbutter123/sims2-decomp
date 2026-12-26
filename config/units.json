@@ -10727,6 +10727,15 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSDecalEffect.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetIsVisible@cTSDecalEffect@@UAEX_N@Z": "a0bfcd70",
+   "?Stop@cTSDecalEffect@@UAEXH@Z": "a0bfd3f0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSEffectsCollection.cpp": {
   "category": "game",
   "functions": {
