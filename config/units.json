@@ -22257,6 +22257,21 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSceneGraph.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcSceneGraph@@UAEPAXI@Z": "a05bd95a",
+   "?DoMessage@cTSWinProcSceneGraph@@UAE_NPAVcIGZMessage2@@@Z": "a05bde34",
+   "?QueryInterface@cTSWinProcSceneGraph@@UAE_NIPAPAX@Z": "a05bdf75",
+   "?onAttach@cTSWinProcSceneGraph@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a05bdfd7",
+   "?onDetach@cTSWinProcSceneGraph@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a05be0f2",
+   "?onUserAreaChanged@cTSWinProcSceneGraph@@UAE_NPAVcIGZWin@@ABUcRZRect@@@Z": "a05be178"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSWinProcSceneGraph@@UAE_NPAVcIGZMessage2@@@Z": "a0d2077d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSeasonProgress.cpp": {
   "category": "game",
   "functions": {
