@@ -17525,6 +17525,22 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TSUI/cTSTutorialEpisodeInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSTutorialEpisodeInfo@@UAEPAXI@Z": "a07dac19",
+   "?GetAutoMoveInFamily@cTSTutorialEpisodeInfo@@UAE_NXZ": "a03bd900",
+   "?QueryInterface@cTSTutorialEpisodeInfo@@UAE_NIPAPAX@Z": "a07dac3b",
+   "?SetAutoMoveInFamily@cTSTutorialEpisodeInfo@@UAEX_N@Z": "a03bdbe0",
+   "?SetString04@cTSTutorialEpisodeInfo@@UAEXABVcIGZString@@@Z": "a07daca3",
+   "?SetString05@cTSTutorialEpisodeInfo@@UAEXABVcIGZString@@@Z": "a07dac80",
+   "?SetString06@cTSTutorialEpisodeInfo@@UAEXABVcIGZString@@@Z": "a07dac90",
+   "?SetString07@cTSTutorialEpisodeInfo@@UAEXABVcIGZString@@@Z": "a07dac88",
+   "?SetThumbnail@cTSTutorialEpisodeInfo@@UAEXPAVcIGZUnknown@@@Z": "a07dac98"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUIActionQueue.cpp": {
   "category": "game",
   "functions": {
