@@ -6890,6 +6890,21 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZThreadSignal.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZThreadSignal@@UAEPAXI@Z": "a09ccb38",
+   "?Broadcast@cRZThreadSignal@@UAEHXZ": "a09ccb57",
+   "?GetEventHandle@cRZThreadSignal@@UAEHPAX@Z": "a09ccb69",
+   "?IsValid@cRZThreadSignal@@UAEHXZ": "a09ccb7a",
+   "?Release@cRZThreadSignal@@UAEIXZ": "a09ccb85",
+   "?Signal@cRZThreadSignal@@UAEHXZ": "a09ccb93",
+   "?TimedWait@cRZThreadSignal@@UAEHK@Z": "a09ccbb9",
+   "?Unsignal@cRZThreadSignal@@UAEHXZ": "a09ccbfb"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZThread_b.cpp": {
   "category": "game",
   "functions": {
