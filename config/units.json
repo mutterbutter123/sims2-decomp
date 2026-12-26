@@ -25788,6 +25788,16 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinSceneGraph.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cTSWinSceneGraph@@UAEIXZ": "a05b84e8",
+   "?QueryInterface@cTSWinSceneGraph@@UAE_NIPAPAX@Z": "a05bbc7a",
+   "?Release@cTSWinSceneGraph@@UAEIXZ": "a05bbe91"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinSceneGraphPIP.cpp": {
   "category": "game",
   "functions": {
