@@ -5522,6 +5522,7 @@
  "?QueryInterface@cGZWin@@UAE_NIPAPAX@Z": "a09325d8",
  "?QueryInterface@cGZWinBMP@@UAE_NIPAPAX@Z": "a0937837",
  "?QueryInterface@cGZWinBtn@@UAE_NIPAPAX@Z": "a093603e",
+ "?QueryInterface@cGZWinDlg@@UAE_NIPAPAX@Z": "a0970e4c",
  "?QueryInterface@cGZWinFileBrowser@@UAE_NIPAPAX@Z": "a0967419",
  "?QueryInterface@cGZWinFlatRect@@UAE_NIPAPAX@Z": "a093a7f2",
  "?QueryInterface@cGZWinGen@@UAE_NIPAPAX@Z": "a0938d02",

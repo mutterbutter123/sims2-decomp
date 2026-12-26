@@ -4473,6 +4473,20 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinMsgBox.cpp": {
+  "category": "game",
+  "functions": {
+   "?AsIGZWin@cGZWinMsgBox@@UAEPAVcIGZWin@@XZ": "a095296f",
+   "?CreateDlg@cGZWinMsgBox@@UAE_NABVcIGZString@@I@Z": "a09529b5",
+   "?CreateMessageDlg@cGZWinMsgBox@@UAE_NABVcIGZString@@0I@Z": "a0952976",
+   "?DestroyDlg@cGZWinMsgBox@@UAE_NXZ": "a09529e5",
+   "?DoModalDlg@cGZWinMsgBox@@UAEXJJJ@Z": "a09533ed",
+   "?QueryInterface@cGZWinMsgBox@@UAE_NIPAPAX@Z": "a09533a9",
+   "?Shutdown@cGZWinMsgBox@@UAE_NXZ": "a0953411"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinOptGrp.cpp": {
   "category": "game",
   "functions": {
