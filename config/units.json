@@ -7216,6 +7216,17 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZHash.cpp": {
+  "category": "game",
+  "functions": {
+   "?HashName@@YAIPBD_N@Z": "a09cbbdd"
+  },
+  "locals": {
+   "?sCrc24Table@@3PAIA": "a10f51d0",
+   "?sHashInit@@3_NA": "a10f59d0"
+  },
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZIFStream.cpp": {
   "category": "game",
   "functions": {
@@ -8580,6 +8591,7 @@
    "??0cResourceManagerPtr@@QAE@XZ": "a020db69",
    "??0cSimulatorModeRef@@QAE@XZ": "a020dcb6",
    "??0cWinMgrRef@@QAE@XZ": "a020dbd8",
+   "?GetApplication@@YAPAVcITSApplication@@XZ": "a0211da3",
    "?GetCurrentLot@@YAPAVcITSLot@@XZ": "a020e0b2",
    "?GetDialogSource@@YAPAVcITSDialogSource@@XZ": "a020e031",
    "?GetGameMode@@YAPAVcTSGameMode@@XZ": "a020df9a",
@@ -10144,9 +10156,11 @@
  "src/TS/cSceneHandle_b.cpp": {
   "category": "game",
   "functions": {
+   "?GetMaterialSystem@@YAPAVcITSMaterialSystem@@XZ": "a0ae8900",
    "?GetTextureManager@@YAPAVcTextureManager@nGZSceneGraph@@XZ": "a0ae8750"
   },
   "locals": {
+   "__ehhandler$?GetMaterialSystem@@YAPAVcITSMaterialSystem@@XZ": "a0d1bd7d",
    "__ehhandler$?GetTextureManager@@YAPAVcTextureManager@nGZSceneGraph@@XZ": "a0d1bd7d"
   },
   "profile": "cpp"
