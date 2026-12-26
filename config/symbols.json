@@ -4663,6 +4663,7 @@
  "?CanPlaceCurvedPool@cTSUserToolCurvedPool@@QAE_NXZ": "a06a9008",
  "?CanPlaceLot@cTSUserToolPlaceLotFromInventory@@QAE_NHPAVcITSInventoryLot@@UcRZPoint@@J_N@Z": "a07ac904",
  "?CanRename@cTSUIPanelOptionsNeighborhoodName@@QAE_NXZ": "a062e52d",
+ "?CanStartCell@cFreshPlayer@@QAE_NPAVcFreshCellPlayer@@@Z": "a0b0fdc3",
  "?CanUnloadLibrary@cGZCOM@@QAE_NAAVcGZCOMLibrary@@@Z": "a01452ff",
  "?CanUseCached@cTSUIThumbnailService@@QAE_NPAVcThumbnailObject@@@Z": "a072c984",
  "?Cancel@cTSUserToolObject@@UAEXXZ": "a067b193",
