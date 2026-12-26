@@ -8327,6 +8327,17 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cEdithObjectFunction.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cEdithObjectFunction@@UAE_NIPAPAX@Z": "a0437dc0",
+   "?Read@cEdithObjectFunction@@UAE_NAAVcIGZIStream@@@Z": "a0437e60",
+   "?Release@cEdithObjectFunction@@UAEIXZ": "a0436280",
+   "?Write@cEdithObjectFunction@@UAE_NAAVcIGZOStream@@@Z": "a0437fd0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cEdithObjectIterator.cpp": {
   "category": "game",
   "functions": {
