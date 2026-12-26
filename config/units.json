@@ -12032,6 +12032,19 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSLotCatalogEntry.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSLotCatalogEntry@@UAEPAXI@Z": "a04c1190",
+   "?GetUnknown14@cTSLotCatalogEntry@@UAEPAXXZ": "a04c3d20",
+   "?QueryInterface@cTSLotCatalogEntry@@UAE_NIPAPAX@Z": "a04c66f0",
+   "?SetProductID@cTSLotCatalogEntry@@UAEXG@Z": "a0229fb0"
+  },
+  "locals": {
+   "__ehhandler$??_GcTSLotCatalogEntry@@UAEPAXI@Z": "a0d2b4f0"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSLotInfo.cpp": {
   "category": "game",
   "functions": {
