@@ -6662,6 +6662,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZCallbackSystemService.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cRZCallbackSystemService@@UAE_NIPAPAX@Z": "a0c68335"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZCallbackThread.cpp": {
   "category": "game",
   "functions": {
