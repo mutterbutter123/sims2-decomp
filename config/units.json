@@ -20847,6 +20847,29 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcGrid.cpp": {
+  "category": "game",
+  "copies": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@HPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@HPAX@std@@@1@PAU?$_Tree_node@HPAX@1@@Z": "a01c026b",
+   "?clear@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAEXXZ": "a022ea82"
+  },
+  "functions": {
+   "??$_Destroy_range@V?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@std@@@std@@YAXPAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@0@QAU10@AAV?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@0@@Z": "a063de7a",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@HPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@HPAX@std@@@1@PAU?$_Tree_node@HPAX@1@@Z": "a01c026b",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBI_N@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBI_N@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBI_N@std@@PAX@std@@@1@PAU01@@Z": "a0218351",
+   "??1?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@QAE@XZ": "a06069a8",
+   "?clear@?$_Hash@V?$_Umap_traits@I_NV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBI_N@std@@@2@$0A@@std@@@std@@QAEXXZ": "a0225a46",
+   "?clear@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAEXXZ": "a022ea82",
+   "?clear@?$list@U?$pair@$$CBI_N@std@@V?$allocator@U?$pair@$$CBI_N@std@@@2@@std@@QAEXXZ": "a0225a90",
+   "?clear@?$vector@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@V?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@2@@std@@QAEXXZ": "a06cf329",
+   "?onCommand@cTSWinProcGrid@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0748b8a",
+   "?onDetach@cTSWinProcGrid@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0748c31"
+  },
+  "locals": {
+   "__ehhandler$??1?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@QAE@XZ": "a0d18b50"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcGridThumbnail.cpp": {
   "category": "game",
   "functions": {
