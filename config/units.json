@@ -10640,6 +10640,18 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSCommonSystem.cpp": {
+  "category": "game",
+  "functions": {
+   "?DoMessage@cTSCommonSystem@@UAE_NPAVcIGZMessage2@@@Z": "a0cb9d00",
+   "?QueryInterface@cTSCommonSystem@@UAE_NIPAPAX@Z": "a0cbaed0",
+   "?Shutdown@cTSCommonSystem@@UAE_NXZ": "a0cbb560"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSCommonSystem@@UAE_NPAVcIGZMessage2@@@Z": "a0d89c9d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSConfigurationManager.cpp": {
   "category": "game",
   "functions": {
