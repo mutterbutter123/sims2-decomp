@@ -2919,6 +2919,15 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZSndEventStd.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cGZSndEventStd@@UAE_NIPAPAX@Z": "a0b2889d",
+   "?SetValue@cGZSndEventStd@@UAEXI@Z": "a0b288dc"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZSndInstanceCache.cpp": {
   "category": "game",
   "functions": {
