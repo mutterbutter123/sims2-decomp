@@ -14016,6 +14016,19 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSResourceFactoryStringSet.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSResourceFactoryStringSet@@UAEPAXI@Z": "a01eb200",
+   "?CreateInstance@cTSResourceFactoryStringSet@@UAE_NAAVcIGZPersistDBRecord@@IPAPAXIPAVcIGZUnknown@@@Z": "a01eb710",
+   "?CreateInstance@cTSResourceFactoryStringSet@@UAE_NIIPAPAXIPAVcIGZUnknown@@@Z": "a01eb7c0"
+  },
+  "locals": {
+   "__ehhandler$?CreateInstance@cTSResourceFactoryStringSet@@UAE_NAAVcIGZPersistDBRecord@@IPAPAXIPAVcIGZUnknown@@@Z": "a0d1d9ec",
+   "__ehhandler$?CreateInstance@cTSResourceFactoryStringSet@@UAE_NIIPAPAXIPAVcIGZUnknown@@@Z": "a0d1da1c"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSResourceFactoryTreeTable.cpp": {
   "category": "game",
   "functions": {
