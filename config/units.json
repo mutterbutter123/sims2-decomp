@@ -18284,6 +18284,15 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cWorldCheats.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cHighestAllowedLevelCheat@@UAEXPAVcICommandArguments@@@Z": "a0d14ed0",
+   "?GetName@cHighestAllowedLevelCheat@@UAEPBDXZ": "a0d15060"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSSG/TerrainPaintStrategy.cpp": {
   "category": "game",
   "functions": {
