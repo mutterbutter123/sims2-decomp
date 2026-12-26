@@ -148,9 +148,38 @@ For match PRs, maintainers and contributors must both complete the template and 
 claims. Each reserved new address must belong to the author and be linked. Separately generated
 progress and tooling changes without new matches need no function reservations.
 
-The owner's AI agents also match large rounds in `claude/round-*` branches of this repository.
-Those need no reservations, but CI rejects a round that includes a function anyone has reserved.
-Every other check, the checklist and the size limits apply to rounds too.
+### Maintainer rounds
+
+Only the repository owner on a branch in this repository can submit a round.
+Use `maintainer/round-N` for any provider. The `claude/round-`, `codex/round-`
+and `deepseek/round-` prefixes also work. A fork or another author always needs
+claims. Rounds skip individual reservations and must leave every active reservation
+alone, including the owner's. The checklist, size limits, source review, regression
+guard and full rebuild still apply. Ordinary contributors keep the 20-claim limit.
+
+1. The coordinator reads the latest guides, checks setup and baseline, then creates a fresh
+   round branch from upstream main. On the trusted maintainer machine run
+   `python tools/rounds.py plan "Claude Sonnet" "GPT-6.2 Sol" --count 45`.
+   Choose one to four available workers. The third provider name is `DeepSeek V4.1 Flash`.
+   The local reviewer supplies usage readings through its installed `round_meter.py` adapter.
+   Unknown usage or 15% or less remaining in any window stops allocation. Replan with
+   available providers. Run `python tools/rounds.py gate "GPT-6.2 Sol"` with the actual
+   provider before each dispatch, continuation or retry. A failed gate means stop.
+2. Assign each list once in separate worktrees at the printed base. Keep one coordinator
+   per round. Workers read the guides, match only their assigned addresses, follow the
+   attempt limit and report local commit IDs and skipped items. They never claim, push,
+   open PRs or poll CI. The coordinator integrates the commits, resolves registration
+   conflicts and merges current main. Aim for 30 to 60 verified functions where practical.
+   Split early to respect file, line and diff limits. Smaller coherent rounds are fine.
+3. Prepare the completed template outside the checkout with the providers disclosed,
+   no claim links and only authorized attestations. Run
+   `python tools/rounds.py submit --title "Match related helpers" --body ../round.md --publish`.
+   Omit `--publish` for local verification only. Publishing checks the branch, reservations,
+   scope, source rules and rebuild, creates a new remote branch only if absent, verifies
+   its head, opens the PR and monitors it every two minutes. The reviewer checks
+   reservations again before merge. Resume monitoring with `python tools/rounds.py watch NUMBER`.
+   On a hold or failure inspect the named revision, refresh instructions and preserve work.
+   Never repeat publication blindly after an interrupted push.
 
 Any PR adding at least 3,000 lines, changing more than 30 files or reaching 120,000 diff bytes
 must be split or approved by a different human collaborator, member or owner on the current
