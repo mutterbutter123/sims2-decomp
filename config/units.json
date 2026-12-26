@@ -23385,6 +23385,19 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSewClothThumb.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcSewClothingThumbnail@@UAE@XZ": "a070fda7",
+   "??_GcTSWinProcSewClothingThumbnail@@UAEPAXI@Z": "a070fe62",
+   "?QueryInterface@cTSWinProcSewClothingThumbnail@@UAE_NIPAPAX@Z": "a0710be4",
+   "?QueryInterface@cTSWinProcSewClothingThumbnail@@W7AE_NIPAPAX@Z": "a0710c21"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcSewClothingThumbnail@@UAE@XZ": "a0d18b00"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSewClothingDialog.cpp": {
   "category": "game",
   "functions": {
