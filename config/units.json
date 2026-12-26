@@ -9298,6 +9298,31 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cPropFunctions.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcBoolPropFunction@@UAEPAXI@Z": "a0b3b4b0",
+   "?Evaluate@cBoolPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0b3acf0",
+   "?Evaluate@cFloatPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0b3ae90",
+   "?Evaluate@cIntPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0b3b030",
+   "?Evaluate@cPropExistsFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0b3b1e0",
+   "?Evaluate@cSintPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0b3b2f0",
+   "?GetHelp@cBoolPropFunction@@UAEPBDH@Z": "a0b3b4e0",
+   "?GetHelp@cPropExistsFunction@@UAEPBDH@Z": "a0b3b520",
+   "?GetName@cPropExistsFunction@@UAEPBDXZ": "a0b3bb90",
+   "?_Deallocate_for_capacity@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@CAXAAV?$cRZAllocator@D@@QADI@Z": "a0152b80",
+   "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@QBEPBDXZ": "a01e8b70"
+  },
+  "locals": {
+   "__ehhandler$?Evaluate@cBoolPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0d79d65",
+   "__ehhandler$?Evaluate@cFloatPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0d79d65",
+   "__ehhandler$?Evaluate@cIntPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0d79d65",
+   "__ehhandler$?Evaluate@cPropExistsFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0d79d8d",
+   "__ehhandler$?Evaluate@cSintPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0d79d65",
+   "__ehhandler$?_Deallocate_for_capacity@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@CAXAAV?$cRZAllocator@D@@QADI@Z": "a0d18a50"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cRSCExpressionFunctions.cpp": {
   "category": "game",
   "functions": {
