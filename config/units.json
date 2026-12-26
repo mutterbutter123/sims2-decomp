@@ -6804,6 +6804,7 @@
   "functions": {
    "?CanUnloadNow@cRZCOMDllDirector@@UAE_NXZ": "a01ae11d",
    "?EnumClassObjects@cRZCOMDllDirector@@UAEXP6A_NIIPAX@Z0@Z": "a01ae148",
+   "?GetCOM@@YAPAVcIGZCOM@@XZ": "a01ae18d",
    "?GetClassObject@cRZCOMDllDirector@@UAE_NIIPAPAX@Z": "a01ae199",
    "?InitializeCOM@cRZCOMDllDirector@@UAE_NPAVcIGZCOM@@ABVcIGZString@@@Z": "a01ae24d",
    "?QueryInterface@cRZCOMDllDirector@@UAE_NIPAPAX@Z": "a01ae298"
