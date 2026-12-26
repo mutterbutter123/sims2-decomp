@@ -6033,6 +6033,7 @@
  "?GetMask@cTSUITabGroup@@QBEIXZ": "a0145770",
  "?GetMasterVolume@cGZSndEaRenderer@@QAEXPAM@Z": "a0b130f4",
  "?GetMaterialBinding@cTSUIThumbnailFactorySceneBased@@QAEPBDPAVcIGZUnknown@@PBD@Z": "a07cbf7f",
+ "?GetMaterialNameManager@@YAPAVcITSMaterialNameManager@@XZ": "a0aeb820",
  "?GetMaterialSystem@@YAPAVcITSMaterialSystem@@XZ": "a0ae8900",
  "?GetMaxX@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@QAEJAAJ@Z": "a0945555",
  "?GetMaxY@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@QAEJAAJ@Z": "a09455b8",
