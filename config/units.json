@@ -8741,6 +8741,30 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioStitcherManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cTSAudioSoundStitcherManager@@UAEIXZ": "a0233070",
+   "?DoEvent@cTSAudioSoundStitcherManager@@UAE_NPAVcIGZSndEventStd@@@Z": "a0233111",
+   "?DoMessage@cTSAudioSoundStitcherManager@@UAE_NPAVcIGZMessage2@@@Z": "a02331be",
+   "?Release@cTSAudioSoundStitcherManager@@UAEIXZ": "a0233700",
+   "?Shutdown@cTSAudioSoundStitcherManager@@UAE_NXZ": "a0233728",
+   "?Update@cTSAudioSoundStitcherManager@@UAEXJ@Z": "a0233820"
+  },
+  "locals": {
+   "__ehhandler$?DoEvent@cTSAudioSoundStitcherManager@@UAE_NPAVcIGZSndEventStd@@@Z": "a0d2101d",
+   "__ehhandler$?DoMessage@cTSAudioSoundStitcherManager@@UAE_NPAVcIGZMessage2@@@Z": "a0d22028"
+  },
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSAudioStitcherManager_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSAudioSoundStitcherManager@@UAE_NIPAPAX@Z": "a0233698"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/TS/cTSBadge.cpp": {
   "category": "game",
   "functions": {
