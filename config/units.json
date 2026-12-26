@@ -12016,6 +12016,18 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSNHoodOccupant.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetBoundingRect@cTSNHoodOccupant@@UAEXAAUcVector2@@0@Z": "a05597a0",
+   "?GetTileBoundingRect@cTSNHoodOccupant@@UAEXAAUcRZRect@@@Z": "a0559ac0",
+   "?IntersectsBoundingRect@cTSNHoodOccupant@@UAE_NABUcVector2@@0@Z": "a0559c90",
+   "?QueryInterface@cTSNHoodOccupant@@UAE_NIPAPAX@Z": "a0559dd0",
+   "?Release@cTSNHoodOccupant@@UAEIXZ": "a055a530"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSNHoodOccupantManager.cpp": {
   "category": "game",
   "functions": {
