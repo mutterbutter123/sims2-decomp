@@ -5087,6 +5087,39 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinToolTipMgr.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZWinToolTipMgr@@UAEPAXI@Z": "a0960c1a",
+   "?DoMessage@cGZWinToolTipMgr@@UAE_NAAUcGZMessage@@@Z": "a0960dd3",
+   "?Init@cGZWinToolTipMgr@@UAE_NPAVcIGZFont@@DD@Z": "a0960ed4",
+   "?Release@cGZWinToolTipMgr@@UAEIXZ": "a0961073",
+   "?Shutdown@cGZWinToolTipMgr@@UAE_NXZ": "a096112a",
+   "?get_tip_win@cGZWinToolTipMgr@@QAEPAVcIGZWinToolTip@@XZ": "a0961306",
+   "?hide_tip@cGZWinToolTipMgr@@QAE_NI@Z": "a096136c",
+   "?on_timer_ticked@cGZWinToolTipMgr@@QAE_NABUcGZMessage@@@Z": "a09613a8",
+   "?on_tip_enter@cGZWinToolTipMgr@@QAE_NABUcGZMessage@@@Z": "a096143e",
+   "?on_tip_leave@cGZWinToolTipMgr@@QAE_NABUcGZMessage@@@Z": "a096141e",
+   "?on_tip_start@cGZWinToolTipMgr@@QAE_NABUcGZMessage@@@Z": "a096145e",
+   "?on_tip_update@cGZWinToolTipMgr@@QAE_NABUcGZMessage@@@Z": "a096151d",
+   "?post_msg_to_tipwin@cGZWinToolTipMgr@@QAE_NIII@Z": "a0961556",
+   "?show_tip@cGZWinToolTipMgr@@QAE_NI@Z": "a0961598",
+   "?static_tip_timer_callback@cGZWinToolTipMgr@@SAXPAX@Z": "a09615ba"
+  },
+  "locals": {
+   "?sTimerMessage@@3UcGZMessage@@A": "a1062248"
+  },
+  "profile": "cpp_size_noeh"
+ },
+ "src/GZ/cGZWinToolTipMgr_b.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cGZWinToolTipMgr@@UAE@XZ": "a0960bea",
+   "?on_tip_stop@cGZWinToolTipMgr@@QAE_NABUcGZMessage@@@Z": "a096150e"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinTreeView.cpp": {
   "category": "game",
   "functions": {
