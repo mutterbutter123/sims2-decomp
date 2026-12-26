@@ -11606,6 +11606,16 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSDeletingDtorsSize.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSRampGenerator@@UAEPAXI@Z": "a07d86f6",
+   "??_GcTSSceneCostIndicator@@UAEPAXI@Z": "a05b8488",
+   "??_GcTSSceneDimensionsIndicator@@UAEPAXI@Z": "a05b84a7"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSEdithWinEventListener.cpp": {
   "category": "game",
   "functions": {
