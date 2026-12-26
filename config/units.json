@@ -7915,6 +7915,7 @@
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
    "??0cTSMusicCategory@@QAE@ABU0@@Z": "a02141ea",
    "??1cTSMusicCategory@@QAE@XZ": "a02144b9",
+   "?DoMessage@cTSAudioMusicManager@@UAE_NPAVcIGZMessage2@@@Z": "a0214b85",
    "?GetMusicCategories@cTSAudioMusicManager@@UAEPAV?$list@IV?$allocator@I@std@@@std@@XZ": "a0214d6e",
    "?GetMusicCategoryId@cTSAudioMusicManager@@UAE_KABVcIGZString@@@Z": "a0214d75",
    "?IsMusicSource@cTSAudioMusicManager@@UAE_NIII@Z": "a0214cd1",
@@ -7941,6 +7942,7 @@
   },
   "locals": {
    "__ehhandler$??0cTSMusicCategory@@QAE@ABU0@@Z": "a0d1fd40",
+   "__ehhandler$?DoMessage@cTSAudioMusicManager@@UAE_NPAVcIGZMessage2@@@Z": "a0d1fde2",
    "__ehhandler$?GetMusicCategoryId@cTSAudioMusicManager@@UAE_KABVcIGZString@@@Z": "a0d1fe50",
    "__ehhandler$?IsMusicSource@cTSAudioMusicManager@@UAE_NIII@Z": "a0d1fe37",
    "__ehhandler$?QueueMusicStart@cTSAudioMusicManager@@UAEXIPBD@Z": "a0d1ff12",
