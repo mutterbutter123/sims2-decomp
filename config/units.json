@@ -9548,6 +9548,20 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSLightEffect.cpp": {
+  "category": "game",
+  "functions": {
+   "?Init@cTSLightEffect@@UAEXPAVcITSEffectsManager@@@Z": "a0c0a080",
+   "?SetFloatParams@cTSLightEffect@@UAE_NHPBMH@Z": "a0c0a0e0",
+   "?SetIsVisible@cTSLightEffect@@UAEX_N@Z": "a0c0a100",
+   "?Shutdown@cTSLightEffect@@UAEXXZ": "a0c0a120",
+   "?Start@cTSLightEffect@@UAEXH@Z": "a0c06bb0",
+   "?Stop@cTSLightEffect@@UAEXH@Z": "a0c06bc0",
+   "?Update@cTSLightEffect@@UAEXMAAUcTSEffectStats@@@Z": "a0c05ad0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSLotCatalog.cpp": {
   "category": "game",
   "functions": {
