@@ -3802,6 +3802,15 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "?GZEndDialog@cGZWinDlg@@UAEXI@Z": "a0970ddd",
+   "?QueryInterface@cGZWinDlg@@UAE_NIPAPAX@Z": "a0970e4c"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinDragAndDropManager.cpp": {
   "category": "game",
   "functions": {
