@@ -18647,6 +18647,30 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcBusinessRewards.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@QAVcIGZWin@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@QAVcIGZWin@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@QAVcIGZWin@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@@1@PAU01@@Z": "a0218376",
+   "??$_Freenode@V?$allocator@U?$_List_node@U?$pair@QAVcIGZWin@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@QAVcIGZWin@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@QAVcIGZWin@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@@1@PAU01@@Z": "a02183c4",
+   "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QAVcIGZWin@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QAVcIGZWin@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@@std@@@0@0ABV10@@Z": "a0141b97",
+   "??_G?$pair@QAVcIGZWin@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@QAEPAXI@Z": "a021455d",
+   "??_GcTSWinProcBusinessRewards@@UAEPAXI@Z": "a077c946",
+   "?DoMessage@cTSWinProcBusinessRewards@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a077d537",
+   "?Initialize@cTSWinProcBusinessRewards@@UAE_NJ@Z": "a077d808",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?clear@?$_Hash@V?$_Umap_traits@PAVcIGZWin@@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$_Uhash_compare@PAVcIGZWin@@U?$hash@PAVcIGZWin@@@std@@U?$equal_to@PAVcIGZWin@@@3@@std@@V?$allocator@U?$pair@QAVcIGZWin@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@4@$0A@@std@@@std@@QAEXXZ": "a077e095",
+   "?clear@?$list@U?$pair@QAVcIGZWin@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@V?$allocator@U?$pair@QAVcIGZWin@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@2@@std@@QAEXXZ": "a05eb033",
+   "?onDetach@cTSWinProcBusinessRewards@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a077e1ad"
+  },
+  "locals": {
+   "__ehhandler$??_G?$pair@QAVcIGZWin@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?DoMessage@cTSWinProcBusinessRewards@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d5ef7c",
+   "__ehhandler$?Initialize@cTSWinProcBusinessRewards@@UAE_NJ@Z": "a0d2077d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcBuyContainedPetDlg.cpp": {
   "category": "game",
   "functions": {
