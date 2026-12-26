@@ -17318,6 +17318,17 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TSUI/cTSKissingCodeThumbnail.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSKissingPointsCodeThumbnail@@UAEPAXI@Z": "a07d9937",
+   "?QueryInterface@cTSKissingPointsCodeThumbnail@@UAE_NIPAPAX@Z": "a07d9a39",
+   "?onAttach@cTSKissingPointsCodeThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d9d8b",
+   "?onCommand@cTSKissingPointsCodeThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d9e50"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSKissingPointsCodesDialog.cpp": {
   "category": "game",
   "functions": {
