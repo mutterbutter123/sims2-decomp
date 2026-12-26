@@ -8999,6 +8999,18 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cMaterialDefinitionCommand.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cMaterialDefinitionCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad45d0",
+   "?GetName@cMaterialDefinitionCommand@@UAEPBDXZ": "a0ad9720",
+   "?Init@cMaterialDefinitionCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adb160"
+  },
+  "locals": {
+   "__ehhandler$?Init@cMaterialDefinitionCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d77613"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cNeighborhoodThumbnailFilter.cpp": {
   "category": "game",
   "functions": {
