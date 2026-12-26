@@ -3779,6 +3779,15 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinCustom.cpp": {
+  "category": "game",
+  "functions": {
+   "?DoMessage@cGZWinCustom@@UAE_NAAUcGZMessage@@@Z": "a086e3ec",
+   "?QueryInterface@cGZWinCustom@@UAE_NIPAPAX@Z": "a086e4c0"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinDebugDisplay.cpp": {
   "category": "game",
   "functions": {
