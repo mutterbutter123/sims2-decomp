@@ -10688,6 +10688,16 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSConfigTargets.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSConfigTargets@@UAEPAXI@Z": "a0cd5980",
+   "?QueryInterface@cTSConfigTargets@@UAE_NIPAPAX@Z": "a0cd6b90",
+   "?Shutdown@cTSConfigTargets@@UAE_NXZ": "a0cd7430"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSConfigurationManager.cpp": {
   "category": "game",
   "functions": {
