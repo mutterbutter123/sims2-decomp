@@ -7955,6 +7955,15 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cCTGFramework.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcCTGFramework@@UAEPAXI@Z": "a0c2cec9",
+   "?Run@cCTGFramework@@UAEXXZ": "a0c2d9c5"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cEdithLanguage.cpp": {
   "category": "game",
   "functions": {
