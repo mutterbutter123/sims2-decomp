@@ -340,6 +340,16 @@
   },
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZBufferFontRenderer.cpp": {
+  "category": "game",
+  "functions": {
+   "?DrawBegin@cGZBufferFontRenderer@@UAE_NPAVcIGZFont@@PAXW4eRenderingMode@cIGZFontRenderer@@@Z": "a090bba9",
+   "?DrawChars@cGZBufferFontRenderer@@UAE_NPAVcIGZFont@@PAXPAUsGlyphInfo@@KW4eRenderingMode@cIGZFontRenderer@@PBKPBUcRZRect@@@Z": "a090c0af",
+   "?DrawEnd@cGZBufferFontRenderer@@UAE_NPAVcIGZFont@@PAXW4eRenderingMode@cIGZFontRenderer@@@Z": "a090c118"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZBufferResource.cpp": {
   "category": "game",
   "functions": {

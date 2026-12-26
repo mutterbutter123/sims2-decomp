@@ -4751,6 +4751,7 @@
  "?DoWinProcMessage@cTSWinProcPopup@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0748f64",
  "?DoWinProcMessage@cTSWinProcUCPSubPanel@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a05d774c",
  "?Done@cTSUserToolTerrainBrush@@QAEXXZ": "a079c53b",
+ "?DrawChar@cGZBufferFontRenderer@@QAEXPAVcIGZFont@@PAXPBUcRZRect@@KPBE2KW4eRenderingMode@cIGZFontRenderer@@PBK2@Z": "a090bbba",
  "?DrawContainer@cHTMLContainerElement@@QAEXAAVcHTMLDrawContext@@@Z": "a098a559",
  "?DrawNoTransformInternal@cGZDrawContext@@QAEXW4eDrawingOp@cIGZDrawContext@@PBMJ@Z": "a08bc040",
  "?DrawRects@cGZDrawContextRenderToHardware@@QAEHPBMJ@Z": "a08b9e10",
