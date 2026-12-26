@@ -13114,6 +13114,7 @@
    "??_GcTSNHoodPropOccupant@@UAEPAXI@Z": "a0558c20",
    "?GetBoundingRect@cTSNHoodPropOccupant@@UAEXAAUcVector2@@0@Z": "a0558da0",
    "?IsAllowedInLot@cTSNHoodPropOccupant@@UAE_NXZ": "a0559cd0",
+   "?QueryInterface@cTSNHoodPropOccupant@@UAE_NIPAPAX@Z": "a0559e00",
    "?Read@cTSNHoodPropOccupant@@UAE_NAAVcIGZIStream@@E@Z": "a055a120",
    "?Write@cTSNHoodPropOccupant@@UAE_NAAVcIGZOStream@@@Z": "a055a8e0"
   },
