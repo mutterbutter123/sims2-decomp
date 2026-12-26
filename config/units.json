@@ -10610,6 +10610,20 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSMetaParticlesEffect.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetChainEffect@cTSMetaParticlesEffect@@UAEXPAVcITSComponentEffect@@@Z": "a0c02080",
+   "?SetIsVisible@cTSMetaParticlesEffect@@UAEX_N@Z": "a0c02600",
+   "?SetUnknownParam@cTSMetaParticlesEffect@@UAE_NHPAVcIGZUnknown@@@Z": "a0c02dd0",
+   "?Shutdown@cTSMetaParticlesEffect@@UAEXXZ": "a0c02ea0",
+   "?SwitchDescription@cTSMetaParticlesEffect@@UAEXPAVcITSComponentDescription@@@Z": "a0c038f0"
+  },
+  "locals": {
+   "__ehhandler$?SetUnknownParam@cTSMetaParticlesEffect@@UAE_NHPAVcIGZUnknown@@@Z": "a0d4bd6d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSMotiveCurveSet.cpp": {
   "category": "game",
   "functions": {
