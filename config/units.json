@@ -5872,6 +5872,29 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cHTMLLayout.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcHTMLAREA@@UAEPAXI@Z": "a097e5d4",
+   "??_GcHTMLElement@@UAEPAXI@Z": "a097e660",
+   "??_GcHTMLLink@@UAEPAXI@Z": "a0988df3",
+   "??_GcHTMLMETA@@UAEPAXI@Z": "a0988e15",
+   "??_GcHTMLTABLE@@UAEPAXI@Z": "a0988e37",
+   "??_GcHTMLTR@@UAEPAXI@Z": "a0988e7e",
+   "?BeginImageDownload@cHTMLTABLE@@UAEXPAVcHTMLImageSource@@@Z": "a0988f1e",
+   "?Draw@cHTMLBLINK@@UAEXAAVcHTMLDrawContext@@@Z": "a0989eb8",
+   "?Draw@cHTMLBlockQuote@@UAEXAAVcHTMLDrawContext@@@Z": "a0989ee3",
+   "?Layout@cHTMLBlockQuote@@UAEXAAVcHTMLDrawContext@@@Z": "a098a74b",
+   "?Layout@cHTMLDD@@UAEXAAVcHTMLDrawContext@@@Z": "a098a7ab",
+   "?Layout@cHTMLDIV@@UAEXAAVcHTMLDrawContext@@@Z": "a098a7f0",
+   "?Layout@cHTMLListItem@@UAEXAAVcHTMLDrawContext@@@Z": "a098a9f5",
+   "?Layout@cHTMLListItemHangingIndent@@UAEXAAVcHTMLDrawContext@@@Z": "a098aa30",
+   "?Layout@cHTMLP@@UAEXAAVcHTMLDrawContext@@@Z": "a098aa3f",
+   "?SetBitmap@cHTMLTABLE@@UAE_NPAVcIGZBuffer@@PBVcRZString@@PAX@Z": "a09894ea"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cHTMLTD.cpp": {
   "category": "game",
   "functions": {
