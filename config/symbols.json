@@ -8612,6 +8612,7 @@
  "_XML_ParserFree": "a00027d0",
  "_XML_SetBase": "a00028f0",
  "_XML_SetEncoding": "a0002790",
+ "__AtomicAdd": "a01bdbad",
  "__CIatan2": "a0831270",
  "__CIfmod": "a082fd60",
  "__CxxThrowException@8": "a0826425",
