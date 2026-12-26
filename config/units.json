@@ -17318,6 +17318,33 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TSUI/cTSCtrlCreator.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSCtrlCreator@@UAE@XZ": "a0678fee",
+   "??_GcTSCtrlCreator@@UAEPAXI@Z": "a0679034",
+   "?CreateAndSetup@cTSCtrlCreator@@UAE_NIIPAPAX@Z": "a0679053",
+   "?Debug_CtrlName@cTSCtrlCreator@@UAEPBDI@Z": "a067906f",
+   "?Debug_Name@cTSCtrlCreator@@UAEPBDXZ": "a03a5990",
+   "?GetCLSID@cTSCtrlCreator@@UAEIXZ": "a06790a9",
+   "?OnRegistered@cTSCtrlCreator@@UAE_NXZ": "a06790af",
+   "?OnRemoved@cTSCtrlCreator@@UAE_NXZ": "a06791be",
+   "?Release@cTSCtrlCreator@@UAEIXZ": "a067922c"
+  },
+  "locals": {
+   "__ehhandler$??1cTSCtrlCreator@@UAE@XZ": "a0d18e90",
+   "__ehhandler$?OnRegistered@cTSCtrlCreator@@UAE_NXZ": "a0d1bd7d"
+  },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSCtrlCreator_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSCtrlCreator@@UAE_NIPAPAX@Z": "a06791cb"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/TSUI/cTSKissingCodeThumbnail.cpp": {
   "category": "game",
   "functions": {
