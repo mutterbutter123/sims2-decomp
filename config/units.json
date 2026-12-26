@@ -5523,7 +5523,8 @@
    "?SetValue@cGZWinSpinner@@UAE_NJ@Z": "a095d46e",
    "?Shutdown@cGZWinSpinner@@UAE_NXZ": "a095d4c8",
    "?calc_image_area@cGZWinSpinner@@QAEXXZ": "a095d4f5",
-   "?requery_area@cGZWinSpinner@@QAEXXZ": "a095d869"
+   "?requery_area@cGZWinSpinner@@QAEXXZ": "a095d869",
+   "?set_spinner_flag@cGZWinSpinner@@QAE_NJ_N@Z": "a095d94f"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
