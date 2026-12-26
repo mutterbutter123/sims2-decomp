@@ -7724,6 +7724,26 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioAmbiencePartition.cpp": {
+  "category": "game",
+  "functions": {
+   "??$?0ABQAVcITSAudioAmbienceSceneNode@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@PAVcITSAudioAmbienceSceneNode@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@PAVcITSAudioAmbienceSceneNode@@PAX@std@@@1@ABQAVcITSAudioAmbienceSceneNode@@@Z": "a01ce350",
+   "??$_Emplace@ABQAVcITSAudioAmbienceSceneNode@@@?$list@PAVcITSAudioAmbienceSceneNode@@V?$allocator@PAVcITSAudioAmbienceSceneNode@@@std@@@std@@QAEPAU?$_List_node@PAVcITSAudioAmbienceSceneNode@@PAX@1@QAU21@ABQAVcITSAudioAmbienceSceneNode@@@Z": "a01ce392",
+   "??_GcTSAudioAmbienceScenePartition@@UAEPAXI@Z": "a0243e4d",
+   "?AddNode@cTSAudioAmbienceScenePartition@@UAEXPAVcITSAudioAmbienceSceneNode@@_N@Z": "a0243e6c",
+   "?Clear@cTSAudioAmbienceScenePartition@@UAEXXZ": "a0243f47",
+   "?HasNodeSubType@cTSAudioAmbienceScenePartition@@UAE_NI@Z": "a0243f9e",
+   "?HasNodeType@cTSAudioAmbienceScenePartition@@UAE_NI@Z": "a0243faf",
+   "?IsIncluded@cTSAudioAmbienceScenePartition@@UAE_NABUcVector3@@@Z": "a0243fc0",
+   "?RemoveNode@cTSAudioAmbienceScenePartition@@UAEXPAVcITSAudioAmbienceSceneNode@@@Z": "a0244075",
+   "?_Unchecked_erase@?$list@PAVcITSAudioAmbienceSceneNode@@V?$allocator@PAVcITSAudioAmbienceSceneNode@@@std@@@std@@AAEPAU?$_List_node@PAVcITSAudioAmbienceSceneNode@@PAX@2@QAU32@@Z": "a01ce5a4",
+   "?erase@?$list@PAVcITSAudioAmbienceSceneNode@@V?$allocator@PAVcITSAudioAmbienceSceneNode@@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@PAVcITSAudioAmbienceSceneNode@@@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@PAVcITSAudioAmbienceSceneNode@@@std@@@std@@@2@@Z": "a01ce31e"
+  },
+  "locals": {
+   "__ehhandler$??$?0ABQAVcITSAudioAmbienceSceneNode@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@PAVcITSAudioAmbienceSceneNode@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@PAVcITSAudioAmbienceSceneNode@@PAX@std@@@1@ABQAVcITSAudioAmbienceSceneNode@@@Z": "a0d1b9ad"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioEvent.cpp": {
   "category": "game",
   "functions": {
