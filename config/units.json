@@ -12777,6 +12777,16 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSNeighborContext.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSNeighborDataImportExportContext@@UAE_NIPAPAX@Z": "a0470150",
+   "?Release@cTSNeighborDataImportExportContext@@UAEIXZ": "a0470500",
+   "?SetKey@cTSNeighborDataImportExportContext@@UAE_NABUcGZPersistResourceKey@@@Z": "a01f5260"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSNeighborGeneticDataTable.cpp": {
   "category": "game",
   "functions": {
