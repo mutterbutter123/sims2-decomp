@@ -6046,6 +6046,17 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZCursorResourceFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZCursorResourceFactory@@UAEPAXI@Z": "a09c49f0",
+   "?LoadFromSerialRecord@cRZCursorResourceFactory@@UAE_NPAPAVcIGZCursor@@PAVcIGZPersistDBSerialRecord@@@Z": "a09c4fb0",
+   "?QueryInterface@cRZCursorResourceFactory@@UAE_NIPAPAX@Z": "a09c50d0",
+   "?SerialRead@cRZCursorResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a09c5110"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cRZFTPClient.cpp": {
   "category": "game",
   "functions": {
