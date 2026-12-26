@@ -12962,6 +12962,18 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSParticleEffectDescr.cpp": {
+  "category": "game",
+  "functions": {
+   "?Read@cTSParticleEffectDescriptor@@UAE_NAAVcIGZIStream@@@Z": "a04dbfb0",
+   "?Release@cTSParticleEffectDescriptor@@UAEIXZ": "a01f0210",
+   "?Write@cTSParticleEffectDescriptor@@UAE_NAAVcIGZOStream@@@Z": "a04dca30"
+  },
+  "locals": {
+   "__ehhandler$?Write@cTSParticleEffectDescriptor@@UAE_NAAVcIGZOStream@@@Z": "a0d19104"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSParticlesEffect.cpp": {
   "category": "game",
   "functions": {
