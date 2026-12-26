@@ -9756,6 +9756,23 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSFamilyImportExportContext.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Find_last@J@?$_Hash@V?$_Umap_traits@JJV?$_Uhash_compare@JU?$hash@J@std@@U?$equal_to@J@2@@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@U?$pair@$$CBJJ@std@@PAX@std@@@1@ABJI@Z": "a015ac20",
+   "??$_Try_emplace@ABJ$$V@?$_Hash@V?$_Umap_traits@JJV?$_Uhash_compare@JU?$hash@J@std@@U?$equal_to@J@2@@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_List_node@U?$pair@$$CBJJ@std@@PAX@std@@_N@1@ABJ@Z": "a01d8050",
+   "?GetKey@cTSFamilyDataImportExportContext@@UBE?AUcGZPersistResourceKey@@XZ": "a0470df0",
+   "?QueryInterface@cTSFamilyDataImportExportContext@@UAE_NIPAPAX@Z": "a0470f40",
+   "?Read@cTSFamilyDataImportExportContext@@UAE_NAAVcIGZIStream@@@Z": "a0470fb0",
+   "?Release@cTSFamilyDataImportExportContext@@UAEIXZ": "a0471080",
+   "?SetKey@cTSFamilyDataImportExportContext@@UAE_NABUcGZPersistResourceKey@@@Z": "a0471210",
+   "?Write@cTSFamilyDataImportExportContext@@UAE_NAAVcIGZOStream@@@Z": "a0471260"
+  },
+  "locals": {
+   "__ehhandler$??$_Try_emplace@ABJ$$V@?$_Hash@V?$_Umap_traits@JJV?$_Uhash_compare@JU?$hash@J@std@@U?$equal_to@J@2@@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_List_node@U?$pair@$$CBJJ@std@@PAX@std@@_N@1@ABJ@Z": "a0d198d5"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSFamilyManager.cpp": {
   "category": "game",
   "functions": {
