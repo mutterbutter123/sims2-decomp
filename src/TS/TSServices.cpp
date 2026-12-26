@@ -15,6 +15,8 @@ class cTSScene;
 class cTSGameMode;
 class cIGZWin;
 class cITSWorldSystem;
+class cITSApplication;
+class cITSSimSystem;  // guess
 
 class cITSNeighborhoodSystem {  // guess
 public:
@@ -107,6 +109,7 @@ public:
 };
 
 typedef cServicePtr<cITSWorldSystem, 0x4a037ee3, 0x49ff7d6f> tWorldSystemPtr;
+typedef cServicePtr<cITSSimSystem, 0x9a353ce8, 0xfa353cdb> tSimSystemPtr;
 
 class cLanguageSystemPtr {  // guess
 public:
@@ -232,6 +235,11 @@ cITSPathManager* GetPathManager() {
 cITSGraphics* GetGraphics() {
     if (!gGraphics) gGraphics = static_cast<cITSGraphics*>(cGraphicsRef().mPtr);
     return gGraphics;
+}
+
+cITSApplication* GetApplication() {
+    if (!tSimSystemPtr::sPtr) tSimSystemPtr::sPtr = static_cast<cITSSimSystem*>(cGraphicsRef().mPtr);
+    return reinterpret_cast<cITSApplication*>(tSimSystemPtr::sPtr);
 }
 
 cTSScene* GetScene() {
