@@ -21236,6 +21236,7 @@
    "?OnOk@cTSWinProcAdoptPetDialog@@UAE_NXZ": "a06fb405",
    "?QueryInterface@cTSWinProcAdoptPetDialog@@UAE_NIPAPAX@Z": "a06fb4bb",
    "?UpdateDialog@cTSWinProcAdoptPetDialog@@UAEXXZ": "a06fb462",
+   "?UpdateGrid@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb398",
    "?onAttach@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fb8a1",
    "?onCommand@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fba9b"
   },
