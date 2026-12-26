@@ -23460,6 +23460,16 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinSceneGraphPIP.cpp": {
+  "category": "game",
+  "functions": {
+   "?Init@cTSWinSceneGraphPIP@@UAE_NXZ": "a062aae6",
+   "?QueryInterface@cTSWinSceneGraphPIP@@UAE_NIPAPAX@Z": "a062aafe",
+   "?Shutdown@cTSWinSceneGraphPIP@@UAE_NXZ": "a062acdd"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinSimView.cpp": {
   "category": "game",
   "functions": {
