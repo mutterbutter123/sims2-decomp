@@ -17525,6 +17525,20 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TSUI/cTSShoppingCart.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@UcGZPersistResourceKey@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@UcGZPersistResourceKey@@PAX@std@@@1@PAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@@Z": "a01d5b10",
+   "??1?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@QAE@XZ": "a01d9650",
+   "??_GcTSShoppingCart@@UAEPAXI@Z": "a047f220",
+   "?IsDirty@cTSShoppingCart@@UAE_NXZ": "a047fd70",
+   "?QueryInterface@cTSShoppingCart@@UAE_NIPAPAX@Z": "a047ffa0"
+  },
+  "locals": {
+   "__ehhandler$??_GcTSShoppingCart@@UAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TSUI/cTSTutorialEpisodeInfo.cpp": {
   "category": "game",
   "functions": {

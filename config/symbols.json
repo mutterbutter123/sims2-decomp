@@ -3419,6 +3419,8 @@
  "??_7cTSRouteManager@@6B@": "a0dc86bc",
  "??_7cTSRoutingSlot@@6BcITSRoutingSlot@@@": "a0dcd5e4",
  "??_7cTSSceneGraphFileNameToResKeyConverter@@6B@": "a0da6e70",
+ "??_7cTSShoppingCartBase@@6BcITSShoppingCart@@@": "a0dca71c",
+ "??_7cTSShoppingCartBase@@6BcRZUnknown@@@": "a0dca700",
  "??_7cTSSimLoopProbe@@6B@": "a0dcd894",
  "??_7cTSSimulator@@6BcIGZMessageTarget2@@@": "a0dca984",
  "??_7cTSSimulator@@6BcITSSimulator@@@": "a0dca99c",
