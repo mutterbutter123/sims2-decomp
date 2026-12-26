@@ -68,13 +68,13 @@ public:
 
 class cTSUserToolUndoableFloorElevation : public cTSUserToolUndoable {
 public:
-    void SwapState();  // guess
 
     int mUnknown54[5];  // guess
 };
 
 class cTSUserToolUndoableWater : public cTSUserToolUndoableFloorElevation {
 public:
+    void SwapState();  // guess
     cTSUserToolUndoableWater();
     virtual ~cTSUserToolUndoableWater();
     virtual long UndoSelf();

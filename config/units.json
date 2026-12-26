@@ -12332,6 +12332,21 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSToolUndoFloorElev.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcVertex@@UcVertexElevationChange@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcVertex@@UcVertexElevationChange@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcVertex@@UcVertexElevationChange@@@std@@PAX@std@@@1@@Z": "a0603c41",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcVertex@@UcVertexElevationChange@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcVertex@@UcVertexElevationChange@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcVertex@@UcVertexElevationChange@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBUcVertex@@UcVertexElevationChange@@@std@@PAX@1@@Z": "a0603c61",
+   "??1cTSUserToolUndoableFloorElevation@@UAE@XZ": "a06b835b",
+   "??_GcTSUserToolUndoableFloorElevation@@UAEPAXI@Z": "a06b83a9",
+   "?AdjustFunds@cTSUserToolUndoableFloorElevation@@UAEXJ@Z": "a078ee8a",
+   "?CommitSelf@cTSUserToolUndoableFloorElevation@@UAEJXZ": "a06b87c1",
+   "?ResetSelf@cTSUserToolUndoableFloorElevation@@UAEJXZ": "a06b8999",
+   "?clear@?$_Tree@V?$_Tmap_traits@UcVertex@@UcVertexElevationChange@@U?$less@UcVertex@@@std@@V?$allocator@U?$pair@$$CBUcVertex@@UcVertexElevationChange@@@std@@@4@$0A@@std@@@std@@QAEXXZ": "a060553b"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSToolUndoFloorPattern.cpp": {
   "category": "game",
   "functions": {
@@ -13685,6 +13700,17 @@
   "locals": {
    "__ehhandler$?DoMessage@cTSUserToolUndoableObject@@UAE_NPAVcIGZMessage2@@@Z": "a0d2005d"
   },
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSUserToolUndoableSculpt.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolUndoableTerrainSculpt@@UAEPAXI@Z": "a06b9130",
+   "?RedoSelf@cTSUserToolUndoableTerrainSculpt@@UAEJXZ": "a06b958c",
+   "?ResetSelf@cTSUserToolUndoableTerrainSculpt@@UAEJXZ": "a06b95a5",
+   "?UndoSelf@cTSUserToolUndoableTerrainSculpt@@UAEJXZ": "a06b96d2"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolUndoableStairs.cpp": {
