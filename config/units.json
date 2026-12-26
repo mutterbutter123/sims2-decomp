@@ -5964,6 +5964,16 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cHitManCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "?OnStart@cHitManCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0b2a422",
+   "?PreAppInit@cHitManCOMDirector@@UAE_NXZ": "a0b2a4c3",
+   "?PreAppShutdown@cHitManCOMDirector@@UAE_NXZ": "a0b2a568"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cHitMp3DecoderDataSource.cpp": {
   "category": "game",
   "functions": {
