@@ -69,13 +69,17 @@ public:
 template <>
 class cRZAutoRefCount<cIGZAllocator> {  // guess
 public:
+    // Not matching yet
     explicit cRZAutoRefCount(cIGZAllocator* ptr) : mPtr(ptr) {
         if (mPtr) mPtr->AddRef();
     }
+    // Not matching yet
     ~cRZAutoRefCount() {
         if (mPtr) mPtr->Release();
     }
+    // Not matching yet
     cIGZAllocator* operator->() const { return mPtr; }
+    // Not matching yet
     operator cIGZAllocator*() const { return mPtr; }
     cIGZAllocator* mPtr;
 };
