@@ -9874,6 +9874,22 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSEffectsResource.cpp": {
+  "category": "game",
+  "functions": {
+   "??_EcTSEffectsResource@@W3AEPAXI@Z": "a0bd2e3b",
+   "?AddRef@cTSEffectsResource@@UAEIXZ": "a0bd2ea0",
+   "?AddToCollection@cTSEffectsResource@@UAE_NPAVcITSEffectsCollection@@@Z": "a0bd2ec0",
+   "?GetName@cTSEffectsResource@@UAEPBDXZ": "a0bd3070",
+   "?GetType@cTSEffectsResource@@UAEIXZ": "a0bd3050",
+   "?QueryInterface@cTSEffectsResource@@UAE_NIPAPAX@Z": "a0bd3090",
+   "?Release@cTSEffectsResource@@UAEIXZ": "a0bd4010"
+  },
+  "locals": {
+   "??_EcTSEffectsResource@@UAEPAXI@Z": "a0bd2e50"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSEffectsResourceFactory.cpp": {
   "category": "game",
   "functions": {
