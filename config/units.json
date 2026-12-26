@@ -8909,6 +8909,22 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cHitPropertySetTrackResource.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcHitPropertySetTrackResource@@UAEPAXI@Z": "a0b2d244"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
+ "src/TS/cHitPropertySetTrackResource_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cHitPropertySetTrackResource@@UAE_NIPAPAX@Z": "a0b2e226"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/TS/cHitResourceFactory.cpp": {
   "category": "game",
   "functions": {
