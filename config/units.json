@@ -20061,6 +20061,19 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcInvThumbNew.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcInventoryThumbnailNew@@UAEPAXI@Z": "a06683d3",
+   "?QueryInterface@cTSWinProcInventoryThumbnailNew@@UAE_NIPAPAX@Z": "a066b762",
+   "?onAttach@cTSWinProcInventoryThumbnailNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066f19f",
+   "?onDetach@cTSWinProcInventoryThumbnailNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066fe8d"
+  },
+  "locals": {
+   "__ehhandler$?onAttach@cTSWinProcInventoryThumbnailNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4bd6d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcInventory.cpp": {
   "category": "game",
   "functions": {
