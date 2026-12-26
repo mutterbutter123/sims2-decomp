@@ -331,12 +331,19 @@
  "src/GZ/cGZAllocatorService.cpp": {
   "category": "game",
   "functions": {
+   "??0cAllocatorRef@@QAE@XZ": "a01be577",
+   "??0cGZAllocatorService@@QAE@XZ": "a01be59c",
    "?Allocate@cGZAllocatorService@@UAEPAXI@Z": "a01be4c7",
    "?Deallocate@cGZAllocatorService@@UAEXPAX@Z": "a01be654",
+   "?GetAllocator@@YAPAVcIGZAllocator@@XZ": "a01be693",
    "?QueryInterface@cGZAllocatorService@@UAE_NIPAPAX@Z": "a01be661",
    "?Reallocate@cGZAllocatorService@@UAEPAXPAXI@Z": "a01be4e8"
   },
-  "locals": {},
+  "locals": {
+   "?$TSS0@?4??GetAllocator@@YAPAVcIGZAllocator@@XZ@4HA": "a10cb5b8",
+   "??__FsAllocator@?4??GetAllocator@@YAPAVcIGZAllocator@@XZ@YAXXZ": "a0d90731",
+   "?sAllocator@?4??GetAllocator@@YAPAVcIGZAllocator@@XZ@4V?$cRZAutoRefCount@VcIGZAllocator@@@@A": "a10cb5b4"
+  },
   "profile": "cpp_size_noeh"
  },
  "src/GZ/cGZApp.cpp": {
