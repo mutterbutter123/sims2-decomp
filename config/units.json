@@ -7967,6 +7967,15 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZTextFile.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZTextFile@@UAEPAXI@Z": "a01c3ff8",
+   "?Open@cRZTextFile@@UAE_NJJJ@Z": "a01c401a"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZTextOStream.cpp": {
   "category": "game",
   "functions": {
