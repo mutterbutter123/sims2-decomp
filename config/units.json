@@ -10397,6 +10397,17 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSMemoryDefinition.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSMemoryDefinition@@UAEPAXI@Z": "a05582b0",
+   "?GetDescription@cTSMemoryDefinition@@UAEABVcIGZString@@_N@Z": "a05582f0",
+   "?GetName@cTSMemoryDefinition@@UAEABVcIGZString@@_N@Z": "a0558310",
+   "?QueryInterface@cTSMemoryDefinition@@UAE_NIPAPAX@Z": "a0558650"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSMotiveCurveSet.cpp": {
   "category": "game",
   "functions": {
