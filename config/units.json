@@ -9996,6 +9996,7 @@
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
    "?CreatePlaylist@cTSAudioCustomPlaylistManager@@UAEPAVcITSAudioSoundPlaylist@@AAVcIGZString@@_N@Z": "a023a8f0",
    "?GetPlaylist@cTSAudioCustomPlaylistManager@@UAEPAVcITSAudioSoundPlaylist@@ABVcIGZString@@@Z": "a023aa82",
+   "?QueryInterface@cTSAudioCustomPlaylistManager@@UAE_NIPAPAX@Z": "a023adc1",
    "?Release@cTSAudioCustomPlaylistManager@@UAEIXZ": "a023b028",
    "?RemovePlaylist@cTSAudioCustomPlaylistManager@@UAE_NABVcIGZString@@@Z": "a023aa34",
    "?SetPlaylist@cTSAudioCustomPlaylistManager@@UAE_NAAVcIGZString@@ABV?$vector@U?$pair@II@std@@V?$allocator@U?$pair@II@std@@@2@@std@@_N@Z": "a023a9c1",
