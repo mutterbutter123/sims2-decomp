@@ -5704,6 +5704,7 @@
  "?MakeResourceKey@@YA_NAAUcGZPersistResourceKey@@PBDIH@Z": "a0ae6e60",
  "?MakeSystemServiceListCopy@cGZFramework@@QAEXAAV?$list@V?$cRZAutoRefCount@VcIGZSystemService@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZSystemService@@@@@std@@@std@@_N@Z": "a0142cb2",
  "?MakeTSRef@@YA?AV?$cRZAutoRefCount@VcTSUIBigObj@@@@PAVcTSUIBigObj@@IH@Z": "a061838f",
+ "?MakeUpper@cRZString@@QAEXXZ": "a01ad17a",
  "?MapAntialiasingMode@cGZFont@@SAJJ@Z": "a090ae06",
  "?MapSocketError@@YAHH@Z": "a0999e59",
  "?MatchThisControllerWith@cTSCameraSmoothSims1Controller@@UAEXPBVcIViewerRefNode@nGZSceneGraph@@@Z": "a0b495b0",
