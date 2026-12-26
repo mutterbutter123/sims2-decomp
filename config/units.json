@@ -15188,6 +15188,18 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSTreeTableEntry.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSTreeTableEntry@@UAE_NIPAPAX@Z": "a0433a50",
+   "?Release@cTSTreeTableEntry@@UAEIXZ": "a0434400",
+   "?Write@cTSTreeTableEntry@@UAE_NAAVcIGZOStream@@@Z": "a0435a80"
+  },
+  "locals": {
+   "__ehhandler$?Write@cTSTreeTableEntry@@UAE_NAAVcIGZOStream@@@Z": "a0d3a770"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSTutorialManager.cpp": {
   "category": "game",
   "functions": {
