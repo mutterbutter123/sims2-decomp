@@ -8117,6 +8117,8 @@
  "?gUnknown4E18@@3HA": "a10f4e18",
  "?gUnknownNetGlobal@@3IA": "a10623f0",
  "?gbSndViewManagerMissing@@3_NA": "a10fad90",
+ "?get_min_max_info_auto@cGZWinOptGrp@@QAE_NAAUcRZRect@@@Z": "a095c298",
+ "?get_min_max_info_manual@cGZWinOptGrp@@QAE_NAAUcRZRect@@@Z": "a095c08e",
  "?get_min_text_area@cGZWinText@@QAEXAAVcRZRect@@_N1@Z": "a094a916",
  "?get_related_neighbors@cTSUIBridge@@QAEXPAVcITSNeighbor@@AAV?$vector@PAVcITSNeighbor@@V?$allocator@PAVcITSNeighbor@@@std@@@std@@@Z": "a06182a4",
  "?get_scrollbar_h@cGZWinListBox@@QAEPAVcIGZWinScrollbar@@XZ": "a095655d",
