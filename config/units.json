@@ -1947,6 +1947,15 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZPersistBinaryResource.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cGZPersistBinaryResource@@UAE_NIPAPAX@Z": "a09becd0",
+   "?SetData@cGZPersistBinaryResource@@UAE_NPBXI@Z": "a09bedf0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZPersistBinaryWriter.cpp": {
   "category": "game",
   "functions": {
