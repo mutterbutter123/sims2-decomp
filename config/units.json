@@ -9256,6 +9256,18 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/TS/cTSAudioCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "?OnStart@cTSAudioCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a020f454",
+   "?PostAppShutdown@cTSAudioCOMDirector@@UAE_NXZ": "a020f555",
+   "?PreAppInit@cTSAudioCOMDirector@@UAE_NXZ": "a020f571"
+  },
+  "locals": {
+   "__ehhandler$?OnStart@cTSAudioCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0d1f6bd"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioCustomPlaylistMgr.cpp": {
   "category": "game",
   "functions": {
