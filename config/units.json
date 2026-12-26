@@ -12200,6 +12200,21 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSSequenceEffect.cpp": {
+  "category": "game",
+  "functions": {
+   "?Init@cTSSequenceEffect@@UAEXPAVcITSEffectsManager@@@Z": "a0c071d0",
+   "?IsStarted@cTSSequenceEffect@@UAE_NXZ": "a0c07210",
+   "?SetIsVisible@cTSSequenceEffect@@UAEX_N@Z": "a0c07230",
+   "?SetTransforms@cTSSequenceEffect@@UAEXABUcTSEffectsTransform@@0@Z": "a0c07290",
+   "?Start@cTSSequenceEffect@@UAEXH@Z": "a0c07310",
+   "?Stop@cTSSequenceEffect@@UAEXH@Z": "a0c07360"
+  },
+  "locals": {
+   "__ehhandler$?Stop@cTSSequenceEffect@@UAEXH@Z": "a0d18d70"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSShoppingCartBase.cpp": {
   "category": "game",
   "functions": {
