@@ -14604,6 +14604,7 @@
   "functions": {
    "??$_Free_non_head@V?$allocator@U?$_List_node@UcTSPreloadRequest@@PAX@std@@@std@@@?$_List_node@UcTSPreloadRequest@@PAX@std@@SAXAAV?$allocator@U?$_List_node@UcTSPreloadRequest@@PAX@std@@@1@PAU01@@Z": "a01f7230",
    "??_GcTSPersistSpeculativeLoader@@UAEPAXI@Z": "a01f7580",
+   "??_GcTSPreloadCache@@UAEPAXI@Z": "a01f76b0",
    "?AbortPreload@cTSPersistSpeculativeLoader@@UAE_NABUcGZPersistResourceKey@@@Z": "a01f7780",
    "?Flush@cTSPersistSpeculativeLoader@@UAEXXZ": "a01f7a40",
    "?GetPerformanceCounters@cTSPersistSpeculativeLoader@@UAE_NAAK000@Z": "a01f7da0",
