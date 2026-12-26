@@ -10456,6 +10456,7 @@
    "?CreateInstance@cTSAudioSoundInstance@@SAPAV1@XZ": "a022fb09",
    "?FadeVolume@cTSAudioSoundInstance@@UAEXMM@Z": "a0230f2d",
    "?FadeVolumeEffect@cTSAudioSoundInstance@@UAEXMI@Z": "a022fa77",
+   "?FadeVolumeEffect@cTSAudioSoundInstance@@UAEXMMI@Z": "a022faaf",
    "?GetClassId@cTSAudioSoundInstance@@QAEIXZ": "a022fb3e",
    "?GetDirection@cTSAudioSoundInstance@@UAEXAAUVector3@@@Z": "a022fb44",
    "?GetEffectiveVolume@cTSAudioSoundInstance@@QAEMXZ": "a022fb76",
