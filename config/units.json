@@ -25778,6 +25778,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinZoomConePyramid.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSWinZoomConePyramid@@UAE_NIPAPAX@Z": "a07b6f3b"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWitchReagentThumbnail.cpp": {
   "category": "game",
   "functions": {
