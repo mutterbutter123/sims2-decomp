@@ -6349,6 +6349,7 @@
  "?Init@cGZWinMgrBase@@UAE_NXZ": "a0973692",
  "?Init@cGZWinTextEdit@@UAE_NXZ": "a094fd98",
  "?Init@cHTMLDocument@@QAE_NPAVcGZWinHTML@@PAVcIGZWWWSystem@@ABVcRZString@@22@Z": "a0981431",
+ "?Init@cHashTable@@QAEPAV1@XZ": "a09cbb60",
  "?Init@cHitMan@@UAE_NXZ": "a0b2db22",
  "?Init@cITSUserTool@@UAE_NPAVcIGZVariant@@@Z": "a0148260",
  "?Init@cRZFTPClient@@QAEXXZ": "a099783a",
