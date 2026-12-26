@@ -10019,6 +10019,20 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSBehaviorTree.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetGZCLSID@cTSBehaviorTree@@UAEIXZ": "a046a120",
+   "?GetLocalsCount@cTSBehaviorTree@@UAEEXZ": "a046a7d0",
+   "?GetParameterCount@cTSBehaviorTree@@UAEEXZ": "a046bd30",
+   "?QueryInterface@cTSBehaviorTree@@UAE_NIPAPAX@Z": "a046d0e0",
+   "?SetCacheableTemps@cTSBehaviorTree@@UAEXE@Z": "a046e0d0",
+   "?SetLocalsCount@cTSBehaviorTree@@UAEXE@Z": "a046e150",
+   "?SetParameterCount@cTSBehaviorTree@@UAEXE@Z": "a046e260"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSBusinessInfo.cpp": {
   "category": "game",
   "functions": {
