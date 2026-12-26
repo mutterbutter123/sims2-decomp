@@ -10145,9 +10145,11 @@
  "src/TS/cSceneHandle_b.cpp": {
   "category": "game",
   "functions": {
+   "?GetMaterialSystem@@YAPAVcITSMaterialSystem@@XZ": "a0ae8900",
    "?GetTextureManager@@YAPAVcTextureManager@nGZSceneGraph@@XZ": "a0ae8750"
   },
   "locals": {
+   "__ehhandler$?GetMaterialSystem@@YAPAVcITSMaterialSystem@@XZ": "a0d1bd7d",
    "__ehhandler$?GetTextureManager@@YAPAVcTextureManager@nGZSceneGraph@@XZ": "a0d1bd7d"
   },
   "profile": "cpp"
