@@ -2334,9 +2334,11 @@
  "src/GZ/cGZPersistResource.cpp": {
   "category": "game",
   "functions": {
+   "??1?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE@XZ": "a0315560",
    "??_GcGZPersistResource@@UAEPAXI@Z": "a09b6050",
    "??_GcGZPersistResourceKeyFilter@@UAEPAXI@Z": "a01d23e0",
    "??_GcGZPersistResourceKeyFilterByTypeAndGroup@@UAEPAXI@Z": "a01da0f0",
+   "??_GcGZPersistResourceKeyFilterByTypes@@UAEPAXI@Z": "a04cfbc0",
    "?AddRef@cGZPersistResource@@UAEIXZ": "a099ba50",
    "?IsKeyIncluded@cGZPersistResourceKeyFilterByTypeAndGroup@@UAE_NABUcGZPersistResourceKey@@@Z": "a01e1fd0",
    "?QueryInterface@cGZPersistResourceKeyFilter@@UAE_NIPAPAX@Z": "a099b760",

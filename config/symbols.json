@@ -1903,6 +1903,7 @@
  "??1?$_Tree@V?$_Tmap_traits@UcGZPersistResourceKey@@U1@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@U1@@std@@@3@$0A@@std@@@std@@QAE@XZ": "a0b926a0",
  "??1?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE@XZ": "a02fe5b0",
  "??1?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAE@XZ": "a015d790",
+ "??1?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE@XZ": "a0315560",
  "??1?$_Tree@V?$_Tset_traits@JU?$less@J@std@@V?$allocator@J@2@$0A@@std@@@std@@QAE@XZ": "a015d790",
  "??1?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@QAE@XZ": "a01d9650",
  "??1?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBHVcRZString@@@std@@PAX@std@@@std@@@std@@QAE@XZ": "a01baa79",
