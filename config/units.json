@@ -5583,6 +5583,36 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cManifestXMLHandler.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Destroy_range@V?$allocator@UcManifestElement@@@std@@@std@@YAXPAUcManifestElement@@QAU1@AAV?$allocator@UcManifestElement@@@0@@Z": "a0c3c94f",
+   "??$_Emplace_one_at_back@UcManifestElement@@@?$vector@UcManifestElement@@V?$allocator@UcManifestElement@@@std@@@std@@AAEAAUcManifestElement@@$$QAU2@@Z": "a0c3ca19",
+   "??$_Emplace_reallocate@UcManifestElement@@@?$vector@UcManifestElement@@V?$allocator@UcManifestElement@@@std@@@std@@AAEPAUcManifestElement@@QAU2@$$QAU2@@Z": "a0c3ca44",
+   "??$_Uninitialized_move@PAUcManifestElement@@V?$allocator@UcManifestElement@@@std@@@std@@YAPAUcManifestElement@@QAU1@0PAU1@AAV?$allocator@UcManifestElement@@@0@@Z": "a0c3ccdf",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??_GcManifestXMLHandler@@UAEPAXI@Z": "a0c3d2b6",
+   "?QueryInterface@cManifestXMLHandler@@UAE_NIPAPAX@Z": "a0c3e1e9",
+   "?Release@cManifestXMLHandler@@UAEIXZ": "a0c3e330",
+   "?StartElement@cManifestXMLHandler@@UAE_NPBDPAPBDPAX2@Z": "a0c3de50",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$vector@UcManifestElement@@V?$allocator@UcManifestElement@@@std@@@std@@ABEII@Z": "a06bec4e",
+   "?_Change_array@?$vector@UcManifestElement@@V?$allocator@UcManifestElement@@@std@@@std@@AAEXQAUcManifestElement@@II@Z": "a0c4226d",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Xlength@?$vector@UcManifestElement@@V?$allocator@UcManifestElement@@@std@@@std@@CAXXZ": "a01443b0",
+   "?allocate@?$allocator@UcManifestElement@@@std@@QAEPAUcManifestElement@@I@Z": "a06bece7",
+   "?deallocate@?$allocator@UcManifestElement@@@std@@QAEXQAUcManifestElement@@I@Z": "a0c422ef"
+  },
+  "locals": {
+   "__ehhandler$??$_Emplace_reallocate@UcManifestElement@@@?$vector@UcManifestElement@@V?$allocator@UcManifestElement@@@std@@@std@@AAEPAUcManifestElement@@QAU2@$$QAU2@@Z": "a0d86859",
+   "__ehhandler$??$_Uninitialized_move@PAUcManifestElement@@V?$allocator@UcManifestElement@@@std@@@std@@YAPAUcManifestElement@@QAU1@0PAU1@AAV?$allocator@UcManifestElement@@@0@@Z": "a0d86872",
+   "__ehhandler$?StartElement@cManifestXMLHandler@@UAE_NPBDPAPBDPAX2@Z": "a0d86afc"
+  },
+  "profile": "cpp_size"
+ },
  "src/GZ/cRZCallbackTimer.cpp": {
   "category": "game",
   "functions": {
