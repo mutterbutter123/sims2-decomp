@@ -893,6 +893,19 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZDefaultAllocator.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZDefaultAllocator@@UAEPAXI@Z": "a01be557",
+   "?Allocate@cGZDefaultAllocator@@UAEPAXI@Z": "a01be4c7",
+   "?Deallocate@cGZDefaultAllocator@@UAEXPAX@Z": "a01be4d4",
+   "?QueryInterface@cGZDefaultAllocator@@UAE_NIPAPAX@Z": "a01be4fa",
+   "?Reallocate@cGZDefaultAllocator@@UAEPAXPAXI@Z": "a01be4e8",
+   "?Release@cGZDefaultAllocator@@UAEIXZ": "a01be540"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZDrawContext.cpp": {
   "category": "game",
   "functions": {
