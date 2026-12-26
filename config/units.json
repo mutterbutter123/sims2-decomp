@@ -5763,6 +5763,14 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinTreeViewDrag.cpp": {
+  "category": "game",
+  "functions": {
+   "?Shutdown@cGZWinTreeViewDrag@@UAE_NXZ": "a093f141"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZXmlBufferWriter.cpp": {
   "category": "game",
   "functions": {
