@@ -66,6 +66,7 @@ class cIGZMessageTarget : public cIGZUnknown {};  // guess
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
 public:
     cTSWinProcGrid();
+    bool HasStyle(uint32 style, bool exact);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
     virtual void Grid25();
@@ -91,7 +92,14 @@ public:
     std::unordered_map<uint32, bool> mClicking;            // guess
     uint32 mThumbnailScriptID;                             // guess
     std::set<int> mSelected;                               // guess
+    uint32 mStyles;                                        // guess
 };
+
+bool cTSWinProcGrid::HasStyle(uint32 style, bool exact) {
+    uint32 masked = mStyles & style;
+    if (exact) return masked == style;
+    return masked != 0;
+}
 
 bool cTSWinProcGrid::onDetach(cIGZWin* window, const cGZMessage& message) {
     for (uint32 i = 0; i < mItems.size(); i++) DestroyThumbnail(mItems[i]);
