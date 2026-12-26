@@ -8315,6 +8315,7 @@
  "?reserve@?$vector@PAVcMemoryModule@@V?$allocator@PAVcMemoryModule@@@std@@@std@@QAEXI@Z": "a0c6c7fb",
  "?resize@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXID@Z": "a01ade46",
  "?resize@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QAEXI_W@Z": "a01ade70",
+ "?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z": "a09b2ec0",
  "?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXI@Z": "a03b1db0",
  "?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXI@Z": "a03c07f0",
  "?rfind@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIQBDI@Z": "a01ade91",
