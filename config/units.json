@@ -13986,6 +13986,15 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSProduct32BitGUID.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSProduct32BitGUID@@UAEPAXI@Z": "a0c1f9b8",
+   "?CloneProduct@cTSProduct32BitGUID@@UAEXPAV1@@Z": "a0c1f5de"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSProductAwning.cpp": {
   "category": "game",
   "functions": {
