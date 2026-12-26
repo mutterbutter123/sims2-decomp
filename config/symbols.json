@@ -2164,6 +2164,7 @@
  "??1cRZFTPClientLowLevel@@UAE@XZ": "a0994ad5",
  "??1cRZFastCompression3@@UAE@XZ": "a09cc0d3",
  "??1cRZFile@@QAE@XZ": "a01c0e6d",
+ "??1cRZFile@@UAE@XZ": "a01c0e6d",
  "??1cRZHTTPClient@@UAE@XZ": "a098d8f7",
  "??1cRZHTTPPing@@QAE@XZ": "a099252e",
  "??1cRZIFStream@@UAE@XZ": "a01b528c",

@@ -7039,6 +7039,7 @@
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
    "??0cRZString@@QAE@ABVcIGZString@@@Z": "a0144f2a",
    "??0cRZString@@QAE@XZ": "a0144f5b",
+   "??_GcRZFile@@UAEPAXI@Z": "a01c0ef9",
    "?AddRef@cRZFile@@UAEIXZ": "a01c0f1b",
    "?Close@cRZFile@@UAE_NXZ": "a01c0faa",
    "?Copy@cRZFile@@SA_NABVcIGZString@@0_N@Z": "a01c0ff8",
