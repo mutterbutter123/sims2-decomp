@@ -6176,6 +6176,16 @@
   },
   "profile": "cpp_size"
  },
+ "src/GZ/cPieMenuItemWinProc.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcPieMenuItemWinProc@@UAEPAXI@Z": "a05c7967",
+   "?DoWinMsg@cPieMenuItemWinProc@@UAE_NPAVcIGZWin@@IIII@Z": "a05c80a4",
+   "?DoWinProcMessage@cPieMenuItemWinProc@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a05c80d9"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cPropertySetU32XmlReader_c.cpp": {
   "category": "game",
   "functions": {
