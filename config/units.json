@@ -7241,6 +7241,23 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cEdithLanguage.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetPrimName@cEdithLanguage@@UAEXJAAVcIGZString@@@Z": "a044aca0",
+   "?GetTreeTypeName@cEdithLanguage@@UAEXJAAVcIGZString@@@Z": "a044abf0",
+   "?Init@cEdithLanguage@@UAE_NPAVcITSObjectSelector@@@Z": "a044ad50",
+   "?IsSingleExit@cEdithLanguage@@UAE_NPBVcITSBehaviorNode@@@Z": "a044ad90",
+   "?IsYielding@cEdithLanguage@@UAE_NPBVcITSBehaviorNode@@@Z": "a044afb0",
+   "?QueryInterface@cEdithLanguage@@UAE_NIPAPAX@Z": "a044b060",
+   "?Release@cEdithLanguage@@UAEIXZ": "a044b090"
+  },
+  "locals": {
+   "__ehhandler$?GetPrimName@cEdithLanguage@@UAEXJAAVcIGZString@@@Z": "a0d22ead",
+   "__ehhandler$?GetTreeTypeName@cEdithLanguage@@UAEXJAAVcIGZString@@@Z": "a0d22ead"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cEdithMTObject.cpp": {
   "category": "game",
   "functions": {
