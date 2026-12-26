@@ -11433,6 +11433,19 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSInteraction.cpp": {
+  "category": "game",
+  "functions": {
+   "?ClearStackVars@cTSInteraction@@UAEXXZ": "a0451d90",
+   "?GetGZCLSID@cTSInteraction@@UAEIXZ": "a0450b50",
+   "?IsEmpty@cTSInteraction@@UAE_NXZ": "a04514c0",
+   "?QueryInterface@cTSInteraction@@UAE_NIPAPAX@Z": "a0451560",
+   "?Release@cTSInteraction@@UAEIXZ": "a0451990",
+   "?Write@cTSInteraction@@UAE_NAAVcIGZOStream@@@Z": "a0452540"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSInteractionContainer.cpp": {
   "category": "game",
   "functions": {
