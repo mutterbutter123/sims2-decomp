@@ -16584,6 +16584,48 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUICollegeMajorInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Destroy_range@V?$allocator@UcCareerInfo@@@std@@@std@@YAXPAUcCareerInfo@@QAU1@AAV?$allocator@UcCareerInfo@@@0@@Z": "a0721f63",
+   "??$_Emplace_one_at_back@ABUcCareerInfo@@@?$vector@UcCareerInfo@@V?$allocator@UcCareerInfo@@@std@@@std@@AAEAAUcCareerInfo@@ABU2@@Z": "a0721f7e",
+   "??$_Emplace_one_at_back@I@?$vector@IV?$allocator@I@std@@@std@@AAEAAI$$QAI@Z": "a01a958c",
+   "??$_Emplace_reallocate@ABUcCareerInfo@@@?$vector@UcCareerInfo@@V?$allocator@UcCareerInfo@@@std@@@std@@AAEPAUcCareerInfo@@QAU2@ABU2@@Z": "a0721fa9",
+   "??$_Uninitialized_copy@PAUcCareerInfo@@PAU1@V?$allocator@UcCareerInfo@@@std@@@std@@YAPAUcCareerInfo@@PAU1@00AAV?$allocator@UcCareerInfo@@@0@@Z": "a0722135",
+   "??$_Uninitialized_move@PAUcCareerInfo@@V?$allocator@UcCareerInfo@@@std@@@std@@YAPAUcCareerInfo@@QAU1@0PAU1@AAV?$allocator@UcCareerInfo@@@0@@Z": "a0722135",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@IIABV?$allocator@D@1@@Z": "a0141caf",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cCareerInfo@@QAE@$$QAU0@@Z": "a072218f",
+   "??0cCareerInfo@@QAE@ABU0@@Z": "a072218f",
+   "??_GcCareerInfo@@QAEPAXI@Z": "a0722309",
+   "??_GcTSUICollegeMajorInfo@@UAEPAXI@Z": "a0722331",
+   "?AddAffiliatedCareer@cTSUICollegeMajorInfo@@UAEXPAVcITSObject@@@Z": "a072236f",
+   "?Initialize@cTSUICollegeMajorInfo@@UAE_NPAVcITSObject@@@Z": "a072265b",
+   "?QueryInterface@cTSUICollegeMajorInfo@@UAE_NIPAPAX@Z": "a0722a3e",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Calculate_growth@?$vector@UcCareerInfo@@V?$allocator@UcCareerInfo@@@std@@@std@@ABEII@Z": "a0722adf",
+   "?_Change_array@?$vector@UcCareerInfo@@V?$allocator@UcCareerInfo@@@std@@@std@@AAEXQAUcCareerInfo@@II@Z": "a0722b0e",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?_Xlength@?$vector@UcCareerInfo@@V?$allocator@UcCareerInfo@@@std@@@std@@CAXXZ": "a01443b0",
+   "?_Xran@?$_String_val@U?$_Simple_types@D@std@@@std@@SAXXZ": "a01443bb",
+   "?allocate@?$allocator@UcCareerInfo@@@std@@QAEPAUcCareerInfo@@I@Z": "a01ce2d0",
+   "?deallocate@?$allocator@UcCareerInfo@@@std@@QAEXQAUcCareerInfo@@I@Z": "a0722b90"
+  },
+  "locals": {
+   "__ehhandler$??$_Emplace_reallocate@ABUcCareerInfo@@@?$vector@UcCareerInfo@@V?$allocator@UcCareerInfo@@@std@@@std@@AAEPAUcCareerInfo@@QAU2@ABU2@@Z": "a0d604cd",
+   "__ehhandler$??$_Uninitialized_copy@PAUcCareerInfo@@PAU1@V?$allocator@UcCareerInfo@@@std@@@std@@YAPAUcCareerInfo@@PAU1@00AAV?$allocator@UcCareerInfo@@@0@@Z": "a0d604e6",
+   "__ehhandler$??$_Uninitialized_move@PAUcCareerInfo@@V?$allocator@UcCareerInfo@@@std@@@std@@YAPAUcCareerInfo@@QAU1@0PAU1@AAV?$allocator@UcCareerInfo@@@0@@Z": "a0d604e6",
+   "__ehhandler$?AddAffiliatedCareer@cTSUICollegeMajorInfo@@UAEXPAVcITSObject@@@Z": "a0d6052d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUICollegeSupport.cpp": {
   "category": "game",
   "functions": {
