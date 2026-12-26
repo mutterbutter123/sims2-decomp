@@ -2068,6 +2068,7 @@
  "??1cTSAudioAmbienceScenePartition@@UAE@XZ": "a0243e3f",
  "??1cTSAudioCustomPlaylistManager@@QAE@XZ": "a023a88a",
  "??1cTSAudioEventModManager@@UAE@XZ": "a0225f6d",
+ "??1cTSAudioResourceFactory@@UAE@XZ": "a022eae2",
  "??1cTSAudioResourceSoundMetaData@@UAE@XZ": "a0241fb0",
  "??1cTSAudioSoundInstance@@UAE@XZ": "a022f1f3",
  "??1cTSAudioSoundMultiPlaylist@@UAE@XZ": "a02344ce",

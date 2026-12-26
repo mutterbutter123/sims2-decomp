@@ -8590,6 +8590,20 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cTSAudioResourceFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAudioResourceFactory@@UAEPAXI@Z": "a022eaf4",
+   "?CreateInstance@cTSAudioResourceFactory@@UAE_NAAVcIGZPersistDBRecord@@IPAPAXIPAVcIGZUnknown@@@Z": "a022eb13",
+   "?QueryInterface@cTSAudioResourceFactory@@UAE_NIPAPAX@Z": "a022ed1c",
+   "?Write@cTSAudioResourceFactory@@UAE_NABVcIGZPersistResource@@AAVcIGZPersistDBRecord@@@Z": "a022ed4f"
+  },
+  "locals": {
+   "__ehhandler$?CreateInstance@cTSAudioResourceFactory@@UAE_NAAVcIGZPersistDBRecord@@IPAPAXIPAVcIGZUnknown@@@Z": "a0d21d66",
+   "__ehhandler$?Write@cTSAudioResourceFactory@@UAE_NABVcIGZPersistResource@@AAVcIGZPersistDBRecord@@@Z": "a0d21de0"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioResourceManager.cpp": {
   "category": "game",
   "functions": {
