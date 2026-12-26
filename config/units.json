@@ -12118,6 +12118,17 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSFloatConstantPair.cpp": {
+  "category": "game",
+  "functions": {
+   "?Read@cTSFloatConstantPair@@UAE_NAAVcIGZIStream@@@Z": "a04df500",
+   "?Write@cTSFloatConstantPair@@UAE_NAAVcIGZOStream@@@Z": "a04dfa90"
+  },
+  "locals": {
+   "__ehhandler$?Read@cTSFloatConstantPair@@UAE_NAAVcIGZIStream@@@Z": "a0d18c5d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSFloatConstants.cpp": {
   "category": "game",
   "functions": {
