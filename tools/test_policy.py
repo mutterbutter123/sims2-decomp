@@ -67,7 +67,11 @@ class Policy(unittest.TestCase):
     def test_only_the_owners_round_branches_are_exempt(self):
         repo = dict(id=7, owner=dict(id=1))
         pr = dict(user=dict(id=1), base=dict(repo=repo), head=dict(repo=repo, ref="claude/round-40-01"))
-        self.assertTrue(maintainer_round(pr))
+        for name in ("maintainer", "claude", "codex", "deepseek"):
+            head = dict(repo=repo, ref=name + "/round-40-01")
+            self.assertTrue(maintainer_round(dict(pr, head=head)))
+            self.assertFalse(maintainer_round(dict(pr, head=head, user=dict(id=2))))
+            self.assertFalse(maintainer_round(dict(pr, head=dict(head, repo=dict(id=8)))))
         self.assertFalse(maintainer_round(dict(pr, user=dict(id=2))))
         for head in (dict(repo=dict(id=8), ref="claude/round-40-01"), dict(repo=None, ref="claude/round-40-01"),
                      dict(repo=repo, ref="claude/other"), dict(repo=repo, ref="claim/42")):
