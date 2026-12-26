@@ -340,6 +340,16 @@
   },
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZBufferResource.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZBufferResource@@UAEPAXI@Z": "a09c1df0",
+   "?GetBuffer@cGZBufferResource@@UAE_NPAPAVcIGZBuffer@@@Z": "a09c1f50",
+   "?QueryInterface@cGZBufferResource@@UAE_NIPAPAX@Z": "a09c38b0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZBufferResourceFactory.cpp": {
   "category": "game",
   "functions": {
