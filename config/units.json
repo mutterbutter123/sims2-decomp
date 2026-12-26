@@ -3731,6 +3731,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "?OnStart@cGZWinCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a092f8da"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinCombo.cpp": {
   "category": "game",
   "functions": {
