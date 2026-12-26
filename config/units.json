@@ -8280,6 +8280,15 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/GZ/cSampleGrabberCallback.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cSampleGrabberCallback@@UAGKXZ": "a0c5dde0",
+   "?QueryInterface@cSampleGrabberCallback@@UAGJABU_GUID@@PAPAX@Z": "a0c5f0a0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cWaveXA.cpp": {
   "category": "game",
   "functions": {
