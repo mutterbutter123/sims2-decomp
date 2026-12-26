@@ -12666,6 +12666,18 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSMemberDtors.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcHeightField@@UAEPAXI@Z": "a0cbb980",
+   "??_GcTSShoppingToken@@UAEPAXI@Z": "a054da60",
+   "??_GcTSString@@UAEPAXI@Z": "a01d1060"
+  },
+  "locals": {
+   "__ehhandler$??_GcTSShoppingToken@@UAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSMemoryDefinition.cpp": {
   "category": "game",
   "functions": {
