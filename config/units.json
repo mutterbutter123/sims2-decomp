@@ -10394,6 +10394,20 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSBusinessObject.cpp": {
+  "category": "game",
+  "functions": {
+   "??1?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@QAE@XZ": "a0195720",
+   "??_GcTSBusinessObject@@UAEPAXI@Z": "a047daa0",
+   "?GetBusinessInfo@cTSBusinessObject@@UAEPAVcITSBusinessInfo@@XZ": "a047dbe0",
+   "?QueryInterface@cTSBusinessObject@@UAE_NIPAPAX@Z": "a047dce0"
+  },
+  "locals": {
+   "__ehhandler$??1?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@QAE@XZ": "a0d18e90",
+   "__ehhandler$??_GcTSBusinessObject@@UAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSCameraGenericController.cpp": {
   "category": "game",
   "functions": {
