@@ -12988,6 +12988,7 @@
    "?GetGZCLSID@cTSNeighborhood@@UAEIXZ": "a0473f10",
    "?GetItem@cTSNeighborhoodGroupData@@UAEPAVcGroupDataItem@@J@Z": "a04753c0",
    "?GetItemByKey@cTSNeighborhoodGroupData@@UAEPAVcGroupDataItem@@K@Z": "a0475340",
+   "?GetLotNameOfLot@cTSNeighborhood@@UAE_NAAVcIGZString@@PAVcITSNeighborhoodLot@@PAVcITSNeighborhoodNames@@@Z": "a0473fa0",
    "?GetNeighborPersistentDataField@cTSNeighborhood@@UAEXHAAF0@Z": "a0475310",
    "?GetNeighborhoodVar@cTSNeighborhood@@UAEFH@Z": "a0475450",
    "?GetNextValue@cTSNeighborhoodGroupData@@UAEJJ@Z": "a0475460",
@@ -13018,6 +13019,7 @@
    "?Unknown15@cTSNeighborhood@@UAEPAVcITSNeighborhoodInfo@@XZ": "a0475440",
    "?Unknown31@cTSNeighborhood@@UAEHXZ": "a0475330",
    "?Unknown36@cTSNeighborhood@@UAEHXZ": "a04742e0",
+   "?Unknown71@cTSNeighborhood@@UAE_NXZ": "a04749c0",
    "?Unknown73@cTSNeighborhood@@UAEPAVcITSNeighborhoodResource@@XZ": "a0475bc0"
   },
   "locals": {
