@@ -21308,6 +21308,7 @@
    "?SelectCollectionByKey@cTSWinProcCollectionsCatalog@@QAEXABUcGZPersistResourceKey@@@Z": "a07779a3",
    "?SelectFirstAvailableCollection@cTSWinProcCollectionsCatalog@@UAEX_N@Z": "a0777a3e",
    "?SetAllowIconAreaResizing@cTSWinProcCollectionsCatalog@@UAEX_N@Z": "a0777ad8",
+   "?SetCatalogMaxItems@cTSWinProcCollectionsCatalog@@UAEXI@Z": "a0777c53",
    "?SetCatalogSize@cTSWinProcCollectionsCatalog@@UAEXII@Z": "a0777aec",
    "?SetIconMargins@cTSWinProcCollectionsCatalog@@UAEXJJ@Z": "a0777afd",
    "?SetObjectToExclude@cTSWinProcCollectionsCatalog@@UAEXABUcGZPersistResourceKey@@@Z": "a0777b20",
