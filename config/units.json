@@ -8533,6 +8533,19 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cEdithObjectTestSim.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcEdithObjectTestSim@@UAEPAXI@Z": "a044f5b0",
+   "?AppendInteractions@cEdithObjectTestSim@@UAEXPAXH_N@Z": "a044fb90",
+   "?QueryInterface@cEdithObjectTestSim@@UAE_NIPAPAX@Z": "a0451530",
+   "?Release@cEdithObjectTestSim@@UAEIXZ": "a0451970"
+  },
+  "locals": {
+   "__ehhandler$??_GcEdithObjectTestSim@@UAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cEvenTriangleFirstGable.cpp": {
   "category": "game",
   "functions": {
