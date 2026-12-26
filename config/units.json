@@ -4829,6 +4829,7 @@
    "?SetOutlineColor@cGZWinLineInput@@UAE_NK@Z": "a095ebbc",
    "?SetOutlineType@cGZWinLineInput@@UAE_NJ@Z": "a01f0e60",
    "?SetSelection@cGZWinLineInput@@UAE_NKK@Z": "a095ecfb",
+   "?SetSoundID@cGZWinLineInput@@UAE_NJK@Z": "a095ed4e",
    "?SetText@cGZWinLineInput@@UAE_NPBD@Z": "a095ed6d",
    "?SetText@cGZWinLineInput@@UAE_NPBVcIGZString@@@Z": "a095edb0",
    "?SetTextColor@cGZWinLineInput@@UAE_NK@Z": "a095ecab",
