@@ -9453,6 +9453,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cSLTokenFieldBase.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcSLTokenFieldBase@@UAEPAXI@Z": "a09b9f20"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cSLTokenRecord.cpp": {
   "category": "game",
   "functions": {
