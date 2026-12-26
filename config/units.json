@@ -24286,22 +24286,30 @@
    "?AreAllPointsAssigned@cTSWinProcVacationBenefitsDialog@@UAE_NXZ": "a070cbe1",
    "?AsITSObjectDialog@cTSWinProcVacationBenefitsDialog@@UAEPAVcITSObjectDialog@@XZ": "a070cc49",
    "?ConfigureListBox@cTSWinProcVacationBenefitsDialog@@UAEXXZ": "a070cc55",
+   "?DoMessage@cTSWinProcVacationBenefitsDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a070d148",
    "?GetRewardText@cTSWinProcVacationBenefitsDialog@@UAE_NJAAVcIGZString@@0@Z": "a070d496",
    "?GetRewardThumbnail@cTSWinProcVacationBenefitsDialog@@UAE_NHHH@Z": "a070d542",
+   "?Initialize@cTSWinProcVacationBenefitsDialog@@UAE_NXZ": "a070d577",
    "?OnApplyToAll@cTSWinProcVacationBenefitsDialog@@UAE_NXZ": "a070d643",
    "?QueryInterface@cTSWinProcVacationBenefitsDialog@@UAE_NIPAPAX@Z": "a070dd55",
    "?RewardButtonClicked@cTSWinProcVacationBenefitsDialog@@UAE_NJ_N@Z": "a070ddb9",
    "?RewardEnabled@cTSWinProcVacationBenefitsDialog@@UAE_NJ@Z": "a070dee3",
    "?RewardSelected@cTSWinProcVacationBenefitsDialog@@UAE_NJ@Z": "a070df23",
+   "?ShowSelectedSim@cTSWinProcVacationBenefitsDialog@@UAEXXZ": "a070e40a",
    "?Shutdown@cTSWinProcVacationBenefitsDialog@@UAE_NPAX0@Z": "a070eac9",
+   "?UpdateTrack@cTSWinProcVacationBenefitsDialog@@UAEXXZ": "a070e623",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onCommand@cTSWinProcVacationBenefitsDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a070ea66"
   },
   "locals": {
+   "__ehhandler$?DoMessage@cTSWinProcVacationBenefitsDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d5ef7c",
    "__ehhandler$?GetRewardText@cTSWinProcVacationBenefitsDialog@@UAE_NJAAVcIGZString@@0@Z": "a0d5efa5",
+   "__ehhandler$?Initialize@cTSWinProcVacationBenefitsDialog@@UAE_NXZ": "a0d54167",
    "__ehhandler$?OnApplyToAll@cTSWinProcVacationBenefitsDialog@@UAE_NXZ": "a0d23aad",
-   "__ehhandler$?RewardButtonClicked@cTSWinProcVacationBenefitsDialog@@UAE_NJ_N@Z": "a0d517d5"
+   "__ehhandler$?RewardButtonClicked@cTSWinProcVacationBenefitsDialog@@UAE_NJ_N@Z": "a0d517d5",
+   "__ehhandler$?ShowSelectedSim@cTSWinProcVacationBenefitsDialog@@UAEXXZ": "a0d5e8ff",
+   "__ehhandler$?UpdateTrack@cTSWinProcVacationBenefitsDialog@@UAEXXZ": "a0d1ba9d"
   },
   "profile": "cpp_size"
  },
