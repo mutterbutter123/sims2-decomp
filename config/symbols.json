@@ -2425,6 +2425,7 @@
  "??1cTSWinProcNameObjectDialog@@UAE@XZ": "a06dabec",
  "??1cTSWinProcNameSongDialog@@UAE@XZ": "a07160bf",
  "??1cTSWinProcNeighborGrid@@UAE@XZ": "a06f1265",
+ "??1cTSWinProcNeighborhoodCreateNeighborhood@@UAE@XZ": "a07bc140",
  "??1cTSWinProcNeighborhoodImport@@UAE@XZ": "a07d160e",
  "??1cTSWinProcNeighborhoodImportNameAndDescr@@UAE@XZ": "a07d17aa",
  "??1cTSWinProcNeighborhoodLearn@@UAE@XZ": "a07d061f",

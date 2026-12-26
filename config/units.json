@@ -19236,6 +19236,27 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcCreateNeighborhood.cpp": {
+  "category": "game",
+  "copies": {
+   "?clear@?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@QAEXXZ": "a0225aac"
+  },
+  "functions": {
+   "??$_Destroy_range@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@YAXPAV?$cRZAutoRefCount@VcIGZUnknown@@@@QAV1@AAV?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@0@@Z": "a02226cc",
+   "??_G?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAXI@Z": "a021450d",
+   "??_GcTSWinProcNeighborhoodCreateNeighborhood@@UAEPAXI@Z": "a07bc24f",
+   "?GetAndConfigureDefaultListBox@cTSWinProcNeighborhoodCreateNeighborhood@@UAE_NIIPAPAX@Z": "a07bc4d4",
+   "?QueryInterface@cTSWinProcNeighborhoodCreateNeighborhood@@UAE_NIPAPAX@Z": "a07bccf3",
+   "?clear@?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@QAEXXZ": "a0225aac",
+   "?onDetach@cTSWinProcNeighborhoodCreateNeighborhood@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07bdb4b",
+   "?onKeyDown@cTSWinProcNeighborhoodCreateNeighborhood@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07bdbb1"
+  },
+  "locals": {
+   "__ehhandler$??_G?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?GetAndConfigureDefaultListBox@cTSWinProcNeighborhoodCreateNeighborhood@@UAE_NIIPAPAX@Z": "a0d1fe37"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcCreatePhotoAlbum.cpp": {
   "category": "game",
   "functions": {
