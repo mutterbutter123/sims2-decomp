@@ -7967,6 +7967,15 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZTextOStream.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZTextODSStream@@UAEPAXI@Z": "a01b5829",
+   "??_GcRZTextOStream@@UAEPAXI@Z": "a01b5848"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZThread.cpp": {
   "category": "game",
   "functions": {
