@@ -8555,6 +8555,18 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cEventModifierBase.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcEventModifierBase@@UAEPAXI@Z": "a0225ff1",
+   "?Init@cEventModifierBase@@UAE_NXZ": "a0240684",
+   "?QueryInterface@cEventModifierBase@@UAE_NIPAPAX@Z": "a0241d4d",
+   "?Release@cEventModifierBase@@UAEIXZ": "a0241d7e",
+   "?Shutdown@cEventModifierBase@@UAE_NXZ": "a0241dae"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cFlagSet.cpp": {
   "category": "game",
   "functions": {
