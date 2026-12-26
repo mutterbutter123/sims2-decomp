@@ -16980,6 +16980,18 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcInflScorePopup.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcInfluenceScorePopup@@UAE@XZ": "a0759a33",
+   "??_GcTSWinProcInfluenceScorePopup@@UAEPAXI@Z": "a0759bb7",
+   "?GetWindowID@cTSWinProcInfluenceScorePopup@@UAEIXZ": "a0759c3f",
+   "?QueryInterface@cTSWinProcInfluenceScorePopup@@UAE_NIPAPAX@Z": "a075c312",
+   "?onAttach@cTSWinProcInfluenceScorePopup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075ce13"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcInterestThumbnail.cpp": {
   "category": "game",
   "functions": {
