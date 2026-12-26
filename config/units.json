@@ -18379,6 +18379,21 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTriangleRoofRest.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetMaxElevation@cEvenTriangleFirstHalfGable@@UAEMXZ": "a07a795e",
+   "?UpdateDiagonalInfo@cEvenTriangleSecondHalfHipped@@UAEHXZ": "a07a927a",
+   "?UpdateDiagonalInfo@cEvenTriangleSecondMansard@@UAEHXZ": "a07a9398",
+   "?UpdateDiagonalInfo@cOddTriangleFirstHalfHipped@@UAEHXZ": "a07a9418",
+   "?UpdateDiagonalInfo@cOddTriangleFirstMansard@@UAEHXZ": "a07a9532",
+   "?UpdateDiagonalInfo@cOddTriangleSecondHalfHipped@@UAEHXZ": "a07a95b0",
+   "?UpdateDiagonalInfo@cOddTriangleSecondMansard@@UAEHXZ": "a07a96d2",
+   "?UpdatePeakInfo@cOddTriangleSecondGable@@UAEHXZ": "a07a9910"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cViewersVisibilityQueryFilter.cpp": {
   "category": "game",
   "functions": {
