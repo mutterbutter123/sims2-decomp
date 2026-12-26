@@ -7967,6 +7967,15 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZSystemInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZProcessMemoryInfo@@UAEPAXI@Z": "a01babf3",
+   "??_GcRZVersion@@UAEPAXI@Z": "a01c992d"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZTextFile.cpp": {
   "category": "game",
   "functions": {
