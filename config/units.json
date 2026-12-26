@@ -11567,6 +11567,17 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSLearnedBehaviors.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSLearnedBehaviors@@UAEPAXI@Z": "a055c7a0",
+   "?QueryInterface@cTSLearnedBehaviors@@UAE_NIPAPAX@Z": "a055d340"
+  },
+  "locals": {
+   "__ehhandler$??_GcTSLearnedBehaviors@@UAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSLightEffect.cpp": {
   "category": "game",
   "functions": {
