@@ -3120,6 +3120,7 @@
  "??_7cGZPersistDBSegment@@6B@": "a0e5e8c4",
  "??_7cGZPersistDBSegmentMultiPackedFiles@@6BcGZPersistDBSegment@@@": "a0e60504",
  "??_7cGZPersistDBSegmentMultiPackedFiles@@6BcIGZDBSegmentMultiPackedFiles@@@": "a0e605d0",
+ "??_7cGZPersistResource@@6B@": "a0e603ac",
  "??_7cGZPersistResourceFactory@@6B@": "a0e603e4",
  "??_7cGZRESIDtoExtensionMap@@6B@": "a0e5ed38",
  "??_7cGZScriptVocab@@6B@": "a0e47e28",

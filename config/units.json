@@ -2302,6 +2302,18 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZPersistResource.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZPersistResource@@UAEPAXI@Z": "a09b6050",
+   "?AddRef@cGZPersistResource@@UAEIXZ": "a099ba50",
+   "?Release@cGZPersistResource@@UAEIXZ": "a09b6260",
+   "?SetKey@cGZPersistResource@@UAE_NABUcGZPersistResourceKey@@@Z": "a04f3d80",
+   "?SetType@cGZPersistResource@@UAE_NI@Z": "a01eeb70"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZPersistResourceFactory.cpp": {
   "category": "game",
   "functions": {
