@@ -21909,6 +21909,15 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcNbhSubPanel.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsVisible@cTSWinProcNeighborhoodSubPanel@@UAE_NXZ": "a074a71f",
+   "?SetVisible@cTSWinProcNeighborhoodSubPanel@@UAEX_N@Z": "a074b5d7"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcNbhUCPCANHObjects.cpp": {
   "category": "game",
   "functions": {
