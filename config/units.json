@@ -6110,6 +6110,26 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZKeyboard.cpp": {
+  "category": "game",
+  "functions": {
+   "??$remove_if@V<lambda_d8af7fe5464011995433182d290b6298>@@@?$list@IV?$allocator@I@std@@@std@@QAE?A_PV<lambda_d8af7fe5464011995433182d290b6298>@@@Z": "a092fd10",
+   "??0?$list@IV?$allocator@I@std@@@std@@QAE@XZ": "a0141d1c",
+   "??0cRZKeyboard@@QAE@XZ": "a09cff2f",
+   "?CharIsModifier@cRZKeyboard@@UAE_NI@Z": "a09cff4b",
+   "?ClearKeyboard@cRZKeyboard@@UAEXXZ": "a09cff68",
+   "?GetToggleKeyState@@YA_NH@Z": "a09d003b",
+   "?IsKeyDown@cRZKeyboard@@UAE_NI@Z": "a09cffcc",
+   "?IsKeyDown@cRZKeyboard@@UAE_NII@Z": "a09cffd7",
+   "?IsKeyDownNow@cRZKeyboard@@UAE_NI@Z": "a09cfff9",
+   "?IsToggleKeySet@cRZKeyboard@@UAE_NI@Z": "a09d002e",
+   "?ProcessKeyDown@cRZKeyboard@@UAEXI@Z": "a09d0048",
+   "?ProcessKeyUp@cRZKeyboard@@UAEXI@Z": "a09d006a",
+   "?_Unchecked_erase@?$list@IV?$allocator@I@std@@@std@@AAEPAU?$_List_node@IPAX@2@PAU32@QAU32@@Z": "a01c64c6"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZLanguageManager.cpp": {
   "category": "game",
   "copies": {
