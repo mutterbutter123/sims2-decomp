@@ -11406,6 +11406,7 @@
   "category": "game",
   "functions": {
    "??_EcTSEffectsResource@@W3AEPAXI@Z": "a0bd2e3b",
+   "??_EcTSEffectsResource@@WHI@AEPAXI@Z": "a0bd2e43",
    "?AddRef@cTSEffectsResource@@UAEIXZ": "a0bd2ea0",
    "?AddToCollection@cTSEffectsResource@@UAE_NPAVcITSEffectsCollection@@@Z": "a0bd2ec0",
    "?GetName@cTSEffectsResource@@UAEPBDXZ": "a0bd3070",
