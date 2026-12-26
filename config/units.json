@@ -11826,6 +11826,28 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSPersistGroupIDTranslation.cpp": {
+  "category": "game",
+  "copies": {
+   "?_Forced_rehash@?$_Hash@V?$_Umap_traits@IIV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@IAEXI@Z": "a01601c0"
+  },
+  "functions": {
+   "??$_Find_last@I@?$_Hash@V?$_Umap_traits@IIV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@U?$pair@$$CBII@std@@PAX@std@@@1@ABII@Z": "a015ac20",
+   "??$_Try_emplace@ABI$$V@?$_Hash@V?$_Umap_traits@IIV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_List_node@U?$pair@$$CBII@std@@PAX@std@@_N@1@ABI@Z": "a015b2b0",
+   "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBII@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBII@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
+   "??1?$_Hash@V?$_Umap_traits@IIV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@QAE@XZ": "a015d6a0",
+   "??_GcTSPersistGroupIDTranslation@@UAEPAXI@Z": "a01f98a0",
+   "?AddGroupTranslation@cTSPersistGroupIDTranslation@@UAEXII@Z": "a01f98e0",
+   "?QueryInterface@cTSPersistGroupIDTranslation@@UAE_NIPAPAX@Z": "a01f9a30",
+   "?Translate@cTSPersistGroupIDTranslation@@UAE_NABUcGZPersistResourceKey@@PAU2@@Z": "a01f9ad0",
+   "?_Assign_grow@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBII@std@@@std@@@std@@@std@@@std@@@std@@QAEXIV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBII@std@@@std@@@std@@@2@@Z": "a015fdc0",
+   "?_Forced_rehash@?$_Hash@V?$_Umap_traits@IIV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@IAEXI@Z": "a01601c0"
+  },
+  "locals": {
+   "__ehhandler$??$_Try_emplace@ABI$$V@?$_Hash@V?$_Umap_traits@IIV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_List_node@U?$pair@$$CBII@std@@PAX@std@@_N@1@ABI@Z": "a0d198d5"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSPersistSpeculativeLoader.cpp": {
   "category": "game",
   "functions": {
