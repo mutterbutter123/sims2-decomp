@@ -17363,6 +17363,15 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSHoverProxyFilter.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSHoverProxyFilter@@UAE_NIPAPAX@Z": "a0743f16",
+   "?Release@cTSHoverProxyFilter@@UAEIXZ": "a0743f8d"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSKissingCodeThumbnail.cpp": {
   "category": "game",
   "functions": {
