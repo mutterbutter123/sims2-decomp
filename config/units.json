@@ -19047,6 +19047,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSScriptedProgressDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSScriptedProgressDialog@@UAE_NIPAPAX@Z": "a07c02f1"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSSeasonDial.cpp": {
   "category": "game",
   "functions": {
