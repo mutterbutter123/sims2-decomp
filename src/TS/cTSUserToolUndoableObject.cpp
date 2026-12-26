@@ -14,8 +14,8 @@ public:
     virtual void Object10();
     virtual void Object11();
     virtual void Object12();
-    virtual void Object13();
-    virtual void Object14();
+    virtual short Object13(short index);  // guess
+    virtual void Object14(short index, short value);  // guess
     virtual void Object15();
     virtual void Object16();
     virtual void Object17();
@@ -227,6 +227,13 @@ cTSUserToolUndoableObject::cTSUserToolUndoableObject() {  // guess
 bool cTSUserToolUndoableObject::Shutdown() {
     if (mMode == 2) RemoveHeldObject();
     return cTSUserToolUndoable::Shutdown();
+}
+
+void cTSUserToolUndoableObject::UpdateLighting() {
+    if (mbUnknown7C && mObject) {
+        short value = mObject->Object13(8);
+        mObject->Object14(8, value | 0x400);
+    }
 }
 
 // Not matching yet
