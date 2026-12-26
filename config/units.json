@@ -9575,6 +9575,18 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSDataTables.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetGZCLSID@cTSDataTables@@UAEIXZ": "a0b62ae0",
+   "?GetName@cTSDataTables@@UAE_NAAVcIGZString@@@Z": "a0b62c30",
+   "?QueryInterface@cTSDataTables@@UAE_NIPAPAX@Z": "a0b63200",
+   "?Read@cTSDataTables@@UAE_NAAVcIGZIStream@@@Z": "a0b63280",
+   "?Write@cTSDataTables@@UAE_NAAVcIGZOStream@@@Z": "a0b63ba0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSEffectsCollection.cpp": {
   "category": "game",
   "functions": {
