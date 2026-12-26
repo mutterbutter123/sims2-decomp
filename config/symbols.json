@@ -3245,6 +3245,7 @@
  "??_7cPatternEntryFactory@@6BcRZUnknown@@@": "a0e91d2c",
  "??_7cPatternFilter@@6B@": "a0eb5238",
  "??_7cPatternKeyFilter@@6B@": "a0eb5238",
+ "??_7cPatternParsingFilter@@6B@": "a0e91fe4",
  "??_7cPersistKeyFilter@@6B@": "a0e91fe4",
  "??_7cPropertyFloat32@@6B@": "a0da3d70",
  "??_7cPropertySint32@@6B@": "a0da3d48",

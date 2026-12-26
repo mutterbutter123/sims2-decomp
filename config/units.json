@@ -8999,6 +8999,15 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cPatternParsingFilter.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcPatternParsingFilter@@UAEPAXI@Z": "a0c0ed68",
+   "?IsKeyIncluded@cPatternParsingFilter@@UAE_NABUcGZPersistResourceKey@@@Z": "a0c10965"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cRSCNumTransformsFunction.cpp": {
   "category": "game",
   "functions": {
