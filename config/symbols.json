@@ -6630,6 +6630,7 @@
  "?Win90@cIGZWin@@UAEXJ@Z": "a0932bdd",
  "?Win92@cGZWin@@UAEXJ@Z": "a03af6b0",
  "?Win98@cIGZWin@@UAEXPAVcIGZUnknown@@I@Z": "a0932be5",
+ "?WrapText@@YAXAAVcIGZString@@JPAVcIGZFont@@@Z": "a09611e0",
  "?Write@cEdithMTObject@@UAE_NAAVcIGZOStream@@@Z": "a05498d0",
  "?Write@cMemoryStackDump@@QAEXAAJI_NAAVcIGZString@@@Z": "a0c69e73",
  "?Write@cPropertySetStreamer@@QAE_NAAVcIGZOStream@@PAV?$cGZPropertySetT@U?$cKeyUint32TraitsT@K$0?BEEOPDCD@$0GLLCCPDM@@@@@I@Z": "a0242899",

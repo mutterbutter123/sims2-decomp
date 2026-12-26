@@ -4865,6 +4865,21 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinToolTip.cpp": {
+  "category": "game",
+  "functions": {
+   "?CopyTipInfo@cGZWinToolTip@@UAE_NABUtGZTipInfo@@@Z": "a0960c39",
+   "?DoMessage@cGZWinToolTip@@UAE_NAAUcGZMessage@@@Z": "a0960cf6",
+   "?Init@cGZWinToolTip@@UAE_NXZ": "a0960e65",
+   "?QueryInterface@cGZWinToolTip@@UAE_NIPAPAX@Z": "a0961028",
+   "?SetFont@cGZWinToolTip@@UAE_NPAVcIGZFont@@DD@Z": "a096108a",
+   "?Shutdown@cGZWinToolTip@@UAE_NXZ": "a09610e8",
+   "?_Xran@?$_String_val@U?$_Simple_types@D@std@@@std@@SAXXZ": "a01443bb",
+   "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@I@Z": "a01adb3e"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinTreeView.cpp": {
   "category": "game",
   "functions": {
