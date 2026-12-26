@@ -4780,6 +4780,35 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinProcMgr.cpp": {
+  "category": "game",
+  "functions": {
+   "?CreateGZWin@cGZWinProcMgr@@UAE_NIIIPAPAX@Z": "a0cc6e00",
+   "?CreateGZWin@cGZWinProcMgr@@UAE_NIIPAPAX@Z": "a0cc6ed0",
+   "?CreateGZWin@cGZWinProcMgr@@UAE_NPAVcIGZUnknown@@IIPAPAX@Z": "a0cc6fa0",
+   "?CreateGZWin@cGZWinProcMgr@@UAE_NPAVcIGZUnknown@@IPAPAX@Z": "a0cc7030",
+   "?GetClassObject@cGZWinProcMgr@@UAE_NIIPAPAX@Z": "a0cc7130",
+   "?QueryInterface@cGZWinProcMgr@@UAE_NIPAPAX@Z": "a0cc7140",
+   "?Shutdown@cGZWinProcMgr@@UAE_NXZ": "a0cc7190"
+  },
+  "locals": {
+   "__ehhandler$?CreateGZWin@cGZWinProcMgr@@UAE_NIIIPAPAX@Z": "a0d2f625",
+   "__ehhandler$?CreateGZWin@cGZWinProcMgr@@UAE_NIIPAPAX@Z": "a0d2f625",
+   "__ehhandler$?CreateGZWin@cGZWinProcMgr@@UAE_NPAVcIGZUnknown@@IIPAPAX@Z": "a0d190bd",
+   "__ehhandler$?CreateGZWin@cGZWinProcMgr@@UAE_NPAVcIGZUnknown@@IPAPAX@Z": "a0d190bd"
+  },
+  "profile": "cpp"
+ },
+ "src/GZ/cGZWinProcMgr_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?create_ctrl@cGZWinProcMgr@@QAE_NIAAV?$cRZCtrlRef@VcIGZUnknown@@@@@Z": "a0cc71c0"
+  },
+  "locals": {
+   "__ehhandler$?create_ctrl@cGZWinProcMgr@@QAE_NIAAV?$cRZCtrlRef@VcIGZUnknown@@@@@Z": "a0d1bd7d"
+  },
+  "profile": "cpp"
+ },
  "src/GZ/cGZWinScrollbar.cpp": {
   "category": "game",
   "functions": {
