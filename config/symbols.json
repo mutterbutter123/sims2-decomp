@@ -2203,6 +2203,7 @@
  "??1cTSCustomStationLoader@@QAE@XZ": "a023a898",
  "??1cTSDevice@@QAE@XZ": "a0cce860",
  "??1cTSDirectoryIterator@@QAE@XZ": "a01f6090",
+ "??1cTSEdithWinEventListener@@UAE@XZ": "a0722cf3",
  "??1cTSEffectsCollection@@UAE@XZ": "a0bd7670",
  "??1cTSEffectsManager@@UAE@XZ": "a0bc5500",
  "??1cTSEffectsResourceFactory@@UAE@XZ": "a0bd2e30",

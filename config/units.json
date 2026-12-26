@@ -10817,6 +10817,18 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSEdithWinEventListener.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSEdithWinEventListener@@UAEPAXI@Z": "a0722ded",
+   "?DoMessage@cTSEdithWinEventListener@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0723110",
+   "?QueryInterface@cTSEdithWinEventListener@@UAE_NIPAPAX@Z": "a0723782"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSEdithWinEventListener@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d60675"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSEffectsCollection.cpp": {
   "category": "game",
   "functions": {
