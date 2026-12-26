@@ -21243,6 +21243,7 @@
    "?ApplySelection@cTSWinProcCollectionDialog@@UAE_NI@Z": "a07b9ef7",
    "?CreateThumbnail@cTSWinProcCollectionDialog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a07b9d54",
    "?DoModal@cTSWinProcCollectionDialog@@UAE_NXZ": "a07ba3e3",
+   "?GetFlags@cTSWinProcCollectionDialog@@UAEIXZ": "a07b9f86",
    "?Init@cTSWinProcCollectionDialog@@UAEXPAVcIGZWin@@@Z": "a07b9fb4",
    "?QueryInterface@cTSWinProcCollectionDialog@@UAE_NIPAPAX@Z": "a07ba11e",
    "?SetFlags@cTSWinProcCollectionDialog@@UAEXI@Z": "a07ba301",
