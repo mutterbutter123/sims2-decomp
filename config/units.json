@@ -10007,6 +10007,18 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioDtors.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAudioMusicDirectory@@UAEPAXI@Z": "a0237053",
+   "??_GcTSAudioMusicManagerState@@UAEPAXI@Z": "a0239cf7",
+   "??_GcTSAudioResourceFileNameToResKeyConverter@@UAEPAXI@Z": "a02339a7",
+   "??_GcTSAudioResourceMemoryBuffer@@UAEPAXI@Z": "a023b4f1",
+   "??_GcTSAudioSoundStitcher@@UAEPAXI@Z": "a0243200"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioEvent.cpp": {
   "category": "game",
   "functions": {
