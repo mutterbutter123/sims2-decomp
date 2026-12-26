@@ -8328,6 +8328,15 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cHitFileNameToKey.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcHitFileNameToResKeyConverter@@UAEPAXI@Z": "a0b2a994",
+   "?QueryInterface@cHitFileNameToResKeyConverter@@UAE_NIPAPAX@Z": "a0234055"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/TS/cHitPropertySetResource.cpp": {
   "category": "game",
   "functions": {
