@@ -8539,6 +8539,19 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioObjectUpdateDemon.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cTSAudioTSObjectUpdateDemon@@UAEIXZ": "a02239ab",
+   "?Init@cTSAudioTSObjectUpdateDemon@@UAE_NXZ": "a0229d1e",
+   "?OnTick@cTSAudioTSObjectUpdateDemon@@UAE_NI@Z": "a0229e45",
+   "?QueryInterface@cTSAudioTSObjectUpdateDemon@@UAE_NIPAPAX@Z": "a0229e98",
+   "?Release@cTSAudioTSObjectUpdateDemon@@UAEIXZ": "a02252e3",
+   "?Shutdown@cTSAudioTSObjectUpdateDemon@@UAE_NXZ": "a0229fbc"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioResSoundMetaData.cpp": {
   "category": "game",
   "functions": {
