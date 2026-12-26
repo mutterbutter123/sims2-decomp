@@ -10580,9 +10580,12 @@
  "src/TS/cTSBadge.cpp": {
   "category": "game",
   "functions": {
+   "??_GcTSBadge@@UAEPAXI@Z": "a05b0e80",
    "?QueryInterface@cTSBadge@@UAE_NIPAPAX@Z": "a05b1090"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??_GcTSBadge@@UAEPAXI@Z": "a0d18d70"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSBaseLotInfo.cpp": {
