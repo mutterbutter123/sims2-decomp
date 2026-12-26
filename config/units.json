@@ -14804,6 +14804,16 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSSlotDescriptor.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSSlotDescriptor@@UAE_NIPAPAX@Z": "a04dbf00",
+   "?Release@cTSSlotDescriptor@@UAEIXZ": "a04dc540",
+   "?Write@cTSSlotDescriptor@@UAE_NAAVcIGZOStream@@@Z": "a04dcae0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSSlotLoader.cpp": {
   "category": "game",
   "functions": {
