@@ -7690,6 +7690,19 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZWinKeyAcceleratorRes.cpp": {
+  "category": "game",
+  "functions": {
+   "?DebugClassTag@cRZWinKeyAcceleratorRes@@UAE_NAAVcIGZString@@@Z": "a09bd490",
+   "?QueryInterface@cRZWinKeyAcceleratorRes@@UAE_NIPAPAX@Z": "a09bd640",
+   "?QueryInterface@cRZWinKeyAcceleratorRes@@W3AE_NIPAPAX@Z": "a09bd667",
+   "?RegisterResources@cRZWinKeyAcceleratorRes@@UAE_NPAVcIGZWinKeyAccelerator@@@Z": "a09bd670",
+   "?Release@cRZWinKeyAcceleratorRes@@UAEIXZ": "a09bd6e0",
+   "?Release@cRZWinKeyAcceleratorRes@@W3AEIXZ": "a09bd6e8"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/TS/Expansion.cpp": {
   "category": "game",
   "functions": {
