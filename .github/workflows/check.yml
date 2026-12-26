@@ -43,7 +43,7 @@ jobs:
       - name: Source rules
         run: python tools/test_check_rules.py && python tools/check_rules.py
       - name: Test regression and review policy
-        run: python tools/test_policy.py && python tools/test_reviewer_policy.py
+        run: python tools/test_policy.py && python tools/test_reviewer_policy.py && python tools/test_rounds.py
       - name: Verify matches
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
