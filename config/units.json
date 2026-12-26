@@ -8313,6 +8313,18 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cCharacterCheats.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cPlumbBobToggle@@UAEXPAVcICommandArguments@@@Z": "a0418910",
+   "?GetName@cAddNeighborToFamily@@UAEPBDXZ": "a0419e90",
+   "?GetName@cDumpWants@@UAEPBDXZ": "a0491a90",
+   "?GetName@cForceTwins@@UAEPBDXZ": "a0419f00",
+   "?GetName@cPlumbBobToggle@@UAEPBDXZ": "a0419f60"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cEMAliasModifier.cpp": {
   "category": "game",
   "functions": {
