@@ -14767,6 +14767,18 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSTestMap.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetBoundingRect@cTSTestMap@@UAEXPAM000@Z": "a0bd97a0",
+   "?Height@cTSTestMap@@UAEMMM@Z": "a0bd97d0",
+   "?PointInMap@cTSTestMap@@UAE_NMM@Z": "a0bd9960",
+   "?QueryInterface@cTSTestMap@@UAE_NIPAPAX@Z": "a0bd99d0",
+   "?WaterLevel@cTSTestMap@@UAEMXZ": "a0bd9b70"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSTextureRecipeImageData.cpp": {
   "category": "game",
   "functions": {
