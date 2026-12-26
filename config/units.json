@@ -9710,6 +9710,19 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioSoundManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?DoCompletionFunction@cTSAudioSoundManager@@UAEXPAVcIGZSnd@@@Z": "a0219385",
+   "?GetServiceID@cTSAudioSoundManager@@UAEIXZ": "a021a225",
+   "?QueryInterface@cTSAudioSoundManager@@UAE_NIPAPAX@Z": "a021b144",
+   "?Update@cTSAudioSoundManager@@UAEXJ@Z": "a021d15c"
+  },
+  "locals": {
+   "__ehhandler$?DoCompletionFunction@cTSAudioSoundManager@@UAEXPAVcIGZSnd@@@Z": "a0d20589"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioSoundMultiPlaylist.cpp": {
   "category": "game",
   "functions": {
