@@ -3288,6 +3288,8 @@
  "??_7cRZSystemService@@6BcRZUnknownMT@@@": "a0da3090",
  "??_7cRZThread@@6B@": "a0da3168",
  "??_7cRZVariant@@6B@": "a0e6180c",
+ "??_7cReflectionViewerVisibilityQueryFilter@@6BcIVisibilityQueryFilter@@@": "a0db7b00",
+ "??_7cReflectionViewerVisibilityQueryFilter@@6BcRZUnknown@@@": "a0db7ae4",
  "??_7cSLTokenRecord@@6B@": "a0e6061c",
  "??_7cSLTokenResourceFactory@@6B@": "a0e606b4",
  "??_7cSLTokenSerialRecordIO@@6B@": "a0e606ec",

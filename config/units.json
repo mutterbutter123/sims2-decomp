@@ -8999,6 +8999,17 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cReflectionViewerVisFilter.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcReflectionViewerVisibilityQueryFilter@@UAEPAXI@Z": "a030bc90",
+   "?IsVisible@cReflectionViewerVisibilityQueryFilter@@UAE_NPAVcISceneObject@@I@Z": "a030c8c0"
+  },
+  "locals": {
+   "__ehhandler$?IsVisible@cReflectionViewerVisibilityQueryFilter@@UAE_NPAVcISceneObject@@I@Z": "a0d1cd3d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cSLTokenRecord.cpp": {
   "category": "game",
   "functions": {
