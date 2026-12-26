@@ -4696,6 +4696,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinIMEKeyMessage.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cGZWinIMEKeyMessage@@UAE_NIPAPAX@Z": "a0971e95"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cGZWinIMEProxy.cpp": {
   "category": "game",
   "functions": {
