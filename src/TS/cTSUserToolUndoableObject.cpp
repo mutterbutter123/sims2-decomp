@@ -111,6 +111,52 @@ public:
     virtual int GetMode();  // guess
 };
 cTSSimulatorMode* GetSimulatorMode();
+class cITSSelectorSystem : public cIGZUnknown {  // guess
+public:
+    virtual void Selector03();
+    virtual void Selector04();
+    virtual void Selector05();
+    virtual void Selector06();
+    virtual void Selector07();
+    virtual void Selector08();
+    virtual void Selector09();
+    virtual void Selector10();
+    virtual void Selector11();
+    virtual void Selector12();
+    virtual void Selector13();
+    virtual void Selector14();
+    virtual void Selector15();
+    virtual void Selector16();
+    virtual void Selector17(short id);  // guess
+};
+class cITSNeighborhoodSystem : public cIGZUnknown {  // guess
+public:
+    virtual void Hood03();
+    virtual void Hood04();
+    virtual void Hood05();
+    virtual void Hood06();
+    virtual void Hood07();
+    virtual void Hood08();
+    virtual void Hood09();
+    virtual void Hood10();
+    virtual void Hood11();
+    virtual void Hood12();
+    virtual void Hood13();
+    virtual void Hood14();
+    virtual void Hood15();
+    virtual void Hood16();
+    virtual void Hood17();
+    virtual void Hood18();
+    virtual void Hood19();
+    virtual void Hood20();
+    virtual void Hood21();
+    virtual void Hood22();
+    virtual void Hood23();
+    virtual void Hood24();
+    virtual void Hood25();
+    virtual cITSSelectorSystem* Unknown26();  // guess
+};
+cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
 bool IsStairs(cITSObject* object);
 bool IsElevator(cITSObject* object);
@@ -233,6 +279,18 @@ void cTSUserToolUndoableObject::UpdateLighting() {
     if (mbUnknown7C && mObject) {
         short value = mObject->Object13(8);
         mObject->Object14(8, value | 0x400);
+    }
+}
+
+void cTSUserToolUndoableObject::RemoveHeldObject() {
+    if (mObject) {
+        int id = mObject->GetID();
+        mObject = 0;
+        cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+        if (system) {
+            cITSSelectorSystem* selectorSystem = system->Unknown26();
+            if (selectorSystem) selectorSystem->Selector17(id);
+        }
     }
 }
 
