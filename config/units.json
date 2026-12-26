@@ -14110,6 +14110,15 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSProductWall.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSProductWall@@UAEPAXI@Z": "a0c20736",
+   "?CloneProduct@cTSProductWall@@UAEXPAV1@@Z": "a0c2089c"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSRelationshipEntry.cpp": {
   "category": "game",
   "functions": {
