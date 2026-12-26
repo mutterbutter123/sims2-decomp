@@ -6644,6 +6644,18 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZIStream.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZIStream@@UAEPAXI@Z": "a01b578e",
+   "?GetFloat32@cRZIStream@@UAE_NAAM@Z": "a01b5982",
+   "?GetFloat64@cRZIStream@@UAE_NAAN@Z": "a01b59c0",
+   "?GetGZSerializable@cRZIStream@@UAE_NAAVcIGZSerializable@@@Z": "a01b59ce",
+   "?QueryInterface@cRZIStream@@UAE_NIPAPAX@Z": "a01b5f48"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZIniFile.cpp": {
   "category": "game",
   "functions": {
