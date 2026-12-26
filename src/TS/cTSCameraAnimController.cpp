@@ -191,7 +191,6 @@ public:
 // guess
 cTSCameraAnimatedController::cTSCameraAnimatedController() {}
 
-
 bool cTSCameraAnimatedController::QueryInterface(uint32 id, void** out) {
     if (!out)
         return false;
