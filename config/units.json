@@ -8094,6 +8094,21 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSArchiveDesc.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSArchiveDesc@@UAEPAXI@Z": "a04efc90",
+   "?Clear@cTSArchiveDesc@@UAEXXZ": "a04f0250",
+   "?GetString@cTSArchiveDesc@@UAE_NKAAVcIGZString@@@Z": "a04f07f0",
+   "?QueryInterface@cTSArchiveDesc@@UAE_NIPAPAX@Z": "a04f0850",
+   "?SetString@cTSArchiveDesc@@UAEXKABVcIGZString@@@Z": "a04f08f0",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+  },
+  "locals": {
+   "__ehhandler$?SetString@cTSArchiveDesc@@UAEXKABVcIGZString@@@Z": "a0d4317d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSArchiveReader.cpp": {
   "category": "game",
   "functions": {
