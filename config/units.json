@@ -9493,6 +9493,21 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cLogReporterCheats.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetDescription@cLogFileCheat@@UAEPBDI@Z": "a0cac6e0",
+   "?GetDescription@cLogReporterPropCheat@@UAEPBDI@Z": "a0cac750",
+   "?GetDescription@cLogSettingsCheat@@UAEPBDI@Z": "a0cac770",
+   "?GetDescription@cLogWindowCheat@@UAEPBDI@Z": "a0cac780",
+   "?GetName@cLogFileCheat@@UAEPBDXZ": "a0caf3a0",
+   "?GetName@cLogReporterPropCheat@@UAEPBDXZ": "a0caf410",
+   "?GetName@cLogSettingsCheat@@UAEPBDXZ": "a0caf430",
+   "?GetName@cLogWindowCheat@@UAEPBDXZ": "a0caf440"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cMaterialAttributesCommand.cpp": {
   "category": "game",
   "functions": {
