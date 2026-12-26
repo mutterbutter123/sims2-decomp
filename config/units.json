@@ -5631,6 +5631,7 @@
    "?GetLineCount@cGZWinTextEdit@@UAEIXZ": "a094f83e",
    "?GetOutlineUse@cGZWinTextEdit@@UAEXAA_NAAI@Z": "a094f84f",
    "?GetScrollX@cGZWinTextEdit@@QAEJXZ": "a094f51f",
+   "?GetText@cGZWinTextEdit@@UAEXAAVcIGZString@@@Z": "a01c1c61",
    "?GetText@cGZWinTextEdit@@UAEXPADAAI@Z": "a094fa47",
    "?GetTextArea@cGZWinTextEdit@@UAEXAAUcRZRect@@@Z": "a094fa6c",
    "?HasPrompt@cGZWinTextEdit@@UAE_NXZ": "a094fa9e",
@@ -7960,6 +7961,8 @@
   "category": "game",
   "functions": {
    "??8cRZRect@@QBE_NABU0@@Z": "a02144da",
+   "?Contains@cRZRect@@QBE_NABUcRZPoint@@@Z": "a085c340",
+   "?Contains@cRZRect@@QBE_NJJ@Z": "a05bbc56",
    "?PtInRect@cRZRect@@QBE_NJJ@Z": "a05c8b6d"
   },
   "locals": {},
