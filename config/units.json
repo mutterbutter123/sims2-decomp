@@ -11226,6 +11226,32 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSDataImporterExporter.cpp": {
+  "category": "game",
+  "functions": {
+   "??1?$vector@PAVcITSDataContainer@@V?$cRZAllocator@PAVcITSDataContainer@@@@@std@@QAE@XZ": "a0195720",
+   "??_GcTSDataImporterExporter@@UAEPAXI@Z": "a0cd75b0",
+   "?Export@cTSDataImporterExporter@@UAE_NPAVcITSDataImportExportContext@@@Z": "a0cd75d0",
+   "?Import@cTSDataImporterExporter@@UAE_NPAVcITSDataImportExportContext@@@Z": "a0cd7770",
+   "?Load@cTSDataImporterExporter@@UAE_NPAVcIGZPersistDBSegment@@KKPAPAX@Z": "a0cd7870",
+   "?QueryInterface@cTSDataImporterExporter@@UAE_NIPAPAX@Z": "a0cd79e0"
+  },
+  "locals": {
+   "__ehhandler$??1?$vector@PAVcITSDataContainer@@V?$cRZAllocator@PAVcITSDataContainer@@@@@std@@QAE@XZ": "a0d18e90",
+   "__ehhandler$?Export@cTSDataImporterExporter@@UAE_NPAVcITSDataImportExportContext@@@Z": "a0d8b575",
+   "__ehhandler$?Import@cTSDataImporterExporter@@UAE_NPAVcITSDataImportExportContext@@@Z": "a0d3e64d",
+   "__ehhandler$?Load@cTSDataImporterExporter@@UAE_NPAVcIGZPersistDBSegment@@KKPAPAX@Z": "a0d3f395"
+  },
+  "profile": "cpp"
+ },
+ "src/TS/cTSDataImporterExporter_b.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSDataImporterExporter@@UAE@XZ": "a0cd75a0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSDataTables.cpp": {
   "category": "game",
   "functions": {
