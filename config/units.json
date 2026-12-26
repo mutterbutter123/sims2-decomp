@@ -4343,6 +4343,16 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinKeyAccelResFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZWinKeyAcceleratorResFactory@@UAEPAXI@Z": "a09b3010",
+   "?SerialRead@cGZWinKeyAcceleratorResFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a09bd6f0",
+   "?SerialWrite@cGZWinKeyAcceleratorResFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a09beb10"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZWinLineInput.cpp": {
   "category": "game",
   "functions": {
