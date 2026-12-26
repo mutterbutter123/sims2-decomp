@@ -9705,6 +9705,21 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSFactoryFamilyRelationships.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSPersistResourceFactoryFamilyRelationshipArray@@UAEPAXI@Z": "a04f2170",
+   "?CreateInstance@cTSPersistResourceFactoryFamilyRelationshipArray@@UAE_NIIPAPAXIPAVcIGZUnknown@@@Z": "a04f25d0",
+   "?Read@cTSPersistResourceFactoryFamilyRelationshipArray@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBRecord@@@Z": "a04f3280",
+   "?Write@cTSPersistResourceFactoryFamilyRelationshipArray@@UAE_NABVcIGZPersistResource@@AAVcIGZPersistDBRecord@@@Z": "a04f3f70"
+  },
+  "locals": {
+   "__ehhandler$?CreateInstance@cTSPersistResourceFactoryFamilyRelationshipArray@@UAE_NIIPAPAXIPAVcIGZUnknown@@@Z": "a0d4336c",
+   "__ehhandler$?Read@cTSPersistResourceFactoryFamilyRelationshipArray@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBRecord@@@Z": "a0d190bd",
+   "__ehhandler$?Write@cTSPersistResourceFactoryFamilyRelationshipArray@@UAE_NABVcIGZPersistResource@@AAVcIGZPersistDBRecord@@@Z": "a0d190bd"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSFactoryNeighborGenetic.cpp": {
   "category": "game",
   "functions": {
