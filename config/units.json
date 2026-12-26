@@ -7667,6 +7667,16 @@
   },
   "profile": "cpp_size"
  },
+ "src/GZ/cRZNullIStream.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZNullIStream@@UAEPAXI@Z": "a01b57ad",
+   "?GetVoid@cRZNullIStream@@UAE_NPAXK@Z": "a01b5f33",
+   "?Skip@cRZNullIStream@@UAE_NK@Z": "a01b672b"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZOFStream.cpp": {
   "category": "game",
   "functions": {

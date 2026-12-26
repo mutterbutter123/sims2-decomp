@@ -2175,6 +2175,7 @@
  "??1cRZMutex@@UAE@XZ": "a0c6c8c3",
  "??1cRZNameLookup@@UAE@XZ": "a0998fc0",
  "??1cRZNetSocket@@UAE@XZ": "a09999d2",
+ "??1cRZNullIStream@@UAE@XZ": "a01b52c2",
  "??1cRZNullOStream@@UAE@XZ": "a01b52cd",
  "??1cRZOFStream@@UAE@XZ": "a01b52d8",
  "??1cRZOStream@@UAE@XZ": "a01b52fb",
