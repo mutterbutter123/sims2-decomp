@@ -6072,6 +6072,27 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cRZExceptionNotification.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZExceptionNotification@@UAEPAXI@Z": "a01c8c98",
+   "?Notify@cRZExceptionNotification@@UAE_NPBDH@Z": "a01c8cb7",
+   "?QueryInterface@cRZExceptionNotification@@UAE_NIPAPAX@Z": "a01c8d3f",
+   "?Release@cRZExceptionNotification@@UAEIXZ": "a01c8d77"
+  },
+  "locals": {
+   "__ehhandler$?Notify@cRZExceptionNotification@@UAE_NPBDH@Z": "a0d1b499"
+  },
+  "profile": "cpp_size_noeh"
+ },
+ "src/GZ/cRZExceptionNotification_b.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cRZExceptionNotification@@UAE@XZ": "a01c8c91"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZFTPClient.cpp": {
   "category": "game",
   "functions": {
