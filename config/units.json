@@ -10175,6 +10175,18 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/TS/cTSAudioKeyFilter.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Find@K@?$_Tree@V?$_Tset_traits@KU?$less@K@std@@V?$allocator@K@2@$0A@@std@@@std@@ABEPAU?$_Tree_node@KPAX@1@ABK@Z": "a0144c35",
+   "??$_Find_lower_bound@K@?$_Tree@V?$_Tset_traits@KU?$less@K@std@@V?$allocator@K@2@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@KPAX@std@@@1@ABK@Z": "a0144c95",
+   "??$_Lower_bound_duplicate@K@?$_Tree@V?$_Tset_traits@KU?$less@K@std@@V?$allocator@K@2@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@KPAX@1@ABK@Z": "a0144d39",
+   "??_GcTSAudioKeyFilterByTypesAndGroups@@UAEPAXI@Z": "a022b76c",
+   "?IsKeyIncluded@cTSAudioKeyFilterByTypesAndGroups@@UAE_NABUcGZPersistResourceKey@@@Z": "a022df58"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioListener.cpp": {
   "category": "game",
   "functions": {
