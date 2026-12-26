@@ -6064,6 +6064,7 @@
  "?QueryInterface@cHitTrackPlayer@@UAE_NIPAPAX@Z": "a0b366e2",
  "?QueryInterface@cIGZUnknown@@UAE_NIPAPAX@Z": "a0b6e020",
  "?QueryInterface@cImageData@@UAE_NIPAPAX@Z": "a0ab2330",
+ "?QueryInterface@cRZIStream@@UAE_NIPAPAX@Z": "a01b5f48",
  "?QueryInterface@cRZLanguageManager@@UAE_NIPAPAX@Z": "a0c747ac",
  "?QueryInterface@cRZMessage2NetStandard@@UAE_NIPAPAX@Z": "a01c060e",
  "?QueryInterface@cRZMessage2Standard@@UAE_NIPAPAX@Z": "a01c0660",
