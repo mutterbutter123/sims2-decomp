@@ -20609,6 +20609,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcBaseUIDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcBaseUIDialog@@UAEPAXI@Z": "a07baa3d"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcBlogBinThumb.cpp": {
   "category": "game",
   "functions": {
