@@ -16471,6 +16471,7 @@
   "functions": {
    "?ClearError@cTSTreeSim@@UAEXXZ": "a05761d0",
    "?ClearTreeResultCache@cTSTreeSim@@UAEXE@Z": "a05761e0",
+   "?GetCurElem@cTSTreeSim@@UAEPAVcITSTreeStackElem@@XZ": "a0577040",
    "?GetCurrentNode@cTSTreeSim@@UAEXPAFPAG@Z": "a0577060",
    "?GetCurrentPrimitive@cTSTreeSim@@UAEFXZ": "a05770e0",
    "?GetHighLevelAction@cTSTreeSim@@UAEPAVcITSTreeStackElem@@XZ": "a05772e0",
