@@ -8309,6 +8309,28 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioEventHandler.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAudioEventHandler@@UAEPAXI@Z": "a0212fe8",
+   "?DoMessage@cTSAudioEventHandler@@UAE_NPAVcIGZMessage2@@@Z": "a0213600",
+   "?Init@cTSAudioEventHandler@@UAE_NXZ": "a0213711",
+   "?Shutdown@cTSAudioEventHandler@@UAE_NXZ": "a0213aaa"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSAudioEventHandler@@UAE_NPAVcIGZMessage2@@@Z": "a0d1fb4a",
+   "__ehhandler$?Init@cTSAudioEventHandler@@UAE_NXZ": "a0d1fb89"
+  },
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSAudioEventHandler_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSAudioEventHandler@@UAE_NIPAPAX@Z": "a02137aa"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/TS/cTSAudioEventModManager.cpp": {
   "category": "game",
   "functions": {
