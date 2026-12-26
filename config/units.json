@@ -25926,6 +25926,7 @@
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$__std_find_trivial@JI@std@@YAPAJQAJ0I@Z": "a01d8430",
+   "??0cTSWinProcSimGrid@@QAE@XZ": "a07c6d56",
    "??1cTSWinProcSimGrid@@UAE@XZ": "a07c6de9",
    "??_GcTSWinProcSimGrid@@UAEPAXI@Z": "a07c6e66",
    "?ContainsItem@cTSWinProcSimGrid@@UAE_NI@Z": "a07c6ea7",
