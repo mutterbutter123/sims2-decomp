@@ -14618,6 +14618,22 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSWantTreeManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?CreateInstance@cTSWantTreeManager@@UAE_NIIPAPAXIPAVcIGZUnknown@@@Z": "a0552370",
+   "?DoMessage@cTSWantTreeManager@@UAE_NPAVcIGZMessage2@@@Z": "a0552430",
+   "?QueryInterface@cTSWantTreeManager@@UAE_NIPAPAX@Z": "a0555490",
+   "?Read@cTSWantTreeManager@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBRecord@@@Z": "a0555f30",
+   "?ShutdownUnitTest@cTSWantTreeManager@@UAEXXZ": "a0556510"
+  },
+  "locals": {
+   "__ehhandler$?CreateInstance@cTSWantTreeManager@@UAE_NIIPAPAXIPAVcIGZUnknown@@@Z": "a0d4797f",
+   "__ehhandler$?DoMessage@cTSWantTreeManager@@UAE_NPAVcIGZMessage2@@@Z": "a0d39178",
+   "__ehhandler$?Read@cTSWantTreeManager@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBRecord@@@Z": "a0d47cf4"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSWeatherInfo.cpp": {
   "category": "game",
   "functions": {
