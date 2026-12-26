@@ -10400,6 +10400,19 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioSmallMethods.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetListBoxID@cTSUIWinListBox@@UAEIXZ": "a07d590e",
+   "?QueryInterface@cTSAudioAmbienceSceneNode@@UAE_NIPAPAX@Z": "a0237da7",
+   "?QueryInterface@cTSAudioSoundStitcherInstance@@UAE_NIPAPAX@Z": "a024479d",
+   "?QueryInterface@cTSUINotificationPresentationStrategy@@UAE_NIPAPAX@Z": "a07acd3f",
+   "?Shutdown@cTSAudioAmbiencePrimitiveAggregate@@UAE_NXZ": "a0243b73",
+   "?clear@?$vector@VcNeighborRef@@V?$allocator@VcNeighborRef@@@std@@@std@@QAEXXZ": "a0225aac"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioSoundInstance.cpp": {
   "category": "game",
   "functions": {
