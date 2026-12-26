@@ -18638,6 +18638,15 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcBadgePopup.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcBadgePopup@@UAEPAXI@Z": "a077e659",
+   "?onDetach@cTSWinProcBadgePopup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070eb5f"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcBaseObjectDialog.cpp": {
   "category": "game",
   "functions": {
