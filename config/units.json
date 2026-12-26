@@ -16584,6 +16584,15 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUIBridgeRelationInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSUIBridgeRelationshipInfo@@UAE_NIPAPAX@Z": "a061811d",
+   "?Release@cTSUIBridgeRelationshipInfo@@UAEIXZ": "a0618166"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUICollegeMajorInfo.cpp": {
   "category": "game",
   "functions": {
