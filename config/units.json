@@ -7844,6 +7844,17 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cHitResourceFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcHitResourceFactory@@UAEPAXI@Z": "a0b2f0bc",
+   "?CreateInstance@cHitResourceFactory@@UAE_NAAVcIGZPersistDBRecord@@IPAPAX@Z": "a0b2f135",
+   "?CreateInstance@cHitResourceFactory@@UAE_NIIPAPAX@Z": "a0b2f205",
+   "?QueryInterface@cHitResourceFactory@@UAE_NIPAPAX@Z": "a0b2f9e9"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/TS/cSLTokenRecord.cpp": {
   "category": "game",
   "functions": {
