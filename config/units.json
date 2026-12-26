@@ -10437,6 +10437,16 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSCameraAnimController.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSCameraAnimatedController@@UAEPAXI@Z": "a0cc2150",
+   "?QueryInterface@cTSCameraAnimatedController@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a0cc2206",
+   "?QueryInterface@cTSCameraAnimatedController@@UAE_NIPAPAX@Z": "a0cc2220"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSCameraCtrlManager.cpp": {
   "category": "game",
   "functions": {
