@@ -407,3 +407,13 @@ void cTSWinProcAdoptPetDialog::UpdateDialog() {
     UpdateButtons();
     UpdateOkButton();
 }
+
+void cTSWinProcAdoptPetDialog::UpdateGrid() {
+    mTab = 0;
+    for (int i = 0; i < 3; i++) {
+        if (mUnknownac[i * 3] != mUnknownac[i * 3 + 1]) {
+            mTab = i;
+            return;
+        }
+    }
+}

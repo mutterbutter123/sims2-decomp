@@ -8334,6 +8334,7 @@
   "category": "game",
   "functions": {
    "??0cRZString@@QAE@XZ": "a0144f5b",
+   "??0cRZVariant@@QAE@ABV0@@Z": "a09c79da",
    "??0cRZVariant@@QAE@E@Z": "a09c7a94",
    "??0cRZVariant@@QAE@G@Z": "a09c7aea",
    "??0cRZVariant@@QAE@I@Z": "a09c7b3d",
@@ -21227,6 +21228,7 @@
    "?OnOk@cTSWinProcAdoptPetDialog@@UAE_NXZ": "a06fb405",
    "?QueryInterface@cTSWinProcAdoptPetDialog@@UAE_NIPAPAX@Z": "a06fb4bb",
    "?UpdateDialog@cTSWinProcAdoptPetDialog@@UAEXXZ": "a06fb462",
+   "?UpdateGrid@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb398",
    "?onAttach@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fb8a1",
    "?onCommand@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fba9b"
   },
@@ -21446,6 +21448,7 @@
    "??1cTSWinProcBaseObjectDialog@@UAE@XZ": "a07c3826",
    "??_GcTSWinProcBaseObjectDialog@@UAEPAXI@Z": "a07c3838",
    "?AddRef@cTSWinProcBaseObjectDialog@@WM@AEIXZ": "a01f9904",
+   "?GetControl@cTSWinProcBaseDialog@@QAEPAVcIGZWin@@I_N@Z": "a07b24d6",
    "?OnButtonPressed@cTSWinProcBaseDialog@@UAE_NI@Z": "a07b24f0",
    "?OnCancel@cTSWinProcBaseDialog@@UAE_NXZ": "a07b2517",
    "?OnCancel@cTSWinProcBaseObjectDialog@@UAE_NXZ": "a07c3995",
