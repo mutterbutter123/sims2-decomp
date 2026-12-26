@@ -6618,6 +6618,15 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZHTTPClient_b.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZHTTPClient@@UAEPAXI@Z": "a098da71",
+   "?Release@cRZHTTPClient@@UAEIXZ": "a09910b0"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZIFStream.cpp": {
   "category": "game",
   "functions": {

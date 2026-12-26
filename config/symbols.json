@@ -2067,6 +2067,7 @@
  "??1cRZFTPClient@@UAE@XZ": "a0994a69",
  "??1cRZFastCompression3@@UAE@XZ": "a09cc0d3",
  "??1cRZFile@@QAE@XZ": "a01c0e6d",
+ "??1cRZHTTPClient@@UAE@XZ": "a098d8f7",
  "??1cRZIFStream@@UAE@XZ": "a01b528c",
  "??1cRZIStream@@UAE@XZ": "a01b52af",
  "??1cRZIniFile@@QAE@XZ": "a09c5e5d",
