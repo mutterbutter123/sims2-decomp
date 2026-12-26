@@ -53,6 +53,25 @@ public:
     virtual void ZWin18();
     virtual void ZWin19();
     virtual bool ChildRemove(cIGZWin* child);  // guess
+    virtual void ZWin21();
+    virtual void ZWin22();
+    virtual void ZWin23();
+    virtual void ZWin24();
+    virtual void ZWin25();
+    virtual void ZWin26();
+    virtual void ZWin27();
+    virtual void ZWin28();
+    virtual void ZWin29();
+    virtual void ZWin30();
+    virtual void ZWin31();
+    virtual void ZWin32();
+    virtual void ZWin33();
+    virtual void ZWin34();
+    virtual void ZWin35();
+    virtual void ZWin36();
+    virtual void ZWin37();
+    virtual void ZWin38();
+    virtual cIGZWin* GetChildByID(uint32 id);  // guess
 };
 
 class cIGZScriptableControlSet : public cIGZUnknown {  // guess
@@ -119,6 +138,7 @@ public:
     virtual bool OnOk();                      // guess
     virtual bool OnCancel();                  // guess
     void SetButtonState(uint32 id, bool state);  // guess
+    cIGZWin* GetControl(uint32 id, bool value);  // guess
 
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
 };
@@ -223,6 +243,11 @@ bool cTSWinProcBaseDialog::OnButtonPressed(uint32 id) {
         return OnOk();
     }
     return false;
+}
+
+cIGZWin* cTSWinProcBaseDialog::GetControl(uint32 id, bool value) {
+    if (!mDialog) return 0;
+    return mDialog->GetChildByID(id);
 }
 
 bool cTSWinProcBaseObjectDialog::OnOk() {
