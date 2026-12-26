@@ -447,6 +447,16 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZCOMDirectors.cpp": {
+  "category": "game",
+  "functions": {
+   "?OnStart@cFontCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a090a048",
+   "?OnStart@cGZSndEaCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0b12c5f",
+   "?OnStart@cGZUIScriptCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a085b355"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZCOMLibrary.cpp": {
   "category": "game",
   "functions": {
