@@ -2534,6 +2534,7 @@
   "category": "game",
   "functions": {
    "??_GcGZRTDEntry@@UAEPAXI@Z": "a097057f",
+   "??_GcGZRTDValueEntry@@UAEPAXI@Z": "a097059e",
    "?AddRef@cGZRTDEntry@@UAEIXZ": "a097077e",
    "?Release@cGZRTDEntry@@UAEIXZ": "a09709dd"
   },
