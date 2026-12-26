@@ -8270,6 +8270,26 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cCameraCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cSlopeCommand@@UAEXPAVcICommandArguments@@@Z": "a0b44ae0",
+   "?Execute@cSmoothingCommand@@UAEXPAVcICommandArguments@@@Z": "a0b44b50",
+   "?Execute@cWheelCommand@@UAEXPAVcICommandArguments@@@Z": "a0b44c70",
+   "?GetName@cClipCommand@@UAEPBDXZ": "a0b44f10",
+   "?GetName@cDefCameraCommand@@UAEPBDXZ": "a0b44f30",
+   "?GetName@cSlopeCommand@@UAEPBDXZ": "a0b44f80",
+   "?GetName@cSmoothingCommand@@UAEPBDXZ": "a0b44f90",
+   "?GetName@cTypeCommand@@UAEPBDXZ": "a0b44fa0",
+   "?GetName@cWheelCommand@@UAEPBDXZ": "a0b44fb0",
+   "?Init@cClipCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0b45010",
+   "?Init@cDefCameraCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0b45040"
+  },
+  "locals": {
+   "__ehhandler$?Init@cDefCameraCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d2ab04"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cEMAliasModifier.cpp": {
   "category": "game",
   "functions": {
