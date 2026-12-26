@@ -16641,6 +16641,16 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUIMultiSelectEntry.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUIMultiObjectSelectEntryObject@@UAEPAXI@Z": "a06f66a0",
+   "?CompareByName@cTSUIMultiObjectSelectEntryObject@@UAEDPAVcITSUIMultiObjectSelectEntryObject@@@Z": "a06f6846",
+   "?QueryInterface@cTSUIMultiObjectSelectEntryObject@@UAE_NIPAPAX@Z": "a06f7350"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUIPaintingService.cpp": {
   "category": "game",
   "functions": {
