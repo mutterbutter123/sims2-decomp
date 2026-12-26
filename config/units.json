@@ -1063,6 +1063,22 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZExpatTester.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0cRZString@@QAE@XZ": "a0144f5b",
+   "??1cGZExpatTester@@UAE@XZ": "a01ab200",
+   "??_GcGZExpatTester@@UAEPAXI@Z": "a01ab24c",
+   "?HandleCharData@cGZExpatTester@@UAE_NPBDK@Z": "a01ac085",
+   "?HandleDefault@cGZExpatTester@@UAE_NPBDK@Z": "a01ac0d7",
+   "?HandleStartElement@cGZExpatTester@@UAE_NPBDPAPBDKK@Z": "a01ac165",
+   "?HandleStartNamespaceDecl@cGZExpatTester@@UAE_NPBD0@Z": "a01ac115",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cGZExpatXmlParser.cpp": {
   "category": "game",
   "functions": {
