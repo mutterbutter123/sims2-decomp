@@ -8616,6 +8616,20 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cEdithObjectFunctionTable.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetGZCLSID@cEdithObjectFunctionTable@@UAEIXZ": "a0437c80",
+   "?QueryInterface@cEdithObjectFunctionTable@@UAE_NIPAPAX@Z": "a0437df0",
+   "?Read@cEdithObjectFunctionTable@@UAE_NAAVcIGZIStream@@@Z": "a0437ea0",
+   "?Write@cEdithObjectFunctionTable@@UAE_NAAVcIGZOStream@@@Z": "a0438010"
+  },
+  "locals": {
+   "__ehhandler$?Read@cEdithObjectFunctionTable@@UAE_NAAVcIGZIStream@@@Z": "a0d3a8bd",
+   "__ehhandler$?Write@cEdithObjectFunctionTable@@UAE_NAAVcIGZOStream@@@Z": "a0d1c82d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cEdithObjectIterator.cpp": {
   "category": "game",
   "functions": {
