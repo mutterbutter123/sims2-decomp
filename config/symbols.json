@@ -7054,6 +7054,7 @@
  "?SetFontColorEntry@cGZWinTextEdit@@UAEXJI@Z": "a095166a",
  "?SetFractionalCost@cTSUserToolUndoable@@QAEXM@Z": "a04dc9a0",
  "?SetGUI@cTSWinProcSetPriceDialog@@QAEXI@Z": "a06ee681",
+ "?SetGameTip@cTSWinProcGameTipThumbnail@@QAEXPAVcITSGameTip@@_N@Z": "a077c305",
  "?SetGraphicsOption@@YAXI_N@Z": "a018af30",
  "?SetGridCtrl@cTSWinProcCollectionsSortDialog@@QAEXPAVcTSWinProcGrid@@@Z": "a0239787",
  "?SetGridCtrl@cTSWinProcSortDialog@@QAEXPAVcTSWinProcGrid@@@Z": "a0239787",

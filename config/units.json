@@ -21896,11 +21896,13 @@
    "?FindItemIndex@cTSWinProcGameTipsGrid@@UAEHI@Z": "a077c0dd",
    "?QueryInterface@cTSWinProcGameTipsGrid@@UAE_NIPAPAX@Z": "a077c202",
    "?Refresh@cTSWinProcGameTipsGrid@@UAEXXZ": "a077c2c0",
+   "?SetThumbnailItem@cTSWinProcGameTipsGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a077c342",
    "?_Xrange@?$vector@PAVcITSGameTip@@V?$allocator@PAVcITSGameTip@@@std@@@std@@CAXXZ": "a01ef450",
    "?at@?$vector@PAVcITSGameTip@@V?$allocator@PAVcITSGameTip@@@std@@@std@@QBEABQAVcITSGameTip@@I@Z": "a060d971"
   },
   "locals": {
-   "__ehhandler$?CreateThumbnail@cTSWinProcGameTipsGrid@@UAEPAVcTSWinProcGameTipThumbnail@@XZ": "a0d662c8"
+   "__ehhandler$?CreateThumbnail@cTSWinProcGameTipsGrid@@UAEPAVcTSWinProcGameTipThumbnail@@XZ": "a0d662c8",
+   "__ehhandler$?SetThumbnailItem@cTSWinProcGameTipsGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2005d"
   },
   "profile": "cpp_size"
  },
