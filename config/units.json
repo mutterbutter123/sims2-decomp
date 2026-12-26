@@ -14214,6 +14214,16 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSResourceFactoryString.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSResourceFactoryString@@UAEPAXI@Z": "a01eb1a0",
+   "?GetResource@cTSResourceFactoryString@@UAE_NABUcGZPersistResourceKey@@IPAPAXIPAVcIGZUnknown@@@Z": "a01ebf10",
+   "?QueryInterface@cTSResourceFactoryString@@UAE_NIPAPAX@Z": "a01ee220"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSResourceFactoryStringSet.cpp": {
   "category": "game",
   "functions": {
