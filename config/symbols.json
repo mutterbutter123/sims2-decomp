@@ -4790,6 +4790,7 @@
  "?Forward11@cEdithObject@@UAEXXZ": "a0579250",
  "?Forward11@cTSObject@@UAEXXZ": "a052de10",
  "?Free@cMemoryModule@@QAEXJJ@Z": "a0c6ac2e",
+ "?Free@cRZFastAllocator@@QAEXPAX@Z": "a01c6c5a",
  "?Free@cRectAllocator@@QAEXJ@Z": "a018be20",
  "?FreeAllLibraries@cGZCOM@@QAEXXZ": "a0145556",
  "?FreePage@cRZPagePool@@QAEXPAUcRZPage@@@Z": "a01be02b",

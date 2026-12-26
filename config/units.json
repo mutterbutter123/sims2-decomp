@@ -629,6 +629,17 @@
   },
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZDBReadRecordRAM.cpp": {
+  "category": "game",
+  "functions": {
+   "?DoPostClose@cGZDBReadRecordRAM@@UAEXXZ": "a09aa020",
+   "?GetFieldVoid@cGZDBReadRecordRAM@@UAE_NPAXI@Z": "a09abd20",
+   "?SeekRelative@cGZDBReadRecordRAM@@UAE_NJ@Z": "a09afb50",
+   "?SetFieldVoid@cGZDBReadRecordRAM@@UAE_NPBXI@Z": "a09afe20"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDBSDFRecord.cpp": {
   "category": "game",
   "functions": {
