@@ -9674,6 +9674,37 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cNeighborhoodCheats.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cCheckForPatchCheat@@UAEXPAVcICommandArguments@@@Z": "a01d0a61",
+   "?Execute@cQuitCheat@@UAEXPAVcICommandArguments@@@Z": "a07711a9",
+   "?GetDescription@cTextDebuggingCheat@@UAEPBDI@Z": "a076ed79",
+   "?GetName@cChangeLotClassificationCheat@@UAEPBDXZ": "a0771fb8",
+   "?GetName@cChangeLotZoningCheat@@UAEPBDXZ": "a0771fbe",
+   "?GetName@cChangeNeighborhoodTypeCheat@@UAEPBDXZ": "a0771fc4",
+   "?GetName@cCheckForPatchCheat@@UAEPBDXZ": "a01d0b2d",
+   "?GetName@cClearLotClassValueCheat@@UAEPBDXZ": "a0771fca",
+   "?GetName@cCreateNeighborhoodCheat@@UAEPBDXZ": "a0771fd0",
+   "?GetName@cDeleteAllCharactersCheat@@UAEPBDXZ": "a0771fd6",
+   "?GetName@cDeleteNeighborhoodCheat@@UAEPBDXZ": "a0771fdc",
+   "?GetName@cDumpNPCCountCheat@@UAEPBDXZ": "a0771fe8",
+   "?GetName@cInstallAllVacationNeighborhoodCheat@@UAEPBDXZ": "a0771ff4",
+   "?GetName@cInstallNeighborhoodCheat@@UAEPBDXZ": "a0771ffa",
+   "?GetName@cLoadLotCheat@@UAEPBDXZ": "a077200c",
+   "?GetName@cPrintLotClassCheat@@UAEPBDXZ": "a0772012",
+   "?GetName@cQuitCheat@@UAEPBDXZ": "a0772018",
+   "?GetName@cSimDNACheat@@UAEPBDXZ": "a0772024",
+   "?GetName@cSimOutfitCheat@@UAEPBDXZ": "a077202a",
+   "?GetName@cTSAudioEventCheat@@UAEPBDXZ": "a020fead",
+   "?GetName@cTextDebuggingCheat@@UAEPBDXZ": "a0772030"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cCheckForPatchCheat@@UAEXPAVcICommandArguments@@@Z": "a0d1bd61",
+   "__ehhandler$?Execute@cQuitCheat@@UAEXPAVcICommandArguments@@@Z": "a0d1b65a"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cNeighborhoodThumbnailFilter.cpp": {
   "category": "game",
   "functions": {
