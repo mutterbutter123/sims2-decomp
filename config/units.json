@@ -15974,6 +15974,22 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTriangleHipped.cpp": {
+  "category": "game",
+  "functions": {
+   "?ComputeBaseTextureIndex@cEvenTriangleFirstHipped@@UAEXXZ": "a07a52d8",
+   "?UpdateDiagonalInfo@cEvenTriangleFirstHipped@@UAEHXZ": "a07a917a",
+   "?UpdateDiagonalInfo@cOddTriangleFirstHipped@@UAEHXZ": "a07a94b4",
+   "?UpdateDiagonalInfo@cOddTriangleSecondHipped@@UAEHXZ": "a07a9650",
+   "?UpdateTextureMirrorForOneDiagonalVertex@cEvenTriangleFirstHipped@@UAEXXZ": "a07a99a4",
+   "?UpdateTextureMirrorForOneDiagonalVertex@cOddTriangleSecondHipped@@UAEXXZ": "a07a9b29",
+   "?UpdateTextureMirrorForTwoDiagonalVertices@cEvenTriangleFirstHipped@@UAEXXZ": "a07a9b9f",
+   "?UpdateTextureMirrorForTwoDiagonalVertices@cOddTriangleFirstHipped@@UAEXXZ": "a07a9c09",
+   "?UpdateTextureMirrorForTwoDiagonalVertices@cOddTriangleSecondHipped@@UAEXXZ": "a07a9c3e"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSSG/TerrainPaintStrategy.cpp": {
   "category": "game",
   "functions": {
