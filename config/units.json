@@ -11258,6 +11258,21 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSFileNameToResKeyConverter.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSSceneGraphFileNameToResKeyConverter@@UAEPAXI@Z": "a01f61b0",
+   "?CreateFileNameFromKey@cTSSceneGraphFileNameToResKeyConverter@@UAE_NABUcGZPersistResourceKey@@AAVcIGZString@@1PAVcIGZPersistDBSegmentDirectoryFiles@@@Z": "a01f61f0",
+   "?FileNameToKey@cTSSceneGraphFileNameToResKeyConverter@@UAE_NABVcIGZString@@AAUcGZPersistResourceKey@@PAVcIGZPersistDBSegmentDirectoryFiles@@@Z": "a01f65d0",
+   "?QueryInterface@cTSSceneGraphFileNameToResKeyConverter@@UAE_NIPAPAX@Z": "a01f6ba0",
+   "?Release@cTSSceneGraphFileNameToResKeyConverter@@UAEIXZ": "a01f6db0"
+  },
+  "locals": {
+   "__ehhandler$?CreateFileNameFromKey@cTSSceneGraphFileNameToResKeyConverter@@UAE_NABUcGZPersistResourceKey@@AAVcIGZString@@1PAVcIGZPersistDBSegmentDirectoryFiles@@@Z": "a0d1e475",
+   "__ehhandler$?FileNameToKey@cTSSceneGraphFileNameToResKeyConverter@@UAE_NABVcIGZString@@AAUcGZPersistResourceKey@@PAVcIGZPersistDBSegmentDirectoryFiles@@@Z": "a0d1e4fd"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSFloatConstants.cpp": {
   "category": "game",
   "functions": {
