@@ -1891,6 +1891,16 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZPersistBinaryResFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZPersistBinaryResourceFactory@@UAEPAXI@Z": "a09bebb0",
+   "?CreateInstance@cGZPersistBinaryResourceFactory@@UAE_NIIPAPAX@Z": "a09bebe0",
+   "?Read@cGZPersistBinaryResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBRecord@@@Z": "a09bed20"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZPersistBinaryWriter.cpp": {
   "category": "game",
   "functions": {
