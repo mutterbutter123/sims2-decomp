@@ -9298,6 +9298,52 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cRSCExpressionFunctions.cpp": {
+  "category": "game",
+  "functions": {
+   "?Evaluate@cQueryAvailableVideoMemoryFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acf4c0",
+   "?Evaluate@cQueryBooleanDeviceCapFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acf530",
+   "?Evaluate@cQueryIntegerDeviceCapFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acf5d0",
+   "?Evaluate@cRSCHasDeformationsFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acf670",
+   "?Evaluate@cRSCHasVertexFormatElementFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acf730",
+   "?Evaluate@cRSCIsEnabledFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acf840",
+   "?Evaluate@cRSCMaxBonesPerVertexFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acf9e0",
+   "?Evaluate@cRSCNumLightsOfTypeFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acfab0",
+   "?Evaluate@cRSCNumMorphTargetsFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acfb80",
+   "?Evaluate@cRSCShapeHasBlendFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acfc20",
+   "?Evaluate@cRSCVertexFormatElementRangeFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acfc70",
+   "?Evaluate@cRSCViewerRenderTypeFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acfd40",
+   "?GetDescription@cQueryAvailableVideoMemoryFunction@@UAEPBDXZ": "a0ad12e0",
+   "?GetDescription@cQueryBooleanDeviceCapFunction@@UAEPBDXZ": "a0ad12f0",
+   "?GetDescription@cQueryIntegerDeviceCapFunction@@UAEPBDXZ": "a0ad1300",
+   "?GetDescription@cRSCHasDeformationsFunction@@UAEPBDXZ": "a0ad1310",
+   "?GetDescription@cRSCHasVertexFormatElementFunction@@UAEPBDXZ": "a0ad1320",
+   "?GetDescription@cRSCIsEnabledFunction@@UAEPBDXZ": "a0ad1330",
+   "?GetDescription@cRSCMaxBonesPerVertexFunction@@UAEPBDXZ": "a0ad1340",
+   "?GetDescription@cRSCNumLightsOfTypeFunction@@UAEPBDXZ": "a0ad1350",
+   "?GetDescription@cRSCNumMorphTargetsFunction@@UAEPBDXZ": "a0ad1360",
+   "?GetDescription@cRSCShapeHasBlendFunction@@UAEPBDXZ": "a0ad1380",
+   "?GetDescription@cRSCVertexFormatElementRangeFunction@@UAEPBDXZ": "a0ad1390",
+   "?GetDescription@cRSCViewerRenderTypeFunction@@UAEPBDXZ": "a0ad13a0",
+   "?GetName@cQueryAvailableVideoMemoryFunction@@UAEPBDXZ": "a0ad97a0",
+   "?GetName@cQueryBooleanDeviceCapFunction@@UAEPBDXZ": "a0ad97b0",
+   "?GetName@cQueryIntegerDeviceCapFunction@@UAEPBDXZ": "a0ad97c0",
+   "?GetName@cRSCHasDeformationsFunction@@UAEPBDXZ": "a0ad97d0",
+   "?GetName@cRSCHasVertexFormatElementFunction@@UAEPBDXZ": "a0ad97e0",
+   "?GetName@cRSCIsEnabledFunction@@UAEPBDXZ": "a0ad97f0",
+   "?GetName@cRSCMaxBonesPerVertexFunction@@UAEPBDXZ": "a0ad9800",
+   "?GetName@cRSCNumLightsOfTypeFunction@@UAEPBDXZ": "a0ad9810",
+   "?GetName@cRSCNumMorphTargetsFunction@@UAEPBDXZ": "a0ad9820",
+   "?GetName@cRSCNumPoseTransformsFunction@@UAEPBDXZ": "a0ad9830",
+   "?GetName@cRSCShapeHasBlendFunction@@UAEPBDXZ": "a0ad9850",
+   "?GetName@cRSCVertexFormatElementRangeFunction@@UAEPBDXZ": "a0ad9860",
+   "?GetName@cRSCViewerRenderTypeFunction@@UAEPBDXZ": "a0ad9870"
+  },
+  "locals": {
+   "__ehhandler$?Evaluate@cRSCIsEnabledFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0d76f35"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cRSCNumTransformsFunction.cpp": {
   "category": "game",
   "functions": {
