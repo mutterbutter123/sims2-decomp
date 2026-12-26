@@ -8557,6 +8557,16 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cEdithObjectTypeAttribute.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetAttr@cEdithObjectTypeAttribute@@UAEFJ@Z": "a04361e0",
+   "?GetNumAttr@cEdithObjectTypeAttribute@@UAEJXZ": "a0436210",
+   "?QueryInterface@cEdithObjectTypeAttribute@@UAE_NIPAPAX@Z": "a0436250"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cEvenTriangleFirstGable.cpp": {
   "category": "game",
   "functions": {
