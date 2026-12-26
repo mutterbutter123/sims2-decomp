@@ -16607,6 +16607,16 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUICommandTarget.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUICommandTarget@@UAEPAXI@Z": "a073e0d0",
+   "?AttemptExecuteCommand@cTSUICommandTarget@@UAE_NPAVcITSUICommand@@@Z": "a073e0ef",
+   "?QueryInterface@cTSUICommandTarget@@UAE_NIPAPAX@Z": "a073e448"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUICommandTargetWindow.cpp": {
   "category": "game",
   "functions": {
