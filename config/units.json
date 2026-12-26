@@ -17548,6 +17548,16 @@
   },
   "profile": "cpp"
  },
+ "src/TSUI/cTSToolTipManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSToolTipManager@@UAE_NIPAPAX@Z": "a07ce06f",
+   "?Release@cTSToolTipManager@@UAEIXZ": "a07ce093",
+   "?Shutdown@cTSToolTipManager@@UAE_NXZ": "a07ce0ba"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSTutorialEpisodeInfo.cpp": {
   "category": "game",
   "functions": {
