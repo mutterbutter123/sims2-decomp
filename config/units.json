@@ -9989,6 +9989,37 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cSimStateCheats.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cLockAspirationCheat@@UAEXPAVcICommandArguments@@@Z": "a0418340",
+   "?Execute@cModifyNeighborhoodTerrainCheat@@UAEXPAVcICommandArguments@@@Z": "a04184c0",
+   "?Execute@cMotiveDecayCheat@@UAEXPAVcICommandArguments@@@Z": "a0418800",
+   "?GetName@cAgeSimsCheat@@UAEPBDXZ": "a051c510",
+   "?GetName@cAspirationCheat@@UAEPBDXZ": "a0491a60",
+   "?GetName@cAspirationLevelCheat@@UAEPBDXZ": "a0491a70",
+   "?GetName@cAspirationPointsCheat@@UAEPBDXZ": "a0491a80",
+   "?GetName@cDisplayAnimBillboardCheat@@UAEPBDXZ": "a03a1850",
+   "?GetName@cDisplayAnimListCheat@@UAEPBDXZ": "a03a1860",
+   "?GetName@cDumpHappyCheat@@UAEPBDXZ": "a0419ec0",
+   "?GetName@cDumpLotStateCheat@@UAEPBDXZ": "a0419ed0",
+   "?GetName@cFamilyFundsCheat@@UAEPBDXZ": "a0419ef0",
+   "?GetName@cLockAspirationCheat@@UAEPBDXZ": "a0419f10",
+   "?GetName@cModifyNeighborhoodTerrainCheat@@UAEPBDXZ": "a0419f30",
+   "?GetName@cMoneyCheat@@UAEPBDXZ": "a0419f40",
+   "?GetName@cMotiveDecayCheat@@UAEPBDXZ": "a0419f50",
+   "?GetName@cRoofSlopeFactorCheat@@UAEPBDXZ": "a0d15070",
+   "?GetName@cSetSimOverrideCheat@@UAEPBDXZ": "a03a1880",
+   "?GetName@cSlowMotionCheat@@UAEPBDXZ": "a03a1890",
+   "?GetName@cStretchSkeletonCheat@@UAEPBDXZ": "a03a18a0"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cLockAspirationCheat@@UAEXPAVcICommandArguments@@@Z": "a0d1967d",
+   "__ehhandler$?Execute@cModifyNeighborhoodTerrainCheat@@UAEXPAVcICommandArguments@@@Z": "a0d38fe8",
+   "__ehhandler$?Execute@cMotiveDecayCheat@@UAEXPAVcICommandArguments@@@Z": "a0d1ba9d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSAlbumEntryLoader.cpp": {
   "category": "game",
   "functions": {
