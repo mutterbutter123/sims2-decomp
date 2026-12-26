@@ -18206,6 +18206,23 @@
   },
   "profile": "cpp"
  },
+ "src/TSUI/cTSWinDragDropFilter.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBIUcMessageCallbackEntry@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBIUcMessageCallbackEntry@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBIUcMessageCallbackEntry@@@std@@PAX@std@@@1@PAU01@@Z": "a01adf40",
+   "??1cTSWinDragAndDropMessageFilter@@UAE@XZ": "a074526d",
+   "??_GcTSWinDragAndDropMessageFilter@@UAEPAXI@Z": "a0745287",
+   "?QueryInterface@cTSWinDragAndDropMessageFilter@@UAE_NIPAPAX@Z": "a07453bb",
+   "?RegisterMessageCallback@cTSWinDragAndDropMessageFilter@@UAEXIP6A_NPAVcIGZWin@@AAUcGZMessage@@PAX@Z2@Z": "a07453d9",
+   "?Release@cTSWinDragAndDropMessageFilter@@UAEIXZ": "a0745404",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUcMessageCallbackEntry@@@std@@@std@@@std@@@std@@@std@@@std@@QAEXXZ": "a014416d",
+   "?_Tidy@?$list@U?$pair@$$CBIUcMessageCallbackEntry@@@std@@V?$allocator@U?$pair@$$CBIUcMessageCallbackEntry@@@std@@@2@@std@@AAEXXZ": "a01ae301"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinMultiIconCalloutBox.cpp": {
   "category": "game",
   "functions": {
