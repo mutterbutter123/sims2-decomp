@@ -640,6 +640,18 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZDBRecordBitmapRes.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetFieldVoid@cGZDBRecordBitmapRes@@UAE_NPAXI@Z": "a09c1f90",
+   "?GetSize@cGZDBRecordBitmapRes@@UAEIXZ": "a09c1fe0",
+   "?Init@cGZDBRecordBitmapRes@@UAE_NPAUHINSTANCE__@@K@Z": "a09c2040",
+   "?ReadSize@cGZDBRecordBitmapRes@@UAE_NPAI@Z": "a09c1ff0",
+   "?SkipBytes@cGZDBRecordBitmapRes@@UAE_NK@Z": "a09c3db0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDBSDFRecord.cpp": {
   "category": "game",
   "functions": {
