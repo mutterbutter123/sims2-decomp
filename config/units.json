@@ -8240,6 +8240,27 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cBuildModeCheats.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cDeleteAllAwningsCheat@@UAEXPAVcICommandArguments@@@Z": "a077421c",
+   "?Execute@cDeleteAllFencesCheat@@UAEXPAVcICommandArguments@@@Z": "a077425b",
+   "?Execute@cDeleteAllHalfwallsCheat@@UAEXPAVcICommandArguments@@@Z": "a077429a",
+   "?Execute@cDeleteAllObjectsCheat@@UAEXPAVcICommandArguments@@@Z": "a07742d9",
+   "?Execute@cDeleteAllWallsCheat@@UAEXPAVcICommandArguments@@@Z": "a0774380",
+   "?Execute@cIndividualRoofSlopeFactorCheat@@UAEXPAVcICommandArguments@@@Z": "a07743bf",
+   "?Execute@cMoveObjectsCheat@@UAEXPAVcICommandArguments@@@Z": "a0774441",
+   "?GetName@cDeleteAllAwningsCheat@@UAEPBDXZ": "a07744b0",
+   "?GetName@cDeleteAllFencesCheat@@UAEPBDXZ": "a07744b6",
+   "?GetName@cDeleteAllHalfwallsCheat@@UAEPBDXZ": "a07744bc",
+   "?GetName@cDeleteAllObjectsCheat@@UAEPBDXZ": "a07744c2",
+   "?GetName@cDeleteAllWallsCheat@@UAEPBDXZ": "a07744c8",
+   "?GetName@cIndividualRoofSlopeFactorCheat@@UAEPBDXZ": "a07744ce",
+   "?GetName@cMoveObjectsCheat@@UAEPBDXZ": "a07744d4"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cCTGFramework.cpp": {
   "category": "game",
   "functions": {
