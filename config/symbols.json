@@ -2190,6 +2190,7 @@
  "??1cTSUICommandTargetWindow@@UAE@XZ": "a073e668",
  "??1cTSUIDialogManager@@UAE@XZ": "a06c9465",
  "??1cTSUIGroupInfo@@UAE@XZ": "a06e6971",
+ "??1cTSUIGroupNeighborInfo@@UAE@XZ": "a06e699a",
  "??1cTSUIKeyboardAndMouseRouter@@UAE@XZ": "a0741896",
  "??1cTSUIModeCinematic@@UAE@XZ": "a061a3d9",
  "??1cTSUIMultiObjectSelectEntryObject@@UAE@XZ": "a06f645a",

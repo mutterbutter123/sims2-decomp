@@ -16710,6 +16710,17 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUIGroupNeighborInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUIGroupNeighborInfo@@UAEPAXI@Z": "a06e6c63",
+   "?SetFullName@cTSUIGroupNeighborInfo@@UAEXABVcIGZString@@@Z": "a06e95ef",
+   "?SetLastName@cTSUIGroupNeighborInfo@@UAEXABVcIGZString@@@Z": "a06e95f7",
+   "?SetLotName@cTSUIGroupNeighborInfo@@UAEXABVcIGZString@@@Z": "a06e95ff"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUIKeyMouseRouter.cpp": {
   "category": "game",
   "functions": {
