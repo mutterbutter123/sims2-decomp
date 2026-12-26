@@ -13225,6 +13225,19 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSStringPool.cpp": {
+  "category": "game",
+  "functions": {
+   "??$erase@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QBDUcStringEntry@@@std@@@std@@@std@@@std@@$0A@@?$_Hash@V?$_Umap_traits@PBDUcStringEntry@@V?$_Uhash_compare@PBDUcStringHash@@UcStringEqual@@@std@@V?$allocator@U?$pair@QBDUcStringEntry@@@std@@@3@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QBDUcStringEntry@@@std@@@std@@@std@@@1@V21@@Z": "a0cd8da0",
+   "?GetSharedString@cTSStringPool@@UAEPBDPBD@Z": "a0cd9150",
+   "?IsConfigFlagSet@cTSStringPool@@UAE_NW4tConfigFlags@cITSStringPool@@@Z": "a0cd9200",
+   "?QueryInterface@cTSStringPool@@UAE_NIPAPAX@Z": "a0cd9210",
+   "?ReleaseSharedString@cTSStringPool@@UAEXPBD@Z": "a0cd9250",
+   "?SetConfigFlag@cTSStringPool@@UAEXW4tConfigFlags@cITSStringPool@@@Z": "a0cd92c0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSStringSet.cpp": {
   "category": "game",
   "functions": {
