@@ -20597,6 +20597,19 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcGameTipThumb.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcGameTipThumbnail@@UAE@XZ": "a077bfdd",
+   "??_GcTSWinProcGameTipThumbnail@@UAEPAXI@Z": "a077c03a",
+   "?GetID@cTSWinProcGameTipThumbnail@@UAEIXZ": "a077c11e",
+   "?QueryInterface@cTSWinProcGameTipThumbnail@@UAE_NIPAPAX@Z": "a077c1d8"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcGameTipThumbnail@@UAE@XZ": "a0d18e90"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcGameTipsGrid.cpp": {
   "category": "game",
   "functions": {
