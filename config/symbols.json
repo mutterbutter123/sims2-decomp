@@ -9331,6 +9331,7 @@
  "?gGraphics@@3PAVcITSGraphics@@A": "a10cc29c",
  "?gLanguageSystem@@3PAVcITSLanguageSystem@@A": "a10cc2dc",
  "?gMaterialCatalog@@3PAVcITSMaterialCatalog@@A": "a10faf7c",
+ "?gMaterialSystem@@3PAVcITSMaterialSystem@@A": "a10f8fcc",
  "?gMemoryStamp@@3JA": "a1103060",
  "?gModules@@3V?$vector@PAVcMemoryModule@@V?$allocator@PAVcMemoryModule@@@std@@@std@@A": "a1103054",
  "?gNeighborhoodSystem@@3PAVcITSNeighborhoodSystem@@A": "a10cc288",

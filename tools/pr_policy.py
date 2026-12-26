@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 
+from round_policy import maintainer_round
 from coverage_guard import addresses, git, units_at
 
 
@@ -68,13 +69,6 @@ def checklist(pr, template):
     expected = [s[6:].strip() for s in template.splitlines() if s.startswith("- [ ] ")]
     checked = [s[6:].strip() for s in body.splitlines() if s.startswith(("- [x] ", "- [X] "))]
     require(len(expected) >= 5 and sorted(expected) == sorted(checked), "Complete the PR checklist.")
-
-
-def maintainer_round(pr):
-    """The owner's claude/round-* branches in this repository, never a fork's branch of that name."""
-    base, head = pr["base"]["repo"], pr["head"]["repo"]
-    return (head is not None and head["id"] == base["id"] and pr["user"]["id"] == base["owner"]["id"]
-            and pr["head"]["ref"].startswith("claude/round-"))
 
 
 def round_claims(pr, added, issues, template, now):
