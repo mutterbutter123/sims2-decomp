@@ -24259,6 +24259,25 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcUITool.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinProcUITool@@UAE@XZ": "a0675572",
+   "??_GcTSWinProcUITool@@UAEPAXI@Z": "a067561c",
+   "?QueryInterface@cTSWinProcUITool@@UAE_NIPAPAX@Z": "a0676ccb",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?onCommand@cTSWinProcUITool@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0678ae0",
+   "?onTick@cTSWinProcUITool@@UAE_NPAVcIGZWin@@@Z": "a0678db5"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcUITool@@UAE@XZ": "a0d20530",
+   "__ehhandler$?onCommand@cTSWinProcUITool@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d570e5",
+   "__ehhandler$?onTick@cTSWinProcUITool@@UAE_NPAVcIGZWin@@@Z": "a0d1bd7d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcVacationBenefits.cpp": {
   "category": "game",
   "functions": {
