@@ -10763,6 +10763,15 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSCustomStationLoader.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSCustomStationLoader@@UAE_NIPAPAX@Z": "a023adf0",
+   "?Release@cTSCustomStationLoader@@UAEIXZ": "a023b049"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSDataTables.cpp": {
   "category": "game",
   "functions": {
