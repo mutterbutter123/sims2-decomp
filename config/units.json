@@ -8591,6 +8591,7 @@
    "??0cResourceManagerPtr@@QAE@XZ": "a020db69",
    "??0cSimulatorModeRef@@QAE@XZ": "a020dcb6",
    "??0cWinMgrRef@@QAE@XZ": "a020dbd8",
+   "?GetApplication@@YAPAVcITSApplication@@XZ": "a0211da3",
    "?GetCurrentLot@@YAPAVcITSLot@@XZ": "a020e0b2",
    "?GetDialogSource@@YAPAVcITSDialogSource@@XZ": "a020e031",
    "?GetGameMode@@YAPAVcTSGameMode@@XZ": "a020df9a",
