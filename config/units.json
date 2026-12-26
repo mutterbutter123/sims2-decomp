@@ -8981,6 +8981,20 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSAppCommonImpl.cpp": {
+  "category": "game",
+  "functions": {
+   "?CreateRegisteredObjects@cTSAppCommonImpl@@UAEXXZ": "a0ca5d20",
+   "?Dir@cTSAppCommonImpl@@UAE_NIPAVcIGZString@@_N1I@Z": "a0ca5e40",
+   "?IsLocaleSafe@cTSAppCommonImpl@@UAE_NI@Z": "a0ca6920",
+   "?QueryInterface@cTSAppCommonImpl@@UAE_NIPAPAX@Z": "a0ca6ff0"
+  },
+  "locals": {
+   "__ehhandler$?CreateRegisteredObjects@cTSAppCommonImpl@@UAEXXZ": "a0d8872d",
+   "__ehhandler$?IsLocaleSafe@cTSAppCommonImpl@@UAE_NI@Z": "a0d1967d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSAppFW.cpp": {
   "category": "game",
   "functions": {
