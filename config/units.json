@@ -9554,6 +9554,51 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cMaterialPassCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cApplyStencilStateForOverlappingReflectionsCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad1850",
+   "?Execute@cFFDepthOffsetCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad2cd0",
+   "?Execute@cFFLightingCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad2e80",
+   "?Execute@cFFScaleModelTransformCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad3520",
+   "?Execute@cFlushMaterialsCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad3dc0",
+   "?Execute@cForceDepthTestFailConditionCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad4060",
+   "?Execute@cNonStandardLightCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad4680",
+   "?Execute@cNumLightsPredicateCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad4780",
+   "?Execute@cNumMorphTargetsPredicateCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad48a0",
+   "?Execute@cNumPoseTransformsPredicateCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad49d0",
+   "?Execute@cSendNotifyStringCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad5930",
+   "?Execute@cViewerRenderTypePredicateCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad8a00",
+   "?GetName@cApplyStencilStateForOverlappingReflectionsCommand@@UAEPBDXZ": "a0ad9570",
+   "?GetName@cFFDepthOffsetCommand@@UAEPBDXZ": "a0ad9630",
+   "?GetName@cFFLightingCommand@@UAEPBDXZ": "a0ad9650",
+   "?GetName@cFFScaleModelTransformCommand@@UAEPBDXZ": "a0ad9680",
+   "?GetName@cFlagPredicateCommand@@UAEPBDXZ": "a0ad96c0",
+   "?GetName@cFlushMaterialsCommand@@UAEPBDXZ": "a0ad96d0",
+   "?GetName@cForceDepthTestFailConditionCommand@@UAEPBDXZ": "a0ad96f0",
+   "?GetName@cNonStandardLightCommand@@UAEPBDXZ": "a0ad9730",
+   "?GetName@cNumLightsPredicateCommand@@UAEPBDXZ": "a0ad9740",
+   "?GetName@cNumMorphTargetsPredicateCommand@@UAEPBDXZ": "a0ad9750",
+   "?GetName@cNumPoseTransformsPredicateCommand@@UAEPBDXZ": "a0ad9760",
+   "?GetName@cSendNotifyStringCommand@@UAEPBDXZ": "a0ad98b0",
+   "?GetName@cViewerRenderTypePredicateCommand@@UAEPBDXZ": "a0ad9a40"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cApplyStencilStateForOverlappingReflectionsCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18c5d",
+   "__ehhandler$?Execute@cFFDepthOffsetCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18d8d",
+   "__ehhandler$?Execute@cFFLightingCommand@@UAEXPAVcICommandArguments@@@Z": "a0d770c5",
+   "__ehhandler$?Execute@cFFScaleModelTransformCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18d8d",
+   "__ehhandler$?Execute@cFlushMaterialsCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18d70",
+   "__ehhandler$?Execute@cForceDepthTestFailConditionCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18c5d",
+   "__ehhandler$?Execute@cNonStandardLightCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18c5d",
+   "__ehhandler$?Execute@cNumLightsPredicateCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18c5d",
+   "__ehhandler$?Execute@cNumMorphTargetsPredicateCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18d8d",
+   "__ehhandler$?Execute@cNumPoseTransformsPredicateCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18d8d",
+   "__ehhandler$?Execute@cSendNotifyStringCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18d8d",
+   "__ehhandler$?Execute@cViewerRenderTypePredicateCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18c5d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cMaterialStateCommands.cpp": {
   "category": "game",
   "functions": {
