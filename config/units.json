@@ -8359,6 +8359,17 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/TS/cHitSem.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcHitSem@@UAEPAXI@Z": "a0b2d2ba",
+   "?GetData@cHitSem@@UAE_NPAVcHitSemReceiver@@@Z": "a0b2d992",
+   "?QueryInterface@cHitSem@@UAE_NIPAPAX@Z": "a0b2e266",
+   "?Release@cHitSem@@UAEIXZ": "a0b2e3d0"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/TS/cSLTokenRecord.cpp": {
   "category": "game",
   "functions": {
