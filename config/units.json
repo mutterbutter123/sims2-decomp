@@ -19345,6 +19345,23 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUIModeObjects.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUIModeAlbum@@UAEPAXI@Z": "a061aaa8",
+   "??_GcTSUIModeBuild@@UAEPAXI@Z": "a061aac7",
+   "??_GcTSUIModeBuy@@UAEPAXI@Z": "a061aae6",
+   "??_GcTSUIModeCAS@@UAEPAXI@Z": "a061ab05",
+   "??_GcTSUIModeLive@@UAEPAXI@Z": "a061ab43",
+   "??_GcTSUIModeNeighborhood@@UAEPAXI@Z": "a061ab62",
+   "??_GcTSUIModeNone@@UAEPAXI@Z": "a061ab81",
+   "??_GcTSUIModeOptions@@UAEPAXI@Z": "a061aba0",
+   "??_GcTSUIModePainting@@UAEPAXI@Z": "a061abbf",
+   "??_GcTSUIModeReward@@UAEPAXI@Z": "a061abde"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUIMultiSelectEntry.cpp": {
   "category": "game",
   "functions": {
