@@ -7450,6 +7450,7 @@
  "?SetIconMeter@cTSWinCalloutBox@@UAEXPAVcIGZBuffer@@IM@Z": "a0b6cf10",
  "?SetId@cTSWinProcManageBusiness@@QAEXI@Z": "a06f193b",
  "?SetImageState@cTSWinProcSnapshotThumbnail@@QAEXH@Z": "a0763b4c",
+ "?SetInitializationFlag@cGZWin@@QAEXI@Z": "a0933f35",
  "?SetInitializationFlag@cGZWin@@QAEX_N@Z": "a0933f35",
  "?SetInstance@cTSNeighborhoodDataImportExportContext@@UAE_NI@Z": "a0479a00",
  "?SetInventory@cTSWinProcSelectGrid@@QAEXPAVcTSInventory@@@Z": "a07c83ab",
