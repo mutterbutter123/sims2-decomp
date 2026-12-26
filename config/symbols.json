@@ -4362,6 +4362,7 @@
  "?AddRef@cTSWinProcBaseObjectDialog@@UAEIXZ": "a0146a50",
  "?AddRef@cTSWinProcCollectionsCatalog@@UAEIXZ": "a01f07f0",
  "?AddRef@cTSWinSceneDBShape@@UAEIXZ": "a05cbe80",
+ "?AddResource@cGZPersistSurveyorWriter@@QAEXPAVcIGZPersistResource2@@@Z": "a09bf370",
  "?AddSegmentCrc@cTSContentRegistry@@QAEXABUcTSCrc128@@PAVcIGZPersistDBSegment@@H@Z": "a0b59680",
  "?AddSelectedEntryToAlbum@cTSWinProcCreatePhotoAlbum@@QAEXXZ": "a0709d0a",
  "?AddService@cTSWinProcPhoneBookServices@@QAEXPAVcITSObject@@I@Z": "a06df451",
