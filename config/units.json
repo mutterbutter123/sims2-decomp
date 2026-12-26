@@ -11621,6 +11621,17 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSMaterialBase.cpp": {
+  "category": "game",
+  "functions": {
+   "?CopyData@cTSMaterialBase@@UAEXPBVcITSModelMaterialEntryBase@@@Z": "a0d05b40",
+   "?GetKey@cTSMaterialBase@@UBE?AUcGZPersistResourceKey@@XZ": "a0d069a0",
+   "?QueryInterface@cTSMaterialBase@@UAE_NIPAPAX@Z": "a0d06f50",
+   "?SetKey@cTSMaterialBase@@UAE_NABUcGZPersistResourceKey@@@Z": "a0d07e40"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSMaterialCatalog.cpp": {
   "category": "game",
   "copies": {
