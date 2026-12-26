@@ -20648,17 +20648,22 @@
  "src/TSUI/cTSWinProcBaseObjectDialog.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcBaseDialog@@UAE@XZ": "a06c9659",
    "??1cTSWinProcBaseObjectDialog@@UAE@XZ": "a07c3826",
    "??_GcTSWinProcBaseObjectDialog@@UAEPAXI@Z": "a07c3838",
    "?OnButtonPressed@cTSWinProcBaseDialog@@UAE_NI@Z": "a07b24f0",
+   "?OnCancel@cTSWinProcBaseDialog@@UAE_NXZ": "a07b2517",
    "?OnCancel@cTSWinProcBaseObjectDialog@@UAE_NXZ": "a07c3995",
+   "?OnOk@cTSWinProcBaseDialog@@UAE_NXZ": "a07b2526",
    "?OnOk@cTSWinProcBaseObjectDialog@@UAE_NXZ": "a07c39a8",
    "?QueryInterface@cTSWinProcBaseObjectDialog@@UAE_NIPAPAX@Z": "a07c39bb",
    "?Show@cTSWinProcBaseObjectDialog@@UAE_NXZ": "a07c38c5",
    "?onAttach@cTSWinProcBaseDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b2617",
-   "?onCommand@cTSWinProcBaseDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b2630"
+   "?onCommand@cTSWinProcBaseDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b2630",
+   "?onDetach@cTSWinProcBaseDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b264c"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcBaseDialog@@UAE@XZ": "a0d18e90",
    "__ehhandler$?Show@cTSWinProcBaseObjectDialog@@UAE_NXZ": "a0d5d05b"
   },
   "profile": "cpp_size"
