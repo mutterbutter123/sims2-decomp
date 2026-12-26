@@ -2658,6 +2658,7 @@
  "??4?$cRZAutoRefCount@VcIFreshScorePlayer@@@@QAEAAV0@PAVcIFreshScorePlayer@@@Z": "a0142080",
  "??4?$cRZAutoRefCount@VcIGZBuffer@@@@QAEAAV0@PAVcIGZBuffer@@@Z": "a0142080",
  "??4?$cRZAutoRefCount@VcIGZCatalogResource@@@@QAEAAV0@PAVcIGZCatalogResource@@@Z": "a057ca80",
+ "??4?$cRZAutoRefCount@VcIGZFile@@@@QAEAAV0@PAVcIGZFile@@@Z": "a0142080",
  "??4?$cRZAutoRefCount@VcIGZFont@@@@QAEAAV0@PAVcIGZFont@@@Z": "a0142080",
  "??4?$cRZAutoRefCount@VcIGZFrameWorkHooks@@@@QAEAAV0@PAVcIGZFrameWorkHooks@@@Z": "a0142080",
  "??4?$cRZAutoRefCount@VcIGZGraphicSystem@@@@QAEAAV0@PAVcIGZGraphicSystem@@@Z": "a0142080",

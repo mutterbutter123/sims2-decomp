@@ -5597,6 +5597,17 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cGZXmlFileWriter.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cGZXmlFileWriter@@UAE_NIPAPAX@Z": "a09c564f",
+   "?QueryInterface@cGZXmlWriter@@UAE_NIPAPAX@Z": "a09c567e",
+   "?SetOutputFile@cGZXmlFileWriter@@UAEXPAVcIGZFile@@_N@Z": "a09c56d2",
+   "?WriteData@cGZXmlFileWriter@@UAE_NPBXI@Z": "a09c53d2"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cGZXmlWriter.cpp": {
   "category": "game",
   "functions": {
