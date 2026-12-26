@@ -5366,6 +5366,17 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZXmlBufferWriter.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZXmlBufferWriter@@UAEPAXI@Z": "a09c523f",
+   "?GetBuffer@cGZXmlBufferWriter@@UAEPBDXZ": "a09c52bb",
+   "?GetBufferLength@cGZXmlBufferWriter@@UAEIXZ": "a09c52c3",
+   "?QueryInterface@cGZXmlBufferWriter@@UAE_NIPAPAX@Z": "a09c533a"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cGZXmlWriter.cpp": {
   "category": "game",
   "functions": {
