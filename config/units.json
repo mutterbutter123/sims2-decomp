@@ -16633,6 +16633,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUIKeyMouseRouter.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUIKeyboardAndMouseRouter@@UAEPAXI@Z": "a07418ef"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUIModeCinematic.cpp": {
   "category": "game",
   "functions": {

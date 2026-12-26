@@ -2172,6 +2172,7 @@
  "??1cTSUICommandManager@@UAE@XZ": "a073caac",
  "??1cTSUIDialogManager@@UAE@XZ": "a06c9465",
  "??1cTSUIGroupInfo@@UAE@XZ": "a06e6971",
+ "??1cTSUIKeyboardAndMouseRouter@@UAE@XZ": "a0741896",
  "??1cTSUIModeCinematic@@UAE@XZ": "a061a3d9",
  "??1cTSUIMultiObjectSelectEntryObject@@UAE@XZ": "a06f645a",
  "??1cTSUINotificationQueue@@UAE@XZ": "a06c5c45",
