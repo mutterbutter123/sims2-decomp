@@ -8328,6 +8328,16 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cHitPropertySetResource.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcHitPropertySetResource@@UAEPAXI@Z": "a0b2d218",
+   "?Write_Binary@cHitPropertySetResource@@UAE_NAAVcIGZOStream@@KPAVcIGZUnknown@@@Z": "a0b3139d",
+   "?Write_XML@cHitPropertySetResource@@UAE_NAAVcIGZOStream@@KPAVcIGZUnknown@@@Z": "a0b30a5a"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/TS/cHitResourceFactory.cpp": {
   "category": "game",
   "functions": {
