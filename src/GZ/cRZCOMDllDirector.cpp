@@ -45,6 +45,11 @@ public:
     virtual void EnumClassObjects(bool (*callback)(uint32, uint32, void*), void* context);
     virtual bool GetClassObject(uint32 classID, uint32 interfaceID, void** out);
     virtual bool CanUnloadNow();
+    virtual void Dll08();  // guess
+    virtual void Dll09();  // guess
+    virtual void Dll10();  // guess
+    virtual void Dll11();  // guess
+    virtual cIGZCOM* GetCOM();  // guess
 
     uint32 mRefCount;                                        // guess
     uint32 mUnknown0C;                                       // guess
@@ -131,4 +136,13 @@ bool cRZCOMDllDirector::CanUnloadNow() {
         }
     }
     return true;
+}
+
+class cGZCOM : public cRZCOMDllDirector {  // guess
+};
+
+cGZCOM* GZCOM();  // guess
+
+cIGZCOM* GetCOM() {
+    return GZCOM()->GetCOM();
 }
