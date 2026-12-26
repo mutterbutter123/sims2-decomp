@@ -17310,6 +17310,15 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cInputEditFilter.cpp": {
+  "category": "game",
+  "functions": {
+   "?DoMessage@cInputEditFilter@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0caa120",
+   "?QueryInterface@cInputEditFilter@@UAE_NIPAPAX@Z": "a0cabbc0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSUI/cTSCatalogThumbnail.cpp": {
   "category": "game",
   "functions": {
