@@ -10061,6 +10061,7 @@
  "_atexit": "a0824cbe",
  "_atof": "a01b1008",
  "_atoi": "a0830972",
+ "_atol": "a0830972",
  "_bind@12": "a0c4beed",
  "_ceil": "a082f6e0",
  "_clock": "a083a46e",

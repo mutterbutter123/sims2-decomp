@@ -26956,6 +26956,8 @@
    "?GetBool@cUIParams@@QAE_NPBD@Z": "a0744b68",
    "?GetFloat@cUIParams@@QAEMPBD@Z": "a0744c97",
    "?GetInt@cUIParams@@QAEHPBD_N@Z": "a0744e3c",
+   "?GetLong@cUIParams@@QAEHPBD@Z": "a0744cbb",
+   "?GetUint@cUIParams@@QAE_NPBDPAI@Z": "a0744ac0",
    "?Load@cUIParams@@QAE_NPAVcIGZWin@@@Z": "a0744e65",
    "?Load@cUIParams@@QAE_NPAVcIGZWin@@I@Z": "a0744e87"
   },
