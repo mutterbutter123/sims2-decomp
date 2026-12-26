@@ -289,7 +289,7 @@ public:
     std::vector<long> mNeighborIDs;  // guess
 };
 
-cTSWinProcSimGrid::cTSWinProcSimGrid() {}  // guess
+cTSWinProcSimGrid::cTSWinProcSimGrid() : mSharedIDs(0) {}
 
 cTSWinProcSimGrid::~cTSWinProcSimGrid() {}
 
