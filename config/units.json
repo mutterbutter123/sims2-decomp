@@ -14751,6 +14751,49 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSProductPatternCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cBrushWidthCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c197d1",
+   "?Execute@cCrapScoreCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c18b9e",
+   "?Execute@cCursorNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1920d",
+   "?Execute@cIsWildSurfaceTypeCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c19868",
+   "?Execute@cMaterialNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c18d49",
+   "?Execute@cOperationNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c19282",
+   "?Execute@cProfileTextureIDCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c192f7",
+   "?Execute@cRoutingCostCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c18dbe",
+   "?Execute@cSculptBrushStrengthCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c19373",
+   "?Execute@cSculptBrushWidthCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1940a",
+   "?Execute@cSurfaceTypeCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c18e55",
+   "?Execute@cTerrainTypeSoundSuffixCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c199c6",
+   "?GetName@cBrushWidthCommand@@UAEPBDXZ": "a0c19b7a",
+   "?GetName@cCrapScoreCommand@@UAEPBDXZ": "a0c19197",
+   "?GetName@cCursorNameCommand@@UAEPBDXZ": "a0c19755",
+   "?GetName@cIsWildSurfaceTypeCommand@@UAEPBDXZ": "a0c19b80",
+   "?GetName@cOperationNameCommand@@UAEPBDXZ": "a0c1975b",
+   "?GetName@cProfileTextureIDCommand@@UAEPBDXZ": "a0c19761",
+   "?GetName@cRoutingCostCommand@@UAEPBDXZ": "a0c191a3",
+   "?GetName@cSculptBrushStrengthCommand@@UAEPBDXZ": "a0c19767",
+   "?GetName@cSculptBrushWidthCommand@@UAEPBDXZ": "a0c1976d",
+   "?GetName@cSurfaceTypeCommand@@UAEPBDXZ": "a0c191a9",
+   "?GetName@cTerrainTypeSoundSuffixCommand@@UAEPBDXZ": "a0c19b8c"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cBrushWidthCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d",
+   "__ehhandler$?Execute@cCrapScoreCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d",
+   "__ehhandler$?Execute@cCursorNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cIsWildSurfaceTypeCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d239ad",
+   "__ehhandler$?Execute@cMaterialNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d",
+   "__ehhandler$?Execute@cOperationNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cProfileTextureIDCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cRoutingCostCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d",
+   "__ehhandler$?Execute@cSculptBrushStrengthCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cSculptBrushWidthCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cSurfaceTypeCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d",
+   "__ehhandler$?Execute@cTerrainTypeSoundSuffixCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSProductWall.cpp": {
   "category": "game",
   "functions": {
