@@ -321,6 +321,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZApp.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cGZApp@@UAE_NIPAPAX@Z": "a0c59ff7"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZBuffer.cpp": {
   "category": "game",
   "functions": {
