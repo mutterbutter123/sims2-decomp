@@ -11175,6 +11175,17 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSDecal.cpp": {
+  "category": "game",
+  "functions": {
+   "?DecalInfo@cTSDecal@@UAEXPAUcDecalInfo@cITSDecal@@@Z": "a0bdad90",
+   "?QueryInterface@cTSDecal@@UAE_NIPAPAX@Z": "a0bdb330",
+   "?Release@cTSDecal@@UAEIXZ": "a02c7e80",
+   "?UpdateDecalInfo@cTSDecal@@UAEXABUcDecalInfo@cITSDecal@@@Z": "a0bdbea0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSDecalEffect.cpp": {
   "category": "game",
   "functions": {
