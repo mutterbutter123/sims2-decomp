@@ -7747,6 +7747,22 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZRefCounting.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZRefCount@@UAEPAXI@Z": "a01b90b2",
+   "??_GcRZRefCountMT@@UAEPAXI@Z": "a01b90d1",
+   "??_GcRZUnknown@@UAEPAXI@Z": "a01b90f0",
+   "?QueryInterface@cRZUnknown@@UAE_NIPAPAX@Z": "a01b945c",
+   "?QueryInterface@cRZUnknownList@@UAE_NIPAPAX@Z": "a01b9477",
+   "?Release@cRZRefCount@@UAEIXZ": "a01b94af",
+   "?Release@cRZRefCountMT@@UAEIXZ": "a01b94c5",
+   "?Release@cRZUnknown@@UAEIXZ": "a01b94e9",
+   "?Release@cRZUnknownList@@UAEIXZ": "a01b9500"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZSerializableStream.cpp": {
   "category": "game",
   "functions": {

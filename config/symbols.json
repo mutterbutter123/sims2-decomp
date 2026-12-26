@@ -2180,6 +2180,7 @@
  "??1cRZOStream@@UAE@XZ": "a01b52fb",
  "??1cRZPath@@QAE@XZ": "a01c0eb2",
  "??1cRZRefCount@@UAE@XZ": "a01b9088",
+ "??1cRZRefCountMT@@UAE@XZ": "a01b908f",
  "??1cRZSerializableStream@@UAE@XZ": "a09cbd43",
  "??1cRZSettingKey@@QAE@XZ": "a01bf753",
  "??1cRZStopwatch@@QAE@XZ": "a0140fe0",
