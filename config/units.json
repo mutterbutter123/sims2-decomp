@@ -12522,6 +12522,17 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSLoaderReleases.cpp": {
+  "category": "game",
+  "functions": {
+   "?Release@cTSTradeableRewardsLoader@@UAEIXZ": "a0d09850",
+   "?Release@cTSWantTreeLoader@@UAEIXZ": "a05560b0"
+  },
+  "locals": {
+   "__ehhandler$?Release@cTSWantTreeLoader@@UAEIXZ": "a0d2b4f0"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSLot.cpp": {
   "category": "game",
   "functions": {
