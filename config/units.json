@@ -7471,6 +7471,7 @@
    "??_EcRZMessage2NetStandard@@W7AEPAXI@Z": "a01c03f4",
    "?GetExtra@cRZMessage2Standard@@UBE_NIPAPAX@Z": "a01c0582",
    "?GetFlag@cRZMessage2NetStandard@@UBE_NXZ": "a01c05f0",
+   "?GetGZCLSID@cRZMessage2NetStandard@@UAEIXZ": "a01c0576",
    "?GetHasData1@cRZMessage2Standard@@UBE_NXZ": "a01c05a0",
    "?GetHasData2@cRZMessage2Standard@@UBE_NXZ": "a01c05a8",
    "?GetHasData3@cRZMessage2Standard@@UBE_NXZ": "a01c05b1",
