@@ -10808,6 +10808,15 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSCameraEffectQI.cpp": {
+  "category": "game",
+  "functions": {
+   "?AcceptsRequest@cTSCameraEffect@@UAE_NIII@Z": "a0c083a0",
+   "?QueryInterface@cTSCameraEffect@@UAE_NIPAPAX@Z": "a0c08360"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSCameraGenericController.cpp": {
   "category": "game",
   "functions": {
