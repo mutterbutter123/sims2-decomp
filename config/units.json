@@ -6559,6 +6559,18 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZMutex.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZMutex@@UAEPAXI@Z": "a0c6c8e0",
+   "?GetUnknown04@cRZMutex@@UAEIXZ": "a0c6c8ff",
+   "?Lock@cRZMutex@@UAEHXZ": "a0c6c906",
+   "?Release@cRZMutex@@UAEIXZ": "a09ccb85",
+   "?Unlock@cRZMutex@@UAEHXZ": "a0c6c93e"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZNetManager.cpp": {
   "category": "game",
   "functions": {
