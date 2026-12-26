@@ -8867,6 +8867,15 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cEvenTriangleFirstMansard.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetMaxElevation@cEvenTriangleFirstMansard@@UAEMXZ": "a07a7a32",
+   "?UpdateDiagonalInfo@cEvenTriangleFirstMansard@@UAEHXZ": "a07a91fa"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cEvenTriangleSecondGable.cpp": {
   "category": "game",
   "functions": {
