@@ -8940,6 +8940,15 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/TS/cHitSegmentTrackCreator.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcHitSegmentTrackCreator@@UAEPAXI@Z": "a0b2a02d",
+   "?AddSoundDef@cHitSegmentTrackCreator@@UAE_NIIII@Z": "a0b2a680"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/TS/cHitSem.cpp": {
   "category": "game",
   "functions": {
