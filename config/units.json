@@ -8551,6 +8551,26 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cCameraListCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cSetParamCommand@@UAEXPAVcICommandArguments@@@Z": "a0b449d0",
+   "?Execute@cZoomCommand@@UAEXPAVcICommandArguments@@@Z": "a0b44ce0",
+   "?GetName@cConstrainCommand@@UAEPBDXZ": "a0b44f20",
+   "?GetName@cFOVCommand@@UAEPBDXZ": "a0b44f40",
+   "?GetName@cOrientationCommand@@UAEPBDXZ": "a0b44f50",
+   "?GetName@cPitchCommand@@UAEPBDXZ": "a0b44f60",
+   "?GetName@cSetParamCommand@@UAEPBDXZ": "a0b44f70",
+   "?GetName@cZoomCommand@@UAEPBDXZ": "a0b44fc0",
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIM@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBIM@std@@PAX@2@U?$_Tree_id@PAU?$_Tree_node@U?$pair@$$CBIM@std@@PAX@std@@@2@QAU32@@Z": "a0148bb0",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cSetParamCommand@@UAEXPAVcICommandArguments@@@Z": "a0d41e3d",
+   "__ehhandler$?Execute@cZoomCommand@@UAEXPAVcICommandArguments@@@Z": "a0d7a7dd"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cCharacterCheats.cpp": {
   "category": "game",
   "functions": {
