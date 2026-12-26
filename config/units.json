@@ -13200,6 +13200,17 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSOldPortalReader.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSOldPortalReader@@UAEPAXI@Z": "a052d3a0",
+   "?Read@cTSOldPortalReader@@UAE_NAAVcIGZIStream@@@Z": "a053c040"
+  },
+  "locals": {
+   "__ehhandler$??_GcTSOldPortalReader@@UAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSOverlay.cpp": {
   "category": "game",
   "functions": {
