@@ -15535,6 +15535,18 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcAspScorePopup.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcAspirationScorePopup@@UAE@XZ": "a0759a17",
+   "??_GcTSWinProcAspirationScorePopup@@UAEPAXI@Z": "a0759b95",
+   "?GetWindowID@cTSWinProcAspirationScorePopup@@UAEIXZ": "a0759c2e",
+   "?QueryInterface@cTSWinProcAspirationScorePopup@@UAE_NIPAPAX@Z": "a075c2bf",
+   "?onAttach@cTSWinProcAspirationScorePopup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075cb94"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcAspirationDescr.cpp": {
   "category": "game",
   "functions": {
