@@ -9600,6 +9600,21 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cTSAudioResourceManager_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cTSAudioResourceManager@@UAEIXZ": "a022b7cc",
+   "?ConfigPropertySet@cTSAudioResourceManager@@UAEIXZ": "a022bb69",
+   "?QueryInterface@cTSAudioResourceManager@@UAE_NIPAPAX@Z": "a022e529",
+   "?Release@cTSAudioResourceManager@@UAEIXZ": "a022e5ca",
+   "?Shutdown@cTSAudioResourceManager@@UAE_NXZ": "a022e6e2",
+   "?Start@cTSAudioResourceManager@@UAE_NXZ": "a022e78c",
+   "?Stop@cTSAudioResourceManager@@UAE_NXZ": "a022e7c4",
+   "?Update@cTSAudioResourceManager@@UAEXJ@Z": "a022e8a3"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioResourcePlaylist.cpp": {
   "category": "game",
   "functions": {
