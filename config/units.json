@@ -14853,6 +14853,41 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSProductRoofCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cDefaultRoofPatternNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1d653",
+   "?Execute@cMayUseBumpCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1db50",
+   "?Execute@cRoofEdgesPatternCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1dbdf",
+   "?Execute@cRoofFloorPatternNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1d6c8",
+   "?Execute@cRoofSlopeCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1d851",
+   "?Execute@cRoofTopBumpPatternCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1dd68",
+   "?Execute@cRoofTopPatternCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1dddd",
+   "?Execute@cRoofTrimPatternCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1de52",
+   "?Execute@cRoofUnderPatternCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1dec7",
+   "?GetName@cDefaultRoofPatternNameCommand@@UAEPBDXZ": "a0c1da25",
+   "?GetName@cMayUseBumpCommand@@UAEPBDXZ": "a0c1e143",
+   "?GetName@cRoofEdgesPatternCommand@@UAEPBDXZ": "a0c1e149",
+   "?GetName@cRoofFloorPatternNameCommand@@UAEPBDXZ": "a0c1da2b",
+   "?GetName@cRoofSlopeCommand@@UAEPBDXZ": "a0c1da37",
+   "?GetName@cRoofTopBumpPatternCommand@@UAEPBDXZ": "a0c1e155",
+   "?GetName@cRoofTopPatternCommand@@UAEPBDXZ": "a0c1e15b",
+   "?GetName@cRoofTrimPatternCommand@@UAEPBDXZ": "a0c1e161",
+   "?GetName@cRoofUnderPatternCommand@@UAEPBDXZ": "a0c1e167"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cDefaultRoofPatternNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cMayUseBumpCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d",
+   "__ehhandler$?Execute@cRoofEdgesPatternCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d",
+   "__ehhandler$?Execute@cRoofFloorPatternNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cRoofSlopeCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cRoofTopBumpPatternCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d",
+   "__ehhandler$?Execute@cRoofTopPatternCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d",
+   "__ehhandler$?Execute@cRoofTrimPatternCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d",
+   "__ehhandler$?Execute@cRoofUnderPatternCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSProductWall.cpp": {
   "category": "game",
   "functions": {
