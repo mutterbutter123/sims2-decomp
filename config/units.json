@@ -15698,6 +15698,27 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSSimCheats.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cAllMenusCheat@@UAEXPAVcICommandArguments@@@Z": "a0417630",
+   "?Execute@cFBACheat@@UAEXPAVcICommandArguments@@@Z": "a0515090",
+   "?Execute@cMaxMotivesCheat@@UAEXPAVcICommandArguments@@@Z": "a0418440",
+   "?Execute@cSetHourCheat@@UAEXPAVcICommandArguments@@@Z": "a0418950",
+   "?Execute@cSimCheckTreeLoggingFullCheat@@UAEXPAVcICommandArguments@@@Z": "a04189c0",
+   "?Execute@cTerrainTypeChangeCheat@@UAEXPAVcICommandArguments@@@Z": "a04aed70",
+   "?GetName@cAllMenusCheat@@UAEPBDXZ": "a0419ea0",
+   "?GetName@cDebugSocialCheat@@UAEPBDXZ": "a0419eb0",
+   "?GetName@cDumpObjectInstancesCheat@@UAEPBDXZ": "a0419ee0",
+   "?GetName@cFBACheat@@UAEPBDXZ": "a051c520",
+   "?GetName@cMaxMotivesCheat@@UAEPBDXZ": "a0419f20",
+   "?GetName@cSetHourCheat@@UAEPBDXZ": "a0419f70"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cTerrainTypeChangeCheat@@UAEXPAVcICommandArguments@@@Z": "a0d1967d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSSimLoopProbe.cpp": {
   "category": "game",
   "functions": {
