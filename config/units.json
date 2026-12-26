@@ -15228,6 +15228,31 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSProductParserDtors.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSProduct32BitGUIDParser@@UAEPAXI@Z": "a0c212c1",
+   "??_GcTSProductAwningParser@@UAEPAXI@Z": "a0c1ca98",
+   "??_GcTSProductDeckFoundationParser@@UAEPAXI@Z": "a0c1b1f0",
+   "??_GcTSProductFenceArchParser@@UAEPAXI@Z": "a0c1ac48",
+   "??_GcTSProductFenceParser@@UAEPAXI@Z": "a0c1a523",
+   "??_GcTSProductFireplaceParser@@UAEPAXI@Z": "a0c1c440",
+   "??_GcTSProductModularStairsParser@@UAEPAXI@Z": "a0c1be2d",
+   "??_GcTSProductPartitionParser@@UAEPAXI@Z": "a0c215da",
+   "??_GcTSProductPatternParser@@UAEPAXI@Z": "a0c18b7c",
+   "??_GcTSProductRoofParser@@UAEPAXI@Z": "a0c1d631",
+   "??_GcTSProductRoofPatternParser@@UAEPAXI@Z": "a0c1db2e",
+   "??_GcTSProductStringIDParser@@UAEPAXI@Z": "a0c1889e",
+   "??_GcTSProductTerrainPaintParser@@UAEPAXI@Z": "a0c0edcc",
+   "??_GcTSProductTerrainSculptBrushParser@@UAEPAXI@Z": "a0c0edee",
+   "??_GcTSProductWallParser@@UAEPAXI@Z": "a0c19cb3",
+   "?ParseUserToolEnum@cTSProductPartitionParser@@UAEHPBD@Z": "a0c1c205",
+   "?ParseVerticalSpanEnum@cTSProductPartitionParser@@UAEHPBD@Z": "a0c224fb",
+   "?ParseWallEnum@cTSProductWallParser@@UAEHPBD@Z": "a0c1a309"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSProductPartitionCommands.cpp": {
   "category": "game",
   "functions": {
