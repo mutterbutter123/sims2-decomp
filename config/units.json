@@ -3379,6 +3379,7 @@
    "??_GcGZTransientBuffer@@UAEPAXI@Z": "a08c7950",
    "?DiscardBuffer@cGZTransientBuffer@@UAEXXZ": "a08c7420",
    "?FreeColorSurface@cGZTransientBuffer@@UAE_NXZ": "a08c7580",
+   "?Lock@cGZTransientBuffer@@UAE_NI@Z": "a08c74e0",
    "?QueryInterface@cGZTransientBuffer@@UAE_NIPAPAX@Z": "a08c72c0",
    "?QueryInterfaceAggregate@cGZTransientBuffer@@UAE_NIPAPAX@Z": "a08c72d0",
    "?Release@cGZTransientBuffer@@UAEIXZ": "a08c7290",
