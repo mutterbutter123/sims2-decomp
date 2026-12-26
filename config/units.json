@@ -9810,6 +9810,17 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cPropListCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetDescription@cListPropsCommand@@UAEPBDI@Z": "a0b3b510",
+   "?GetDescription@cStringPropCommand@@UAEPBDI@Z": "a0b3b540",
+   "?GetName@cListPropsCommand@@UAEPBDXZ": "a0b3bb80",
+   "?GetName@cStringPropCommand@@UAEPBDXZ": "a0b3bbb0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cRSCExpressionFunctions.cpp": {
   "category": "game",
   "functions": {
