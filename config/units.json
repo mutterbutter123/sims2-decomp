@@ -6061,6 +6061,16 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZCursorResource.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetCursor@cRZCursorResource@@UAE_NPAPAVcIGZCursor@@@Z": "a09c4ad0",
+   "?GetCursorAs@cRZCursorResource@@UAE_NIPAPAX@Z": "a09c1f70",
+   "?QueryInterface@cRZCursorResource@@UAE_NIPAPAX@Z": "a09c5060"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cRZCursorResourceFactory.cpp": {
   "category": "game",
   "functions": {
