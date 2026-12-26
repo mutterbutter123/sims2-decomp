@@ -17399,6 +17399,17 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTextureTextUpdateStrategy.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTextureTextUpdateStrategy@@UAEPAXI@Z": "a0af3780",
+   "?QueryInterface@cTextureTextUpdateStrategy@@UAE_NIPAPAX@Z": "a0af4100"
+  },
+  "locals": {
+   "__ehhandler$??_GcTextureTextUpdateStrategy@@UAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTriangleHipped.cpp": {
   "category": "game",
   "functions": {
