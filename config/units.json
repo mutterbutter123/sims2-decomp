@@ -17163,6 +17163,21 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcInventoryThumb.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcInventoryThumbnail@@UAE@XZ": "a0668109",
+   "??_GcTSWinProcInventoryThumbnail@@UAEPAXI@Z": "a06683b4",
+   "?QueryInterface@cTSWinProcInventoryThumbnail@@UAE_NIPAPAX@Z": "a066b734",
+   "?onAttach@cTSWinProcInventoryThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066f0b8",
+   "?onDetach@cTSWinProcInventoryThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066fe5b"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcInventoryThumbnail@@UAE@XZ": "a0d18b50",
+   "__ehhandler$?onAttach@cTSWinProcInventoryThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4bd6d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcJewelryGrid.cpp": {
   "category": "game",
   "functions": {
