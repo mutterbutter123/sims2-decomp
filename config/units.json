@@ -3325,6 +3325,26 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZVideoDecoderDshowWin.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZVideoDecoderDshowWin@@UAEPAXI@Z": "a0c5a0c0",
+   "?AddRef@cGZVideoDecoderDshowWin@@UAEIXZ": "a0c5a130",
+   "?Init@cGZVideoDecoderDshowWin@@UAE_NXZ": "a0c5eee0",
+   "?QueryInterface@cGZVideoDecoderDshowWin@@UAE_NIPAPAX@Z": "a0c5f050",
+   "?Release@cGZVideoDecoderDshowWin@@UAEIXZ": "a0c5a2d0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
+ "src/GZ/cGZVideoDecoderDshowWin_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?Shutdown@cGZVideoDecoderDshowWin@@UAE_NXZ": "a0c5f790"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZWWWSystem.cpp": {
   "category": "game",
   "functions": {
