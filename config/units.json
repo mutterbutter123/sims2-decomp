@@ -19487,6 +19487,17 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcBuildBizPanel.cpp": {
+  "category": "game",
+  "functions": {
+   "?DoMessage@cTSWinProcBuildBusinessPanel@@UAE_NPAVcIGZMessage2@@@Z": "a06f22a7",
+   "?onCommand@cTSWinProcBuildBusinessPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a062d007"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSWinProcBuildBusinessPanel@@UAE_NPAVcIGZMessage2@@@Z": "a0d27d0d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcBuildPanel.cpp": {
   "category": "game",
   "functions": {
