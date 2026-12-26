@@ -9199,6 +9199,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cITSUIModeObject.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcITSUIModeObject@@UAEPAXI@Z": "a061aa47"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cLogCheats.cpp": {
   "category": "game",
   "functions": {
