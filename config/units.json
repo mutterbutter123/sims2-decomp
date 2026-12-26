@@ -7043,6 +7043,15 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZHTTPPing.cpp": {
+  "category": "game",
+  "functions": {
+   "?Release@cRZHTTPPing@@UAEIXZ": "a0992844",
+   "?Shutdown@cRZHTTPPing@@UAE_NXZ": "a079c53b"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZIFStream.cpp": {
   "category": "game",
   "functions": {
