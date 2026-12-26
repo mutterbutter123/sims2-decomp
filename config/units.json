@@ -19552,6 +19552,16 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcEmployeePanel.cpp": {
+  "category": "game",
+  "functions": {
+   "?onAttach@cTSWinProcEmployeePanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f4862",
+   "?onCommand@cTSWinProcEmployeePanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f4c17",
+   "?onDetach@cTSWinProcEmployeePanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f4df7"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcEnthusiasmPopup.cpp": {
   "category": "game",
   "functions": {
