@@ -6059,6 +6059,7 @@
  "?QueryInterface@cTSUINotificationPresentationStrategy@@UAE_NIPAPAX@Z": "a07acd3f",
  "?QueryInterface@cTSUIService@@UAE_NIPAPAX@Z": "a075f340",
  "?QueryInterface@cTSUIThumbnailService@@UAE_NIPAPAX@Z": "a072bb24",
+ "?QueryInterface@cTSUIWinHandler@@UAE_NIPAPAX@Z": "a0755d3c",
  "?QueryInterface@cTSWantInstance@@UAE_NIPAPAX@Z": "a05503c0",
  "?QueryInterface@cTSWantSimulator@@UAE_NIPAPAX@Z": "a04927b0",
  "?QueryInterface@cTSWebService@@UAE_NIPAPAX@Z": "a01cd3ce",

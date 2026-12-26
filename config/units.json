@@ -17926,6 +17926,17 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUISimEditor.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSUISimEditor@@UAE_NIPAPAX@Z": "a05e4e87",
+   "?UpdateModel@cTSUISimEditor@@UAEX_N0@Z": "a05e9299"
+  },
+  "locals": {
+   "__ehhandler$?UpdateModel@cTSUISimEditor@@UAEX_N0@Z": "a0d4cf9f"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUISimEditorLite.cpp": {
   "category": "game",
   "functions": {
