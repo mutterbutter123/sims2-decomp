@@ -11684,6 +11684,15 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSEffectParserDtors.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSEffectsParser@@UAEPAXI@Z": "a0bcd7e0",
+   "??_GcTSLightingParserState@@UAEPAXI@Z": "a0b3d860"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSEffectsCollection.cpp": {
   "category": "game",
   "functions": {
