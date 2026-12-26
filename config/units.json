@@ -9124,6 +9124,34 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cLogCheats.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cLogFilterCheat@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0cad100",
+   "?Execute@cLogFilterLevelCheat@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0cad120",
+   "?Execute@cLogFormatterCheat@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0cad190",
+   "?Execute@cLogFormatterPresetCheat@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0cad1b0",
+   "?Execute@cLogPresetCheat@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0cad220",
+   "?Execute@cLogReporterLevelCheat@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0cad250",
+   "?Execute@cLogServiceLevelCheat@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0cad500",
+   "?GetDescription@cLogFilterCheat@@UAEPBDI@Z": "a0cac6f0",
+   "?GetDescription@cLogFilterLevelCheat@@UAEPBDI@Z": "a0cac700",
+   "?GetDescription@cLogFormatterCheat@@UAEPBDI@Z": "a0cac710",
+   "?GetDescription@cLogFormatterPresetCheat@@UAEPBDI@Z": "a0cac720",
+   "?GetDescription@cLogPresetCheat@@UAEPBDI@Z": "a0cac730",
+   "?GetDescription@cLogReporterLevelCheat@@UAEPBDI@Z": "a0cac740",
+   "?GetDescription@cLogServiceLevelCheat@@UAEPBDI@Z": "a0cac760",
+   "?GetName@cLogFilterCheat@@UAEPBDXZ": "a0caf3b0",
+   "?GetName@cLogFilterLevelCheat@@UAEPBDXZ": "a0caf3c0",
+   "?GetName@cLogFormatterCheat@@UAEPBDXZ": "a0caf3d0",
+   "?GetName@cLogFormatterPresetCheat@@UAEPBDXZ": "a0caf3e0",
+   "?GetName@cLogPresetCheat@@UAEPBDXZ": "a0caf3f0",
+   "?GetName@cLogReporterLevelCheat@@UAEPBDXZ": "a0caf400",
+   "?GetName@cLogServiceLevelCheat@@UAEPBDXZ": "a0caf420"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cMaterialAttributesCommand.cpp": {
   "category": "game",
   "functions": {
