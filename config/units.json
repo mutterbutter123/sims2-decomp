@@ -22953,6 +22953,7 @@
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@HPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@HPAX@std@@@1@PAU?$_Tree_node@HPAX@1@@Z": "a01c026b",
    "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBI_N@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBI_N@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBI_N@std@@PAX@std@@@1@PAU01@@Z": "a0218351",
    "??1?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@QAE@XZ": "a06069a8",
+   "?Attach@cTSWinProcGrid@@QAE_NPAVcIGZWin@@I@Z": "a074705f",
    "?HasStyle@cTSWinProcGrid@@QAE_NI_N@Z": "a07467f7",
    "?clear@?$_Hash@V?$_Umap_traits@I_NV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBI_N@std@@@2@$0A@@std@@@std@@QAEXXZ": "a0225a46",
    "?clear@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAEXXZ": "a022ea82",
