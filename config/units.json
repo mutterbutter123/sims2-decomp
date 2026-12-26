@@ -12453,6 +12453,18 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSKeyFilters.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSMaterialFilter@@UAEPAXI@Z": "a0d050e0",
+   "?IsKeyIncluded@cTSMaterialFilter@@UAE_NABUcGZPersistResourceKey@@@Z": "a0d06b70",
+   "?IsKeyIncluded@cTSPersistLongTermObjectKeyFilter@@UAE_NABUcGZPersistResourceKey@@@Z": "a01f6b20",
+   "?IsKeyIncluded@cTSPersistSimKeyFilter@@UAE_NABUcGZPersistResourceKey@@@Z": "a01f6b60",
+   "?IsKeyIncluded@cTSPersistSmallObjectKeyFilter@@UAE_NABUcGZPersistResourceKey@@@Z": "a01f6b90"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSLearnedBehavior.cpp": {
   "category": "game",
   "functions": {
