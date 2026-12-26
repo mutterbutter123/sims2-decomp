@@ -20699,6 +20699,21 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcGiveUpPetDlg.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcGiveUpPetForAdoptionDialog@@UAE@XZ": "a06faf7a",
+   "??_GcTSWinProcGiveUpPetForAdoptionDialog@@UAEPAXI@Z": "a06faf96",
+   "?AddRef@cTSWinProcGiveUpPetForAdoptionDialog@@WLI@AEIXZ": "a06fafb8",
+   "?GetDialogID@cTSWinProcGiveUpPetForAdoptionDialog@@UAEIXZ": "a06fb00c",
+   "?QueryInterface@cTSWinProcGiveUpPetForAdoptionDialog@@UAE_NIPAPAX@Z": "a06fb012",
+   "?QueryInterface@cTSWinProcGiveUpPetForAdoptionDialog@@WLI@AE_NIPAPAX@Z": "a06fb052",
+   "?QueryInterface@cTSWinProcGiveUpPetForAdoptionDialog@@WM@AE_NIPAPAX@Z": "a06fb05d",
+   "?Release@cTSWinProcGiveUpPetForAdoptionDialog@@WLI@AEIXZ": "a06fb065"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcGoOnHoneymoonDlg.cpp": {
   "category": "game",
   "functions": {
