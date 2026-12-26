@@ -15974,6 +15974,7 @@
    "??$distance@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@U_Iterator_base0@2@@std@@@std@@YAHV?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@U_Iterator_base0@2@@0@0@Z": "a0314e60",
    "??1?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@QAE@XZ": "a01d9650",
    "??_GcTSShoppingCartBase@@UAEPAXI@Z": "a047f2a0",
+   "?CanBeAdded@cTSShoppingCartBase@@UAE_NABUcGZPersistResourceKey@@@Z": "a047f3b0",
    "?Contains@cTSShoppingCartBase@@UAE_NABUcGZPersistResourceKey@@@Z": "a047f810",
    "?GetContent@cTSShoppingCartBase@@UAEXAAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@@Z": "a047fad0",
    "?GetTotal@cTSShoppingCartBase@@UAEJXZ": "a047fb30",
