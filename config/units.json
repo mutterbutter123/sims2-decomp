@@ -14668,6 +14668,34 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSProductCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cBuildTipIndexCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c17c0d",
+   "?Execute@cBuildTipIndicesCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c17c6b",
+   "?Execute@cCatalogTextResourceCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c17e9a",
+   "?Execute@cDefaultProxyCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c17efd",
+   "?Execute@cDeprecatedCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c17f16",
+   "?Execute@cNotInCatalogCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c17f82",
+   "?Execute@cSubsortCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c17fea",
+   "?Execute@cThumbnailResourceCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1805f",
+   "?GetName@cBuildTipIndexCommand@@UAEPBDXZ": "a0c183f7",
+   "?GetName@cBuildTipIndicesCommand@@UAEPBDXZ": "a0c183fd",
+   "?GetName@cCatalogTextResourceCommand@@UAEPBDXZ": "a0c1840f",
+   "?GetName@cDefaultProxyCommand@@UAEPBDXZ": "a0c18415",
+   "?GetName@cDeprecatedCommand@@UAEPBDXZ": "a0c1841b",
+   "?GetName@cNotInCatalogCommand@@UAEPBDXZ": "a0c18421",
+   "?GetName@cSubsortCommand@@UAEPBDXZ": "a0c18427",
+   "?GetName@cThumbnailResourceCommand@@UAEPBDXZ": "a0c1842d"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cDeprecatedCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d239ad",
+   "__ehhandler$?Execute@cNotInCatalogCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d239ad",
+   "__ehhandler$?Execute@cSubsortCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d",
+   "__ehhandler$?Execute@cThumbnailResourceCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSProductParser.cpp": {
   "category": "game",
   "functions": {
