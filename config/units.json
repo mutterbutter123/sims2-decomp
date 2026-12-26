@@ -13145,6 +13145,7 @@
    "?IsConnectedToRoadAtEdge@cTSNHoodRoadOccupant@@UAE_NW4eRectEdgeType@@@Z": "a0559d40",
    "?IsSmooth@cTSNHoodRoadOccupant@@UAE_NXZ": "a0558d70",
    "?NumAddOnParts@cTSNHoodRoadOccupant@@UAEIXZ": "a0559d60",
+   "?QueryInterface@cTSNHoodRoadOccupant@@UAE_NIPAPAX@Z": "a0559e60",
    "?SetAlphaBlendingNeeded@cTSNHoodRoadOccupant@@UAEX_N@Z": "a055a7c0",
    "?SetConnectedEdges@cTSNHoodRoadOccupant@@UAEXE@Z": "a055a580",
    "?SetPiece@cTSNHoodRoadOccupant@@UAEXEE@Z": "a055a7a0",
