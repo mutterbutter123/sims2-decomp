@@ -23203,6 +23203,15 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcTryOnGrid.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcClothingTryOnGrid@@UAEPAXI@Z": "a06d3de6",
+   "?QueryInterface@cTSWinProcClothingTryOnGrid@@UAE_NIPAPAX@Z": "a06d42cc"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcTryOnThumbnail.cpp": {
   "category": "game",
   "functions": {
