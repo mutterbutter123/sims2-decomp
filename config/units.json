@@ -8998,6 +8998,17 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cGraphicsCheats.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cTSRenderTargetTextureManagerDebugCheat@@UAEXPAVcICommandArguments@@@Z": "a0cbf360",
+   "?Execute@cVSyncCheat@@UAEXPAVcICommandArguments@@@Z": "a0cb91b0",
+   "?GetName@cTSRenderTargetTextureManagerDebugCheat@@UAEPBDXZ": "a0cbf410",
+   "?GetName@cVSyncCheat@@UAEPBDXZ": "a0cb91f0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cHitFileNameToKey.cpp": {
   "category": "game",
   "functions": {
