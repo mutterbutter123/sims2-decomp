@@ -25104,6 +25104,7 @@
    "??$_Emplace_one_at_back@F@?$vector@FV?$allocator@F@std@@@std@@AAEAAF$$QAF@Z": "a06df2de",
    "??1cTSWinProcPhoneBookNeighbors@@UAE@XZ": "a06dfe61",
    "??_GcTSWinProcPhoneBookNeighbors@@UAEPAXI@Z": "a06dff0f",
+   "?GetSelectedNeighborID@cTSWinProcPhoneBookNeighbors@@QAEGXZ": "a06e00b6",
    "?OnOk@cTSWinProcPhoneBookNeighbors@@UAE_NXZ": "a06e0148",
    "?PreShow@cTSWinProcPhoneBookNeighbors@@UAE_NXZ": "a06e019f",
    "?QueryInterface@cTSWinProcPhoneBookNeighbors@@UAE_NIPAPAX@Z": "a06e02fa",
@@ -25124,7 +25125,8 @@
  "src/TSUI/cTSWinProcPhoneBookNbrs_b.cpp": {
   "category": "game",
   "functions": {
-   "?GetNextMode@cTSWinProcPhoneBookNeighbors@@QAEII@Z": "a06e10b0"
+   "?GetNextMode@cTSWinProcPhoneBookNeighbors@@QAEII@Z": "a06e10b0",
+   "?GetPreviousMode@cTSWinProcPhoneBookNeighbors@@QAEII@Z": "a06e10c0"
   },
   "locals": {},
   "profile": "cpp_size"
