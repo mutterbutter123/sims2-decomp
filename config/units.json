@@ -9694,6 +9694,17 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioCheats.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cTSAudioEventHandlerCheat@@UAEXPAVcICommandArguments@@@Z": "a020fe27",
+   "?GetName@cTSAudioEventHandlerCheat@@UAEPBDXZ": "a020feb3"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cTSAudioEventHandlerCheat@@UAEXPAVcICommandArguments@@@Z": "a0d1b5b4"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioCustomPlaylistMgr.cpp": {
   "category": "game",
   "functions": {
