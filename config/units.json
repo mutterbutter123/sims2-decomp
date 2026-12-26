@@ -10809,6 +10809,20 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSCOMDirectors.cpp": {
+  "category": "game",
+  "functions": {
+   "?OnStart@cTSCommonCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0cb5110",
+   "?OnStart@cTSPersistCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a01d3e20",
+   "?OnStart@cTSSimCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0416370"
+  },
+  "locals": {
+   "__ehhandler$?OnStart@cTSCommonCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0d89865",
+   "__ehhandler$?OnStart@cTSPersistCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0d1bfcf",
+   "__ehhandler$?OnStart@cTSSimCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0d38d5f"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSCameraAnimController.cpp": {
   "category": "game",
   "functions": {
