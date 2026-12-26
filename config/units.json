@@ -6563,6 +6563,14 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cIGZDBPFIndex.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcIGZDBPFIndex@@UAEPAXI@Z": "a09a7ca0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cManifestXMLHandler.cpp": {
   "category": "game",
   "functions": {
