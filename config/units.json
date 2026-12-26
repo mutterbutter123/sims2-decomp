@@ -7355,6 +7355,14 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZLock.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZAutoLock@@UAEPAXI@Z": "a0142248"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZMemoryReport.cpp": {
   "category": "game",
   "functions": {
