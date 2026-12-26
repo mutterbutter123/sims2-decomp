@@ -17563,6 +17563,19 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcManageBizDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cTSWinProcManageBusinessDialog@@UAEIXZ": "a06f50ed",
+   "?GetUIScriptID@cTSWinProcManageBusinessDialog@@UAEIXZ": "a06f5147",
+   "?OnShow@cTSWinProcManageBusinessDialog@@UAEXXZ": "a06f5157",
+   "?QueryInterface@cTSWinProcManageBusinessDialog@@UAE_NIPAPAX@Z": "a06f51b0",
+   "?Release@cTSWinProcManageBusinessDialog@@UAEIXZ": "a06f51f1",
+   "?onCommand@cTSWinProcManageBusinessDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f5264"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcManageGroups.cpp": {
   "category": "game",
   "functions": {
