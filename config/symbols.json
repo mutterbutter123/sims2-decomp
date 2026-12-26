@@ -8886,6 +8886,7 @@
  "__imp__CompareStringA@24": "a0d9a3c8",
  "__imp__CopyFileA@12": "a0d9a230",
  "__imp__CreateFileA@28": "a0d9a1ac",
+ "__imp__CreateIconIndirect@4": "a0d9a5a8",
  "__imp__CreateWindowExA@48": "a0d9a530",
  "__imp__DefWindowProcA@16": "a0d9a524",
  "__imp__DeleteFileA@4": "a0d9a1f0",

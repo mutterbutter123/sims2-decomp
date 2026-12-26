@@ -17354,6 +17354,15 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/TSUI/cTSCursorDynamicW32.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSCursorDynamicW32@@UAE_NIPAPAX@Z": "a0683f82",
+   "?ShowCursor@cTSCursorDynamicW32@@UAEX_N@Z": "a0683fb3"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSKissingCodeThumbnail.cpp": {
   "category": "game",
   "functions": {
