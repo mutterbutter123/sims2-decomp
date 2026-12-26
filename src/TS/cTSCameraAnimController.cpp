@@ -191,7 +191,7 @@ public:
 // guess
 cTSCameraAnimatedController::cTSCameraAnimatedController() {}
 
-// Not matching yet (not recorded: its list entry starts with the two thunks, so record it after the split)
+
 bool cTSCameraAnimatedController::QueryInterface(uint32 id, void** out) {
     if (!out)
         return false;

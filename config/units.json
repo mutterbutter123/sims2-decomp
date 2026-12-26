@@ -4764,6 +4764,10 @@
   "category": "game",
   "functions": {
    "??_GcGZWinKeyAcceleratorResFactory@@UAEPAXI@Z": "a09b3010",
+   "?CreateInstance@cGZWinKeyAcceleratorResFactory@@UAE_NIIPAPAX@Z": "a09bd3c0",
+   "?QueryInterface@cRZWinKeyAcceleratorRes@@UAE_NIPAPAX@Z": "a09bd640",
+   "?QueryInterface@cRZWinKeyAcceleratorRes@@W3AE_NIPAPAX@Z": "a09bd667",
+   "?Release@cRZWinKeyAcceleratorRes@@W3AEIXZ": "a09bd6e8",
    "?SerialRead@cGZWinKeyAcceleratorResFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a09bd6f0",
    "?SerialWrite@cGZWinKeyAcceleratorResFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a09beb10"
   },
@@ -8100,11 +8104,8 @@
   "category": "game",
   "functions": {
    "?DebugClassTag@cRZWinKeyAcceleratorRes@@UAE_NAAVcIGZString@@@Z": "a09bd490",
-   "?QueryInterface@cRZWinKeyAcceleratorRes@@UAE_NIPAPAX@Z": "a09bd640",
-   "?QueryInterface@cRZWinKeyAcceleratorRes@@W3AE_NIPAPAX@Z": "a09bd667",
    "?RegisterResources@cRZWinKeyAcceleratorRes@@UAE_NPAVcIGZWinKeyAccelerator@@@Z": "a09bd670",
-   "?Release@cRZWinKeyAcceleratorRes@@UAEIXZ": "a09bd6e0",
-   "?Release@cRZWinKeyAcceleratorRes@@W3AEIXZ": "a09bd6e8"
+   "?Release@cRZWinKeyAcceleratorRes@@UAEIXZ": "a09bd6e0"
   },
   "locals": {},
   "profile": "cpp_noeh"
@@ -10451,6 +10452,7 @@
   "functions": {
    "??_GcTSCameraAnimatedController@@UAEPAXI@Z": "a0cc2150",
    "?QueryInterface@cTSCameraAnimatedController@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a0cc2206",
+   "?QueryInterface@cTSCameraAnimatedController@@$4PPPPPPPM@BE@AE_NIPAPAX@Z": "a0cc220e",
    "?QueryInterface@cTSCameraAnimatedController@@UAE_NIPAPAX@Z": "a0cc2220"
   },
   "locals": {},
