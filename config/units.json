@@ -19903,6 +19903,15 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcGameLoad.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSWinProcGameLoad@@UAE_NIPAPAX@Z": "a05bead8",
+   "?Release@cTSWinProcGameLoad@@UAEIXZ": "a05c0864"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcGameTipsGrid.cpp": {
   "category": "game",
   "functions": {
