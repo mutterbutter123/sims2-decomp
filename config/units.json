@@ -8334,6 +8334,7 @@
   "category": "game",
   "functions": {
    "??0cRZString@@QAE@XZ": "a0144f5b",
+   "??0cRZVariant@@QAE@ABV0@@Z": "a09c79da",
    "??0cRZVariant@@QAE@E@Z": "a09c7a94",
    "??0cRZVariant@@QAE@G@Z": "a09c7aea",
    "??0cRZVariant@@QAE@I@Z": "a09c7b3d",
@@ -22635,6 +22636,7 @@
    "??_GcTSWinProcFindRoommateDialog@@UAEPAXI@Z": "a071eb74",
    "?AsITSObjectDialog@cTSWinProcFindRoommateDialog@@UAEPAVcITSObjectDialog@@XZ": "a01490a0",
    "?OnButton@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fbd9",
+   "?OnCancel@cTSWinProcFindRoommateDialog@@QAE_NXZ": "a071f407",
    "?QueryInterface@cTSWinProcFindRoommateDialog@@UAE_NIPAPAX@Z": "a071f49a",
    "?onAttach@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fb15",
    "?onCommand@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fc19",
