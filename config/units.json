@@ -17437,6 +17437,22 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSKissingStringDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??_GcTSKissingPointsPersonalStringDialog@@UAEPAXI@Z": "a07dc9b7",
+   "?GetUIScriptID@cTSKissingPointsPersonalStringDialog@@UAEIXZ": "a07dc9d6",
+   "?OnOk@cTSKissingPointsPersonalStringDialog@@UAE_NXZ": "a07dc9dc",
+   "?QueryInterface@cTSKissingPointsPersonalStringDialog@@UAE_NIPAPAX@Z": "a07dcb25",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
+  },
+  "locals": {
+   "__ehhandler$?OnOk@cTSKissingPointsPersonalStringDialog@@UAE_NXZ": "a0d6beaa"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSMainToolbar.cpp": {
   "category": "game",
   "functions": {
