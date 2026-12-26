@@ -14441,6 +14441,15 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSSaveLotController.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSSaveLotController@@UAEPAXI@Z": "a0c45062",
+   "?Shutdown@cTSSaveLotController@@UAE_NXZ": "a0c46a21"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSScreenEffect.cpp": {
   "category": "game",
   "functions": {
