@@ -8130,6 +8130,20 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSArchiveXMLHandler.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSArchiveXMLHandler@@UAEPAXI@Z": "a0cc9d80",
+   "?HandleCharData@cTSArchiveXMLHandler@@UAE_NPBDK@Z": "a0ccace0",
+   "?QueryInterface@cTSArchiveXMLHandler@@UAE_NIPAPAX@Z": "a0ccb650",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a01603f0"
+  },
+  "locals": {
+   "__ehhandler$?HandleCharData@cTSArchiveXMLHandler@@UAE_NPBDK@Z": "a0d1967d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSAttractionManager.cpp": {
   "category": "game",
   "functions": {
