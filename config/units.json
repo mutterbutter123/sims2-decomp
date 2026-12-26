@@ -11485,6 +11485,16 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSLearnedBehavior.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSLearnedBehavior@@UAEPAXI@Z": "a055c780",
+   "?GetType@cTSLearnedBehavior@@UAEJXZ": "a055cf70",
+   "?QueryInterface@cTSLearnedBehavior@@UAE_NIPAPAX@Z": "a055d2f0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSLightEffect.cpp": {
   "category": "game",
   "functions": {
