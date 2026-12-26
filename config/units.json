@@ -10437,6 +10437,15 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSCameraCtrlManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSCameraControllerManager@@UAE_NIPAPAX@Z": "a0cc3510",
+   "?Release@cTSCameraControllerManager@@UAEIXZ": "a0cc3680"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSCameraGenericController.cpp": {
   "category": "game",
   "functions": {
