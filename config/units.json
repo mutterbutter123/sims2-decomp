@@ -10115,6 +10115,24 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/TS/cSceneHandle.cpp": {
+  "category": "game",
+  "functions": {
+   "??4cSceneHandle@@QAEAAV0@ABV0@@Z": "a0ae82e0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cSceneHandle_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetTextureManager@@YAPAVcTextureManager@nGZSceneGraph@@XZ": "a0ae8750"
+  },
+  "locals": {
+   "__ehhandler$?GetTextureManager@@YAPAVcTextureManager@nGZSceneGraph@@XZ": "a0d1bd7d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cScriptValue.cpp": {
   "category": "game",
   "functions": {
