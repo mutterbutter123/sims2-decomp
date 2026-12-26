@@ -1713,6 +1713,7 @@
  "src/GZ/cGZLua5.cpp": {
   "category": "game",
   "functions": {
+   "??_GcGZLua5Thread@@UAEPAXI@Z": "a0c77400",
    "?AddRef@cGZLua5@@UAEIXZ": "a0c774a0",
    "?CreateThread@cGZLua5@@UAEJPAPAVcIGZLua5Thread@@JI@Z": "a0c77800",
    "?DestroyThread@cGZLua5@@UAE_NJ@Z": "a0c778d0",
