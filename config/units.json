@@ -2144,6 +2144,42 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZRegistry.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Find@VcRZString@@@?$_Tree@V?$_Tmap_traits@VcRZString@@U?$pair@VcRZString@@V1@@std@@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@1@ABVcRZString@@@Z": "a0612f59",
+   "??$_Freenode@V?$allocator@U?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@std@@@1@PAU01@@Z": "a0c6cad2",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@IIABV?$allocator@D@1@@Z": "a0141caf",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cRZString@@QAE@ABV0@II@Z": "a0141eb3",
+   "??0cRZString@@QAE@XZ": "a0144f5b",
+   "??1?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@QAE@XZ": "a0c6cb8a",
+   "??1?$pair@VcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@QAE@XZ": "a0c6cb8a",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
+   "?EnumCategory@cGZRegistry@@UAE_NPBDP6AXABVcIGZString@@1PAX@Z2@Z": "a0c6cbf3",
+   "?Lookup@cGZRegistry@@UAE_NPBDABVcIGZString@@AAV2@@Z": "a0c6ccb0",
+   "?QueryInterface@cGZRegistry@@UAE_NIPAPAX@Z": "a0c6cdfd",
+   "?Unregister@cGZRegistry@@UAE_NABVcIGZString@@@Z": "a0c6d06e",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Erase_unchecked@?$_Tree@V?$_Tmap_traits@VcRZString@@U?$pair@VcRZString@@V1@@std@@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@3@$0A@@std@@@std@@AAEPAU?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a0c6d0aa",
+   "?_Extract@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a0143b4e",
+   "?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@2@@Z": "a014405e",
+   "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@2@PAU32@@Z": "a014409f",
+   "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@2@@Z": "a014411f",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?_Xran@?$_String_val@U?$_Simple_types@D@std@@@std@@SAXXZ": "a01443bb"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZScriptTerp.cpp": {
   "category": "game",
   "functions": {
