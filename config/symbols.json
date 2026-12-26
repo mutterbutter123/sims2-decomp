@@ -7980,6 +7980,7 @@
  "?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@XZ": "a01b7b24",
  "?gAudioLogCategory@@3IA": "a0ff5f10",
  "?gBreakpoints@@3V?$vector@UcTSBreakpoint@@V?$allocator@UcTSBreakpoint@@@std@@@std@@A": "a10da9f4",
+ "?gBufferPagePool@@3VcRZPagePool@@A": "a105f82c",
  "?gCachedServiceManager@@3PAVcIGZServiceManager@@A": "a10f5194",
  "?gCatalogDirectory@@3VcRZString@@A": "a10134e4",
  "?gCollectionManager@@3PAVcITSCollectionManager@@A": "a10faf78",

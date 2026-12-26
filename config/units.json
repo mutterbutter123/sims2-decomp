@@ -291,6 +291,7 @@
  "src/GZ/cGZBuffer.cpp": {
   "category": "game",
   "functions": {
+   "??_GcGZBuffer@@UAEPAXI@Z": "a08c78b0",
    "?AddRef@cGZBuffer@@UAEIXZ": "a08c5870",
    "?AddRef@cGZBuffer@@W3AEIXZ": "a08c7a13",
    "?AddRef@cGZBuffer@@W7AEIXZ": "a08c7a1b",
@@ -334,7 +335,9 @@
    "?Uninitialize@cGZBuffer@@UAE_NXZ": "a08c5950",
    "?Unlock@cGZBuffer@@UAE_NI@Z": "a08c59a0"
   },
-  "locals": {},
+  "locals": {
+   "?__global_delete@@YAXPAXI@Z": "a0140fe0"
+  },
   "profile": "cpp_noeh"
  },
  "src/GZ/cGZBufferResourceFactory.cpp": {
