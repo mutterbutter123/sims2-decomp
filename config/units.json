@@ -23365,6 +23365,16 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcNeighborhood.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cTSWinProcNeighborhood@@UAEIXZ": "a01c04c0",
+   "?DoWinProcMessage@cTSWinProcNeighborhood@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0674f93",
+   "?Release@cTSWinProcNeighborhood@@UAEIXZ": "a067549b"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcNeighborhoodImport.cpp": {
   "category": "game",
   "functions": {
