@@ -8999,6 +8999,16 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cRSCNumTransformsFunction.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRSCNumTransformsFunction@@UAEPAXI@Z": "a0247a80",
+   "?GetDescription@cRSCNumTransformsFunction@@UAEPBDXZ": "a0ad1370",
+   "?GetName@cRSCNumTransformsFunction@@UAEPBDXZ": "a0ad9840"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cReflectionViewerVisFilter.cpp": {
   "category": "game",
   "functions": {
