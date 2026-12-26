@@ -14514,6 +14514,27 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSSimLoopProbe.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@UcTSSimLoopSample@@@std@@@std@@YAXPAUcTSSimLoopSample@@QAU1@AAV?$allocator@UcTSSimLoopSample@@@0@@Z": "a04dcdf0",
+   "??1?$vector@UcTSSimLoopSample@@V?$allocator@UcTSSimLoopSample@@@std@@@std@@QAE@XZ": "a04ddc90",
+   "??_GcTSSimLoopProbe@@UAEPAXI@Z": "a04dddc0",
+   "?BeginObject@cTSSimLoopProbe@@UAEXF@Z": "a04dde60",
+   "?CountSamples@cTSSimLoopProbe@@UAEJXZ": "a04de2a0",
+   "?EndObject@cTSSimLoopProbe@@UAEXF@Z": "a04de300",
+   "?EndSim@cTSSimLoopProbe@@UAEXXZ": "a04de630",
+   "?GetMaxSamples@cTSSimLoopProbe@@UAEJXZ": "a04de9e0",
+   "?GetNthSample@cTSSimLoopProbe@@UAEPAUcTSSimLoopSample@@J@Z": "a04de9f0",
+   "?QueryInterface@cTSSimLoopProbe@@UAE_NIPAPAX@Z": "a04deab0",
+   "?deallocate@?$cRZAllocator@UcTSSimLoopObjectTime@@@@QAEXPAUcTSSimLoopObjectTime@@I@Z": "a0197100"
+  },
+  "locals": {
+   "__ehhandler$??$_Destroy_range@V?$allocator@UcTSSimLoopSample@@@std@@@std@@YAXPAUcTSSimLoopSample@@QAU1@AAV?$allocator@UcTSSimLoopSample@@@0@@Z": "a0d18e90",
+   "__ehhandler$?deallocate@?$cRZAllocator@UcTSSimLoopObjectTime@@@@QAEXPAUcTSSimLoopObjectTime@@I@Z": "a0d1a9d1"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSSimSystem.cpp": {
   "category": "game",
   "functions": {
