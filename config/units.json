@@ -9785,6 +9785,28 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSLot.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSLot@@UAEPAXI@Z": "a0499aa0",
+   "?DoMessage@cTSLot@@UAE_NPAVcIGZMessage2@@@Z": "a0499d00",
+   "?GetGZCLSID@cTSLot@@UAEIXZ": "a0499f50",
+   "?GetLotStats@cTSLot@@UAE_NPAPAVcITSLotStats@@@Z": "a0499f60",
+   "?Init@cTSLot@@UAE_NXZ": "a049a090",
+   "?QueryInterface@cTSLot@@UAE_NIPAPAX@Z": "a049a0b0",
+   "?Read@cTSLot@@UAE_NAAVcIGZIStream@@@Z": "a049a140",
+   "?Release@cTSLot@@UAEIXZ": "a049a290",
+   "?SetDescription@cTSLot@@UAEXABVcIGZString@@@Z": "a049a2b0",
+   "?Shutdown@cTSLot@@UAE_NXZ": "a049a2c0",
+   "?Write@cTSLot@@UAE_NAAVcIGZOStream@@@Z": "a049a2e0"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSLot@@UAE_NPAVcIGZMessage2@@@Z": "a0d3efe5",
+   "__ehhandler$?Read@cTSLot@@UAE_NAAVcIGZIStream@@@Z": "a0d3f05c",
+   "__ehhandler$?Write@cTSLot@@UAE_NAAVcIGZOStream@@@Z": "a0d19104"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSLotCatalog.cpp": {
   "category": "game",
   "functions": {
