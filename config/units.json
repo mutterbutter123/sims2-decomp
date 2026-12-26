@@ -13516,6 +13516,17 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSPersistSystem_d.cpp": {
+  "category": "game",
+  "functions": {
+   "?CreateSegment@cTSPersistSystem@@UAE_NIPAPAX@Z": "a01de1e0",
+   "?WaitForBackgroundOpen@cTSPersistSystem@@UAEXXZ": "a01e5e40"
+  },
+  "locals": {
+   "__ehhandler$?CreateSegment@cTSPersistSystem@@UAE_NIPAPAX@Z": "a0d1cb1c"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSPerson.cpp": {
   "category": "game",
   "functions": {
