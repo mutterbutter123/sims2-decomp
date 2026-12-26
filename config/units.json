@@ -18206,6 +18206,22 @@
   },
   "profile": "cpp"
  },
+ "src/TSUI/cTSWinMultiIconCalloutBox.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetIconHeight@cTSWinMultiIconCalloutBox@@UAEIXZ": "a0b6d620",
+   "?GetIconWidth@cTSWinMultiIconCalloutBox@@UAEIXZ": "a0b6d650",
+   "?QueryInterface@cTSWinMultiIconCalloutBox@@UAE_NIPAPAX@Z": "a0b6d6d0",
+   "?SetIcon@cTSWinMultiIconCalloutBox@@UAEXPAVcIGZBuffer@@@Z": "a0b6d770",
+   "?SetIconMeter@cTSWinMultiIconCalloutBox@@UAEXPAVcIGZBuffer@@IM@Z": "a0b6d880",
+   "?clear@?$vector@V?$cRefHolder@VcIGZBuffer@@@@V?$allocator@V?$cRefHolder@VcIGZBuffer@@@@@std@@@std@@QAEXXZ": "a0176f00"
+  },
+  "locals": {
+   "__ehhandler$?SetIcon@cTSWinMultiIconCalloutBox@@UAEXPAVcIGZBuffer@@@Z": "a0d18c5d",
+   "__ehhandler$?clear@?$vector@V?$cRefHolder@VcIGZBuffer@@@@V?$allocator@V?$cRefHolder@VcIGZBuffer@@@@@std@@@std@@QAEXXZ": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TSUI/cTSWinNotification.cpp": {
   "category": "game",
   "functions": {
