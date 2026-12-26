@@ -1624,6 +1624,19 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZMadCowPlayerWin.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZMadCowPlayerWin@@UAEPAXI@Z": "a0c5a060",
+   "?AddRef@cGZMadCowPlayerWin@@UAEIXZ": "a0c5a110",
+   "?Init@cGZMadCowPlayerWin@@UAE_NXZ": "a0c5c310",
+   "?QueryInterface@cGZMadCowPlayerWin@@UAE_NIPAPAX@Z": "a0c5ca80",
+   "?Release@cGZMadCowPlayerWin@@UAEIXZ": "a0c5a2b0",
+   "?Shutdown@cGZMadCowPlayerWin@@UAE_NXZ": "a0c5cf10"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZMessageQueue.cpp": {
   "category": "game",
   "functions": {
