@@ -21783,10 +21783,18 @@
  "src/TSUI/cTSWinProcFileThumbnailGrid.cpp": {
   "category": "game",
   "functions": {
+   "??$_Destroy_range@V?$allocator@UsFileEntry@@@std@@@std@@YAXPAUsFileEntry@@QAU1@AAV?$allocator@UsFileEntry@@@0@@Z": "a07c4143",
    "??_GcTSWinProcFileThumbnailGrid@@UAEPAXI@Z": "a07c4806",
-   "??_GcTSWinProcGrid2@@UAEPAXI@Z": "a0601ed7"
+   "??_GcTSWinProcGrid2@@UAEPAXI@Z": "a0601ed7",
+   "?GetItemCount@cTSWinProcFileThumbnailGrid@@UAEIXZ": "a07c4b6f",
+   "?NewThumbnail@cTSWinProcFileThumbnailGrid@@UAEPAVcTSWinProcThumbnail@@XZ": "a07c4a6f",
+   "?QueryInterface@cTSWinProcFileThumbnailGrid@@UAE_NIPAPAX@Z": "a07c4d80",
+   "?Reset@cTSWinProcFileThumbnailGrid@@UAEX_N@Z": "a07c4a34",
+   "?clear@?$vector@UsFileEntry@@V?$allocator@UsFileEntry@@@std@@@std@@QAEXXZ": "a07c5622"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?NewThumbnail@cTSWinProcFileThumbnailGrid@@UAEPAVcTSWinProcThumbnail@@XZ": "a0d224bb"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcFillDialog.cpp": {
