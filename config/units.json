@@ -5010,6 +5010,18 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cHTMLIMG.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcHTMLIMG@@UAEPAXI@Z": "a0988dd1",
+   "?BeginImageDownload@cHTMLIMG@@UAEXPAVcHTMLImageSource@@@Z": "a0988f11",
+   "?CalculateWidthThatFitsInLine@cHTMLIMG@@UAE_NJAAJ_N@Z": "a0989d97",
+   "?GetHeight@cHTMLIMG@@UAEXAAJ0@Z": "a09891bb",
+   "?SetBitmap@cHTMLIMG@@UAE_NPAVcIGZBuffer@@PBVcRZString@@PAX@Z": "a098947d"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cHitChannel.cpp": {
   "category": "game",
   "functions": {
