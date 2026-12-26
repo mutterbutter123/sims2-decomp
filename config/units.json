@@ -12270,6 +12270,20 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSGlobals.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSGlobals@@UAE_NIPAPAX@Z": "a0c2c948",
+   "?SetService20@cTSGlobals@@UAEXPAVcIGZUnknown@@@Z": "a0c2c9ee",
+   "?SetService28@cTSGlobals@@UAEXPAVcIGZUnknown@@@Z": "a0c2c9b6",
+   "?SetService30@cTSGlobals@@UAEXPAVcIGZUnknown@@@Z": "a0760d95",
+   "?SetService38@cTSGlobals@@UAEXPAVcIGZUnknown@@@Z": "a0c2c9c6",
+   "?SetService68@cTSGlobals@@UAEXPAVcIGZUnknown@@@Z": "a0c2c9d6",
+   "?SetService6c@cTSGlobals@@UAEXPAVcIGZUnknown@@@Z": "a0c2c9ce"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSInteraction.cpp": {
   "category": "game",
   "functions": {
