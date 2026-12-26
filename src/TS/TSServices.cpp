@@ -13,6 +13,8 @@ class cITSGlobals;
 class cITSPathManager;
 class cTSScene;
 class cTSGameMode;
+class cIGZWin;
+class cITSWorldSystem;
 
 class cITSNeighborhoodSystem {  // guess
 public:
@@ -97,6 +99,14 @@ public:
     cCurrentLotRef();
     ~cCurrentLotRef() { Release(); }
 };
+
+template <class T, uint32 kService, uint32 kInterface>
+class cServicePtr {  // guess
+public:
+    static T* sPtr;
+};
+
+typedef cServicePtr<cITSWorldSystem, 0x4a037ee3, 0x49ff7d6f> tWorldSystemPtr;
 
 class cLanguageSystemPtr {  // guess
 public:
@@ -252,4 +262,9 @@ cITSUIRoot* GetUIRoot() {
 cITSLot* GetCurrentLot() {
     if (!gCurrentLot) gCurrentLot = static_cast<cITSLot*>(cCurrentLotRef().mPtr);
     return gCurrentLot;
+}
+
+cIGZWin* GetTSSubsystem() {
+    if (!tWorldSystemPtr::sPtr) tWorldSystemPtr::sPtr = static_cast<cITSWorldSystem*>(cCurrentLotRef().mPtr);
+    return reinterpret_cast<cIGZWin*>(tWorldSystemPtr::sPtr);
 }
