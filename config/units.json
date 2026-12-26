@@ -8233,6 +8233,15 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cEMAliasModifier.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcEMAliasModifier@@UAEPAXI@Z": "a023f494",
+   "?Shutdown@cEMAliasModifier@@UAE_NXZ": "a0241d99"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cEMObjectQualityEffect.cpp": {
   "category": "game",
   "functions": {
