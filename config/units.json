@@ -5726,6 +5726,27 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZCallbackThread.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Copy_memmove@PAUcRZCallbackEvent@@PAU1@@std@@YAPAUcRZCallbackEvent@@PAU1@00@Z": "a0141611",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cRZCallbackThread@@UAE@XZ": "a09cfac2",
+   "??_GcRZCallbackThread@@UAEPAXI@Z": "a09cfb3e",
+   "?AddRef@cRZCallbackThread@@UAEIXZ": "a09cfc40",
+   "?GetPriority@cRZCallbackThread@@UAEHXZ": "a09cfc67",
+   "?GetThreadId@cRZCallbackThread@@UAEIXZ": "a09cfc52",
+   "?QueryInterface@cRZCallbackThread@@UAE_NIPAPAX@Z": "a09cfc6f",
+   "?Release@cRZCallbackThread@@UAEIXZ": "a09cfc93",
+   "?RemoveEvent@cRZCallbackThread@@UAE_NJ@Z": "a09cfcb4",
+   "?SetPriority@cRZCallbackThread@@UAEHI@Z": "a09cfd09",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@UcRZCallbackEvent@@V?$allocator@UcRZCallbackEvent@@@std@@@std@@AAEXXZ": "a07a9f01",
+   "?erase@?$vector@UcRZCallbackEvent@@V?$allocator@UcRZCallbackEvent@@@std@@@std@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@UcRZCallbackEvent@@@std@@@std@@@2@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@UcRZCallbackEvent@@@std@@@std@@@2@@Z": "a09cfe9d"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZCallbackTimer.cpp": {
   "category": "game",
   "functions": {
