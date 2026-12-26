@@ -3751,6 +3751,7 @@
    "?QueryInterface@cGZWin@@UAE_NIPAPAX@Z": "a09325d8",
    "?Refresh@cGZWin@@QAEXXZ": "a0931819",
    "?Release@cGZWin@@UAEIXZ": "a0932619",
+   "?SetInitializationFlag@cGZWin@@QAEXI@Z": "a0933f35",
    "?Win119@cGZWin@@UAEXI@Z": "a0932c3a",
    "?Win120@cGZWin@@UAEXJJJ@Z": "a0932c18",
    "?Win84@cGZWin@@UAEXI@Z": "a09330b0"

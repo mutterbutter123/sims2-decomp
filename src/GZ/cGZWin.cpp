@@ -247,7 +247,7 @@ public:
     void Refresh();
     uint32 GetWinFillColor();
     bool IsVisible();
-    void SetInitializationFlag(bool enabled);  // guess
+    void SetInitializationFlag(uint32 enabled);  // guess
 
 private:
     char mUnknown04[8];
@@ -287,6 +287,10 @@ bool cGZWin::Init() {
         Win109();
     }
     return true;
+}
+
+void cGZWin::SetInitializationFlag(uint32 enabled) {
+    SetFlag(0x4000, enabled);
 }
 
 void cGZWin::Win84(uint32 value) {
