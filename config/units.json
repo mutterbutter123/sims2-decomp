@@ -4571,6 +4571,29 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinIMEProxy.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cGZWinIMEProxy@@UAEIXZ": "a096cdd1",
+   "?DoMessage@cGZWinIMEProxy@@UAE_NAAUcGZMessage@@@Z": "a096cf71",
+   "?Init@cGZWinIMEProxy@@UAE_NXZ": "a096d8a4",
+   "?Release@cGZWinIMEProxy@@UAEIXZ": "a096dcc4",
+   "?SetCandidateListWinEnabled@cGZWinIMEProxy@@UAEX_N@Z": "a096de80",
+   "?SetCompositionWinEnabled@cGZWinIMEProxy@@UAEX_N@Z": "a096e16a",
+   "?Shutdown@cGZWinIMEProxy@@UAE_NXZ": "a096eb5b"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
+ "src/GZ/cGZWinIMEProxy_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?OnTick@cGZWinIMEProxy@@UAE_NI@Z": "a096da43",
+   "?QueryInterface@cGZWinIMEProxy@@UAE_NIPAPAX@Z": "a096dbe7"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cGZWinIMEServer.cpp": {
   "category": "game",
   "functions": {
