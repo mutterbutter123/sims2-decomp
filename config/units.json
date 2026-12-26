@@ -12335,6 +12335,15 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSNHoodConstants.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSNeighborhoodConstants@@UAEPAXI@Z": "a0417060",
+   "?GetConstant@cTSNeighborhoodConstants@@UAE_NW4eConstant@1@AAK@Z": "a04740a0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSNHoodDataContext.cpp": {
   "category": "game",
   "copies": {
