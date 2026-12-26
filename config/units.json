@@ -288,6 +288,17 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cGZAllocatorService.cpp": {
+  "category": "game",
+  "functions": {
+   "?Allocate@cGZAllocatorService@@UAEPAXI@Z": "a01be4c7",
+   "?Deallocate@cGZAllocatorService@@UAEXPAX@Z": "a01be654",
+   "?QueryInterface@cGZAllocatorService@@UAE_NIPAPAX@Z": "a01be661",
+   "?Reallocate@cGZAllocatorService@@UAEPAXPAXI@Z": "a01be4e8"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZBuffer.cpp": {
   "category": "game",
   "functions": {
