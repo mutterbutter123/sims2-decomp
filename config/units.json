@@ -9356,6 +9356,22 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSExpenseReport.cpp": {
+  "category": "game",
+  "functions": {
+   "??4cTSExpenseReport@@UAEAAVcITSExpenseReport@@AAV1@@Z": "a04998e0",
+   "??_GcTSExpenseReport@@UAEPAXI@Z": "a0499910",
+   "?Clear@cTSExpenseReport@@UAEXXZ": "a0499940",
+   "?GetSpent@cTSExpenseReport@@UAEJJ@Z": "a0499a10",
+   "?GetTotalExpenses@cTSExpenseReport@@UAEJXZ": "a0499a30",
+   "?GetTotalIncome@cTSExpenseReport@@UAEJXZ": "a0499a20",
+   "?QueryInterface@cTSExpenseReport@@UAE_NIPAPAX@Z": "a0499a40",
+   "?SetSpent@cTSExpenseReport@@UAEXJJ@Z": "a0499a70",
+   "?Spend@cTSExpenseReport@@UAEXJJ@Z": "a0499a80"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSFamily.cpp": {
   "category": "game",
   "functions": {
