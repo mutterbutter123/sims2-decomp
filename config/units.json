@@ -2779,6 +2779,23 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/GZ/cGZSndSegmentDataSourceXA.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cGZSndSegmentDataSourceXA@@UAE@XZ": "a0b225cd",
+   "??_GcGZSndSegmentDataSourceXA@@UAEPAXI@Z": "a0b225e0",
+   "?Close@cGZSndSegmentDataSourceXA@@UAE_NXZ": "a0b22602",
+   "?DataIsValid@cGZSndSegmentDataSourceXA@@UAE_NXZ": "a0b2263c",
+   "?IsLocked@cGZSndSegmentDataSourceXA@@UAE_NXZ": "a0b2298f",
+   "?Lock@cGZSndSegmentDataSourceXA@@UAE_NPAPAEPAI@Z": "a0b22997",
+   "?Open@cGZSndSegmentDataSourceXA@@UAE_NXZ": "a0b22a05",
+   "?ReadPart@cGZSndSegmentDataSourceXA@@UAEIPAEJ@Z": "a0b22b06",
+   "?SetDataIsValid@cGZSndSegmentDataSourceXA@@UAE_N_N@Z": "a0b22c18",
+   "?Unlock@cGZSndSegmentDataSourceXA@@UAE_NXZ": "a0b22c28"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZSndSegmentWavDataSource.cpp": {
   "category": "game",
   "functions": {
