@@ -6176,6 +6176,16 @@
   },
   "profile": "cpp_size"
  },
+ "src/GZ/cPatternFilter.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcPatternFilter@@UAEPAXI@Z": "a0ca0530",
+   "?IsKeyIncluded@cPatternFilter@@UAE_NABUcGZPersistResourceKey@@@Z": "a0ca29f0",
+   "?QueryInterface@cPatternFilter@@UAE_NIPAPAX@Z": "a0b7b970"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cPieMenuItemWinProc.cpp": {
   "category": "game",
   "functions": {
