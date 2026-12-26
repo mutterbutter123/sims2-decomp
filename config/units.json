@@ -12977,6 +12977,16 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSParticlesRenderable.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSParticlesRenderable@@UAEPAXI@Z": "a0bb58b0",
+   "?NodeBoundingBox@cTSParticlesRenderable@@UAE?AUcBox3@@ABUcTransform3@@@Z": "a0bbca40",
+   "?NodeBoundingBox@cTSParticlesRenderable@@UAE?AUcBox3@@XZ": "a0bbcae0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSPatternCatalog.cpp": {
   "category": "game",
   "functions": {
