@@ -10587,6 +10587,15 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSCameraParserState.cpp": {
+  "category": "game",
+  "functions": {
+   "?CreateNewSmoothSims1Controller@cTSCameraParserState@@UAEXPAPAX@Z": "a0b43fb0",
+   "?QueryInterface@cTSCameraParserState@@UAE_NIPAPAX@Z": "a0b450c0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSCameraSmoothFPController.cpp": {
   "category": "game",
   "functions": {
