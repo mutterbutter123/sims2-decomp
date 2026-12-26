@@ -21932,6 +21932,7 @@
    "?CreateThumbnail@cTSWinProcGiveGiftCatalog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a06fe709",
    "?GetCurrentInventory@cTSWinProcGiveGiftCatalog@@UAEPAVcITSInventory@@XZ": "a06fe8dd",
    "?HideThumbnail@cTSWinProcGiveGiftCatalog@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a06fedd6",
+   "?Init@cTSWinProcGiveGiftCatalog@@UAE_NPAX0@Z": "a0700115",
    "?IsEmpty@cTSWinProcGiveGiftCatalog@@UAE_NXZ": "a06feefe",
    "?LoadInventoryItems@cTSWinProcGiveGiftCatalog@@UAEXXZ": "a06fef27",
    "?OnThumbnailClicked@cTSWinProcGiveGiftCatalog@@QAEXII@Z": "a06ff367",
