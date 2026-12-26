@@ -3248,6 +3248,16 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZSoundCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "?OnStart@cGZSoundCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0b22420",
+   "?PostAppInit@cGZSoundCOMDirector@@UAE_NXZ": "a0b224d9",
+   "?PreAppShutdown@cGZSoundCOMDirector@@UAE_NXZ": "a0b2252e"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZSpeexCodec.cpp": {
   "category": "game",
   "functions": {
