@@ -16332,6 +16332,16 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSWaterEffect.cpp": {
+  "category": "game",
+  "functions": {
+   "?Start@cTSWaterEffect@@UAEXH@Z": "a0c091c0",
+   "?Stop@cTSWaterEffect@@UAEXH@Z": "a0c091f0",
+   "?Update@cTSWaterEffect@@UAEXMAAUcTSEffectStats@@@Z": "a0c08f40"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSWeatherInfo.cpp": {
   "category": "game",
   "functions": {
