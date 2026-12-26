@@ -13281,6 +13281,18 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSPatternBase.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetKey@cTSPatternBase@@UBEXAAUcGZPersistResourceKey@@@Z": "a0ca2860",
+   "?QueryInterface@cTSPatternBase@@UAE_NIPAPAX@Z": "a0ca3030",
+   "?Release@cTSPatternBase@@UAEIXZ": "a0ca4610",
+   "?SetKey@cTSPatternBase@@UAE_NABUcGZPersistResourceKey@@@Z": "a0ca47f0",
+   "?SetType@cTSPatternBase@@UAE_NI@Z": "a0ca4960"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSPatternCatalog.cpp": {
   "category": "game",
   "functions": {
