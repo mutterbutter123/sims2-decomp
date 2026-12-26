@@ -11750,6 +11750,19 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSMemorySimulator.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSMemoryDefinition@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSMemoryDefinition@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSMemoryDefinition@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSMemoryDefinition@@@@@std@@PAX@1@@Z": "a01fc790",
+   "??_GcTSMemorySimulator@@UAEPAXI@Z": "a0499380",
+   "?QueryInterface@cTSMemorySimulator@@UAE_NIPAPAX@Z": "a04997f0",
+   "?Shutdown@cTSMemorySimulator@@UAEXXZ": "a0499840"
+  },
+  "locals": {
+   "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSMemoryDefinition@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSMemoryDefinition@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSMemoryDefinition@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSMemoryDefinition@@@@@std@@PAX@1@@Z": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSMetaParticlesEffect.cpp": {
   "category": "game",
   "functions": {
