@@ -12,7 +12,16 @@ struct cGZMessage {  // guess
     uint32 mData3;  // guess
 };
 
-class cIGZWin : public cIGZUnknown {};  // guess
+class cRZWinProc4;
+
+class cIGZWin : public cIGZUnknown {  // guess
+public:
+    virtual void Win03();
+    virtual void Win04();
+    virtual void Win05();
+    virtual void Win06();
+    virtual bool SetWinProc(cRZWinProc4* proc);  // guess
+};
 
 // Owning pointer whose out-parameter accessor drops the old reference.
 template <class T>
@@ -66,6 +75,8 @@ class cIGZMessageTarget : public cIGZUnknown {};  // guess
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
 public:
     cTSWinProcGrid();
+    bool Attach(cIGZWin* win, uint32 maxItems);
+    void SetMaxItems(uint32 maxItems);
     bool HasStyle(uint32 style, bool exact);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
@@ -94,6 +105,13 @@ public:
     std::set<int> mSelected;                               // guess
     uint32 mStyles;                                        // guess
 };
+
+bool cTSWinProcGrid::Attach(cIGZWin* win, uint32 maxItems) {
+    if (!win) return false;
+    if (maxItems) SetMaxItems(maxItems);
+    win->SetWinProc(this);
+    return true;
+}
 
 bool cTSWinProcGrid::HasStyle(uint32 style, bool exact) {
     uint32 masked = mStyles & style;
