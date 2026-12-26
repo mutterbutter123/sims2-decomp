@@ -11590,6 +11590,22 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSDeletingDtors.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAutonomyConstantsClient@@UAEPAXI@Z": "a0417030",
+   "??_GcTSBaseParticlesDescription@@UAEPAXI@Z": "a0bfbb30",
+   "??_GcTSConfigMaterialSettings@@UAEPAXI@Z": "a0b39970",
+   "??_GcTSDelauneyMesh@@UAEPAXI@Z": "a0b54680",
+   "??_GcTSIniFile@@UAEPAXI@Z": "a0cb2ce0",
+   "??_GcTSMetaParticlesDescription@@UAEPAXI@Z": "a0bed3f0",
+   "??_GcTSParticlesDescription@@UAEPAXI@Z": "a0be2bb0",
+   "??_GcTSResourceFactoryStringDescription@@UAEPAXI@Z": "a01eb1d0",
+   "??_GcTSSliceImposterCreator@@UAEPAXI@Z": "a0b51410"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSEdithWinEventListener.cpp": {
   "category": "game",
   "functions": {
