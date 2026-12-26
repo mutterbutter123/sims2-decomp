@@ -11485,6 +11485,18 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSInventoryToken.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetGZCLSID@cTSInventoryToken@@UAEIXZ": "a04eb350",
+   "?QueryInterface@cTSInventoryToken@@UAE_NIPAPAX@Z": "a04eb460",
+   "?Read@cTSInventoryToken@@UAE_NAAVcIGZIStream@@@Z": "a04eb490",
+   "?Release@cTSInventoryToken@@UAEIXZ": "a04eb570",
+   "?Write@cTSInventoryToken@@UAE_NAAVcIGZOStream@@@Z": "a04eb6f0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSLearnedBehavior.cpp": {
   "category": "game",
   "functions": {
