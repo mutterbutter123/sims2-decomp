@@ -11804,6 +11804,19 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSMotiveEffects.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSMotiveEffects@@UAEPAXI@Z": "a05b0560",
+   "?Init@cTSMotiveEffects@@UAE_NPAVcITSPerson@@@Z": "a05b0af0",
+   "?QueryInterface@cTSMotiveEffects@@UAE_NIPAPAX@Z": "a05b0c00",
+   "?Shutdown@cTSMotiveEffects@@UAE_NXZ": "a05b0c50"
+  },
+  "locals": {
+   "__ehhandler$??_GcTSMotiveEffects@@UAEPAXI@Z": "a0d18b50"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSMotives.cpp": {
   "category": "game",
   "functions": {
