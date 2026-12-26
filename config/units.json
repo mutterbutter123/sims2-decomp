@@ -19877,6 +19877,19 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcTryOnThumbnail.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcClothingTryOnThumbnail@@UAE@XZ": "a06d3d50",
+   "??_GcTSWinProcClothingTryOnThumbnail@@UAEPAXI@Z": "a06d3e08",
+   "?QueryInterface@cTSWinProcClothingTryOnThumbnail@@UAE_NIPAPAX@Z": "a06d4327",
+   "?onCommand@cTSWinProcClothingTryOnThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06d5b5b"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcClothingTryOnThumbnail@@UAE@XZ": "a0d18b00"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcTurnOnOffDialog.cpp": {
   "category": "game",
   "functions": {
