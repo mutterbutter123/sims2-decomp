@@ -54,6 +54,15 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cFreshCell.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cFreshCell@@UAE_NIPAPAX@Z": "a0b0efe1",
+   "?Release@cFreshCell@@UAEIXZ": "a0b0f062"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cFreshCellPlayer.cpp": {
   "category": "game",
   "functions": {
