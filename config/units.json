@@ -3696,6 +3696,7 @@
    "?GetUnknown60@cGZWinBtn@@UAEPAVcIGZWin@@XZ": "a0935ba8",
    "?Init@cGZWinBtn@@UAE_NXZ": "a0935f35",
    "?IsChecked@cGZWinBtn@@UAE_NXZ": "a0936036",
+   "?NotifyCheckedEvent@cGZWinBtn@@UAE_NXZ": "a093550a",
    "?NotifyUncheckedEvent@cGZWinBtn@@UAE_NXZ": "a0935541",
    "?QueryInterface@cGZWinBtn@@UAE_NIPAPAX@Z": "a093603e",
    "?SetBtnFlag@cGZWinBtn@@UAE_NJ_N@Z": "a09360a6",
