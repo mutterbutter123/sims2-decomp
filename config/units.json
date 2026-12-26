@@ -4539,6 +4539,7 @@
    "??$_Try_emplace@H$$V@?$map@HPAXU?$less@H@std@@V?$allocator@U?$pair@$$CBHPAX@std@@@2@@std@@AAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBHPAX@std@@PAX@std@@_N@1@$$QAH@Z": "a09405ec",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QAVcIGZWin@@UcGZWinGridCellWindow@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
    "?ClearAllCells@cGZWinGrid@@UAE_NXZ": "a09415bc",
+   "?DisposeOfCellData@cGZWinGrid@@QAE_NJJPAUCellData@cIGZWinGrid@@_N@Z": "a0942184",
    "?GetBufferToDrawTo@cGZWinGrid@@UAE_NAAPAVcIGZBuffer@@AAUcRZRect@@@Z": "a094494b",
    "?GetCellBitmap@cGZWinGrid@@UAE_NJJAAPAVcIGZBuffer@@@Z": "a0944a24",
    "?GetCellExtraDataObject@cGZWinGrid@@UAE_NJJIPAPAX@Z": "a0944b0f",
@@ -4694,11 +4695,14 @@
   "functions": {
    "?AddRef@cGZWinIMEProxy@@UAEIXZ": "a096cdd1",
    "?DoMessage@cGZWinIMEProxy@@UAE_NAAUcGZMessage@@@Z": "a096cf71",
+   "?FinalRelease@cGZWinIMEProxy@@QAEXXZ": "a096d02c",
    "?Init@cGZWinIMEProxy@@UAE_NXZ": "a096d8a4",
    "?Release@cGZWinIMEProxy@@UAEIXZ": "a096dcc4",
    "?SetCandidateListWinEnabled@cGZWinIMEProxy@@UAEX_N@Z": "a096de80",
    "?SetCompositionWinEnabled@cGZWinIMEProxy@@UAEX_N@Z": "a096e16a",
-   "?Shutdown@cGZWinIMEProxy@@UAE_NXZ": "a096eb5b"
+   "?Shutdown@cGZWinIMEProxy@@UAE_NXZ": "a096eb5b",
+   "?StartCandidateList@cGZWinIMEProxy@@QAEXXZ": "a096ec7b",
+   "?StartComposition@cGZWinIMEProxy@@QAEXXZ": "a096ed48"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -4706,6 +4710,8 @@
  "src/GZ/cGZWinIMEProxy_b.cpp": {
   "category": "game",
   "functions": {
+   "?EndCandidateList@cGZWinIMEProxy@@QAEXXZ": "a096cfba",
+   "?EndComposition@cGZWinIMEProxy@@QAEXXZ": "a096cff3",
    "?OnTick@cGZWinIMEProxy@@UAE_NI@Z": "a096da43",
    "?QueryInterface@cGZWinIMEProxy@@UAE_NIPAPAX@Z": "a096dbe7"
   },
