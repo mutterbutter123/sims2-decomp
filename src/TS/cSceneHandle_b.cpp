@@ -1,5 +1,7 @@
-// cSceneHandle helpers: kept apart so the cSceneHandle methods call the texture manager getter.
+// cSceneHandle helpers: kept apart so the cSceneHandle methods call the texture and material system getters.
 #include "IGZUnknown.h"
+
+class cITSMaterialSystem;  // guess
 
 namespace nGZSceneGraph {
 class cSceneTexture;  // guess
@@ -33,7 +35,7 @@ class cSceneGraphSystem : public cIGZUnknown {  // guess
 public:
     virtual void System03();  // guess
     virtual void System04();  // guess
-    virtual void System05();  // guess
+    virtual cITSMaterialSystem* GetMaterialSystem();  // guess
     virtual cTextureManager* GetTextureManager();  // guess
 };
 }
@@ -64,6 +66,7 @@ public:
 };
 
 nGZSceneGraph::cTextureManager* gTextureManager;  // guess
+cITSMaterialSystem* gMaterialSystem;  // guess
 
 nGZSceneGraph::cTextureManager* GetTextureManager() {  // guess
     if (!gTextureManager) {
@@ -71,4 +74,12 @@ nGZSceneGraph::cTextureManager* GetTextureManager() {  // guess
         gTextureManager = static_cast<nGZSceneGraph::cSceneGraphSystem*>(ref.mPtr)->GetTextureManager();
     }
     return gTextureManager;
+}
+
+cITSMaterialSystem* GetMaterialSystem() {  // guess
+    if (!gMaterialSystem) {
+        cSceneGraphSystemRef ref;
+        gMaterialSystem = static_cast<nGZSceneGraph::cSceneGraphSystem*>(ref.mPtr)->GetMaterialSystem();
+    }
+    return gMaterialSystem;
 }
