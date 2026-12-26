@@ -8999,6 +8999,18 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cNeighborhoodThumbnailFilter.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@UcGZPersistResourceKey@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@UcGZPersistResourceKey@@PAX@std@@@1@@Z": "a06cfa67",
+   "??$_Find@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a06cfa87",
+   "??$_Lower_bound_duplicate@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a05f2130",
+   "??_GcNeighborhoodThumbnailFilter@@UAEPAXI@Z": "a07258e3",
+   "?IsKeyIncluded@cNeighborhoodThumbnailFilter@@UAE_NABUcGZPersistResourceKey@@@Z": "a072baaf"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cPatternParsingFilter.cpp": {
   "category": "game",
   "functions": {
