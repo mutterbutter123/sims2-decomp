@@ -973,6 +973,23 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZDrawFontRenderer.cpp": {
+  "category": "game",
+  "functions": {
+   "??1?$_Hash@V?$_Umap_traits@PAVcIGZFont@@UcGZGlyphCache@@V?$_Uhash_compare@PAVcIGZFont@@UcGZFontHash@@U?$equal_to@PAVcIGZFont@@@std@@@std@@V?$allocator@U?$pair@QAVcIGZFont@@UcGZGlyphCache@@@std@@@4@$0A@@std@@@std@@QAE@XZ": "a08c3760",
+   "??1?$list@U?$pair@QAVcIGZFont@@UcGZGlyphCache@@@std@@V?$allocator@U?$pair@QAVcIGZFont@@UcGZGlyphCache@@@std@@@2@@std@@QAE@XZ": "a08c37c0",
+   "??_GcGZDrawFontRenderer@@UAEPAXI@Z": "a08c3810",
+   "?AddRef@cGZDrawFontRenderer@@UAEIXZ": "a08c25a0",
+   "?DrawEnd@cGZDrawFontRenderer@@UAE_NPAVcIGZFont@@PAXW4eRenderingMode@cIGZFontRenderer@@@Z": "a08c27e0",
+   "?DrawUnknown@cGZDrawFontRenderer@@UAE_NPAX000@Z": "a08c2ce0",
+   "?Init@cGZDrawFontRenderer@@UAE_NPAVcIGZFont@@@Z": "a08c25d0",
+   "?QueryInterface@cGZDrawFontRenderer@@UAE_NIPAPAX@Z": "a08c2570",
+   "?Release@cGZDrawFontRenderer@@UAEIXZ": "a08c25b0",
+   "?SetGlyphCacheDimensionsHint@cGZDrawFontRenderer@@UAEXII@Z": "a08c2cf0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDrawSystem.cpp": {
   "category": "game",
   "functions": {
