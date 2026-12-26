@@ -11535,6 +11535,17 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSControllerDtors.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSLoadNeighborhoodController@@UAEPAXI@Z": "a0c46d3b",
+   "??_GcTSSaveNeighborhoodController@@UAEPAXI@Z": "a0c486ee",
+   "??_GcTSStartupController@@UAEPAXI@Z": "a0c3d2f4",
+   "?Shutdown@cTSLoadNeighborhoodController@@UAE_NXZ": "a0c3fcfc"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSCustomContentSupport.cpp": {
   "category": "game",
   "functions": {
