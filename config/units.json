@@ -9048,6 +9048,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSEffectsCollection.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSEffectsCollection@@UAEPAXI@Z": "a0bd7820"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSEffectsExtension.cpp": {
   "category": "game",
   "functions": {
