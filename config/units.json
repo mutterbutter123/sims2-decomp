@@ -2862,6 +2862,31 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZSndSegmentDataSourceCreator.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBDI@Z": "a0144e13",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cRZString@@QAE@ABVcIGZString@@@Z": "a0144f2a",
+   "??_GcGZSndSegmentDataSourceCreator@@UAEPAXI@Z": "a0b26928",
+   "?AddSndDataSourceDef@cGZSndSegmentDataSourceCreator@@UAE_NIABVcIGZString@@@Z": "a0b26947",
+   "?QueryInterface@cGZSndSegmentDataSourceCreator@@UAE_NIPAPAX@Z": "a0b26c66",
+   "?Release@cGZSndSegmentDataSourceCreator@@UAEIXZ": "a0b26c9e",
+   "?RemoveSndDataSourceDef@cGZSndSegmentDataSourceCreator@@UAEXI@Z": "a0b26cb9",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@I@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@I@std@@@std@@@2@@Z": "a01ce31e"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZSndSegmentDataSourceUTalk.cpp": {
   "category": "game",
   "functions": {
