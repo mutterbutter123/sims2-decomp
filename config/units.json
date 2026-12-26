@@ -9700,6 +9700,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cMaterialName.cpp": {
+  "category": "game",
+  "functions": {
+   "??4cMaterialName@@QAEAAV0@ABV0@@Z": "a0aeb790"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cMaterialNameCommands.cpp": {
   "category": "game",
   "functions": {
