@@ -18443,6 +18443,16 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSWebCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "?OnStart@cTSWebCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a01cb910"
+  },
+  "locals": {
+   "__ehhandler$?OnStart@cTSWebCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0d18d8d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSWebService.cpp": {
   "category": "game",
   "functions": {
