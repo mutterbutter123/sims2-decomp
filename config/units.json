@@ -7596,6 +7596,19 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cEdithObjectIterator.cpp": {
+  "category": "game",
+  "functions": {
+   "??8cEdithObjectIterator@@UBE_NABVcIEdithObjectIterator@@@Z": "a0c0bdf2",
+   "?Init@cEdithObjectIterator@@UAE_NABVcIEdithObjectIterator@@@Z": "a0c0bf94",
+   "?Init@cEdithObjectIterator@@UAE_NPAVcITSObject@@@Z": "a0c0bfd9",
+   "?Init@cEdithObjectIterator@@UAE_NPBUCTilePt@@@Z": "a0c0c026",
+   "?QueryInterface@cEdithObjectIterator@@UAE_NIPAPAX@Z": "a0c0c079",
+   "?Release@cEdithObjectIterator@@UAEIXZ": "a01bf485"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cEdithObjectModule.cpp": {
   "category": "game",
   "functions": {
