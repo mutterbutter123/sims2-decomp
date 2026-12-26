@@ -11786,6 +11786,16 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSMotiveCurve.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSMotiveCurve@@UAEPAXI@Z": "a047e2f0",
+   "?GetValue@cTSMotiveCurve@@UAEMM@Z": "a047e450",
+   "?QueryInterface@cTSMotiveCurve@@UAE_NIPAPAX@Z": "a047eaa0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSMotiveCurveSet.cpp": {
   "category": "game",
   "functions": {
