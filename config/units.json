@@ -3228,12 +3228,14 @@
    "??1?$_List_node_emplace_op2@V?$allocator@U?$_List_node@UJob@cIGZWWWSystem@@PAX@std@@@std@@@std@@QAE@XZ": "a0974b14",
    "??1Cookie@@QAE@XZ": "a0974b3a",
    "??1Job@cIGZWWWSystem@@QAE@XZ": "a0974b6d",
+   "??1cRZCookieManager@@UAE@XZ": "a0974c2f",
    "??1cRZURL@@QAE@XZ": "a0974c5d",
    "??4?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@QAEAAV01@$$QAV01@@Z": "a0974ce9",
    "??4?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@QAEAAV01@ABV01@@Z": "a0974d1e",
    "??4Cookie@@QAEAAU0@$$QAU0@@Z": "a0974d49",
    "??4Cookie@@QAEAAU0@ABU0@@Z": "a0974ddd",
    "??4Job@cIGZWWWSystem@@QAEAAU01@ABU01@@Z": "a0974e71",
+   "??_GcRZCookieManager@@UAEPAXI@Z": "a0974f85",
    "?AddRef@cGZWWWSystem@@UAEIXZ": "a0975a60",
    "?AddRef@cGZWWWSystem@@W3AEIXZ": "a0975a84",
    "?AddRef@cGZWWWSystem@@W7AEIXZ": "a0975a8c",
@@ -5958,6 +5960,24 @@
   },
   "locals": {},
   "profile": "cpp_size_noeh"
+ },
+ "src/GZ/cRZCookieManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Destroy_range@V?$allocator@UCookie@@@std@@@std@@YAXPAUCookie@@QAU1@AAV?$allocator@UCookie@@@0@@Z": "a097427e",
+   "??0cRZString@@QAE@XZ": "a0144f5b",
+   "?AddCookieText@cRZCookieManager@@UAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBVcRZString@@@Z": "a09753b8",
+   "?GetCookieDataForURL@cRZCookieManager@@UAE_NAAVcRZURL@@AAUCookie@@I@Z": "a09767f3",
+   "?GetCookieDataForURLString@cRZCookieManager@@UAE_NABVcRZString@@AAUCookie@@I@Z": "a097683b",
+   "?LoadCookies@cRZCookieManager@@UAE_NXZ": "a0977dbf",
+   "?SaveCookies@cRZCookieManager@@UAE_NXZ": "a09785bc",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402",
+   "?clear@?$vector@UCookie@@V?$allocator@UCookie@@@std@@@std@@QAEXXZ": "a0978a49"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
  },
  "src/GZ/cRZCriticalSection.cpp": {
   "category": "game",
