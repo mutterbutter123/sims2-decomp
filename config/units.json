@@ -5772,6 +5772,17 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZFTPClient.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZFTPClient@@UAEPAXI@Z": "a0994c1f",
+   "?FinalRelease@cRZFTPClient@@UAEXXZ": "a0997654",
+   "?QueryInterface@cRZFTPClient@@UAE_NIPAPAX@Z": "a0997c9e",
+   "?Release@cRZFTPClient@@UAEIXZ": "a0997e91"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZFastCompression3.cpp": {
   "category": "game",
   "functions": {
