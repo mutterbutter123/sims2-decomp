@@ -13788,6 +13788,31 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSProduct.cpp": {
+  "category": "game",
+  "functions": {
+   "??$?0ABUpiecewise_construct_t@std@@V?$tuple@ABI@1@V?$tuple@$$V@1@@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcRZString@@@std@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_Tree_node@U?$pair@$$CBIVcRZString@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIVcRZString@@@std@@PAX@1@ABUpiecewise_construct_t@1@$$QAV?$tuple@ABI@1@$$QAV?$tuple@$$V@1@@Z": "a022abcc",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Find_lower_bound@I@?$_Tree@V?$_Tmap_traits@IVcRZString@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIVcRZString@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBIVcRZString@@@std@@PAX@std@@@1@ABI@Z": "a0144c95",
+   "??$_Lower_bound_duplicate@I@?$_Tree@V?$_Tmap_traits@IVcRZString@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIVcRZString@@@std@@@3@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@U?$pair@$$CBIVcRZString@@@std@@PAX@1@ABI@Z": "a0144d39",
+   "??$_Try_emplace@ABI$$V@?$map@IVcRZString@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIVcRZString@@@std@@@3@@std@@AAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBIVcRZString@@@std@@PAX@std@@_N@1@ABI@Z": "a022adbc",
+   "??1?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcRZString@@@std@@PAX@std@@@std@@@std@@QAE@XZ": "a01baa79",
+   "??_G?$pair@$$CBIVcRZString@@@std@@QAEPAXI@Z": "a01baba2",
+   "??_GcTSProduct@@UAEPAXI@Z": "a0c1eacf",
+   "?SetBuildTip@cTSProduct@@UAEXIPBD@Z": "a0c1f0f0",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIVcRZString@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBIVcRZString@@@std@@PAX@2@U?$_Tree_id@PAU?$_Tree_node@U?$pair@$$CBIVcRZString@@@std@@PAX@std@@@2@QAU32@@Z": "a0143f5f",
+   "?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIVcRZString@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBIVcRZString@@@std@@PAX@2@@Z": "a014405e",
+   "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIVcRZString@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBIVcRZString@@@std@@PAX@2@@Z": "a014411f",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
+  },
+  "locals": {
+   "?piecewise_construct@std@@3Upiecewise_construct_t@1@B": "a0daaa35",
+   "__ehhandler$??$?0ABUpiecewise_construct_t@std@@V?$tuple@ABI@1@V?$tuple@$$V@1@@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcRZString@@@std@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_Tree_node@U?$pair@$$CBIVcRZString@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIVcRZString@@@std@@PAX@1@ABUpiecewise_construct_t@1@$$QAV?$tuple@ABI@1@$$QAV?$tuple@$$V@1@@Z": "a0d21687"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSProductAwning.cpp": {
   "category": "game",
   "functions": {
