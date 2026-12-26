@@ -21448,6 +21448,7 @@
    "??1cTSWinProcBaseObjectDialog@@UAE@XZ": "a07c3826",
    "??_GcTSWinProcBaseObjectDialog@@UAEPAXI@Z": "a07c3838",
    "?AddRef@cTSWinProcBaseObjectDialog@@WM@AEIXZ": "a01f9904",
+   "?GetControl@cTSWinProcBaseDialog@@QAEPAVcIGZWin@@I_N@Z": "a07b24d6",
    "?OnButtonPressed@cTSWinProcBaseDialog@@UAE_NI@Z": "a07b24f0",
    "?OnCancel@cTSWinProcBaseDialog@@UAE_NXZ": "a07b2517",
    "?OnCancel@cTSWinProcBaseObjectDialog@@UAE_NXZ": "a07c3995",
