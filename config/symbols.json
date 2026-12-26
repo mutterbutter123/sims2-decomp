@@ -5500,6 +5500,7 @@
  "?GetElementUserData@cTSWinListBoxRow@@QAE_NIAAPAX@Z": "a0b69690",
  "?GetElements@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@QAEJJJJJPAUCellInfo@1@@Z": "a0944e68",
  "?GetEventRouter@@YAXHH@Z": "a061ea5d",
+ "?GetFamilyForLot@@YAPAVcITSFamily@@J@Z": "a054a5e0",
  "?GetField0c@cGZSndEaPacket@@QBEIXZ": "a0145770",
  "?GetField58@cIWallTool@@QBEHXZ": "a01dff70",
  "?GetField@cSLTokenRecord@@QAE_NABUcGZPersistTokenDef@@PAPAVcSLTokenFieldBase@@@Z": "a09ba7a0",
