@@ -9874,6 +9874,21 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSEffectsResourceFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSEffectsResourceFactory@@UAEPAXI@Z": "a0bd2e80",
+   "?CreateInstance@cTSEffectsResourceFactory@@UAE_NIIPAPAX@Z": "a0bd2ed0",
+   "?SerialRead@cTSEffectsResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a0bd4030",
+   "?SerialWrite@cTSEffectsResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a0bd40e0"
+  },
+  "locals": {
+   "__ehhandler$?CreateInstance@cTSEffectsResourceFactory@@UAE_NIIPAPAX@Z": "a0d810bf",
+   "__ehhandler$?SerialRead@cTSEffectsResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a0d1cd3d",
+   "__ehhandler$?SerialWrite@cTSEffectsResourceFactory@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z": "a0d1cd3d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSEnvScoreManager.cpp": {
   "category": "game",
   "functions": {
