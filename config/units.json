@@ -11826,6 +11826,28 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSPersistDBSegmentInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "?Init@cTSPersistDBSegmentInfo@@UAEXABVcIGZString@@@Z": "a01e0a60",
+   "?Init@cTSPersistDBSegmentInfo@@UAEXJABVcIGZString@@0J_N@Z": "a01e0bd0",
+   "?Init@cTSPersistDBSegmentInfo@@UAEXJPBD0J_N@Z": "a01e0c20",
+   "?QueryInterface@cTSPersistDBSegmentInfo@@UAE_NIPAPAX@Z": "a01e2e10",
+   "?SetFlag@cTSPersistDBSegmentInfo@@UAEXI_N@Z": "a01e4d70",
+   "?SetGroupName@cTSPersistDBSegmentInfo@@UAEXABVcIGZString@@@Z": "a01e4db0",
+   "?SetGroupName@cTSPersistDBSegmentInfo@@UAEXPBD@Z": "a01e4dc0",
+   "?SetLocation@cTSPersistDBSegmentInfo@@UAEXABVcIGZString@@_N@Z": "a01e4f20",
+   "?SetLocation@cTSPersistDBSegmentInfo@@UAEXPBD_N@Z": "a01e4f40",
+   "?SetPath@cTSPersistDBSegmentInfo@@UAEXABVcIGZString@@_N@Z": "a01e5090"
+  },
+  "locals": {
+   "__ehhandler$?Init@cTSPersistDBSegmentInfo@@UAEXABVcIGZString@@@Z": "a0d1cf18",
+   "__ehhandler$?Init@cTSPersistDBSegmentInfo@@UAEXJPBD0J_N@Z": "a0d1ce65",
+   "__ehhandler$?SetLocation@cTSPersistDBSegmentInfo@@UAEXPBD_N@Z": "a0d1d415",
+   "__ehhandler$?SetPath@cTSPersistDBSegmentInfo@@UAEXABVcIGZString@@_N@Z": "a0d1d450"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSPersistGroupIDTranslation.cpp": {
   "category": "game",
   "copies": {
