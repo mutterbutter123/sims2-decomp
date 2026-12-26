@@ -7011,6 +7011,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZNetDatagramSocket.cpp": {
+  "category": "game",
+  "functions": {
+   "?Peek@cRZNetDatagramSocket@@UAE_NPAXAAJABUcRZSocketAddress@@@Z": "a099ac95"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZNetManager.cpp": {
   "category": "game",
   "functions": {
