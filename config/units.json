@@ -5959,6 +5959,7 @@
    "??_GcHitList@@UAEPAXI@Z": "a0b37799",
    "?Add@cHitList@@UAE_NII@Z": "a0b377b8",
    "?GetCount@cHitList@@UAEIXZ": "a0b2f924",
+   "?GetValueByIndex@cHitList@@UAE_NIAAI0@Z": "a0b378a4",
    "?QueryInterface@cHitList@@UAE_NIPAPAX@Z": "a0b378c0",
    "?Release@cHitList@@UAEIXZ": "a0b37a2e",
    "?Remove@cHitList@@UAE_NII@Z": "a0b37a45",
