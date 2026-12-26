@@ -5613,6 +5613,18 @@
   },
   "profile": "cpp_size"
  },
+ "src/GZ/cRZCOMDllDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "?CanUnloadNow@cRZCOMDllDirector@@UAE_NXZ": "a01ae11d",
+   "?EnumClassObjects@cRZCOMDllDirector@@UAEXP6A_NIIPAX@Z0@Z": "a01ae148",
+   "?GetClassObject@cRZCOMDllDirector@@UAE_NIIPAPAX@Z": "a01ae199",
+   "?InitializeCOM@cRZCOMDllDirector@@UAE_NPAVcIGZCOM@@ABVcIGZString@@@Z": "a01ae24d",
+   "?QueryInterface@cRZCOMDllDirector@@UAE_NIPAPAX@Z": "a01ae298"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZCallbackTimer.cpp": {
   "category": "game",
   "functions": {
