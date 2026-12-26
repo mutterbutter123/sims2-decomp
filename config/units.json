@@ -1706,6 +1706,14 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZLua5CommandGenerator.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cGZLua5CommandGenerator@@UAE_NIPAPAX@Z": "a0c7b3c0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZMadCowPlayer.cpp": {
   "category": "game",
   "functions": {
