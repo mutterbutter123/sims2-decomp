@@ -8981,6 +8981,28 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSAppFW.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Reallocate_for@V<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@IV<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@Z": "a0141a25",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "?AddCOMDirectorsHere@cTSAppFW@@UAEXXZ": "a0c26bf5",
+   "?QueryInterface@cTSAppFW@@UAE_NIPAPAX@Z": "a0c297fa",
+   "?SetModuleName@cTSAppFW@@UAEXPBD@Z": "a0c299da",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBD@Z": "a01adad0",
+   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402",
+   "?directory_accessor_setup@cTSAppFW@@UAEXXZ": "a0c2a7bb"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSArchiveDesc.cpp": {
   "category": "game",
   "functions": {
