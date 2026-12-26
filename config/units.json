@@ -11715,6 +11715,19 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSModelMaterialEntry.cpp": {
+  "category": "game",
+  "functions": {
+   "?DefaultMaterial@cTSModelMaterialEntry@@UBEHXZ": "a0d05eb0",
+   "?IsEqual@cTSModelMaterialEntry@@UAE_NPAVcITSModelMaterialEntry@@@Z": "a0d06ac0",
+   "?ModelName@cTSModelMaterialEntry@@UBE?AVcRZAllocString@@XZ": "a0d06b80",
+   "?QueryInterface@cTSModelMaterialEntry@@UAE_NIPAPAX@Z": "a0d06fd0",
+   "?Release@cTSModelMaterialEntry@@UAEIXZ": "a0d07c40",
+   "?SubsetName@cTSModelMaterialEntry@@UBE?AVcRZAllocString@@XZ": "a0d07ee0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSMotiveCurveSet.cpp": {
   "category": "game",
   "functions": {
