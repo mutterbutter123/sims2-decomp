@@ -10242,6 +10242,21 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSLuaScriptParser.cpp": {
+  "category": "game",
+  "functions": {
+   "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcResultCacheKey@@I@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcResultCacheKey@@I@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
+   "?ClearResultCache@cTSSimulatorLuaScriptParser@@UAEXXZ": "a04ed390",
+   "?GetGlobalScriptPaths@cTSSimulatorLuaScriptParser@@UAEXAAV?$vector@PBDV?$allocator@PBD@std@@@std@@@Z": "a04edeb0",
+   "?GetParser@cTSSimulatorLuaScriptParser@@UAE_NIPAPAX@Z": "a04edf00",
+   "?GetScriptPaths@cTSSimulatorLuaScriptParser@@UAEXAAV?$vector@PBDV?$allocator@PBD@std@@@std@@@Z": "a04ee010",
+   "?GetUseResultCache@cTSSimulatorLuaScriptParser@@UAE_NXZ": "a04ee060",
+   "?QueryInterface@cTSSimulatorLuaScriptParser@@UAE_NIPAPAX@Z": "a04ef120",
+   "?SetUseResultCache@cTSSimulatorLuaScriptParser@@UAEX_N@Z": "a04ef3c0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSMaterialCatalog.cpp": {
   "category": "game",
   "copies": {
