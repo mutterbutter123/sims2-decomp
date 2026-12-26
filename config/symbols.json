@@ -6857,6 +6857,7 @@
  "?Restart@cTSVisualEffect@@QAEXXZ": "a0bead40",
  "?Restore@cTSWinProcSelectGrid@@QAEXH_N@Z": "a07c810a",
  "?RestoreClientSession@cRZNetStreamSSLSocket@@QAEXXZ": "a0c6573c",
+ "?RestoreDefaultsWithoutApplying@cTSWinProcOptionsPanelPerformance@@QAE_NXZ": "a064adc6",
  "?RestoreImposterToOriginalState@cTSUserToolMoveLot@@QAEXXZ": "a06adf03",
  "?RestoreLeftMargin@cHTMLDrawContext@@QAEXXZ": "a097d46f",
  "?RestorePreExistingObjectState@cTSUserToolPlopNeighborhoodObject@@QAEXXZ": "a06b263c",

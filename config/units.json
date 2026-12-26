@@ -23666,6 +23666,7 @@
    "?RefreshPanel@cTSWinProcOptionsPanelPerformance@@UAEXXZ": "a064d186",
    "?SetOptionByButtonID@cTSWinProcOptionsPanelPerformance@@UAEXI@Z": "a064d4ad",
    "?UpdateAASlider@cTSWinProcOptionsPanelPerformance@@UAEXXZ": "a064d80d",
+   "?onBtnClickedID@cTSWinProcOptionsPanelPerformance@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a064db2b",
    "?onDetach@cTSWinProcOptionsPanelPerformance@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a064dd46"
   },
   "locals": {
