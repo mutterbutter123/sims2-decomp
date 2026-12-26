@@ -9061,6 +9061,15 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSAudioAmbienceGlobalPrimBase.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSAudioAmbienceGlobalPrimitiveBase@@UAE_NIPAPAX@Z": "a0243a1a",
+   "?Release@cTSAudioAmbienceGlobalPrimitiveBase@@UAEIXZ": "a0178b60"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioAmbienceGlobalTuning.cpp": {
   "category": "game",
   "functions": {
