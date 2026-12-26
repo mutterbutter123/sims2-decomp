@@ -9267,6 +9267,16 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSAlbumEntryLoader.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAlbumEntryLoader@@UAEPAXI@Z": "a07601ef",
+   "?HandleCharData@cTSAlbumEntryLoader@@UAE_NPBDI@Z": "a0760274",
+   "?HandleStartElement@cTSAlbumEntryLoader@@UAE_NPBDPAPBDII@Z": "a07609ee"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAlbumLoader.cpp": {
   "category": "game",
   "functions": {
