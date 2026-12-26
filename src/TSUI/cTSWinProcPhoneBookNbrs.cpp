@@ -550,6 +550,12 @@ public:
 class cITSWinProcPhoneBookDialog : public cIGZUnknown {};  // guess
 class cITSObjectDialog : public cIGZUnknown {};            // guess
 
+class cITSUIPhoneBookEntryNeighbor : public cIGZUnknown {  // guess
+public:
+    virtual void Entry03();
+    virtual uint32 Entry04();
+};
+
 class cTSWinProcPhoneBookDialog : public cRZWinProc4,
                                   public cITSWinProcPhoneBookDialog,
                                   public cITSObjectDialog {  // guess
@@ -567,6 +573,10 @@ public:
     virtual void Book31();
     virtual bool GetControl(uint32 id, uint32 iid, void** out);  // guess
     virtual void UpdateList();                                   // guess
+    virtual void SortNeighborCallListByName();                   // guess
+    virtual void SortNeighborCallListByRelationship();           // guess
+    virtual void SortNeighborCallListByChemistry();              // guess
+    virtual cIGZUnknown* GetNeighborCallEntryByGUID(uint32 guid);  // guess
 
     cRZAutoRefCount<cIGZWin> mWindow;                 // guess
     uint32 mUnknown14[39];                            // guess
@@ -716,6 +726,13 @@ bool cTSWinProcPhoneBookNeighbors::PreShow() {
     SetSelectedSim(0);
     SetMode(mMode);
     return cTSWinProcPhoneBookDialog::PreShow();
+}
+
+uint16 cTSWinProcPhoneBookNeighbors::GetSelectedNeighborID() {
+    cITSUIPhoneBookEntryNeighbor* entry =
+        static_cast<cITSUIPhoneBookEntryNeighbor*>(GetNeighborCallEntryByGUID(mUnknown12c));
+    if (entry) return entry->Entry04();
+    return 0;
 }
 
 cTSWinProcPhoneBookNeighbors::~cTSWinProcPhoneBookNeighbors() throw() {}  // guess
