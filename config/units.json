@@ -12172,6 +12172,17 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSEpisodeThumbnailCommand.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cEpisodeThumbnailCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9762",
+   "?GetName@cEpisodeThumbnailCommand@@UAEPBDXZ": "a07c9e76"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cEpisodeThumbnailCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d6a7b8"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSExpenseReport.cpp": {
   "category": "game",
   "functions": {
