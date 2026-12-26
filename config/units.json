@@ -8587,6 +8587,7 @@
    "?GetScene@@YAPAVcTSScene@@XZ": "a020df51",
    "?GetSimulatorMode@@YAPAVcTSSimulatorMode@@XZ": "a020de51",
    "?GetTSGlobals@@YAPAVcITSGlobals@@XZ": "a020dde0",
+   "?GetTSSubsystem@@YAPAVcIGZWin@@XZ": "a0212e61",
    "?GetTuning@@YAPAVcITSTuning@@XZ": "a020ddbf",
    "?GetUIRoot@@YAPAVcITSUIRoot@@XZ": "a020e087"
   },
