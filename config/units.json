@@ -3913,10 +3913,12 @@
    "?SetOutlineColors@cGZWinOptGrp@@UAE_NKKKK@Z": "a095bbd3",
    "?SetValue@cGZWinOptGrp@@UAE_NK@Z": "a095bc1c",
    "?Shutdown@cGZWinOptGrp@@UAE_NXZ": "a095bcc3",
+   "?enumfunc_btncolors@cGZWinOptGrp@@SA_NPAVcIGZWin@@KPAX1@Z": "a095bf81",
    "?set_opt_grp_flag@cGZWinOptGrp@@QAE_NJ_N@Z": "a095c4d1",
    "?update_button_colors@cGZWinOptGrp@@QAEXXZ": "a095c53b",
    "?update_font_flags_button@cGZWinOptGrp@@QAE_NXZ": "a095c563",
-   "?update_font_flags_label@cGZWinOptGrp@@QAE_NXZ": "a095c5d7"
+   "?update_font_flags_label@cGZWinOptGrp@@QAE_NXZ": "a095c5d7",
+   "?update_label_color@cGZWinOptGrp@@QAE_NXZ": "a095c63d"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -5941,6 +5943,13 @@
   "category": "game",
   "functions": {
    "??0cRZString@@QAE@XZ": "a0144f5b",
+   "??0cRZVariant@@QAE@E@Z": "a09c7a94",
+   "??0cRZVariant@@QAE@G@Z": "a09c7aea",
+   "??0cRZVariant@@QAE@I@Z": "a09c7b3d",
+   "??0cRZVariant@@QAE@J@Z": "a09c7b16",
+   "??0cRZVariant@@QAE@M@Z": "a09c7b64",
+   "??0cRZVariant@@QAE@_K@Z": "a09c7cb8",
+   "??0cRZVariant@@QAE@_N@Z": "a09c7ce2",
    "??4cRZVariant@@UAEAAVcIGZVariant@@ABV1@@Z": "a09c803c",
    "??9cRZVariant@@UBE_NABVcIGZVariant@@@Z": "a09c85ee",
    "?AddRef@cRZVariant@@UAEIXZ": "a09c8622",
