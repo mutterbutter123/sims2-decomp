@@ -1012,6 +1012,17 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZDrawContextRTBFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cGZDrawContextRenderToBufferFactory@@UAEIXZ": "a08c0a00",
+   "?CreateEngine@cGZDrawContextRenderToBufferFactory@@UAE_NPAVcIGZUnknown@@PAPAVcIGZDrawContextEngine@@@Z": "a08c0a50",
+   "?QueryInterface@cGZDrawContextRenderToBufferFactory@@UAE_NIPAPAX@Z": "a08c0a20",
+   "?Release@cGZDrawContextRenderToBufferFactory@@UAEIXZ": "a08c0a10"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDrawContextRenderToBuffer.cpp": {
   "category": "game",
   "functions": {

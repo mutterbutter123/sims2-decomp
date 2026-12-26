@@ -1496,6 +1496,7 @@
  "??0cGZCursorMgr@@QAE@XZ": "a09d0158",
  "??0cGZDBSDFRecord@@QAE@PAVcIGZUnknown@@@Z": "a099e450",
  "??0cGZDBSegmentPackedFile@@QAE@XZ": "a09a6ed0",
+ "??0cGZDrawContextRenderToBuffer@@QAE@XZ": "a08c7dc0",
  "??0cGZEventServiceRef@@QAE@XZ": "a01a991d",
  "??0cGZGimexResource@@QAE@IJ@Z": "a09b64a0",
  "??0cGZLanguageInputContextRef@@QAE@XZ": "a01bf8fb",
