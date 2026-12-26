@@ -4257,6 +4257,7 @@
    "?AddRef@cGZWinGenTitleBar@@UAEIXZ": "a05c51b2",
    "?AddRef@cGZWinGenTitleBar@@WBBA@AEIXZ": "a0937f02",
    "?ApplyStyleFlag@cGZWinGen@@QAE_NI@Z": "a0939fd8",
+   "?AutoSize@cGZWinGenTitleBar@@UAE_NABUcRZRect@@@Z": "a0937f0d",
    "?CreateWinGen@@YAPAVcIGZWinGen@@XZ": "a0937f90",
    "?DoMessage@cGZWinGen@@UAE_NAAUcGZMessage@@@Z": "a0937fb7",
    "?GetBackgroundBitmap@cGZWinGen@@UAE_NAAW4BGBltType@cIGZWinGen@@AAPAVcIGZBuffer@@@Z": "a0938690",
