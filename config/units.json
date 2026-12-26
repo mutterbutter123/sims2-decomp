@@ -7753,6 +7753,25 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSAlbumLoader.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAlbumLoader@@UAEPAXI@Z": "a076020e",
+   "?AddRef@cTSAlbumLoader@@UAEIXZ": "a0165e30",
+   "?HandleCharData@cTSAlbumLoader@@UAE_NPBDI@Z": "a07602bc"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSAlbumLoader_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSAlbumLoader@@UAE_NIPAPAX@Z": "a01ac1d1",
+   "?Release@cTSAlbumLoader@@UAEIXZ": "a01ac25a"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/TS/cTSAnimTable.cpp": {
   "category": "game",
   "functions": {
