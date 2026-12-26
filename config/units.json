@@ -11059,6 +11059,18 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSConstantsClient.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSConstantsClient@@UAE@XZ": "a04df1b0",
+   "??_GcTSConstantsClient@@UAEPAXI@Z": "a04df270",
+   "?GetFile@cTSConstantsClient@@UAEPAVcITSObjectFileRefs@@XZ": "a04df3d0",
+   "?GetID@cTSConstantsClient@@UAEGXZ": "a0432e30",
+   "?GetUpdated@cTSConstantsClient@@UAE_NXZ": "a04df450"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSContentRegistry.cpp": {
   "category": "game",
   "functions": {
