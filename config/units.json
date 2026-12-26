@@ -7961,6 +7961,15 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cWaveXA.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cWaveXA@@UAE_NIPAPAX@Z": "a0b283b5",
+   "?Release@cWaveXA@@UAEIXZ": "a0b28609"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/TS/Expansion.cpp": {
   "category": "game",
   "functions": {
