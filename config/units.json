@@ -7964,7 +7964,10 @@
  "src/GZ/cWaveXA.cpp": {
   "category": "game",
   "functions": {
+   "?AddRef@cGZWave@@UAEIXZ": "a0b27a72",
+   "?QueryInterface@cGZWave@@UAE_NIPAPAX@Z": "a0b22ae2",
    "?QueryInterface@cWaveXA@@UAE_NIPAPAX@Z": "a0b283b5",
+   "?Release@cGZWave@@UAEIXZ": "a0b285f2",
    "?Release@cWaveXA@@UAEIXZ": "a0b28609"
   },
   "locals": {},
