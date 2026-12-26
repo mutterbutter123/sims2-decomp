@@ -6733,6 +6733,8 @@
  "?Release@cTSWinProcGiveUpPetForAdoptionDialog@@UAEIXZ": "a05d7e19",
  "?Release@cTSWinSceneDBShape@@UAEIXZ": "a05cce00",
  "?Release@cTSWinTextNotification@@UAEIXZ": "a05c6a8c",
+ "?ReleaseAndGet@?$tProductPtr@VcITSProduct32BitGUID@@@@QAEPAPAXXZ": "a02296b4",
+ "?ReleaseAndGet@?$tProductPtr@VcITSProductStringID@@@@QAEPAPAXXZ": "a02296b4",
  "?ReleaseAndGet@cStatusHolder@@QAEPAPAXXZ": "a02296b4",
  "?ReleaseIcons@cTSWinProcWitchSpellbook@@QAEXAAV?$vector@PAVcIGZWin@@V?$allocator@PAVcIGZWin@@@std@@@std@@@Z": "a071ca50",
  "?ReleaseManageExtra@@YAXPAVcIGZUnknown@@H@Z": "a0b41750",

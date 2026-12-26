@@ -15275,6 +15275,22 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSProductParserIDs.cpp": {
+  "category": "game",
+  "functions": {
+   "?HasDuplicateIDs@cTSProduct32BitGUIDParser@@UAE_NXZ": "a0c212e3",
+   "?HasDuplicateIDs@cTSProductStringIDParser@@UAE_NXZ": "a0c188c0",
+   "?IDExists@cTSProduct32BitGUIDParser@@UAE_NPAVcITSProduct@@@Z": "a0c213c7",
+   "?IDExists@cTSProductStringIDParser@@UAE_NPAVcITSProduct@@@Z": "a0c189ae"
+  },
+  "locals": {
+   "__ehhandler$?HasDuplicateIDs@cTSProduct32BitGUIDParser@@UAE_NXZ": "a0d83ae3",
+   "__ehhandler$?HasDuplicateIDs@cTSProductStringIDParser@@UAE_NXZ": "a0d83ae3",
+   "__ehhandler$?IDExists@cTSProduct32BitGUIDParser@@UAE_NPAVcITSProduct@@@Z": "a0d83b04",
+   "__ehhandler$?IDExists@cTSProductStringIDParser@@UAE_NPAVcITSProduct@@@Z": "a0d83b04"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSProductPartitionCommands.cpp": {
   "category": "game",
   "functions": {
