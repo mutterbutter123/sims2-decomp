@@ -5980,6 +5980,7 @@
  "?GetFocusWindow@cGZWin@@QAEPAVcIGZWin@@XZ": "a0931743",
  "?GetFolder@cRZPath@@QBEPBD_N0@Z": "a01c8674",
  "?GetFragIdxFromProdIdx@cTSWinProcProductSortDialog@@QAEII@Z": "a07bad72",
+ "?GetFramework@@YAPAVcGZFramework@@XZ": "a01427b5",
  "?GetFriendList@@YAXGAAV?$vector@VcNeighborRef@@V?$cRZAllocator@VcNeighborRef@@@@@std@@_N@Z": "a054c610",
  "?GetFullPath@cRZPath@@AAE?AVcRZString@@XZ": "a01c882a",
  "?GetFullPathChar@@YAHPBDPADH@Z": "a01c3059",

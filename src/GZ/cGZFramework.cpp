@@ -242,6 +242,13 @@ public:
     uint32 mUnknown17C;  // guess: the deleting destructor shows one more word
 };
 
+class cIGZServiceManager;
+cGZFramework* GetFramework();  // guess
+
+cIGZServiceManager* GetServiceManager() {
+    return reinterpret_cast<cIGZServiceManager*>(GetFramework());
+}
+
 bool cGZFramework::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 1:

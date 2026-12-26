@@ -58,9 +58,12 @@
  "src/GZ/RZGetFramework.cpp": {
   "category": "game",
   "functions": {
+   "?GetFramework@@YAPAVcGZFramework@@XZ": "a01427b5",
    "?RZGetFramework@@YAPAVcIGZFramework@@XZ": "a0211051"
   },
-  "locals": {},
+  "locals": {
+   "?sFramework@@3PAVcGZFramework@@A": "a10c9378"
+  },
   "profile": "cpp_size_noeh"
  },
  "src/GZ/SetEnvironmentValue.cpp": {
@@ -1590,6 +1593,7 @@
    "?Application@cGZFramework@@UAEPAVcIGZApp@@XZ": "a01426ec",
    "?EnumSystemServices@cGZFramework@@UAE_NAAVcIGZUnknownEnumerator@@PAXI@Z": "a014271c",
    "?GetMainHWND@cGZFramework@@UAEPAUHWND__@@XZ": "a0142857",
+   "?GetServiceManager@@YAPAVcIGZServiceManager@@XZ": "a014323f",
    "?GetStream@cGZFramework@@UAE_NJIPAPAX@Z": "a0142877",
    "?GetSystemService@cGZFramework@@UAE_NIIPAPAX@Z": "a01428e2",
    "?HookPostAppShutdown@cGZFramework@@UAE_NXZ": "a0142662",
