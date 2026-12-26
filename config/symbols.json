@@ -6512,6 +6512,7 @@
  "?QueryInterface@cTSObjectFolder@@UAE_NIPAPAX@Z": "a04d4bd0",
  "?QueryInterface@cTSObjectSelector@@UAE_NIPAPAX@Z": "a04da7e0",
  "?QueryInterface@cTSObjectSlot@@UAE_NIPAPAX@Z": "a04dbde0",
+ "?QueryInterface@cTSPatternBase@@UAE_NIPAPAX@Z": "a0ca3030",
  "?QueryInterface@cTSPersistSystem@@UAE_NIPAPAX@Z": "a01e2e50",
  "?QueryInterface@cTSPerson@@UAE_NIPAPAX@Z": "a051e870",
  "?QueryInterface@cTSPiecewiseFunction@@UAE_NIPAPAX@Z": "a054c220",

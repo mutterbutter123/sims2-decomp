@@ -14343,6 +14343,19 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSPatternEntries.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetRoofName@cTSRoofPatternEntry@@UAEPBDXZ": "a0ca4990",
+   "?QueryInterface@cTSCANHEntry@@UAE_NIPAPAX@Z": "a0ca2fb0",
+   "?QueryInterface@cTSFenceEntry@@UAE_NIPAPAX@Z": "a0ca2ff0",
+   "?QueryInterface@cTSProductPatternEntry@@UAE_NIPAPAX@Z": "a0ca30b0",
+   "?QueryInterface@cTSRoofPatternEntry@@UAE_NIPAPAX@Z": "a0ca30f0",
+   "?QueryInterface@cTSTerrainPaintEntry@@UAE_NIPAPAX@Z": "a0ca3130"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSPersistCacheGen.cpp": {
   "category": "game",
   "copies": {
