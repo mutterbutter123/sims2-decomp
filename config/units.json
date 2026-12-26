@@ -9311,6 +9311,17 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cOStreamStringAdaptor.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcOStreamStringBehaviourAdaptor@@UAEPAXI@Z": "a0a4d510",
+   "?Flush@cOStreamStringBehaviourAdaptor@@UAEXXZ": "a0a4d5f0"
+  },
+  "locals": {
+   "__ehhandler$??_GcOStreamStringBehaviourAdaptor@@UAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cPatternParsingFilter.cpp": {
   "category": "game",
   "functions": {
