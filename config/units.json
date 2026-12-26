@@ -1687,9 +1687,12 @@
  "src/GZ/cGZMadCowPlayer.cpp": {
   "category": "game",
   "functions": {
+   "??$_Emplace_reallocate@UcFrameEvent@@@?$vector@UcFrameEvent@@V?$allocator@UcFrameEvent@@@std@@@std@@AAEPAUcFrameEvent@@QAU2@$$QAU2@@Z": "a0c5a3a0",
    "??$_Push_heap_by_index@PAUcFrameEvent@@U1@U?$less@UcFrameEvent@@@std@@@std@@YAXPAUcFrameEvent@@HH$$QAU1@U?$less@UcFrameEvent@@@0@@Z": "a0c5a5e0",
+   "??$_Uninitialized_move@PAUcFrameEvent@@V?$allocator@UcFrameEvent@@@std@@@std@@YAPAUcFrameEvent@@QAU1@0PAU1@AAV?$allocator@UcFrameEvent@@@0@@Z": "a0c5a640",
    "??_GcGZMadCowPlayer@@UAEPAXI@Z": "a0c5ad10",
    "?AddRef@cGZMadCowPlayer@@UAEIXZ": "a0c5ad40",
+   "?IsPlaying@cGZMadCowPlayer@@UAE_NXZ": "a0c5c6d0",
    "?Release@cGZMadCowPlayer@@UAEIXZ": "a0c5cc30",
    "?SetAudioEnabled@cGZMadCowPlayer@@UAEX_N@Z": "a0c5cc60",
    "?SetFrameEvent@cGZMadCowPlayer@@UAEXIPAVcIGZWin@@I@Z": "a0c5cc70",
@@ -1698,9 +1701,13 @@
    "?Shutdown@cGZMadCowPlayer@@UAE_NXZ": "a0c5ce70",
    "?Start@cGZMadCowPlayer@@UAE_NXZ": "a0c5cf60",
    "?Stop@cGZMadCowPlayer@@UAE_NXZ": "a0c5d1c0",
-   "?_Tidy@?$deque@UcQueuedMovie@@V?$allocator@UcQueuedMovie@@@std@@@std@@AAEXXZ": "a0c5d970"
+   "?_Tidy@?$deque@UcQueuedMovie@@V?$allocator@UcQueuedMovie@@@std@@@std@@AAEXXZ": "a0c5d970",
+   "?_Xlength@?$vector@UcFrameEvent@@V?$allocator@UcFrameEvent@@@std@@@std@@CAXXZ": "a01443b0",
+   "?deallocate@?$allocator@UcFrameEvent@@@std@@QAEXQAUcFrameEvent@@I@Z": "a0255740"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??$_Emplace_reallocate@UcFrameEvent@@@?$vector@UcFrameEvent@@V?$allocator@UcFrameEvent@@@std@@@std@@AAEPAUcFrameEvent@@QAU2@$$QAU2@@Z": "a0d87b80"
+  },
   "profile": "cpp_noeh"
  },
  "src/GZ/cGZMadCowPlayerWin.cpp": {
