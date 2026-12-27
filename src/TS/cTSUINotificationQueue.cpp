@@ -129,6 +129,7 @@ void RepositionNotification(tNotificationStack::iterator first, tNotificationSta
 
 class cRZStopwatch {  // guess
 public:
+    ~cRZStopwatch();
     void SomeInit(uint32 mode);
     void Start();
     uint32 mData[6];
@@ -157,6 +158,8 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
 
+    virtual ~cTSUINotificationPresentationStrategy();
+
     uint32 mUnknown04[2];  // guess
     bool mVisible;         // guess
 };
@@ -180,13 +183,14 @@ public:
     virtual void MarkDirty(short id);
     virtual void RemoveAllNotifications();
     virtual void SetVisible(bool visible);
-    virtual ~cTSUINotificationQueue();
+    virtual ~cTSUINotificationQueue() throw();
 
     short GetNewId();  // guess
 
     uint32 mUnknown14;  // guess
     cRZStopwatch mStopwatch;  // guess
-    char mUnknown30[0x1c];    // guess
+    short mNextId;            // guess
+    char mUnknown32[0x1a];    // guess
     std::unordered_map<short, cRZAutoRefCount<cITSWinNotification> > mNotifications;  // guess
     tNotificationStack mStack;                        // guess
     std::deque<cITSWinNotification*> mShown;          // guess
@@ -285,4 +289,15 @@ void cTSUINotificationQueue::SetVisible(bool visible) {
         else
             mCurrent->AsIGZWin()->HideWindow();
     }
+}
+
+cTSUINotificationQueue::~cTSUINotificationQueue() throw() {}
+
+short cTSUINotificationQueue::GetNewId() {
+    auto it = mNotifications.find(mNextId);
+    while (it != mNotifications.end()) {
+        ++mNextId;
+        it = mNotifications.find(mNextId);
+    }
+    return mNextId;
 }
