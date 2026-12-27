@@ -10057,6 +10057,28 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cParseError.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Reallocate_for@V<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@IV<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@Z": "a0141a25",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "?MakeParseError@@YA?AVcParseError@@PBDZZ": "a01d099e",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402",
+   "___local_stdio_printf_options": "a0144845",
+   "__vsnprintf_l": "a014484b"
+  },
+  "locals": {
+   "?sBuffer@@3PADA": "a10cb840"
+  },
+  "profile": "cpp_size_noeh"
+ },
  "src/TS/cPatternParsingFilter.cpp": {
   "category": "game",
   "functions": {
@@ -24872,6 +24894,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcObjectThumbSale.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetSaleObject@cTSWinProcObjectThumbnail@@QAEXPAVcITSObject@@I_N@Z": "a078140c"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcObjectThumbnail.cpp": {
   "category": "game",
   "functions": {
@@ -26736,6 +26766,7 @@
    "?_Xlen_string@std@@YAXXZ": "a01411c0",
    "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402",
    "?onAttach@cTSWinProcTrackItem@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a077acd3",
+   "?onBtnMouseExit@cTSWinProcTrackItem@@QAEXXZ": "a077b149",
    "?onCommand@cTSWinProcTrackItem@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a077b207"
   },
   "locals": {

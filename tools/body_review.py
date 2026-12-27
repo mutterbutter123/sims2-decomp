@@ -3,7 +3,7 @@ from collections import Counter
 import re
 
 from check_rules import TOKEN
-from coverage_guard import git, units_at
+from coverage_guard import addresses, git, units_at
 
 BODY = re.compile(
     r"(?m)^[ \t]*(?:[\w:<>,*&~]+[ \t]+)*?"
@@ -48,10 +48,18 @@ def diagnose(before, after, registrations):
         yield line, scope+name, uncertain
 
 
+def settings(old, new):
+    """Existing files whose compiler settings differ. Matches never need that; a new file takes other settings."""
+    data = {"functions", "locals", "copies"}
+    return [f"{path}: {field} changed from {unit.get(field)} to {new[path].get(field)}. Restore it in config/units.json."
+            for path, unit in old.items() if path in new
+            for field in sorted((unit.keys() | new[path].keys()) - data) if unit.get(field) != new[path].get(field)]
+
+
 def check(base):
     old, new = units_at(base), units_at("HEAD")
     paths = git("diff", "--no-renames", "--diff-filter=AM", "--name-only", base, "HEAD", "--", "src")
-    errors = []
+    errors = settings(old, new) if addresses(new) - addresses(old) else []
     for path in paths.decode().splitlines():
         if not path.endswith((".cpp", ".c")):
             continue
@@ -59,7 +67,7 @@ def check(base):
         before = (git("show", base+":"+path).decode("utf8", "replace")
                   if git("ls-tree", base, "--", path) else "")
         if after.count("__forceinline") > before.count("__forceinline"):
-            print(f"Review: {path} introduces __forceinline. Avoid forcing compiler decisions.")
+            print(f"Review: {path} adds __forceinline. The reviewer often holds this: remove it if the match survives.")
         previous = old.get(path, {}).get("functions", {})
         registered = new.get(path, {}).get("functions", {})
         for line, name, uncertain in diagnose(before, after, registered.keys()-previous.keys()):
