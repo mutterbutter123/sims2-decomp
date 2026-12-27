@@ -118,6 +118,14 @@ public:
     virtual void SetFlag(uint32 flag, int value);  // guess
 };
 
+class cITSResourceFactory : public cIGZUnknown {  // guess
+public:
+    virtual bool Create(uint32 type, uint32 iid, void** out);  // guess
+};
+
+cITSResourceFactory* GetResourceFactory();
+class cITSSimDescription;
+
 class cUIParams {  // guess
 public:
     bool Load(cIGZWin* window, uint32 id);  // guess
@@ -160,6 +168,8 @@ public:
 
 class cCASComponents {  // guess
 public:
+    bool Init(cIGZWin* dialog);  // guess
+    void Activate(cITSSimDescription* sim, uint32 flags, int a, int b);  // guess
     void Update();         // guess
     void Clear();          // guess
     uint32 mUnknown00[3];  // guess
@@ -170,12 +180,22 @@ public:
     virtual void itor03();
     virtual void itor04();
     virtual void itor05();
-    virtual void itor06();
+    virtual void SetMode(int mode);  // guess
     virtual void itor07();
     virtual void itor08();
     virtual uint32 GetPreviewKey();  // guess
     virtual void itor10();
     virtual void ResetPreview();  // guess
+    virtual void itor12();
+    virtual void itor13();
+    virtual void itor14();
+    virtual void itor15();
+    virtual void itor16();
+    virtual void itor17();
+    virtual void itor18();
+    virtual void itor19();
+    virtual void itor20();
+    virtual void SetSim(cITSSimDescription* sim);  // guess
 };
 
 class cITSPerson : public cIGZUnknown {  // guess
@@ -319,9 +339,12 @@ public:
     virtual bool OnOk();                           // guess
     virtual cITSObjectDialog* AsITSObjectDialog();  // guess
 
-    void InitCASComponents();                            // guess
+    bool OnPrevious();  // guess
+    bool OnNext();  // guess
+    bool OnReset();  // guess
+    bool InitCASComponents();                            // guess
     void AttachCategoryTabs();                           // guess
-    void AttachCASComponents();                          // guess
+    bool AttachCASComponents();                          // guess
     void AttachSimEditor();                              // guess
     void AttachSimViewWin();                             // guess
     void UpdateControls();                               // guess
@@ -330,7 +353,7 @@ public:
     void ActivateCASComponent(eComponentIndex index);    // guess
     bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
 
-    cRZAutoRefCount<cCASSimEditor> mSimEditor;      // guess
+    cWinPtr<cCASSimEditor> mSimEditor;      // guess
     cCASTabs mTabs;                                 // guess
     cRZAutoRefCount<cTSUIGroupInfo> mGroup34;       // guess
     cCASComponents mComponents;                     // guess
@@ -443,4 +466,36 @@ bool cTSWinProcDressEmployeeDialog::OnOk() {
 
 cITSObjectDialog* cTSWinProcDressEmployeeDialog::AsITSObjectDialog() {
     return this;
+}
+
+bool cTSWinProcDressEmployeeDialog::AttachCASComponents() {
+    if (!mSimEditor) {
+        GetResourceFactory()->Create(0xaceca13c, 0x4bb92320, mSimEditor.AsPPVoid());
+        mSimEditor->SetSim(mDescription);
+        mSimEditor->SetMode(0x26);
+    }
+    return true;
+}
+
+bool cTSWinProcDressEmployeeDialog::InitCASComponents() {
+    if (mPerson && mDialog && mComponents.Init(mDialog)) {
+        mComponents.Activate(mDescription, 0x400, 0, 0);
+        return true;
+    }
+    return false;
+}
+
+bool cTSWinProcDressEmployeeDialog::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
+    if (!window) return false;
+    switch (message.mData2) {
+    case 0xa000: return OnOk();
+    case 0xa001: return OnCancel();
+    case 0xa002: return OnPrevious();
+    case 0xa003: return OnNext();
+    case 0xa004: return OnReset();
+    case 0x200000a:
+        ActivateCASComponent(kComponent1);
+        return true;
+    }
+    return false;
 }
