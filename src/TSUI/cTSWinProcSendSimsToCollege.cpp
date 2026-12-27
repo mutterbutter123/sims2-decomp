@@ -238,6 +238,8 @@ public:
 
 class cITSWinProcSendSimsToCollege : public cIGZUnknown {};  // guess
 
+void ReleaseManageExtra(cIGZUnknown* window, int value);  // guess
+
 class cTSWinProcSendSimsToCollege : public cRZWinProc4,
                                     public cITSWinProcSendSimsToCollege,
                                     public cIGZMessageTarget {
@@ -403,6 +405,14 @@ bool cTSWinProcSendSimsToCollege::DoMessage(cGZMessage& message) {
             mName.Trim();
             return true;
         }
+    }
+    return false;
+}
+
+bool cTSWinProcSendSimsToCollege::OnCancel() {
+    if (mWindow) {
+        ReleaseManageExtra(mWindow, 0);
+        return true;
     }
     return false;
 }
