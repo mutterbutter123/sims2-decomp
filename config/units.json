@@ -9590,7 +9590,14 @@
   "category": "game",
   "functions": {
    "?Reset@cFlagSet@@QAEXI@Z": "a0232e57",
-   "?Test@cFlagSet@@QAE_NI@Z": "a0232ee8",
+   "?Test@cFlagSet@@QAE_NI@Z": "a0232ee8"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
+ "src/TS/cFlagSet_const.cpp": {
+  "category": "game",
+  "functions": {
    "?Test@cFlagSet@@QBE_NI@Z": "a07a9f5a"
   },
   "locals": {},
