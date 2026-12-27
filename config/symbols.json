@@ -7592,6 +7592,7 @@
  "?SetHideWhenWallDown@cTSUserToolUndoableObject@@QAEXPAVcITSObject@@_N@Z": "a06b5dbb",
  "?SetHighlight@cTSUserToolPlaceLotBase@@QAEXH@Z": "a0799c83",
  "?SetHighlight@cTSUserToolPlopNeighborhoodObject@@QAEXH@Z": "a0799c83",
+ "?SetHilited@cTSWinProcCatalogThumbnail@@QAEX_N@Z": "a07ce718",
  "?SetHolder@cTSUserToolObject@@QAEXH_N@Z": "a067f341",
  "?SetIcon@cTSWinCalloutBox@@UAEXPAVcIGZBuffer@@@Z": "a0b6cea0",
  "?SetIconMeter@cTSWinCalloutBox@@UAEXPAVcIGZBuffer@@IM@Z": "a0b6cf10",
