@@ -65,18 +65,18 @@ public:
     virtual void Context21();  // guess
     virtual void Context22();  // guess
     virtual void Context23();  // guess
-    virtual void Context24();  // guess
-    virtual void Context25();  // guess
+    virtual void AddFamilyId(long id);  // guess
+    virtual void AddNeighborId(long id);  // guess
     virtual void Context26();  // guess
     virtual void Context27();  // guess
-    virtual void Context28();  // guess
+    virtual bool HasExportId(long id);  // guess
     virtual void Context29();  // guess
     virtual void Context30();  // guess
     virtual void Context31();  // guess
     virtual void Context32();  // guess
     virtual void Context33();  // guess
     virtual void Context34();  // guess
-    virtual void Context35();  // guess
+    virtual bool RemapGUID(long original, long replacement);  // guess
     virtual void Context36();  // guess
 };
 
@@ -99,6 +99,10 @@ public:
     virtual bool Write(cIGZOStream& stream);
     virtual bool QueryContext(uint32 id, void** out);  // guess
     virtual void SetContext(cIGZUnknown* context);  // guess
+    virtual void AddFamilyId(long id);  // guess
+    virtual void AddNeighborId(long id);  // guess
+    virtual bool HasExportId(long id);  // guess
+    virtual bool RemapGUID(long original, long replacement);  // guess
     virtual ~cTSNeighborDataImportExportContext();
 
     uint32 mRefCount;                                  // guess
@@ -154,6 +158,32 @@ uint32 cTSNeighborDataImportExportContext::Release() {
 bool cTSNeighborDataImportExportContext::SetKey(const cGZPersistResourceKey& key) {
     mKey = key;
     return true;
+}
+
+void cTSNeighborDataImportExportContext::AddFamilyId(long id) {
+    mFamilyIds.insert(id);
+    auto current = mNeighborIds.find(id);
+    if (current != mNeighborIds.end())
+        mNeighborIds.erase(current);
+}
+
+void cTSNeighborDataImportExportContext::AddNeighborId(long id) {
+    if (mFamilyIds.find(id) == mFamilyIds.end())
+        mNeighborIds.insert(id);
+}
+
+bool cTSNeighborDataImportExportContext::HasExportId(long id) {
+    return mNeighborIds.find(id) != mNeighborIds.end() || mFamilyIds.find(id) != mFamilyIds.end();
+}
+
+bool cTSNeighborDataImportExportContext::RemapGUID(long original, long replacement) {
+    for (const auto& remap : mRemappedIds) {
+        if (remap.second == original) {
+            mRemappedGUIDs[original] = replacement;
+            return true;
+        }
+    }
+    return false;
 }
 
 // Not matching yet

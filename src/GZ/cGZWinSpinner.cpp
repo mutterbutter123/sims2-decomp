@@ -3,6 +3,15 @@
 
 struct cGZMessage;
 
+class cRZStopwatch {
+public:
+    void Restart();
+
+    uint32 mUnits;  // guess
+    unsigned __int64 mStart;  // guess
+    unsigned __int64 mTotal;  // guess
+};
+
 struct cRZRect {  // guess
     long mLeft;
     long mTop;
@@ -238,13 +247,13 @@ public:
     virtual void Win152();
     virtual void Win153();
     virtual void Win154();
-    virtual void Win155();
+    virtual bool Win155(long x, long y, long modifiers);  // guess
     virtual void Win156();
-    virtual void Win157();
+    virtual bool Win157(long x, long y, long modifiers);  // guess
     virtual void Win158();
-    virtual void Win159();
+    virtual bool Win159(long x, long y, long modifiers);  // guess
     virtual void Win160();
-    virtual void Win161();
+    virtual bool Win161(cIGZWin* previous, cIGZWin* next);  // guess
     virtual void Win162();
     virtual void Win163();
     virtual void Win164();
@@ -264,6 +273,8 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
     bool IsVisible();
+    void SendToBottom();
+    void BringToTop();
 
     char mUnknown04[0x58];
     uint32 mID;  // guess
@@ -315,6 +326,10 @@ public:
     virtual uint32 Release();
     virtual bool Init();
     virtual bool Shutdown();
+    virtual bool Win155(long x, long y, long modifiers);  // guess
+    virtual bool Win157(long x, long y, long modifiers);  // guess
+    virtual bool Win159(long x, long y, long modifiers);  // guess
+    virtual bool Win161(cIGZWin* previous, cIGZWin* next);  // guess
 
     virtual bool SetSpinnerType(tSpinnerType type);
     virtual bool SetSpinnerFlag(long flag, bool value);
@@ -347,10 +362,15 @@ public:
     void set_caption_from_value();
     void calc_image_area();
     void requery_area();
+    void HitTestPart(long& part, long x, long y);  // guess
 
     uint32 mFlags;  // guess
     long mType;
-    char mUnknown104[0x28];
+    char mUnknown104[4];
+    cRZStopwatch mRepeatTimer;  // guess
+    long mRepeatDelay;  // guess
+    long mPressedPart;  // guess
+    long mHoverPart;  // guess
     long mMin;
     long mMax;
     long mValue;
@@ -407,6 +427,49 @@ bool cGZWinSpinner::Shutdown() {
     mImage = 0;
     mFont = 0;
     return cGZWin::Shutdown();
+}
+
+bool cGZWinSpinner::Win155(long x, long y, long modifiers) {
+    HitTestPart(mPressedPart, x, y);
+    mRepeatDelay = 400;
+    mRepeatTimer.Restart();
+    if (mPressedPart == 1)
+        static_cast<cIGZWinSpinner&>(*this).SetValue(mStepSize + mValue);
+    else if (mPressedPart == 2)
+        static_cast<cIGZWinSpinner&>(*this).SetValue(mValue - mStepSize);
+    Invalidate();
+    return true;
+}
+
+bool cGZWinSpinner::Win157(long x, long y, long modifiers) {
+    mRepeatDelay = 400;
+    if (!mHoverPart) SendToBottom();
+    mPressedPart = 0;
+    Invalidate();
+    return true;
+}
+
+bool cGZWinSpinner::Win159(long x, long y, long modifiers) {
+    long previous = mHoverPart;
+    HitTestPart(mHoverPart, x, y);
+    if (previous != mHoverPart) {
+        if (mPressedPart)
+            mRepeatDelay = 400;
+        else if (!mHoverPart)
+            SendToBottom();
+        else
+            BringToTop();
+        Invalidate();
+    }
+    return true;
+}
+
+bool cGZWinSpinner::Win161(cIGZWin* previous, cIGZWin* next) {
+    if (next != this) {
+        mPressedPart = 0;
+        Invalidate();
+    }
+    return true;
 }
 
 bool cGZWinSpinner::SetSpinnerType(tSpinnerType type) {
