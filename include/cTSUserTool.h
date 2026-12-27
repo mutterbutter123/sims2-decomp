@@ -236,6 +236,7 @@ public:
 
 class cTSUserToolGroundCursor : public cTSUserToolGroundBased {
 public:
+    void StartCursor();  // guess
     void StopCursor();  // guess
     bool IsCursorLoaded();  // guess
     void RotateCursor(const cQuaternion& rotation);  // guess
