@@ -8,17 +8,65 @@ import json
 import os
 import pathlib
 import re
+import shutil
+import subprocess
+import tempfile
 
 import project
 
 BASE = 0xA0000000
+SOURCE = "https://github.com/sbenson85/TS2Decomp.git"
+TAG, COMMIT = "v1.0-vanilla", "7aab64d639e4893417a5e7ba97408704bab3418b"
+# Only what a lookup reads. The rest, such as its tools and tests, is never downloaded.
+PARTS = ("/LICENSE", "/THIRD-PARTY-NOTICES.md", "/db/functions.jsonl", "/db/names.jsonl", "/db/annotations.jsonl",
+         "/db/status/", "/src/", "!/src/hook/", "!/src/platform/")
 REMINDER = "Facts only: write your own code. Names are guesses unless a public source has them. The game's code decides."
 
 
+def shared():
+    """One copy per user, outside the repository, so that every checkout and agent can use it."""
+    return pathlib.Path.home() / ".ts2-reference"
+
+
+def setup(target, source=SOURCE, tag=TAG, commit=COMMIT):
+    """Fetch the parts above at a fixed revision. Nothing from the download is run."""
+    if (target / "db" / "functions.jsonl").is_file():
+        print(f"Already set up in {target}")
+        return
+    if target.exists():
+        raise SystemExit(f"{target} exists but isn't a complete copy. Move it away and try again.")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # Build it beside the target and rename at the end, so that an interrupted download is never used.
+    temp = pathlib.Path(tempfile.mkdtemp(prefix=target.name + "-", dir=target.parent))
+
+    def git(*args):
+        return subprocess.run(["git", "-c", "core.longpaths=true", "-c", "core.hooksPath=", *args],
+                              cwd=temp, check=True, capture_output=True, encoding="utf8", errors="replace").stdout.strip()
+    try:
+        print(f"Downloading the needed parts of TS2Decomp {tag} to {target}. This can take a minute.", flush=True)
+        git("clone", "--quiet", "--depth", "1", "--branch", tag, "--filter=blob:none", "--no-checkout",
+            "-c", "advice.detachedHead=false", source, "copy")
+        found = git("-C", "copy", "rev-parse", "HEAD")
+        if found != commit:
+            raise SystemExit(f"STOP: {tag} is now {found[:10]}, expected {commit[:10]}. Report this in an issue.")
+        git("-C", "copy", "sparse-checkout", "set", "--no-cone", *PARTS)
+        git("-C", "copy", "checkout", "--quiet")
+        (temp / "copy").rename(target)
+    except FileNotFoundError:
+        raise SystemExit("Install Git first.")
+    except subprocess.CalledProcessError as error:
+        raise SystemExit("The download failed. Check your connection and run it again.\n" + error.stderr)
+    finally:
+        for path in temp.rglob("*"):
+            path.chmod(0o700)  # Git's files are read-only, which stops Windows from deleting them
+        shutil.rmtree(temp, ignore_errors=True)
+    print(f"Ready. Try: python tools/reference.py a0a23e00\n{REMINDER}")
+
+
 def folder():
-    path = os.environ.get("TS2_REFERENCE") or project.local("reference")
-    if not path:
-        raise SystemExit('No local copy set. Add "reference": "PATH" to local.json. How to get it: CONTRIBUTING.md, "Look up facts in TS2Decomp".')
+    path = os.environ.get("TS2_REFERENCE") or project.local("reference") or shared()
+    if path == shared() and not path.exists():
+        raise SystemExit("Not set up yet. Run once: python tools/reference.py --setup")
     path = pathlib.Path(path)
     if not (path / "db" / "functions.jsonl").is_file():
         raise SystemExit(f"{path} has no db/functions.jsonl. Point to the main folder of a TS2Decomp copy.")
@@ -122,7 +170,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("addresses", nargs="*", help="for example a0a23e00")
     parser.add_argument("--class", dest="class_name", help="list a class's functions instead")
+    parser.add_argument("--setup", action="store_true", help="download the needed parts once, about 150 MB on disk")
     args = parser.parse_args()
+    if args.setup:
+        return setup(shared())
     if bool(args.addresses) == bool(args.class_name):
         parser.error("give addresses or --class NAME")
     if not all(re.fullmatch("a[0-9a-f]{7}", a, re.I) for a in args.addresses):
