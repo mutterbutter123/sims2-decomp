@@ -388,6 +388,14 @@ cRZVariant::cRZVariant(float val) {
     mCount = 0;
 }
 
+cRZVariant::cRZVariant(void* val) {
+    mValue = Value();
+    mValue.p = val;
+    mType = 15;
+    mRefCount = 0;
+    mCount = 0;
+}
+
 bool cRZVariant::QueryInterface(uint32 iid, void** out) {
     switch (iid) {
     case 1:

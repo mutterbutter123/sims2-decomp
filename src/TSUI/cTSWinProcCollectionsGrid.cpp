@@ -118,6 +118,7 @@ public:
     virtual bool Init(void* a, void* b);
     virtual bool Shutdown(void* a, void* b);
     virtual bool onCommand(cIGZWin* window, cGZMessage& message);
+    virtual ~cTSWinProcGrid();
     virtual uint32 GetItemCount();  // guess
     virtual void SetPage(uint32 page);                                  // guess
     virtual bool SetThumbnailItem(cThumbnailItem& item, uint32 index);  // guess
@@ -196,6 +197,16 @@ public:
     uint32 mUnknown0c[6];  // guess
 };
 
+struct cGZPersistResourceKey {
+    uint32 mFields[4];  // guess
+    bool operator==(const cGZPersistResourceKey& other) const;
+};
+
+class cITSCollection : public cIGZUnknown {  // guess
+public:
+    virtual cGZPersistResourceKey GetKey();  // guess
+};
+
 class cCollectionRef {  // guess
 public:
     cCollectionRef();
@@ -206,6 +217,7 @@ public:
 class cTSWinProcCollectionsGrid : public cTSWinProcGrid {
 public:
     virtual ~cTSWinProcCollectionsGrid();
+    bool SelectCollection(const cGZPersistResourceKey& key);  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool Shutdown(void* a, void* b);
     virtual uint32 GetItemCount();
@@ -219,7 +231,28 @@ public:
     bool mOwnsCollections;                      // guess
 };
 
-cTSWinProcCollectionsGrid::~cTSWinProcCollectionsGrid() {}
+cTSWinProcCollectionsGrid::~cTSWinProcCollectionsGrid() {
+    if (mCollections) {
+        if (mOwnsCollections) delete mCollections;
+        mCollections = 0;
+    }
+}
+
+bool cTSWinProcCollectionsGrid::SelectCollection(const cGZPersistResourceKey& key) {
+    if (mCollections) {
+        uint32 count = mCollections->size();
+        uint32 i;
+        for (i = 0; i < count; ++i) {
+            cITSCollection* collection = reinterpret_cast<cITSCollection*>(mCollections->at(i).mID);
+            if (collection && collection->GetKey() == key) break;
+        }
+        if (i < count) {
+            Select(i, true, false, true);
+            return true;
+        }
+    }
+    return false;
+}
 
 bool cTSWinProcCollectionsGrid::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

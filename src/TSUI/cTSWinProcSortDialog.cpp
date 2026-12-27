@@ -323,3 +323,8 @@ void cTSWinProcSortDialog::OnMove(eMoveDir dir) {
     mGrid->SelectIndex(index, true, false, true);
     UpdateButtons();
 }
+
+bool cTSWinProcSortDialog::CanMoveLeft() {
+    int index = GetSelIdx();
+    return mGrid && index != -1 && index != 0;
+}

@@ -10,6 +10,7 @@ from datetime import datetime, timezone, timedelta
 import struct
 
 import project
+import queue_policy
 
 REPO = "mutterbutter123/sims2-decomp"
 PREFIX = f"repos/{REPO}/issues"
@@ -17,12 +18,12 @@ TERM = timedelta(days=7)
 LIMIT = 20  # open reservations per account
 
 
-def api(path, data=None, pages=False):
+def api(path, data=None, pages=False, method="POST"):
     cmd = ["gh", "api", "--hostname", "github.com", path]
     if pages:
         cmd.extend(["--paginate", "--slurp"])
     if data is not None:
-        cmd.extend(["--method", "POST", "--input", "-"])
+        cmd.extend(["--method", method, "--input", "-"])
     try:
         result = subprocess.run(cmd, input=json.dumps(data) if data is not None else "",
                                 capture_output=True, encoding="utf8")
@@ -69,7 +70,19 @@ def held(issues, login, now):
                and not labels(i) & {"duplicate", "invalid"} for i in issues)
 
 
-def decisions(issues, available, now, edited):
+def pending(exclude=None):
+    def read(path, pages=False):
+        return api(f"repos/{REPO}/" + path, pages=pages)
+    return queue_policy.pending_matches(read, datetime.now(timezone.utc), exclude)
+
+
+def allocatable(login=None):
+    # Your own open pull request doesn't stop you from reserving its function again.
+    busy = {a for a, entry in pending().items() if entry[2] != login}
+    return {a: size for a, size in remaining().items() if a not in busy}
+
+
+def decisions(issues, available, now, edited, submitted=None):
     # Preserve existing grants even if a lower-numbered request appears late.
     taken, count = set(), Counter()
     for issue in sorted(issues, key=lambda i: ("claim" not in labels(i), i["number"])):
@@ -78,6 +91,10 @@ def decisions(issues, available, now, edited):
             continue
         if not a or a not in available or expired(issue, now) or edited(n):
             yield n, "invalid"
+        elif (submitted and a in submitted and "claim" not in labels(issue)
+              and issue["user"]["login"] != submitted[a][2]
+              and datetime.fromisoformat(issue["created_at"].replace("Z", "+00:00")) > submitted[a][1]):
+            yield n, "duplicate"
         elif a in taken:
             yield n, "duplicate"
         elif "claim" not in labels(issue) and count[issue["user"]["login"]] >= LIMIT:
@@ -92,7 +109,13 @@ def decisions(issues, available, now, edited):
 def reconcile():
     # Only the serialized upstream workflow calls this. Always drain the whole
     # queue because Actions can replace a pending run with a newer one.
-    for n, label in decisions(requests(), remaining(), datetime.now(timezone.utc), changed):
+    issues = requests()
+    submitted = pending() if any("claim" not in labels(i) for i in issues) else {}
+    for n, label in decisions(issues, remaining(), datetime.now(timezone.utc), changed, submitted):
+        if label == "duplicate":
+            addr = address(next(i for i in issues if i["number"] == n))
+            if addr in submitted:
+                print(f"#{n} overlaps verified PR #{submitted[addr][0]}")
         # Everything else treats a request over the limit like any other invalid one.
         api(f"{PREFIX}/{n}/labels", {"labels": ["limit", "invalid"] if label == "limit" else [label]})
         print(f"#{n} -> {label}")
@@ -139,6 +162,25 @@ def reserve(a):
     issue = api(PREFIX, {"title": f"Claim: {a}", "body": "One function. Close this issue to release it."})
     print(issue["html_url"], flush=True)
     return issue["number"]
+
+
+def linked(pulls, number):
+    """Open pull requests that still need this reservation to merge."""
+    return [p["number"] for p in pulls if re.search(rf"(?im)^\s*Closes #{number}\s*$", p.get("body") or "")]
+
+
+def release(numbers, login):
+    pulls = api(f"repos/{REPO}/pulls?state=open&per_page=100", pages=True)
+    for number in numbers:
+        issue = api(f"{PREFIX}/{number}")
+        if "pull_request" in issue or not address(issue) or issue["user"]["login"] != login:
+            raise SystemExit(f"STOP: #{number} is not your reservation.")
+        users = linked(pulls, number)
+        if users:
+            print(f"KEPT #{number}: open PR #{users[0]} needs it to merge. The merge closes it.")
+        elif issue["state"] == "open":
+            api(f"{PREFIX}/{number}", {"state": "closed"}, method="PATCH")
+            print(f"Released #{number}.")
 
 
 def open_batch(selected, login, receipt):
@@ -199,7 +241,11 @@ def main():
     start = commands.add_parser("start", help="open a PUBLIC claim issue and wait for approval")
     start.add_argument("address", nargs="?", help="default: choose a short, named candidate")
     commands.add_parser("status", help="verify a reservation by issue number").add_argument("number", type=int)
+    done = commands.add_parser("release", help="close reservations, except those an open pull request needs")
+    done.add_argument("numbers", type=int, nargs="+")
     args = parser.parse_args()
+    if args.command == "release":
+        return release(args.numbers, api("user")["login"])
     if args.command == "status":
         return confirm(args.number, api("user")["login"])
     if args.command == "start" or (args.command == "batch" and not args.dry_run):
@@ -212,7 +258,7 @@ def main():
             import preflight
             preflight.current_branch(fresh=True)
     issues = requests()
-    free = choices(remaining(), issues)
+    free = choices(allocatable(api("user")["login"] if args.command == "start" and args.address else None), issues)
     if args.command == "batch" or (args.command == "list" and (args.class_name or args.tier)):
         return plan(args, free, issues, api("user")["login"] if args.command == "batch" else None)
     pool = starters(free)
@@ -228,7 +274,7 @@ def main():
     if args.address:
         a = args.address.lower()
         if a not in free:
-            raise SystemExit("Unknown, matched or already requested. Run python tools/claim.py list.")
+            raise SystemExit("Unknown, matched, submitted for review or already requested. Run python tools/claim.py list.")
     elif pool:
         a = random.choice(pool[:30])[1]
     else:

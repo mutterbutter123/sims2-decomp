@@ -94,7 +94,80 @@ public:
     virtual void Clear();  // guess
 };
 
-class cITSSimDescription : public cIGZUnknown {};  // guess
+class cITSSimDescription : public cIGZUnknown {  // guess
+public:
+    virtual void Description03();
+    virtual void Description04();
+    virtual void Description05();
+    virtual void Description06();
+    virtual void Description07();
+    virtual short GetID();
+    virtual void Description09();
+    virtual void Description10();
+    virtual void Description11();
+    virtual void Description12();
+    virtual void Description13();
+    virtual void Description14();
+    virtual void Description15();
+    virtual void Description16();
+    virtual void Description17();
+    virtual void Description18();
+    virtual void Description19();
+    virtual void Description20();
+    virtual void Description21();
+    virtual void Description22();
+    virtual void Description23();
+    virtual void Description24();
+    virtual void Description25();
+    virtual void Description26();
+    virtual void Description27();
+    virtual void Description28();
+    virtual void Description29();
+    virtual void Description30();
+    virtual void Description31();
+    virtual void Description32();
+    virtual void Description33();
+    virtual void Description34();
+    virtual void Description35();
+    virtual void Description36();
+    virtual void Description37();
+    virtual void Description38();
+    virtual void Description39();
+    virtual bool GetName(cIGZString& text);  // guess
+};
+
+class cITSNeighborhood : public cIGZUnknown {  // guess
+public:
+    virtual void Neighborhood03();
+    virtual void Neighborhood04();
+    virtual void Neighborhood05();
+    virtual void Neighborhood06();
+    virtual void Neighborhood07();
+    virtual void Neighborhood08();
+    virtual void Neighborhood09();
+    virtual void Neighborhood10();
+    virtual void Neighborhood11();
+    virtual void Neighborhood12();
+    virtual void Neighborhood13();
+    virtual void Neighborhood14();
+    virtual void Neighborhood15();
+    virtual cITSSimDescription* GetSimDescription(long id, bool load);
+};
+
+class cITSNeighborhoodSystem : public cIGZUnknown {  // guess
+public:
+    virtual void System03();
+    virtual void System04();
+    virtual void System05();
+    virtual void System06();
+    virtual void System07();
+    virtual void System08();
+    virtual void System09();
+    virtual cITSNeighborhood* GetNeighborhood();
+};
+
+cITSNeighborhoodSystem* GetNeighborhoodSystem();
+void ReleaseManageExtra(cIGZUnknown* dialog, int result);  // guess
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
 
@@ -127,14 +200,32 @@ public:
     virtual void Proc24();
     uint32 mRefCount;  // guess
 };
-class cITSObjectDialog : public cIGZUnknown {};  // guess
+class cITSObjectDialog : public cIGZUnknown {
+public:
+    virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void SetDialogData(uint32 data);
+    virtual void Dialog06();
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void CloseDialog();  // guess
+    virtual void Dialog10();
+    virtual cIGZString& GetDialogText();  // guess
+};  // guess
 
 class cITSWinProcHireEmployeesDialog : public cIGZUnknown {};  // guess
 
 void RegisterNotification(cIGZWin* window, uint32 id, void* data);
 
+uint32 GetSimSpecies(cITSSimDescription* description);  // guess
+cIGZString* GetSpeciesName(uint32 species);
+void SetWindowCaption(cIGZWin* window, uint32 id, const cIGZString& text);
+
 class cSkillBars {  // guess
 public:
+    void Init(cIGZWin* dialog, uint32 id, int count);  // guess
+    void SetDescription(cITSSimDescription* description);  // guess
+    void Reset();  // guess
     void Clear();          // guess
     uint32 mUnknown00[11];  // guess
 };
@@ -153,6 +244,17 @@ public:
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
 
+    virtual void SetDialogData(uint32 data);  // guess
+    virtual cIGZString& GetDialogText();  // guess
+    virtual void CloseDialog();  // guess
+    bool GetCandidateName(cIGZString& text);  // guess
+    uint32 GetSpecies();  // guess
+    void UpdatePortrait();          // guess
+    void UpdateSkills();            // guess
+    void UpdateHireButtons();       // guess
+    void UpdateWage();              // guess
+    void UpdateBadges();            // guess
+    void UpdateDetails();           // guess
     bool InitStrings();             // guess
     bool InitCandidatesListBox();   // guess
     bool InitSkillBars();           // guess
@@ -175,7 +277,8 @@ public:
     cRZString mUnhireText;                             // guess
     cRZString mHiredText;                              // guess
     cRZString mCountText;                              // guess
-    uint32 mUnknowne4[2];                              // guess
+    uint32 mResult;                                    // guess
+    uint32 mDialogData;                                // guess
     int mSelection;                                    // guess
     std::vector<long> mCandidates;                     // guess
     cRZAutoRefCount<cITSSimDescription> mDescription;  // guess
@@ -262,4 +365,75 @@ bool cTSWinProcHireEmployeesDialog::onBtnClickedID(cIGZWin* window, const cGZMes
         return OnHire();
     }
     return false;
+}
+
+void cTSWinProcHireEmployeesDialog::SetDialogData(uint32 data) {
+    mResult = 0;
+    mDialogData = data;
+}
+
+bool cTSWinProcHireEmployeesDialog::OnOk() {
+    if (!mDialog) return false;
+    ReleaseManageExtra(mDialog, 0);
+    mResult = 4;
+    return true;
+}
+
+void cTSWinProcHireEmployeesDialog::SelectCandidate(long id) {
+    if (mDescription && mDescription->GetID() == id) return;
+    cITSNeighborhood* neighborhood = GetNeighborhoodSystem()->GetNeighborhood();
+    if (!neighborhood) return;
+    mDescription = neighborhood->GetSimDescription(id, true);
+    if (mDialog) {
+        UpdatePortrait();
+        UpdateSkills();
+        UpdateHireButtons();
+        UpdateWage();
+        UpdateBadges();
+        UpdateDetails();
+        UpdateCandidates();
+    }
+}
+
+void cTSWinProcHireEmployeesDialog::UpdatePortrait() {
+    cRZString name;
+    GetCandidateName(name);
+    SetWindowCaption(mDialog, 0x1000, name);
+}
+
+void cTSWinProcHireEmployeesDialog::UpdateSkills() {
+    cRZString text;
+    text.Sprintf(mHireText.ToChar(), GetSpeciesName(GetSpecies())->ToChar());
+    SetWindowCaption(mDialog, 0x1001, text);
+}
+
+void cTSWinProcHireEmployeesDialog::UpdateDetails() {
+    if (mDescription)
+        mSkillBars.SetDescription(mDescription);
+    else
+        mSkillBars.Reset();
+}
+
+cIGZString& cTSWinProcHireEmployeesDialog::GetDialogText() {
+    static cRZString text;
+    return text;
+}
+
+bool cTSWinProcHireEmployeesDialog::GetCandidateName(cIGZString& text) {
+    return mDescription && mDescription->GetName(text);
+}
+
+uint32 cTSWinProcHireEmployeesDialog::GetSpecies() {
+    return mDescription ? GetSimSpecies(mDescription) : 0;
+}
+
+bool cTSWinProcHireEmployeesDialog::InitCandidatesListBox() {
+    if (!mDialog) return false;
+    mSkillBars.Init(mDialog, 0x50983300, 4);
+    return true;
+}
+
+void cTSWinProcHireEmployeesDialog::CloseDialog() {
+    OnOk();
+    mResult = 5;
 }

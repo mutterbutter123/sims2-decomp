@@ -456,3 +456,17 @@ void cTSWinProcLivePetPanel::Refresh() {
     onSelPersonChanged();
     SelectSubPanel(mPage, true);
 }
+
+uint32 cTSWinProcLivePetPanel::GetTabButtonID(long index) {
+    switch (index) {
+    case 0:
+        return 0x0d8ab291;
+    case 1:
+        return 0x17defbf5;
+    case 2:
+        return 0x57defbf4;
+    case 3:
+        return 0x47defbf2;
+    }
+    return 0;
+}

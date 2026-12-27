@@ -70,6 +70,81 @@ class cITSAudioSoundManager : public cAbstractBehaviorTypeBase {
 public:
     virtual void HandleNotification(uint32 id, uint32 sender, const struct cIEventHeader& header,
                                     void* behaviorType) = 0;  // guess
+    virtual void Audio04();  // guess
+    virtual void Audio05();  // guess
+    virtual void Audio06();  // guess
+    virtual void Audio07();  // guess
+    virtual void Audio08();  // guess
+    virtual void Audio09();  // guess
+    virtual void Audio10();  // guess
+    virtual void Audio11();  // guess
+    virtual void Audio12();  // guess
+    virtual void Audio13();  // guess
+    virtual void Audio14();  // guess
+    virtual void Audio15();  // guess
+    virtual void Audio16();  // guess
+    virtual void Audio17();  // guess
+    virtual void Audio18();  // guess
+    virtual void Audio19();  // guess
+    virtual void Audio20();  // guess
+    virtual void Audio21();  // guess
+    virtual void Audio22();  // guess
+    virtual void Audio23();  // guess
+    virtual void Audio24();  // guess
+    virtual void Audio25();  // guess
+    virtual void Audio26();  // guess
+    virtual void Audio27();  // guess
+    virtual void Audio28();  // guess
+    virtual void Audio29();  // guess
+    virtual void Audio30();  // guess
+    virtual void Audio31();  // guess
+    virtual void Audio32();  // guess
+    virtual void Audio33();  // guess
+    virtual void Audio34();  // guess
+    virtual void Audio35();  // guess
+    virtual void Audio36();  // guess
+    virtual void Audio37();  // guess
+    virtual void Audio38();  // guess
+    virtual void Audio39();  // guess
+    virtual void Audio40();  // guess
+    virtual void Audio41();  // guess
+    virtual void Audio42();  // guess
+    virtual void Audio43();  // guess
+    virtual void Audio44();  // guess
+    virtual void Audio45();  // guess
+    virtual void Audio46();  // guess
+    virtual void Audio47();  // guess
+    virtual void Audio48();  // guess
+    virtual void Audio49();  // guess
+    virtual void Audio50();  // guess
+    virtual void Audio51();  // guess
+    virtual void Audio52();  // guess
+    virtual void Audio53();  // guess
+    virtual void Audio54();  // guess
+    virtual void Audio55();  // guess
+    virtual void Audio56();  // guess
+    virtual void SetSpeakerMode(int mode);  // guess
+    virtual void SetSpeakerModeName(const cIGZString& name);  // guess
+    virtual void Audio59();  // guess
+    virtual void Audio60();  // guess
+    virtual uint32 GetLogCategory(uint32 group);  // guess
+    virtual void Audio62();  // guess
+    virtual void Audio63();  // guess
+    virtual void Audio64();  // guess
+    virtual void Audio65();  // guess
+    virtual void Audio66();  // guess
+    virtual void Audio67();  // guess
+    virtual void Audio68();  // guess
+    virtual void Audio69();  // guess
+    virtual void Audio70();  // guess
+    virtual void Audio71();  // guess
+    virtual void Audio72();  // guess
+    virtual void Audio73();  // guess
+    virtual void Audio74();  // guess
+    virtual float GetGroupVolume(uint32 group);  // guess
+    virtual float GetMixerVolume();  // guess
+    virtual void Audio77();  // guess
+    virtual uint32 GetCurrentSound();  // guess
 };
 
 class cAbstractBehaviorTypeT : public cITSAudioSoundManager {  // guess: stands for the template base
@@ -112,9 +187,18 @@ public:
     virtual uint32 GetServiceID() = 0;
 };
 
+class cIGZSndMixer : public cIGZUnknown {  // guess
+public:
+    virtual void Mixer03(); virtual void Mixer04(); virtual void Mixer05();
+    virtual void Mixer06(); virtual void Mixer07(); virtual void Mixer08();
+    virtual void GetVolume(float& volume);  // guess
+};
+
 class cIGZSndQueue : public cIGZUnknown {  // guess
 public:
-    virtual void Queue03(); virtual void Queue04(); virtual void Queue05(); virtual void Queue06();
+    virtual void Queue03();
+    virtual cIGZSndMixer* GetMixer();  // guess
+    virtual void Queue05(); virtual void Queue06();
     virtual void Queue07(); virtual void Queue08(); virtual void Queue09(); virtual void Queue10();
     virtual void Queue11();
     virtual void QueueEvent(cITSAudioEvent* event);  // guess
@@ -127,7 +211,8 @@ struct cIEventHeader {  // guess
 
 struct cTSVolumeFader {  // guess
     void Update(float elapsed);  // guess
-    uint32 mData[3];
+    float mVolume;  // guess
+    uint32 mData[2];
 };
 
 class cSimulatorEvent {  // guess
@@ -153,6 +238,12 @@ public:
     virtual void DoCompletionFunction(cIGZSnd* sound);
     virtual uint32 GetServiceID();
 
+    virtual void SetSpeakerModeName(const cIGZString& name);  // guess
+    virtual uint32 GetLogCategory(uint32 group);  // guess
+    virtual float GetGroupVolume(uint32 group);  // guess
+    virtual float GetMixerVolume();  // guess
+    virtual uint32 GetCurrentSound();  // guess
+
     void DispatchDelayedEvents();       // guess
     void UpdateAllSounds(long elapsed);  // guess
 
@@ -162,10 +253,15 @@ public:
     cIGZSndQueue* mQueue;            // guess
     uint32 mUnknown9c[6];
     cTSVolumeFader mMasterFader;     // guess
-    uint32 mUnknownc0[13];
+    uint32 mUnknownc0;
+    float mGroupVolumes[9];  // guess
+    bool mGroupEnabled[9];  // guess
     cTSVolumeFader mGroupFaders[9];  // guess
     uint32 mUnknown160[102];
     bool mbEnabled;                  // guess
+    bool mbMuted;                    // guess
+    uint32 mUnknown2fc[15];
+    uint32 mCurrentSound;            // guess
 };
 
 bool cTSAudioSoundManager::QueryInterface(uint32 id, void** out) {
@@ -251,4 +347,52 @@ void cTSAudioSoundManager::DoCompletionFunction(cIGZSnd* sound) {
 
 uint32 cTSAudioSoundManager::GetServiceID() {
     return 0xcba95d2d;
+}
+
+float cTSAudioSoundManager::GetGroupVolume(uint32 group) {
+    if (group < 9 && mGroupEnabled[group])
+        return mGroupVolumes[group] * mGroupFaders[group].mVolume * mMasterFader.mVolume;
+    return 0.0f;
+}
+
+float cTSAudioSoundManager::GetMixerVolume() {
+    float volume;
+    mQueue->GetMixer()->GetVolume(volume);
+    return volume;
+}
+
+uint32 cTSAudioSoundManager::GetCurrentSound() {
+    if (mbMuted) return 0;
+    return mCurrentSound;
+}
+
+extern uint32 gAudioLogCategory;
+extern uint32 gAudioGroup0, gAudioGroup1, gAudioGroup2;  // guess
+extern uint32 gAudioGroup3, gAudioGroup4, gAudioGroup5;  // guess
+extern uint32 gAudioGroup6, gAudioGroup7, gAudioGroup8;  // guess
+
+// Not matching yet
+uint32 cTSAudioSoundManager::GetLogCategory(uint32 group) {
+    switch (group) {
+    case 0: return gAudioGroup0;
+    case 1: return gAudioGroup1;
+    case 2: return gAudioGroup2;
+    case 3: return gAudioGroup3;
+    case 4: return gAudioGroup4;
+    case 5: return gAudioGroup5;
+    case 6: return gAudioGroup6;
+    case 7: return gAudioGroup7;
+    case 8: return gAudioGroup8;
+    default: return gAudioLogCategory;
+    }
+}
+
+void cTSAudioSoundManager::SetSpeakerModeName(const cIGZString& name) {
+    int mode;
+    if (name.IsEqual("mono", false)) mode = 0;
+    else if (name.IsEqual("stereo", false)) mode = 1;
+    else if (name.IsEqual("4.0", false)) mode = 2;
+    else if (name.IsEqual("5.1", false)) mode = 3;
+    else mode = 1;
+    SetSpeakerMode(mode);
 }

@@ -162,7 +162,7 @@ public:
     virtual void Win95();
     virtual void Win96();
     virtual void Win97();
-    virtual void Win98();
+    virtual void Win98(cIGZCursor* cursor, bool update);  // guess
     virtual void Win99();
     virtual void Win100();
     virtual void Win101();
@@ -219,16 +219,16 @@ public:
     virtual void Win152();
     virtual void Win153();
     virtual void Win154();
-    virtual void Win155();
+    virtual bool Win155(long x, long y, long modifiers);  // guess
     virtual void Win156();
-    virtual void Win157();
+    virtual bool Win157(long x, long y, long modifiers);  // guess
     virtual void Win158();
-    virtual void Win159();
+    virtual bool Win159(long x, long y, long modifiers);  // guess
     virtual void Win160();
     virtual void Win161();
     virtual void Win162();
     virtual void Win163();
-    virtual void Win164();
+    virtual bool Win164(uint32 time);  // guess
     virtual bool Win165(long event, long id);  // guess
     virtual void Win166();
     virtual bool SendNotification(cIGZWin* target, cGZMessage& message);  // guess
@@ -330,9 +330,19 @@ public:
 };
 
 struct cHTMLElement {  // guess
-    char mUnknown00[9];
+    virtual void Element00(); virtual void Element01();
+    virtual void Element02(); virtual void Element03();
+    virtual void Element04(); virtual void Element05();
+    virtual void Element06(); virtual void Element07();
+    virtual void MouseDown(struct cHTMLDrawContext* context);  // guess
+    virtual void MouseUp(struct cHTMLDrawContext* context);  // guess
+    long mType;  // guess
+    char mUnknown08;
     bool mbHasPosition;
     cRZRect mRect;
+    char mUnknown1C[12];
+    cIGZString* mLink;  // guess
+    cIGZString* mAlternateLink;  // guess
 };
 
 struct cHTMLDrawContext {  // guess
@@ -542,6 +552,10 @@ public:
     virtual void SetTypefaces(const cIGZString& proportional, const cIGZString& fixed);
     virtual void Win64(long, long, long, long);  // guess
     virtual void Win120(long, long, long);  // guess
+    virtual bool Win155(long x, long y, long modifiers);  // guess
+    virtual bool Win157(long x, long y, long modifiers);  // guess
+    virtual bool Win159(long x, long y, long modifiers);  // guess
+    virtual bool Win164(uint32 time);  // guess
     virtual bool Win165(long event, long id);  // guess
 
     unsigned char InternalSetDocument(const std::string& data, const cRZString& url, bool unknown);
@@ -581,7 +595,8 @@ public:
     cRZRect mHorizontalImageArea;    // guess
     char mUnknown204[4];
     cIGZUnknown* mImageCache;        // guess
-    char mUnknown20C[4];
+    bool mBlink;  // guess
+    char mUnknown20D[3];
     unsigned long mTextSizes[7];     // guess
     cRZURL mBaseURL;                 // guess
     cRZURL mURL;                     // guess
@@ -984,7 +999,6 @@ void cGZWinHTML::Win120(long a, long b, long c) {
     mUnknown13C = Win121(a, b, c);
 }
 
-// Not matching yet
 void cGZWinHTML::Win64(long a, long b, long c, long d) {
     long oldHeight = mArea.mBottom - mArea.mTop;
     long oldRight = mArea.mRight;
@@ -992,9 +1006,8 @@ void cGZWinHTML::Win64(long a, long b, long c, long d) {
     cIGZWin::Win64(a, b, c, d);
     SetHTMLPaintArea();
     long oldWidth = oldRight - oldLeft;
-    long newWidth = mArea.mRight - mArea.mLeft;
-    long newHeight = mArea.mBottom - mArea.mTop;
-    if (oldWidth == newWidth && oldHeight == newHeight) {
+    cRZSize size = {mArea.mRight - mArea.mLeft, mArea.mBottom - mArea.mTop};
+    if (oldWidth == size.mWidth && oldHeight == size.mHeight) {
         if (mUnknown58) mUnknown58->Invalidate();
     } else {
         NotifyLayoutChanged();
@@ -1125,4 +1138,48 @@ void cGZWinHTML::NotifyLayoutChanged() {
         Invalidate();
         Refresh();
     }
+}
+
+bool cGZWinHTML::Win155(long x, long y, long modifiers) {
+    if (this) AddRef();
+    cHTMLElement* element;
+    if (HitTestElement(reinterpret_cast<long>(&element), x, y))
+        element->MouseDown(&mContext);
+    if (this) Release();
+    return true;
+}
+
+bool cGZWinHTML::Win157(long x, long y, long modifiers) {
+    if (this) AddRef();
+    cHTMLElement* element;
+    if (HitTestElement(reinterpret_cast<long>(&element), x, y)) {
+        element->MouseUp(&mContext);
+        if (element->mType == 4) {
+            cIGZString* link = element->mAlternateLink;
+            if (!link) link = element->mLink;
+            if (link) DoLinkJump(*link);
+        }
+    }
+    if (this) Release();
+    return true;
+}
+
+bool cGZWinHTML::Win159(long x, long y, long modifiers) {
+    if (mFlags & 0x20) {
+        cHTMLElement* element;
+        if (HitTestElement(reinterpret_cast<long>(&element), x, y) && element->mType == 4 && (element->mLink || element->mAlternateLink))
+            Win98(mLinkCursor, true);
+        else
+            Win98(mArrowCursor, true);
+    }
+    return true;
+}
+
+bool cGZWinHTML::Win164(uint32 time) {
+    bool blink = (time / 500) & 1;
+    if (mBlink != blink) {
+        mBlink = blink;
+        Invalidate();
+    }
+    return true;
 }

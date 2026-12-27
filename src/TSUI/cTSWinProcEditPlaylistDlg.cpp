@@ -1,5 +1,6 @@
 // cTSWinProcEditCustomPlaylistDialog: the dialog for choosing the tracks of a custom playlist.
 #include <string>
+#include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
@@ -150,6 +151,36 @@ public:
     virtual void List11();
     virtual void List12();
     virtual void SetColumnWidth(int width);  // guess
+    virtual void List14();
+    virtual void List15();
+    virtual void List16();
+    virtual void List17();
+    virtual void List18();
+    virtual uint32 GetCount();  // guess
+    virtual void List20();
+    virtual void List21();
+    virtual void List22();
+    virtual void List23();
+    virtual void List24();
+    virtual void List25();
+    virtual void List26();
+    virtual void List27();
+    virtual void List28();
+    virtual void List29();
+    virtual void List30();
+    virtual void List31();
+    virtual void List32();
+    virtual void List33();
+    virtual void List34();
+    virtual void List35();
+    virtual void List36();
+    virtual void List37();
+    virtual void List38();
+    virtual void List39();
+    virtual void List40();
+    virtual void List41();
+    virtual void List42();
+    virtual int GetCurSel();  // guess
 };
 
 class cITSWinFactory : public cIGZUnknown {  // guess
@@ -328,9 +359,9 @@ public:
     virtual void Music22();
     virtual void Music23();
     virtual void Music24();
-    virtual void Music25();
+    virtual void PlayTrack(uint32 group, uint32 instance, uint32 id, int start, int channel, int flags);  // guess
     virtual void Music26();
-    virtual void Music27();
+    virtual void StopTrack(uint32 id, bool fade);  // guess
     virtual void Music28();
     virtual void Music29();
     virtual void Music30();
@@ -397,6 +428,35 @@ public:
     cITSSettings* mPtr;
 };
 
+class cITSSongLists : public cIGZUnknown {  // guess
+public:
+    virtual void Songs03();
+    virtual void Songs04();
+    virtual void Songs05();
+    virtual void Songs06();
+    virtual void Songs07();
+    virtual void Songs08();
+    virtual void Songs09();
+    virtual void Songs10();
+    virtual void Songs11();
+    virtual void Songs12();
+    virtual void Songs13();
+    virtual void Songs14();
+    virtual void Songs15();
+    virtual void Songs16();
+    virtual void Songs17();
+    virtual void Songs18();
+    virtual void Pause(float fade);  // guess
+    virtual void Resume(float fade);  // guess
+};
+
+class cSongListsRef : public cServiceRef {  // guess
+public:
+    cSongListsRef();
+    ~cSongListsRef();
+    cITSSongLists* mPtr;  // guess
+};
+
 class cMusicPlayerRef : public cServiceRef {  // guess
 public:
     cMusicPlayerRef();
@@ -417,6 +477,8 @@ public:
 bool GetUIResource(uint32 type, uint32 group, void** out, uint32 iid);  // guess
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);  // guess
 
+class cITSPlaylistTrack : public cIGZUnknown {};  // guess
+extern uint32 kMaxPlaylistTracks;  // guess
 extern uint32 kEditPlaylistScriptID;  // guess
 
 // Owning pointer whose out-parameter accessor drops the old reference.
@@ -511,6 +573,7 @@ public:
     void LoadPlaylist();                                                    // guess
     void SetupControls();                                                   // guess
     void SetupButtons();                                                    // guess
+    void RefreshTrackList();  // guess
     void UpdateTracks();                                                    // guess
     void UpdateGenres();                                                    // guess
     void UpdateSelection();                                                 // guess
@@ -528,11 +591,12 @@ public:
     void SelectTrack(uint32 id);                                            // guess
     void SelectGenre(uint32 id);                                            // guess
     void StopPreview(int flag);                                             // guess
-    bool OnTrackCommand(uint32 a, uint32 b, uint32 c);                      // guess
+    void OnTrackCommand(uint32 a, uint32 b, uint32 c);                      // guess
 
     cRZAutoRefCount<cIGZWin> mWindow;          // guess
     cIGZWinButton* mNameButton;                // guess
-    uint32 mUnknown18[2];                      // guess
+    uint32 mUnknown18;  // guess
+    cIGZWinButton* mImportButton;                      // guess
     cRZAutoRefCount<cIGZWinButton> mOkButton;  // guess
     uint32 mUnknown24[2];                      // guess
     cWinPtr<cIGZWinButton> mAddButton;         // guess
@@ -541,7 +605,9 @@ public:
     cWinPtr<cIListBox> mListBox;               // guess
     uint32 mUnknown50[3];                      // guess
     cWinPtr<cIGZWinTextEdit> mNameEdit;        // guess
-    uint32 mUnknown60[21];                     // guess
+    uint32 mUnknown60[17];  // guess
+    std::vector<cRZAutoRefCount<cITSPlaylistTrack> > mTracks;  // guess
+    int mSelectedIndex;                     // guess
     cRZAutoRefCount<cIGZUnknown> mIconB4;      // guess
     cRZAutoRefCount<cIGZUnknown> mIconB8;      // guess
     cRZAutoRefCount<cIGZUnknown> mIconBC;      // guess
@@ -549,7 +615,8 @@ public:
     cRZAutoRefCount<cIGZString> mName;         // guess
     uint32 mUnknownC8[17];                     // guess
     uint32 mSelected;                          // guess
-    uint32 mUnknown110[2];                     // guess
+    unsigned char mPreviewFlag;  // guess
+    uint32 mUnknown114;                     // guess
 };
 
 // Not matching yet
@@ -715,4 +782,46 @@ bool cTSWinProcEditCustomPlaylistDialog::DoMessage(cIGZMessage2* message) {
         return true;
     }
     return false;
+}
+
+void cTSWinProcEditCustomPlaylistDialog::SelectTrack(uint32 id) {
+    if (id == mSelected) {
+        cMusicPlayerRef player;
+        if (player) player->StopTrack(id, true);
+        mSelected = 0;
+    }
+}
+
+void cTSWinProcEditCustomPlaylistDialog::OnTrackCommand(uint32 group, uint32 instance, uint32 id) {
+    if (mSelected) SelectTrack(mSelected);
+    mSelected = id;
+    cMusicPlayerRef player;
+    if (player) player->PlayTrack(group, instance, id, 0, 4, 0);
+}
+
+void cTSWinProcEditCustomPlaylistDialog::StopPreview(int flag) {
+    cSongListsRef lists;
+    if (lists.mPtr) {
+        unsigned char previewing = static_cast<unsigned char>(flag);
+        if (previewing) {
+            if (!mPreviewFlag) lists.mPtr->Pause(0.1f);
+        } else if (mPreviewFlag) {
+            lists.mPtr->Resume(0.0f);
+            SelectTrack(mSelected);
+        }
+        mPreviewFlag = previewing;
+    }
+}
+
+void cTSWinProcEditCustomPlaylistDialog::RemoveTrack() {
+    if (!mListBox) return;
+    mSelectedIndex = mListBox->GetCurSel();
+    if (mSelectedIndex != -1) {
+        auto track = mTracks.begin() + mSelectedIndex;
+        if (track != mTracks.end()) {
+            mTracks.erase(track);
+            RefreshTrackList();
+        }
+    }
+    mImportButton->AsIGZWin()->SetFlag(2, mListBox->GetCount() <= kMaxPlaylistTracks);
 }

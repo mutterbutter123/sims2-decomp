@@ -1,5 +1,9 @@
 // cTSTreeTableEntry: one interaction offered by an object.
 #include "IGZUnknown.h"
+#include <vector>
+
+struct TreeItem { uint32 data[3]; };  // guess
+struct TreeKey { uint32 id; short value; };  // guess
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -22,7 +26,7 @@ public:
     virtual void EntryUnknown10();
     virtual void EntryUnknown11();
     virtual void EntryUnknown12();
-    virtual void EntryUnknown13();
+    virtual void SetFlag(uint32 mask, bool enabled);  // guess
     virtual void EntryUnknown14();
     virtual void EntryUnknown15();
     virtual void EntryUnknown16();
@@ -61,7 +65,7 @@ public:
     virtual void EntryUnknown49();
     virtual void EntryUnknown50();
     virtual void EntryUnknown51();
-    virtual void EntryUnknown52();
+    virtual int GetItemCount(int group);  // guess
     virtual void EntryUnknown53();
     virtual void EntryUnknown54();
     virtual void EntryUnknown55();
@@ -83,7 +87,7 @@ public:
     virtual void EntryUnknown71();
     virtual void EntryUnknown72();
     virtual void EntryUnknown73();
-    virtual void EntryUnknown74();
+    virtual bool MatchesKey(uint32 id, int value, uint32 index);  // guess
     virtual void EntryUnknown75();
     virtual void EntryUnknown76();
     virtual void EntryUnknown77();
@@ -118,12 +122,20 @@ public:
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
     virtual uint32 GetGZCLSID();
+    virtual void SetFlag(uint32 mask, bool enabled);  // guess
+    virtual int GetItemCount(int group);  // guess
+    virtual bool MatchesKey(uint32 id, int value, uint32 index);  // guess
     virtual ~cTSTreeTableEntry();
 
     bool Write(cIGZOStream& stream, bool full);
 
     uint32 mRefCount;   // guess
-    char mData[0x74];   // guess: not read here
+    uint32 mUnknown08[2];
+    std::vector<std::vector<TreeItem>> mGroups;
+    uint32 mUnknown1c[5];
+    uint32 mFlags;
+    uint32 mUnknown34[15];
+    std::vector<TreeKey> mKeys;
 };
 
 bool cTSTreeTableEntry::QueryInterface(uint32 id, void** out) {
@@ -159,4 +171,25 @@ uint32 cTSTreeTableEntry::Release() {
 bool cTSTreeTableEntry::Write(cIGZOStream& stream) {
     cTSTreeTableEntry copy(*this);
     return copy.Write(stream, true);
+}
+
+void cTSTreeTableEntry::SetFlag(uint32 mask, bool enabled) {
+    if (enabled) mFlags |= mask;
+    else mFlags &= ~mask;
+}
+
+int cTSTreeTableEntry::GetItemCount(int group) {
+    if (group >= 5) {
+        switch (group) {
+        case 13:
+        case 14: group = 0; break;
+        }
+    }
+    if (group < 0 || group >= int(mGroups.size())) return 0;
+    return int(mGroups[group].size());
+}
+
+bool cTSTreeTableEntry::MatchesKey(uint32 id, int value, uint32 index) {
+    if (index >= mKeys.size() || mKeys[index].id != id) return false;
+    return mKeys[index].value == value;
 }

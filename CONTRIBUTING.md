@@ -27,7 +27,7 @@ The workflow processes pending issues in issue-number order and preserves existi
 finish or release another one, then open a new request. Close rejected issues. Do not rename, reopen or relabel claims.
 If no label arrives, wait or ask a maintainer to rerun Function claims. Never start on a pending request.
 
-Close the issue to release early. Link a PR with `Closes #NUMBER`. If seven days pass, stop and check
+To release early, run `python tools/claim.py release NUMBER`. Link a PR with `Closes #NUMBER`. If seven days pass, stop and check
 for new work or an open PR before requesting again. An old label alone does not extend a reservation.
 This coordinates contributors who follow the workflow. It cannot lock files in private clones.
 
@@ -186,6 +186,31 @@ must be split or approved by a different human collaborator, member or owner on 
 head commit. After approval, rerun the failed check. A new commit needs fresh approval.
 Large PRs remain manual merges. Protected project files still require maintainer handling.
 
+## Submission checklist
+
+Most held pull requests miss one of these points. Maintainer rounds follow them too.
+
+1. **Branch:** new for this pull request, with current upstream main merged in.
+2. **Every function you wrote** is recorded in `config/units.json` or has `// Not matching yet` on the line directly
+   above it. That includes constructors, destructors, operators, templates and small helpers.
+3. **Same settings:** the compiler settings of existing files stay as they are. A function that needs another profile
+   goes in its own source file, with a comment saying why.
+4. **Real code only:** no helpers, file splits, identical branches, macros or forced inlining to steer the compiler.
+5. **The game's code wins.** Keep its bugs and missing checks if the match depends on them. Add a one-line comment, for
+   example `// The game doesn't check this either.`, so the reviewer knows it's deliberate.
+6. **Explain odd lines** (an unused call, a strange cast) briefly. Mark guessed names `// guess`.
+7. **No game data:** no disassembly or executable bytes. Leave `config/fingerprints.csv` alone and report wrong function
+   boundaries in an issue.
+8. **Reservations stay open** until the merge closes them. Give one up with `python tools/claim.py release NUMBER`.
+9. **Run the check** and fix what it reports: `python tools/preflight.py --submit NUMBER ...`. Read its warnings.
+10. **If your pull request is held,** fix the cause on the same branch before pushing again.
+
+If a reservation was closed too early, reserve the function again with `python tools/claim.py start ADDRESS` and put the
+new number in the pull request's `Closes #NUMBER` line. Reopened reservations don't count.
+
+If the reviewer asks for something the game's code contradicts, say so in a comment on the pull request and wait for a
+maintainer. If someone else reserved a function in it, leave that function out or wait until they release it.
+
 ## How pull requests are merged
 
 A pull request that meets these rules is reviewed and merged automatically, with nobody stepping in. That works the same for people and AI agents.
@@ -221,7 +246,8 @@ policy with simulated usage and has no access to the reviewer's provider account
 The reviewer keeps the next merge for the oldest eligible PR while it updates or runs checks.
 After 15 minutes on the same revision and base, a pending check can yield to other work.
 Held or failed PRs do not block others. GitHub requires a current branch before merge.
-Generated progress runs behind contribution reviews. The reviewer closes superseded, unchanged
+Generated progress runs behind contribution reviews. While code is queued, the reviewer groups
+checked-in snapshots for up to an hour between service turns. Main builds still publish Pages independently. The reviewer closes superseded, unchanged
 progress PRs after verifying their author, ancestry and generated contents. It leaves their branches intact.
 
 You don't have to keep up with `main`: the reviewer updates your branch when it's behind, unless there is a conflict. It also starts the check for first-time contributors when only the files above changed.
