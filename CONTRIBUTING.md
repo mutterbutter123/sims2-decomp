@@ -36,7 +36,7 @@ This coordinates contributors who follow the workflow. It cannot lock files in p
 1. `python -m pip install -r requirements.txt`
 2. `python tools/get_compiler.py`
 3. Create `local.json` (ignored by git): `{"exe": "C:/path/to/your/plain/Sims2EP9.exe"}`
-4. Strongly recommended: set up the [TS2Decomp lookup](#look-up-facts-in-ts2decomp). It can save most of the detective work.
+4. Strongly recommended: `python tools/reference.py --setup`. The [TS2Decomp lookup](#look-up-facts-in-ts2decomp) can save most of the detective work.
 
 If the compiler reports that a path is too long, add `"toolchain": "C:/ts2-toolchain"` to `local.json` and fetch it again.
 
@@ -71,13 +71,16 @@ compile to the same bytes.
 function does takes much of the effort, and it has already done that for most of the game. In a first small trial, four
 related functions that nobody had matched became byte-identical within three rounds of corrections.
 
-Set it up once:
+Set it up once with this command. All your checkouts and agents then share the copy:
 
-1. Get a copy from GitHub (user sbenson85, repository TS2Decomp). The tag `v1.0-vanilla` stays closest to the game.
-   Keep it outside this repository. You only read it, so there is nothing to build or run.
-2. Add its folder to `local.json`: `"reference": "C:/path/to/TS2Decomp"`
+```powershell
+python tools/reference.py --setup
+```
 
-Then look up each function before your first attempt, or a whole class before you plan a batch:
+It downloads only the parts a lookup needs (about 150 MB on disk) to `.ts2-reference` in your user folder, at a fixed
+version. You only read it, so there is nothing to build or run. Delete the folder to remove it.
+
+Look up each function before your first attempt, or a whole class before you plan a batch:
 
 ```powershell
 python tools/reference.py a0a23e00
