@@ -27247,6 +27247,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcUITool_SetCurrentWindow.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetCurrentWindow@cTSWinProcUITool@@QAEXPAVcIGZWin@@@Z": "a0677f2a"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcVacationBenefits.cpp": {
   "category": "game",
   "functions": {
