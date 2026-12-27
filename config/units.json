@@ -2824,6 +2824,7 @@
  "src/GZ/cGZSndDefaultEventHandler.cpp": {
   "category": "game",
   "functions": {
+   "??1cGZSndDefaultEventHandler@@UAE@XZ": "a0b27609",
    "??_GcGZSndDefaultEventHandler@@UAEPAXI@Z": "a0b27642",
    "?QueryInterface@cGZSndDefaultEventHandler@@UAE_NIPAPAX@Z": "a0b278e8",
    "?Release@cGZSndDefaultEventHandler@@UAEIXZ": "a0b27920"
@@ -6363,6 +6364,7 @@
    "?GetLineNumber@cHitSourceFile@@QAEJPAE@Z": "a0b3186b",
    "?GetServicePriority@cHitDebugInfo@@UAEJXZ": "a0b31865",
    "?LoadSymbolFile@cHitDebugInfo@@UAE_NABVcIGZString@@@Z": "a0b31b28",
+   "?OffsetForLine@cHitSourceFile@@AAEJJ@Z": "a0b31bc4",
    "?QueryInterface@cHitDebugInfo@@UAE_NIPAPAX@Z": "a0b31bed",
    "?Release@cHitDebugInfo@@UAEIXZ": "a0b31c4e",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
@@ -21444,6 +21446,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUserToolDeckFoundation_IsRemoving.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsRemoving@cTSUserToolDeckFoundation@@QAE_NXZ": "a0693f31"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinActionQueueIcon.cpp": {
   "category": "game",
   "functions": {
@@ -23557,6 +23567,7 @@
    "?Attach@cTSWinProcGrid@@QAE_NPAVcIGZWin@@I@Z": "a074705f",
    "?HasStyle@cTSWinProcGrid@@QAE_NI_N@Z": "a07467f7",
    "?SelectIndex@cTSWinProcGrid@@QAEXI@Z": "a07c6fbe",
+   "?SyncSelection@cTSWinProcGrid@@QAEXXZ": "a0748759",
    "?clear@?$_Hash@V?$_Umap_traits@I_NV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBI_N@std@@@2@$0A@@std@@@std@@QAEXXZ": "a0225a46",
    "?clear@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAEXXZ": "a022ea82",
    "?clear@?$list@U?$pair@$$CBI_N@std@@V?$allocator@U?$pair@$$CBI_N@std@@@2@@std@@QAEXXZ": "a0225a90",
@@ -23719,6 +23730,7 @@
    "?GetNewNeighborhoodTerrainType@cTSWinProcNeighborhoodImportNameAndDescr@@UAEXAAVcIGZString@@@Z": "a07d1f8e",
    "?Initialize@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a07d2197",
    "?QueryInterface@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NIPAPAX@Z": "a07d2496",
+   "?UpdateDescriptionString@cTSWinProcNeighborhoodImportNameAndDescr@@QAEXXZ": "a07d3156",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onAttach@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d391a",
