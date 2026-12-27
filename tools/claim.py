@@ -18,12 +18,12 @@ TERM = timedelta(days=7)
 LIMIT = 20  # open reservations per account
 
 
-def api(path, data=None, pages=False):
+def api(path, data=None, pages=False, method="POST"):
     cmd = ["gh", "api", "--hostname", "github.com", path]
     if pages:
         cmd.extend(["--paginate", "--slurp"])
     if data is not None:
-        cmd.extend(["--method", "POST", "--input", "-"])
+        cmd.extend(["--method", method, "--input", "-"])
     try:
         result = subprocess.run(cmd, input=json.dumps(data) if data is not None else "",
                                 capture_output=True, encoding="utf8")
@@ -76,8 +76,9 @@ def pending(exclude=None):
     return queue_policy.pending_matches(read, datetime.now(timezone.utc), exclude)
 
 
-def allocatable():
-    busy = pending()
+def allocatable(login=None):
+    # Your own open pull request doesn't stop you from reserving its function again.
+    busy = {a for a, entry in pending().items() if entry[2] != login}
     return {a: size for a, size in remaining().items() if a not in busy}
 
 
@@ -91,6 +92,7 @@ def decisions(issues, available, now, edited, submitted=None):
         if not a or a not in available or expired(issue, now) or edited(n):
             yield n, "invalid"
         elif (submitted and a in submitted and "claim" not in labels(issue)
+              and issue["user"]["login"] != submitted[a][2]
               and datetime.fromisoformat(issue["created_at"].replace("Z", "+00:00")) > submitted[a][1]):
             yield n, "duplicate"
         elif a in taken:
@@ -162,6 +164,25 @@ def reserve(a):
     return issue["number"]
 
 
+def linked(pulls, number):
+    """Open pull requests that still need this reservation to merge."""
+    return [p["number"] for p in pulls if re.search(rf"(?im)^\s*Closes #{number}\s*$", p.get("body") or "")]
+
+
+def release(numbers, login):
+    pulls = api(f"repos/{REPO}/pulls?state=open&per_page=100", pages=True)
+    for number in numbers:
+        issue = api(f"{PREFIX}/{number}")
+        if "pull_request" in issue or not address(issue) or issue["user"]["login"] != login:
+            raise SystemExit(f"STOP: #{number} is not your reservation.")
+        users = linked(pulls, number)
+        if users:
+            print(f"KEPT #{number}: open PR #{users[0]} needs it to merge. The merge closes it.")
+        elif issue["state"] == "open":
+            api(f"{PREFIX}/{number}", {"state": "closed"}, method="PATCH")
+            print(f"Released #{number}.")
+
+
 def open_batch(selected, login, receipt):
     # Journal intent first. A lost POST response may still mean an issue exists.
     # Never replay it automatically or close someone else's claim.
@@ -220,7 +241,11 @@ def main():
     start = commands.add_parser("start", help="open a PUBLIC claim issue and wait for approval")
     start.add_argument("address", nargs="?", help="default: choose a short, named candidate")
     commands.add_parser("status", help="verify a reservation by issue number").add_argument("number", type=int)
+    done = commands.add_parser("release", help="close reservations, except those an open pull request needs")
+    done.add_argument("numbers", type=int, nargs="+")
     args = parser.parse_args()
+    if args.command == "release":
+        return release(args.numbers, api("user")["login"])
     if args.command == "status":
         return confirm(args.number, api("user")["login"])
     if args.command == "start" or (args.command == "batch" and not args.dry_run):
@@ -233,7 +258,7 @@ def main():
             import preflight
             preflight.current_branch(fresh=True)
     issues = requests()
-    free = choices(allocatable(), issues)
+    free = choices(allocatable(api("user")["login"] if args.command == "start" and args.address else None), issues)
     if args.command == "batch" or (args.command == "list" and (args.class_name or args.tier)):
         return plan(args, free, issues, api("user")["login"] if args.command == "batch" else None)
     pool = starters(free)
