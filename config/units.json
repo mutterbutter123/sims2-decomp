@@ -9595,6 +9595,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cFlagSet_const.cpp": {
+  "category": "game",
+  "functions": {
+   "?Test@cFlagSet@@QBE_NI@Z": "a07a9f5a"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cGraphicsCheats.cpp": {
   "category": "game",
   "functions": {
