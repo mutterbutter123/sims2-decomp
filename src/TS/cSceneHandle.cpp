@@ -1,9 +1,9 @@
 // cSceneHandle: a reference-counted handle to a texture in the scene graph's texture manager.
 #include "IGZUnknown.h"
 
-namespace nGZSceneGraph {
 class cSceneTexture;  // guess
 
+namespace nGZSceneGraph {
 class cTextureManager : public cIGZUnknown {  // guess
 public:
     virtual void TextureManager03();  // guess
@@ -38,7 +38,7 @@ public:
     ~cSceneHandle();
     cSceneHandle& operator=(const cSceneHandle& other);
     void Clear();
-    nGZSceneGraph::cSceneTexture* GetTexture();
+    cSceneTexture* GetTexture();
 
     uint32 mHandle;  // guess
 };
@@ -60,4 +60,11 @@ void cSceneHandle::Clear() {
         GetTextureManager()->ReleaseTexture(mHandle);
         mHandle = 0xffffffff;
     }
+}
+
+cSceneTexture* cSceneHandle::GetTexture() {
+    if (mHandle == 0xffffffff) {
+        return 0;
+    }
+    return GetTextureManager()->GetTexture(mHandle);
 }
