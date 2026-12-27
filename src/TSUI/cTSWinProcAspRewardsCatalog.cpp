@@ -1,3 +1,4 @@
+#include <set>
 // cTSWinProcAspirationRewardsCatalog: the catalog of aspiration rewards.
 #include <utility>
 #include <vector>
@@ -93,6 +94,10 @@ public:
     virtual void Win77();
     virtual void Win78();
     virtual void SetID(uint32 id);  // guess
+    virtual void Win80();
+    virtual void Win81();
+    virtual void Win82();
+    virtual void SetFlag(uint32 flag, bool value);  // guess
 };
 
 // Owning pointer whose out-parameter accessor drops the old reference.
@@ -397,10 +402,27 @@ public:
     virtual cITSAspirationInfo* GetInfo();  // guess
 };
 
+class cRewardAccount : public cIGZUnknown {  // guess
+public:
+    virtual void Account03();
+    virtual void Account04();
+    virtual void Account05();
+    virtual void Account06();
+    virtual void Account07();
+    virtual void Account08();
+    virtual void Account09();
+    virtual void Account10();
+    virtual void Account11();
+    virtual void Account12();
+    virtual void Account13();
+    virtual void Account14();
+    virtual int GetFunds(cITSPerson* person);  // guess
+};
+
 class cITSNeighborhoodSystem : public cIGZUnknown {  // guess
 public:
     virtual void NeighborhoodSystem03();
-    virtual void NeighborhoodSystem04();
+    virtual cRewardAccount* GetRewardAccount();  // guess
     virtual void NeighborhoodSystem05();
     virtual void NeighborhoodSystem06();
     virtual void NeighborhoodSystem07();
@@ -572,7 +594,27 @@ public:
     virtual void ProductInfo03();
 };
 
-class cITSProduct : public cIGZUnknown {};  // guess
+class cITSProduct : public cIGZUnknown {  // guess
+public:
+    virtual void Product03();
+    virtual void Product04();
+    virtual void Product05();
+    virtual void Product06();
+    virtual void Product07();
+    virtual void Product08();
+    virtual void Product09();
+    virtual void Product10();
+    virtual void Product11();
+    virtual void Product12();
+    virtual void Product13();
+    virtual void Product14();
+    virtual void Product15();
+    virtual void Product16();
+    virtual void Product17();
+    virtual void Product18();
+    virtual void Product19();
+    virtual uint32 GetPrice();  // guess
+};  // guess
 
 template <class T>
 class tProductPtr {  // guess
@@ -646,10 +688,17 @@ class cRewardListener {  // guess
 public:
     virtual void Register(int a, void* b);    // guess
     virtual void Unregister(int a, void* b);  // guess
-    uint32 mUnknown04[2];                     // guess
+    std::set<std::pair<short, short>> mEntries;  // guess
 };
 
-class cITSWinProcRewardsCatalog : public cIGZUnknown {};  // guess
+class cITSWinProcRewardsCatalog : public cIGZUnknown {  // guess
+public:
+    virtual void Rewards03();
+    virtual void Rewards04();
+    virtual void ShowCatalog(bool visible);
+    virtual void Rewards06();
+    virtual bool HasAvailableReward();
+};  // guess
 
 class cTSWinProcAspirationRewardsCatalog : public cTSWinProcGrid, public cITSWinProcRewardsCatalog {
 public:
@@ -665,6 +714,8 @@ public:
     virtual void SetThumbnailID(cThumbnailItem& item, uint32 id);
     virtual void Refresh();
 
+    virtual void ShowCatalog(bool visible);  // guess
+    virtual bool HasAvailableReward();  // guess
     void OnThumbnailClicked(uint32 index, uint32 data);  // guess
     bool IsRewardAvailable(cITSProduct* product);       // guess
     int GetAvailableFunds();                            // guess
@@ -813,5 +864,37 @@ void cTSWinProcAspirationRewardsCatalog::Refresh() {
                 SetWindowVisible(mOwner, 0xe0000001, false);
             }
         }
+    }
+}
+
+int cTSWinProcAspirationRewardsCatalog::GetAvailableFunds() {
+    if (!GetNeighborhoodSystem() || !GetNeighborhoodSystem()->GetRewardAccount() ||
+        !GetNeighborhoodSystem()->GetFamilyInfo() ||
+        !GetNeighborhoodSystem()->GetFamilyInfo()->GetSelectedPerson()) return 0;
+    cITSFamilyInfo* family = GetNeighborhoodSystem()->GetFamilyInfo();
+    return GetNeighborhoodSystem()->GetRewardAccount()->GetFunds(family->GetSelectedPerson());
+}
+
+bool cTSWinProcAspirationRewardsCatalog::IsRewardAvailable(cITSProduct* product) {
+    if (product) {
+        uint32 price = product->GetPrice();
+        return uint32(GetAvailableFunds()) >= price;
+    }
+    return false;
+}
+
+bool cTSWinProcAspirationRewardsCatalog::HasAvailableReward() {
+    LoadRewardProducts();
+    for (uint32 i = 0; i < mProducts.size(); ++i)
+        if (IsRewardAvailable(mProducts[i])) return true;
+    return false;
+}
+
+void cTSWinProcAspirationRewardsCatalog::ShowCatalog(bool visible) {
+    if (mOwner) mOwner->SetFlag(1, visible);
+    if (!visible) {
+        if (mSound) mSound->GetHandle()->Play();
+    } else {
+        Refresh();
     }
 }

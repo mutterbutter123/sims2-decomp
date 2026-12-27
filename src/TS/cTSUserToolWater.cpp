@@ -117,6 +117,8 @@ public:
 };
 cITSLot* GetCurrentLot();
 class cITSSimObject : public cIGZUnknown {  // guess
+public:
+    virtual uint32 GetTick();  // guess
 };
 class cITSApplication {  // guess
 public:
@@ -173,6 +175,10 @@ class cTSUserToolUndoableWater : public cIGZUnknown {  // guess
 public:
     virtual void Undoable03();
     virtual void Shutdown();  // guess
+    virtual void Undoable05(); virtual void Undoable06(); virtual void Undoable07();
+    virtual void Undoable08(); virtual void Undoable09(); virtual void Undoable10();
+    virtual void Undoable11(); virtual void Undoable12();
+    virtual int GetCost();  // guess
     bool HasChanges();        // guess
     bool ChangeTerrainHeight(long x, long y, float height, bool* changed, void* errors);  // guess
 };
@@ -227,6 +233,7 @@ public:
     void SetCursorImage(uint32 image);
     void MoveCursor(const cVector3& position);
     bool IsPaused();  // guess
+    void SetToolState(int value);  // guess
     void HideCursorA();  // guess
     void HideCursorB();  // guess
     cIClassFactory* GetService();  // guess
@@ -272,10 +279,27 @@ class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
 public:
     uint32 mUnknown50[3];
 };
+struct cTSLocation { float x, y, z; };  // guess
+class cTSSound {  // guess
+public:
+    virtual void Sound00(); virtual void Sound01(); virtual void Sound02();
+    virtual void Sound03(); virtual void Sound04(); virtual void Sound05();
+    virtual void Sound06(); virtual void Sound07(); virtual void Sound08();
+    virtual void Sound09(); virtual void Sound10();
+    virtual void Play(int type, uint32 id, int a, int b, int c);  // guess
+};
+cTSSound* GetSound();
+
 class cTSUserToolGroundCursor : public cTSUserToolGroundBased {
 public:
     virtual bool Shutdown();
     virtual bool DoMessage(cIGZMessage2* message);
+
+    virtual void OnTimer(const cTSLocation& location);  // guess
+    virtual void OnClick(const cTSLocation& location);  // guess
+    virtual void OnRelease(const cTSLocation& location);  // guess
+    virtual void OnDrag(const cTSLocation& location);  // guess
+    void SetCursorSize(float size);  // guess
 
     uint32 mUnknown5C[3];
 };
@@ -299,6 +323,15 @@ public:
     cRZAutoRefCount<cIGZUnknown> mPtr;
 };
 
+struct cWaterBrushProfile {  // guess
+    float (*mpProfile)(float);                        // guess
+    cBrushProfileData mProfileData;                   // guess
+    bool mbProfileFlag;                               // guess
+    float mProfileEpsilon;                            // guess
+    float mRadius;  // guess
+    int mProfileParameter;                            // guess
+};
+
 class cTSUserToolTerrainBrush {
 public:
     virtual ~cTSUserToolTerrainBrush();
@@ -314,12 +347,7 @@ public:
     void Done();
 
     uint32 mUnknown04[7];
-    float (*mpProfile)(float);                        // guess
-    cBrushProfileData mProfileData;                   // guess
-    bool mbProfileFlag;                               // guess
-    float mProfileEpsilon;                            // guess
-    int mUnknown30;
-    int mProfileParameter;                            // guess
+    cWaterBrushProfile mBrushProfile;  // guess
     uint32 mUnknown38[11];
 };
 
@@ -343,6 +371,11 @@ public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
 
+    virtual void OnRelease(const cTSLocation& location);  // guess
+    virtual void OnDrag(const cTSLocation& location);  // guess
+    void ApplyAt(const cTSLocation& location);  // guess
+    void PlaceCursor(const cTSLocation& location);  // guess
+    void UpdateTerrainDisplay();  // guess
     void SetWidthChoice(int choice);        // guess
     bool CanChangeTile(long x, long y);     // guess
     float LimitHeight(float height);        // guess
@@ -351,16 +384,16 @@ public:
 
     bool mbInited;                                   // guess
     bool mbRaising;                                  // guess
-    long mUnknown6C;                                 // guess
+    uint32 mNextTick;                                 // guess
     long mWidth;                                     // guess
     long mHeight;                                    // guess
     long mOriginX;                                   // guess
     long mOriginY;                                   // guess
     float mSeaLevel;                                 // guess
-    int mWidthChoice;                                // guess
+    uint32 mWidthChoice;                                // guess
     bool mbBrushing;                                 // guess
     bool mbDragging;                                 // guess
-    uint32 mUnknownF0[3];
+    cTSLocation mLastLocation;  // guess
     cRZAutoRefCount<cITSLot> mLot;                   // guess
     cRZAutoRefCount<cITSTerrain> mTerrain;           // guess
     cRZAutoRefCount<cITSSimObject> mTerrainView;     // guess
@@ -389,11 +422,11 @@ bool cTSUserToolWater::ApplyBrush(long x, long y, const tBrushContext& context) 
 void cTSUserToolWater::SetBrushWidthChoice(uint32 choice) {
     cTSUserToolTerrainBrush::SetBrushWidthChoice(choice);
     SetWidthChoice(mWidthChoice);
-    mpProfile = WaterBrushProfile;
-    mProfileData = spWaterBrushProfileData;
-    mProfileParameter = 0;
-    mbProfileFlag = false;
-    mProfileEpsilon = 0.00001f;
+    mBrushProfile.mpProfile = WaterBrushProfile;
+    mBrushProfile.mProfileData = spWaterBrushProfileData;
+    mBrushProfile.mProfileParameter = 0;
+    mBrushProfile.mbProfileFlag = false;
+    mBrushProfile.mProfileEpsilon = 0.00001f;
 }
 
 bool cTSUserToolWater::DoMessage(cIGZMessage2* message) {
@@ -450,4 +483,47 @@ bool cTSUserToolWater::Shutdown() {
         mbInited = false;
     }
     return true;
+}
+
+bool cTSUserToolWater::CanChangeTile(long x, long y) {
+    // The fields named in the provisional Init act as inclusive bounds here.
+    return x >= mWidth && y >= mHeight && x <= mOriginX && y <= mOriginY;
+}
+
+float cTSUserToolWater::LimitHeight(float height) {
+    float level = height / mSeaLevel;
+    union { float f; int i; } bits;
+    bits.f = (level - 0.5f) + 12582912.0f;
+    int result = bits.i - 0x4b400000;
+    if ((float)(result + 1) == level) ++result;
+    return result * mSeaLevel;
+}
+
+extern const float kWaterCursorSizes[3];  // guess
+
+void cTSUserToolWater::SetWidthChoice(int choice) {
+    mWidthChoice = choice;
+    if (mWidthChoice >= 3) mWidthChoice = 2;
+    cWaterBrushProfile* profile = &mBrushProfile;
+    if (profile) profile->mRadius = mWidthChoice * 4.5f + 1.0f;
+    SetCursorSize(kWaterCursorSizes[mWidthChoice]);
+}
+
+void cTSUserToolWater::OnRelease(const cTSLocation& location) {
+    HideCursorA();
+    if (mUndoable) {
+        if (mUndoable->HasChanges()) RemoveUndoItem(mUndoable);
+        else mUndoable->Shutdown();
+    }
+    mUndoable = 0;
+    mbRaising = false;
+    UpdateTerrainDisplay();
+    if (GetSound()) GetSound()->Play(2, 1, 0, 0, 0);
+}
+
+void cTSUserToolWater::OnDrag(const cTSLocation& location) {
+    mLastLocation = location;
+    if (mResourceManager->GetTick() >= mNextTick) ApplyAt(location);
+    if (mUndoable) SetToolState(mUndoable->GetCost());
+    PlaceCursor(location);
 }

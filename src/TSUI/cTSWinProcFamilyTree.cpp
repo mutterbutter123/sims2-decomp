@@ -13,6 +13,16 @@ struct cGZMessage {  // guess
 
 class cIGZWin;
 
+struct cFamilyTreeEvent {  // guess
+    uint32 mUnknown00[6];
+    cIGZWin* mWindow;  // guess
+};
+
+struct cFamilyTreeMessage {  // guess
+    uint32 mType;
+    cFamilyTreeEvent* mEvent;  // guess
+};
+
 struct cRZRect {  // guess
     int mLeft;    // guess
     int mTop;     // guess
@@ -289,7 +299,7 @@ public:
 
     static void OnMessageA();  // guess
     static void OnMessageB();  // guess
-    static void OnMessageC();  // guess
+    static bool OnMessageC(uint32 id, cFamilyTreeMessage* message, cTSWinProcFamilyTree* tree);  // guess
     static void OnMessageD();  // guess
     static void OnMessageE();  // guess
     static void OnMessageF();  // guess
@@ -406,4 +416,21 @@ void cTSWinProcFamilyTree::Reset() {
 void cTSWinProcFamilyTree::SetDragFlag(bool drag, cIGZWin* window) {
     mDragFlag = drag;
     if (window) window->SetFlag(2, !drag);
+}
+
+bool cTSWinProcFamilyTree::OnMessageC(uint32 id, cFamilyTreeMessage* message, cTSWinProcFamilyTree* tree) {
+    if (tree) tree->SetDragFlag(false, message->mEvent->mWindow);
+    return true;
+}
+
+void cTSWinProcFamilyTree::AddButtonHandler(uint32 id, cButtonHandler handler) {
+    mButtonHandlers[id] = handler;
+}
+
+bool cTSWinProcFamilyTree::SelectSim(long sim) {
+    if (mSims.find(sim) != mSims.end()) {
+        mCurrentSim = sim;
+        return true;
+    }
+    return false;
 }

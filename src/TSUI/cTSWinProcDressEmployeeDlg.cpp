@@ -77,7 +77,7 @@ public:
     virtual void ZWin42();
     virtual void ZWin43();
     virtual void ZWin44();
-    virtual void ZWin45();
+    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
     virtual void ZWin46();
     virtual void ZWin47();
     virtual void ZWin48();
@@ -116,7 +116,31 @@ public:
     virtual void ZWin81();
     virtual void ZWin82();
     virtual void SetFlag(uint32 flag, int value);  // guess
+    virtual void ZWin84();
+    virtual void ZWin85();
+    virtual void ZWin86();
+    virtual void ZWin87();
+    virtual void ZWin88();
+    virtual void ZWin89();
+    virtual void ZWin90();
+    virtual void ZWin91();
+    virtual void ZWin92();
+    virtual void ZWin93();
+    virtual void ZWin94();
+    virtual void ZWin95();
+    virtual void ZWin96();
+    virtual void ZWin97();
+    virtual void ZWin98();
+    virtual void SetOwner(cIGZWin* owner);  // guess
 };
+
+class cITSResourceFactory : public cIGZUnknown {  // guess
+public:
+    virtual bool Create(uint32 type, uint32 iid, void** out);  // guess
+};
+
+cITSResourceFactory* GetResourceFactory();
+class cITSSimDescription;
 
 class cUIParams {  // guess
 public:
@@ -146,6 +170,7 @@ public:
     virtual void Page11();
     virtual void Page12();
     virtual bool GetSelection(cGZPersistResourceKey& key);  // guess
+    virtual void SetSelection(const cGZPersistResourceKey& key);  // guess
 };
 
 class cCASTabs {  // guess
@@ -160,6 +185,8 @@ public:
 
 class cCASComponents {  // guess
 public:
+    bool Init(cIGZWin* dialog);  // guess
+    void Activate(cITSSimDescription* sim, uint32 flags, int a, int b);  // guess
     void Update();         // guess
     void Clear();          // guess
     uint32 mUnknown00[3];  // guess
@@ -170,12 +197,22 @@ public:
     virtual void itor03();
     virtual void itor04();
     virtual void itor05();
-    virtual void itor06();
+    virtual void SetMode(int mode);  // guess
     virtual void itor07();
     virtual void itor08();
     virtual uint32 GetPreviewKey();  // guess
     virtual void itor10();
     virtual void ResetPreview();  // guess
+    virtual void itor12();
+    virtual void itor13();
+    virtual void itor14();
+    virtual void itor15();
+    virtual void itor16();
+    virtual void itor17();
+    virtual void itor18();
+    virtual void itor19();
+    virtual void itor20();
+    virtual void SetSim(cITSSimDescription* sim);  // guess
 };
 
 class cITSPerson : public cIGZUnknown {  // guess
@@ -192,7 +229,10 @@ public:
 };
 
 class cITSSimDescription : public cIGZUnknown {};  // guess
-class cTSUIGroupInfo : public cIGZUnknown {};      // guess
+class cTSUIGroupInfo : public cIGZUnknown {
+public:
+    virtual cIGZWin* GetWindow();  // guess
+};      // guess
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
 
@@ -267,7 +307,7 @@ public:
     virtual void Dialog03();
     virtual void Dialog04();
     virtual void Dialog05();
-    virtual void Dialog06();
+    virtual void SetObject(cITSObject* object, uint32 flags);  // guess
     virtual void Dialog07();
     virtual void Dialog08();
     virtual void Dialog09();
@@ -286,11 +326,12 @@ public:
     virtual bool OnOk();      // guess
     virtual bool OnCancel();  // guess
     virtual bool Show();      // guess
+    virtual void SetObject(cITSObject* object, uint32 flags);  // guess
 
     uint32 mUnknown10;  // guess
     uint32 mStatus;     // guess
     uint32 mUnknown18;  // guess
-    uint32 mUnknown1c;  // guess
+    cITSObject* mObject;  // guess
 };
 
 class cITSWinProcDressEmployeeDialog : public cIGZUnknown {  // guess
@@ -319,20 +360,26 @@ public:
     virtual bool OnOk();                           // guess
     virtual cITSObjectDialog* AsITSObjectDialog();  // guess
 
-    void InitCASComponents();                            // guess
-    void AttachCategoryTabs();                           // guess
-    void AttachCASComponents();                          // guess
+    virtual void SetObject(cITSObject* object, uint32 flags);  // guess
+    void LoadEmployee();  // guess
+    void LoadOutfits();  // guess
+    bool OnPrevious();  // guess
+    bool OnNext();  // guess
+    bool OnReset();  // guess
+    bool InitCASComponents();                            // guess
+    bool AttachCategoryTabs();                           // guess
+    bool AttachCASComponents();                          // guess
     void AttachSimEditor();                              // guess
     void AttachSimViewWin();                             // guess
     void UpdateControls();                               // guess
     void UpdatePreview(uint32 key);                      // guess
-    void SaveSimBin();                                   // guess
+    bool SaveSimBin();                                   // guess
     void ActivateCASComponent(eComponentIndex index);    // guess
     bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
 
-    cRZAutoRefCount<cCASSimEditor> mSimEditor;      // guess
+    cWinPtr<cCASSimEditor> mSimEditor;      // guess
     cCASTabs mTabs;                                 // guess
-    cRZAutoRefCount<cTSUIGroupInfo> mGroup34;       // guess
+    cWinPtr<cTSUIGroupInfo> mGroup34;               // guess
     cCASComponents mComponents;                     // guess
     cWinPtr<cITSPerson> mPerson;                    // guess
     cRZAutoRefCount<cITSSimDescription> mDescription;  // guess
@@ -341,9 +388,9 @@ public:
     cRZAutoRefCount<cTSUIGroupInfo> mGroup58;       // guess
     uint32 mUnknown5c;                              // guess
     cUIParams mParams;                              // guess
-    uint32 mUnknown84[3];                           // guess
-    uint32 mOutfit;                                 // guess
-    uint32 mUnknown94[2];                           // guess
+    uint32 mUnknown84;  // guess
+    cGZPersistResourceKey mOutfitKey;               // guess
+    uint32 mUnknown98;  // guess
 };
 
 cTSWinProcDressEmployeeDialog::~cTSWinProcDressEmployeeDialog() {}
@@ -435,7 +482,7 @@ bool cTSWinProcDressEmployeeDialog::OnOk() {
         if (mTabs.GetPage(0)->GetSelection(key)) outfit = key.mInstance;
     } else {
         SaveSimBin();
-        outfit = mOutfit;
+        outfit = mOutfitKey.mInstance;
     }
     if (outfit) mPerson->SetData(0x69, outfit, 1);
     return cTSWinProcBaseObjectDialog::OnOk();
@@ -443,4 +490,64 @@ bool cTSWinProcDressEmployeeDialog::OnOk() {
 
 cITSObjectDialog* cTSWinProcDressEmployeeDialog::AsITSObjectDialog() {
     return this;
+}
+
+bool cTSWinProcDressEmployeeDialog::AttachCASComponents() {
+    if (!mSimEditor) {
+        GetResourceFactory()->Create(0xaceca13c, 0x4bb92320, mSimEditor.AsPPVoid());
+        mSimEditor->SetSim(mDescription);
+        mSimEditor->SetMode(0x26);
+    }
+    return true;
+}
+
+bool cTSWinProcDressEmployeeDialog::InitCASComponents() {
+    if (mPerson && mDialog && mComponents.Init(mDialog)) {
+        mComponents.Activate(mDescription, 0x400, 0, 0);
+        return true;
+    }
+    return false;
+}
+
+bool cTSWinProcDressEmployeeDialog::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
+    if (!window) return false;
+    switch (message.mData2) {
+    case 0xa000: return OnOk();
+    case 0xa001: return OnCancel();
+    case 0xa002: return OnPrevious();
+    case 0xa003: return OnNext();
+    case 0xa004: return OnReset();
+    case 0x200000a:
+        ActivateCASComponent(kComponent1);
+        return true;
+    }
+    return false;
+}
+
+bool cTSWinProcDressEmployeeDialog::AttachCategoryTabs() {
+    if (!mDialog->GetChildAs(0x200000a, 0x8810, mGroup34.AsPPVoid())) return false;
+    mGroup34->GetWindow()->SetOwner(mDialog);
+    return true;
+}
+
+bool cTSWinProcDressEmployeeDialog::OnPrevious() {
+    if (SaveSimBin()) mTabs.GetPage(0)->SetSelection(mOutfitKey);
+    UpdateControls();
+    return true;
+}
+
+uint32 GetOutfitGroup();  // guess
+
+void cTSWinProcDressEmployeeDialog::SetObject(cITSObject* object, uint32 flags) {
+    cTSWinProcBaseObjectDialog::SetObject(object, flags);
+    cITSObject* current = mObject;
+    if (current) {
+        mOutfitKey.mType = 0xac598eac;
+        mOutfitKey.mGroup = GetOutfitGroup();
+        mOutfitKey.mInstance = 0;
+        mOutfitKey.mInstanceHigh = 0xb0858c5f;
+        current->QueryInterface(0x5a69d3d5, mPerson.AsPPVoid());
+        LoadEmployee();
+        LoadOutfits();
+    }
 }
