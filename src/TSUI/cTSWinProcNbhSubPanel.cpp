@@ -108,11 +108,20 @@ public:
 
 class cTSWinProcNeighborhoodSubPanel : public cRZWinProc4, public cITSWinProcNeighborhoodSubPanel {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
     virtual void SetVisible(bool visible);
     virtual bool IsVisible();
 
     cRZAutoRefCount<cIGZWin> mWindow;  // guess
 };
+
+bool cTSWinProcNeighborhoodSubPanel::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x8c0450d8) return cRZWinProc4::QueryInterface(id, out);
+    *out = static_cast<cITSWinProcNeighborhoodSubPanel*>(this);
+    static_cast<cRZWinProc4*>(this)->AddRef();
+    return true;
+}
 
 void cTSWinProcNeighborhoodSubPanel::SetVisible(bool visible) {
     if (mWindow) mWindow->SetFlag(1, visible);
