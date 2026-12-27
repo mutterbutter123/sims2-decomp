@@ -26360,7 +26360,6 @@
    "?AddRef@cTSWinProcSimEditorDialog@@UAEIXZ": "a07c71a5",
    "?Attach@cCASTabs@@QAEXPAVcITSUISimEditor@@@Z": "a07c3ed4",
    "?DoWinProcMessage@cTSWinProcSimEditorDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07c72b1",
-   "?GetButtonID@cCASTabs@@QAEIH@Z": "a07c3ea2",
    "?GetNeighborID@cTSWinProcSimEditorDialog@@UAEJXZ": "a07c735a",
    "?GetOutfitPage@cTSWinProcSimEditorDialog@@QAEIXZ": "a07c732c",
    "?GetSelectedPage@cCASTabs@@QAEPAVcTSCASPage@@XZ": "a07c3dee",
