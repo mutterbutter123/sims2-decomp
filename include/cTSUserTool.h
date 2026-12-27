@@ -236,6 +236,7 @@ public:
 
 class cTSUserToolGroundCursor : public cTSUserToolGroundBased {
 public:
+    virtual bool Shutdown();
     void StartCursor();  // guess
     void StopCursor();  // guess
     bool IsCursorLoaded();  // guess

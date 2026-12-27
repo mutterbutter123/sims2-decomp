@@ -166,6 +166,11 @@ public:
     void UpdateUnknown7();  // guess
     void UpdateUnknown8();  // guess
 
+    void ReadPainting();      // guess
+    bool ValidatePainting();  // guess
+    bool PreparePainting();   // guess
+    void CommitPainting();    // guess
+
     uint32 mUnknown24[39];          // guess
     cWinPtr<cIGZUnknown> mPreview;  // guess
 };
@@ -220,4 +225,9 @@ uint32 cTSWinProcCustomPaintingDialog::GetUIScriptID() {
 bool cTSWinProcCustomPaintingDialog::OnOk() {
     ApplyPainting();
     return cTSWinProcBaseObjectDialog::OnOk();
+}
+
+void cTSWinProcCustomPaintingDialog::ApplyPainting() {
+    ReadPainting();
+    if (ValidatePainting() && PreparePainting()) CommitPainting();
 }
