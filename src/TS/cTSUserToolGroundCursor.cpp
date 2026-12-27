@@ -41,3 +41,12 @@ void cTSUserToolGroundCursor::SetCursorScale(float scale) {  // guess
         mCursor->SetTransform(transform);
     }
 }
+
+bool cTSUserToolGroundCursor::Shutdown() {
+    if (mCursor) {
+        if (mCursor->IsRunning())
+            mCursor->Stop(0);
+        mCursor = 0;
+    }
+    return cTSUserToolBase::Shutdown();
+}
