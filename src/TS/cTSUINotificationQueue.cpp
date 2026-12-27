@@ -292,3 +292,12 @@ void cTSUINotificationQueue::SetVisible(bool visible) {
 }
 
 cTSUINotificationQueue::~cTSUINotificationQueue() throw() {}
+
+short cTSUINotificationQueue::GetNewId() {
+    auto it = mNotifications.find(mNextId);
+    while (it != mNotifications.end()) {
+        ++mNextId;
+        it = mNotifications.find(mNextId);
+    }
+    return mNextId;
+}
