@@ -25395,13 +25395,19 @@
  "src/TSUI/cTSWinProcPanelMotives.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Destroy_range@V?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@std@@@std@@YAXPAV?$cRZAutoRefCount@VcIGZWin@@@@QAV1@AAV?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@0@@Z": "a02226cc",
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@PAVcIGZWin@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@PAVcIGZWin@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@PAVcIGZWin@@PAX@std@@@1@@Z": "a01c024b",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@PAVcIGZWin@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@PAVcIGZWin@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@PAVcIGZWin@@PAX@std@@@1@PAU?$_Tree_node@PAVcIGZWin@@PAX@1@@Z": "a01c026b",
+   "??1cTSWinProcPanelMotives@@UAE@XZ": "a062284a",
    "??_G?$cRZAutoRefCount@VcIGZWin@@@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcPanelMotives@@UAEPAXI@Z": "a062289c",
    "?DoWinProcMessage@cTSWinProcPanelMotives@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0622b6e",
    "?QueryInterface@cTSWinProcPanelMotives@@UAE_NIPAPAX@Z": "a0622dfd",
    "?RefreshPanel@cTSWinProcPanelMotives@@UAEXXZ": "a062308e",
    "?Shutdown@cTSWinProcPanelMotives@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0623f0b",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@V?$cRZAutoRefCount@VcIGZWin@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@std@@@std@@AAEXXZ": "a022586c",
    "?clear@?$vector@V?$cRZAutoRefCount@VcIGZWin@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@std@@@std@@QAEXXZ": "a0225aac"
   },
   "locals": {
