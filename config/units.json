@@ -8150,6 +8150,7 @@
    "?GetName@cRZPath@@QBE?AVcRZString@@XZ": "a01c87c7",
    "?IsDirectory@cRZPath@@QAE_NXZ": "a01c88cd",
    "?IsFile@cRZPath@@QAE_NXZ": "a01c8936",
+   "?SetPath@cRZPath@@AAE_NABVcRZString@@@Z": "a01c8bb8",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",

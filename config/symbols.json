@@ -6688,6 +6688,7 @@
  "?LookupRegisterID@@YAII@Z": "a0b2d9a8",
  "?LookupSimHandle@@YAPAVcIGZWin@@H@Z": "a0549fb0",
  "?LookupSimHandle@@YAPAVcITSPerson@@H@Z": "a0549fb0",
+ "?MakeAbsolutePath@@YAXAAVcIGZString@@ABV1@1@Z": "a01c33df",
  "?MakeAbsolutePath@@YAXABVcIGZString@@AAV1@0@Z": "a01c33df",
  "?MakeAppearanceKey@@YA?AUcSimAppearanceKey@@III@Z": "a0b5e590",
  "?MakeCASKey@cTSUIThumbnailService@@QAE?AUsResourceKey@@ABU2@@Z": "a0726372",

@@ -3,6 +3,8 @@
 void SplitPath(const cRZString& path, cRZString* drive, cRZString* directory,
                cRZString* name, cRZString* extension);
 bool IsValidPath(const cRZString& path);  // guess
+void MakeAbsolutePath(cIGZString& result, const cIGZString& path,
+                      const cIGZString& base);  // guess
 
 class cRZPath {
 public:
@@ -35,6 +37,13 @@ cRZPath::cRZPath(const cRZString& path) {
 }
 
 cRZPath::~cRZPath() {}
+
+// The game passes a null reference as the base path; MakeAbsolutePath checks it for null.
+bool cRZPath::SetPath(const cRZString& path) {
+    MakeAbsolutePath(mPathBuffer, path, *(const cIGZString*)0);
+    SplitPath(mPathBuffer, &mDrive, &mDirectory, &mName, &mExtension);
+    return true;
+}
 
 const cRZString& cRZPath::GetFolder() {
     if (mName.empty() && !mPathBuffer.empty()) {
