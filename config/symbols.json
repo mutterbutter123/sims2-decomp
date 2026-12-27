@@ -7956,6 +7956,7 @@
  "?SwapState@cTSUserToolUndoableWater@@QAEXXZ": "a06ba997",
  "?SwapStateWithWorld@cTSUserToolUndoableFloorPattern@@QAEXXZ": "a06b7e74",
  "?SyncSelection@cTSWinProcGrid@@QAEXXZ": "a0748759",
+ "?SyncThumbnailSelection@cTSWinProcGrid@@AAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a07486e4",
  "?T2K_NewTransformation@@YAXPAUT2K@@HJJPAUT2K_TRANS_MATRIX@@HPAH@Z": "a091c300",
  "?TakeThumbnailExtra@@YAXPAPAVcIGZUnknown@@I@Z": "a054c930",
  "?Target@cUnknownRouteThunk@@QAEGXZ": "a020d9c0",
