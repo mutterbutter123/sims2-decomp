@@ -68,13 +68,21 @@ public:
     uint32 mUnknown10[4];  // guess
 };
 
-class cTSWinProcGrid {  // guess
+class cITSWinProcGrid {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Refresh();  // guess
+};
+
+class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
 
-    uint32 mUnknown04[40];  // guess
+    uint32 mUnknown0c[38];  // guess
     int mItemTotal;         // guess
 };
 
@@ -91,6 +99,7 @@ public:
     virtual void UpdateButtons();
 
     void OnGridSelChanged(uint32 index);  // guess
+    void Refresh();                       // guess
 
     cRZAutoRefCount<cTSWinProcGrid> mGrid0;  // guess
     cRZAutoRefCount<cTSWinProcGrid> mGrid1;  // guess
@@ -127,4 +136,9 @@ bool cTSWinProcTwoGridsDialogBase::OnButtonPressed(uint32 id) {
 void cTSWinProcTwoGridsDialogBase::UpdateButtons() {
     EnableButton(0x2000, mGrid0 && mGrid0->mItemTotal);
     EnableButton(0x1000, mGrid1 && mGrid1->mItemTotal);
+}
+
+void cTSWinProcTwoGridsDialogBase::Refresh() {
+    if (mGrid0) static_cast<cITSWinProcGrid*>(mGrid0)->Refresh();
+    if (mGrid1) static_cast<cITSWinProcGrid*>(mGrid1)->Refresh();
 }
