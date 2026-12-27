@@ -1,6 +1,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <string.h>
+#include <vector>
 
 #include "cRZString.h"
 
@@ -41,6 +42,7 @@ public:
 class cRZFile : public cIGZFile {
 public:
     cRZFile();
+    explicit cRZFile(const cIGZString& path);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -92,26 +94,26 @@ public:
     long RawRead(void* buffer, long count);
 
     cRZString mPath;
-    bool mbOpen;
-    bool mbLengthValid;
-    HANDLE mHandle;
-    long mAccessMode;
-    long mCreationMode;
-    long mShareMode;
-    uint32 mRefCount;
-    uint32 mError;  // guess
-    uint32 mUnknown40[8];
-    uint32 mLength;
-    uint32 mPosition;
-    uint32 mFilePosition;
-    uint32 mReadBufferSize;
-    char* mReadBuffer;
-    uint32 mUnknown74[2];
-    int mReadBufferStart;
-    int mReadBufferCount;
-    uint32 mWriteBufferSize;
-    uint32 mUnknown88[4];
-    uint32 mWriteBufferCount;
+    bool mbOpen = false;
+    bool mbLengthValid = false;
+    HANDLE mHandle = INVALID_HANDLE_VALUE;
+    long mAccessMode = 0;
+    long mCreationMode = 0;
+    long mShareMode = 0;
+    uint32 mRefCount = 0;
+    uint32 mError = 0x20000000;  // guess
+    cRZString mErrorMessage;  // guess
+    uint32 mLength = 0;
+    uint32 mPosition = 0;
+    uint32 mFilePosition = 0;
+    uint32 mReadBufferSize = 0;
+    std::vector<unsigned char> mReadBuffer;
+    int mReadBufferStart = 0;
+    int mReadBufferCount = 0;
+    int mWriteBufferSize = 0;
+    std::vector<unsigned char> mWriteBuffer;  // guess
+    uint32 mWriteBufferStart = 0;  // guess
+    int mWriteBufferCount = 0;
 };
 
 extern DWORD (WINAPI* gpGetFileAttributesW)(LPCWSTR);  // guess
@@ -542,5 +544,39 @@ uint32 cRZFile::GetLength(const cIGZString& path) {
     return length;
 }
 
-// guess: stands in for the constructor, so the deleting destructor is emitted here
 cRZFile::cRZFile() {}
+
+cRZFile::cRZFile(const cIGZString& path) : mPath(path) {}
+
+cRZFile::~cRZFile() {
+    if (mbOpen)
+        Close();
+}
+
+bool cRZFile::FillWriteBuffer(const void* buffer, int count) {
+    bool result = true;
+    if (count > 0) {
+        if (mWriteBuffer.empty())
+            mWriteBuffer.resize(mWriteBufferSize);
+        if (!mWriteBufferCount)
+            mWriteBufferStart = mFilePosition;
+        if (mWriteBufferCount + count <= mWriteBufferSize) {
+            memcpy(mWriteBuffer.data() + mWriteBufferCount, buffer, count);
+            mWriteBufferCount += count;
+        } else {
+            const unsigned char* data = static_cast<const unsigned char*>(buffer);
+            while (count && result) {
+                int size = min(mWriteBufferSize - mWriteBufferCount, count);
+                if (size) {
+                    memcpy(mWriteBuffer.data() + mWriteBufferCount, data, size);
+                    mWriteBufferCount += size;
+                    data += size;
+                    count -= size;
+                }
+                if (mWriteBufferCount == mWriteBufferSize)
+                    result = FlushWriteBuffer();
+            }
+        }
+    }
+    return result;
+}
