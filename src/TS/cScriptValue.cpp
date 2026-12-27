@@ -3,6 +3,8 @@
 class cScriptValue {  // guess
 public:
     int ToInt() const;
+    void SetType(int type);
+    void Clear();  // guess
 
     unsigned char mType;  // guess
     union {       // guess
@@ -28,4 +30,10 @@ int cScriptValue::ToInt() const {
     default:
         return 0;
     }
+}
+
+void cScriptValue::SetType(int type) {
+    Clear();
+    mType = 1;
+    mValue.mInt = type;
 }
