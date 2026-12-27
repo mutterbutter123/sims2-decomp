@@ -432,6 +432,7 @@
  "src/GZ/cGZBufferResource.cpp": {
   "category": "game",
   "functions": {
+   "??0cGZPersistResource@@QAE@XZ": "a09b5fd0",
    "??_GcGZBufferResource@@UAEPAXI@Z": "a09c1df0",
    "?GetBuffer@cGZBufferResource@@UAE_NPAPAVcIGZBuffer@@@Z": "a09c1f50",
    "?QueryInterface@cGZBufferResource@@UAE_NIPAPAX@Z": "a09c38b0"
@@ -1682,6 +1683,7 @@
    "?CreateFromSerialRecord@cGZGimexFactory@@UAE_NPAVcIGZPersistDBSerialRecord@@IPAPAVcIGZBuffer@@J@Z": "a087bf60",
    "?CreateInstance@cGZGimexFactory@@UAE_NIIPAPAX@Z": "a087bfa2",
    "?CreateInstance@cGZGimexFactory@@UAE_NIIPAPAXIPAVcIGZUnknown@@@Z": "a087bfc7",
+   "?GetGraphicSystem@cGZGimexFactory@@QAEPAVcIGZGraphicSystem@@XZ": "a087c015",
    "?GetImageSize@cGZGimexFactory@@UAE_NABVcIGZString@@AAUcRZSize@@@Z": "a087c045",
    "?GetResMan@cGZGimexFactory@@QAEPAVcIGZPersistResourceManager@@XZ": "a087c13c",
    "?IsSupportedFile@cGZGimexFactory@@UAE_NABVcIGZString@@@Z": "a087c16c",
@@ -1706,7 +1708,9 @@
    "?_Tidy@?$vector@EV?$allocator@E@std@@@std@@AAEXXZ": "a01a9422",
    "?_Tidy@?$vector@IV?$allocator@I@std@@@std@@AAEXXZ": "a01441c5"
   },
-  "locals": {},
+  "locals": {
+   "?gGimexGraphicSystem@@3PAVcIGZGraphicSystem@@A": "a10e6928"
+  },
   "profile": "cpp_size_noeh"
  },
  "src/GZ/cGZGimexReader.cpp": {
@@ -21689,6 +21693,7 @@
    "?SetTab@cTSWinProcAdoptPetDialog@@QAEXW4eTab@1@@Z": "a06fb5b3",
    "?UpdateDialog@cTSWinProcAdoptPetDialog@@UAEXXZ": "a06fb462",
    "?UpdateGrid@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb398",
+   "?UpdatePetInfo@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb6e3",
    "?onAttach@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fb8a1",
    "?onCommand@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fba9b"
   },
