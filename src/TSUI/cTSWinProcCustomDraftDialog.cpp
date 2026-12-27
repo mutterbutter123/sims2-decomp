@@ -1,6 +1,15 @@
 // cTSWinProcCustomDraftDialog: the dialog for drafting a custom design.
 #include "cRZAutoRefCount.h"
 
+#include "cRZString.h"
+
+class cDraftGrid : public cIGZUnknown {  // guess
+public:
+    bool GetSelection(cRZString& name, bool& locked);  // guess
+    uint32 mUnknown04[40];  // guess
+    int mSelectionCount;  // guess
+};
+
 struct cGZMessage {  // guess
     uint32 mType;   // guess
     uint32 mData1;  // guess
@@ -156,6 +165,10 @@ public:
 
     bool OnSelChange();                                                 // guess
     bool OnListCommand(cIGZWin* window, const cGZMessage& message);     // guess
+    void ReadDraft();  // guess
+    bool ValidateDraft();  // guess
+    bool PrepareDraft();  // guess
+    void CommitDraft();  // guess
     void Apply();          // guess
     void InitTabs();       // guess
     void InitGrid();       // guess
@@ -166,11 +179,13 @@ public:
     void UpdatePrice();    // guess
     void UpdateButtons();  // guess
 
-    cWinPtr<cIGZUnknown> mGrid;     // guess
+    cWinPtr<cDraftGrid> mGrid;     // guess
     uint32 mUnknown28;              // guess
     cWinPtr<cIGZUnknown> mPreview;  // guess
     cWinPtr<cIGZUnknown> mList;     // guess
-    uint32 mUnknown34[35];          // guess
+    uint32 mUnknown34;  // guess
+    uint32 mSelectedTab;  // guess
+    uint32 mUnknown3c[33];          // guess
     cWinPtr<cIGZUnknown> mText;     // guess
 };
 
@@ -231,4 +246,32 @@ uint32 cTSWinProcCustomDraftDialog::GetUIScriptID() {
 bool cTSWinProcCustomDraftDialog::OnOk() {
     Apply();
     return cTSWinProcBaseObjectDialog::OnOk();
+}
+
+void SetWindowVisible(cIGZWin*, uint32, bool);  // guess
+bool SetButtonEnabled(cIGZWin*, uint32, bool);  // guess
+
+void cTSWinProcCustomDraftDialog::UpdateButtons() {
+    cIGZWin* dialog = mDialog;
+    cRZString name;
+    bool locked = false;
+    SetWindowVisible(dialog, 0xa2, mGrid && mGrid->mSelectionCount == 1 &&
+                     mGrid->GetSelection(name, locked) && !locked);
+}
+
+void cTSWinProcCustomDraftDialog::UpdateText() {
+    cIGZWin* dialog = mDialog;
+    for (uint32 id = 0xb1; id <= 0xb3; ++id)
+        SetButtonEnabled(dialog, id, id - 0xb1 == mSelectedTab);
+}
+
+void cTSWinProcCustomDraftDialog::Apply() {
+    ReadDraft();
+    if (ValidateDraft() && PrepareDraft()) CommitDraft();
+}
+
+bool cTSWinProcCustomDraftDialog::OnSelChange() {
+    UpdatePrice();
+    UpdateButtons();
+    return true;
 }

@@ -90,10 +90,15 @@ public:
     virtual void Win80();
     virtual void Win81();
     virtual void Win82();
-    virtual void Win83();
+    virtual void SetFlag(uint32 flag, bool value);  // guess
     virtual void ShowWindow(int value);  // guess
     virtual void HideWindow();           // guess
     virtual bool IsVisible();            // guess
+};
+
+class cIGZWinBtn : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* GetWindow();  // guess
 };
 
 class cIGZMessage2 : public cIGZUnknown {  // guess
@@ -115,6 +120,26 @@ public:
 };
 
 class cITSCollectionList : public cIGZUnknown {  // guess
+public:
+    virtual void SetSort(long sort);  // guess
+    virtual void List4();
+    virtual void List5();
+    virtual void List6();
+    virtual void List7();
+    virtual void List8();
+    virtual void List9();
+    virtual void List10();
+    virtual void List11();
+    virtual void List12();
+    virtual void List13();
+    virtual void BeginUpdate();  // guess
+    virtual void Clear();  // guess
+    virtual void List16();
+    virtual void List17();
+    virtual cIGZUnknown* GetItem(uint32 index);  // guess
+    virtual void List19();
+    virtual void List20();
+    virtual void SelectItem(uint32 index);  // guess
 };
 
 void AttachCollectionList(cIGZWin* window, uint32 id, cITSCollectionList* list);
@@ -173,7 +198,7 @@ public:
     virtual void Mode20();
     virtual void Mode21();
     virtual void Mode22();
-    virtual void Mode23();
+    virtual int GetMode();  // guess
     virtual void Mode24();
     virtual void Mode25();
     virtual void Mode26();
@@ -198,6 +223,34 @@ public:
     virtual void Mode45();
     virtual void Mode46();
     virtual cTSUndoRedo* GetUndoRedo();  // guess
+    virtual void Mode48();
+    virtual void Mode49();
+    virtual void Mode50();
+    virtual void Mode51();
+    virtual void Mode52();
+    virtual void Mode53();
+    virtual void Mode54();
+    virtual void Mode55();
+    virtual void Mode56();
+    virtual void Mode57();
+    virtual void Mode58();
+    virtual void Mode59();
+    virtual void Mode60();
+    virtual void Mode61();
+    virtual void Mode62();
+    virtual void Mode63();
+    virtual void Mode64();
+    virtual void Mode65();
+    virtual void Mode66();
+    virtual void Mode67();
+    virtual void Mode68();
+    virtual void Mode69();
+    virtual void Mode70();
+    virtual void Mode71();
+    virtual void Mode72();
+    virtual void Mode73();
+    virtual void Mode74();
+    virtual void ActivateTool(uint32 id, void* args);  // guess
 };
 
 cTSSimulatorMode* GetSimulatorMode();
@@ -356,6 +409,8 @@ public:
     virtual void SetVisible(bool visible);
     virtual bool DoMessage(cIGZMessage2* message);
 
+    void SetButtonChecked(cIGZWin* window, uint32 id, bool checked);  // guess
+    void SelectItem(uint32 index);  // guess
     void RefreshCatalog();                                                  // guess
     void onCatalogItemSelected(cIGZWin* window, const cGZMessage& message);  // guess
     bool OnItemSelected(cIGZWin* window, const cGZMessage& message);         // guess
@@ -369,8 +424,8 @@ public:
     cTSUndoRedo* mUndoRedo;                               // 0x1c  guess
     cTSMessageRegistration mRegistration;                 // 0x20  guess
     int mSelected;                                        // 0x28  guess
-    cRefSlot<cIGZUnknown> mUndoButton;                    // 0x2c  guess
-    cRefSlot<cIGZUnknown> mRedoButton;                    // 0x30  guess
+    cRefSlot<cIGZWinBtn> mUndoButton;                    // 0x2c  guess
+    cRefSlot<cIGZWinBtn> mRedoButton;                    // 0x30  guess
     cRefSlot<cIGZUnknown> mSortButtonA;                   // 0x34  guess
     cRefSlot<cIGZUnknown> mSortButtonB;                   // 0x38  guess
     cRefSlot<cIGZUnknown> mSortButtonC;                   // 0x3c  guess
@@ -507,4 +562,53 @@ bool cTSWinProcNeighborhoodUCPSubPanelCANHObjects::DoMessage(cIGZMessage2* messa
         }
     }
     return false;
+}
+
+void cTSWinProcNeighborhoodUCPSubPanelCANHObjects::RefreshCatalog() {
+    if (mUndoRedo) {
+        if (mUndoButton.mPtr) mUndoButton.mPtr->GetWindow()->SetFlag(2, mUndoRedo->CanUndo());
+        if (mRedoButton.mPtr) mRedoButton.mPtr->GetWindow()->SetFlag(2, mUndoRedo->CanRedo());
+    }
+}
+
+void cTSWinProcNeighborhoodUCPSubPanelCANHObjects::SelectTool(unsigned long id) {
+    cTSSimulatorMode* mode = GetSimulatorMode();
+    if (mode && mode->GetMode() == 8) {
+        SetButtonChecked(mWindow, 0xa5, id == 0x3f);
+        SetButtonChecked(mWindow, 0xa4, id == 0x40);
+        switch (id) {
+        case 0x3f:
+            mode->ActivateTool(0x8c6582d2, 0);
+            break;
+        case 0x40:
+            mode->ActivateTool(0x4d584144, 0);
+            break;
+        }
+    }
+}
+
+void cTSWinProcNeighborhoodUCPSubPanelCANHObjects::SetObjectSort(long sort) {
+    mSelected = sort;
+    if (mCollectionList) {
+        if (sort != -1) {
+            mCollectionList->BeginUpdate();
+            mCollectionList->SetSort(sort);
+            if (mCollectionList->GetItem(0)) {
+                SelectItem(0);
+                mCollectionList->SelectItem(0);
+            }
+        } else {
+            mCollectionList->Clear();
+        }
+    }
+    RefreshUndoRedoStatus();
+}
+
+bool cTSWinProcNeighborhoodUCPSubPanelCANHObjects::OnItemSelected(cIGZWin* window,
+                                                                 const cGZMessage& message) {
+    if (message.data) {
+        if (mCollectionList) SelectItem(message.data);
+        else SelectTool(0x3f);
+    }
+    return true;
 }
