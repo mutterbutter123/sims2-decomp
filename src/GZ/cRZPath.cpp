@@ -53,6 +53,11 @@ cRZString cRZPath::FileName() {
     return mPathBuffer;
 }
 
+cRZString cRZPath::GetFullPath() {
+    ComposePath(15);
+    return mPathBuffer;
+}
+
 bool cRZPath::IsDirectory() {
     const cRZString& directory = Directory();
     const cRZString& extension = GetPathString();

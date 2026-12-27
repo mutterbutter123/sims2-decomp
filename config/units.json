@@ -7967,6 +7967,7 @@
    "??1cRZPath@@QAE@XZ": "a01c0eb2",
    "?FileName@cRZPath@@QAE?AVcRZString@@XZ": "a01c8804",
    "?GetFolder@cRZPath@@QAEABVcRZString@@XZ": "a01c8674",
+   "?GetFullPath@cRZPath@@AAE?AVcRZString@@XZ": "a01c882a",
    "?GetName@cRZPath@@QBE?AVcRZString@@XZ": "a01c87c7",
    "?IsDirectory@cRZPath@@QAE_NXZ": "a01c88cd",
    "?IsFile@cRZPath@@QAE_NXZ": "a01c8936",
