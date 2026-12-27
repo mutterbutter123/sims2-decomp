@@ -233,7 +233,7 @@ The maintainer's reviewer looks every two minutes while its computer is online. 
 The reviewer tries Claude Sonnet, GPT-6.2 Sol and DeepSeek V4.1 Flash (OpenCode Go)
 in that order, moving providers named in the AI disclosure to the end. Before each
 review or automated correction it checks the provider's subscription usage. It skips
-providers with missing readings or **15% or less remaining in any window**. A request
+providers with missing readings or **5% or less remaining in any window**. A request
 already in flight or usage elsewhere can still consume part of that reserve.
 
 The source status names the reviewer. When all providers are unavailable, review
