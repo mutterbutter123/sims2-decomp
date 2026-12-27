@@ -199,8 +199,8 @@ Most held pull requests miss one of these points. Maintainer rounds follow them 
 5. **The game's code wins.** Keep its bugs and missing checks if the match depends on them. Add a one-line comment, for
    example `// The game doesn't check this either.`, so the reviewer knows it's deliberate.
 6. **Explain odd lines** (an unused call, a strange cast) briefly. Mark guessed names `// guess`.
-7. **No game data:** no disassembly or executable bytes. Leave `config/fingerprints.csv` alone and report wrong function
-   boundaries in an issue.
+7. **No game data:** no disassembly or executable bytes, also not in issues, comments or automatic notes.
+   Leave `config/fingerprints.csv` alone and report wrong function boundaries in an issue.
 8. **Reservations stay open** until the merge closes them. Give one up with `python tools/claim.py release NUMBER`.
 9. **Run the check** and fix what it reports: `python tools/preflight.py --submit NUMBER ...`. Read its warnings.
 10. **If your pull request is held,** fix the cause on the same branch before pushing again.
@@ -282,7 +282,7 @@ By opening a pull request you dedicate your own contribution to the public domai
 
 ## Rules
 
-- Never commit or post game files, machine code or disassembly.
+- Never commit or post game files, machine code or disassembly, not even one line of it in a comment. Describe it in words.
 - No leaked source or confidential material, and no code copied from projects whose licence doesn't allow it. Names, types and method order from public sources are fine; say where they came from.
 - No inline assembly, raw bytes or tricks to steer the compiler: no `volatile`, `noexcept`, `throw()`, `goto`, pragmas or `noinline`. The one exception is `throw()` on a destructor, when the game's destructor calls `__EH_prolog` and yours doesn't (see [matching notes](docs/matching-notes.md)). GitHub's check refuses the rest; test with `python tools/check_rules.py`.
 - No invented functions. If a function only matches when the file has a helper that the game doesn't, it isn't matched yet. An empty constructor marked `// guess` is fine when it only makes the compiler emit a class's tables.
