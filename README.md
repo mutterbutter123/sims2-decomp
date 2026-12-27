@@ -100,6 +100,7 @@ This project was inspired by the [Fallout: New Vegas decompilation](https://gith
 - [sims2_mac_decomp](https://github.com/ChrisNonyminus/sims2_mac_decomp) publishes original names from the Mac version, useful for naming.
 - [gzcom-dll](https://github.com/nsgomez/gzcom-dll) (LGPL-2.1) documents SimCity 4's interfaces, which share an engine with this game. Many engine method names, parameter types and the order of methods come from it.
 - [Las Marionetas](https://github.com/OmniBlade/LasMarionetas) (GPL-2.0), a Sims 2 reimplementation, was used as a reference for names and types.
+- TS2Decomp by sbenson85 (MIT), a non-matching decompilation of the same game build, is a reference for class layouts, argument types and function boundaries.
 - Only facts such as names, types and method order were taken from the projects above, not their code or comments.
 - Lua 5.0 is copyright Tecgraf, PUC-Rio; see `third_party/lua-5.0/COPYRIGHT`.
 
