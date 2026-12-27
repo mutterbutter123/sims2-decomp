@@ -24873,6 +24873,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcObjectThumbSale.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetSaleObject@cTSWinProcObjectThumbnail@@QAEXPAVcITSObject@@I_N@Z": "a078140c"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcObjectThumbnail.cpp": {
   "category": "game",
   "functions": {
