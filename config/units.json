@@ -20349,6 +20349,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cCASTabs_GetSelected.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetSelected@cCASTabs@@QAEHXZ": "a07c3e23"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cInputEditFilter.cpp": {
   "category": "game",
   "functions": {
