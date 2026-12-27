@@ -209,7 +209,20 @@ public:
     cIGZPersistResourceManager* mPtr;
 };
 
+class cServiceRef {  // guess
+public:
+    void Release();
+    void* mPtr;
+};
+
+class cGraphicSystemRef : public cServiceRef {  // guess
+public:
+    cGraphicSystemRef();
+    ~cGraphicSystemRef() { Release(); }
+};
+
 extern cIGZPersistResourceManager* gGimexResourceManager;  // guess
+static cIGZGraphicSystem* gGimexGraphicSystem;  // guess
 
 
 class cIGZGimexFactory : public cIGZUnknown {
@@ -599,6 +612,14 @@ cIGZPersistResourceManager* cGZGimexFactory::GetResMan() {
         if (manager.mPtr) gGimexResourceManager = manager.mPtr;
     }
     return gGimexResourceManager;
+}
+
+cIGZGraphicSystem* cGZGimexFactory::GetGraphicSystem() {
+    if (!gGimexGraphicSystem) {
+        cGraphicSystemRef ref;
+        if (ref.mPtr) gGimexGraphicSystem = static_cast<cIGZGraphicSystem*>(ref.mPtr);
+    }
+    return gGimexGraphicSystem;
 }
 
 bool cGZGimexFactory::CreateBuffer(cIGZBuffer** buffer) {
