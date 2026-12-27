@@ -3,13 +3,24 @@
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
 struct cGZMessage;
+class cIGZWin;
+
+class cIGZWinMgr : public cIGZUnknown {  // guess
+public:
+    virtual void Manager03();
+    virtual void Manager04();
+    virtual void Manager05();
+    virtual void Manager06();
+    virtual void EndModal(uint32 mode, cIGZWin* window, uint32 result);  // guess
+};
 
 class cIGZWin : public cIGZUnknown {
 public:
     virtual bool DoMessage(cGZMessage& message);
     virtual bool Init();
     virtual bool Shutdown();
-    virtual void Win006(); virtual void Win007(); virtual void Win008(); virtual void Win009();
+    virtual cIGZWinMgr* GetWindowManager();  // guess
+    virtual void Win007(); virtual void Win008(); virtual void Win009();
     virtual void Win010(); virtual void Win011(); virtual void Win012(); virtual void Win013();
     virtual void Win014(); virtual void Win015(); virtual void Win016(); virtual void Win017();
     virtual void Win018(); virtual void Win019(); virtual void Win020(); virtual void Win021();
@@ -24,11 +35,13 @@ public:
     virtual void Win054(); virtual void Win055(); virtual void Win056(); virtual void Win057();
     virtual void Win058(); virtual void Win059(); virtual void Win060(); virtual void Win061();
     virtual void Win062(); virtual void Win063(); virtual void Win064(); virtual void Win065();
-    virtual void Win066(); virtual void Win067(); virtual void Win068(); virtual void Win069();
+    virtual void Win066();
+    virtual void SetPosition(long x, long y);  // guess
+    virtual void Win068(); virtual void Win069();
     virtual void Win070(); virtual void Win071(); virtual void Win072(); virtual void Win073();
     virtual void Win074(); virtual void Win075(); virtual void Win076(); virtual void Win077();
     virtual void Win078(); virtual void Win079(); virtual void Win080(); virtual void Win081();
-    virtual void Win082();
+    virtual bool GetFlag(uint32 flag);  // guess
     virtual void SetFlag(long flag, bool value);  // guess
     virtual void Win084(); virtual void Win085(); virtual void Win086(); virtual void Win087();
     virtual void Win088(); virtual void Win089();
@@ -50,10 +63,18 @@ public:
     virtual void Win138(); virtual void Win139(); virtual void Win140(); virtual void Win141();
     virtual void Win142(); virtual void Win143(); virtual void Win144(); virtual void Win145();
     virtual void Win146(); virtual void Win147(); virtual void Win148(); virtual void Win149();
-    virtual void Win150(); virtual void Win151(); virtual void Win152(); virtual void Win153();
-    virtual void Win154(); virtual void Win155(); virtual void Win156(); virtual void Win157();
-    virtual void Win158(); virtual void Win159(); virtual void Win160(); virtual void Win161();
-    virtual void Win162(); virtual void Win163(); virtual void Win164(); virtual void Win165();
+    virtual void Win150();
+    virtual void Win151();
+    virtual void Win152(); virtual void Win153();
+    virtual void Win154();
+    virtual bool OnMouseDown(long x, long y, uint32 modifiers);  // guess
+    virtual void Win156();
+    virtual bool OnMouseUp(long x, long y, uint32 modifiers);  // guess
+    virtual void Win158();
+    virtual bool OnMouseMove(long x, long y, uint32 modifiers);  // guess
+    virtual void Win160(); virtual void Win161();
+    virtual void Win162(); virtual void Win163(); virtual void Win164();
+    virtual bool Win165(uint32 id, uint32 value);  // guess
     virtual void Win166(); virtual void Win167(); virtual void Win168(); virtual void Win169();
     virtual void Win170(); virtual void Win171(); virtual void Win172();
 };
@@ -67,8 +88,14 @@ public:
     virtual bool Shutdown();
 
     bool IsVisible();
+    void SetDragOrigin(long x, long y);  // guess
+    void BringToTop();
+    void SendToBottom();
 
-    char mUnknown04[0xf4];  // guess
+    char mUnknown04[0xbc];  // guess
+    long mDragX;          // guess
+    long mDragY;          // guess
+    char mUnknownC8[0x30];  // guess
 };
 
 class cIGZWinDlg : public cIGZUnknown {  // guess
@@ -101,6 +128,10 @@ public:
     virtual bool CreateMessageDlg(const cIGZString& title, const cIGZString& text, uint32 style);
     virtual bool DestroyDlg();
     virtual void DoModalDlg(long a, long b, long c);
+    virtual bool OnMouseDown(long x, long y, uint32 modifiers);  // guess
+    virtual bool OnMouseUp(long x, long y, uint32 modifiers);  // guess
+    virtual bool OnMouseMove(long x, long y, uint32 modifiers);  // guess
+    virtual bool Win165(uint32 id, uint32 value);  // guess
 
     cRZString mText;          // guess
     uint32 mStyle;            // guess
@@ -114,6 +145,36 @@ public:
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cGZWinMsgBox::cGZWinMsgBox() {}
+
+bool cGZWinMsgBox::OnMouseDown(long x, long y, uint32 modifiers) {
+    SetDragOrigin(x, y);
+    SetFlag(0x400, true);
+    BringToTop();
+    return true;
+}
+
+bool cGZWinMsgBox::OnMouseUp(long x, long y, uint32 modifiers) {
+    const uint32 dragFlag = 0x400;
+    if (GetFlag(dragFlag)) {
+        SendToBottom();
+        SetFlag(dragFlag, false);
+        return true;
+    }
+    return false;
+}
+
+bool cGZWinMsgBox::OnMouseMove(long x, long y, uint32 modifiers) {
+    if (GetFlag(0x400))
+        SetPosition(x - mDragX, y - mDragY);
+    return true;
+}
+
+bool cGZWinMsgBox::Win165(uint32 id, uint32 value) {
+    if (id != 0x287259f6)
+        return false;
+    GetWindowManager()->EndModal(15, this, value);
+    return true;
+}
 
 bool cGZWinMsgBox::QueryInterface(uint32 id, void** out) {
     if (id != 0x57c)
