@@ -19011,13 +19011,15 @@
    "?FlushCommandQueues@cTSUserToolUndoManager@@UAEXXZ": "a07747b3",
    "?QueryInterface@cTSUserToolUndoManager@@UAE_NIPAPAX@Z": "a0774861",
    "?RedoLastCommand@cTSUserToolUndoManager@@UAEXXZ": "a0774893",
+   "?ReleaseRedoList@cTSUserToolUndoManager@@QAEXXZ": "a0774914",
    "?UndoLastCommand@cTSUserToolUndoManager@@UAEXXZ": "a0774aa7",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Calculate_growth@?$vector@PAVcITSUserToolUndoable@@V?$allocator@PAVcITSUserToolUndoable@@@std@@@std@@ABEII@Z": "a014396a",
    "?_Change_array@?$vector@PAVcITSUserToolUndoable@@V?$allocator@PAVcITSUserToolUndoable@@@std@@@std@@AAEXQAPAVcITSUserToolUndoable@@II@Z": "a01439be",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
    "?_Xlength@?$vector@PAVcITSUserToolUndoable@@V?$allocator@PAVcITSUserToolUndoable@@@std@@@std@@CAXXZ": "a01443b0",
-   "?allocate@?$allocator@PAVcITSUserToolUndoable@@@std@@QAEPAPAVcITSUserToolUndoable@@I@Z": "a01443c6"
+   "?allocate@?$allocator@PAVcITSUserToolUndoable@@@std@@QAEPAPAVcITSUserToolUndoable@@I@Z": "a01443c6",
+   "?erase@?$vector@PAVcITSUserToolUndoable@@V?$allocator@PAVcITSUserToolUndoable@@@std@@@std@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@PAVcITSUserToolUndoable@@@std@@@std@@@2@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@PAVcITSUserToolUndoable@@@std@@@std@@@2@0@Z": "a01bf8a8"
   },
   "locals": {},
   "profile": "cpp_size"
