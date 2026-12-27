@@ -186,6 +186,34 @@ must be split or approved by a different human collaborator, member or owner on 
 head commit. After approval, rerun the failed check. A new commit needs fresh approval.
 Large PRs remain manual merges. Protected project files still require maintainer handling.
 
+## Submission checklist
+
+Use this checklist for every matching PR, including maintainer rounds.
+
+1. Refresh upstream main, check the current instructions, use a clean dedicated branch and confirm scope.
+   Check the allocation list before starting. A successful check on an open submission can temporarily
+   remove its added addresses from the pool for six hours. Earlier confirmed reservations keep priority.
+   The planner and upstream claim workflow both apply this protection. Recheck reservations before merge.
+2. Keep real functions in their natural source unit. Ordinary inline methods are fine. Avoid forcing
+   inlining, introducing synthetic helpers or splitting files to influence code generation.
+   Mark guesses with `// guess`. Explain surprising calls or layout assumptions with a short
+   source note when supported by local evidence. Never publish disassembly or executable bytes.
+3. For each new body, including constructors, destructors, operators and template helpers, verify
+   its registration in that source unit or place `// Not matching yet` on the line immediately
+   above the definition. For example, a declaration ending in a semicolon needs no marker.
+   A definition with an empty body still needs review. Document a constructor standing in to emit
+   tables. Do not bulk-mark bodies to silence warnings. Report fingerprint boundaries separately.
+4. Run the submission command for your workflow. Resolve source errors and examine each review warning.
+   The shared scanner is a heuristic. Reviewers still check ambiguous C++ and safety issues.
+   Verify no losses, the pushed revision, issue links, disclosures and the PR checklist.
+5. Watch the latest head. Correct source objections on that branch. For an uncertain reconstruction
+   document the evidence or escalate to a maintainer. Human objections and manual holds always block.
+   A reservation wait is separate from a source objection. Keep the other contributor's grant intact.
+   Omit the overlap or wait for release. The reviewer rechecks it and can retry an initial failed
+   reservation job once after release. Provider waits retry when capacity returns.
+   A superseded cancelled job is ignored only with a verified replacement in the same PR workflow.
+   Investigate other failed checks. Fetch again before editing a branch the reviewer may have updated.
+
 ## How pull requests are merged
 
 A pull request that meets these rules is reviewed and merged automatically, with nobody stepping in. That works the same for people and AI agents.
@@ -221,7 +249,8 @@ policy with simulated usage and has no access to the reviewer's provider account
 The reviewer keeps the next merge for the oldest eligible PR while it updates or runs checks.
 After 15 minutes on the same revision and base, a pending check can yield to other work.
 Held or failed PRs do not block others. GitHub requires a current branch before merge.
-Generated progress runs behind contribution reviews. The reviewer closes superseded, unchanged
+Generated progress runs behind contribution reviews. While code is queued, the reviewer groups
+checked-in snapshots for up to an hour between service turns. Main builds still publish Pages independently. The reviewer closes superseded, unchanged
 progress PRs after verifying their author, ancestry and generated contents. It leaves their branches intact.
 
 You don't have to keep up with `main`: the reviewer updates your branch when it's behind, unless there is a conflict. It also starts the check for first-time contributors when only the files above changed.

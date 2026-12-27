@@ -1,0 +1,134 @@
+import base64
+import datetime as dt
+import json
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from unittest.mock import Mock
+
+import body_review
+import claim
+import health
+import review_metrics
+import queue_policy as q
+import review_queue as reviewer
+
+
+class Queue(unittest.TestCase):
+    def setUp(self):
+        self.now = dt.datetime.now(dt.timezone.utc)
+        self.pr = dict(number=4, head=dict(repo=dict(id=8), sha="a"*40, ref="task"),
+                       base=dict(ref="main", sha="b"*40), labels=[], state="open", draft=False)
+        self.run = dict(id=9, path=q.WORKFLOW, workflow_id=6, head_sha="a"*40, head_branch="task",
+                        head_repository=dict(id=8), event="pull_request", conclusion="success",
+                        updated_at=self.now.isoformat(), pull_requests=[])
+        self.old = dict(self.run, id=8, conclusion="cancelled")
+        self.job = dict(name="match", app=dict(id=15368), conclusion="success",
+                        details_url="https://github.com/org/repo/actions/runs/9/job/11")
+        self.cancel = dict(self.job, conclusion="cancelled", details_url="/actions/runs/8/job/10")
+
+    def select(self, *more):
+        return q.current_checks([self.job, self.cancel, *more], self.pr,
+                                lambda path: self.old if path.endswith("/8") else self.run)
+
+    def test_superseded_only(self):
+        self.assertEqual(self.select(), [self.job])
+        for changes in (dict(name="security"), dict(conclusion="failure"), dict(conclusion=None),
+                        dict(app=dict(id=99)), dict(details_url="/actions/runs/10/job/2")):
+            other = dict(self.cancel, **changes)
+            self.assertIn(other, self.select(other))
+        for field, value in (("path", "other"), ("head_sha", "moved"), ("workflow_id", 2),
+                             ("head_repository", dict(id=7)), ("head_branch", "other")):
+            with self.subTest(field=field):
+                self.old = dict(self.run, id=8, conclusion="cancelled")
+                self.old[field] = value
+                self.assertIn(self.cancel, self.select())
+
+    def pending(self):
+        payload = json.dumps({"x": {"functions": {"f": "a0000001"}}}).encode()
+        data = {"pulls?state=open&base=main&per_page=100": [self.pr],
+                "pulls/4/files?per_page=100": [dict(filename="config/units.json", sha="abc",
+                    patch='+   "f": "a0000001",\n+   "fake": "a0000002"')],
+                "git/blobs/abc": dict(content=base64.b64encode(payload)),
+                "pulls/4": self.pr}
+        return q.pending_matches(lambda path, **kw: data.get(path, dict(workflow_runs=[self.run])), self.now)
+
+    def test_pending(self):
+        self.assertEqual(set(self.pending()), {"a0000001"})
+        self.run["conclusion"] = "failure"
+        self.assertFalse(self.pending())
+        self.run.update(conclusion="success", updated_at=(self.now-dt.timedelta(hours=6)).isoformat())
+        self.assertFalse(self.pending())
+
+    def test_keep_earlier_grants(self):
+        issue = dict(number=7, labels=[], title="Claim: a0000001", user=dict(login="x"),
+                     created_at=self.now.isoformat())
+        def decide(stamp):
+            return list(claim.decisions([issue], {"a0000001"}, self.now, lambda n: False,
+                                        {"a0000001": (4, stamp)}))
+        earlier = self.now-dt.timedelta(seconds=1)
+        self.assertEqual(decide(earlier), [(7, "duplicate")])
+        self.assertEqual(decide(self.now), [(7, "claim")])
+        issue["labels"] = [dict(name="claim")]
+        self.assertEqual(decide(earlier), [])
+
+    def test_bodies(self):
+        code = "int Example::Read() { return 1; }"
+        self.assertEqual(list(body_review.diagnose("", code, [])), [(1, "Example::Read", False)])
+        self.assertFalse(list(body_review.diagnose("", code, ["?Read@Example@@"])))
+        self.assertFalse(list(body_review.diagnose("", "// Not matching yet\n"+code, [])))
+        self.assertFalse(list(body_review.diagnose(code, code, [])))
+        for body in ("Example() {}", "~Example() {}", "operator int() { return 0; }"):
+            self.assertTrue(list(body_review.diagnose("", body, []))[0][2])
+
+    def test_snapshot_deadline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/"synced").touch()
+            self.assertTrue(reviewer.coalesce(root, [self.pr], time.time()))
+            self.assertFalse(reviewer.coalesce(root, [self.pr], time.time()+3601))
+            self.assertFalse(reviewer.coalesce(root, [], time.time()))
+
+    def test_pending_status_and_deduplication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a = Mock(ROOT=Path(tmp), LIVE=True, REPO="org/repo")
+            for _ in range(2):
+                reviewer.record_wait(a, self.pr, [12, 15])
+            a.api.assert_called_once()
+            self.assertEqual(a.api.call_args.kwargs["state"], "pending")
+            self.assertIn("#12, #15", a.api.call_args.kwargs["description"])
+
+    def test_same_protection_on_fork_and_maintainer_head(self):
+        for repo_id in (8, 99):
+            self.pr["head"]["repo"]["id"] = repo_id
+            self.run["head_repository"]["id"] = repo_id
+            self.assertEqual(set(self.pending()), {"a0000001"})
+            self.assertEqual(self.select(), [self.job])
+
+    def test_retry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a = Mock(ROOT=Path(tmp), LIVE=True, Wait=RuntimeError)
+            a.run.return_value = b"Leave out the reserved match a0000001: #51"
+            job = dict(self.job, id=11, conclusion="failure")
+            run = dict(self.run, run_attempt=1, conclusion="failure")
+            meta = dict(run_id=9, steps=[dict(name="Require preserved matches, claims", conclusion="failure")])
+            a.api.side_effect = [run, meta, {}, run, meta, {}, self.pr, {}]
+            a.live_claim.side_effect = [True, False]
+            reviewer.retry_claim_check(a, self.pr, [job])
+            self.assertEqual(a.api.call_count, 3)
+            with self.assertRaises(RuntimeError):
+                reviewer.retry_claim_check(a, self.pr, [job])
+            reviewer.retry_claim_check(a, self.pr, [job])
+            a.api.assert_called_with("actions/runs/9/rerun-failed-jobs", "POST")
+
+    def test_metrics(self):
+        logs = ["t #5 source review failure at abc", "t #5 source review failure at abc",
+                "t #5 source review failure at def", "t #5 reservation wait at def for #4"]
+        self.assertEqual(review_metrics.metrics(logs)["repeat_hold_heads"], 1)
+        self.assertEqual(review_metrics.metrics(logs)["reservation_wait_prs"], 1)
+        self.assertIn("1 additional", health.efficiency([self.old, self.run]))
+
+
+if __name__ == "__main__":
+    unittest.main()

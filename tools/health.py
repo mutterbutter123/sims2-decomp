@@ -84,7 +84,7 @@ def queue(now, pulls, issues, runs):
              f"{len(pulls)-len(ready)} draft or generated PRs.",
              table(["Pull request", "Open for", "Status"], [
                  (f"[#{p['number']}]({URL}/pull/{p['number']})", duration(age(p)),
-                  "On hold" if any(l["name"]=="hold" for l in p["labels"]) else "Open")
+                  "On hold" if any(l["name"]=="hold" for l in p["labels"]) else "Changes requested" if any(l["name"]=="changes-requested" for l in p["labels"]) else "Open")
                  for p in waits]) if waits else "No PRs waiting.",
              "## Reservations", f"{len(active)} active across {len({i['user']['id'] for i in active})} contributors. "
              f"{sum(age(i)>=6*1440 for i in active)} expire within a day. {len(claims)-len(active)} expired and still open.",
@@ -98,6 +98,18 @@ def queue(now, pulls, issues, runs):
         data.append((event,*counts,len(group)-sum(counts),duration(median(durations)) if durations else "n/a"))
     lines.append(table(["Trigger","Passed","Failed","Pending","Other","Median success time"],data))
     return lines
+
+
+def efficiency(runs):
+    group = [r for r in runs if r["event"] == "pull_request" and r.get("head_sha")]
+    by_head = {}
+    for r in group:
+        by_head.setdefault(r["head_sha"], []).append(r)
+    first = [min(rows, key=lambda r: r["id"]) for rows in by_head.values()]
+    clean = sum(r["conclusion"] == "success" and r.get("run_attempt", 1) == 1 for r in first)
+    return (f"{clean} of {len(first)} PR heads passed CI on their first observed run without a rerun. "
+            f"{len(group)-len(first)} additional runs on the same heads. "
+            f"{sum(r['conclusion']=='cancelled' for r in group)} cancellations in this sample.")
 
 
 def report(now, base, session=None):
@@ -116,11 +128,12 @@ def report(now, base, session=None):
     issues = api("issues?state=open&labels=claim&per_page=100",True)
     runs = api("actions/workflows/check.yml/runs?per_page=100")["workflow_runs"]
     lines += queue(now,pulls,issues,runs)
+    lines += ["## Check efficiency", efficiency(runs)]
     merged = [p for p in api("pulls?state=closed&base=main&sort=updated&direction=desc&per_page=100")
               if p["merged_at"] and not p["head"]["ref"].startswith("automation/progress-")]
     delays = [(date(p["merged_at"])-date(p["created_at"])).total_seconds()/60 for p in merged]
     if delays:
-        lines += ["## Time to merge", f"Median {duration(median(delays))} across {len(delays)} merged PRs "
+        lines += ["## Time to merge", f"Median {duration(median(delays))}, p90 {duration(sorted(delays)[(9*len(delays)-1)//10])} across {len(delays)} merged PRs "
                   "among the latest 100 updated closed PRs, excluding generated progress."]
     return "\n\n".join(lines)+"\n"
 

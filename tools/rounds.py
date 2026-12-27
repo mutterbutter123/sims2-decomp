@@ -9,6 +9,7 @@ import sys
 import time
 
 import claim
+import queue_policy
 import preflight as pf
 import pr_policy
 from reviewer_policy import ALIASES, eligible
@@ -53,10 +54,13 @@ def watch(number):
             return
         labels = {label["name"].lower() for label in pr["labels"]}
         pf.require(pr["state"] == "open" and not pr["draft"] and pr["mergeable"] is not False
-                   and not labels.intersection({"changes-requested", "hold", "manual", "do not merge", "do-not-merge"}),
+                   and not labels.intersection({"hold", "manual", "do not merge", "do-not-merge"}),
                    "Closed, held, draft or conflicting. Inspect the PR.")
         path = f"repos/{claim.REPO}/commits/" + pr["head"]["sha"]
         checks = claim.api(path + "/check-runs?per_page=100")
+        pf.require(checks.get("total_count", 0) <= 100, "Too many checks. Inspect the PR.")
+        checks["check_runs"] = queue_policy.current_checks(
+            checks["check_runs"], pr, lambda suffix: claim.api(f"repos/{claim.REPO}/" + suffix))
         pf.require(all(c["conclusion"] in (None, "success", "neutral", "skipped")
                        for c in checks["check_runs"]), "Check failed. Inspect the PR.")
         pf.require(claim.api(path + "/status")["state"] not in ("failure", "error"),
@@ -66,6 +70,8 @@ def watch(number):
 
 def submit(base, branch, args):
     head = pf.git("rev-parse", "HEAD").decode().strip()
+    from body_review import check
+    check(base)
     added = pf.additions(base)
     diff = pf.git("diff", "--no-ext-diff", "--no-textconv", "--no-renames", base, head)
     stats = pf.git("diff", "--numstat", "--no-renames", base, head).splitlines()
@@ -78,6 +84,7 @@ def submit(base, branch, args):
     pr_policy.checklist({"body": body}, template)
     pf.require(not pr_policy.claim_links({"body": body}), "Rounds cannot close claims.")
     check_free(added)
+    pf.check_pending(added)
     for script in (["tools/check_rules.py"], ["tools/check.py", "--base", base]):
         subprocess.run([sys.executable, *script], cwd=pf.ROOT, check=True)
     print(f"Verified {len(added)} new matches at {head}.")
@@ -86,6 +93,7 @@ def submit(base, branch, args):
     pf.require(pf.current_branch() == (base, branch) and pf.git("rev-parse", "HEAD").decode().strip() == head,
                "Branch changed during verification.")
     check_free(added)
+    pf.check_pending(added)
     ref = "refs/heads/" + branch
     pf.git("push", "--force-with-lease=" + ref + ":", pf.UPSTREAM, head + ":" + ref)
     pf.require(pf.git("ls-remote", "--heads", pf.UPSTREAM, ref).decode().split()[0] == head,
@@ -122,7 +130,7 @@ def main():
     if args.mode == "submit":
         return submit(base, branch, args)
     pf.require(len(args.providers) <= 4, "At most four workers.")
-    rows = rank(claim.choices(claim.remaining(), claim.requests()))
+    rows = rank(claim.choices(claim.allocatable(), claim.requests()))
     jobs = groups(rows, args.count, len(args.providers))
     for provider in set(args.providers):
         admit(provider)
