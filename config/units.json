@@ -10293,6 +10293,7 @@
  "src/TS/cSceneHandle.cpp": {
   "category": "game",
   "functions": {
+   "??0cSceneHandle@@QAE@PBD@Z": "a0ae8280",
    "??4cSceneHandle@@QAEAAV0@ABV0@@Z": "a0ae82e0"
   },
   "locals": {},
@@ -19160,7 +19161,9 @@
  "src/TS/cTSUserToolUndoableWallpaper.cpp": {
   "category": "game",
   "functions": {
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@PAX@std@@@1@@Z": "a06bbd57",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@PAX@1@@Z": "a06bbd77",
+   "??1cTSUserToolUndoableWallpaper@@UAE@XZ": "a06bbf0f",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
    "??F?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014213f",
    "??_GcTSUserToolUndoableWallpaper@@UAEPAXI@Z": "a06bbf30",

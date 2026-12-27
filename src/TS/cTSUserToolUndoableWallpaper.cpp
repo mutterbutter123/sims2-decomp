@@ -181,6 +181,9 @@ public:
 cTSUserToolUndoableWallpaper::cTSUserToolUndoableWallpaper() {  // guess
 }
 
+cTSUserToolUndoableWallpaper::~cTSUserToolUndoableWallpaper() {
+}
+
 long cTSUserToolUndoableWallpaper::CommitSelf() {
     cTSWallWorld* world = GetGameStateController()->GetWallWorld();
     for (tChanges::iterator it = mChanges.begin(); it != mChanges.end(); ++it) {
