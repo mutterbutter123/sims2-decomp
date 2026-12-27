@@ -11286,6 +11286,7 @@
   "category": "game",
   "functions": {
    "?Read@cTSAudioResourceBuffer@@QAE_NPAXII@Z": "a022e98a",
+   "?Write@cTSAudioResourceBuffer@@QAE_NPBXII@Z": "a022e593",
    "?_Xrange@?$vector@EV?$allocator@E@std@@@std@@CAXXZ": "a01ef450",
    "?at@?$vector@EV?$allocator@E@std@@@std@@QAEAAEI@Z": "a0222385"
   },
