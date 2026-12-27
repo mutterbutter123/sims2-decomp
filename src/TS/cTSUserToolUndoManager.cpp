@@ -175,6 +175,18 @@ bool cTSUserToolUndoManager::CanRedo() {
     return !mRedoList.empty();
 }
 
+void cTSUserToolUndoManager::ReleaseUndoList() {
+    for (std::vector<cITSUserToolUndoable*>::iterator it = mUndoList.begin();
+         it != mUndoList.end(); ++it) {
+        if (*it) {
+            (*it)->Shutdown();
+            (*it)->Release();
+            *it = 0;
+        }
+    }
+    mUndoList.erase(mUndoList.begin(), mUndoList.end());
+}
+
 void cTSUserToolUndoManager::ReleaseRedoList() {
     for (std::vector<cITSUserToolUndoable*>::iterator it = mRedoList.begin();
          it != mRedoList.end(); ++it) {
