@@ -27,6 +27,9 @@ terminal from the repository root. The check should print matched function and b
 No game or GitHub login is needed for the check. If the compiler path is too long, use a
 short checkout path or set `$env:TS2_TOOLCHAIN = 'C:\ts2-toolchain'` and fetch again.
 
+Before you start matching, consider the [TS2Decomp lookup](../CONTRIBUTING.md#look-up-facts-in-ts2decomp). It shows
+class layouts and arguments, which are the hardest part of a first function.
+
 ## 2. Pick one function
 
 For new matches you need your own plain Sims2EP9.exe from the

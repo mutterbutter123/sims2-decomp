@@ -18,7 +18,7 @@ REMINDER = "Facts only: write your own code. Names are guesses unless a public s
 def folder():
     path = os.environ.get("TS2_REFERENCE") or project.local("reference")
     if not path:
-        raise SystemExit('No local copy set. Add "reference": "PATH" to local.json. This tool is optional.')
+        raise SystemExit('No local copy set. Add "reference": "PATH" to local.json. How to get it: CONTRIBUTING.md, "Look up facts in TS2Decomp".')
     path = pathlib.Path(path)
     if not (path / "db" / "functions.jsonl").is_file():
         raise SystemExit(f"{path} has no db/functions.jsonl. Point to the main folder of a TS2Decomp copy.")
