@@ -1,5 +1,7 @@
 // cTSUICommandTarget: an object that UI commands can be registered with and run on.
-#include "IGZUnknown.h"
+#include <list>
+#include <vector>
+#include "cRZAutoRefCount.h"
 
 // guess: member and method names are inferred from behaviour and the Mac version.
 
@@ -14,13 +16,29 @@ public:
     uint32 mRefCount;  // guess
 };
 
+class cUICommandTriggers {  // guess
+public:
+    virtual void Trigger00();
+    virtual void Trigger01();
+    virtual void Trigger02();
+    virtual void Trigger03();
+    virtual void Trigger04();
+    virtual void Trigger05();
+    virtual void Trigger06();
+    virtual void Trigger07();
+    virtual void Trigger08();
+    virtual void Trigger09();
+    virtual void Trigger10();
+    virtual bool Contains(uint32 trigger, bool exact);  // guess
+};
+
 class cITSUICommand : public cIGZUnknown {  // guess
 public:
     virtual void Command03();
     virtual void Command04();
-    virtual void Command05();
+    virtual uint32 GetId();  // guess
     virtual void Command06();
-    virtual void Command07();
+    virtual cUICommandTriggers* GetTriggers();  // guess
     virtual void Command08();
     virtual void Command09();
     virtual void Command10();
@@ -31,13 +49,13 @@ public:
     virtual void Command15();
     virtual void Command16();
     virtual void Command17();
-    virtual void Command18();
+    virtual void SetData(long data);  // guess
     virtual void Command19();
     virtual void Command20();
     virtual void Command21();
     virtual void Command22();
     virtual void Command23();
-    virtual void Command24();
+    virtual void SetContext(void* context);  // guess
     virtual void Command25();
     virtual void Command26();
     virtual void Command27();
@@ -51,7 +69,29 @@ public:
     virtual void PostExecute();  // guess
 };
 
-class cITSUICommandTarget : public cIGZUnknown {};  // guess
+class cITSUICommandTarget : public cIGZUnknown {  // guess
+public:
+    virtual void Target03();
+    virtual void Target04();
+    virtual void Target05();
+    virtual void Target06();
+    virtual void Target07();
+    virtual void Target08();
+    virtual void Target09();
+    virtual void Target10();
+    virtual void Target11();
+    virtual void Target12();
+    virtual void Target13();
+    virtual cITSUICommand* FindCommandById(uint32 id);  // guess
+    virtual cITSUICommand* FindCommandByTrigger(uint32 trigger);  // guess
+    virtual void Target16();
+    virtual bool DispatchCommand(cITSUICommand* command, uint32 options);  // guess
+    virtual void Target18();
+    virtual bool DispatchByTrigger(uint32 trigger, long data, void* context, uint32 options);  // guess
+    virtual bool DispatchById(uint32 id, long data, void* context, uint32 options);  // guess
+    virtual bool HasRegisteredTrigger(uint32 trigger);  // guess
+    virtual bool HasRegisteredId(uint32 id);  // guess
+};
 
 class cTSUICommandTarget : public cRZUnknown, public cITSUICommandTarget {
 public:
@@ -62,8 +102,15 @@ public:
     virtual ~cTSUICommandTarget();
     virtual bool AttemptExecuteCommand(cITSUICommand* command);
     virtual void ExecuteCommand(cITSUICommand* command);
+    virtual cITSUICommand* FindCommandByTrigger(uint32 trigger);  // guess
+    virtual bool DispatchByTrigger(uint32 trigger, long data, void* context, uint32 options);  // guess
+    virtual bool DispatchById(uint32 id, long data, void* context, uint32 options);  // guess
+    virtual bool HasRegisteredTrigger(uint32 trigger);  // guess
+    virtual bool HasRegisteredId(uint32 id);  // guess
 
-    char mUnknown0C[0x5c];  // guess
+    char mUnknown0C[0x48];  // guess
+    std::vector<cRZAutoRefCount<cITSUICommand>> mCommands;  // guess
+    std::list<cRZAutoRefCount<cITSUICommand>> mRegisteredCommands;  // guess
 };
 
 cTSUICommandTarget::cTSUICommandTarget() {}  // guess
@@ -82,6 +129,53 @@ bool cTSUICommandTarget::AttemptExecuteCommand(cITSUICommand* command) {
         ExecuteCommand(command);
         command->PostExecute();
         return true;
+    }
+    return false;
+}
+
+bool cTSUICommandTarget::DispatchByTrigger(uint32 trigger, long data, void* context, uint32 options) {
+    cITSUICommand* command = static_cast<cITSUICommandTarget&>(*this).FindCommandByTrigger(trigger);
+    if (command) {
+        command->SetData(data);
+        command->SetContext(context);
+        return static_cast<cITSUICommandTarget&>(*this).DispatchCommand(command, options);
+    }
+    return false;
+}
+
+bool cTSUICommandTarget::DispatchById(uint32 id, long data, void* context, uint32 options) {
+    cITSUICommand* command = static_cast<cITSUICommandTarget&>(*this).FindCommandById(id);
+    if (command) {
+        command->SetData(data);
+        command->SetContext(context);
+        return static_cast<cITSUICommandTarget&>(*this).DispatchCommand(command, options);
+    }
+    return false;
+}
+
+cITSUICommand* cTSUICommandTarget::FindCommandByTrigger(uint32 trigger) {
+    for (auto it = mCommands.begin(); it != mCommands.end(); ++it) {
+        cITSUICommand* command = *it;
+        if (command && command->GetTriggers()->Contains(trigger, false))
+            return command;
+    }
+    return 0;
+}
+
+bool cTSUICommandTarget::HasRegisteredTrigger(uint32 trigger) {
+    for (auto it = mRegisteredCommands.begin(); it != mRegisteredCommands.end(); ++it) {
+        const auto& command = *it;
+        if (command && command->GetTriggers()->Contains(trigger, false))
+            return true;
+    }
+    return false;
+}
+
+bool cTSUICommandTarget::HasRegisteredId(uint32 id) {
+    for (auto it = mRegisteredCommands.begin(); it != mRegisteredCommands.end(); ++it) {
+        const auto& command = *it;
+        if (command && command->GetId() == id)
+            return true;
     }
     return false;
 }

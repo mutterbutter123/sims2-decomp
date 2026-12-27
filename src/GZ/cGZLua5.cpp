@@ -14,6 +14,7 @@ extern "C" {
 lua_State* lua_open();                              // guess
 void lua_close(lua_State* state);                   // guess
 int lua_equal(lua_State*, int, int);  // guess
+int lua_rawequal(lua_State*, int, int);
 int lua_lessthan(lua_State*, int, int);
 double lua_tonumber(lua_State*, int);
 int lua_dobuffer(lua_State*, const char*, unsigned int, const char*);  // guess
@@ -23,6 +24,10 @@ const void* lua_topointer(lua_State*, int);
 int lua_gettop(lua_State* state);
 void lua_settop(lua_State* state, int index);
 const char* lua_tostring(lua_State* state, int index);
+void lua_pushnumber(lua_State* state, double value);
+void lua_pushstring(lua_State* state, const char* value);
+void lua_pushcclosure(lua_State* state, int (*function)(lua_State*), int upvalues);
+void lua_settable(lua_State* state, int index);
 int lua_getgccount(lua_State* state);
 int lua_getgcthreshold(lua_State* state);
 void lua_setgcthreshold(lua_State* state, int threshold);
@@ -88,7 +93,7 @@ public:
     virtual void LuaThread10();  // guess
     virtual void LuaThread11();  // guess
     virtual void LuaThread12();  // guess
-    virtual void LuaThread13();  // guess
+    virtual long GetThreadStatus();  // guess
     virtual void LuaThread14();  // guess
     virtual void LuaThread15();  // guess
     virtual void LuaThread16();  // guess
@@ -108,12 +113,12 @@ public:
     virtual void LuaThread30();  // guess
     virtual void LuaThread31();  // guess
     virtual void LuaThread32();  // guess
-    virtual void LuaThread33();  // guess
+    virtual bool IsBoolean(int index);  // guess
     virtual void LuaThread34();  // guess
     virtual void LuaThread35();  // guess
     virtual void LuaThread36();  // guess
     virtual bool Equal(int left, int right);  // guess
-    virtual void LuaThread38();  // guess
+    virtual bool RawEqual(int left, int right);  // guess
     virtual bool LessThan(int left, int right);  // guess
     virtual void LuaThread40();  // guess
     virtual void LuaThread41();  // guess
@@ -126,7 +131,7 @@ public:
     virtual void LuaThread48();  // guess
     virtual void LuaThread49();  // guess
     virtual void LuaThread50();  // guess
-    virtual void LuaThread51();  // guess
+    virtual void PushNumber(double value);  // guess
     virtual void LuaThread52();  // guess
     virtual void LuaThread53();  // guess
     virtual void LuaThread54();  // guess
@@ -156,6 +161,10 @@ public:
     virtual void LuaThread78();  // guess
     virtual void LuaThread79();  // guess
     virtual bool GetFunctionInfo(int index, void* out);  // guess
+    virtual void LuaThread81();  // guess
+    virtual void LuaThread82();  // guess
+    virtual void LuaThread83();  // guess
+    virtual void RegisterFunction(int (*function)(lua_State*), const char* name);  // guess
 };
 
 class cGZLua5Thread : public cRZUnknown, public cIGZLua5Thread {
@@ -165,12 +174,17 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual long GetThreadStatus();  // guess
+    virtual bool IsBoolean(int index);  // guess
     virtual bool Equal(int left, int right);  // guess
+    virtual bool RawEqual(int left, int right);  // guess
     virtual bool LessThan(int left, int right);  // guess
     virtual double ToNumber(int index);  // guess
+    virtual void PushNumber(double value);  // guess
     virtual int DoBuffer(const char* buffer, unsigned int size, const char* name);  // guess
     virtual int Load(lua_Reader reader, void* data, const char* name);  // guess
     virtual bool GetFunctionInfo(int index, void* out);  // guess
+    virtual void RegisterFunction(int (*function)(lua_State*), const char* name);  // guess
     uint32 mThreadId;   // 0x0c  guess
     lua_State* mState;  // 0x10  guess
     cRZAutoRefCount<cIGZUnknown> mpOwner;  // 0x14  guess
@@ -242,6 +256,7 @@ public:
     long Create(lua_State* state, long a, uint32 b);            // guess
     bool Destroy(lua_State* state, long id);                    // guess
     long Resume(lua_State* state, long id, long arguments);     // guess
+    long GetStatus(long id);                                   // guess
     cIGZLua5Thread** Find(long id);                             // guess
     void SetDebugName(const char* name);                        // guess
     void DetachDebugger();                                      // guess
@@ -251,6 +266,7 @@ public:
 
 void OpenLuaDebugLibrary(cGZLua5* lua);  // guess
 void RegisterLuaLibrary(cGZLua5* lua);   // guess
+cGZLua5ThreadMap* GetLuaThreadMap(lua_State* state);  // guess
 
 class cGZLua5 : public virtual cGZLua5Thread, public cIGZLua5 {
 public:
@@ -456,6 +472,24 @@ bool cGZLua5Thread::Equal(int left, int right) {
     return lua_equal(mState, left, right) != 0;
 }
 
+long cGZLua5Thread::GetThreadStatus() {
+    cGZLuaAutoLock lock;
+    cGZLua5ThreadMap* threads;
+    if (mState && mThreadId != static_cast<uint32>(-1) && (threads = GetLuaThreadMap(mState)))
+        return threads->GetStatus(mThreadId);
+    return -1;
+}
+
+bool cGZLua5Thread::IsBoolean(int index) {
+    cGZLuaAutoLock lock;
+    return lua_type(mState, index) == 1;  // LUA_TBOOLEAN
+}
+
+bool cGZLua5Thread::RawEqual(int left, int right) {
+    cGZLuaAutoLock lock;
+    return lua_rawequal(mState, left, right) != 0;
+}
+
 bool cGZLua5Thread::LessThan(int left, int right) {
     cGZLuaAutoLock lock;
     return lua_lessthan(mState, left, right) != 0;
@@ -464,6 +498,18 @@ bool cGZLua5Thread::LessThan(int left, int right) {
 double cGZLua5Thread::ToNumber(int index) {
     cGZLuaAutoLock lock;
     return lua_tonumber(mState, index);
+}
+
+void cGZLua5Thread::PushNumber(double value) {
+    cGZLuaAutoLock lock;
+    lua_pushnumber(mState, value);
+}
+
+void cGZLua5Thread::RegisterFunction(int (*function)(lua_State*), const char* name) {
+    cGZLuaAutoLock lock;
+    lua_pushstring(mState, name);
+    lua_pushcclosure(mState, function, 0);
+    lua_settable(mState, -10001);  // LUA_GLOBALSINDEX
 }
 
 int cGZLua5Thread::DoBuffer(const char* buffer, unsigned int size, const char* name) {

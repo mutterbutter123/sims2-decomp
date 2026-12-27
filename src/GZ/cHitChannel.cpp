@@ -60,6 +60,12 @@ public:
     virtual bool SetVelocity(float x, float y, float z) = 0;
     virtual void GetAll(float* x, float* y, float* z, float* vx, float* vy, float* vz) = 0;
     virtual bool SetAll(float x, float y, float z, float vx, float vy, float vz) = 0;
+    virtual void Snd3D09() = 0;  // guess
+    virtual void Snd3D10() = 0;  // guess
+    virtual void Snd3D11() = 0;  // guess
+    virtual void Snd3D12() = 0;  // guess
+    virtual void Snd3D13() = 0;  // guess
+    virtual bool Snd3D14(float value) = 0;  // guess
 };
 
 class cIGZSndUpdateTarget : public cIGZUnknown {
@@ -145,6 +151,7 @@ public:
     virtual bool SetVelocity(float x, float y, float z);
     virtual void GetAll(float* x, float* y, float* z, float* vx, float* vy, float* vz);
     virtual bool SetAll(float x, float y, float z, float vx, float vy, float vz);
+    virtual bool Snd3D14(float value);  // guess
 
     virtual bool SetRegisterValue(uint32 id, long value, bool notify);
     virtual long GetRegisterValue(uint32 id);
@@ -182,12 +189,12 @@ public:
     virtual void Extra44();  // guess
     virtual void Extra45();  // guess
     virtual void Extra46();  // guess
-    virtual void Extra47();  // guess
+    virtual void Extra47(float value);  // guess
     virtual void Extra48(float* out);  // guess
-    virtual void Extra49();  // guess
-    virtual void Extra50();  // guess
-    virtual void Extra51();  // guess
-    virtual void Extra52();  // guess
+    virtual bool SetInputDryLevel(float level);       // guess
+    virtual bool SetInputEffectLevel(float level);    // guess
+    virtual bool SetLowPassCutoff(long cutoff);       // guess
+    virtual bool SetHighPassCutoff(long cutoff);      // guess
     virtual bool Extra53(float value);  // guess
     virtual void Extra54();  // guess
 
@@ -537,6 +544,58 @@ bool cHitChannel::Extra53(float value) {  // guess
             result = effects->SetTimeMultiplier(value);
     }
     return result;
+}
+
+void cHitChannel::Extra47(float value) {
+    cRZAutoRefCount<cIGZSndEa3d> ea3d;
+    if (mSound) {
+        if (mSound->QueryInterface(0x6b0446eb, (void**)ea3d.AsPPObj()))
+            ea3d->Set20CAll(value);
+    }
+}
+
+bool cHitChannel::SetInputDryLevel(float level) {
+    bool result = false;
+    cRZAutoRefCount<cIGZSndEaEffects> effects;
+    if (mSound) {
+        if (mSound->QueryInterface(0x4b79c1a9, (void**)effects.AsPPObj()))
+            result = effects->SetInputDryLevel(level);
+    }
+    return result;
+}
+
+bool cHitChannel::SetInputEffectLevel(float level) {
+    bool result = false;
+    cRZAutoRefCount<cIGZSndEaEffects> effects;
+    if (mSound) {
+        if (mSound->QueryInterface(0x4b79c1a9, (void**)effects.AsPPObj()))
+            result = effects->SetInputEffectLevel(level);
+    }
+    return result;
+}
+
+bool cHitChannel::SetLowPassCutoff(long cutoff) {
+    bool result = false;
+    cRZAutoRefCount<cIGZSndEaEffects> effects;
+    if (mSound) {
+        if (mSound->QueryInterface(0x4b79c1a9, (void**)effects.AsPPObj()))
+            result = effects->SetLowPassCutoff(cutoff);
+    }
+    return result;
+}
+
+bool cHitChannel::SetHighPassCutoff(long cutoff) {
+    bool result = false;
+    cRZAutoRefCount<cIGZSndEaEffects> effects;
+    if (mSound) {
+        if (mSound->QueryInterface(0x4b79c1a9, (void**)effects.AsPPObj()))
+            result = effects->SetHighPassCutoff(cutoff);
+    }
+    return result;
+}
+
+bool cHitChannel::Snd3D14(float value) {
+    return RegisterSet().SetRegisterValue(0xffa6a614, static_cast<long>(value), false);
 }
 
 bool cHitChannel::Refresh() {  // guess
