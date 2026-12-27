@@ -3,7 +3,8 @@ from datetime import datetime
 import re
 import time
 
-RESERVE = 15
+RESERVE = 5  # reviews may use a provider up to 95%
+ROUND_RESERVE = 15  # agent rounds stop at 85%
 CLAUDE = "Claude Sonnet"
 CODEX = "GPT-6.2 Sol"
 GO = "DeepSeek V4.1 Flash"
@@ -62,10 +63,10 @@ def windows(provider, data):
     return []
 
 
-def eligible(provider, data):
+def eligible(provider, data, reserve=RESERVE):
     try:
         used = windows(provider, data)
-        return bool(used) and all(type(x) in (int, float) and 0 <= x < 100 - RESERVE
+        return bool(used) and all(type(x) in (int, float) and 0 <= x < 100 - reserve
                                   for x in used)
     except (AttributeError, KeyError, TypeError, ValueError, OverflowError, OSError):
         return False
