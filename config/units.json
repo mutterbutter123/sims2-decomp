@@ -7978,6 +7978,16 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZPagePool.cpp": {
+  "category": "game",
+  "functions": {
+   "?AllocatePage@cRZPagePool@@QAEPAXXZ": "a01be2bc",
+   "?FreePage@cRZPagePool@@QAEXPAUcRZPage@@@Z": "a01be02b",
+   "?ReusePage@cRZPagePool@@QAEXPAUcRZPage@@@Z": "a01be31b"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZPath.cpp": {
   "category": "game",
   "functions": {
