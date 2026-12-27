@@ -20,7 +20,7 @@ public:
     virtual void SetProductText(const char* name, const char* description, int price);  // guess
     virtual void Product01();  // guess
     virtual void Product02();  // guess
-    virtual void SetPriceRange(uint32 language, int low, int high);  // guess
+    virtual void Product03();  // guess
     virtual void Product04();  // guess
     virtual void Product05();  // guess
     virtual void Product06();  // guess
@@ -63,7 +63,6 @@ public:
     virtual bool GetProductID(uint32& id);  // guess
     virtual bool HasTip(uint32 index);  // guess
     virtual bool GetPriceRange(uint32 language, int* low, int* high);  // guess
-    virtual void SetPriceRange(uint32 language, int low, int high);  // guess
     cTSProduct();
     virtual ~cTSProduct();
     virtual void SetBuildTip(uint32 language, const char* text);  // guess
@@ -118,12 +117,6 @@ bool cTSProduct::GetProductID(uint32& id) {
 
 bool cTSProduct::HasTip(uint32 index) {
     return cTSResourceString(0x91, index, 0x7f606c7a, 0x2026960b).Load();
-}
-
-void cTSProduct::SetPriceRange(uint32 language, int low, int high) {
-    ProductPriceRange& range = mPrices[language];
-    range.mMin = low;
-    range.mMax = high;
 }
 
 bool cTSProduct::GetPriceRange(uint32 language, int* low, int* high) {
