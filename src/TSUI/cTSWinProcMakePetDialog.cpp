@@ -338,7 +338,9 @@ public:
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);  // guess
     void SetOutfitPage(uint32 id);                                      // guess
+    uint32 GetOutfitPage();                                             // guess
     void InitControls();                                                // guess
+    void UpdateControls(int page);                                      // guess
 
     uint32 mUnknown340[8];  // guess
 };
@@ -418,6 +420,15 @@ bool cTSWinProcMakePetDialog::onDetach(cIGZWin* window, const cGZMessage& messag
 
 uint32 cTSWinProcMakePetDialog::GetUIScriptID() {
     return 0xfeedbaa5;
+}
+
+void cTSWinProcMakePetDialog::OnActivateComp(uint32 id) {
+    if (GetOutfitPage() != id) {
+        SetOutfitPage(id);
+        InitControls();
+    } else {
+        UpdateControls(8);
+    }
 }
 
 bool cTSWinProcMakePetDialog::OnButtonPressed(uint32 id) {
