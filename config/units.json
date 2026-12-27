@@ -9595,6 +9595,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cFlagSet_const.cpp": {
+  "category": "game",
+  "functions": {
+   "?Test@cFlagSet@@QBE_NI@Z": "a07a9f5a"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cGraphicsCheats.cpp": {
   "category": "game",
   "functions": {
@@ -25406,6 +25414,7 @@
    "?QueryInterface@cTSWinProcPanelSatisfaction@@UAE_NIPAPAX@Z": "a067152a",
    "?RefreshPanel@cTSWinProcPanelSatisfaction@@UAEXXZ": "a06715e1",
    "?Shutdown@cTSWinProcPanelSatisfaction@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0671837",
+   "?UpdateSatisfaction@cTSWinProcPanelSatisfaction@@QAE_NXZ": "a0671a64",
    "?onCommand@cTSWinProcPanelSatisfaction@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06717fc"
   },
   "locals": {
