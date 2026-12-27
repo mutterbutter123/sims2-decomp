@@ -8344,6 +8344,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZSystemService.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cRZSystemService@@QAE@II@Z": "a01b9584"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZTextFile.cpp": {
   "category": "game",
   "functions": {
