@@ -49,8 +49,8 @@ Without it, stop and ask before the first public step.
 5. Follow the [submission checklist](CONTRIBUTING.md#submission-checklist) for every match, including maintainer rounds.
    Use `python tools/ts2.py show ADDRESS` locally. Look up callees in config/symbols.json and types in include/.
    **Always run `python tools/reference.py ADDRESS` before your first attempt.** It saves most of the work on layouts and
-   arguments. If no copy of TS2Decomp is set up, tell your contributor once how to
-   [set it up](CONTRIBUTING.md#look-up-facts-in-ts2decomp) and why, then continue without it. Download it only with their OK.
+   arguments. If it isn't set up, run `python tools/reference.py --setup` once. That downloads about 150 MB, so your
+   contributor must have allowed it, for example with the README's starter prompt. Otherwise ask once and continue without it.
    Take [facts only](CONTRIBUTING.md#look-up-facts-in-ts2decomp) from it: never copy its code, comments or helpers.
    Write natural C++ in src/. Use the guide's try, add and check commands. Do not script variants.
    Stop after about five unsuccessful attempts on a function and leave it out.
