@@ -66,7 +66,7 @@ public:
     virtual void Deselect();                                // guess
     virtual void Btn08();
     virtual void Btn09();
-    virtual void Btn10();
+    virtual bool IsSelected();                              // guess
     virtual void Btn11();
     virtual void Btn12();
     virtual void SetStyle(uint32 style);                    // guess
@@ -246,10 +246,11 @@ public:
     virtual uint32 GetNotifyData();
     virtual void Select(bool select);
 
-    void SetState(int state);  // guess
-    void onButtonClick();      // guess
-    void onBtnMouseEnter();    // guess
-    void onBtnMouseExit();     // guess
+    void SetState(int state);       // guess
+    void SetHilited(bool hilited);  // guess
+    void onButtonClick();           // guess
+    void onBtnMouseEnter();         // guess
+    void onBtnMouseExit();          // guess
 
     tProductPtr<cITSThumbnailAnimator> mAnimator;  // guess
     cWinPtr<cITSSoundOwner> mOwner;                // guess
@@ -348,4 +349,8 @@ void cTSWinProcCatalogThumbnail::Select(bool select) {
             mButton->Deselect();
         }
     }
+}
+
+void cTSWinProcCatalogThumbnail::onBtnMouseExit() {
+    if (!mButton || !mButton->IsSelected()) SetHilited(false);
 }
