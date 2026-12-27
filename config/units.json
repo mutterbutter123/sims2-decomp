@@ -21443,6 +21443,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUserToolDeckFoundation_IsRemoving.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsRemoving@cTSUserToolDeckFoundation@@QAE_NXZ": "a0693f31"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinActionQueueIcon.cpp": {
   "category": "game",
   "functions": {
