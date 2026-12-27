@@ -24386,6 +24386,7 @@
    "?Close@cTSWinProcMakePetDialog@@UAE_NXZ": "a06fbc7a",
    "?GetExitMessageID@cTSWinProcMakePetDialog@@UAEIXZ": "a06fbc6e",
    "?GetUIScriptID@cTSWinProcMakePetDialog@@UAEIXZ": "a06fbc74",
+   "?OnActivateComp@cTSWinProcMakePetDialog@@QAEXI@Z": "a06fbcad",
    "?OnButtonPressed@cTSWinProcMakePetDialog@@UAE_NI@Z": "a06fbcda",
    "?OnCancel@cTSWinProcMakePetDialog@@UAE_NXZ": "a06fbd70",
    "?QueryInterface@cTSWinProcMakePetDialog@@UAE_NIPAPAX@Z": "a06fc021",
