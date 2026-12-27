@@ -171,6 +171,7 @@ public:
 
     void UndoChanges();  // guess
     void RedoChanges();  // guess
+    void SwapPattern(const cWallLocator* locator);  // guess
 
     typedef std::map<cWallLocator, cWallPatternChangeEntry> tChanges;  // guess
     tChanges mChanges;  // guess
@@ -209,4 +210,10 @@ long cTSUserToolUndoableWallpaper::ResetSelf() {
     UndoChanges();
     mChanges.clear();
     return 0;
+}
+
+void cTSUserToolUndoableWallpaper::UndoChanges() {
+    for (tChanges::reverse_iterator it = mChanges.rbegin(); it != mChanges.rend(); ++it) {
+        SwapPattern(&it->first);
+    }
 }
