@@ -8369,6 +8369,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZSystemService.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cRZSystemService@@QAE@II@Z": "a01b9584"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZTextFile.cpp": {
   "category": "game",
   "functions": {
@@ -19127,7 +19135,9 @@
  "src/TS/cTSUserToolUndoable.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Destroy_range@V?$allocator@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@@std@@@std@@YAXPAV?$cRZAutoRefCount@VcITSUserToolUndoable@@@@QAV1@AAV?$allocator@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@@0@@Z": "a02226cc",
+   "??1cTSUserToolUndoable@@UAE@XZ": "a078ed0b",
    "??_G?$cRZAutoRefCount@VcITSUserToolUndoable@@@@QAEPAXI@Z": "a021450d",
    "??_GcTSUserToolUndoable@@UAEPAXI@Z": "a078ed3c",
    "?CommitAbsolutePostOperations@cTSUserToolUndoable@@QAEJXZ": "a078ef8c",
@@ -19159,6 +19169,8 @@
    "?UndoIt@cTSUserToolUndoable@@UAEJXZ": "a078f494",
    "?UndoPostOperations@cTSUserToolUndoable@@QAEJXZ": "a078f466",
    "?UndoPreOperations@cTSUserToolUndoable@@QAEJXZ": "a078f4fc",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@V?$allocator@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@@std@@@std@@AAEXXZ": "a022586c",
    "?clear@?$vector@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@V?$allocator@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@@std@@@std@@QAEXXZ": "a0225aac"
   },
   "locals": {
@@ -27052,6 +27064,7 @@
    "??_GcTSWinProcTwoGridsDialogBase@@UAEPAXI@Z": "a07c7e6b",
    "?DoWinProcMessage@cTSWinProcTwoGridsDialogBase@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07c7e8a",
    "?OnButtonPressed@cTSWinProcTwoGridsDialogBase@@UAE_NI@Z": "a07c7eaf",
+   "?Refresh@cTSWinProcTwoGridsDialogBase@@QAEXXZ": "a07c7f99",
    "?UpdateButtons@cTSWinProcTwoGridsDialogBase@@UAEXXZ": "a07c7f50",
    "?onDetach@cTSWinProcTwoGridsDialogBase@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c7fbc"
   },
@@ -27355,6 +27368,7 @@
    "??1cTSWinProcZodiacCtrl@@UAE@XZ": "a075e4ec",
    "??_GcTSWinProcZodiacCtrl@@UAEPAXI@Z": "a075e536",
    "?OnButtonClicked@cTSWinProcZodiacCtrl@@UAEXI@Z": "a075e5d1",
+   "?UpdateName@cTSWinProcZodiacCtrl@@QAEXXZ": "a075e614",
    "?onDetach@cTSWinProcZodiacCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075e6b8"
   },
   "locals": {

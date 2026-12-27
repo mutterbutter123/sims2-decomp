@@ -7,6 +7,8 @@ class cIGZMessage2 : public cIGZUnknown {
 class cTSSimulator;
 class cTerrainMessageRegistration {
 public:
+    cTerrainMessageRegistration();
+    ~cTerrainMessageRegistration();
     void Attach(cTSSimulator* sim, int flags);
     void RemoveAll(cTSSimulator* sim, int flags);
     int mData[1];
