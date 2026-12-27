@@ -36,6 +36,7 @@ public:
 
 class cTSTileIterator {  // guess
 public:
+    bool IsDone();
     cTSTileIterator& Next();
     cTSTileLocation GetCurrent();
 
@@ -103,6 +104,10 @@ cTSLocation PositionToLocation(const cVector3& position) {
 
 cVector3 LocationToPosition(const cTSLocation& location) {
     return cVector3(location.x, location.y, GetLocationHeight(location));
+}
+
+bool cTSTileIterator::IsDone() {
+    return mCurrent.level > mLast.level;
 }
 
 cTSTileIterator& cTSTileIterator::Next() {

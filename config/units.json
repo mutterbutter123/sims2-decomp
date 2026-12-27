@@ -8596,6 +8596,7 @@
    "?GetCurrent@cLocationIterator@@QAE?AUcTSTileLocation@@XZ": "a07f19e0",
    "?GetCurrent@cTSTileIterator@@QAE?AUcTSTileLocation@@XZ": "a07f1a10",
    "?GetSlotOffset@@YAPAUcVector3@@PAU1@PAVcITSSlot@@@Z": "a07dd0d0",
+   "?IsDone@cTSTileIterator@@QAE_NXZ": "a07f18e0",
    "?LocationToPosition@@YA?AUcVector3@@ABUcTSLocation@@@Z": "a07dddc0",
    "?Next@cTSTileIterator@@QAEAAV1@XZ": "a07f1840",
    "?PackedToTile@@YAPAUcTSTileLocation@@PAU1@ABUcTSPackedTile@@@Z": "a07dcb60",
