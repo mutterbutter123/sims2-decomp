@@ -9876,7 +9876,8 @@
   "category": "game",
   "functions": {
    "??0cMaterialName@@QAE@PBD_N@Z": "a0aeb730",
-   "??4cMaterialName@@QAEAAV0@ABV0@@Z": "a0aeb790"
+   "??4cMaterialName@@QAEAAV0@ABV0@@Z": "a0aeb790",
+   "?Clear@cMaterialName@@QAEXXZ": "a0aeb7e0"
   },
   "locals": {},
   "profile": "cpp"

@@ -18,6 +18,7 @@ class cMaterialName {  // guess
 public:
     cMaterialName(const char* name, bool create);  // guess
     cMaterialName& operator=(const cMaterialName& other);
+    void Clear();
 
     void* mPtr;  // guess
 };
@@ -32,4 +33,11 @@ cMaterialName& cMaterialName::operator=(const cMaterialName& other) {
     GetMaterialNameManager()->ReleaseMaterial(mPtr);
     mPtr = other.mPtr;
     return *this;
+}
+
+void cMaterialName::Clear() {
+    if (mPtr != (void*)-1) {
+        GetMaterialNameManager()->ReleaseMaterial(mPtr);
+        mPtr = (void*)-1;
+    }
 }
