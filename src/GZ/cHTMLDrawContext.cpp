@@ -6,6 +6,8 @@ struct cRZRect {  // guess
 
 class cHTMLDrawContext {
 public:
+    void FlushLine();
+    bool MeasureLine(long& remaining);  // guess
     void Prepare();
     void RestoreLeftMargin();
     void SetLeftMargin(long left);
@@ -87,4 +89,10 @@ void cHTMLDrawContext::ToScreenRect(const cRZRect& source, cRZRect& screen) {
     const long dy = mOffsetY;
     screen.mTop += dy;
     screen.mBottom += dy;
+}
+
+void cHTMLDrawContext::FlushLine() {
+    long remaining;
+    MeasureLine(remaining);
+    mLeft = mRight - remaining;
 }
