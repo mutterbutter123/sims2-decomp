@@ -19,10 +19,10 @@ For documentation fixes, skip the claim and game setup.
 <!-- progress -->
 | | Matched | Total | Progress |
 |---|---:|---:|---:|
-| Code (bytes) | 1,209,991 | 12,186,414 | **9.93%** |
-| Functions | 14,603 | 63,993 | 22.82% |
+| Code (bytes) | 1,210,416 | 12,186,414 | **9.93%** |
+| Functions | 14,614 | 63,993 | 22.84% |
 
-Functions matched from contributor source: 14,177. Public library source: 426 functions.
+Functions matched from contributor source: 14,188. Public library source: 426 functions.
 <!-- /progress -->
 
 The [progress page](https://mutterbutter123.github.io/sims2-decomp/) updates after a successful build on `main`. If these totals change, a checked pull request synchronizes the table and progress history. That update can take a few minutes or wait until the maintainer's reviewer is online.
@@ -100,6 +100,7 @@ This project was inspired by the [Fallout: New Vegas decompilation](https://gith
 - [sims2_mac_decomp](https://github.com/ChrisNonyminus/sims2_mac_decomp) publishes original names from the Mac version, useful for naming.
 - [gzcom-dll](https://github.com/nsgomez/gzcom-dll) (LGPL-2.1) documents SimCity 4's interfaces, which share an engine with this game. Many engine method names, parameter types and the order of methods come from it.
 - [Las Marionetas](https://github.com/OmniBlade/LasMarionetas) (GPL-2.0), a Sims 2 reimplementation, was used as a reference for names and types.
+- TS2Decomp by sbenson85 (MIT), a non-matching decompilation of the same game build, is a reference for class layouts, argument types and function boundaries.
 - Only facts such as names, types and method order were taken from the projects above, not their code or comments.
 - Lua 5.0 is copyright Tecgraf, PUC-Rio; see `third_party/lua-5.0/COPYRIGHT`.
 
