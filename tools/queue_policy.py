@@ -64,7 +64,7 @@ def current_checks(checks, pr, api):
 
 
 def pending_matches(api, now, exclude_head=None):
-    """Return address -> (PR number, verified time). Never execute PR contents."""
+    """Return address -> (PR number, verified time, author). Never execute PR contents."""
     pending = {}
     for pr in api("pulls?state=open&base=main&per_page=100", pages=True):
         n = pr["number"]
@@ -110,5 +110,5 @@ def pending_matches(api, now, exclude_head=None):
         if fresh["head"]["sha"] != sha or fresh["state"] != "open" or fresh["draft"]:
             continue
         for addr in candidates:
-            pending.setdefault(addr, (n, stamp))
+            pending.setdefault(addr, (n, stamp, pr["user"]["login"]))
     return pending

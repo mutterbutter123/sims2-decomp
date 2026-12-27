@@ -94,6 +94,7 @@ public:
     virtual void Win83();
     virtual void ShowWindow(int value);  // guess
     virtual void HideWindow();  // guess
+    virtual bool Win86();  // guess
 };
 
 // Owning pointer whose out-parameter accessor drops the old reference.
@@ -444,6 +445,12 @@ void cTSWinProcTrackItem::HideSoundButtons() {
 
 bool cTSWinProcTrackItem::IsSelected() {
     return mSelected;
+}
+
+void cTSWinProcTrackItem::onBtnMouseExit() {
+    if (mHilite->AsIGZWin()->Win86()) {
+        SetHilited(false);
+    }
 }
 
 cTSWinProcTrackItem::~cTSWinProcTrackItem() throw() {}  // guess

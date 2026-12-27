@@ -27,7 +27,7 @@ The workflow processes pending issues in issue-number order and preserves existi
 finish or release another one, then open a new request. Close rejected issues. Do not rename, reopen or relabel claims.
 If no label arrives, wait or ask a maintainer to rerun Function claims. Never start on a pending request.
 
-Close the issue to release early. Link a PR with `Closes #NUMBER`. If seven days pass, stop and check
+To release early, run `python tools/claim.py release NUMBER`. Link a PR with `Closes #NUMBER`. If seven days pass, stop and check
 for new work or an open PR before requesting again. An old label alone does not extend a reservation.
 This coordinates contributors who follow the workflow. It cannot lock files in private clones.
 
@@ -188,31 +188,28 @@ Large PRs remain manual merges. Protected project files still require maintainer
 
 ## Submission checklist
 
-Use this checklist for every matching PR, including maintainer rounds.
+Most held pull requests miss one of these points. Maintainer rounds follow them too.
 
-1. Refresh upstream main, check the current instructions, use a clean dedicated branch and confirm scope.
-   Check the allocation list before starting. A successful check on an open submission can temporarily
-   remove its added addresses from the pool for six hours. Earlier confirmed reservations keep priority.
-   The planner and upstream claim workflow both apply this protection. Recheck reservations before merge.
-2. Keep real functions in their natural source unit. Ordinary inline methods are fine. Avoid forcing
-   inlining, introducing synthetic helpers or splitting files to influence code generation.
-   Mark guesses with `// guess`. Explain surprising calls or layout assumptions with a short
-   source note when supported by local evidence. Never publish disassembly or executable bytes.
-3. For each new body, including constructors, destructors, operators and template helpers, verify
-   its registration in that source unit or place `// Not matching yet` on the line immediately
-   above the definition. For example, a declaration ending in a semicolon needs no marker.
-   A definition with an empty body still needs review. Document a constructor standing in to emit
-   tables. Do not bulk-mark bodies to silence warnings. Report fingerprint boundaries separately.
-4. Run the submission command for your workflow. Resolve source errors and examine each review warning.
-   The shared scanner is a heuristic. Reviewers still check ambiguous C++ and safety issues.
-   Verify no losses, the pushed revision, issue links, disclosures and the PR checklist.
-5. Watch the latest head. Correct source objections on that branch. For an uncertain reconstruction
-   document the evidence or escalate to a maintainer. Human objections and manual holds always block.
-   A reservation wait is separate from a source objection. Keep the other contributor's grant intact.
-   Omit the overlap or wait for release. The reviewer rechecks it and can retry an initial failed
-   reservation job once after release. Provider waits retry when capacity returns.
-   A superseded cancelled job is ignored only with a verified replacement in the same PR workflow.
-   Investigate other failed checks. Fetch again before editing a branch the reviewer may have updated.
+1. **Branch:** new for this pull request, with current upstream main merged in.
+2. **Every function you wrote** is recorded in `config/units.json` or has `// Not matching yet` on the line directly
+   above it. That includes constructors, destructors, operators, templates and small helpers.
+3. **Same settings:** the compiler settings of existing files stay as they are. A function that needs another profile
+   goes in its own source file, with a comment saying why.
+4. **Real code only:** no helpers, file splits, identical branches, macros or forced inlining to steer the compiler.
+5. **The game's code wins.** Keep its bugs and missing checks if the match depends on them. Add a one-line comment, for
+   example `// The game doesn't check this either.`, so the reviewer knows it's deliberate.
+6. **Explain odd lines** (an unused call, a strange cast) briefly. Mark guessed names `// guess`.
+7. **No game data:** no disassembly or executable bytes. Leave `config/fingerprints.csv` alone and report wrong function
+   boundaries in an issue.
+8. **Reservations stay open** until the merge closes them. Give one up with `python tools/claim.py release NUMBER`.
+9. **Run the check** and fix what it reports: `python tools/preflight.py --submit NUMBER ...`. Read its warnings.
+10. **If your pull request is held,** fix the cause on the same branch before pushing again.
+
+If a reservation was closed too early, reserve the function again with `python tools/claim.py start ADDRESS` and put the
+new number in the pull request's `Closes #NUMBER` line. Reopened reservations don't count.
+
+If the reviewer asks for something the game's code contradicts, say so in a comment on the pull request and wait for a
+maintainer. If someone else reserved a function in it, leave that function out or wait until they release it.
 
 ## How pull requests are merged
 
@@ -236,7 +233,7 @@ The maintainer's reviewer looks every two minutes while its computer is online. 
 The reviewer tries Claude Sonnet, GPT-6.2 Sol and DeepSeek V4.1 Flash (OpenCode Go)
 in that order, moving providers named in the AI disclosure to the end. Before each
 review or automated correction it checks the provider's subscription usage. It skips
-providers with missing readings or **15% or less remaining in any window**. A request
+providers with missing readings or **5% or less remaining in any window**. A request
 already in flight or usage elsewhere can still consume part of that reserve.
 
 The source status names the reviewer. When all providers are unavailable, review
