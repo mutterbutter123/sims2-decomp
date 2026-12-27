@@ -88,11 +88,14 @@ def cmd_try(args):
 def cmd_add(args):
     game, index, symbols = Game(), project.load_index(), project.load("symbols.json")
     units, unit = find_unit(args.source)
+    if unit["functions"] and args.profile not in (None, unit["profile"]):
+        raise SystemExit(f"{args.source} is recorded with profile {unit['profile']}. Leave out --profile, or put a function "
+                         f"that needs {args.profile} in its own source file with a comment saying why.")
     if args.profile:
         unit["profile"] = args.profile
     if args.include:
         unit["include"] = args.include
-    if args.category:
+    if args.category and not unit["functions"]:
         unit["category"] = args.category
     funcs = {f.name: f for f in functions(project.compile_unit(args.source, unit)) if f.code and not f.problem}
     given = {k: int(v, 16) for k, v in (x.rsplit("=", 1) for x in args.names)}
