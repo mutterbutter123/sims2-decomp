@@ -5581,6 +5581,7 @@
  "?CheckEntry@cTSNeighborhoodGroupData@@QAE_NJ@Z": "a0476a40",
  "?CheckForAction@cTSUserToolStandardAction@@QAEXHH@Z": "a068e260",
  "?CheckInput@cTSWinProcManageGroups@@QAE_NH@Z": "a0148260",
+ "?CheckInput@cTSWinProcSendSimsToCollege@@QAE_NH@Z": "a07be131",
  "?CheckOwnerTree@@YA_NPAVcITSCatalogOwner@@@Z": "a0743745",
  "?CheckPeerCertificate@@YAJPAUSSL@@PBD@Z": "a0c64812",
  "?CheckPlacementValid@@YA_NPAVcITSObject@@H@Z": "a07981f2",
