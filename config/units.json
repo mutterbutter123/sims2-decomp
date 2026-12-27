@@ -24875,6 +24875,7 @@
  "src/TSUI/cTSWinProcObjectThumbSale.cpp": {
   "category": "game",
   "functions": {
+   "?SetObject@cTSWinProcObjectThumbnail@@QAEXPAVcITSObject@@I_N@Z": "a078142d",
    "?SetSaleObject@cTSWinProcObjectThumbnail@@QAEXPAVcITSObject@@I_N@Z": "a078140c"
   },
   "locals": {},
