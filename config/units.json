@@ -22936,6 +22936,7 @@
  "src/TSUI/cTSWinProcEmployeePanel.cpp": {
   "category": "game",
   "functions": {
+   "?OnButtonClick@cTSWinProcEmployeePanel@@QAE_NI@Z": "a06f2bdd",
    "?onAttach@cTSWinProcEmployeePanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f4862",
    "?onCommand@cTSWinProcEmployeePanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f4c17",
    "?onDetach@cTSWinProcEmployeePanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f4df7"
