@@ -478,6 +478,7 @@ int cGZLua5Thread::Load(lua_Reader reader, void* data, const char* name) {
 
 bool cGZLua5Thread::GetFunctionInfo(int index, void* out) {
     cGZLuaAutoLock lock;
+    // The original calls lua_gettop at +0x1d (target a0c7dfa0) before lua_type and discards the result.
     lua_gettop(mState);
     if (lua_type(mState, index) == 6) {
         const LuaClosure* closure = static_cast<const LuaClosure*>(lua_topointer(mState, index));
