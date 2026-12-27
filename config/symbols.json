@@ -7706,6 +7706,7 @@
  "?SetSelectedLotIndex@cTSWinProcLotCatalog@@QAEXJ@Z": "a05daf4d",
  "?SetSelectedSim@cTSWinProcPhoneBookNeighbors@@QAEXI@Z": "a06e0afa",
  "?SetSelectedThumbnailIndex@cTSWinProcAlbumShotsBin@@QAEXI@Z": "a076297a",
+ "?SetSelection@cTSWinProcEmployeePanel@@QAEXI@Z": "a06f2c0a",
  "?SetSelection@cTSWinProcMaterialCatalog@@QAEXI_N@Z": "a07c2e2b",
  "?SetServiceRunning@cRZSystemService@@QAEX_N@Z": "a01b9690",
  "?SetShowNames@cTSWinProcGrid@@QAEX_N@Z": "a0747d75",
