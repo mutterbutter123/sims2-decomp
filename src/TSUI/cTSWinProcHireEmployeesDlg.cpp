@@ -94,7 +94,48 @@ public:
     virtual void Clear();  // guess
 };
 
-class cITSSimDescription : public cIGZUnknown {};  // guess
+class cITSSimDescription : public cIGZUnknown {  // guess
+public:
+    virtual void Description03();
+    virtual void Description04();
+    virtual void Description05();
+    virtual void Description06();
+    virtual void Description07();
+    virtual short GetID();
+};
+
+class cITSNeighborhood : public cIGZUnknown {  // guess
+public:
+    virtual void Neighborhood03();
+    virtual void Neighborhood04();
+    virtual void Neighborhood05();
+    virtual void Neighborhood06();
+    virtual void Neighborhood07();
+    virtual void Neighborhood08();
+    virtual void Neighborhood09();
+    virtual void Neighborhood10();
+    virtual void Neighborhood11();
+    virtual void Neighborhood12();
+    virtual void Neighborhood13();
+    virtual void Neighborhood14();
+    virtual void Neighborhood15();
+    virtual cITSSimDescription* GetSimDescription(long id, bool load);
+};
+
+class cITSNeighborhoodSystem : public cIGZUnknown {  // guess
+public:
+    virtual void System03();
+    virtual void System04();
+    virtual void System05();
+    virtual void System06();
+    virtual void System07();
+    virtual void System08();
+    virtual void System09();
+    virtual cITSNeighborhood* GetNeighborhood();
+};
+
+cITSNeighborhoodSystem* GetNeighborhoodSystem();
+void ReleaseManageExtra(cIGZUnknown* dialog, int result);  // guess
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
 
@@ -127,7 +168,12 @@ public:
     virtual void Proc24();
     uint32 mRefCount;  // guess
 };
-class cITSObjectDialog : public cIGZUnknown {};  // guess
+class cITSObjectDialog : public cIGZUnknown {
+public:
+    virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void SetDialogData(uint32 data);
+};  // guess
 
 class cITSWinProcHireEmployeesDialog : public cIGZUnknown {};  // guess
 
@@ -153,6 +199,13 @@ public:
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
 
+    virtual void SetDialogData(uint32 data);  // guess
+    void UpdatePortrait();          // guess
+    void UpdateSkills();            // guess
+    void UpdateHireButtons();       // guess
+    void UpdateWage();              // guess
+    void UpdateBadges();            // guess
+    void UpdateDetails();           // guess
     bool InitStrings();             // guess
     bool InitCandidatesListBox();   // guess
     bool InitSkillBars();           // guess
@@ -175,7 +228,8 @@ public:
     cRZString mUnhireText;                             // guess
     cRZString mHiredText;                              // guess
     cRZString mCountText;                              // guess
-    uint32 mUnknowne4[2];                              // guess
+    uint32 mResult;                                    // guess
+    uint32 mDialogData;                                // guess
     int mSelection;                                    // guess
     std::vector<long> mCandidates;                     // guess
     cRZAutoRefCount<cITSSimDescription> mDescription;  // guess
@@ -262,4 +316,32 @@ bool cTSWinProcHireEmployeesDialog::onBtnClickedID(cIGZWin* window, const cGZMes
         return OnHire();
     }
     return false;
+}
+
+void cTSWinProcHireEmployeesDialog::SetDialogData(uint32 data) {
+    mResult = 0;
+    mDialogData = data;
+}
+
+bool cTSWinProcHireEmployeesDialog::OnOk() {
+    if (!mDialog) return false;
+    ReleaseManageExtra(mDialog, 0);
+    mResult = 4;
+    return true;
+}
+
+void cTSWinProcHireEmployeesDialog::SelectCandidate(long id) {
+    if (mDescription && mDescription->GetID() == id) return;
+    cITSNeighborhood* neighborhood = GetNeighborhoodSystem()->GetNeighborhood();
+    if (!neighborhood) return;
+    mDescription = neighborhood->GetSimDescription(id, true);
+    if (mDialog) {
+        UpdatePortrait();
+        UpdateSkills();
+        UpdateHireButtons();
+        UpdateWage();
+        UpdateBadges();
+        UpdateDetails();
+        UpdateCandidates();
+    }
 }
