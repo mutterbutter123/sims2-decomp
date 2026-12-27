@@ -66,7 +66,12 @@ public:
 class cTSUserToolHost;  // guess
 class cIGZString;
 class cIGZVariant;
-class cIClassFactory;
+class cIClassFactory : public cIGZUnknown {  // guess
+public:
+    virtual bool CreateInstance(uint32 id, void** out);  // guess
+};
+
+float GetGroundHeight(const cTSLocation& location, uint32 flags);  // guess
 
 class cIBuildTool : public cIGZUnknown {  // guess
 public:
@@ -382,6 +387,7 @@ public:
     virtual void Deactivate();
     virtual void OnClick(const cTSLocation& location);
 
+    void SetPreviewState(int state);  // guess
     void SetCursorsForTool();                              // guess
     void RemoveQuadrilateral();                            // guess
     void EndOperation();                                   // guess
@@ -391,15 +397,21 @@ public:
 
     cRZAutoRefCount<cIBuildTool> mDeckTool;
     cRZAutoRefCount<cIBuildTool> mFoundationTool;
-    uint32 mUnknown70[8];
+    uint32 mUnknown70[2];
+    uint32 mHeightFlags;                     // guess
+    uint32 mUnknown7C[4];
+    uint32 mUnknown8C;
     long mMode;                              // guess
-    uint32 mUnknown94[3];
+    cTSLocation mStartLocation;              // guess
     bool mbQuadrilateral;                    // guess
-    uint32 mUnknownA4[7];
+    uint32 mUnknownA4[3];
+    float mStartHeight;                      // guess
+    uint32 mUnknownB4[3];
     bool mbUnknownC0, mbUnknownC1, mbUnknownC2;  // guess
     bool mbDragging;                         // guess
     bool mbUnknownC4;                        // guess
     bool mbFoundation;                       // guess
+    bool mbKeepLevel;                        // guess
     uint32 mUnknownC8[10];
     cRefSlot<cIGZCanvasView> mCanvas;        // guess
     cRefSlot<cIGZWinView> mPreview;          // guess
@@ -511,4 +523,32 @@ void cTSUserToolDeckFoundation::OnClick(const cTSLocation& location) {
         else
             SetCursorImage(mCursor198.GetImage());
     }
+}
+
+void cTSUserToolDeckFoundation::StartOperation(const cTSLocation& location) {
+    mbQuadrilateral = true;
+    mStartLocation = location;
+    if (!IsRemoving() && !mbKeepLevel && mStartLocation.level > 0)
+        --mStartLocation.level;
+    mStartHeight = GetGroundHeight(mStartLocation, mHeightFlags);
+    SetPreviewState(mStartLocation.level + 1);
+    if (mbFoundation) SetPreviewState(-1);
+}
+
+void cTSUserToolDeckFoundation::EndOperation() {
+    if (mUnknownA4[0] != mUnknownA4[1])
+        mUnknownA4[1] = mUnknownA4[0];
+    if (mbDragging)
+        RemoveUndoItem(mFoundationTool);
+    else
+        mFoundationTool->Shutdown();
+    cIClassFactory* factory = GetService();
+    if (mFoundationTool) {
+        cIBuildTool* old = mFoundationTool;
+        *mFoundationTool.AsPPObj() = 0;
+        old->Release();
+    }
+    factory->CreateInstance(0x6c1677a5, (void**)mFoundationTool.AsPPObj());
+    mbQuadrilateral = false;
+    SetCursorsForTool();
 }

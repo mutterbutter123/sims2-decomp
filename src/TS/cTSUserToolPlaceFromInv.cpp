@@ -10,9 +10,16 @@ struct cRZPoint {  // guess
     int x, y;
 };
 
+struct cLotPoint {  // guess
+    float x, y;
+};
+
 struct cCellRect {  // guess
     int left, top, right, bottom;
 };
+
+// guess
+bool __stdcall GetDraggedFrontEdge(const cLotPoint& start, const cLotPoint& end, long& edge);
 
 class cIGZMessage2 : public cIGZUnknown {
 public:
@@ -127,6 +134,70 @@ public:
     virtual bool KeyCommand(cIGZMessage2* message, bool handled) = 0;
 };
 
+class cITSNeighborhood : public cIGZUnknown {  // guess
+public:
+    virtual void Neighborhood03();
+    virtual void Neighborhood04();
+    virtual void Neighborhood05();
+    virtual void Neighborhood06();
+    virtual void Neighborhood07();
+    virtual void Neighborhood08();
+    virtual void Neighborhood09();
+    virtual void Neighborhood10();
+    virtual void Neighborhood11();
+    virtual void Neighborhood12();
+    virtual void Neighborhood13();
+    virtual void Neighborhood14();
+    virtual void Neighborhood15();
+    virtual void Neighborhood16();
+    virtual void Neighborhood17();
+    virtual void Neighborhood18();
+    virtual void Neighborhood19();
+    virtual void Neighborhood20();
+    virtual void Neighborhood21();
+    virtual void Neighborhood22();
+    virtual void Neighborhood23();
+    virtual void Neighborhood24();
+    virtual void Neighborhood25();
+    virtual void Neighborhood26();
+    virtual void Neighborhood27();
+    virtual void Neighborhood28();
+    virtual void Neighborhood29();
+    virtual void Neighborhood30();
+    virtual void Neighborhood31();
+    virtual void Neighborhood32();
+    virtual void Neighborhood33();
+    virtual void Neighborhood34();
+    virtual void Neighborhood35();
+    virtual void Neighborhood36();
+    virtual void Neighborhood37();
+    virtual void Neighborhood38();
+    virtual void Neighborhood39();
+    virtual void Neighborhood40();
+    virtual void Neighborhood41();
+    virtual void Neighborhood42();
+    virtual void Neighborhood43();
+    virtual void Neighborhood44();
+    virtual void Neighborhood45();
+    virtual void Neighborhood46();
+    virtual void Neighborhood47();
+    virtual void Neighborhood48();
+    virtual void Neighborhood49();
+    virtual void Neighborhood50();
+    virtual void Neighborhood51();
+    virtual void Neighborhood52();
+    virtual void Neighborhood53();
+    virtual void Neighborhood54();
+    virtual void Neighborhood55();
+    virtual void Neighborhood56();
+    virtual void Neighborhood57();
+    virtual void Neighborhood58();
+    virtual void Neighborhood59();
+    virtual void Neighborhood60();
+    virtual void Neighborhood61();
+    virtual void RemoveLot(long id);  // guess
+};
+
 class cTSNHoodUserToolBase : public cITSUserTool {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -136,7 +207,9 @@ public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
 
-    char mUnknown04[0x7c];
+    char mUnknown04[0x74];
+    cITSNeighborhood* mNeighborhood;  // guess
+    uint32 mUnknown7c;  // guess
     uint8 mRoadEdges[4];  // 80, guess
     char mUnknown84[0x64];
 };
@@ -146,6 +219,31 @@ public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
 
+    virtual void Tool11();  // guess
+    virtual void Tool12();  // guess
+    virtual void Tool13();  // guess
+    virtual void Tool14();  // guess
+    virtual void Tool15();  // guess
+    virtual void Tool16();  // guess
+    virtual void Tool17();  // guess
+    virtual void Tool18();  // guess
+    virtual void Tool19();  // guess
+    virtual void GetCell(const cLotPoint& point, long& x, long& y);  // guess
+    virtual bool IsValidCell(long x, long y);  // guess
+    virtual void Tool22();  // guess
+    virtual void Tool23();  // guess
+    virtual void Tool24();  // guess
+    virtual void Tool25();  // guess
+    virtual void Tool26();  // guess
+    virtual void Tool27();  // guess
+    virtual void Tool28();  // guess
+    virtual void BeginDrag(const cLotPoint& point);  // guess
+    virtual void Tool30();  // guess
+    virtual void MoveLot(const cLotPoint& point);  // guess
+    virtual void RotateLot(const cLotPoint& point);  // guess
+
+    void CreateLotPreview(long id, long edge, int flags);
+    void UpdateRotationCursor(long edge);  // guess
     void SetHighlight(int highlight);                                     // guess
     void RegisterKeys(uint32 id, int a, int b, int c);                    // guess
     void CancelPlacement();                                               // guess
@@ -180,7 +278,7 @@ public:
     virtual void Lot15();
     virtual void Lot16();
     virtual void Lot17();
-    virtual long GetAltitude(const cRZPoint& position, int flags);  // guess
+    virtual long GetLotID();  // guess
     virtual void Lot19();
     virtual void Lot20();
     virtual void Lot21();
@@ -210,22 +308,31 @@ public:
     virtual bool IsOKToPlaceLot();
     virtual bool PlaceLot(const cIGZString& name, int zoneType);
 
+    virtual void BeginDrag(const cLotPoint& point);  // guess
+    virtual void MoveLot(const cLotPoint& point);  // guess
+    virtual void RotateLot(const cLotPoint& point);  // guess
+
     void RemoveTentativelyAddedLotFromNeighborhood();  // guess
     void SetCurrentFrontEdge(long edge);
     void UpdatePlacementValidity();
     void GetLotRect(cCellRect& rect);
     bool PlaceLotInternal(const cIGZString& name);
-    void SetPreviewAltitude(long altitude);  // guess
+    void SetPreviewLocation(long id, const cRZPoint& position, int flags);  // guess
     bool CanPlaceLot(int flags, cITSInventoryLot* lot, cRZPoint position, long edge, bool check);  // guess
 
     bool mbInitialized;                          // ec, guess
     cRZPoint mLocation;                          // f0, guess
-    char mUnknownf8[0x20];
+    int mWidth, mHeight;  // guess
+    uint32 mUnknown100[2];  // guess
+    cLotPoint mDragStart;  // guess
+    bool mbDragging;  // guess
+    bool mbLocked;  // guess
+    char mUnknown112[6];  // guess
     bool mbPlacing;                              // 118, guess
     long mFrontEdge;                             // 11c, guess
     cRefHolder<cITSInventoryLot> mLot;           // 120, guess
     cRefHolder<cIGZUnknown> mInventory;          // 124, guess
-    cITSInventoryLot* mTentativeLot;                // 128, guess
+    cRefHolder<cITSInventoryLot> mTentativeLot;                // 128, guess
 };
 
 bool cTSUserToolPlaceLotFromInventory::QueryInterface(uint32 id, void** out) {
@@ -273,7 +380,7 @@ void cTSUserToolPlaceLotFromInventory::SetLocation(long x, long y) {
     if (!mbPlacing) {
         mLocation.x = x;
         mLocation.y = y;
-        SetPreviewAltitude(mTentativeLot->GetAltitude(mLocation, 0));
+        SetPreviewLocation(mTentativeLot->GetLotID(), mLocation, 0);
         UpdatePlacementValidity();
     }
 }
@@ -305,4 +412,60 @@ bool cTSUserToolPlaceLotFromInventory::PlaceLot(const cIGZString& name, int zone
     DeleteLotPreview();
     mbPlacing = false;
     return placed;
+}
+
+void cTSUserToolPlaceLotFromInventory::BeginDrag(const cLotPoint& point) {
+    if (!mbLocked) {
+        mbDragging = true;
+        mDragStart = point;
+    }
+}
+
+void cTSUserToolPlaceLotFromInventory::MoveLot(const cLotPoint& point) {
+    if (mbLocked || mbPlacing || !mTentativeLot) return;
+    long x, y;
+    GetCell(point, x, y);
+    if (IsValidCell(x, y)) SetLocation(x, y);
+}
+
+void cTSUserToolPlaceLotFromInventory::RotateLot(const cLotPoint& point) {
+    if (mbLocked || mbPlacing || !mbDragging) return;
+    long edge;
+    if (GetDraggedFrontEdge(mDragStart, point, edge)) {
+        SetCurrentFrontEdge(edge);
+        UpdateRotationCursor(edge);
+    }
+}
+
+void cTSUserToolPlaceLotFromInventory::GetLotRect(cCellRect& rect) {
+    if (!mTentativeLot) return;
+    long rotation = (mFrontEdge - mLot->GetFrontEdge() + 4) % 4;
+    int width, height;
+    if (rotation & 1) {
+        width = mHeight;
+        height = mWidth;
+    } else {
+        width = mWidth;
+        height = mHeight;
+    }
+    rect.left = mLocation.x;
+    rect.right = mLocation.x + width;
+    rect.top = mLocation.y;
+    rect.bottom = mLocation.y + height;
+}
+
+void cTSUserToolPlaceLotFromInventory::SetCurrentFrontEdge(long edge) {
+    if (!mbPlacing && mTentativeLot && edge != mFrontEdge) {
+        mFrontEdge = edge;
+        CreateLotPreview(mTentativeLot->GetLotID(), edge, 0);
+        UpdatePlacementValidity();
+    }
+}
+
+void cTSUserToolPlaceLotFromInventory::RemoveTentativelyAddedLotFromNeighborhood() {
+    if (mTentativeLot) {
+        long id = mTentativeLot->GetLotID();
+        mNeighborhood->RemoveLot(id);
+        mTentativeLot = 0;
+    }
 }

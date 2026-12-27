@@ -16,10 +16,16 @@ cITSMaterialNameManager* GetMaterialNameManager();  // guess
 // Name of a material, held by reference.
 class cMaterialName {  // guess
 public:
+    cMaterialName(const char* name, bool create);  // guess
     cMaterialName& operator=(const cMaterialName& other);
 
     void* mPtr;  // guess
 };
+
+cMaterialName::cMaterialName(const char* name, bool create) {
+    mPtr = GetMaterialNameManager()->CreateMaterial(name, create);
+    GetMaterialNameManager()->AddRefMaterial(mPtr);
+}
 
 cMaterialName& cMaterialName::operator=(const cMaterialName& other) {
     GetMaterialNameManager()->AddRefMaterial(other.mPtr);

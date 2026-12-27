@@ -1,6 +1,13 @@
 // cTSUserToolGroundCursor: a build tool that shows an effect as its cursor on the ground.
 #include "cTSUserTool.h"
 
+void cTSUserToolGroundCursor::StartCursor() {  // guess
+    if (mCursor) {
+        mCursor->SetPaused(false);
+        mCursor->SetHidden(false);
+    }
+}
+
 void cTSUserToolGroundCursor::StopCursor() {  // guess
     if (mCursor) {
         mCursor->SetHidden(true);

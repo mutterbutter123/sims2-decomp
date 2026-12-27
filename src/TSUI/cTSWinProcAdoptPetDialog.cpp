@@ -1,3 +1,4 @@
+#include <vector>
 // cTSWinProcAdoptPetDialog: the dialog for adopting a pet.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
@@ -148,6 +149,7 @@ cITSResourceFactory* GetResourceFactory();  // guess
 class cTSWinProcGrid : public cIGZUnknown {  // guess
 public:
     cTSWinProcGrid();
+    uint32 GetSelectedIndex();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -214,6 +216,7 @@ public:
     virtual bool OnButtonPressed(uint32 id);  // guess
     virtual bool OnOk();                      // guess
     virtual bool OnCancel();                  // guess
+    void SetButtonChecked(uint32 id, bool checked);  // guess
     void SetButtonState(uint32 id, bool state);  // guess
 
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
@@ -318,7 +321,7 @@ public:
     cTSPetInfo mPetInfo;                         // guess
     cRZString mName;                             // guess
     int mTab;                                    // guess
-    uint32 mUnknownac[9];                        // guess
+    std::vector<uint32> mPets[3];                        // guess
     uint32 mSelected[3];                         // guess
     int mMode;                                   // guess
 };
@@ -411,9 +414,35 @@ void cTSWinProcAdoptPetDialog::UpdateDialog() {
 void cTSWinProcAdoptPetDialog::UpdateGrid() {
     mTab = 0;
     for (int i = 0; i < 3; i++) {
-        if (mUnknownac[i * 3] != mUnknownac[i * 3 + 1]) {
+        if (!mPets[i].empty()) {
             mTab = i;
             return;
         }
     }
+}
+
+void cTSWinProcAdoptPetDialog::SetMode(eMode mode) {
+    if (mode != mMode) {
+        mMode = mode;
+        SetButtonState(0xd001, mMode == kMode0);
+        SetButtonState(0xd002, mMode == kMode1);
+    }
+    SetButtonChecked(0xb004, mMode == kMode0);
+    SetButtonChecked(0xb005, mMode == kMode1);
+}
+
+void cTSWinProcAdoptPetDialog::SetTab(eTab tab) {
+    if (tab != mTab) {
+        mTab = tab;
+        UpdatePetInfo();
+        UpdateButtons();
+    }
+    UpdateOkButton();
+}
+
+void cTSWinProcAdoptPetDialog::OnSelChange() {
+    int tab = mTab;
+    mSelected[tab] = mGrid->GetSelectedIndex();
+    UpdateButtons();
+    SelectPet();
 }

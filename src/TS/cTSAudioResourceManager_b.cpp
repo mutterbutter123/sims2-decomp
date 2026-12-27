@@ -90,6 +90,9 @@ struct sIntList {
     uint32 mData[2];
 };
 
+// guess: the preload queues are std::list instances walked with an iterator.
+typedef std::list<int> tPreloadList;  // guess
+
 class cTSAudioResourceManager : public cITSAudioResourceManager,
                                 public cIGZSndEventHandler,
                                 public cIGZSndUpdateTarget,
@@ -118,9 +121,15 @@ public:
     bool mbInitialized;                     // guess
     bool mbStarted;                         // guess
     cTSMessageRegistration mMessages;       // guess
-    uint32 mUnknown3c[68];
+    uint32 mUnknown3c[35];
+    tPreloadList mHitLists;                 // guess
+    uint32 mUnknownD0[3];
+    tPreloadList::iterator mHitListIter;    // guess
+    uint32 mUnknownE0[27];
     sIntList mIdleList;                     // guess
-    uint32 mUnknown154[21];
+    uint32 mUnknown154[19];
+    uint32 mPreloadIndex;                   // guess
+    uint32 mUnknown1A4[1];
     uint32 mConfigPropertySet;              // guess
 };
 
@@ -183,6 +192,12 @@ bool cTSAudioResourceManager::Stop() {
 
 uint32 cTSAudioResourceManager::ConfigPropertySet() {
     return mConfigPropertySet;
+}
+
+void cTSAudioResourceManager::BeginPreloadHitLists() {
+    mPreloadIndex = 0;
+    mHitListIter = mHitLists.begin();
+    SetPreloadState(6);
 }
 
 void cTSAudioResourceManager::Update(long time) {

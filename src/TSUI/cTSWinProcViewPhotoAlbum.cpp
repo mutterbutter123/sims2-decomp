@@ -196,9 +196,9 @@ public:
 class cITSPreviewThumbnail : public cIGZUnknown {  // guess
 public:
     virtual void Preview_03();
-    virtual void Preview_04();
+    virtual void Preview_04(cIGZUnknown* object);  // guess
     virtual void Preview_05();
-    virtual void Preview_06();
+    virtual void Preview_06();  // guess
     virtual void Preview_07();
     virtual void Preview_08();
     virtual void Preview_09();
@@ -314,6 +314,13 @@ bool cTSWinProcViewPhotoAlbum::onCommand(cIGZWin* window, const cGZMessage& mess
         return onBtnClickedID(window, message);
     }
     return false;
+}
+
+void cTSWinProcViewPhotoAlbum::UpdateAlbumShotsBin() {
+    if (mThumbnail) {
+        mThumbnail->Preview_04(mObject);
+        mThumbnail->Preview_06();
+    }
 }
 
 bool cTSWinProcViewPhotoAlbum::DoMessage(cIGZMessage2* message) {
