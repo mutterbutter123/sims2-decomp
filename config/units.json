@@ -26315,6 +26315,7 @@
    "?DoMessage@cTSWinProcSendSimsToCollege@@UAE_NAAUcGZMessage@@@Z": "a07be802",
    "?DoWinProcMessage@cTSWinProcSendSimsToCollege@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07be838",
    "?OnCancel@cTSWinProcSendSimsToCollege@@QAE_NXZ": "a07bed04",
+   "?OnOk@cTSWinProcSendSimsToCollege@@QAE_NXZ": "a07bed1c",
    "?QueryInterface@cTSWinProcSendSimsToCollege@@UAE_NIPAPAX@Z": "a07bed89",
    "?clear@?$_Tree@V?$_Tmap_traits@IV?$cWinPtr@VcITSPerson@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cWinPtr@VcITSPerson@@@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a0217ec1",
    "?onBtnClickedID@cTSWinProcSendSimsToCollege@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07bfbfb",
