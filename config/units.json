@@ -19981,6 +19981,16 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/TSUIUtils.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetUIResource@@YA_NIIPAPAXI@Z": "a0743877"
+  },
+  "locals": {
+   "__ehhandler$?GetUIResource@@YA_NIIPAPAXI@Z": "a0d1e5fd"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cInputEditFilter.cpp": {
   "category": "game",
   "functions": {

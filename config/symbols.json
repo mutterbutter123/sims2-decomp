@@ -6000,6 +6000,7 @@
  "?GetGZCLSID@cEdithMTObject@@UAEIXZ": "a0547490",
  "?GetGZCLSID@cTSPerson@@UAEIXZ": "a0519480",
  "?GetGZMessageSink@@YAPAVcIGZMessageSink@@XZ": "a09c5bd6",
+ "?GetGZResourceManager@@YAPAVcIGZPersistResourceManager@@XZ": "a09c5b26",
  "?GetGZSystemThing@@YAPAVcGZSystemThing@@XZ": "a014491b",
  "?GetGameMode@@YAPAVcTSGameMode@@XZ": "a020df9a",
  "?GetGameStateController@@YAPAVcTSGameStateController@@XZ": "a0147d00",
