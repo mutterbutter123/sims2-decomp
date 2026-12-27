@@ -38,7 +38,45 @@ public:
     virtual const XPrimParam* GetParam(XPrimParam* buffer) const;  // guess
 };
 
-class cITSObjectSelector : public cIGZUnknown {};  // guess
+// guess: the two context selectors are looked up by object GUID.
+class cITSObjectSelector : public cIGZUnknown {
+public:
+    virtual void Selector03(); virtual void Selector04(); virtual void Selector05();
+    virtual void Selector06(); virtual void Selector07(); virtual void Selector08();
+    virtual void Selector09(); virtual void Selector10(); virtual void Selector11();
+    virtual void Selector12(); virtual void Selector13(); virtual void Selector14();
+    virtual void Selector15(); virtual void Selector16(); virtual void Selector17();
+    virtual void Selector18(); virtual void Selector19(); virtual void Selector20();
+    virtual void Selector21(); virtual void Selector22(); virtual void Selector23();
+    virtual void Selector24(); virtual void Selector25(); virtual void Selector26();
+    virtual void Selector27();
+    virtual uint32 GetGUID();
+};
+
+class cITSObjectManager : public cIGZUnknown {  // guess
+public:
+    virtual void Manager03(); virtual void Manager04(); virtual void Manager05();
+    virtual void Manager06(); virtual void Manager07(); virtual void Manager08();
+    virtual void Manager09(); virtual void Manager10(); virtual void Manager11();
+    virtual void Manager12(); virtual void Manager13();
+    virtual cITSObjectSelector* GetSelector(uint32 guid);  // guess
+};
+
+class cITSNeighborhoodSystem : public cIGZUnknown {  // guess
+public:
+    virtual void System03(); virtual void System04(); virtual void System05();
+    virtual void System06(); virtual void System07(); virtual void System08();
+    virtual void System09(); virtual void System10(); virtual void System11();
+    virtual void System12(); virtual void System13(); virtual void System14();
+    virtual void System15(); virtual void System16(); virtual void System17();
+    virtual void System18(); virtual void System19(); virtual void System20();
+    virtual void System21(); virtual void System22(); virtual void System23();
+    virtual cITSObjectManager* GetObjectManager();  // guess
+};
+
+cITSNeighborhoodSystem* GetNeighborhoodSystem();
+extern cITSObjectSelector* gEdithPrimarySelector;  // guess
+extern cITSObjectSelector* gEdithSecondarySelector;  // guess
 
 bool IsAnimationSingleExit(int animation);  // guess
 
@@ -52,13 +90,13 @@ public:
     virtual bool IsSingleExit(const cITSBehaviorNode* node) = 0;
     virtual bool IsYielding(const cITSBehaviorNode* node) = 0;
     virtual void Language10() = 0;
-    virtual void Language11() = 0;
+    virtual bool DecodeConstant(short value, uint16& table, int& index) = 0;  // guess
     virtual void Language12() = 0;
-    virtual void Language13() = 0;
+    virtual bool DecodeTree(short value, uint16& tree, uint16& index) = 0;  // guess
     virtual void Language14() = 0;
     virtual void Language15() = 0;
-    virtual void Language16() = 0;
-    virtual void Language17() = 0;
+    virtual void SetPrimarySelector(uint32 guid) = 0;  // guess
+    virtual void SetSecondarySelector(uint32 guid) = 0;  // guess
 };
 
 class cEdithLanguage : public cIEdithLanguage {
@@ -73,6 +111,10 @@ public:
     virtual void GetTreeTypeName(long type, cIGZString& name);
     virtual bool IsSingleExit(const cITSBehaviorNode* node);
     virtual bool IsYielding(const cITSBehaviorNode* node);
+    virtual bool DecodeConstant(short value, uint16& table, int& index);  // guess
+    virtual bool DecodeTree(short value, uint16& tree, uint16& index);  // guess
+    virtual void SetPrimarySelector(uint32 guid);  // guess
+    virtual void SetSecondarySelector(uint32 guid);  // guess
     virtual ~cEdithLanguage();
 
     uint32 mRefCount;                          // +0x04 // guess
@@ -303,4 +345,46 @@ bool cEdithLanguage::IsYielding(const cITSBehaviorNode* node) {
         break;
     }
     return result;
+}
+
+bool cEdithLanguage::DecodeConstant(short value, uint16& table, int& index) {
+    int base;
+    switch ((value >> 13) & 3) {
+    case 0: base = 0x1000; break;
+    case 1: base = 0x2000; break;
+    case 2: base = 0x100; break;
+    default: return false;
+    }
+    table = base | ((value >> 7) & 0x3f) | ((value >> 9) & 0x40);
+    index = value & 0x7f;
+    return true;
+}
+
+bool cEdithLanguage::DecodeTree(short value, uint16& tree, uint16& index) {
+    int base;
+    switch ((value >> 13) & 7) {
+    case 0: base = 0x1000; break;
+    case 1: base = 0x2000; break;
+    case 2: base = 0x100; break;
+    default: return false;
+    }
+    tree = base + ((value >> 3) & 0x3ff);
+    index = value & 7;
+    return true;
+}
+
+void cEdithLanguage::SetPrimarySelector(uint32 guid) {
+    if (gEdithPrimarySelector && guid == gEdithPrimarySelector->GetGUID()) return;
+    if (gEdithPrimarySelector && !guid)
+        gEdithPrimarySelector = 0;
+    else if (guid)
+        gEdithPrimarySelector = GetNeighborhoodSystem()->GetObjectManager()->GetSelector(guid);
+}
+
+void cEdithLanguage::SetSecondarySelector(uint32 guid) {
+    if (gEdithSecondarySelector && guid == gEdithSecondarySelector->GetGUID()) return;
+    if (gEdithSecondarySelector && !guid)
+        gEdithSecondarySelector = 0;
+    else if (guid)
+        gEdithSecondarySelector = GetNeighborhoodSystem()->GetObjectManager()->GetSelector(guid);
 }
