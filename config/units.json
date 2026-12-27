@@ -8344,6 +8344,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZSystemService.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cRZSystemService@@QAE@II@Z": "a01b9584"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZTextFile.cpp": {
   "category": "game",
   "functions": {
@@ -9876,7 +9884,8 @@
   "category": "game",
   "functions": {
    "??0cMaterialName@@QAE@PBD_N@Z": "a0aeb730",
-   "??4cMaterialName@@QAEAAV0@ABV0@@Z": "a0aeb790"
+   "??4cMaterialName@@QAEAAV0@ABV0@@Z": "a0aeb790",
+   "?Clear@cMaterialName@@QAEXXZ": "a0aeb7e0"
   },
   "locals": {},
   "profile": "cpp"
@@ -24927,6 +24936,7 @@
  "src/TSUI/cTSWinProcObjectThumbSale.cpp": {
   "category": "game",
   "functions": {
+   "?SetObject@cTSWinProcObjectThumbnail@@QAEXPAVcITSObject@@I_N@Z": "a078142d",
    "?SetSaleObject@cTSWinProcObjectThumbnail@@QAEXPAVcITSObject@@I_N@Z": "a078140c"
   },
   "locals": {},
@@ -27003,6 +27013,7 @@
    "??_GcTSWinProcTwoGridsDialogBase@@UAEPAXI@Z": "a07c7e6b",
    "?DoWinProcMessage@cTSWinProcTwoGridsDialogBase@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07c7e8a",
    "?OnButtonPressed@cTSWinProcTwoGridsDialogBase@@UAE_NI@Z": "a07c7eaf",
+   "?Refresh@cTSWinProcTwoGridsDialogBase@@QAEXXZ": "a07c7f99",
    "?UpdateButtons@cTSWinProcTwoGridsDialogBase@@UAEXXZ": "a07c7f50",
    "?onDetach@cTSWinProcTwoGridsDialogBase@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c7fbc"
   },
@@ -27306,6 +27317,7 @@
    "??1cTSWinProcZodiacCtrl@@UAE@XZ": "a075e4ec",
    "??_GcTSWinProcZodiacCtrl@@UAEPAXI@Z": "a075e536",
    "?OnButtonClicked@cTSWinProcZodiacCtrl@@UAEXI@Z": "a075e5d1",
+   "?UpdateName@cTSWinProcZodiacCtrl@@QAEXXZ": "a075e614",
    "?onDetach@cTSWinProcZodiacCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075e6b8"
   },
   "locals": {
