@@ -87,3 +87,13 @@ void cTSProduct32BitGUID::CloneProduct(cTSProduct32BitGUID* other) {
     other->SetID(ID());
     if (HasProxy()) other->SetProxyID(ProxyID());
 }
+
+cTSProduct32BitGUID::~cTSProduct32BitGUID() {}
+
+bool cTSProduct32BitGUID::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0xce2cde3) return cTSProduct::QueryInterface(id, out);
+    *out = static_cast<cITSProduct32BitGUID*>(this);
+    AddRef();
+    return true;
+}
