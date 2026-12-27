@@ -21,3 +21,10 @@ void cTSWinProcObjectThumbnail::SetSaleObject(cITSObject* object, uint32 index, 
     mVisible = true;
     if (visible) Refresh();
 }
+
+void cTSWinProcObjectThumbnail::SetObject(cITSObject* object, uint32 index, bool visible) {
+    mObject = object;
+    mIndex = index;
+    mVisible = false;
+    if (visible) Refresh();
+}
