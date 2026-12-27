@@ -18,7 +18,7 @@ import review_queue as reviewer
 class Queue(unittest.TestCase):
     def setUp(self):
         self.now = dt.datetime.now(dt.timezone.utc)
-        self.pr = dict(number=4, head=dict(repo=dict(id=8), sha="a"*40, ref="task"),
+        self.pr = dict(number=4, user=dict(login="y"), head=dict(repo=dict(id=8), sha="a"*40, ref="task"),
                        base=dict(ref="main", sha="b"*40), labels=[], state="open", draft=False)
         self.run = dict(id=9, path=q.WORKFLOW, workflow_id=6, head_sha="a"*40, head_branch="task",
                         head_repository=dict(id=8), event="pull_request", conclusion="success",
@@ -64,12 +64,13 @@ class Queue(unittest.TestCase):
     def test_keep_earlier_grants(self):
         issue = dict(number=7, labels=[], title="Claim: a0000001", user=dict(login="x"),
                      created_at=self.now.isoformat())
-        def decide(stamp):
+        def decide(stamp, author="y"):
             return list(claim.decisions([issue], {"a0000001"}, self.now, lambda n: False,
-                                        {"a0000001": (4, stamp)}))
+                                        {"a0000001": (4, stamp, author)}))
         earlier = self.now-dt.timedelta(seconds=1)
         self.assertEqual(decide(earlier), [(7, "duplicate")])
         self.assertEqual(decide(self.now), [(7, "claim")])
+        self.assertEqual(decide(earlier, "x"), [(7, "claim")])
         issue["labels"] = [dict(name="claim")]
         self.assertEqual(decide(earlier), [])
 
@@ -81,6 +82,17 @@ class Queue(unittest.TestCase):
         self.assertFalse(list(body_review.diagnose(code, code, [])))
         for body in ("Example() {}", "~Example() {}", "operator int() { return 0; }"):
             self.assertTrue(list(body_review.diagnose("", body, []))[0][2])
+
+    def test_settings_stay(self):
+        old = {"a.cpp": dict(profile="cpp", category="game", functions={"f": "a0000001"})}
+        more = dict(old["a.cpp"], functions={"f": "a0000001", "g": "a0000002"}, copies={"g": "a0000002"})
+        self.assertFalse(body_review.settings(old, {"a.cpp": more, "b.cpp": dict(profile="cpp_size")}))
+        self.assertEqual(len(body_review.settings(old, {"a.cpp": dict(more, profile="cpp_size")})), 1)
+
+    def test_release_keeps_submitted(self):
+        pulls = [dict(number=4, body="Text\r\nCloses #12\r\n"), dict(number=5, body=None)]
+        self.assertEqual(claim.linked(pulls, 12), [4])
+        self.assertFalse(claim.linked(pulls, 1))
 
     def test_snapshot_deadline(self):
         with tempfile.TemporaryDirectory() as tmp:
