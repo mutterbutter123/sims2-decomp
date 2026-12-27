@@ -1,4 +1,5 @@
 // cTSMaterialCatalog: parsing of material creator identifiers.
+#include <cassert>
 #include <utility>
 
 #include "IGZUnknown.h"
@@ -26,6 +27,9 @@ cMaterialCreator ParseMaterialCreator(const char* text) {
             buffer[length++] = c;
             if (length == 8) {
                 buffer[8] = 0;
+                // The game writes each parsed group unconditionally; the assert
+                // documents the four-part limit and compiles out under NDEBUG.
+                assert(part < 4);
                 creator.mParts[part++] = HexStringToUint32(buffer);
                 length = 0;
             }
