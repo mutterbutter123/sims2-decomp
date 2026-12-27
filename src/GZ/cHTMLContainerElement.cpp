@@ -27,6 +27,8 @@ public:
     virtual bool IsClickable();  // guess
     virtual int Pick(cHTMLElement*& picked, long x, long y);
 
+    bool IsVisible(cHTMLDrawContext& context);  // guess
+
     uint32 mUnknown04;    // guess
     bool mbUnknown08;     // guess
     bool mbDrawn;         // guess
@@ -78,4 +80,25 @@ int cHTMLContainerElement::Pick(cHTMLElement*& picked, long x, long y) {
         }
     }
     return 0;
+}
+
+void cHTMLContainerElement::LayoutContainer(cHTMLDrawContext& context) {
+    auto it = mChildren.begin(), end = mChildren.end();
+    mbUnknown08 = false;
+    for (; it != end; ++it)
+        (*it)->Layout(context);
+}
+
+void cHTMLContainerElement::DrawContainer(cHTMLDrawContext& context) {
+    for (auto it = mChildren.begin(), end = mChildren.end(); it != end; ++it) {
+        cHTMLElement* child = *it;
+        if (child->IsVisible(context))
+            child->Draw(context);
+    }
+}
+
+cHTMLContainerElement::~cHTMLContainerElement() {
+    for (auto it = mChildren.begin(), end = mChildren.end(); it != end; ++it)
+        delete *it;
+    mChildren.clear();
 }
