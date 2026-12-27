@@ -6361,6 +6361,7 @@
    "?GetLineNumber@cHitSourceFile@@QAEJPAE@Z": "a0b3186b",
    "?GetServicePriority@cHitDebugInfo@@UAEJXZ": "a0b31865",
    "?LoadSymbolFile@cHitDebugInfo@@UAE_NABVcIGZString@@@Z": "a0b31b28",
+   "?OffsetForLine@cHitSourceFile@@AAEJJ@Z": "a0b31bc4",
    "?QueryInterface@cHitDebugInfo@@UAE_NIPAPAX@Z": "a0b31bed",
    "?Release@cHitDebugInfo@@UAEIXZ": "a0b31c4e",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
