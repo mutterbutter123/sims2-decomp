@@ -40,7 +40,8 @@ Without it, stop and ask before the first public step.
 4. Only start on CONFIRMED for this task's issue and address. For pending claims, run
    `python tools/claim.py status NUMBER`. Stop on errors, duplicate, limit, expiry, closure or changed address.
    Never edit titles, reopen issues, apply labels yourself or reuse another agent's reservation.
-5. Use `python tools/ts2.py show ADDRESS` locally. Look up callees in config/symbols.json and types in include/.
+5. Follow the [submission checklist](CONTRIBUTING.md#submission-checklist) for every match, including maintainer rounds.
+   Use `python tools/ts2.py show ADDRESS` locally. Look up callees in config/symbols.json and types in include/.
    Write natural C++ in src/. Use the guide's try, add and check commands. Do not script variants.
    Stop after about five unsuccessful attempts on a function, leave it out and release its claim.
    Report findings without disassembly.
@@ -67,7 +68,7 @@ Without it, stop and ask before the first public step.
    Fetch before pushing again, because it may have added a merge commit. Fix a failed check or a conflict yourself and push.
    On a `changes-requested` label, check the source review comment and the commit it names.
    Fetch the branch, review any automated correction and address the cause before pushing.
-   Do not retry an unchanged diff. Keep the attempt limit and update claim links if scope shrinks.
+   Do not resubmit an unchanged source hold. A pending reservation or quota wait retries automatically. Keep the attempt limit and update claim links if scope shrinks.
    If nothing happens for a day although the check passed, go through
    [what gets merged](CONTRIBUTING.md#how-pull-requests-are-merged) again, fix what doesn't fit, and otherwise tell your contributor.
 9. Keep the claims open until the merge, which closes them. Then go back to step 1 with new claims.

@@ -10,6 +10,7 @@ from datetime import datetime, timezone, timedelta
 import struct
 
 import project
+import queue_policy
 
 REPO = "mutterbutter123/sims2-decomp"
 PREFIX = f"repos/{REPO}/issues"
@@ -69,7 +70,18 @@ def held(issues, login, now):
                and not labels(i) & {"duplicate", "invalid"} for i in issues)
 
 
-def decisions(issues, available, now, edited):
+def pending(exclude=None):
+    def read(path, pages=False):
+        return api(f"repos/{REPO}/" + path, pages=pages)
+    return queue_policy.pending_matches(read, datetime.now(timezone.utc), exclude)
+
+
+def allocatable():
+    busy = pending()
+    return {a: size for a, size in remaining().items() if a not in busy}
+
+
+def decisions(issues, available, now, edited, submitted=None):
     # Preserve existing grants even if a lower-numbered request appears late.
     taken, count = set(), Counter()
     for issue in sorted(issues, key=lambda i: ("claim" not in labels(i), i["number"])):
@@ -78,6 +90,9 @@ def decisions(issues, available, now, edited):
             continue
         if not a or a not in available or expired(issue, now) or edited(n):
             yield n, "invalid"
+        elif (submitted and a in submitted and "claim" not in labels(issue)
+              and datetime.fromisoformat(issue["created_at"].replace("Z", "+00:00")) > submitted[a][1]):
+            yield n, "duplicate"
         elif a in taken:
             yield n, "duplicate"
         elif "claim" not in labels(issue) and count[issue["user"]["login"]] >= LIMIT:
@@ -92,7 +107,13 @@ def decisions(issues, available, now, edited):
 def reconcile():
     # Only the serialized upstream workflow calls this. Always drain the whole
     # queue because Actions can replace a pending run with a newer one.
-    for n, label in decisions(requests(), remaining(), datetime.now(timezone.utc), changed):
+    issues = requests()
+    submitted = pending() if any("claim" not in labels(i) for i in issues) else {}
+    for n, label in decisions(issues, remaining(), datetime.now(timezone.utc), changed, submitted):
+        if label == "duplicate":
+            addr = address(next(i for i in issues if i["number"] == n))
+            if addr in submitted:
+                print(f"#{n} overlaps verified PR #{submitted[addr][0]}")
         # Everything else treats a request over the limit like any other invalid one.
         api(f"{PREFIX}/{n}/labels", {"labels": ["limit", "invalid"] if label == "limit" else [label]})
         print(f"#{n} -> {label}")
@@ -212,7 +233,7 @@ def main():
             import preflight
             preflight.current_branch(fresh=True)
     issues = requests()
-    free = choices(remaining(), issues)
+    free = choices(allocatable(), issues)
     if args.command == "batch" or (args.command == "list" and (args.class_name or args.tier)):
         return plan(args, free, issues, api("user")["login"] if args.command == "batch" else None)
     pool = starters(free)
@@ -228,7 +249,7 @@ def main():
     if args.address:
         a = args.address.lower()
         if a not in free:
-            raise SystemExit("Unknown, matched or already requested. Run python tools/claim.py list.")
+            raise SystemExit("Unknown, matched, submitted for review or already requested. Run python tools/claim.py list.")
     elif pool:
         a = random.choice(pool[:30])[1]
     else:

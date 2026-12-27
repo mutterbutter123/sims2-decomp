@@ -6,6 +6,9 @@ on:
 permissions:
   contents: read
   issues: write
+  actions: read
+  statuses: read
+  pull-requests: read
 concurrency:
   group: upstream-function-claims
   cancel-in-progress: false

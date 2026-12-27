@@ -1,3 +1,4 @@
+<!-- Follow CONTRIBUTING.md#submission-checklist. Verify registrations, // Not matching yet markers and guessed names. -->
 <!-- New PR? Use a fresh branch. Verify the pushed commit and the files shown on GitHub before submitting. -->
 
 **Claim issue** (for matches, use Closes #NUMBER)

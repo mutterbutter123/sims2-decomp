@@ -61,6 +61,12 @@ def check_push(remote, branch):
     require(f"{head}\t{ref}" in result, "Remote branch missing or different from HEAD. Check the push destination.")
 
 
+def check_pending(added):
+    pending = claim.pending(git("rev-parse", "HEAD").decode().strip())
+    overlaps = [f"{addr} (PR #{pending[addr][0]})" for addr in sorted(added & pending.keys())]
+    require(not overlaps, "Already submitted for review: " + ", ".join(overlaps))
+
+
 def additions(base):
     old = addresses(units_at(base))
     new = addresses(units_at("HEAD"))
@@ -87,8 +93,11 @@ def main():
         done = {f"{n:08x}" for n in addresses(units_at(base))}
         require(not held & done, "An active claim is already matched upstream. Reconcile it first.")
     elif args.submit:
+        from body_review import check
+        check(base)
         added = additions(base)
         verify_claims(args.submit, added)
+        check_pending(added)
         if args.pushed:
             check_push(args.pushed, branch)
         for script in (["tools/check_rules.py"], ["tools/check.py", "--base", base]):
