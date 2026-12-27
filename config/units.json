@@ -27313,6 +27313,7 @@
    "??1cTSWinProcZodiacCtrl@@UAE@XZ": "a075e4ec",
    "??_GcTSWinProcZodiacCtrl@@UAEPAXI@Z": "a075e536",
    "?OnButtonClicked@cTSWinProcZodiacCtrl@@UAEXI@Z": "a075e5d1",
+   "?UpdateName@cTSWinProcZodiacCtrl@@QAEXXZ": "a075e614",
    "?onDetach@cTSWinProcZodiacCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075e6b8"
   },
   "locals": {

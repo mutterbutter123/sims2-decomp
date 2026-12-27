@@ -12,6 +12,8 @@ struct cGZMessage {  // guess
 class cIGZWin : public cIGZUnknown {};           // guess
 class cIGZWinButton : public cIGZUnknown {};     // guess
 
+bool UpdateThumbnailButton(cIGZWin* window, uint32 id, bool value, bool refresh);  // guess
+
 // Owning reference to one button.
 template <class T>
 class cRefHolder {  // guess
@@ -75,8 +77,9 @@ public:
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual void OnButtonClicked(uint32 id);  // guess
 
-    void UpdateName();        // guess
-    void UpdateBackground();  // guess
+    uint16 GetSelectedZodiac();  // guess
+    void UpdateName();           // guess
+    void UpdateBackground();     // guess
 
     cRZAutoRefCount<cIGZWin> mParent;  // guess
 };
@@ -95,4 +98,11 @@ void cTSWinProcZodiacCtrl::OnButtonClicked(uint32 id) {
     cTSWinProcRadioGroup::OnButtonClicked(id);
     UpdateName();
     UpdateBackground();
+}
+
+void cTSWinProcZodiacCtrl::UpdateName() {
+    short selected = GetSelectedZodiac();
+    for (short i = 1; i <= 12; i++) {
+        UpdateThumbnailButton(mWindow, 0x4cdc0000 | i, i == selected, 0);
+    }
 }
