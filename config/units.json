@@ -27101,6 +27101,7 @@
    "?DoMessage@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZMessage2@@@Z": "a070b30c",
    "?DoWinProcMessage@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a070b393",
    "?QueryInterface@cTSWinProcViewPhotoAlbum@@UAE_NIPAPAX@Z": "a070b53c",
+   "?UpdateAlbumShotsBin@cTSWinProcViewPhotoAlbum@@QAEXXZ": "a070b772",
    "?onAttach@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070b9ce",
    "?onCommand@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070bb16",
    "?onDetach@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070bb34"
