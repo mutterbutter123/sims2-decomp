@@ -26913,6 +26913,7 @@
   "functions": {
    "??_GcTSWinProcSubNeighborhoodPreview@@UAEPAXI@Z": "a07db89b",
    "?DoWinProcMessage@cTSWinProcSubNeighborhoodPreview@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07db8ba",
+   "?SaveDescription@cTSWinProcSubNeighborhoodPreview@@QAEXXZ": "a07dbf9d",
    "?onBtnClickedID@cTSWinProcSubNeighborhoodPreview@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07dc2df",
    "?onCommand@cTSWinProcSubNeighborhoodPreview@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07dc31d",
    "?onDetach@cTSWinProcSubNeighborhoodPreview@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07dc50d"
