@@ -7216,6 +7216,17 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZHash.cpp": {
+  "category": "game",
+  "functions": {
+   "?HashName@@YAIPBD_N@Z": "a09cbbdd"
+  },
+  "locals": {
+   "?sCrc24Table@@3PAIA": "a10f51d0",
+   "?sHashInit@@3_NA": "a10f59d0"
+  },
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZIFStream.cpp": {
   "category": "game",
   "functions": {
@@ -8580,6 +8591,7 @@
    "??0cResourceManagerPtr@@QAE@XZ": "a020db69",
    "??0cSimulatorModeRef@@QAE@XZ": "a020dcb6",
    "??0cWinMgrRef@@QAE@XZ": "a020dbd8",
+   "?GetApplication@@YAPAVcITSApplication@@XZ": "a0211da3",
    "?GetCurrentLot@@YAPAVcITSLot@@XZ": "a020e0b2",
    "?GetDialogSource@@YAPAVcITSDialogSource@@XZ": "a020e031",
    "?GetGameMode@@YAPAVcTSGameMode@@XZ": "a020df9a",
@@ -10166,9 +10178,11 @@
  "src/TS/cSceneHandle_b.cpp": {
   "category": "game",
   "functions": {
+   "?GetMaterialSystem@@YAPAVcITSMaterialSystem@@XZ": "a0ae8900",
    "?GetTextureManager@@YAPAVcTextureManager@nGZSceneGraph@@XZ": "a0ae8750"
   },
   "locals": {
+   "__ehhandler$?GetMaterialSystem@@YAPAVcITSMaterialSystem@@XZ": "a0d1bd7d",
    "__ehhandler$?GetTextureManager@@YAPAVcTextureManager@nGZSceneGraph@@XZ": "a0d1bd7d"
   },
   "profile": "cpp"
@@ -13597,6 +13611,25 @@
    "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSMemoryDefinition@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSMemoryDefinition@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSMemoryDefinition@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSMemoryDefinition@@@@@std@@PAX@1@@Z": "a0d18e90"
   },
   "profile": "cpp"
+ },
+ "src/TS/cTSMessageRegistration.cpp": {
+  "category": "game",
+  "copies": {
+   "??$_Emplace@ABI@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_Tree_node@IPAX@std@@_N@1@ABI@Z": "a01c01b9",
+   "??$_Find_lower_bound@I@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@IPAX@std@@@1@ABI@Z": "a0144c95"
+  },
+  "functions": {
+   "??$_Emplace@ABI@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_Tree_node@IPAX@std@@_N@1@ABI@Z": "a01c01b9",
+   "??$_Find_lower_bound@I@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@IPAX@std@@@1@ABI@Z": "a0144c95",
+   "??$_Lower_bound_duplicate@I@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@IPAX@1@ABI@Z": "a0144d39",
+   "?Add@cTSMessageRegistration@@QAE_NI@Z": "a01c04a4",
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@QAEPAU?$_Tree_node@IPAX@2@U?$_Tree_id@PAU?$_Tree_node@IPAX@std@@@2@QAU32@@Z": "a0143f5f",
+   "?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@QAEXPAU?$_Tree_node@IPAX@2@@Z": "a014405e",
+   "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@QAEXPAU?$_Tree_node@IPAX@2@@Z": "a014411f",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+  },
+  "locals": {},
+  "profile": "cpp_size"
  },
  "src/TS/cTSMetaParticlesEffect.cpp": {
   "category": "game",
