@@ -13725,6 +13725,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSMaterialCatalog_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?ParseMaterialCreator@@YA?AUcMaterialCreator@@PBD@Z": "a04f8eb0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSMemberDtors.cpp": {
   "category": "game",
   "functions": {
