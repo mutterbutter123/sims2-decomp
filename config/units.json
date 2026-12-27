@@ -24734,6 +24734,7 @@
    "?SetObjectSort@cTSWinProcNeighborhoodUCPSubPanelCANHObjects@@QAEXJ@Z": "a05dc73f",
    "?SetVisible@cTSWinProcNeighborhoodUCPSubPanelCANHObjects@@UAEX_N@Z": "a05dc795",
    "?Shutdown@cTSWinProcNeighborhoodUCPSubPanelCANHObjects@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a05dcbc3",
+   "?ToggleSortButton@cTSWinProcNeighborhoodUCPSubPanelCANHObjects@@QAEXK@Z": "a05dc8a8",
    "?onBtnClickedID@cTSWinProcNeighborhoodUCPSubPanelCANHObjects@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a05dca8c",
    "?onCommand@cTSWinProcNeighborhoodUCPSubPanelCANHObjects@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a05dcb6e"
   },
