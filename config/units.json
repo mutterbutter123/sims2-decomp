@@ -25797,6 +25797,7 @@
   "category": "game",
   "functions": {
    "??$_Emplace_one_at_back@F@?$vector@FV?$allocator@F@std@@@std@@AAEAAF$$QAF@Z": "a06df2de",
+   "??1cTSWinProcPhoneServices@@UAE@XZ": "a06e28c6",
    "??_GcTSWinProcPhoneServices@@UAEPAXI@Z": "a06e28f3",
    "?AddAvailableServices@cTSWinProcPhoneServices@@UAEXXZ": "a06e2915",
    "?OnOk@cTSWinProcPhoneServices@@UAE_NXZ": "a06e2a0a",
