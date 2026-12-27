@@ -211,6 +211,17 @@ public:
 
 typedef std::vector<cRZAutoRefCount<cITSProduct> > cProductList;  // guess
 
+class cITSFragment : public cIGZUnknown {  // guess
+public:
+    virtual void Fragment03(); virtual void Fragment04(); virtual void Fragment05();
+    virtual void Fragment06(); virtual void Fragment07(); virtual void Fragment08();
+    virtual void Fragment09(); virtual void Fragment10(); virtual void Fragment11();
+    virtual void Fragment12(); virtual void Fragment13(); virtual void Fragment14();
+    virtual void Fragment15(); virtual void Fragment16(); virtual void Fragment17();
+    virtual void Fragment18(); virtual void Fragment19(); virtual void Fragment20();
+    virtual uint32 GetProductID();  // guess
+};
+
 class cITSFragmentManager : public cIGZUnknown {  // guess
 public:
     virtual void Manager03();
@@ -219,10 +230,15 @@ public:
     virtual void Manager06();
     virtual void Manager07();
     virtual void Manager08();
-    virtual uint32 GetFragmentCount(nTSCASCore::cITSBinInfo* bin);  // guess
+    virtual std::vector<cITSFragment*>* GetFragments(nTSCASCore::cITSBinInfo* bin);  // guess
     virtual void Manager10();
     virtual uint32 MoveFragment(uint32 index, cTSWinProcSortDialog::eMoveDir dir,
                                 const cGZPersistResourceKey& key);  // guess
+    virtual void Manager12(); virtual void Manager13(); virtual void Manager14();
+    virtual void Manager15(); virtual void Manager16(); virtual void Manager17();
+    virtual void Manager18(); virtual void Manager19(); virtual void Manager20();
+    virtual void Manager21(); virtual void Manager22();
+    virtual cITSProduct* GetProduct(uint32 id);  // guess
 };
 
 class cITSDialogSource {  // guess
@@ -277,9 +293,9 @@ public:
     uint32 GetProdIdxFromFragIdx(uint32 index);     // guess
 
     cRZAutoRefCount<cITSFragmentManager> mManager;    // guess
-    nTSCASCore::cITSBinInfo* mCollection;             // guess
+    cRZAutoRefCount<nTSCASCore::cITSBinInfo> mCollection;             // guess
     cProductList mProducts;                           // guess
-    uint32 mFragmentCount;                            // guess
+    std::vector<cITSFragment*>* mFragments;                            // guess
     std::vector<uint32> mProductFragments;            // guess
 };
 
@@ -307,7 +323,7 @@ bool cTSWinProcProductSortDialog::onAttach(cIGZWin* window, const cGZMessage& me
 
 bool cTSWinProcProductSortDialog::onDetach(cIGZWin* window, const cGZMessage& message) {
     mProducts.clear();
-    mFragmentCount = 0;
+    mFragments = 0;
     mProductFragments.clear();
     mManager = 0;
     return cTSWinProcSortDialog::onDetach(window, message);
@@ -319,7 +335,7 @@ void cTSWinProcProductSortDialog::UpdateData() {
         cITSDialogSource* source = GetDialogSource();
         mManager = source ? source->GetFragmentManager() : 0;
     }
-    if (mManager) mFragmentCount = mManager->GetFragmentCount(mCollection);
+    if (mManager) mFragments = mManager->GetFragments(mCollection);
     UpdateProductsFromFragments();
     cTSWinProcGrid* current = mGrid;
     cRZAutoRefCount<cTSWinProcProductsGrid> grid;
@@ -350,4 +366,21 @@ uint32 cTSWinProcProductSortDialog::DoMove(uint32 index, eMoveDir dir) {
 
 bool cTSWinProcProductSortDialog::GetCaptionText(cIGZString& text) {
     return mCollection && GetBinName(mCollection, text) ? true : false;
+}
+
+uint32 cTSWinProcProductSortDialog::GetFragIdxFromProdIdx(uint32 index) {
+    return index < mProductFragments.size() ? mProductFragments[index] : 0xffffffff;
+}
+
+uint32 cTSWinProcProductSortDialog::GetProdIdxFromFragIdx(uint32 index) {
+    uint32 count = mFragments ? mFragments->size() : 0;
+    if (index >= count) return 0xffffffff;
+    if (mProductFragments.size() == count) return index;
+    uint32 products = 0;
+    for (uint32 i = 0; i <= index; ++i) {
+        cITSFragment* fragment = mFragments->at(i);
+        if (fragment && mManager->GetProduct(fragment->GetProductID()))
+            ++products;
+    }
+    return products - 1;
 }

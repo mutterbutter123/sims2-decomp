@@ -997,7 +997,6 @@ bool cGZSndEa::Snd35(const char* text, long, long flags) {
     return Snd36(&path, flags);
 }
 
-// Not matching yet
 bool cGZSndEa::Ea39(long value) {
     if (mPlayInfo.mUnknown68 == -1) return false;
     value = value < 1000 ? 1000 : value;
@@ -1006,7 +1005,8 @@ bool cGZSndEa::Ea39(long value) {
     if (value > 100000) value = 100000;
     long scaled = (value << 12) / rate;
     long limited = scaled > 0xffff ? 0xffff : scaled;
-    long clamped = limited > 0 ? limited : 0;
+    long clamped = 0;
+    if (limited > 0) clamped = limited;
     SND_entercritical();
     int result = SND_unknown82d1(mHandle, clamped);
     SND_leavecritical();

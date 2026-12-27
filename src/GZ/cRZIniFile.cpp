@@ -46,6 +46,7 @@ public:
 class cRZFile : public cIGZFile {  // guess: the members are not used here
 public:
     cRZFile();
+    explicit cRZFile(const cRZString& path);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -66,6 +67,7 @@ public:
     typedef std::map<cRZString, cRZString> tSectionNameMap;
 
     cRZIniFile();
+    explicit cRZIniFile(const cRZString& path);
     virtual ~cRZIniFile();
     virtual const cRZString& GetPath() const;
     virtual void SetPath(const cRZString& path);
@@ -101,6 +103,13 @@ public:
 cRZIniFile::cRZIniFile()
     : mbLeaveOpen(true), mbSectionsLoaded(false), mpFile(0), mbOpenForWrite(false) {
     mpFile = new cRZFile;
+    mpFile->AddRef();
+    mpFile->SetBuffering(0x1000, 0);
+}
+
+cRZIniFile::cRZIniFile(const cRZString& path)
+    : mPath(path), mbLeaveOpen(true), mbSectionsLoaded(false), mpFile(0) {
+    mpFile = new cRZFile(path);
     mpFile->AddRef();
     mpFile->SetBuffering(0x1000, 0);
 }

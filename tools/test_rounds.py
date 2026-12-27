@@ -36,7 +36,10 @@ class Rounds(unittest.TestCase):
                            dict(merged=True, merge_commit_sha="xyz")]
         rounds.watch(1)
         sleep.assert_called_once_with(120)
-        api.side_effect = [dict(pr, labels=[dict(name="changes-requested")])]
+        api.side_effect = [dict(pr, labels=[dict(name="changes-requested")]),
+                           {"check_runs": []}, {"state": "success"}, dict(merged=True, merge_commit_sha="xyz")]
+        rounds.watch(1)
+        api.side_effect = [dict(pr, labels=[dict(name="hold")])]
         with self.assertRaises(SystemExit):
             rounds.watch(1)
         api.side_effect = [pr, {"check_runs": [{"conclusion": "failure"}]}]

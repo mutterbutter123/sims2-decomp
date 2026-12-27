@@ -111,6 +111,8 @@ def main():
                 "Large PR: split it or obtain independent collaborator approval on this head and rerun.")
     old, new = addresses(units_at(base)), addresses(units_at("HEAD"))
     require(old <= new, "Lost registered matches: " + ", ".join(f"{a:08x}" for a in sorted(old-new)))
+    from body_review import check
+    check(base)
     if new - old:
         issues = api("issues?state=open&labels=claim&per_page=100", True)
         template = git("show", base + ":.github/pull_request_template.md").decode()

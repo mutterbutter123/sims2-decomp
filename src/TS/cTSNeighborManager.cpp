@@ -218,7 +218,7 @@ public:
     virtual void Neighbor13();
     virtual void Neighbor14();
     virtual void Neighbor15();
-    virtual void Neighbor16();
+    virtual short GetPersonData(int index);
     virtual void Neighbor17();
     virtual void Neighbor18();
     virtual void Neighbor19();
@@ -239,7 +239,7 @@ public:
     virtual void Neighbor34();
     virtual void Neighbor35();
     virtual void Neighbor36();
-    virtual void Neighbor37();
+    virtual void Neighbor37(bool flag);
     virtual void Neighbor38();
     virtual void Neighbor39();
     virtual void Neighbor40();
@@ -291,6 +291,84 @@ public:
     virtual void Index03();
     virtual void Remove(long id);
     virtual void Erase(long id);
+    virtual void Index06();
+    virtual void Index07();
+    virtual void Index08();
+    virtual void Index09();
+    virtual void Index10();
+    virtual void Index11();
+    virtual void Index12();
+    virtual void Index13();
+    virtual void Index14();
+    virtual void Index15();
+    virtual void Index16();
+    virtual void Index17();
+    virtual void Index18();
+    virtual void Index19();
+    virtual void Index20();
+    virtual void Index21();
+    virtual void Index22();
+    virtual void Index23();
+    virtual void Index24();
+    virtual void Index25();
+    virtual void Index26();
+    virtual void Index27();
+    virtual void Index28();
+    virtual void Index29();
+    virtual void Index30();
+    virtual void Index31();
+    virtual void Index32();
+    virtual void Index33();
+    virtual void Index34();
+    virtual void Index35();
+    virtual void Index36();
+    virtual void Index37();
+    virtual void Index38();
+    virtual void Index39(uint16 id);
+};
+
+class cITSFamily {  // guess
+public:
+    virtual void Family00();
+    virtual void Family01();
+    virtual void Family02();
+    virtual void Family03();
+    virtual void Family04();
+    virtual void Family05();
+    virtual void Family06();
+    virtual void Family07();
+    virtual void Family08();
+    virtual void Family09();
+    virtual void Family10();
+    virtual void Family11();
+    virtual void Family12();
+    virtual void Family13();
+    virtual void Family14();
+    virtual void Family15();
+    virtual void Family16();
+    virtual void Family17();
+    virtual void Family18();
+    virtual void Family19();
+    virtual void Family20();
+    virtual void Family21();
+    virtual void Family22();
+    virtual void Family23(bool flag);
+};
+
+class cITSFamilyIndex {  // guess
+public:
+    virtual void Index00();
+    virtual void Index01();
+    virtual void Index02();
+    virtual void Index03();
+    virtual void Index04();
+    virtual void Index05();
+    virtual void Index06();
+    virtual void Index07();
+    virtual void Index08();
+    virtual void Index09();
+    virtual void Index10();
+    virtual cITSFamily* FindFamily(long id);
 };
 
 class cITSNeighborhoodSystem {
@@ -301,10 +379,10 @@ public:
     virtual void System03();
     virtual void System04();
     virtual void System05();
-    virtual void System06();
+    virtual cITSNeighborIndex* GetIndex06();
     virtual void System07();
     virtual void System08();
-    virtual void System09();
+    virtual cITSFamilyIndex* GetFamilyIndex();
     virtual void System10();
     virtual void System11();
     virtual void System12();
@@ -359,12 +437,12 @@ public:
     virtual void Manager16();
     virtual void Manager17();
     virtual void Manager18();
-    virtual void Manager19();
+    virtual void Manager19(cITSNeighbor* neighbor);
     virtual void Manager20();
-    virtual void Manager21();
+    virtual int Manager21(cITSNeighbor* neighbor);
     virtual void Manager22();
     virtual void Manager23();
-    virtual void Manager24();
+    virtual void Manager24(long value);
     virtual void Manager25();
     virtual void Manager26();
     virtual void Manager27();
@@ -398,6 +476,9 @@ public:
     virtual bool SetKey(const cGZPersistResourceKey& key);
     virtual bool SetInstance(uint32 instance);
     virtual bool DoMessage(cIGZMessage2* message);
+    virtual void Manager24(long value);
+    virtual void Manager19(cITSNeighbor* neighbor);
+    virtual void Manager30();
     virtual ~cTSNeighborManager();
 
     void ReadNeighbors(uint32 instance);
@@ -586,4 +667,33 @@ void cTSNeighborManager::RemoveNeighbor(cITSNeighbor* neighbor) {
     neighbor->Unload();
     cITSStateRegistryOwner* registry = GetStateRegistry();
     registry->RemoveState(neighbor->AsPersistResource()->GetKey());
+}
+
+void cTSNeighborManager::Manager24(long value) {
+    int result;
+    do {
+        result = 1;
+        for (tNeighborMap::iterator it = mNeighbors.begin(); it != mNeighbors.end(); ++it) {
+            cITSNeighbor* neighbor = it->second;
+            if (neighbor && neighbor->GetPersonData(0x43) == value) {
+                result = Manager21(neighbor);
+                break;
+            }
+        }
+    } while (!result);
+}
+
+void cTSNeighborManager::Manager19(cITSNeighbor* neighbor) {
+    neighbor->Neighbor37(true);
+    cITSFamilyIndex* index = GetNeighborhoodSystem()->GetFamilyIndex();
+    cITSFamily* family = index->FindFamily(neighbor->GetPersonData(0x3d));
+    if (family) family->Family23(true);
+}
+
+void cTSNeighborManager::Manager30() {
+    cITSNeighborIndex* index = GetNeighborhoodSystem()->GetIndex06();
+    for (tNeighborMap::iterator it = mNeighbors.begin(); it != mNeighbors.end(); ++it) {
+        cITSNeighbor* neighbor = it->second;
+        if (neighbor) index->Index39((uint16)neighbor->GetID());
+    }
 }

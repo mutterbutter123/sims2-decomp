@@ -114,7 +114,7 @@ public:
     virtual ~cGZExpatXmlParser();
 
     bool CreateParser();
-    void SaveErrorInfo();
+    bool SaveErrorInfo();  // guess
     long TranslateError(long code);  // guess
 
     uint32 mRefCount;  // guess
@@ -305,4 +305,15 @@ bool cGZExpatXmlParser::GetBase(cIGZString& base) {
         base.Copy(mBase);
     }
     return base.Strlen() != 0;
+}
+
+cGZExpatXmlParser::~cGZExpatXmlParser() {}
+
+bool cGZExpatXmlParser::SaveErrorInfo() {
+    mErrorCode = XML_GetErrorCode(mParser);
+    mByteIndex = XML_GetCurrentByteIndex(mParser);
+    mByteCount = XML_GetCurrentByteCount(mParser);
+    mLineNumber = XML_GetCurrentLineNumber(mParser);
+    mColumnNumber = XML_GetCurrentColumnNumber(mParser);
+    return mErrorCode != 0;
 }
