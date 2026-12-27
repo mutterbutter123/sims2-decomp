@@ -11,6 +11,8 @@ A matching decompilation of The Sims 2 Legacy Collection for Windows. The goal i
 
 Remove any permission you don't want to give; the agent then stops and asks at that step.
 
+- **Want to match functions faster?** Set up the [TS2Decomp lookup](CONTRIBUTING.md#look-up-facts-in-ts2decomp) first. It shows layouts and arguments that you would otherwise have to work out yourself. Strongly recommended, for people and agents.
+
 [See current claims](https://github.com/mutterbutter123/sims2-decomp/issues?q=is%3Aissue+is%3Aopen+label%3Aclaim) or read [how reservations work](CONTRIBUTING.md#reservations).
 For documentation fixes, skip the claim and game setup.
 
