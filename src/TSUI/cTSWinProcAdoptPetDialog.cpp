@@ -150,8 +150,6 @@ class cTSWinProcGrid : public cIGZUnknown {  // guess
 public:
     cTSWinProcGrid();
     uint32 GetSelectedIndex();  // guess
-    void SetItems(const std::vector<uint32>& items, bool append, bool refresh);  // guess
-    void SetSelectedIndex(uint32 index);  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -440,13 +438,6 @@ void cTSWinProcAdoptPetDialog::SetTab(eTab tab) {
         UpdateButtons();
     }
     UpdateOkButton();
-}
-
-void cTSWinProcAdoptPetDialog::UpdatePetInfo() {
-    if (mGrid) {
-        mGrid->SetItems(mPets[mTab], false, true);
-        mGrid->SetSelectedIndex(mSelected[mTab]);
-    }
 }
 
 void cTSWinProcAdoptPetDialog::OnSelChange() {
