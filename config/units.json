@@ -6045,6 +6045,32 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cHTMLDrawContext.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Copy_memmove@PAULeftMargin@cHTMLDrawContext@@PAU12@@std@@YAPAULeftMargin@cHTMLDrawContext@@PAU12@00@Z": "a01ab36d",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Emplace_one_at_back@ABULeftMargin@cHTMLDrawContext@@@?$vector@ULeftMargin@cHTMLDrawContext@@V?$allocator@ULeftMargin@cHTMLDrawContext@@@std@@@std@@AAEAAULeftMargin@cHTMLDrawContext@@ABU23@@Z": "a097cdf0",
+   "??$_Emplace_reallocate@ABULeftMargin@cHTMLDrawContext@@@?$vector@ULeftMargin@cHTMLDrawContext@@V?$allocator@ULeftMargin@cHTMLDrawContext@@@std@@@std@@AAEPAULeftMargin@cHTMLDrawContext@@QAU23@ABU23@@Z": "a097ce56",
+   "??$_Uninitialized_move@PAULeftMargin@cHTMLDrawContext@@V?$allocator@ULeftMargin@cHTMLDrawContext@@@std@@@std@@YAPAULeftMargin@cHTMLDrawContext@@QAU12@0PAU12@AAV?$allocator@ULeftMargin@cHTMLDrawContext@@@0@@Z": "a097d00b",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "?AddVerticalSpace@cHTMLDrawContext@@QAEXJ@Z": "a097d2d0",
+   "?Prepare@cHTMLDrawContext@@QAEXXZ": "a097d3c2",
+   "?RestoreLeftMargin@cHTMLDrawContext@@QAEXXZ": "a097d46f",
+   "?SetLeftMargin@cHTMLDrawContext@@QAEXJ@Z": "a097d48d",
+   "?ToScreenRect@cHTMLDrawContext@@QAEXABUcRZRect@@AAU2@@Z": "a097d5ec",
+   "?_Calculate_growth@?$vector@ULeftMargin@cHTMLDrawContext@@V?$allocator@ULeftMargin@cHTMLDrawContext@@@std@@@std@@ABEII@Z": "a097d651",
+   "?_Change_array@?$vector@ULeftMargin@cHTMLDrawContext@@V?$allocator@ULeftMargin@cHTMLDrawContext@@@std@@@std@@AAEXQAULeftMargin@cHTMLDrawContext@@II@Z": "a097d6a9",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Xlength@?$vector@ULeftMargin@cHTMLDrawContext@@V?$allocator@ULeftMargin@cHTMLDrawContext@@@std@@@std@@CAXXZ": "a01443b0",
+   "?allocate@?$allocator@ULeftMargin@cHTMLDrawContext@@@std@@QAEPAULeftMargin@cHTMLDrawContext@@I@Z": "a097d71f",
+   "?deallocate@?$allocator@ULeftMargin@cHTMLDrawContext@@@std@@QAEXQAULeftMargin@cHTMLDrawContext@@I@Z": "a097d761"
+  },
+  "locals": {
+   "__ehhandler$??$_Emplace_reallocate@ABULeftMargin@cHTMLDrawContext@@@?$vector@ULeftMargin@cHTMLDrawContext@@V?$allocator@ULeftMargin@cHTMLDrawContext@@@std@@@std@@AAEPAULeftMargin@cHTMLDrawContext@@QAU23@ABU23@@Z": "a0d6e4e4"
+  },
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cHTMLIMG.cpp": {
   "category": "game",
   "functions": {
@@ -8368,6 +8394,7 @@
    "??0cRZVariant@@QAE@I@Z": "a09c7b3d",
    "??0cRZVariant@@QAE@J@Z": "a09c7b16",
    "??0cRZVariant@@QAE@M@Z": "a09c7b64",
+   "??0cRZVariant@@QAE@PAX@Z": "a09c7c4e",
    "??0cRZVariant@@QAE@_K@Z": "a09c7cb8",
    "??0cRZVariant@@QAE@_N@Z": "a09c7ce2",
    "??4cRZVariant@@UAEAAVcIGZVariant@@ABV1@@Z": "a09c803c",
@@ -26970,6 +26997,8 @@
    "?GetBool@cUIParams@@QAE_NPBD@Z": "a0744b68",
    "?GetFloat@cUIParams@@QAEMPBD@Z": "a0744c97",
    "?GetInt@cUIParams@@QAEHPBD_N@Z": "a0744e3c",
+   "?GetLong@cUIParams@@QAEHPBD@Z": "a0744cbb",
+   "?GetUint@cUIParams@@QAE_NPBDPAI@Z": "a0744ac0",
    "?Load@cUIParams@@QAE_NPAVcIGZWin@@@Z": "a0744e65",
    "?Load@cUIParams@@QAE_NPAVcIGZWin@@I@Z": "a0744e87"
   },

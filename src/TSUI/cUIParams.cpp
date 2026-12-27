@@ -24,6 +24,7 @@ public:
 };
 
 uint32 HexStringToUint32(const char* text);
+uint32 ParseSndDataSourceDef(const char* text);  // guess
 bool ReadCaptionParam(cIGZWin* parent, uint32 id, void* child, void* context);  // guess
 
 class cUIParams {
@@ -34,6 +35,8 @@ public:
     float GetFloat(const char* name);
     const char* FindValue(const char* name);  // guess
     int GetInt(const char* name, bool hex);
+    int GetLong(const char* name);
+    bool GetUint(const char* name, uint32* result);
     bool Load(cIGZWin* window);
     bool Load(cIGZWin* window, uint32 id);
 
@@ -50,6 +53,21 @@ float cUIParams::GetFloat(const char* name) {
     const char* value = FindValue(name);
     if (value) return static_cast<float>(atof(value));
     return 0.0f;
+}
+
+int cUIParams::GetLong(const char* name) {
+    const char* value = FindValue(name);
+    if (value) return atol(value);
+    return 0;
+}
+
+bool cUIParams::GetUint(const char* name, uint32* result) {
+    const char* value = FindValue(name);
+    if (value) {
+        *result = ParseSndDataSourceDef(value);
+        return true;
+    }
+    return false;
 }
 
 int cUIParams::GetInt(const char* name, bool hex) {
