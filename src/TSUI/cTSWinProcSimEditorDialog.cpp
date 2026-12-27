@@ -109,7 +109,7 @@ public:
     virtual void Win75();
     virtual void Win76();
     virtual void Win77();
-    virtual void Win78();
+    virtual uint32 Win78();
     virtual void Win79();
     virtual void Win80();
     virtual void Win81();
@@ -322,14 +322,16 @@ public:
     uint32 mUnknown10[4];  // guess
 };
 
-class cTSCASPage {  // guess
+class cTSCASPage : public cIGZUnknown {  // guess
 public:
-    virtual void Page00();
-    virtual void Page01();
-    virtual void Page02();
-    virtual void Page03();
+    virtual void Attach(cITSUISimEditor* editor);  // guess
     virtual void Page04();
     virtual void SetDirty(bool dirty);  // guess
+    virtual void Page06();
+    virtual void Page07();
+    virtual void Page08();
+    virtual bool IsSelected();  // guess
+    virtual cIGZWin* GetComponent();  // guess
 };
 
 class cCASTabs {  // guess
@@ -338,6 +340,7 @@ public:
     cTSCASPage* GetPage(int index);
     int GetCount();
     void Clear();
+    cTSCASPage* GetSelectedPage();  // guess
 
     std::vector<cRZAutoRefCount<cIGZUnknown> > mPages;  // guess
 };
@@ -366,6 +369,7 @@ public:
     virtual bool UpdatePreview();                     // guess
     virtual void SetNeighborID(long id, bool update);  // guess
     virtual long GetNeighborID();                     // guess
+    uint32 GetOutfitPage();                           // guess
 
     bool AttachSimViewWin();                  // guess
     void AttachCASComponents();               // guess
@@ -419,6 +423,19 @@ void cTSWinProcSimEditorDialog::SetNeighborID(long id, bool update) {
 
 long cTSWinProcSimEditorDialog::GetNeighborID() {
     return mNeighborID;
+}
+
+uint32 cTSWinProcSimEditorDialog::GetOutfitPage() {
+    cTSCASPage* page = mTabs.GetSelectedPage();
+    if (page) return page->GetComponent()->Win78();
+    return 0;
+}
+
+cTSCASPage* cCASTabs::GetSelectedPage() {
+    for (int i = 0; i < GetCount(); i++) {
+        if (static_cast<cTSCASPage*>(mPages[i].mPtr)->IsSelected()) return static_cast<cTSCASPage*>(mPages[i].mPtr);
+    }
+    return 0;
 }
 
 bool cTSWinProcSimEditorDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {

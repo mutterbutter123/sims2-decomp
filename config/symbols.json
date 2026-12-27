@@ -6214,6 +6214,7 @@
  "?GetSelectedKey@cTSWinProcGrid@@QAEHXZ": "a0746fc6",
  "?GetSelectedNeighborID@@YAFH@Z": "a068d975",
  "?GetSelectedNeighborID@cTSWinProcPhoneBookNeighbors@@QAEGXZ": "a06e00b6",
+ "?GetSelectedPage@cCASTabs@@QAEPAVcTSCASPage@@XZ": "a07c3dee",
  "?GetSelectedService@cTSWinProcPhoneBookServices@@QAEIXZ": "a06df60a",
  "?GetSelection@cDraftGrid@@QAE_NAAVcRZString@@AA_N@Z": "a07c4b82",
  "?GetSelectorByGUID@@YAPAVcITSObjectSelector@@I@Z": "a054aad0",

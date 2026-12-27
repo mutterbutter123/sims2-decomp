@@ -18577,6 +18577,7 @@
    "?RotateCursor@cTSUserToolGroundCursor@@QAEXABUcQuaternion@@@Z": "a079b939",
    "?SetCursorEffect@cTSUserToolGroundCursor@@QAEXPBD@Z": "a079ba03",
    "?SetCursorScale@cTSUserToolGroundCursor@@QAEXM@Z": "a079ba13",
+   "?StartCursor@cTSUserToolGroundCursor@@QAEXXZ": "a079ba55",
    "?StopCursor@cTSUserToolGroundCursor@@QAEXXZ": "a079b90d"
   },
   "locals": {},
@@ -26206,6 +26207,8 @@
    "?AddRef@cTSWinProcSimEditorDialog@@UAEIXZ": "a07c71a5",
    "?DoWinProcMessage@cTSWinProcSimEditorDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07c72b1",
    "?GetNeighborID@cTSWinProcSimEditorDialog@@UAEJXZ": "a07c735a",
+   "?GetOutfitPage@cTSWinProcSimEditorDialog@@QAEIXZ": "a07c732c",
+   "?GetSelectedPage@cCASTabs@@QAEPAVcTSCASPage@@XZ": "a07c3dee",
    "?QueryInterface@cTSWinProcSimEditorDialog@@UAE_NIPAPAX@Z": "a07c741f",
    "?Release@cTSWinProcSimEditorDialog@@UAEIXZ": "a07c7448",
    "?SetNeighborID@cTSWinProcSimEditorDialog@@UAEXJ_N@Z": "a07c7527",
