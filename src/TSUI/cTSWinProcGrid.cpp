@@ -78,6 +78,8 @@ public:
     bool Attach(cIGZWin* win, uint32 maxItems);
     void SetMaxItems(uint32 maxItems);
     bool HasStyle(uint32 style, bool exact);
+    void SelectIndex(uint32 index);
+    void SelectIndex(int index, bool select, bool keep, bool notify);  // guess
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
     virtual void Grid25();
@@ -117,6 +119,10 @@ bool cTSWinProcGrid::HasStyle(uint32 style, bool exact) {
     uint32 masked = mStyles & style;
     if (exact) return masked == style;
     return masked != 0;
+}
+
+void cTSWinProcGrid::SelectIndex(uint32 index) {
+    SelectIndex((int)index, true, false, true);
 }
 
 bool cTSWinProcGrid::onDetach(cIGZWin* window, const cGZMessage& message) {
