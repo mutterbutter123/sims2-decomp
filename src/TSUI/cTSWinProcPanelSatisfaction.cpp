@@ -410,12 +410,8 @@ void cTSWinProcPanelSatisfaction::RefreshPanel() {
     UpdateSatisfaction();
 }
 
+// The game keeps mPerson when the system or family is missing; a null person is safe here.
 bool cTSWinProcPanelSatisfaction::UpdateSatisfaction() {
-    // The game keeps mPerson when the system or family is missing, and GetSelectedPerson()
-    // may return null. RefreshPopup() checks mPerson for null before using it and
-    // ShowRewards() only touches mPopup, so both tolerate a null person.
-    // cWinPtr::operator= AddRefs the new person and Releases the old one, so a retained
-    // person stays alive.
     cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
     if (system) {
         cITSFamily* family = system->GetActiveFamily();
