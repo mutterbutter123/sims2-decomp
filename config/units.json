@@ -23240,6 +23240,7 @@
    "?AsITSObjectDialog@cTSWinProcFindRoommateDialog@@UAEPAVcITSObjectDialog@@XZ": "a01490a0",
    "?OnButton@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fbd9",
    "?OnCancel@cTSWinProcFindRoommateDialog@@QAE_NXZ": "a071f407",
+   "?OnShowInfo@cTSWinProcFindRoommateDialog@@QAE_NXZ": "a071f42e",
    "?QueryInterface@cTSWinProcFindRoommateDialog@@UAE_NIPAPAX@Z": "a071f49a",
    "?onAttach@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fb15",
    "?onCommand@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fc19",

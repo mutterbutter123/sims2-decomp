@@ -129,6 +129,7 @@ public:
     void UpdateButtons();                                      // guess
     void UpdateList();                                         // guess
     void ShowSim(uint32 id);                                   // guess
+    void ShowInfo();                                           // guess
     bool OnOk();                                               // guess
     bool OnCancel();                                           // guess
     bool OnShowInfo();                                         // guess
@@ -234,5 +235,11 @@ bool cTSWinProcFindRoommateDialog::OnCancel() {
     if (!mWindow) return false;
     ReleaseManageExtra(mWindow, 0);
     mUnknown94[0] = 4;
+    return true;
+}
+
+bool cTSWinProcFindRoommateDialog::OnShowInfo() {
+    ShowInfo();
+    UpdateList();
     return true;
 }
