@@ -223,7 +223,6 @@ void SetWindowCaption(cIGZWin* window, uint32 id, const cIGZString& text);
 
 class cSkillBars {  // guess
 public:
-    void Init(cIGZWin* dialog, uint32 id, int count);  // guess
     void SetDescription(cITSSimDescription* description);  // guess
     void Reset();  // guess
     void Clear();          // guess
@@ -425,12 +424,6 @@ bool cTSWinProcHireEmployeesDialog::GetCandidateName(cIGZString& text) {
 
 uint32 cTSWinProcHireEmployeesDialog::GetSpecies() {
     return mDescription ? GetSimSpecies(mDescription) : 0;
-}
-
-bool cTSWinProcHireEmployeesDialog::InitCandidatesListBox() {
-    if (!mDialog) return false;
-    mSkillBars.Init(mDialog, 0x50983300, 4);
-    return true;
 }
 
 void cTSWinProcHireEmployeesDialog::CloseDialog() {
