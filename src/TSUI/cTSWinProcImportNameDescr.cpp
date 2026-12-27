@@ -464,6 +464,13 @@ public:
 
 cTSWinProcNeighborhoodImportNameAndDescr::~cTSWinProcNeighborhoodImportNameAndDescr() throw() {}
 
+void cTSWinProcNeighborhoodImportNameAndDescr::UpdateDescriptionString() {
+    if (mDescEdit) {
+        mDescEdit->SetSelection(0, 0);
+        mDescEdit->GetText(mDescription);
+    }
+}
+
 bool cTSWinProcNeighborhoodImportNameAndDescr::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id != 0xd9a418a) return cRZWinProc4::QueryInterface(id, out);
