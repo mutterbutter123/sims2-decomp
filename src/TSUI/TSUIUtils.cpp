@@ -4,6 +4,7 @@
 // guess: names and types are inferred from behaviour and from the callers.
 
 struct cResourceKey {  // guess
+    // Not matching yet
     cResourceKey(uint32 type, uint32 group, uint32 instance)
         : mType(type), mGroup(group), mInstance(instance), mInstanceHigh(0) {}
 
@@ -30,10 +31,13 @@ cIGZPersistResourceManager* GetGZResourceManager();  // guess
 template <class T>
 class cAutoPtr {  // guess
 public:
+    // Not matching yet
     cAutoPtr() : mPtr(0) {}
+    // Not matching yet
     ~cAutoPtr() {
         if (mPtr) mPtr->Release();
     }
+    // Not matching yet
     void** AsPPVoid() {
         if (mPtr) {
             T* old = mPtr;
@@ -42,7 +46,9 @@ public:
         }
         return (void**)&mPtr;
     }
+    // Not matching yet
     T* operator->() const { return mPtr; }
+    // Not matching yet
     operator T*() const { return mPtr; }
     T* mPtr;
 };
