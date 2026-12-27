@@ -19164,6 +19164,7 @@
    "??F?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014213f",
    "??_GcTSUserToolUndoableWallpaper@@UAEPAXI@Z": "a06bbf30",
    "?CommitSelf@cTSUserToolUndoableWallpaper@@UAEJXZ": "a06bc190",
+   "?RedoChanges@cTSUserToolUndoableWallpaper@@QAEXXZ": "a06bc2c6",
    "?RedoSelf@cTSUserToolUndoableWallpaper@@UAEJXZ": "a06bc2f7",
    "?ResetSelf@cTSUserToolUndoableWallpaper@@UAEJXZ": "a06bc30c",
    "?UndoChanges@cTSUserToolUndoableWallpaper@@QAEXXZ": "a06bc34f",
