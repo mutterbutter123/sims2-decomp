@@ -23718,6 +23718,7 @@
    "?GetNewNeighborhoodTerrainType@cTSWinProcNeighborhoodImportNameAndDescr@@UAEXAAVcIGZString@@@Z": "a07d1f8e",
    "?Initialize@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a07d2197",
    "?QueryInterface@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NIPAPAX@Z": "a07d2496",
+   "?UpdateDescriptionString@cTSWinProcNeighborhoodImportNameAndDescr@@QAEXXZ": "a07d3156",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onAttach@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d391a",
