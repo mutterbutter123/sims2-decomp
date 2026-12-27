@@ -18777,6 +18777,7 @@
    "?RotateCursor@cTSUserToolGroundCursor@@QAEXABUcQuaternion@@@Z": "a079b939",
    "?SetCursorEffect@cTSUserToolGroundCursor@@QAEXPBD@Z": "a079ba03",
    "?SetCursorScale@cTSUserToolGroundCursor@@QAEXM@Z": "a079ba13",
+   "?Shutdown@cTSUserToolGroundCursor@@UAE_NXZ": "a079ba72",
    "?StartCursor@cTSUserToolGroundCursor@@QAEXXZ": "a079ba55",
    "?StopCursor@cTSUserToolGroundCursor@@QAEXXZ": "a079b90d"
   },
