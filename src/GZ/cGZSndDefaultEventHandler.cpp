@@ -80,11 +80,8 @@ public:
     virtual void Set15(uint32 sound);  // guess
 };
 
-class cIGZSndPlayer {  // guess
+class cIGZSndPlayer : public cIGZUnknown {  // guess
 public:
-    virtual void Player00();  // guess
-    virtual void Player01();  // guess
-    virtual void Player02();  // guess
     virtual void Player03();  // guess
     virtual void Player04();  // guess
     virtual void Player05();  // guess
@@ -143,11 +140,16 @@ public:
     virtual ~cGZSndDefaultEventHandler();
 
     uint32 mRefCount;  // guess
-    cIGZSndManager* mManager;  // guess
-    cIGZSndPlayer* mPlayer;  // guess
+    cRZAutoRefCount<cIGZSndManager> mManager;  // guess
+    cRZAutoRefCount<cIGZSndPlayer> mPlayer;  // guess
 };
 
 cGZSndDefaultEventHandler::cGZSndDefaultEventHandler() : mRefCount(0) {}  // guess
+
+cGZSndDefaultEventHandler::~cGZSndDefaultEventHandler() {
+    mManager = 0;
+    mPlayer = 0;
+}
 
 bool cGZSndDefaultEventHandler::QueryInterface(uint32 id, void** out) {
     switch (id) {
