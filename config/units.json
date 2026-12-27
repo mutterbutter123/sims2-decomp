@@ -23403,7 +23403,6 @@
    "?CloseDialog@cTSWinProcHireEmployeesDialog@@UAEXXZ": "a06ec542",
    "?GetCandidateName@cTSWinProcHireEmployeesDialog@@QAE_NAAVcIGZString@@@Z": "a06ec761",
    "?GetDialogText@cTSWinProcHireEmployeesDialog@@UAEAAVcIGZString@@XZ": "a06ec6b0",
-   "?GetSpecies@cTSWinProcHireEmployeesDialog@@QAEIXZ": "a06ec784",
    "?OnOk@cTSWinProcHireEmployeesDialog@@QAE_NXZ": "a06ece76",
    "?QueryInterface@cTSWinProcHireEmployeesDialog@@UAE_NIPAPAX@Z": "a06ed125",
    "?SelectCandidate@cTSWinProcHireEmployeesDialog@@QAEXJ@Z": "a06ed18c",

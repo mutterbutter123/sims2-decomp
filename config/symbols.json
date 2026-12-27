@@ -6264,7 +6264,6 @@
  "?GetShaderFragments@@YAPAVcIShaderFragments@@XZ": "a018ddf0",
  "?GetShoppingObject@cTSWinProcShoppingCart@@QAEPAVcITSObject@@XZ": "a066a23b",
  "?GetSimFromHandle@@YAPAVcIGZWin@@PAVcIGZUnknown@@@Z": "a054ac40",
- "?GetSimSpecies@@YAIPAVcITSSimDescription@@@Z": "a054d310",
  "?GetSimsForSkewers@cTSWinProcSimChooser@@QAEXAAV?$list@V?$cRZAutoRefCount@VcITSPerson@@@@V?$allocator@V?$cRZAutoRefCount@VcITSPerson@@@@@std@@@std@@0@Z": "a062fb0f",
  "?GetSimulatorMode@@YAPAVcTSSimulatorMode@@XZ": "a020de51",
  "?GetSize@cGZDBSDFRecord@@UAEIXZ": "a09a1c50",
