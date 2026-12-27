@@ -18294,7 +18294,6 @@
    "??_G?$pair@$$CBFV?$cRZAutoRefCount@VcITSWinNotification@@@@@std@@QAEPAXI@Z": "a021455d",
    "??_GcTSUINotificationQueue@@UAEPAXI@Z": "a06c5d2f",
    "?EndNotification@cTSUINotificationQueue@@UAE_NF@Z": "a06c5d64",
-   "?GetNewId@cTSUINotificationQueue@@QAEFXZ": "a06c5e13",
    "?GetNotification@cTSUINotificationQueue@@UAEPAVcITSWinNotification@@F@Z": "a06c5e51",
    "?Init@cTSUINotificationQueue@@UAE_NXZ": "a06c5e7c",
    "?MarkDirty@cTSUINotificationQueue@@UAEXF@Z": "a06c5ea2",
