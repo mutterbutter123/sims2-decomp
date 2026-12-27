@@ -217,3 +217,9 @@ void cTSUserToolUndoableWallpaper::UndoChanges() {
         SwapPattern(&it->first);
     }
 }
+
+void cTSUserToolUndoableWallpaper::RedoChanges() {
+    for (tChanges::iterator it = mChanges.begin(); it != mChanges.end(); ++it) {
+        SwapPattern(&it->first);
+    }
+}
