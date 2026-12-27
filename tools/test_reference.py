@@ -1,5 +1,6 @@
 import json
 import pathlib
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -49,9 +50,34 @@ class Reference(unittest.TestCase):
         self.assertIn("open", rows[0])
         self.assertIn("1 functions, 1 not matched", rows[-1])
 
-    def test_optional(self):
-        with patch.dict("os.environ", TS2_REFERENCE=""), patch("reference.project.local", return_value=None):
-            with self.assertRaises(SystemExit):
+    def test_setup(self):
+        def git(*args):
+            return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args], cwd=self.root,
+                                  check=True, stdout=subprocess.PIPE, encoding="utf8").stdout.strip()
+        self.write("tools/extra.txt", {})
+        self.write("src/platform/skip.h", {})
+        git("init", "--quiet")
+        git("config", "uploadpack.allowFilter", "true")
+        git("add", ".")
+        git("commit", "--quiet", "-m", "x")
+        git("tag", "v")
+        source, head = self.root.as_uri(), git("rev-parse", "HEAD")
+        with tempfile.TemporaryDirectory() as home:
+            target = pathlib.Path(home) / "copy"
+            with patch("reference.print"):
+                with self.assertRaises(SystemExit):  # a moved tag is refused and leaves nothing behind
+                    reference.setup(target, source, "v", "0" * 40)
+                self.assertFalse(list(pathlib.Path(home).iterdir()))
+                reference.setup(target, source, "v", head)
+                reference.setup(target, source, "v", head)
+            self.assertTrue((target / "src/cFoo.cpp").is_file() and (target / "db/status/cFoo.jsonl").is_file())
+            self.assertFalse((target / "tools").exists() or (target / "src/platform").exists())
+            self.assertEqual([p.name for p in pathlib.Path(home).iterdir()], ["copy"])
+
+    def test_not_set_up(self):
+        with patch.dict("os.environ", TS2_REFERENCE=""), patch("reference.project.local", return_value=None), \
+                patch("reference.shared", return_value=self.root / "missing"):
+            with self.assertRaisesRegex(SystemExit, "--setup"):
                 reference.folder()
 
 
