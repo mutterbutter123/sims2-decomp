@@ -80,6 +80,7 @@ public:
     bool HasStyle(uint32 style, bool exact);
     void SelectIndex(uint32 index);
     void SelectIndex(int index, bool select, bool keep, bool notify);  // guess
+    void SyncSelection();
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
     virtual void Grid25();
@@ -106,6 +107,10 @@ public:
     uint32 mThumbnailScriptID;                             // guess
     std::set<int> mSelected;                               // guess
     uint32 mStyles;                                        // guess
+
+private:
+    // Pushes the grid's selection state into one thumbnail.
+    void SyncThumbnailSelection(cThumbnailItem& item);  // guess
 };
 
 bool cTSWinProcGrid::Attach(cIGZWin* win, uint32 maxItems) {
@@ -123,6 +128,16 @@ bool cTSWinProcGrid::HasStyle(uint32 style, bool exact) {
 
 void cTSWinProcGrid::SelectIndex(uint32 index) {
     SelectIndex((int)index, true, false, true);
+}
+
+// The game tests the loop condition at the bottom (it jumps to the test first), which is
+// what MSVC emits for a while loop over the vector's iterators.
+void cTSWinProcGrid::SyncSelection() {
+    std::vector<cThumbnailItem>::iterator it = mItems.begin();
+    while (it != mItems.end()) {
+        SyncThumbnailSelection(*it);
+        ++it;
+    }
 }
 
 bool cTSWinProcGrid::onDetach(cIGZWin* window, const cGZMessage& message) {

@@ -105,6 +105,8 @@ public:
 
 cTSWinProcObjectGrid::cTSWinProcObjectGrid() {}  // guess
 
+cTSWinProcObjectGrid::~cTSWinProcObjectGrid() {}
+
 bool cTSWinProcObjectGrid::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id != 0x32375443) return cTSWinProcGrid::QueryInterface(id, out);

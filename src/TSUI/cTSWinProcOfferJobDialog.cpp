@@ -298,7 +298,10 @@ public:
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);   // guess
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);   // guess
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);  // guess
-    virtual uint32 GetUIScriptID();  // guess
+    virtual uint32 GetUIScriptID();                                      // guess
+    virtual bool OnButtonPressed(uint32 id);                             // guess
+    virtual bool OnOk();                                                 // guess
+    virtual bool OnCancel();                                             // guess
     cIGZWin* GetControl(uint32 id, bool value);  // guess
 
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
@@ -392,4 +395,15 @@ bool cTSWinProcOfferJobDialog::onCommand(cIGZWin* window, const cGZMessage& mess
 
 uint32 cTSWinProcOfferJobDialog::GetUIScriptID() {
     return 0xabba9500;
+}
+
+bool cTSWinProcOfferJobDialog::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
+    if (!window) return false;
+    switch (message.mData2) {
+    case 0xaaaa:
+        return OnOk();
+    case 0xbbbb:
+        return OnCancel();
+    }
+    return false;
 }
