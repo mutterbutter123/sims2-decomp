@@ -8036,6 +8036,7 @@
  "?Update@cIWallTool@@QAEXXZ": "a06bc236",
  "?Update@cSceneCamera@@QAEXXZ": "a05b8793",
  "?Update@cTSAudioSoundStitcher@@QAEXJ@Z": "a02437a1",
+ "?Update@cTSAudioTSObjectUpdateSound@@QAEXXZ": "a022a091",
  "?Update@cTSCameraGenericController@@UAEXKPAVcIViewerRefNode@nGZSceneGraph@@@Z": "a0b4dbb0",
  "?Update@cTSCameraMouseController@@UAEXKPAVcIViewerRefNode@nGZSceneGraph@@@Z": "a0cc0ce0",
  "?Update@cTSCameraSmoothSims1Controller@@UAEXKPAVcIViewerRefNode@nGZSceneGraph@@@Z": "a0b4c1b0",
