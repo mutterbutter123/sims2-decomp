@@ -21432,6 +21432,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUserToolDeckFoundation_IsDeck.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsDeck@cTSUserToolDeckFoundation@@QAE_NXZ": "a0693ef2"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinActionQueueIcon.cpp": {
   "category": "game",
   "functions": {
