@@ -9595,6 +9595,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cFlagSet_const.cpp": {
+  "category": "game",
+  "functions": {
+   "?Test@cFlagSet@@QBE_NI@Z": "a07a9f5a"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cGraphicsCheats.cpp": {
   "category": "game",
   "functions": {
@@ -9868,7 +9876,8 @@
   "category": "game",
   "functions": {
    "??0cMaterialName@@QAE@PBD_N@Z": "a0aeb730",
-   "??4cMaterialName@@QAEAAV0@ABV0@@Z": "a0aeb790"
+   "??4cMaterialName@@QAEAAV0@ABV0@@Z": "a0aeb790",
+   "?Clear@cMaterialName@@QAEXXZ": "a0aeb7e0"
   },
   "locals": {},
   "profile": "cpp"
@@ -19056,6 +19065,7 @@
    "?QueryInterface@cTSUserToolUndoManager@@UAE_NIPAPAX@Z": "a0774861",
    "?RedoLastCommand@cTSUserToolUndoManager@@UAEXXZ": "a0774893",
    "?ReleaseRedoList@cTSUserToolUndoManager@@QAEXXZ": "a0774914",
+   "?ReleaseUndoList@cTSUserToolUndoManager@@QAEXXZ": "a0774954",
    "?UndoLastCommand@cTSUserToolUndoManager@@UAEXXZ": "a0774aa7",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Calculate_growth@?$vector@PAVcITSUserToolUndoable@@V?$allocator@PAVcITSUserToolUndoable@@@std@@@std@@ABEII@Z": "a014396a",
@@ -24605,6 +24615,7 @@
   "category": "game",
   "functions": {
    "?IsVisible@cTSWinProcNeighborhoodSubPanel@@UAE_NXZ": "a074a71f",
+   "?QueryInterface@cTSWinProcNeighborhoodSubPanel@@UAE_NIPAPAX@Z": "a074b235",
    "?SetVisible@cTSWinProcNeighborhoodSubPanel@@UAEX_N@Z": "a074b5d7"
   },
   "locals": {},
@@ -25406,6 +25417,7 @@
    "?QueryInterface@cTSWinProcPanelSatisfaction@@UAE_NIPAPAX@Z": "a067152a",
    "?RefreshPanel@cTSWinProcPanelSatisfaction@@UAEXXZ": "a06715e1",
    "?Shutdown@cTSWinProcPanelSatisfaction@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0671837",
+   "?UpdateSatisfaction@cTSWinProcPanelSatisfaction@@QAE_NXZ": "a0671a64",
    "?onCommand@cTSWinProcPanelSatisfaction@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06717fc"
   },
   "locals": {
