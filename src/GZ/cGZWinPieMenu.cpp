@@ -164,15 +164,15 @@ public:
     virtual void Win148();
     virtual void Win149();
     virtual void Win150();
-    virtual void Win151();
+    virtual bool OnKeyDown(uint32 key, uint32 modifiers);  // guess
     virtual void Win152();
     virtual void Win153();
     virtual void Win154();
-    virtual void Win155();
+    virtual bool OnMouseDown(long x, long y, uint32 modifiers);  // guess
     virtual void Win156();
-    virtual void Win157();
+    virtual bool OnMouseUp(long x, long y, uint32 modifiers);  // guess
     virtual void Win158();
-    virtual void Win159();
+    virtual bool OnMouseMove(long x, long y, uint32 modifiers);  // guess
     virtual void Win160();
     virtual void Win161();
     virtual void Win162();
@@ -352,6 +352,9 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
 
+    virtual bool OnKeyDown(uint32 key, uint32 modifiers);  // guess
+    virtual bool OnMouseDown(long x, long y, uint32 modifiers);  // guess
+    virtual bool OnMouseUp(long x, long y, uint32 modifiers);  // guess
     virtual float Pi();
     virtual void Clear();
     virtual bool InsertString(const cIGZString& text, cIGZWinBtn* button);
@@ -397,13 +400,18 @@ public:
     long mHeight;    // guess
     bool mbUnknown7c;  // guess
     bool mbUnknown7d;  // guess
-    char mUnknown7e[0xa];
+    bool mbSelectionArmed;  // guess
+    char mUnknown177[5];
+    bool mbOverItem;  // guess
+    bool mbDragging;  // guess
+    char mUnknown17e[2];
     long mSpokeCount;      // guess
     long mFirstDirection;  // guess
     long mInactiveRadius;  // guess
     float mDistance;  // guess
     float mDirection;  // guess
-    char mUnknown9c[8];
+    char mUnknown194[4];
+    uint32 mClickMode;  // guess
     uint32 mMaxRadius;  // guess
     char mUnknowna8[4];
     long mAutoCancel;  // guess
@@ -418,6 +426,41 @@ bool cGZWinPieMenu::QueryInterface(uint32 id, void** out) {
     if (id != 0x1aad4a4a) return cGZWin::QueryInterface(id, out);
     *out = static_cast<cIGZWinPieMenu*>(this);
     AddRef();
+    return true;
+}
+
+bool cGZWinPieMenu::OnKeyDown(uint32 key, uint32 modifiers) {
+    if (key != 27) {
+        if (mID) SendNotify(mID, 3, 0x1aad67d9, reinterpret_cast<cIGZWin*>(key), 0);
+        return false;
+    }
+    mSelection = -1;
+    if (mID) SendNotify(mID, 3, 0x1aad67d7, reinterpret_cast<cIGZWin*>(key), 0);
+    EndPopup();
+    return true;
+}
+
+bool cGZWinPieMenu::OnMouseDown(long x, long y, uint32 modifiers) {
+    mbDragging = false;
+    if (mbSelectionArmed && mClickMode) {
+        OnMouseUp(x, y, modifiers);
+    } else {
+        OnMouseMove(x, y, modifiers);
+        mbSelectionArmed = true;
+    }
+    return true;
+}
+
+bool cGZWinPieMenu::OnMouseUp(long x, long y, uint32 modifiers) {
+    mbDragging = false;
+    OnMouseMove(x, y, modifiers);
+    if (mbUnknown7d) {
+        if (mbSelectionArmed || (!mbOverItem && mDistance > mInactiveRadius))
+            SetSelection(mSelection, true);
+        else
+            mbSelectionArmed = true;
+    }
+    mbOverItem = false;
     return true;
 }
 
