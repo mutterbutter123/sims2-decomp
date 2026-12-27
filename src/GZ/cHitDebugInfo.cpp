@@ -17,15 +17,47 @@ public:
 };
 
 // guess: one source file of the debug information.
-class cHitSourceFile : public cRZString {
+class cHitSourceFile {
 public:
+    cRZString mName;  // guess
     cHitSourceFile(const cIGZString& name, uint8* data, long dataSize);  // guess
     uint8* GetDataAddress(long lineNumber);                              // guess
     long GetLineNumber(uint8* address);                                  // guess
     void AddLine(long lineNumber, long offset);                          // guess
 
-    char mUnknown20[0x10];  // guess
+private:
+    struct Line {  // guess
+        long number, offset;
+    };
+
+    long LineForOffset(long offset);  // guess
+    long OffsetForLine(long lineNumber);  // guess
+    uint8* mData;  // guess
+    long mDataSize;  // guess
+    std::list<Line> mLines;  // guess
 };
+
+cHitSourceFile::cHitSourceFile(const cIGZString& name, uint8* data, long dataSize) {
+    mName = name;
+    mData = data;
+    mDataSize = dataSize;
+}
+
+void cHitSourceFile::AddLine(long lineNumber, long offset) {
+    Line line = {lineNumber, offset};
+    mLines.push_back(line);
+}
+
+long cHitSourceFile::GetLineNumber(uint8* address) {
+    if (address >= mData && address < mData + mDataSize)
+        return LineForOffset(address - mData);
+    return 0;
+}
+
+uint8* cHitSourceFile::GetDataAddress(long lineNumber) {
+    long offset = OffsetForLine(lineNumber);
+    return offset ? mData + offset : 0;
+}
 
 class cIHitDataSegment : public cIGZUnknown {  // guess
 public:
@@ -162,7 +194,7 @@ bool cHitDebugInfo::GetDataAddressFromFilenameAndLineNum(const cIGZString& filen
                                                          uint8** address) {
     for (std::list<cHitSourceFile*>::iterator it = mSourceFiles.begin(); it != mSourceFiles.end(); ++it) {
         cHitSourceFile* file = *it;
-        if (file->IsEqual(file, true)) {
+        if (file->mName.IsEqual(&file->mName, true)) {
             uint8* found = (*it)->GetDataAddress(lineNumber);
             if (found) {
                 *address = found;
@@ -180,7 +212,7 @@ bool cHitDebugInfo::GetFilenameAndLineNumFromDataAddress(uint8* address, cIGZStr
         cHitSourceFile* file = *it;
         long found = file->GetLineNumber(address);
         if (found) {
-            filename.Copy(*file);
+            filename.Copy(file->mName);
             lineNumber = found;
             return true;
         }
