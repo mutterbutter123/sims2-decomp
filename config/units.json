@@ -10814,6 +10814,7 @@
    "??_GcTSAudioAmbienceScenePartition@@UAEPAXI@Z": "a0243e4d",
    "?AddNode@cTSAudioAmbienceScenePartition@@UAEXPAVcITSAudioAmbienceSceneNode@@_N@Z": "a0243e6c",
    "?Clear@cTSAudioAmbienceScenePartition@@UAEXXZ": "a0243f47",
+   "?FindExistingNodeType@cTSAudioAmbienceScenePartition@@QAEPAVcITSAudioAmbienceSceneNode@@I@Z": "a0243f75",
    "?HasNodeSubType@cTSAudioAmbienceScenePartition@@UAE_NI@Z": "a0243f9e",
    "?HasNodeType@cTSAudioAmbienceScenePartition@@UAE_NI@Z": "a0243faf",
    "?IsIncluded@cTSAudioAmbienceScenePartition@@UAE_NABUcVector3@@@Z": "a0243fc0",
