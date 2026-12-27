@@ -1,7 +1,9 @@
 // cUIParams: name=value settings read from the captions of a window's children.
+#include <string>
+#include <unordered_map>
 #include <stdlib.h>
 #include <string.h>
-#include "IGZUnknown.h"
+#include "cRZString.h"
 
 class cIGZWin;
 
@@ -29,7 +31,9 @@ bool ReadCaptionParam(cIGZWin* parent, uint32 id, void* child, void* context);  
 
 class cUIParams {
 public:
-    virtual void Params00();  // guess
+    cUIParams();
+    virtual ~cUIParams();
+    bool HasKey(const char* name);
 
     bool GetBool(const char* name);
     float GetFloat(const char* name);
@@ -40,7 +44,7 @@ public:
     bool Load(cIGZWin* window);
     bool Load(cIGZWin* window, uint32 id);
 
-    uint32 mUnknown04[8];  // guess
+    std::unordered_map<std::string, cRZString> mValues;  // guess
 };
 
 bool cUIParams::GetBool(const char* name) {
@@ -88,4 +92,23 @@ bool cUIParams::Load(cIGZWin* window) {
 bool cUIParams::Load(cIGZWin* window, uint32 id) {
     if (window) return Load(window->GetChildWindow(id));
     return false;
+}
+
+cUIParams::cUIParams() {}
+
+const char* cUIParams::FindValue(const char* name) {
+    if (name) {
+        auto it = mValues.find(name);
+        if (it != mValues.end()) return it->second.c_str();
+    }
+    return 0;
+}
+
+bool cUIParams::HasKey(const char* name) {
+    bool found = false;
+    if (name) {
+        auto it = mValues.find(name);
+        found = it != mValues.end();
+    }
+    return found;
 }

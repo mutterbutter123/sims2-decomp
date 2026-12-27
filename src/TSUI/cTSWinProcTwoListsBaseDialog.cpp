@@ -529,12 +529,31 @@ public:
     uint32 mUnknown0c[16];  // guess
 };
 
+class cIGZWinListBox : public cIGZUnknown {  // guess
+public:
+    virtual void List03(); virtual void List04(); virtual void List05(); virtual void List06();
+    virtual void List07(); virtual void List08(); virtual void List09(); virtual void List10();
+    virtual void List11(); virtual void List12(); virtual void List13(); virtual void List14();
+    virtual void List15(); virtual void List16(); virtual void List17(); virtual void List18();
+    virtual void List19(); virtual void List20(); virtual void List21(); virtual void List22();
+    virtual void List23(); virtual void List24(); virtual void List25(); virtual void List26();
+    virtual void List27(); virtual void List28(); virtual void List29(); virtual void List30();
+    virtual void List31(); virtual void List32(); virtual void List33(); virtual void List34();
+    virtual void List35(); virtual void List36(); virtual void List37(); virtual void List38();
+    virtual void List39(); virtual void List40(); virtual void List41(); virtual void List42();
+    virtual void List43(); virtual void List44();
+    virtual void ClearSelection();  // guess
+};
+
 class cTSListController {  // guess
 public:
     void Init(cIGZWin* window, cUIParams& params);  // guess
     void Clear();                                   // guess
     void SetPerson(cITSPerson* person);             // guess
-    uint32 mUnknown00[16];                          // guess
+    ~cTSListController();
+    uint32 mUnknown00;  // guess
+    cIGZWinListBox* mListBox;  // guess
+    uint32 mUnknown08[14];                          // guess
 };
 
 class cTSWinProcTwoListsBaseDialog : public cTSWinProcBaseObjectDialog {
@@ -560,7 +579,9 @@ public:
 
     cTSListController mLists[2];             // guess
     cRZAutoRefCount<cITSSimDisplay> mDisplay;  // guess
-    uint32 mUnknownA4;                       // guess
+    void UpdateButtons();  // guess
+    void UpdateDisplay();  // guess
+    eList mActiveList;                       // guess
     std::set<int> mSelections[2];           // guess
 };
 
@@ -639,4 +660,35 @@ void cTSWinProcTwoListsBaseDialog::OnShow() {
     if (object) person = QueryPerson(object, 0x5a69d3d5, 0);
     for (int i = 0; i < 2; i++) mLists[i].SetPerson(person);
     UpdateListBoxes();
+}
+
+cTSWinProcTwoListsBaseDialog::~cTSWinProcTwoListsBaseDialog() {}
+
+void cTSWinProcTwoListsBaseDialog::InitList() {
+    mSelections[0].clear();
+    mSelections[1].clear();
+    cITSObject* object = reinterpret_cast<cITSObject*>(mUnknown1c);
+    if (object) {
+        std::vector<short>* list = object->GetList(0);
+        if (list && !list->empty()) {
+            mSelections[0].insert(list->begin(), list->end());
+            mActiveList = kList0;
+        }
+    }
+}
+
+void cTSWinProcTwoListsBaseDialog::OnListBoxSelChanged(uint32 id, bool selected) {
+    if (selected) {
+        if (id == 0x5000) {
+            if (mActiveList != kList0) {
+                mLists[1].mListBox->ClearSelection();
+                mActiveList = kList0;
+            }
+        } else if (mActiveList != kList1) {
+            mLists[0].mListBox->ClearSelection();
+            mActiveList = kList1;
+        }
+        UpdateButtons();
+        UpdateDisplay();
+    }
 }
