@@ -102,6 +102,38 @@ public:
     virtual void Description06();
     virtual void Description07();
     virtual short GetID();
+    virtual void Description09();
+    virtual void Description10();
+    virtual void Description11();
+    virtual void Description12();
+    virtual void Description13();
+    virtual void Description14();
+    virtual void Description15();
+    virtual void Description16();
+    virtual void Description17();
+    virtual void Description18();
+    virtual void Description19();
+    virtual void Description20();
+    virtual void Description21();
+    virtual void Description22();
+    virtual void Description23();
+    virtual void Description24();
+    virtual void Description25();
+    virtual void Description26();
+    virtual void Description27();
+    virtual void Description28();
+    virtual void Description29();
+    virtual void Description30();
+    virtual void Description31();
+    virtual void Description32();
+    virtual void Description33();
+    virtual void Description34();
+    virtual void Description35();
+    virtual void Description36();
+    virtual void Description37();
+    virtual void Description38();
+    virtual void Description39();
+    virtual bool GetName(cIGZString& text);  // guess
 };
 
 class cITSNeighborhood : public cIGZUnknown {  // guess
@@ -176,7 +208,7 @@ public:
     virtual void Dialog06();
     virtual void Dialog07();
     virtual void Dialog08();
-    virtual void Dialog09();
+    virtual void CloseDialog();  // guess
     virtual void Dialog10();
     virtual cIGZString& GetDialogText();  // guess
 };  // guess
@@ -185,11 +217,13 @@ class cITSWinProcHireEmployeesDialog : public cIGZUnknown {};  // guess
 
 void RegisterNotification(cIGZWin* window, uint32 id, void* data);
 
+uint32 GetSimSpecies(cITSSimDescription* description);  // guess
 cIGZString* GetSpeciesName(uint32 species);
 void SetWindowCaption(cIGZWin* window, uint32 id, const cIGZString& text);
 
 class cSkillBars {  // guess
 public:
+    void Init(cIGZWin* dialog, uint32 id, int count);  // guess
     void SetDescription(cITSSimDescription* description);  // guess
     void Reset();  // guess
     void Clear();          // guess
@@ -212,7 +246,8 @@ public:
 
     virtual void SetDialogData(uint32 data);  // guess
     virtual cIGZString& GetDialogText();  // guess
-    void GetCandidateName(cIGZString& text);  // guess
+    virtual void CloseDialog();  // guess
+    bool GetCandidateName(cIGZString& text);  // guess
     uint32 GetSpecies();  // guess
     void UpdatePortrait();          // guess
     void UpdateSkills();            // guess
@@ -382,4 +417,23 @@ void cTSWinProcHireEmployeesDialog::UpdateDetails() {
 cIGZString& cTSWinProcHireEmployeesDialog::GetDialogText() {
     static cRZString text;
     return text;
+}
+
+bool cTSWinProcHireEmployeesDialog::GetCandidateName(cIGZString& text) {
+    return mDescription && mDescription->GetName(text);
+}
+
+uint32 cTSWinProcHireEmployeesDialog::GetSpecies() {
+    return mDescription ? GetSimSpecies(mDescription) : 0;
+}
+
+bool cTSWinProcHireEmployeesDialog::InitCandidatesListBox() {
+    if (!mDialog) return false;
+    mSkillBars.Init(mDialog, 0x50983300, 4);
+    return true;
+}
+
+void cTSWinProcHireEmployeesDialog::CloseDialog() {
+    OnOk();
+    mResult = 5;
 }

@@ -339,6 +339,7 @@ public:
     void Attach(cITSUISimEditor* editor);  // guess
     cTSCASPage* GetPage(int index);
     int GetCount();
+    uint32 GetButtonID(int index);  // guess
     void Clear();
     cTSCASPage* GetSelectedPage();  // guess
 
@@ -472,4 +473,15 @@ bool cTSWinProcSimEditorDialog::onDetach(cIGZWin* window, const cGZMessage& mess
 
 void cTSWinProcSimEditorDialog::ActivateCASComponent(long id) {
     mComponents.Activate(GetCASComponent(0, 0, 0));
+}
+
+uint32 cCASTabs::GetButtonID(int index) {
+    if (index >= 0 && index < GetCount())
+        return static_cast<cTSCASPage*>(mPages[index].mPtr)->GetComponent()->Win78();
+    return 0;
+}
+
+void cCASTabs::Attach(cITSUISimEditor* editor) {
+    for (int i = 0; i < GetCount(); i++)
+        static_cast<cTSCASPage*>(mPages[i].mPtr)->Attach(editor);
 }
