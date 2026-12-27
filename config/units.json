@@ -24008,6 +24008,7 @@
   "category": "game",
   "functions": {
    "??_GcTSWinProcLivePetPanel@@UAEPAXI@Z": "a0645138",
+   "?GetTabButtonID@cTSWinProcLivePetPanel@@QAEIJ@Z": "a06453cc",
    "?QueryInterface@cTSWinProcLivePetPanel@@UAE_NIPAPAX@Z": "a06454c7",
    "?Refresh@cTSWinProcLivePetPanel@@UAEXXZ": "a064552a",
    "?onBtnClickedID@cTSWinProcLivePetPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0645ff7",
