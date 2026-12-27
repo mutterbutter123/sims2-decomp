@@ -19,8 +19,16 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
 
-    char mData[0x18];  // guess
+    uint32 mField1;  // guess
+    uint32 mField2;  // guess
+    uint32 mField3;  // guess
+    uint32 mField4;  // guess
+    uint32 mField5;  // guess
+    uint32 mField6;  // guess
 };
+
+cGZPersistResource::cGZPersistResource()
+    : mField1(0), mField2(0), mField3(0), mField4(0), mField5(0), mField6(0) {}
 
 class cIGZBufferResource : public cIGZUnknown {
 public:

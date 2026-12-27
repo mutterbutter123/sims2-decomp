@@ -154,6 +154,8 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     void Attach(cIGZWin* window, uint32 flags);  // guess
+    void SetItems(std::vector<uint32>& items, bool reset, bool refresh);  // guess
+    void SelectIndex(uint32 index);  // guess
     uint32 mUnknown04[91];                       // guess
 };
 
@@ -418,6 +420,13 @@ void cTSWinProcAdoptPetDialog::UpdateGrid() {
             mTab = i;
             return;
         }
+    }
+}
+
+void cTSWinProcAdoptPetDialog::UpdatePetInfo() {
+    if (mGrid) {
+        mGrid->SetItems(mPets[mTab], false, true);
+        mGrid->SelectIndex(mSelected[mTab]);
     }
 }
 
