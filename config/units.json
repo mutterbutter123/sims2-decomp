@@ -17624,6 +17624,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSStringSet_ForceLoadAll.cpp": {
+  "category": "game",
+  "functions": {
+   "?ForceLoadAll@cTSStringSet@@QAEXXZ": "a01ec7b0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSTargetSlot.cpp": {
   "category": "game",
   "functions": {
