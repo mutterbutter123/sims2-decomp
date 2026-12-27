@@ -20,7 +20,7 @@ For documentation fixes, skip the claim and game setup.
 | | Matched | Total | Progress |
 |---|---:|---:|---:|
 | Code (bytes) | 1,201,157 | 12,186,414 | **9.86%** |
-| Functions | 14,469 | 63,992 | 22.61% |
+| Functions | 14,469 | 63,993 | 22.61% |
 
 Functions matched from contributor source: 14,043. Public library source: 426 functions.
 <!-- /progress -->
