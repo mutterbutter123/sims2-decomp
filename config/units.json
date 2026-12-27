@@ -8216,6 +8216,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZSocketError.cpp": {
+  "category": "game",
+  "functions": {
+   "??4cRZSocketError@@QAEAAV0@ABV0@@Z": "a09999d9"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZStopwatch.cpp": {
   "category": "game",
   "functions": {
