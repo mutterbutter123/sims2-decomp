@@ -1,6 +1,6 @@
 #include <algorithm>
 
-#include "IGZUnknown.h"
+#include "cRZString.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -45,13 +45,18 @@ public:
     virtual ~cRZFTPClient();
     virtual void FinalRelease();
 
-    void Shutdown();  // guess
+    void SetOwner(cIGZMessageTarget2* owner);  // guess
+    void SetCacheDirectory(const cRZString& directory);
+    bool Shutdown();  // guess
     void SendJobUpdateNotification(Job* job, JobUpdate* update);
 
     uint32 mRefCount;               // guess
-    char mUnknown08[8];             // guess
-    void* mpNotificationTarget;     // guess
-    char mUnknown14[0x44];          // guess
+    bool mbInitialized;             // guess
+    char mUnknown09[7];             // guess
+    cIGZMessageTarget2* mpNotificationTarget;     // guess
+    char mUnknown14[8];             // guess
+    cRZString mCacheDirectory;      // guess
+    char mUnknown3C[0x1c];          // guess
     WorkerThreadInfo* mpThreadInfo; // guess
 };
 
@@ -94,4 +99,31 @@ bool cRZFTPClient::DoMessage(cIGZMessage2* message) {
 void cRZFTPClient::FinalRelease() {
     Shutdown();
     delete this;
+}
+
+void cRZFTPClient::SetOwner(cIGZMessageTarget2* owner) {
+    if (mpNotificationTarget != owner) {
+        if (owner) owner->AddRef();
+        if (mpNotificationTarget) mpNotificationTarget->Release();
+        mpNotificationTarget = owner;
+    }
+}
+
+void cRZFTPClient::SetCacheDirectory(const cRZString& directory) {
+    mCacheDirectory = directory;
+    if (mCacheDirectory.size()) {
+        char last = mCacheDirectory[mCacheDirectory.size() - 1];
+        if (last != '\\' && last != '/') mCacheDirectory.push_back('\\');
+    }
+}
+
+bool cRZFTPClient::Shutdown() {
+    if (mbInitialized) {
+        mbInitialized = false;
+        if (mpNotificationTarget) {
+            mpNotificationTarget->Release();
+            mpNotificationTarget = 0;
+        }
+    }
+    return true;
 }

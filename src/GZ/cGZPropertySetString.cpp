@@ -1,8 +1,13 @@
+#include <algorithm>
 #include <string.h>
 
 #include "cRZString.h"
 
-class cIGZAny;
+class cIGZAny {
+public:
+    virtual void Any00();
+    virtual bool CopyFrom(const cIGZAny& value);  // guess
+};
 
 // The engine's allocator for standard containers.
 template <class T>
@@ -38,10 +43,19 @@ public:
 class cGZPropertySetString : public cIGZPropertySetString {
 public:
     struct tEntry {  // guess
+        tEntry(uint32 key, const cIGZAny& value);
+        cIGZAny* GetValue();  // guess
         void Reset();  // guess
 
         uint32 mKey;
         uint32 mValue[3];
+    };
+
+    struct KeyLess {  // guess
+        // Not matching yet
+        bool operator()(const tEntry& entry, uint32 id) const {
+            return entry.mKey < id;
+        }
     };
 
     cGZPropertySetString();
@@ -183,4 +197,36 @@ void cGZPropertySetString::CopyFrom(cIGZPropertySetString& other) {
 const char* cGZPropertySetString::KeyToChar(unsigned long key, cIGZString& out) {
     out.FromChar(&mKeys[0] + key);
     return out.ToChar();
+}
+
+bool cGZPropertySetString::HasValueByID(const uint32& id) {
+    auto it = std::lower_bound(mProperties.begin(), mProperties.end(), id, KeyLess());
+    return it != mProperties.end() && it->mKey == id;
+}
+
+const cIGZAny* cGZPropertySetString::ValueByID(const uint32& id) {
+    auto it = std::lower_bound(mProperties.begin(), mProperties.end(), id, KeyLess());
+    if (it != mProperties.end() && it->mKey == id)
+        return it->GetValue();
+    return 0;
+}
+
+bool cGZPropertySetString::GetValueByID(const uint32& id, cIGZAny* value) {
+    bool found = false;
+    auto it = std::lower_bound(mProperties.begin(), mProperties.end(), id, KeyLess());
+    if (it != mProperties.end() && it->mKey == id) {
+        const cIGZAny* stored = it->GetValue();
+        found = value->CopyFrom(*stored);
+    }
+    return found;
+}
+
+bool cGZPropertySetString::SetValueByID(const uint32& id, const cIGZAny& value) {
+    bool result = true;
+    auto it = std::lower_bound(mProperties.begin(), mProperties.end(), id, KeyLess());
+    if (it != mProperties.end() && it->mKey == id)
+        result = it->GetValue()->CopyFrom(value);
+    else
+        mProperties.insert(it, tEntry(id, value));
+    return result;
 }
