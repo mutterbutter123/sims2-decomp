@@ -248,6 +248,7 @@ public:
     uint32 GetWinFillColor();
     bool IsVisible();
     void SetInitializationFlag(uint32 enabled);  // guess
+    void SetDragOrigin(long x, long y);  // guess
 
 private:
     char mUnknown04[8];
@@ -256,7 +257,10 @@ private:
     std::list<cRZAutoRefCount<cIGZWinMessageFilter>> mMessageFilters;  // guess
     char mUnknownA8[8];
     bool mbDispatchingMessage;  // guess
-    char mUnknownB1[0x37];
+    char mUnknownB1[0xf];
+    long mDragX;  // guess
+    long mDragY;  // guess
+    char mUnknownC8[0x20];
     uint32 mFlags;  // guess
     char mUnknownEC[8];
     cRZColor mFillColor;  // guess
@@ -291,6 +295,11 @@ bool cGZWin::Init() {
 
 void cGZWin::SetInitializationFlag(uint32 enabled) {
     SetFlag(0x4000, enabled);
+}
+
+void cGZWin::SetDragOrigin(long x, long y) {
+    mDragX = x;
+    mDragY = y;
 }
 
 void cGZWin::Win84(uint32 value) {
