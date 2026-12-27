@@ -115,7 +115,7 @@ public:
     virtual void Win102();
     virtual void Win103();
     virtual void Win104();
-    virtual void Win105();
+    virtual void Invalidate();  // guess
     virtual void Win106();
     virtual void Win107();
     virtual void Win108();
@@ -167,7 +167,7 @@ public:
     virtual void Win154();
     virtual void Win155();
     virtual void Win156();
-    virtual void Win157();
+    virtual bool Win157(long x, long y, long modifiers);  // guess
     virtual void Win158();
     virtual bool OnMouseMove(long x, long y, uint32 flags);  // guess
     virtual void Win160();
@@ -194,6 +194,7 @@ public:
     virtual void Win174();  // guess
 
     bool IsOnTop();  // guess
+    void SendToBottom();
     char mUnknown04[0xf4];  // guess
 };
 
@@ -251,12 +252,19 @@ public:
 class cGZWinScrollbar : public cGZWinSlider, public cIGZWinScrollbar {
 public:
     cGZWinScrollbar();
+    virtual bool Win157(long x, long y, long modifiers);  // guess
     virtual bool OnMouseMove(long x, long y, uint32 flags);  // guess
     virtual void PageUp();  // guess
     virtual void PageDown();  // guess
     virtual void LineUp();  // guess
     virtual void LineDown();  // guess
     virtual bool HitTestPart(long& part, long x, long y);  // guess
+    virtual void Scrollbar184();  // guess
+    virtual void Scrollbar185();  // guess
+    virtual uint32 GetPagePosition();  // guess
+    virtual long GetValueForPage(uint32 page);  // guess
+    virtual uint32 GetLinePosition();  // guess
+    virtual long GetValueForLine(uint32 line);  // guess
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -285,6 +293,49 @@ public:
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cGZWinScrollbar::cGZWinScrollbar() {}
+
+bool cGZWinScrollbar::Win157(long x, long y, long modifiers) {
+    float position;
+    if (IsOnTop()) {
+        SendToBottom();
+        if (mPressedPart == 5) {
+            if (GetThumbPosition(position, x, y)) SetThumbPosition(position);
+        }
+        mPressedPart = 0;
+        Invalidate();
+    }
+    return true;
+}
+
+uint32 cGZWinScrollbar::GetPagePosition() {
+    long range = mMaximumValue - mMinimumValue;
+    if (mPageSize == 1) return 0;
+    return static_cast<uint32>((GetValue() - mMinimumValue) *
+           static_cast<float>(static_cast<uint32>(mPageSize - 1)) / range);
+}
+
+long cGZWinScrollbar::GetValueForPage(uint32 page) {
+    long minimum = mMinimumValue;
+    uint32 count = mPageSize;
+    if (count == 1) return minimum;
+    return minimum + static_cast<long>((mMaximumValue - minimum) *
+           static_cast<float>(page) / static_cast<float>(count - 1));
+}
+
+uint32 cGZWinScrollbar::GetLinePosition() {
+    long range = mMaximumValue - mMinimumValue;
+    if (mLineSize == 1) return 0;
+    return static_cast<uint32>((GetValue() - mMinimumValue) *
+           static_cast<float>(static_cast<uint32>(mLineSize - 1)) / range);
+}
+
+long cGZWinScrollbar::GetValueForLine(uint32 line) {
+    long minimum = mMinimumValue;
+    uint32 count = mLineSize;
+    if (count == 1) return minimum;
+    return minimum + static_cast<long>((mMaximumValue - minimum) *
+           static_cast<float>(line) / static_cast<float>(count - 1));
+}
 
 void cGZWinScrollbar::PageUp() {
     if (mPageSize) {

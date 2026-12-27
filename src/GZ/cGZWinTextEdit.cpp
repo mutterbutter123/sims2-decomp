@@ -391,7 +391,7 @@ public:
     virtual void Win151();
     virtual bool Win152(long key, long modifiers);  // guess
     virtual bool Win153(cIGZWin* previous);  // guess
-    virtual void Win154();
+    virtual bool Win154(cIGZWin* next);  // guess
     virtual void Win155();
     virtual bool Win156(long x, long y, long modifiers);  // guess
     virtual void Win157();
@@ -550,6 +550,7 @@ public:
     virtual void Win84(uint32 arg);
     virtual void Win119(uint32 arg);
     virtual bool Win153(cIGZWin* previous);  // guess
+    virtual bool Win154(cIGZWin* next);  // guess
     bool IsVisible();
     bool IsOnTop();  // guess
     cIGZWin* GetFocusWindow();  // guess
@@ -582,6 +583,7 @@ public:
     virtual bool Win156(long x, long y, long modifiers);  // guess
     virtual bool Win153(cIGZWin* previous);  // guess
     virtual bool Win152(long key, long modifiers);  // guess
+    virtual bool Win154(cIGZWin* next);  // guess
     virtual bool Win174();
     virtual bool Win175();
     virtual void Win176(long count);  // guess
@@ -2202,4 +2204,11 @@ bool cGZWinTextEdit::Win156(long x, long y, long modifiers) {
     if (!(mFlags & 0x1001))
         NotifyParent(mID, 0x9b1552d7, static_cast<cIGZWinTextEdit*>(this), x, y);
     return true;
+}
+
+bool cGZWinTextEdit::Win154(cIGZWin* next) {
+    Invalidate();
+    if (mFlags & 0x8000)
+        NotifyParent(mID, 0x9b1552d9, static_cast<cIGZWinTextEdit*>(this), 0, 0);
+    return cGZWin::Win154(next);
 }
