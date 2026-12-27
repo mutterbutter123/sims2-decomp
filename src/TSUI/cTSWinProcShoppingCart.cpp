@@ -702,7 +702,7 @@ public:
     std::vector<cRZAutoRefCount<cIGZUnknown> > mThumbnails;    // 0x17c  guess
     std::vector<tProductPtr<cTSInventoryPanelEntry> > mItems;         // 0x188  guess
     std::vector<tProductPtr<cTSInventoryPanelEntry> > mObjects;       // 0x194  guess
-    std::vector<uint32> mValues;                               // 0x1a0  guess
+    std::vector<cITSObject*> mShoppingObjects;                  // 0x1a0  guess
     cRZAutoRefCount<cITSTrashHolder> mHolder;                  // 0x1ac  guess
 };
 
@@ -715,6 +715,13 @@ public:
     virtual cTSInventory* GetInventory();
     virtual int CreateObjectFromInventoryItem(cITSPerson* person, long index);
     virtual void UpdateTrashcanButton();
+
+    virtual void Undo();  // guess
+    virtual void Redo();  // guess
+    virtual void Cart71();  // guess
+    virtual void Cart72();  // guess
+    virtual void RefreshSelection(short id, int flags);  // guess
+    virtual void CleanupObjectList();
 
     cITSObject* GetShoppingObject();  // guess
 
@@ -775,3 +782,31 @@ void cTSWinProcShoppingCart::UpdateTrashcanButton() {
         }
     }
 }
+
+cITSObject* cTSWinProcShoppingCart::GetShoppingObject() {
+    int index = GetSelectedIndex();
+    if (index == -1) return 0;
+    return mShoppingObjects[index];
+}
+
+void cTSWinProcShoppingCart::Undo() {
+    if (!mHistory.empty()) {
+        if (mUndoIndex < 0) mUndoIndex = mHistory.size();
+        if (mUndoIndex > 0) AddObjectToInventory(mHistory[--mUndoIndex], false);
+    }
+    UpdateTrashcanButton();
+}
+
+void cTSWinProcShoppingCart::Redo() {
+    if (!mHistory.empty() && mUndoIndex >= 0 && mUndoIndex < mHistory.size())
+        AddObjectToInventory(mHistory[mUndoIndex++], true);
+    UpdateTrashcanButton();
+}
+
+void cTSWinProcShoppingCart::CleanupObjectList() {
+    Panel66();
+    Panel67();
+    RefreshSelection(GetSelection(), 0);
+}
+
+cTSWinProcShoppingCart::~cTSWinProcShoppingCart() {}

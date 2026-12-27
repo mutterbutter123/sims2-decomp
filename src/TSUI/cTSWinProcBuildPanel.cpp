@@ -86,7 +86,7 @@ public:
     virtual void Win80();
     virtual void Win81();
     virtual void Win82();
-    virtual void Win83();
+    virtual void SetFlag(uint32 flag, bool value);  // guess
     virtual void Win84();
     virtual void Win85();
     virtual void Win86();
@@ -330,14 +330,14 @@ public:
     virtual void View05();
     virtual void View06();
     virtual void View07();
-    virtual void View08();
+    virtual void SetCollection(uint32 id);  // guess
     virtual void View09();
     virtual void View10();
     virtual void View11();
     virtual void View12();
     virtual void View13();
-    virtual void View14();
-    virtual void View15();
+    virtual void EnableCollection();  // guess
+    virtual void ClearCollection();  // guess
     virtual void View16();
     virtual void View17();
     virtual void View18();
@@ -353,6 +353,17 @@ public:
     virtual void Tool04();
     virtual void Tool05();
     virtual void SetMask(uint32 mask);  // guess
+    virtual void Tool07();
+    virtual void Tool08();
+    virtual void Tool09();
+    virtual void Tool10();
+    virtual void Tool11();
+    virtual void Tool12();
+    virtual void Tool13();
+    virtual void Tool14();
+    virtual void Tool15();
+    virtual void Tool16();
+    virtual uint32 GetCollection();  // guess
 };
 
 class cIGZMessageTarget2 : public cIGZUnknown {  // guess
@@ -438,6 +449,22 @@ public:
     cRZAutoRefCount<cIGZWin> mPanel;       // guess
 };
 
+class cITSCatalogControl : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* GetWindow();
+};
+
+class cITSBuildCatalog : public cIGZUnknown {  // guess
+public:
+    virtual void Catalog03();
+    virtual void Catalog04();
+    virtual void Catalog05();
+    virtual void Catalog06();
+    virtual void Catalog07();
+    virtual bool CanScrollBack();
+    virtual bool CanScrollForward();
+};
+
 class cITSWinProcBuildPanel : public cIGZUnknown {};  // guess
 
 class cTSWinProcBuildPanel : public cTSWinProcUCPSubPanel,
@@ -464,12 +491,17 @@ public:
     bool onBtnToggledID(cIGZWin* window, const cGZMessage& message);         // guess
     bool OnCatalogItemSelected(cIGZWin* window, const cGZMessage& message);  // guess
 
-    uint32 mUnknown1c;                           // guess
+    void SelectCatalogItem(uint32 item);  // guess
+    void SetSortMode(int mode);  // guess
+
+    cITSBuildCatalog* mCatalog;                   // guess
     cManageRegistration mRegistration;             // 0x20  guess
     uint32 mUnknown28[5];                          // guess
     cRZAutoRefCount<cITSPanelView> mView;          // 0x3c  guess
     cRZAutoRefCount<cITSPanelTool> mTool;          // 0x40  guess
-    uint32 mUnknown44[7];                          // guess
+    cITSCatalogControl* mBack;                     // guess
+    cITSCatalogControl* mForward;                  // guess
+    uint32 mUnknown4c[5];                          // guess
     cRZAutoRefCount<cITSBrushSlider> mBrush;       // 0x60  guess
     cRZAutoRefCount<cIGZWinTextEdit> mBrushEdit;   // 0x64  guess
     uint32 mSettings[16];                          // 0x68  guess
@@ -596,14 +628,13 @@ bool cTSWinProcBuildPanel::onCommand(cIGZWin* window, const cGZMessage& message)
     }
 }
 
-// Not matching yet
 void cTSWinProcBuildPanel::Configure() {
     mbLocked = false;
     cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
     if (system) {
         cITSLot* lot = system->GetLot();
-        if (lot && !lot->IsLocked() && lot->IsRestricted()) {
-            mbLocked = true;
+        if (lot) {
+            mbLocked = lot->IsLocked() || lot->IsRestricted();
         }
     }
     if (mView) mView->SetLocked(mbLocked);
@@ -629,3 +660,27 @@ void cTSWinProcBuildPanel::RefreshPanel() {
 }
 
 cTSWinProcUCPSubPanel::~cTSWinProcUCPSubPanel() throw() {}  // guess
+
+void cTSWinProcBuildPanel::ResizeToFitCatalog() {
+    if (!mCatalog) return;
+    if (mBack) mBack->GetWindow()->SetFlag(2, mCatalog->CanScrollBack());
+    if (mForward) mForward->GetWindow()->SetFlag(2, mCatalog->CanScrollForward());
+}
+
+void cTSWinProcBuildPanel::SetCollectionsSort() {
+    if (!mTool || !mView) return;
+    uint32 collection = mTool->GetCollection();
+    if (collection) {
+        mView->EnableCollection();
+        mView->SetCollection(collection);
+    } else {
+        mView->ClearCollection();
+    }
+    ShowCollectionItems();
+    SetSortMode(7);
+}
+
+bool cTSWinProcBuildPanel::OnCatalogItemSelected(cIGZWin* window, const cGZMessage& message) {
+    if (message.mData2) SelectCatalogItem(message.mData2);
+    return true;
+}

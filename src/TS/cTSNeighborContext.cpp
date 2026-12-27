@@ -53,8 +53,8 @@ public:
     virtual void Context09();  // guess
     virtual void Context10();  // guess
     virtual void Context11();  // guess
-    virtual void Context12();  // guess
-    virtual void Context13();  // guess
+    virtual bool QueryContext(uint32 id, void** out);  // guess
+    virtual void SetContext(cIGZUnknown* context);  // guess
     virtual void Context14();  // guess
     virtual void Context15();  // guess
     virtual void Context16();  // guess
@@ -97,6 +97,8 @@ public:
     virtual uint32 Release();
     virtual bool SetKey(const cGZPersistResourceKey& key);
     virtual bool Write(cIGZOStream& stream);
+    virtual bool QueryContext(uint32 id, void** out);  // guess
+    virtual void SetContext(cIGZUnknown* context);  // guess
     virtual ~cTSNeighborDataImportExportContext();
 
     uint32 mRefCount;                                  // guess
@@ -108,6 +110,7 @@ public:
     std::unordered_map<long, long> mNeighborGUIDs;     // guess
     std::unordered_map<long, long> mRemappedGUIDs;     // guess
     std::unordered_map<long, long> mRemappedIds;       // guess
+    cIGZUnknown* mContext;                             // guess
 };
 
 // guess
@@ -178,4 +181,18 @@ bool cTSNeighborDataImportExportContext::Write(cIGZOStream& stream) {
         stream.SetSint32(it->second);
     }
     return !stream.HasError();
+}
+
+bool cTSNeighborDataImportExportContext::QueryContext(uint32 id, void** out) {
+    if (mContext) return mContext->QueryInterface(id, out);
+    return false;
+}
+
+void cTSNeighborDataImportExportContext::SetContext(cIGZUnknown* context) {
+    cIGZUnknown* old = mContext;
+    if (context != old) {
+        if (context) context->AddRef();
+        mContext = context;
+        if (old) old->Release();
+    }
 }
