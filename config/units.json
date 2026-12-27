@@ -19064,6 +19064,7 @@
    "?QueryInterface@cTSUserToolUndoManager@@UAE_NIPAPAX@Z": "a0774861",
    "?RedoLastCommand@cTSUserToolUndoManager@@UAEXXZ": "a0774893",
    "?ReleaseRedoList@cTSUserToolUndoManager@@QAEXXZ": "a0774914",
+   "?ReleaseUndoList@cTSUserToolUndoManager@@QAEXXZ": "a0774954",
    "?UndoLastCommand@cTSUserToolUndoManager@@UAEXXZ": "a0774aa7",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Calculate_growth@?$vector@PAVcITSUserToolUndoable@@V?$allocator@PAVcITSUserToolUndoable@@@std@@@std@@ABEII@Z": "a014396a",
