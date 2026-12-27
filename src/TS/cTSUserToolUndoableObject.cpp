@@ -1,5 +1,6 @@
 // cTSUserToolUndoableObject: the undoable step that creates, moves or removes an object.
 #include "IGZUnknown.h"
+#include <vector>
 #include "cRZAutoRefCount.h"
 
 class cITSObject : public cIGZUnknown {  // guess
@@ -49,6 +50,51 @@ public:
     virtual void Object45();
     virtual void Object46();
     virtual short GetID();  // guess
+    virtual void Object48(); virtual void Object49(); virtual void Object50();
+    virtual void Object51(); virtual void Object52(); virtual void Object53();
+    virtual void Object54(); virtual void Object55(); virtual void Object56();
+    virtual void Object57(); virtual void Object58(); virtual void Object59();
+    virtual void Object60(); virtual void Object61(); virtual void Object62();
+    virtual void Object63(); virtual void Object64(); virtual void Object65();
+    virtual void Object66(); virtual void Object67(); virtual void Object68();
+    virtual void Object69(); virtual void Object70(); virtual void Object71();
+    virtual void Object72(); virtual void Object73(); virtual void Object74();
+    virtual void Object75(); virtual void Object76(); virtual void Object77();
+    virtual void Object78(); virtual void Object79(); virtual void Object80();
+    virtual void Object81(); virtual void Object82(); virtual void Object83();
+    virtual void Object84(); virtual void Object85(); virtual void Object86();
+    virtual void Object87(); virtual void Object88(); virtual void Object89();
+    virtual void Object90(); virtual void Object91(); virtual void Object92();
+    virtual void Object93(); virtual void Object94(); virtual void Object95();
+    virtual void Object96(); virtual void Object97(); virtual void Object98();
+    virtual void Object99(); virtual void Object100(); virtual void Object101();
+    virtual void Object102(); virtual void Object103(); virtual void Object104();
+    virtual void Object105(); virtual void Object106(); virtual void Object107();
+    virtual void Object108(); virtual void Object109(); virtual void Object110();
+    virtual void Object111(); virtual void Object112(); virtual void Object113();
+    virtual void Object114(); virtual void Object115(); virtual void Object116();
+    virtual void Object117(); virtual void Object118(); virtual void Object119();
+    virtual void Object120(); virtual void Object121(); virtual void Object122();
+    virtual void Object123(); virtual void Object124(); virtual void Object125();
+    virtual void Object126(); virtual void Object127(); virtual void Object128();
+    virtual void Object129(); virtual void Object130(); virtual void Object131();
+    virtual void Object132(); virtual void Object133(); virtual void Object134();
+    virtual void Object135(); virtual void Object136(); virtual void Object137();
+    virtual void Object138(); virtual void Object139(); virtual void Object140();
+    virtual void Object141(); virtual void Object142(); virtual void Object143();
+    virtual void Object144(); virtual void Object145(); virtual void Object146();
+    virtual void Object147(); virtual void Object148(); virtual void Object149();
+    virtual void Object150(); virtual void Object151(); virtual void Object152();
+    virtual void Object153(); virtual void Object154(); virtual void Object155();
+    virtual void Object156(); virtual void Object157(); virtual void Object158();
+    virtual void Object159(); virtual void Object160(); virtual void Object161();
+    virtual void Object162(); virtual void Object163(); virtual void Object164();
+    virtual void Object165(); virtual void Object166(); virtual void Object167();
+    virtual void Object168(); virtual void Object169(); virtual void Object170();
+    virtual void Object171(); virtual void Object172(); virtual void Object173();
+    virtual void Object174(); virtual void Object175(); virtual void Object176();
+    virtual void Object177(); virtual void Object178(); virtual void Object179();
+    virtual void OnCreate();  // guess
 };
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
@@ -173,6 +219,10 @@ public:
     cRefHolder(T* p = 0) : mPtr(p) {
         if (mPtr) mPtr->AddRef();
     }
+    // Not matching yet
+    cRefHolder(const cRefHolder& other) : mPtr(other.mPtr) {
+        if (mPtr) mPtr->AddRef();
+    }
     ~cRefHolder() {
         if (mPtr) mPtr->Release();
     }
@@ -209,6 +259,10 @@ public:
     virtual void Undoable17() = 0;
 };
 
+class cTSUserToolUndoableObject;
+struct tDirection;
+struct cTSLocation;
+
 class cTSUserToolUndoable : public cITSUserToolUndoable, public cIGZMessageTarget2 {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -238,7 +292,9 @@ public:
     virtual void AdjustFunds(long amount);  // guess
     virtual bool DoMessage(cIGZMessage2* message);
 
-    int mUnknown08[19];  // guess
+    int mUnknown08[10];  // guess
+    std::vector<cRefHolder<cTSUserToolUndoableObject>> mLinkedObjects;  // guess
+    int mUnknown3C[6];  // guess
 };
 
 
@@ -258,10 +314,20 @@ public:
     void ToggleChange(bool value);                             // guess
     void RemoveHeldObject();                                   // guess
 
+    void LinkObject(cTSUserToolUndoableObject* object);  // guess
+    bool CreateObject(uint32 id);  // guess
+    bool TryCreate(uint32 id);  // guess
+    void SetPosition(const cTSLocation& location, float angle);  // guess
+    bool TrySetPosition(const cTSLocation& location, float angle);  // guess
+    void Orient(const tDirection& direction);  // guess
+    bool TryOrient(const tDirection& direction);  // guess
+
     long mMode;                                // guess
     long mCostValue;                           // guess
     cRZAutoRefCount<cITSObject> mObject;       // guess
-    int mUnknown60[7];                         // guess
+    int mUnknown60[4];
+    cRZAutoRefCount<cIGZUnknown> mUnknown70;  // guess
+    int mUnknown74[2];                         // guess
     bool mbUnknown7C;                          // guess
     bool mbUnknown7D;                          // guess
     bool mbSkipUpdate;                         // guess
@@ -346,6 +412,37 @@ bool cTSUserToolUndoableObject::DoMessage(cIGZMessage2* message) {
                 SetCost(0);
             }
         }
+        return true;
+    }
+    return false;
+}
+
+cTSUserToolUndoableObject::~cTSUserToolUndoableObject() {}
+
+void cTSUserToolUndoableObject::LinkObject(cTSUserToolUndoableObject* object) {
+    mLinkedObjects.push_back(object);
+}
+
+bool cTSUserToolUndoableObject::TryCreate(uint32 id) {
+    if (CreateObject(id)) {
+        if (mObject) mObject->OnCreate();
+        mMode = 1;
+        return true;
+    }
+    return false;
+}
+
+bool cTSUserToolUndoableObject::TrySetPosition(const cTSLocation& location, float angle) {
+    if (mObject) {
+        SetPosition(location, angle);
+        return true;
+    }
+    return false;
+}
+
+bool cTSUserToolUndoableObject::TryOrient(const tDirection& direction) {
+    if (mObject) {
+        Orient(direction);
         return true;
     }
     return false;
