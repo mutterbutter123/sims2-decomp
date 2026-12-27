@@ -169,7 +169,7 @@ public:
     virtual void Win156();
     virtual void Win157();
     virtual void Win158();
-    virtual void Win159();
+    virtual bool OnMouseMove(long x, long y, uint32 flags);  // guess
     virtual void Win160();
     virtual void Win161();
     virtual void Win162();
@@ -190,17 +190,18 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual void Win173();  // guess
+    virtual bool GetThumbPosition(float& pos, long x, long y);  // guess
     virtual void Win174();  // guess
 
+    bool IsOnTop();  // guess
     char mUnknown04[0xf4];  // guess
 };
 
 class cIGZWinSlider : public cIGZUnknown {
 public:
     virtual void Slider03();                                              // guess
-    virtual void Slider04();                                              // guess
-    virtual void Slider05();                                              // guess
+    virtual long GetValue();                                              // guess
+    virtual bool SetValue(long value);                                     // guess
     virtual void SetMinimum(long minimum);                                // guess
     virtual void Slider07();                                              // guess
     virtual void SetMaximum(long maximum);                                // guess
@@ -216,6 +217,7 @@ public:
     virtual void CalculateAllMetrics();
     virtual long GetPrevNextButtonWidth();
     virtual long GetPrevNextButtonHeight();
+    virtual void SetThumbPosition(float pos);  // guess
 
     uint32 mOrientation;    // 0x0fc  guess
     long mMinimumValue;     // 0x100  guess
@@ -249,6 +251,12 @@ public:
 class cGZWinScrollbar : public cGZWinSlider, public cIGZWinScrollbar {
 public:
     cGZWinScrollbar();
+    virtual bool OnMouseMove(long x, long y, uint32 flags);  // guess
+    virtual void PageUp();  // guess
+    virtual void PageDown();  // guess
+    virtual void LineUp();  // guess
+    virtual void LineDown();  // guess
+    virtual bool HitTestPart(long& part, long x, long y);  // guess
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -270,10 +278,55 @@ public:
 
     long mPageSize;  // 0x148  guess
     long mLineSize;  // 0x14c  guess
+    uint32 mUnknown150[6];  // guess
+    long mPressedPart;  // guess
+    bool mInside;  // guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cGZWinScrollbar::cGZWinScrollbar() {}
+
+void cGZWinScrollbar::PageUp() {
+    if (mPageSize) {
+        uint32 step = (uint32)(mMaximumValue - mMinimumValue) / mPageSize;
+        SetValue(GetValue() - step);
+    }
+}
+
+void cGZWinScrollbar::PageDown() {
+    if (mPageSize) {
+        uint32 step = (uint32)(mMaximumValue - mMinimumValue) / mPageSize;
+        SetValue(GetValue() + step);
+    }
+}
+
+void cGZWinScrollbar::LineUp() {
+    if (mLineSize) {
+        uint32 step = (uint32)(mMaximumValue - mMinimumValue + 1) / mLineSize;
+        SetValue(GetValue() - step);
+    }
+}
+
+void cGZWinScrollbar::LineDown() {
+    if (mLineSize) {
+        uint32 step = (uint32)(mMaximumValue - mMinimumValue + 1) / mLineSize;
+        SetValue(GetValue() + step);
+    }
+}
+
+bool cGZWinScrollbar::OnMouseMove(long x, long y, uint32 flags) {
+    float pos;
+    long part;
+    if (IsOnTop()) {
+        if (mPressedPart == 5) {
+            if (GetThumbPosition(pos, x, y)) SetThumbPosition(pos);
+        } else {
+            if (!HitTestPart(part, x, y)) mInside = false;
+            else mInside = part == mPressedPart;
+        }
+    }
+    return true;
+}
 
 bool cGZWinScrollbar::QueryInterface(uint32 id, void** out) {
     if (id != 0x61325a2d)
