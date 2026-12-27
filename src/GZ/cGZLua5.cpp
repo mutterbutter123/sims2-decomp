@@ -3,10 +3,23 @@
 #include "cRZAutoRefCount.h"
 
 struct lua_State;
+typedef const char* (*lua_Reader)(lua_State*, void*, unsigned int*);
+struct LuaClosure {  // guess
+    char mUnknown00[12];
+    const void* mPrototype;  // guess
+};
+void ReadLuaPrototype(const void* prototype, void* out);  // guess
 
 extern "C" {
 lua_State* lua_open();                              // guess
 void lua_close(lua_State* state);                   // guess
+int lua_equal(lua_State*, int, int);  // guess
+int lua_lessthan(lua_State*, int, int);
+double lua_tonumber(lua_State*, int);
+int lua_dobuffer(lua_State*, const char*, unsigned int, const char*);  // guess
+int lua_load(lua_State*, lua_Reader, void*, const char*);
+int lua_type(lua_State*, int);
+const void* lua_topointer(lua_State*, int);
 int lua_gettop(lua_State* state);
 void lua_settop(lua_State* state, int index);
 const char* lua_tostring(lua_State* state, int index);
@@ -63,7 +76,87 @@ public:
     uint32 mRefCount;
 };
 
-class cIGZLua5Thread : public cIGZUnknown {};
+class cIGZLua5Thread : public cIGZUnknown {
+public:
+    virtual void LuaThread3();  // guess
+    virtual void LuaThread4();  // guess
+    virtual void LuaThread5();  // guess
+    virtual void LuaThread6();  // guess
+    virtual void LuaThread7();  // guess
+    virtual void LuaThread8();  // guess
+    virtual void LuaThread9();  // guess
+    virtual void LuaThread10();  // guess
+    virtual void LuaThread11();  // guess
+    virtual void LuaThread12();  // guess
+    virtual void LuaThread13();  // guess
+    virtual void LuaThread14();  // guess
+    virtual void LuaThread15();  // guess
+    virtual void LuaThread16();  // guess
+    virtual void LuaThread17();  // guess
+    virtual void LuaThread18();  // guess
+    virtual void LuaThread19();  // guess
+    virtual void LuaThread20();  // guess
+    virtual void LuaThread21();  // guess
+    virtual void LuaThread22();  // guess
+    virtual void LuaThread23();  // guess
+    virtual void LuaThread24();  // guess
+    virtual void LuaThread25();  // guess
+    virtual void LuaThread26();  // guess
+    virtual void LuaThread27();  // guess
+    virtual void LuaThread28();  // guess
+    virtual void LuaThread29();  // guess
+    virtual void LuaThread30();  // guess
+    virtual void LuaThread31();  // guess
+    virtual void LuaThread32();  // guess
+    virtual void LuaThread33();  // guess
+    virtual void LuaThread34();  // guess
+    virtual void LuaThread35();  // guess
+    virtual void LuaThread36();  // guess
+    virtual bool Equal(int left, int right);  // guess
+    virtual void LuaThread38();  // guess
+    virtual bool LessThan(int left, int right);  // guess
+    virtual void LuaThread40();  // guess
+    virtual void LuaThread41();  // guess
+    virtual double ToNumber(int index);  // guess
+    virtual void LuaThread43();  // guess
+    virtual void LuaThread44();  // guess
+    virtual void LuaThread45();  // guess
+    virtual void LuaThread46();  // guess
+    virtual void LuaThread47();  // guess
+    virtual void LuaThread48();  // guess
+    virtual void LuaThread49();  // guess
+    virtual void LuaThread50();  // guess
+    virtual void LuaThread51();  // guess
+    virtual void LuaThread52();  // guess
+    virtual void LuaThread53();  // guess
+    virtual void LuaThread54();  // guess
+    virtual void LuaThread55();  // guess
+    virtual void LuaThread56();  // guess
+    virtual void LuaThread57();  // guess
+    virtual void LuaThread58();  // guess
+    virtual void LuaThread59();  // guess
+    virtual void LuaThread60();  // guess
+    virtual void LuaThread61();  // guess
+    virtual void LuaThread62();  // guess
+    virtual void LuaThread63();  // guess
+    virtual void LuaThread64();  // guess
+    virtual void LuaThread65();  // guess
+    virtual void LuaThread66();  // guess
+    virtual void LuaThread67();  // guess
+    virtual void LuaThread68();  // guess
+    virtual void LuaThread69();  // guess
+    virtual void LuaThread70();  // guess
+    virtual void LuaThread71();  // guess
+    virtual void LuaThread72();  // guess
+    virtual void LuaThread73();  // guess
+    virtual void LuaThread74();  // guess
+    virtual int DoBuffer(const char* buffer, unsigned int size, const char* name);  // guess
+    virtual int Load(lua_Reader reader, void* data, const char* name);  // guess
+    virtual void LuaThread77();  // guess
+    virtual void LuaThread78();  // guess
+    virtual void LuaThread79();  // guess
+    virtual bool GetFunctionInfo(int index, void* out);  // guess
+};
 
 class cGZLua5Thread : public cRZUnknown, public cIGZLua5Thread {
 public:
@@ -72,6 +165,12 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual bool Equal(int left, int right);  // guess
+    virtual bool LessThan(int left, int right);  // guess
+    virtual double ToNumber(int index);  // guess
+    virtual int DoBuffer(const char* buffer, unsigned int size, const char* name);  // guess
+    virtual int Load(lua_Reader reader, void* data, const char* name);  // guess
+    virtual bool GetFunctionInfo(int index, void* out);  // guess
     uint32 mThreadId;   // 0x0c  guess
     lua_State* mState;  // 0x10  guess
     cRZAutoRefCount<cIGZUnknown> mpOwner;  // 0x14  guess
@@ -348,6 +447,44 @@ bool cGZLua5::ShutdownDebugger() {
         mDebugServer.Clear();
         server->Shutdown();
         return true;
+    }
+    return false;
+}
+
+bool cGZLua5Thread::Equal(int left, int right) {
+    cGZLuaAutoLock lock;
+    return lua_equal(mState, left, right) != 0;
+}
+
+bool cGZLua5Thread::LessThan(int left, int right) {
+    cGZLuaAutoLock lock;
+    return lua_lessthan(mState, left, right) != 0;
+}
+
+double cGZLua5Thread::ToNumber(int index) {
+    cGZLuaAutoLock lock;
+    return lua_tonumber(mState, index);
+}
+
+int cGZLua5Thread::DoBuffer(const char* buffer, unsigned int size, const char* name) {
+    cGZLuaAutoLock lock;
+    return lua_dobuffer(mState, buffer, size, name);
+}
+
+int cGZLua5Thread::Load(lua_Reader reader, void* data, const char* name) {
+    cGZLuaAutoLock lock;
+    return lua_load(mState, reader, data, name);
+}
+
+bool cGZLua5Thread::GetFunctionInfo(int index, void* out) {
+    cGZLuaAutoLock lock;
+    lua_gettop(mState);
+    if (lua_type(mState, index) == 6) {
+        const LuaClosure* closure = static_cast<const LuaClosure*>(lua_topointer(mState, index));
+        if (closure && closure->mPrototype) {
+            ReadLuaPrototype(closure->mPrototype, out);
+            return true;
+        }
     }
     return false;
 }
