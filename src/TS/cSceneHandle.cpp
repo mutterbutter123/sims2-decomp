@@ -54,3 +54,10 @@ cSceneHandle& cSceneHandle::operator=(const cSceneHandle& other) {
     mHandle = other.mHandle;
     return *this;
 }
+
+void cSceneHandle::Clear() {
+    if (mHandle != 0xffffffff) {
+        GetTextureManager()->ReleaseTexture(mHandle);
+        mHandle = 0xffffffff;
+    }
+}
