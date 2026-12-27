@@ -240,6 +240,36 @@ public:
     virtual cITSSimObject* GetSimObject();  // guess
 };
 
+class cITSFamily : public cIGZUnknown {  // guess
+public:
+    virtual void Family03();
+    virtual void Family04();
+    virtual void Family05();
+    virtual void Family06();
+    virtual void Family07();
+    virtual void Family08();
+    virtual cITSPerson* GetSelectedPerson();  // guess
+};
+
+class cITSNeighborhoodSystem : public cIGZUnknown {  // guess
+public:
+    virtual void System03();
+    virtual void System04();
+    virtual void System05();
+    virtual void System06();
+    virtual void System07();
+    virtual void System08();
+    virtual void System09();
+    virtual void System10();
+    virtual void System11();
+    virtual void System12();
+    virtual void System13();
+    virtual void System14();
+    virtual cITSFamily* GetActiveFamily();  // guess
+};
+
+cITSNeighborhoodSystem* GetNeighborhoodSystem();
+
 class cIGZMessage2 : public cIGZUnknown {};  // guess
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
@@ -378,6 +408,20 @@ bool cTSWinProcPanelSatisfaction::onCommand(cIGZWin* window, cGZMessage& message
 
 void cTSWinProcPanelSatisfaction::RefreshPanel() {
     UpdateSatisfaction();
+}
+
+// The game keeps mPerson when the system or family is missing; a null person is safe here.
+bool cTSWinProcPanelSatisfaction::UpdateSatisfaction() {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSFamily* family = system->GetActiveFamily();
+        if (family) {
+            mPerson = family->GetSelectedPerson();
+        }
+    }
+    RefreshPopup();
+    ShowRewards();
+    return true;
 }
 
 bool cTSWinProcPanelSatisfaction::DoMessage(cIGZMessage2* message) {
