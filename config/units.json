@@ -13617,6 +13617,25 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSMessageRegistration.cpp": {
+  "category": "game",
+  "copies": {
+   "??$_Emplace@ABI@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_Tree_node@IPAX@std@@_N@1@ABI@Z": "a01c01b9",
+   "??$_Find_lower_bound@I@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@IPAX@std@@@1@ABI@Z": "a0144c95"
+  },
+  "functions": {
+   "??$_Emplace@ABI@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_Tree_node@IPAX@std@@_N@1@ABI@Z": "a01c01b9",
+   "??$_Find_lower_bound@I@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@IPAX@std@@@1@ABI@Z": "a0144c95",
+   "??$_Lower_bound_duplicate@I@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@IPAX@1@ABI@Z": "a0144d39",
+   "?Add@cTSMessageRegistration@@QAE_NI@Z": "a01c04a4",
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@QAEPAU?$_Tree_node@IPAX@2@U?$_Tree_id@PAU?$_Tree_node@IPAX@std@@@2@QAU32@@Z": "a0143f5f",
+   "?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@QAEXPAU?$_Tree_node@IPAX@2@@Z": "a014405e",
+   "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@QAEXPAU?$_Tree_node@IPAX@2@@Z": "a014411f",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSMetaParticlesEffect.cpp": {
   "category": "game",
   "functions": {
