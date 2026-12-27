@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import Mock
 
-from reviewer_policy import CLAUDE, CODEX, GO, Unavailable, disclosure, eligible, route
+from reviewer_policy import CLAUDE, CODEX, GO, ROUND_RESERVE, Unavailable, disclosure, eligible, route
 
 
 def readings(provider, used=20):
@@ -22,22 +22,24 @@ def readings(provider, used=20):
 class ReviewTests(unittest.TestCase):
     def test_reserve(self):
         for provider in (CLAUDE, CODEX, GO):
-            self.assertTrue(eligible(provider, readings(provider, 84)))
-            for bad in (85, 86, 100, -1, float("nan"), True, None):
+            self.assertTrue(eligible(provider, readings(provider, 94)))
+            self.assertTrue(eligible(provider, readings(provider, 84), ROUND_RESERVE))
+            self.assertFalse(eligible(provider, readings(provider, 85), ROUND_RESERVE))
+            for bad in (95, 96, 100, -1, float("nan"), True, None):
                 self.assertFalse(eligible(provider, readings(provider, bad)))
             for missing in (None, {}, "", {"usage": {}}):
                 self.assertFalse(eligible(provider, missing))
 
     def test_each_window(self):
-        self.assertFalse(eligible(CLAUDE, readings(CLAUDE) + "Current week (Sonnet): 85% used"))
-        self.assertFalse(eligible(CLAUDE, readings(CLAUDE).replace("10%", "85%")))
+        self.assertFalse(eligible(CLAUDE, readings(CLAUDE) + "Current week (Sonnet): 95% used"))
+        self.assertFalse(eligible(CLAUDE, readings(CLAUDE).replace("10%", "95%")))
         for name in ("primary", "secondary"):
-            for field, value in (("resetsAt", 0), ("usedPercent", 85)):
+            for field, value in (("resetsAt", 0), ("usedPercent", 95)):
                 data = readings(CODEX)
                 data["rateLimits"][name][field] = value
                 self.assertFalse(eligible(CODEX, data))
         for name in ("rolling", "weekly", "monthly"):
-            for field, value in (("percent", 85), ("status", "rate-limited"), ("resetsAt", "invalid")):
+            for field, value in (("percent", 95), ("status", "rate-limited"), ("resetsAt", "invalid")):
                 data = readings(GO)
                 data["usage"][name][field] = value
                 self.assertFalse(eligible(GO, data))
@@ -50,7 +52,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(route("Claude and Codex", readings, str)[0], GO)
         self.assertEqual(route("DeepSeek", readings, str)[0], CLAUDE)
         request = Mock(side_effect=[Unavailable(), "PASS"])
-        self.assertEqual(route("", lambda p: readings(p, 88 if p == CLAUDE else 10),
+        self.assertEqual(route("", lambda p: readings(p, 98 if p == CLAUDE else 10),
                                request), (GO, "PASS"))
         self.assertEqual([args[0][0] for args in request.call_args_list], [CODEX, GO])
 
@@ -67,7 +69,7 @@ class ReviewTests(unittest.TestCase):
     def test_retry_on_next_scan(self):
         request = Mock(return_value="PASS")
         with self.assertRaises(Unavailable):
-            route("", Mock(side_effect=[Unavailable(), {}, readings(GO, 85)]), request)
+            route("", Mock(side_effect=[Unavailable(), {}, readings(GO, 95)]), request)
         request.assert_not_called()
         self.assertEqual(route("", readings, request), (CLAUDE, "PASS"))
 

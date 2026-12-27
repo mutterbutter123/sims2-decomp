@@ -12,7 +12,7 @@ import claim
 import queue_policy
 import preflight as pf
 import pr_policy
-from reviewer_policy import ALIASES, eligible
+from reviewer_policy import ALIASES, ROUND_RESERVE, eligible
 from round_policy import round_branch
 from targets import rank
 
@@ -22,7 +22,7 @@ def admit(provider):
     root = Path(os.environ["LOCALAPPDATA"]) / "Sims2AutoMerge"
     result = subprocess.run([sys.executable, "-E", "-s", "round_meter.py", provider],
                             cwd=root, capture_output=True, timeout=40, check=True)
-    pf.require(eligible(provider, json.loads(result.stdout)),
+    pf.require(eligible(provider, json.loads(result.stdout), ROUND_RESERVE),
                f"{provider} unavailable or at the 15% reserve. Do not dispatch.")
 
 
