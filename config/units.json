@@ -19089,7 +19089,9 @@
  "src/TS/cTSUserToolUndoable.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Destroy_range@V?$allocator@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@@std@@@std@@YAXPAV?$cRZAutoRefCount@VcITSUserToolUndoable@@@@QAV1@AAV?$allocator@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@@0@@Z": "a02226cc",
+   "??1cTSUserToolUndoable@@UAE@XZ": "a078ed0b",
    "??_G?$cRZAutoRefCount@VcITSUserToolUndoable@@@@QAEPAXI@Z": "a021450d",
    "??_GcTSUserToolUndoable@@UAEPAXI@Z": "a078ed3c",
    "?CommitAbsolutePostOperations@cTSUserToolUndoable@@QAEJXZ": "a078ef8c",
@@ -19121,6 +19123,8 @@
    "?UndoIt@cTSUserToolUndoable@@UAEJXZ": "a078f494",
    "?UndoPostOperations@cTSUserToolUndoable@@QAEJXZ": "a078f466",
    "?UndoPreOperations@cTSUserToolUndoable@@QAEJXZ": "a078f4fc",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@V?$allocator@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@@std@@@std@@AAEXXZ": "a022586c",
    "?clear@?$vector@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@V?$allocator@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@@std@@@std@@QAEXXZ": "a0225aac"
   },
   "locals": {
