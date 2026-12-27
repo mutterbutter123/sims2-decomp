@@ -10292,6 +10292,7 @@
  "src/TS/cSceneHandle.cpp": {
   "category": "game",
   "functions": {
+   "??0cSceneHandle@@QAE@PBD@Z": "a0ae8280",
    "??4cSceneHandle@@QAEAAV0@ABV0@@Z": "a0ae82e0"
   },
   "locals": {},

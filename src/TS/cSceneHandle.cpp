@@ -43,6 +43,11 @@ public:
     uint32 mHandle;  // guess
 };
 
+cSceneHandle::cSceneHandle(const char* name) {
+    mHandle = GetTextureManager()->GetTextureHandle(name);
+    GetTextureManager()->AddRefTexture(mHandle);
+}
+
 cSceneHandle& cSceneHandle::operator=(const cSceneHandle& other) {
     GetTextureManager()->AddRefTexture(other.mHandle);
     GetTextureManager()->ReleaseTexture(mHandle);
