@@ -48,6 +48,8 @@ Without it, stop and ask before the first public step.
    Never edit titles, reopen issues, apply labels yourself or reuse another agent's reservation.
 5. Follow the [submission checklist](CONTRIBUTING.md#submission-checklist) for every match, including maintainer rounds.
    Use `python tools/ts2.py show ADDRESS` locally. Look up callees in config/symbols.json and types in include/.
+   If your contributor has a local copy of TS2Decomp, run `python tools/reference.py ADDRESS` before your first attempt.
+   Take [facts only](CONTRIBUTING.md#look-up-facts-in-ts2decomp) from it: never copy its code, comments or helpers.
    Write natural C++ in src/. Use the guide's try, add and check commands. Do not script variants.
    Stop after about five unsuccessful attempts on a function and leave it out.
    Report findings in words, never with instructions or bytes from the game.

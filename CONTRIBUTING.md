@@ -61,6 +61,30 @@ If the compiler reports that a path is too long, add `"toolchain": "C:/ts2-toolc
 Stuck on a few bytes? See the [matching notes](docs/matching-notes.md) and
 [shared knowledge base](docs/knowledge.md) for recorded examples and open questions.
 
+## Look up facts in TS2Decomp
+
+TS2Decomp by sbenson85 is a separate decompilation of the same game build. Its code behaves like the game's but doesn't
+compile to the same bytes. It can save you most of the work on class layouts, arguments and what a function does.
+
+This is optional. If you have a local copy (the tag `v1.0-vanilla` stays closest to the game), add its folder to
+`local.json` as `"reference": "C:/path/to/TS2Decomp"`. Keep it outside this repository. Then:
+
+```powershell
+python tools/reference.py a0a23e00
+python tools/reference.py --class cChoreoHandlerLoco
+```
+
+This shows both projects' sizes, the arguments, the class layout and where to read about the function.
+
+- **Take facts only:** layouts, argument types, constants, the order of steps and function boundaries. Then write the
+  function yourself. Its MIT licence requires a notice that this CC0 project doesn't carry, so never copy or paraphrase
+  its code or comments.
+- **Leave out its scaffolding:** adapters, hooks, linker pragmas, forced inlining and small helpers exist only for its own setup.
+- **Its names are often made up.** Mark them `// guess` unless a public source has the same name.
+- **The game decides.** Check every fact with `ts2.py show` and `try`. If its boundary is right and ours is wrong, open an issue.
+- **Say so in the pull request** under "Where names came from", for example "layout facts from TS2Decomp".
+- Don't bring its notes about the game's copy protection here.
+
 ## Plan and reserve a batch
 
 Start with one function. After your first claim-linked PR merges, use a fresh branch at
