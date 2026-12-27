@@ -5,6 +5,7 @@
 class cTSAudioResourceBuffer {  // guess
 public:
     bool Read(void* dest, uint32 start, uint32 count);  // guess
+    bool Write(const void* src, uint32 start, uint32 count);  // guess
 
     char mUnknown00[8];
     std::vector<unsigned char> mData;
@@ -16,5 +17,13 @@ bool cTSAudioResourceBuffer::Read(void* dest, uint32 start, uint32 count) {
     uint32 n = count < available ? count : available;
     if (n != count) return false;
     memmove(dest, &mData.at(start), n);
+    return true;
+}
+
+bool cTSAudioResourceBuffer::Write(const void* src, uint32 start, uint32 count) {
+    uint32 available = mLength - start;
+    uint32 n = count < available ? count : available;
+    if (n != count) return false;
+    memmove(&mData.at(start), src, n);
     return true;
 }
