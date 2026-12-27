@@ -9797,6 +9797,16 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cMaterialParser.cpp": {
+  "category": "game",
+  "functions": {
+   "?CheckCommand@@YAX_NPBD@Z": "a0ace7d0"
+  },
+  "locals": {
+   "?s_errorMessage@@3PADA": "a10f6bc8"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cMaterialPassCommands.cpp": {
   "category": "game",
   "functions": {
