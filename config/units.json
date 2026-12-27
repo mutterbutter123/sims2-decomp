@@ -10058,6 +10058,28 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cParseError.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Reallocate_for@V<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@IV<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@Z": "a0141a25",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "?MakeParseError@@YA?AVcParseError@@PBDZZ": "a01d099e",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402",
+   "___local_stdio_printf_options": "a0144845",
+   "__vsnprintf_l": "a014484b"
+  },
+  "locals": {
+   "?sBuffer@@3PADA": "a10cb840"
+  },
+  "profile": "cpp_size_noeh"
+ },
  "src/TS/cPatternParsingFilter.cpp": {
   "category": "game",
   "functions": {
@@ -13702,6 +13724,14 @@
    "__ehhandler$?_Deallocate_for_capacity@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@CAXAAV?$cRZAllocator@D@@QADI@Z": "a0d18a50",
    "__ehhandler$?clear@?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@QAEXXZ": "a0d18e90"
   },
+  "profile": "cpp"
+ },
+ "src/TS/cTSMaterialCatalog_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?ParseMaterialCreator@@YA?AUcMaterialCreator@@PBD@Z": "a04f8eb0"
+  },
+  "locals": {},
   "profile": "cpp"
  },
  "src/TS/cTSMemberDtors.cpp": {
@@ -18824,6 +18854,14 @@
    "__ehhandler$?ShowCursor@cTSUserToolObject@@UAEX_N@Z": "a0d1fdfd"
   },
   "profile": "cpp_size"
+ },
+ "src/TS/cTSUserToolObject_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetService@cTSUserToolObjectBase@@QAEPAVcIClassFactory@@XZ": "a0145520"
+  },
+  "locals": {},
+  "profile": "cpp"
  },
  "src/TS/cTSUserToolOneButton.cpp": {
   "category": "game",
