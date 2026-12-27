@@ -5,7 +5,7 @@
 struct lua_State;
 typedef const char* (*lua_Reader)(lua_State*, void*, unsigned int*);
 struct LuaClosure {  // guess
-    char mUnknown00[12];
+    char mUnknown00[12];  // guess
     const void* mPrototype;  // guess
 };
 void ReadLuaPrototype(const void* prototype, void* out);  // guess
@@ -480,7 +480,7 @@ bool cGZLua5Thread::GetFunctionInfo(int index, void* out) {
     cGZLuaAutoLock lock;
     // The original calls lua_gettop at +0x1d (target a0c7dfa0) before lua_type and discards the result.
     lua_gettop(mState);
-    if (lua_type(mState, index) == 6) {
+    if (lua_type(mState, index) == 6) {  // LUA_TFUNCTION
         const LuaClosure* closure = static_cast<const LuaClosure*>(lua_topointer(mState, index));
         if (closure && closure->mPrototype) {
             ReadLuaPrototype(closure->mPrototype, out);
