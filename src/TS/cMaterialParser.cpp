@@ -16,8 +16,7 @@ static char s_errorMessage[0x800];  // guess
 void CheckCommand(bool condition, const char* message) {
     if (condition)
         return;
-    va_list args;
-    va_start(args, message);
+    va_list args = (va_list)(&message + 1);
     _vsnprintf(s_errorMessage, 0x800, message, args);
     throw MakeParseError(s_errorMessage);
 }
