@@ -329,7 +329,329 @@ public:
     virtual bool Accepts(uint32 id);  // guess
 };
 
-class cITSWinProcProductCustomizationDialog : public cITSObjectDialog {};  // guess
+class cITSWinProcProductCustomizationDialog : public cITSObjectDialog {  // guess
+public:
+    virtual void Dialog04();
+    virtual void Dialog05();
+    virtual void Dialog06();
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Dialog09();
+    virtual void Dialog10();
+    virtual const cRZString& GetMaterialName();
+    virtual void Dialog12();
+    virtual uint32 GetPrimaryMaterial();
+    virtual uint32 GetSecondaryMaterial();
+};
+
+class cITSMaterialSelector : public cIGZUnknown {  // guess
+public:
+    virtual void Selector03();
+    virtual void Selector04();
+    virtual void Selector05();
+    virtual cIGZWin* GetWindow();
+    virtual uint32 GetMaterial();
+};
+
+class cITSMaterialTarget : public cIGZUnknown {  // guess
+public:
+    virtual void Target03();
+    virtual void Target04();
+    virtual void Target05();
+    virtual void Target06();
+    virtual void Target07();
+    virtual void Target08();
+    virtual void Target09();
+    virtual void Target10();
+    virtual void Target11();
+    virtual void Target12();
+    virtual void Target13();
+    virtual void Target14();
+    virtual void Target15();
+    virtual void Target16();
+    virtual void Target17();
+    virtual void Target18();
+    virtual void Target19();
+    virtual void Target20();
+    virtual void Target21();
+    virtual void Target22();
+    virtual void Target23();
+    virtual void Target24();
+    virtual void Target25();
+    virtual void Target26();
+    virtual void Target27();
+    virtual void Target28();
+    virtual void Target29();
+    virtual void Target30();
+    virtual void Target31();
+    virtual void Target32();
+    virtual void Target33();
+    virtual void Target34();
+    virtual void Target35();
+    virtual void Target36();
+    virtual void Target37();
+    virtual void Target38();
+    virtual void Target39();
+    virtual void Target40();
+    virtual void Target41();
+    virtual void Target42();
+    virtual void Target43();
+    virtual void Target44();
+    virtual void Target45();
+    virtual void Target46();
+    virtual void Target47();
+    virtual void Target48();
+    virtual void Target49();
+    virtual void Target50();
+    virtual void Target51();
+    virtual void Target52();
+    virtual void Target53();
+    virtual void Target54();
+    virtual void Target55();
+    virtual void Target56();
+    virtual void Target57();
+    virtual void Target58();
+    virtual void Target59();
+    virtual void Target60();
+    virtual void Target61();
+    virtual void Target62();
+    virtual void Target63();
+    virtual void Target64();
+    virtual void Target65();
+    virtual void Target66();
+    virtual void Target67();
+    virtual void Target68();
+    virtual void Target69();
+    virtual void Target70();
+    virtual void Target71();
+    virtual void Target72();
+    virtual void Target73();
+    virtual void Target74();
+    virtual void Target75();
+    virtual void Target76();
+    virtual void Target77();
+    virtual void Target78();
+    virtual void Target79();
+    virtual void Target80();
+    virtual void Target81();
+    virtual void Target82();
+    virtual void Target83();
+    virtual void Target84();
+    virtual void Target85();
+    virtual void Target86();
+    virtual void Target87();
+    virtual void Target88();
+    virtual void Target89();
+    virtual void Target90();
+    virtual void Target91();
+    virtual void Target92();
+    virtual void Target93();
+    virtual void Target94();
+    virtual void Target95();
+    virtual void Target96();
+    virtual void Target97();
+    virtual void Target98();
+    virtual void Target99();
+    virtual void Target100();
+    virtual void Target101();
+    virtual void Target102();
+    virtual void Target103();
+    virtual void Target104();
+    virtual void Target105();
+    virtual void Target106();
+    virtual void Target107();
+    virtual void Target108();
+    virtual void Target109();
+    virtual void Target110();
+    virtual void Target111();
+    virtual void Target112();
+    virtual void Target113();
+    virtual void Target114();
+    virtual void Target115();
+    virtual void Target116();
+    virtual void Target117();
+    virtual void Target118();
+    virtual void Target119();
+    virtual void Target120();
+    virtual void Target121();
+    virtual void Target122();
+    virtual void Target123();
+    virtual void Target124();
+    virtual void Target125();
+    virtual void Target126();
+    virtual void Target127();
+    virtual void Target128();
+    virtual void Target129();
+    virtual void Target130();
+    virtual void Target131();
+    virtual void Target132();
+    virtual void Target133();
+    virtual void Target134();
+    virtual void Target135();
+    virtual void Target136();
+    virtual void Target137();
+    virtual void Target138();
+    virtual void Target139();
+    virtual void Target140();
+    virtual void Target141();
+    virtual void Target142();
+    virtual void Target143();
+    virtual void Target144();
+    virtual void Target145();
+    virtual void Target146();
+    virtual void Target147();
+    virtual void Target148();
+    virtual void Target149();
+    virtual void Target150();
+    virtual void Target151();
+    virtual void Target152();
+    virtual void Target153();
+    virtual void Target154();
+    virtual void Target155();
+    virtual void Target156();
+    virtual void Target157();
+    virtual void Target158();
+    virtual void Target159();
+    virtual void Target160();
+    virtual void Target161();
+    virtual void Target162();
+    virtual void Target163();
+    virtual void Target164();
+    virtual void Target165();
+    virtual void Target166();
+    virtual void Target167();
+    virtual void Target168();
+    virtual void Target169();
+    virtual void Target170();
+    virtual void Target171();
+    virtual void Target172();
+    virtual void Target173();
+    virtual void Target174();
+    virtual void Target175();
+    virtual void Target176();
+    virtual void Target177();
+    virtual void Target178();
+    virtual void Target179();
+    virtual void Target180();
+    virtual void Target181();
+    virtual void Target182();
+    virtual void Target183();
+    virtual void Target184();
+    virtual void Target185();
+    virtual void Target186();
+    virtual void Target187();
+    virtual void Target188();
+    virtual void Target189();
+    virtual void Target190();
+    virtual void Target191();
+    virtual void Target192();
+    virtual void Target193();
+    virtual void Target194();
+    virtual void Target195();
+    virtual void Target196();
+    virtual void Target197();
+    virtual void Target198();
+    virtual void Target199();
+    virtual void Target200();
+    virtual void Target201();
+    virtual void Target202();
+    virtual void Target203();
+    virtual void Target204();
+    virtual void Target205();
+    virtual void Target206();
+    virtual void Target207();
+    virtual void Target208();
+    virtual void Target209();
+    virtual void Target210();
+    virtual void Target211();
+    virtual void Target212();
+    virtual void Target213();
+    virtual void Target214();
+    virtual void Target215();
+    virtual void Target216();
+    virtual void Target217();
+    virtual void Target218();
+    virtual void Target219();
+    virtual void Target220();
+    virtual void Target221();
+    virtual void Target222();
+    virtual void Target223();
+    virtual void Target224();
+    virtual void Target225();
+    virtual void Target226();
+    virtual void Target227();
+    virtual void Target228();
+    virtual void Target229();
+    virtual void Target230();
+    virtual void Target231();
+    virtual void Target232();
+    virtual void Target233();
+    virtual void Target234();
+    virtual void Target235();
+    virtual void Target236();
+    virtual void Target237();
+    virtual void Target238();
+    virtual void Target239();
+    virtual void Target240();
+    virtual void Target241();
+    virtual void Target242();
+    virtual void Target243();
+    virtual void Target244();
+    virtual void Target245();
+    virtual void Target246();
+    virtual void Target247();
+    virtual void Target248();
+    virtual void Target249();
+    virtual void Target250();
+    virtual void Target251();
+    virtual void Target252();
+    virtual void Target253();
+    virtual void Target254();
+    virtual void Target255();
+    virtual void Target256();
+    virtual void Target257();
+    virtual void Target258();
+    virtual void Target259();
+    virtual void Target260();
+    virtual void Target261();
+    virtual void Target262();
+    virtual void Target263();
+    virtual void Target264();
+    virtual void Target265();
+    virtual void Target266();
+    virtual void Target267();
+    virtual void Target268();
+    virtual void Target269();
+    virtual void Target270();
+    virtual void Target271();
+    virtual void Target272();
+    virtual void Target273();
+    virtual void Target274();
+    virtual void Target275();
+    virtual void Target276();
+    virtual void Target277();
+    virtual void Target278();
+    virtual void Target279();
+    virtual void Target280();
+    virtual void Target281();
+    virtual void Target282();
+    virtual void Target283();
+    virtual void Target284();
+    virtual void Target285();
+    virtual void Target286();
+    virtual void Target287();
+    virtual void Target288();
+    virtual void Target289();
+    virtual void ApplyMaterial(uint32 id);
+    virtual void Target291();
+    virtual void Target292();
+    virtual void Target293();
+    virtual void Target294();
+    virtual void Target295();
+    virtual void RefreshMaterials(bool refresh);
+};
+
+void ReleaseManageExtra(cIGZUnknown* dialog, int result);  // guess
 
 void SetWindowVisible(cIGZWin* window, uint32 id, bool visible);
 
@@ -348,6 +670,11 @@ public:
 
     bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);
     void ApplyMaterialChanges();
+    void CancelChanges();  // guess
+    void ConfirmChanges();  // guess
+    virtual const cRZString& GetMaterialName();  // guess
+    virtual uint32 GetPrimaryMaterial();  // guess
+    virtual uint32 GetSecondaryMaterial();  // guess
 
     short mUnknown0c;                       // guess
     bool mbChanged;                         // guess
@@ -356,9 +683,12 @@ public:
     cRZAutoRefCount<cIGZUnknown> mObject;   // guess
     cRZAutoRefCount<cIGZWinTextEdit> mEdit;  // guess
     cRZAutoRefCount<cIGZUnknown> mSelector;  // guess
-    uint32 mUnknown28[2];                   // guess
+    cITSMaterialSelector* mPrimary;           // guess
+    cITSMaterialSelector* mSecondary;         // guess
     std::vector<cNeighborRef> mMaterials;   // guess
-    uint32 mUnknown3c[3];                   // guess
+    uint32 mResult;                           // guess
+    uint32 mUnknown40;  // guess
+    cRZAutoRefCount<cITSMaterialTarget> mTarget; // guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
@@ -461,4 +791,47 @@ bool cTSWinProcProductCustomizationDialog::DoModal() {
         return false;
     }
     return true;
+}
+
+void cTSWinProcProductCustomizationDialog::ApplyMaterialChanges() {
+    if (mTarget) {
+        mTarget->ApplyMaterial(GetPrimaryMaterial());
+        mTarget->ApplyMaterial(GetSecondaryMaterial());
+        mTarget->RefreshMaterials(true);
+    }
+}
+
+bool cTSWinProcProductCustomizationDialog::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
+    if (window) {
+        switch (message.mData2) {
+        case 0xa6002:
+            ConfirmChanges();
+            mResult = 2;
+            ReleaseManageExtra(mWindow, mbChanged ? 1 : 0);
+            return true;
+        case 0xa6003:
+            CancelChanges();
+            mResult = 4;
+            ReleaseManageExtra(mWindow, 0);
+            return true;
+        }
+    }
+    return false;
+}
+
+const cRZString& cTSWinProcProductCustomizationDialog::GetMaterialName() {
+    static cRZString empty;
+    return empty;
+}
+
+uint32 cTSWinProcProductCustomizationDialog::GetPrimaryMaterial() {
+    if (mPrimary && mPrimary->GetWindow() && mPrimary->GetWindow()->IsVisible())
+        return mPrimary->GetMaterial();
+    return 0;
+}
+
+uint32 cTSWinProcProductCustomizationDialog::GetSecondaryMaterial() {
+    if (mSecondary && mSecondary->GetWindow() && mSecondary->GetWindow()->IsVisible())
+        return mSecondary->GetMaterial();
+    return 0;
 }
