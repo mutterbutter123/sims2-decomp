@@ -3081,6 +3081,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZSndEa_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsReservedFilter@cGZSndEa@@QAE_NJ@Z": "a0b16694"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZSndEventStd.cpp": {
   "category": "game",
   "functions": {
