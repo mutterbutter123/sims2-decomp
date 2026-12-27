@@ -2824,6 +2824,7 @@
  "src/GZ/cGZSndDefaultEventHandler.cpp": {
   "category": "game",
   "functions": {
+   "??1cGZSndDefaultEventHandler@@UAE@XZ": "a0b27609",
    "??_GcGZSndDefaultEventHandler@@UAEPAXI@Z": "a0b27642",
    "?QueryInterface@cGZSndDefaultEventHandler@@UAE_NIPAPAX@Z": "a0b278e8",
    "?Release@cGZSndDefaultEventHandler@@UAEIXZ": "a0b27920"
@@ -10815,6 +10816,7 @@
    "??_GcTSAudioAmbienceScenePartition@@UAEPAXI@Z": "a0243e4d",
    "?AddNode@cTSAudioAmbienceScenePartition@@UAEXPAVcITSAudioAmbienceSceneNode@@_N@Z": "a0243e6c",
    "?Clear@cTSAudioAmbienceScenePartition@@UAEXXZ": "a0243f47",
+   "?FindExistingNodeType@cTSAudioAmbienceScenePartition@@QAEPAVcITSAudioAmbienceSceneNode@@I@Z": "a0243f75",
    "?HasNodeSubType@cTSAudioAmbienceScenePartition@@UAE_NI@Z": "a0243f9e",
    "?HasNodeType@cTSAudioAmbienceScenePartition@@UAE_NI@Z": "a0243faf",
    "?IsIncluded@cTSAudioAmbienceScenePartition@@UAE_NABUcVector3@@@Z": "a0243fc0",
@@ -23554,6 +23556,7 @@
    "?Attach@cTSWinProcGrid@@QAE_NPAVcIGZWin@@I@Z": "a074705f",
    "?HasStyle@cTSWinProcGrid@@QAE_NI_N@Z": "a07467f7",
    "?SelectIndex@cTSWinProcGrid@@QAEXI@Z": "a07c6fbe",
+   "?SyncSelection@cTSWinProcGrid@@QAEXXZ": "a0748759",
    "?clear@?$_Hash@V?$_Umap_traits@I_NV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBI_N@std@@@2@$0A@@std@@@std@@QAEXXZ": "a0225a46",
    "?clear@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAEXXZ": "a022ea82",
    "?clear@?$list@U?$pair@$$CBI_N@std@@V?$allocator@U?$pair@$$CBI_N@std@@@2@@std@@QAEXXZ": "a0225a90",
@@ -23716,6 +23719,7 @@
    "?GetNewNeighborhoodTerrainType@cTSWinProcNeighborhoodImportNameAndDescr@@UAEXAAVcIGZString@@@Z": "a07d1f8e",
    "?Initialize@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a07d2197",
    "?QueryInterface@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NIPAPAX@Z": "a07d2496",
+   "?UpdateDescriptionString@cTSWinProcNeighborhoodImportNameAndDescr@@QAEXXZ": "a07d3156",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onAttach@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d391a",
@@ -25038,11 +25042,15 @@
  "src/TSUI/cTSWinProcObjectGrid.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinProcObjectGrid@@UAE@XZ": "a07c8590",
    "??_GcTSWinProcObjectGrid@@UAEPAXI@Z": "a07c85ba",
    "?GetItemCount@cTSWinProcObjectGrid@@UAEIXZ": "a07c8609",
    "?QueryInterface@cTSWinProcObjectGrid@@UAE_NIPAPAX@Z": "a07c8619",
    "?SetThumbnailItem@cTSWinProcObjectGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@I@Z": "a07c86c7",
-   "?Shutdown@cTSWinProcObjectGrid@@UAE_NPAX0@Z": "a07c875a"
+   "?Shutdown@cTSWinProcObjectGrid@@UAE_NPAX0@Z": "a07c875a",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@PAVcITSObject@@V?$allocator@PAVcITSObject@@@std@@@std@@AAEXXZ": "a01441c5"
   },
   "locals": {
    "__ehhandler$?SetThumbnailItem@cTSWinProcObjectGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@I@Z": "a0d1f6bd"
@@ -25105,6 +25113,7 @@
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onAttach@cTSWinProcOfferJobDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f5890",
+   "?onBtnClickedID@cTSWinProcOfferJobDialog@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f5aac",
    "?onCommand@cTSWinProcOfferJobDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f5adc",
    "?onDetach@cTSWinProcOfferJobDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f5afd"
   },
@@ -26327,6 +26336,7 @@
    "?DoMessage@cTSWinProcSendSimsToCollege@@UAE_NAAUcGZMessage@@@Z": "a07be802",
    "?DoWinProcMessage@cTSWinProcSendSimsToCollege@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07be838",
    "?OnCancel@cTSWinProcSendSimsToCollege@@QAE_NXZ": "a07bed04",
+   "?OnOk@cTSWinProcSendSimsToCollege@@QAE_NXZ": "a07bed1c",
    "?QueryInterface@cTSWinProcSendSimsToCollege@@UAE_NIPAPAX@Z": "a07bed89",
    "?clear@?$_Tree@V?$_Tmap_traits@IV?$cWinPtr@VcITSPerson@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cWinPtr@VcITSPerson@@@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a0217ec1",
    "?onBtnClickedID@cTSWinProcSendSimsToCollege@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07bfbfb",
@@ -27240,6 +27250,14 @@
    "__ehhandler$?onCommand@cTSWinProcUITool@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d570e5",
    "__ehhandler$?onTick@cTSWinProcUITool@@UAE_NPAVcIGZWin@@@Z": "a0d1bd7d"
   },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSWinProcUITool_SetCurrentWindow.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetCurrentWindow@cTSWinProcUITool@@QAEXPAVcIGZWin@@@Z": "a0677f2a"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcVacationBenefits.cpp": {

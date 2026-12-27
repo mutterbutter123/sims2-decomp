@@ -104,6 +104,15 @@ public:
 // guess: stub, needed so that the vtable and ??_G are emitted
 cTSAudioAmbienceScenePartition::cTSAudioAmbienceScenePartition() {}
 
+cITSAudioAmbienceSceneNode* cTSAudioAmbienceScenePartition::FindExistingNodeType(uint32 type) {
+    std::list<cITSAudioAmbienceSceneNode*>::iterator it = mNodes.begin();
+    std::list<cITSAudioAmbienceSceneNode*>::iterator end = mNodes.end();
+    for (; it != end; ++it) {
+        if ((*it)->GetType() == type) return *it;
+    }
+    return 0;
+}
+
 bool cTSAudioAmbienceScenePartition::IsIncluded(const cVector3& point) {
     if (Distance(mPosition, point) > mRadius) return false;
     return mBounds.Contains(point);
