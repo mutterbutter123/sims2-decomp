@@ -18846,6 +18846,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolObject_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetService@cTSUserToolObjectBase@@QAEPAVcIClassFactory@@XZ": "a0145520"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSUserToolOneButton.cpp": {
   "category": "game",
   "functions": {
