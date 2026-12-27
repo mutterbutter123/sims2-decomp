@@ -55,6 +55,14 @@
   },
   "profile": "cpp"
  },
+ "src/GZ/ParseSndDataSourceDef.cpp": {
+  "category": "game",
+  "functions": {
+   "?ParseSndDataSourceDef@@YAIPBD@Z": "a01b10f3"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/GZ/RZGetFramework.cpp": {
   "category": "game",
   "functions": {
