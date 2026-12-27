@@ -21638,6 +21638,7 @@
    "?SetTab@cTSWinProcAdoptPetDialog@@QAEXW4eTab@1@@Z": "a06fb5b3",
    "?UpdateDialog@cTSWinProcAdoptPetDialog@@UAEXXZ": "a06fb462",
    "?UpdateGrid@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb398",
+   "?UpdatePetInfo@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb6e3",
    "?onAttach@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fb8a1",
    "?onCommand@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fba9b"
   },
