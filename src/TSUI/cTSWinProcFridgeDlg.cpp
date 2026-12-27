@@ -129,6 +129,15 @@ public:
 class cITSObjectDialog : public cIGZUnknown {  // guess
 public:
     virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void Dialog05();
+    virtual void Dialog06();
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Dialog09();
+    virtual void Dialog10();
+    virtual void Dialog11();
+    virtual cIGZUnknown* GetTheObject();  // guess
 };
 
 class cTSWinProcBaseObjectDialog : public cTSWinProcBaseDialog, public cITSObjectDialog {
@@ -210,7 +219,7 @@ struct cFridgeFilter {  // guess
     uint32 mFamilyID;                 // guess
 };
 
-class cITSPerson;
+class cITSPerson : public cIGZUnknown {};  // guess
 
 class cTSWinProcSelectGrid : public cTSWinProcGrid {  // guess
 public:
@@ -271,7 +280,9 @@ public:
     void SetGrids(cTSWinProcGrid* left, cTSWinProcGrid* right);  // guess
     void Refresh();                                              // guess
 
-    uint32 mUnknown20[3];  // guess
+    cTSWinProcGrid* mLeftGrid;   // guess
+    cTSWinProcGrid* mRightGrid;  // guess
+    uint32 mUnknown28;           // guess
 };
 
 class cITSWinProcFridgeStorageDialog : public cIGZUnknown {};  // guess
@@ -393,4 +404,25 @@ void cTSWinProcFridgeStorageDialog::UpdateButtons() {
     cTSWinProcTwoGridsDialogBase::UpdateButtons();
     cTSWinProcFridgeGrid* right = GetObjectGridRight();
     EnableButton(0x11111111, right && right->GetItemCount());
+}
+
+template <class T>
+class cQueryPtr : public cRZAutoRefCount<T> {  // guess
+public:
+    // Not matching yet
+    cQueryPtr(cIGZUnknown* object, uint32 id) {
+        if (object) object->QueryInterface(id, reinterpret_cast<void**>(this->AsPPObj()));
+    }
+};
+
+cTSWinProcSelectGrid* cTSWinProcFridgeStorageDialog::GetObjectGridLeft() {
+    return cQueryPtr<cTSWinProcSelectGrid>(mLeftGrid, 0x7238806f);
+}
+
+cTSWinProcFridgeGrid* cTSWinProcFridgeStorageDialog::GetObjectGridRight() {
+    return cQueryPtr<cTSWinProcFridgeGrid>(mRightGrid, 0x32375443);
+}
+
+cITSPerson* cTSWinProcFridgeStorageDialog::GetPerson() {
+    return cQueryPtr<cITSPerson>(GetTheObject(), 0x5a69d3d5);
 }

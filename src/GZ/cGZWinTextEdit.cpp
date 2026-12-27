@@ -389,11 +389,11 @@ public:
     virtual void Win149();
     virtual bool Win150(unsigned char arg);  // guess
     virtual void Win151();
-    virtual void Win152();
-    virtual void Win153();
+    virtual bool Win152(long key, long modifiers);  // guess
+    virtual bool Win153(cIGZWin* previous);  // guess
     virtual void Win154();
     virtual void Win155();
-    virtual void Win156();
+    virtual bool Win156(long x, long y, long modifiers);  // guess
     virtual void Win157();
     virtual void Win158();
     virtual void Win159(long a, long b, long c);  // guess
@@ -403,7 +403,7 @@ public:
     virtual void Win163();
     virtual void Win164();
     virtual void Win165();
-    virtual void NotifyParent(uint32 id, uint32 message, void* sender, long data1, long data2);  // guess
+    virtual bool NotifyParent(uint32 id, uint32 message, void* sender, long data1, long data2);  // guess
     virtual void Win167();
     virtual void Win168();
     virtual void Win169();
@@ -549,6 +549,7 @@ public:
     virtual bool Shutdown();
     virtual void Win84(uint32 arg);
     virtual void Win119(uint32 arg);
+    virtual bool Win153(cIGZWin* previous);  // guess
     bool IsVisible();
     bool IsOnTop();  // guess
     cIGZWin* GetFocusWindow();  // guess
@@ -578,6 +579,9 @@ public:
     virtual void Win119(uint32 arg);
     virtual void Win64(long a, long b, long c, long d);
     virtual bool Win150(unsigned char arg);
+    virtual bool Win156(long x, long y, long modifiers);  // guess
+    virtual bool Win153(cIGZWin* previous);  // guess
+    virtual bool Win152(long key, long modifiers);  // guess
     virtual bool Win174();
     virtual bool Win175();
     virtual void Win176(long count);  // guess
@@ -2175,4 +2179,27 @@ long cGZWinTextEdit::CalculateVisibleWidth() {
     uint32 w = Win49();
     if (w >= border + bar) return w - border - bar;
     return 0;
+}
+
+bool cGZWinTextEdit::Win152(long key, long modifiers) {
+    if (key == 27)
+        return NotifyParent(mID, 6, reinterpret_cast<void*>(key), modifiers, 0);
+    return true;
+}
+
+bool cGZWinTextEdit::Win153(cIGZWin* previous) {
+    if (mFlags & 0x40000) {
+        SetText("", 0, false);
+        ClearFlag(0x40000);
+    }
+    Invalidate();
+    if (mFlags & 0x20000)
+        NotifyParent(mID, 0x9b1552da, static_cast<cIGZWinTextEdit*>(this), 0, 0);
+    return cGZWin::Win153(previous);
+}
+
+bool cGZWinTextEdit::Win156(long x, long y, long modifiers) {
+    if (!(mFlags & 0x1001))
+        NotifyParent(mID, 0x9b1552d7, static_cast<cIGZWinTextEdit*>(this), x, y);
+    return true;
 }
