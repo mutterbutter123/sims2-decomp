@@ -173,14 +173,25 @@ public:
     virtual void Dialog03();
     virtual void Dialog04();
     virtual void SetDialogData(uint32 data);
+    virtual void Dialog06();
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Dialog09();
+    virtual void Dialog10();
+    virtual cIGZString& GetDialogText();  // guess
 };  // guess
 
 class cITSWinProcHireEmployeesDialog : public cIGZUnknown {};  // guess
 
 void RegisterNotification(cIGZWin* window, uint32 id, void* data);
 
+cIGZString* GetSpeciesName(uint32 species);
+void SetWindowCaption(cIGZWin* window, uint32 id, const cIGZString& text);
+
 class cSkillBars {  // guess
 public:
+    void SetDescription(cITSSimDescription* description);  // guess
+    void Reset();  // guess
     void Clear();          // guess
     uint32 mUnknown00[11];  // guess
 };
@@ -200,6 +211,9 @@ public:
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
 
     virtual void SetDialogData(uint32 data);  // guess
+    virtual cIGZString& GetDialogText();  // guess
+    void GetCandidateName(cIGZString& text);  // guess
+    uint32 GetSpecies();  // guess
     void UpdatePortrait();          // guess
     void UpdateSkills();            // guess
     void UpdateHireButtons();       // guess
@@ -344,4 +358,28 @@ void cTSWinProcHireEmployeesDialog::SelectCandidate(long id) {
         UpdateDetails();
         UpdateCandidates();
     }
+}
+
+void cTSWinProcHireEmployeesDialog::UpdatePortrait() {
+    cRZString name;
+    GetCandidateName(name);
+    SetWindowCaption(mDialog, 0x1000, name);
+}
+
+void cTSWinProcHireEmployeesDialog::UpdateSkills() {
+    cRZString text;
+    text.Sprintf(mHireText.ToChar(), GetSpeciesName(GetSpecies())->ToChar());
+    SetWindowCaption(mDialog, 0x1001, text);
+}
+
+void cTSWinProcHireEmployeesDialog::UpdateDetails() {
+    if (mDescription)
+        mSkillBars.SetDescription(mDescription);
+    else
+        mSkillBars.Reset();
+}
+
+cIGZString& cTSWinProcHireEmployeesDialog::GetDialogText() {
+    static cRZString text;
+    return text;
 }
