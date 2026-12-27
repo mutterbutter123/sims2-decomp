@@ -24614,6 +24614,7 @@
   "category": "game",
   "functions": {
    "?IsVisible@cTSWinProcNeighborhoodSubPanel@@UAE_NXZ": "a074a71f",
+   "?QueryInterface@cTSWinProcNeighborhoodSubPanel@@UAE_NIPAPAX@Z": "a074b235",
    "?SetVisible@cTSWinProcNeighborhoodSubPanel@@UAEX_N@Z": "a074b5d7"
   },
   "locals": {},
