@@ -26606,6 +26606,7 @@
    "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
    "??_GcTSWinProcSortDialog@@UAEPAXI@Z": "a07d8f77",
+   "?CanMoveLeft@cTSWinProcSortDialog@@QAE_NXZ": "a07d8f96",
    "?DoWinProcMessage@cTSWinProcSortDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07d8fe0",
    "?OnButtonPressed@cTSWinProcSortDialog@@UAE_NI@Z": "a07d9014",
    "?OnMove@cTSWinProcSortDialog@@UAEXW4eMoveDir@1@@Z": "a07d906d",
