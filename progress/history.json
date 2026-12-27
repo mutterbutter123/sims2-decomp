@@ -280,7 +280,7 @@
  },
  {
   "total": {
-   "functions": 63992,
+   "functions": 63993,
    "bytes": 12186414
   },
   "matched": {
@@ -312,8 +312,8 @@
     "from": 17,
     "to": 64,
     "total": {
-     "functions": 16302,
-     "bytes": 621251
+     "functions": 16303,
+     "bytes": 621302
     },
     "matched": {
      "functions": 5994,
@@ -325,7 +325,7 @@
     "to": 256,
     "total": {
      "functions": 19468,
-     "bytes": 2619037
+     "bytes": 2618986
     },
     "matched": {
      "functions": 4639,
