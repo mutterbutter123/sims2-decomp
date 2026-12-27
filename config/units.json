@@ -9838,6 +9838,16 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cMaterialParser.cpp": {
+  "category": "game",
+  "functions": {
+   "?CheckCommand@@YAX_NPBD@Z": "a0ace7d0"
+  },
+  "locals": {
+   "?s_errorMessage@@3PADA": "a10f6bc8"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cMaterialPassCommands.cpp": {
   "category": "game",
   "functions": {
@@ -18567,6 +18577,7 @@
    "?RotateCursor@cTSUserToolGroundCursor@@QAEXABUcQuaternion@@@Z": "a079b939",
    "?SetCursorEffect@cTSUserToolGroundCursor@@QAEXPBD@Z": "a079ba03",
    "?SetCursorScale@cTSUserToolGroundCursor@@QAEXM@Z": "a079ba13",
+   "?StartCursor@cTSUserToolGroundCursor@@QAEXXZ": "a079ba55",
    "?StopCursor@cTSUserToolGroundCursor@@QAEXXZ": "a079b90d"
   },
   "locals": {},
