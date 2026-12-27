@@ -3820,6 +3820,7 @@
    "?QueryInterface@cGZWin@@UAE_NIPAPAX@Z": "a09325d8",
    "?Refresh@cGZWin@@QAEXXZ": "a0931819",
    "?Release@cGZWin@@UAEIXZ": "a0932619",
+   "?SetDragOrigin@cGZWin@@QAEXJJ@Z": "a0933f49",
    "?SetInitializationFlag@cGZWin@@QAEXI@Z": "a0933f35",
    "?Win119@cGZWin@@UAEXI@Z": "a0932c3a",
    "?Win120@cGZWin@@UAEXJJJ@Z": "a0932c18",
@@ -11295,6 +11296,7 @@
   "category": "game",
   "functions": {
    "?Read@cTSAudioResourceBuffer@@QAE_NPAXII@Z": "a022e98a",
+   "?Write@cTSAudioResourceBuffer@@QAE_NPBXII@Z": "a022e593",
    "?_Xrange@?$vector@EV?$allocator@E@std@@@std@@CAXXZ": "a01ef450",
    "?at@?$vector@EV?$allocator@E@std@@@std@@QAEAAEI@Z": "a0222385"
   },
@@ -20357,6 +20359,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cCASTabs_GetSelected.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetSelected@cCASTabs@@QAEHXZ": "a07c3e23"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cInputEditFilter.cpp": {
   "category": "game",
   "functions": {
@@ -24741,6 +24751,7 @@
    "?SetObjectSort@cTSWinProcNeighborhoodUCPSubPanelCANHObjects@@QAEXJ@Z": "a05dc73f",
    "?SetVisible@cTSWinProcNeighborhoodUCPSubPanelCANHObjects@@UAEX_N@Z": "a05dc795",
    "?Shutdown@cTSWinProcNeighborhoodUCPSubPanelCANHObjects@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a05dcbc3",
+   "?ToggleSortButton@cTSWinProcNeighborhoodUCPSubPanelCANHObjects@@QAEXK@Z": "a05dc8a8",
    "?onBtnClickedID@cTSWinProcNeighborhoodUCPSubPanelCANHObjects@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a05dca8c",
    "?onCommand@cTSWinProcNeighborhoodUCPSubPanelCANHObjects@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a05dcb6e"
   },
@@ -25404,13 +25415,19 @@
  "src/TSUI/cTSWinProcPanelMotives.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Destroy_range@V?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@std@@@std@@YAXPAV?$cRZAutoRefCount@VcIGZWin@@@@QAV1@AAV?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@0@@Z": "a02226cc",
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@PAVcIGZWin@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@PAVcIGZWin@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@PAVcIGZWin@@PAX@std@@@1@@Z": "a01c024b",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@PAVcIGZWin@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@PAVcIGZWin@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@PAVcIGZWin@@PAX@std@@@1@PAU?$_Tree_node@PAVcIGZWin@@PAX@1@@Z": "a01c026b",
+   "??1cTSWinProcPanelMotives@@UAE@XZ": "a062284a",
    "??_G?$cRZAutoRefCount@VcIGZWin@@@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcPanelMotives@@UAEPAXI@Z": "a062289c",
    "?DoWinProcMessage@cTSWinProcPanelMotives@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0622b6e",
    "?QueryInterface@cTSWinProcPanelMotives@@UAE_NIPAPAX@Z": "a0622dfd",
    "?RefreshPanel@cTSWinProcPanelMotives@@UAEXXZ": "a062308e",
    "?Shutdown@cTSWinProcPanelMotives@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0623f0b",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@V?$cRZAutoRefCount@VcIGZWin@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@std@@@std@@AAEXXZ": "a022586c",
    "?clear@?$vector@V?$cRZAutoRefCount@VcIGZWin@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@std@@@std@@QAEXXZ": "a0225aac"
   },
   "locals": {
@@ -25794,6 +25811,7 @@
   "category": "game",
   "functions": {
    "??$_Emplace_one_at_back@F@?$vector@FV?$allocator@F@std@@@std@@AAEAAF$$QAF@Z": "a06df2de",
+   "??1cTSWinProcPhoneServices@@UAE@XZ": "a06e28c6",
    "??_GcTSWinProcPhoneServices@@UAEPAXI@Z": "a06e28f3",
    "?AddAvailableServices@cTSWinProcPhoneServices@@UAEXXZ": "a06e2915",
    "?OnOk@cTSWinProcPhoneServices@@UAE_NXZ": "a06e2a0a",
@@ -26567,6 +26585,7 @@
    "?CreateThumbnail@cTSWinProcSimGrid@@UAEPAVcTSWinProcSimGridThumbnail@@XZ": "a07c6ed3",
    "?FindItemIndex@cTSWinProcSimGrid@@UAEHI@Z": "a07c6f05",
    "?GetItemCount@cTSWinProcSimGrid@@UAEIXZ": "a07c6f3a",
+   "?GetNeighborID@cTSWinProcSimGrid@@QAEJI@Z": "a07c6f53",
    "?QueryInterface@cTSWinProcSimGrid@@UAE_NIPAPAX@Z": "a07c6f80",
    "?SetThumbnailItem@cTSWinProcSimGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a07c7015",
    "?Shutdown@cTSWinProcSimGrid@@UAE_NPAX0@Z": "a07c7095",

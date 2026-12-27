@@ -419,6 +419,8 @@ public:
 
 cTSWinProcPhoneServices::cTSWinProcPhoneServices() {}  // guess
 
+cTSWinProcPhoneServices::~cTSWinProcPhoneServices() {}
+
 bool cTSWinProcPhoneServices::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id != 0xd0ae6831) return cTSWinProcPhoneBookServices::QueryInterface(id, out);

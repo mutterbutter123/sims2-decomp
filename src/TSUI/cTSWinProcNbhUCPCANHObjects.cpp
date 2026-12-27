@@ -612,3 +612,11 @@ bool cTSWinProcNeighborhoodUCPSubPanelCANHObjects::OnItemSelected(cIGZWin* windo
     }
     return true;
 }
+
+void cTSWinProcNeighborhoodUCPSubPanelCANHObjects::ToggleSortButton(unsigned long id) {
+    uint32 buttonId = 0xa100;
+    for (int i = 5; i != 0; --i) {
+        SetButtonChecked(mWindow, buttonId, buttonId == id);
+        buttonId += 0x100;
+    }
+}
