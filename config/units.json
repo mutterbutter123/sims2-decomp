@@ -432,6 +432,7 @@
  "src/GZ/cGZBufferResource.cpp": {
   "category": "game",
   "functions": {
+   "??0cGZPersistResource@@QAE@XZ": "a09b5fd0",
    "??_GcGZBufferResource@@UAEPAXI@Z": "a09c1df0",
    "?GetBuffer@cGZBufferResource@@UAE_NPAPAVcIGZBuffer@@@Z": "a09c1f50",
    "?QueryInterface@cGZBufferResource@@UAE_NIPAPAX@Z": "a09c38b0"
