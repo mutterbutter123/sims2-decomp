@@ -149,6 +149,7 @@ def confirm(number, login, wait=0, expected=None, show_next=True):
         if "claim" in labels(issue):
             if changed(number):
                 raise SystemExit("STOP: claim was renamed, reopened or transferred.")
+            print("Public notes: describe findings in words. Never post the game's instructions or bytes.")
             print(f"CONFIRMED #{number} {a} for {login}. Opened {issue['created_at']}, valid for seven days.")
             if show_next and a in remaining():
                 print(f"Next: python tools/ts2.py show {a}")

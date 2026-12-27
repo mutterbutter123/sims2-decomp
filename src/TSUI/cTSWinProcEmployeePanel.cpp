@@ -52,6 +52,8 @@ public:
 
     bool OnButtonClick(uint32 id);  // guess
     void UpdateUI();                // guess
+    // Defined in another translation unit, so the call stays out of line.
+    void SetSelection(uint32 selection);  // guess
 
     uint32 mUnknown08;                  // guess
     cRZAutoRefCount<cIGZWin> mWindow;  // guess
@@ -83,4 +85,19 @@ bool cTSWinProcEmployeePanel::onCommand(cIGZWin* window, const cGZMessage& messa
         return true;
     }
     return cRZWinProc4::onCommand(window, message);
+}
+
+bool cTSWinProcEmployeePanel::OnButtonClick(uint32 id) {
+    switch (id) {
+    case 0x506e0939:
+        SetSelection(0);
+        return true;
+    case 0x506e0940:
+        SetSelection(1);
+        return true;
+    case 0x506e0941:
+        SetSelection(2);
+        return true;
+    }
+    return false;
 }
