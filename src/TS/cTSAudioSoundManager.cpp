@@ -371,6 +371,7 @@ extern uint32 gAudioGroup0, gAudioGroup1, gAudioGroup2;  // guess
 extern uint32 gAudioGroup3, gAudioGroup4, gAudioGroup5;  // guess
 extern uint32 gAudioGroup6, gAudioGroup7, gAudioGroup8;  // guess
 
+// Not matching yet
 uint32 cTSAudioSoundManager::GetLogCategory(uint32 group) {
     switch (group) {
     case 0: return gAudioGroup0;
