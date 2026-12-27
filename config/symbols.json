@@ -8100,6 +8100,7 @@
  "?UpdateControls@cTSWinProcDressEmployeeDialog@@QAEXXZ": "a06efdf2",
  "?UpdateControls@cTSWinProcOptionsPanelGameTips@@QAEXXZ": "a0654c6a",
  "?UpdateControls@cTSWinProcSeasonSequenceUIDialog@@QAE_NXZ": "a07d8190",
+ "?UpdateControls@cTSWinProcSimEditorDialog@@QAEXH@Z": "a06fc0bd",
  "?UpdateCursor@cTSUserToolCurvedPool@@QAEXXZ": "a06aacfe",
  "?UpdateCursor@cTSUserToolGardenPlot@@QAEXXZ": "a06b52e7",
  "?UpdateCursorAt@cTSUserToolTerrainPaint@@QAEXABUcTSLocation@@@Z": "a06900dd",
