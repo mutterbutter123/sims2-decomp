@@ -11241,7 +11241,8 @@
    "?OnTick@cTSAudioTSObjectUpdateDemon@@UAE_NI@Z": "a0229e45",
    "?QueryInterface@cTSAudioTSObjectUpdateDemon@@UAE_NIPAPAX@Z": "a0229e98",
    "?Release@cTSAudioTSObjectUpdateDemon@@UAEIXZ": "a02252e3",
-   "?Shutdown@cTSAudioTSObjectUpdateDemon@@UAE_NXZ": "a0229fbc"
+   "?Shutdown@cTSAudioTSObjectUpdateDemon@@UAE_NXZ": "a0229fbc",
+   "?UpdatePlayingSounds@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a022a593"
   },
   "locals": {},
   "profile": "cpp_size"

@@ -1,3 +1,5 @@
+#include <list>
+
 #include "cRZAutoRefCount.h"
 
 class cIGZMessage2 : public cIGZUnknown {
@@ -93,7 +95,7 @@ struct cTSMessageRegistration {  // guess
     void Register(cIGZMessageTarget2* target, int priority);
     void Unregister(cIGZMessageTarget2* target, int priority);
 
-    uint32 mData[7];  // guess
+    uint32 mData[4];  // guess, ends at 0x34
 };
 
 class cRZStopwatch {
@@ -101,7 +103,12 @@ public:
     void Restart();
     uint32 GetElapsed() const;
 
-    uint32 mData[6];  // guess
+    uint32 mData[6];  // guess, 0x18 bytes
+};
+
+class cTSAudioTSObjectUpdateSound {  // guess
+public:
+    void Update();  // guess
 };
 
 class cTSAudioTSObjectUpdateDemon : public cITSAudioTSObjectUpdateDemon,
@@ -126,10 +133,12 @@ public:
     void DoNextRayCast();
     void UpdateAllMonitors();
 
-    cTSMessageRegistration mMessages;  // guess
-    cRZStopwatch mStopwatch;        // guess
-    uint32 mUnknown58;              // guess
-    uint32 mUnknown5c;              // guess
+    cTSMessageRegistration mMessages;                        // 0x24, guess
+    std::list<cTSAudioTSObjectUpdateSound*> mPlayingSounds;  // 0x34, guess
+    uint32 mUnknown3c;                                       // guess
+    cRZStopwatch mStopwatch;                                 // 0x40, guess
+    uint32 mUnknown58;                                       // guess
+    uint32 mUnknown5c;                                       // guess
 };
 
 bool cTSAudioTSObjectUpdateDemon::QueryInterface(uint32 id, void** out) {
@@ -216,4 +225,12 @@ bool cTSAudioTSObjectUpdateDemon::OnTick(uint32 elapsed) {
     } while (mStopwatch.GetElapsed() - start < 500);
     UpdateAllMonitors();
     return true;
+}
+
+void cTSAudioTSObjectUpdateDemon::UpdatePlayingSounds() {
+    // The end iterator is kept in a local: Update() may change the list.
+    for (std::list<cTSAudioTSObjectUpdateSound*>::iterator it = mPlayingSounds.begin(), end = mPlayingSounds.end();
+         it != end; ++it) {
+        (*it)->Update();
+    }
 }
