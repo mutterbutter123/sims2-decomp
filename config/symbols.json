@@ -10122,6 +10122,7 @@
  "?gGimexCriticalSection@@3VcRZCriticalSection@@A": "a10e6918",
  "?gGimexCurrentCodec@@3HA": "a10e693c",
  "?gGimexCurrentFormat@@3HA": "a10e693c",
+ "?gGimexFormats@@3PAUGimexFormat@@A": "a105b990",
  "?gGimexResourceManager@@3PAVcIGZPersistResourceManager@@A": "a10e6924",
  "?gGraphics@@3PAVcITSGraphics@@A": "a10cc29c",
  "?gHitListCount@@3JA": "a10faec0",
