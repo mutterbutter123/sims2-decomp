@@ -1845,18 +1845,19 @@ void GZTimerProc2(void* context) {  // guess
     if (sink.mPtr) sink.mPtr->Send(context, 0x631b56cc, 0, 0, 0);
 }
 
-// Not matching yet
 bool cGZWinTextEdit::GZPlaySound(long id) {
-    if (!mUnknown2EC[id]) return false;
-    cTSSound* sound = GetSound();
-    if (!sound) return false;
-    cIGZUnknown* obj = 0;
-    if (sound->CreateChannel(5, 0x5b523ba4, &obj, mUnknown2EC[id], 0, 0, 0)) {
-        bool result = sound->PlayObject(obj);
-        if (obj) obj->Release();
-        return result;
+    if (mUnknown2EC[id]) {
+        cTSSound* sound = GetSound();
+        if (sound) {
+            cIGZUnknown* obj = 0;
+            if (sound->CreateChannel(5, 0x5b523ba4, &obj, mUnknown2EC[id], 0, 0, 0)) {
+                bool result = sound->PlayObject(obj);
+                if (obj) obj->Release();
+                return result;
+            }
+            if (obj) obj->Release();
+        }
     }
-    if (obj) obj->Release();
     return false;
 }
 
@@ -1875,15 +1876,13 @@ bool cGZWinTextEdit::Win174() {
     return true;
 }
 
-// Not matching yet
 void cGZWinTextEdit::Win176(long count) {
     if (mInputType == 8 || mInputType >= 100) {
-        if (count > 0) {
-            while (count > 0) {
-                mIndex += GetPreviousCharacterLength(mText.c_str() + mIndex, mText.size() - mIndex, mInputType);
-                count--;
-            }
-        } else if (count < 0) {
+        while (count > 0) {
+            mIndex += GetPreviousCharacterLength(mText.c_str() + mIndex, mText.size() - mIndex, mInputType);
+            count--;
+        }
+        if (count < 0) {
             count = -count;
             do {
                 mIndex -= GetPreviousCharacterLength3(mText.c_str() + mIndex, mIndex, mInputType);
