@@ -38,11 +38,23 @@ public:
 template <class T>
 class cRefLocal {  // guess
 public:
-    cRefLocal(T* ptr = 0) : mPtr(ptr) {
+    // Not matching yet
+    cRefLocal() : mPtr(0) {}
+    // Not matching yet
+    cRefLocal(T* ptr) : mPtr(ptr) {
         if (mPtr) mPtr->AddRef();
     }
     ~cRefLocal() {
         if (mPtr) mPtr->Release();
+    }
+    // Not matching yet
+    void** AsPPVoid() {
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+        return reinterpret_cast<void**>(&mPtr);
     }
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
@@ -477,6 +489,8 @@ cIGZMessageTarget* GetMessageTarget();
 
 class cRZStopwatch {
 public:
+    cRZStopwatch(uint32 interval);  // guess
+    void SomeInit(uint32 value);    // guess
     void Stop();
     void Restart();
     bool IsRunning() const;
@@ -506,6 +520,7 @@ class cTerrainMessageRegistration {
 public:
     void Attach(cIGZMessageTarget2* target, int flags);
     void RemoveAll(cIGZMessageTarget2* target, int flags);
+    void NeedsNotification(uint32 id);  // guess
     uint32 mData[2];
 };
 
@@ -513,15 +528,23 @@ class cUIDragHelper {  // guess
 public:
     virtual void Attach(int flags, cIGZWin* window);  // guess
     virtual void Detach(int flags, cIGZWin* window);  // guess
+    void ListenForWindowMessage(uint32 id);           // guess
     uint32 mData[2];
 };
 
 class cTSSeasonDial : public cIGZUnknown {  // guess
 public:
+    virtual bool QueryInterface(uint32 id, void** out);        // guess
+    virtual uint32 AddRef();                                   // guess
+    virtual uint32 Release();                                  // guess
+    cTSSeasonDial();                                           // guess
+    void Init(cIGZWin* window);                                // guess
+    void Refresh();                                            // guess
     bool SetDaysLeft(long season, long daysLeft);              // guess
     bool SetSeason(long season);                               // guess
     bool SetProgress(long season, long quadrant, long day);    // guess
     void SetNotches(long season, long quadrant, long day);     // guess
+    uint32 mData[24];                                          // guess
 };
 
 class cITSSimDisplay : public cIGZUnknown {  // guess
@@ -639,6 +662,11 @@ public:
 
     cSubPanel* GetSubPanel(long index);              // guess
     cITSWinProcUCPSubPanel* GetCurSubPanel();        // guess
+    cIGZWin* GetCurWindow();                         // guess
+    void ListenForMessage(uint32 id);                // guess
+    void ListenForWindowMessage(uint32 id);          // guess
+    void SetOpenPanel(long index);                   // guess
+    void SetLastOpenPanel(long index);               // guess
     void InitSeasonProgression();                    // guess
     void UpdateSeasonProgression();                  // guess
     void UpdateAwayStatus(bool away);                // guess
@@ -650,7 +678,7 @@ public:
     cWinPtr<cTSSeasonDial> mSeasonDial;    // guess
     std::vector<cSubPanel> mSubPanels;     // guess
     long mCurSubPanel;                     // guess
-    uint32 mUnknown40;                     // guess
+    long mLastSubPanel;                    // guess
     cTerrainMessageRegistration mRegistration;  // guess
     cUIDragHelper mDragHelper;             // guess
     cRZStopwatch mPauseTimer;              // guess
@@ -663,7 +691,8 @@ public:
     cRZStopwatch mAwayTimer;               // guess
 };
 
-cTSWinProcLivePanelBase::cTSWinProcLivePanelBase() {}  // guess
+// Not matching yet
+cTSWinProcLivePanelBase::cTSWinProcLivePanelBase() : mPauseTimer(4), mAwayTimer(4) {}  // guess
 
 bool cTSWinProcLivePanelBase::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -705,7 +734,7 @@ bool cTSWinProcLivePanelBase::DoWinProcMessage(cIGZWin* window, cGZMessage& mess
                 if (mode && mPerson) mode->CenterOnSim(mPerson);
                 return true;
             }
-    }
+        }
     }
     return cTSWinProcUCPSubPanel::DoWinProcMessage(window, message);
 }
@@ -749,7 +778,6 @@ bool cTSWinProcLivePanelBase::Shutdown(cIGZWin* window, cGZMessage& message) {
     return cTSWinProcUCPSubPanel::Shutdown(window, message);
 }
 
-// Not matching yet
 bool cTSWinProcLivePanelBase::onTick(cIGZWin* window) {
     cTSSimulatorMode* mode = GetSimulatorMode();
     if (mode && mPerson && mFollowWindow) {
@@ -776,15 +804,12 @@ bool cTSWinProcLivePanelBase::onTick(cIGZWin* window) {
         }
     } else {
         if (!mAwayButton->AsIGZWin()->IsVisible()) mAwayButton->AsIGZWin()->SetFlag(1, true);
-        if (mAwayTimer.IsRunning()) {
-            mAwayTimer.Stop();
-            UpdateAwayStatus(false);
-        }
+        if (mAwayTimer.IsRunning()) mAwayTimer.Stop();
     }
+    UpdateAwayStatus(false);
     return true;
 }
 
-// Not matching yet
 bool cTSWinProcLivePanelBase::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
     if (GetWin() && IsWindowEnabled(GetWin())) {
         switch (message.data2) {
@@ -816,11 +841,9 @@ bool cTSWinProcLivePanelBase::onBtnClickedID(cIGZWin* window, const cGZMessage& 
                 cTSSimulatorMode* mode = GetSimulatorMode();
                 if (mode) {
                     cTSGameMode* game = GetGameMode();
-                    if (game) {
-                        mode->SetPaused(!game->IsPaused(), true);
-                        onSpeedChanged();
-                    }
+                    if (game) mode->SetPaused(!game->IsPaused(), true);
                 }
+                onSpeedChanged();
                 return true;
             }
         }
@@ -847,7 +870,6 @@ bool cTSWinProcLivePanelBase::onSpeedChanged() {
     return true;
 }
 
-// Not matching yet
 bool cTSWinProcLivePanelBase::onSelPersonChanged() {
     if (GetNeighborhoodSystem() && GetNeighborhoodSystem()->GetActiveFamily()) {
         mPerson = GetNeighborhoodSystem()->GetActiveFamily()->GetSelectedPerson();
@@ -858,8 +880,8 @@ bool cTSWinProcLivePanelBase::onSelPersonChanged() {
     if (mPerson && mPerson->GetSimObject()->GetPersonData()) {
         LookupSimHandle(mPerson->GetObjectID())->GetArea(mSimArea);
         if (mSimDisplay) mSimDisplay->SetPerson(mPerson.mPtr);
-        UpdateAwayStatus(true);
     }
+    UpdateAwayStatus(true);
     return true;
 }
 
@@ -897,47 +919,93 @@ void cTSWinProcLivePanelBase::OnVisibilityChanged(bool visible) {
 
 // Not matching yet
 bool cTSWinProcLivePanelBase::DoMessage(cIGZMessage2* message) {
-    if (message && GetWin() && GetWin()->IsVisible()) {
-        cRefLocal<cIGZMessage2Standard> standard;
-        bool result = false;
-        if (message->QueryInterface(0x65297976, reinterpret_cast<void**>(&standard.mPtr))) {
-            switch (standard->GetType()) {
-                case 0xb23b7d66:
-                    OnSeasonDaysChanged();
-                    break;
-                case 0xaceca4ee: {
-                    cTSSimulatorMode* mode = GetSimulatorMode();
-                    if (mode && mPerson) mode->CenterOnSim(mPerson);
-                    break;
-                }
-                case 0x524924b7:
-                case 0x524924bb:
-                    OnSeasonQuadrantChanged();
-                    break;
-                case 0x4b46aebf:
-                    onSpeedChanged();
-                    break;
-                case 0x1248d9c4:
-                    OnSeasonChanged();
-                    OnSeasonQuadrantChanged();
-                    break;
-                case 0x82:
-                    if (mPerson && mPerson->GetSimObject()->GetNeighborID() == standard->GetData1()) {
-                        mPerson = 0;
-                        for (size_t i = 0; i < mSubPanels.size(); i++) {
-                            if (GetSubPanel(i)->second) GetSubPanel(i)->second->onSelPersonChanged(0);
+    if (message) {
+        if (GetWin()) {
+            if (GetWin()->IsVisible()) {
+                cRZAutoRefCount<cIGZMessage2Standard> standard;
+                bool result = false;
+                if (message->QueryInterface(0x65297976, reinterpret_cast<void**>(standard.AsPPObj()))) {
+                    switch (standard->GetType()) {
+                        case 0xb23b7d66:
+                            OnSeasonDaysChanged();
                             result = true;
+                            break;
+                        case 0xaceca4ee: {
+                            cTSSimulatorMode* mode = GetSimulatorMode();
+                            if (mode && mPerson) mode->CenterOnSim(mPerson);
+                            result = true;
+                            break;
                         }
+                        case 0x524924b7:
+                        case 0x524924bb:
+                            OnSeasonQuadrantChanged();
+                            result = true;
+                            break;
+                        case 0x4b46aebf:
+                            onSpeedChanged();
+                            result = true;
+                            break;
+                        case 0x1248d9c4:
+                            OnSeasonChanged();
+                            OnSeasonQuadrantChanged();
+                            result = true;
+                            break;
+                        case 0x82:
+                            if (mPerson && mPerson->GetSimObject()->GetNeighborID() == standard->GetData1()) {
+                                mPerson = 0;
+                                for (size_t i = 0; i < mSubPanels.size(); i++) {
+                                    if (GetSubPanel(i)->second) GetSubPanel(i)->second->onSelPersonChanged(0);
+                                }
+                            }
+                            result = true;
+                            break;
                     }
-                    break;
+                }
+                return result;
             }
         }
-        return result;
     }
     return false;
+}
+
+void cTSWinProcLivePanelBase::ListenForMessage(uint32 id) {
+    mRegistration.NeedsNotification(id);
+}
+
+void cTSWinProcLivePanelBase::ListenForWindowMessage(uint32 id) {
+    mDragHelper.ListenForWindowMessage(id);
+}
+
+void cTSWinProcLivePanelBase::SetOpenPanel(long index) {
+    if (index == -1 || (index >= 0 && index < mSubPanels.size())) mCurSubPanel = index;
+}
+
+void cTSWinProcLivePanelBase::SetLastOpenPanel(long index) {
+    if (index == -1 || (index >= 0 && index < mSubPanels.size())) mLastSubPanel = index;
+}
+
+// Not matching yet
+void cTSWinProcLivePanelBase::InitSeasonProgression() {
+    cRefLocal<cIGZWin> window;
+    GetWin()->GetChildAs(0x7235f4c7, 0x5386d516, window.AsPPVoid());
+    if (window) {
+        mSeasonDial = new cTSSeasonDial();
+        mSeasonDial->Init(window);
+    }
 }
 
 cSubPanel* cTSWinProcLivePanelBase::GetSubPanel(long index) {
     if (index >= 0 && index < mSubPanels.size()) return &mSubPanels[index];
     return 0;
+}
+
+cIGZWin* cTSWinProcLivePanelBase::GetCurWindow() {
+    return (mCurSubPanel >= 0 && mCurSubPanel < mSubPanels.size())
+        ? cRefLocal<cIGZWin>(mSubPanels[mCurSubPanel].first) : cRefLocal<cIGZWin>(0);
+}
+
+cITSWinProcUCPSubPanel* cTSWinProcLivePanelBase::GetCurSubPanel() {
+    return (mCurSubPanel >= 0 && mCurSubPanel < mSubPanels.size())
+        ? cRefLocal<cITSWinProcUCPSubPanel>(mSubPanels[mCurSubPanel].second)
+        : cRefLocal<cITSWinProcUCPSubPanel>(0);
 }
