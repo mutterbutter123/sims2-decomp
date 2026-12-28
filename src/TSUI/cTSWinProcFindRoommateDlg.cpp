@@ -100,6 +100,7 @@ public:
 
 void RegisterNotification(cIGZWin* window, uint32 id, void* data);  // guess
 void ReleaseManageExtra(cIGZUnknown* object, int extra);  // guess
+bool SetWindowVisible(cIGZWin* window, uint32 id, bool visible);  // guess
 
 class cITSObjectDialog : public cIGZUnknown {};  // guess
 
@@ -235,4 +236,8 @@ bool cTSWinProcFindRoommateDialog::OnCancel() {
     ReleaseManageExtra(mWindow, 0);
     mUnknown94[0] = 4;
     return true;
+}
+
+void cTSWinProcFindRoommateDialog::UpdateList() {
+    SetWindowVisible(mWindow, 0xaaaa, true);
 }
