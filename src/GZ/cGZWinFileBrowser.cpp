@@ -1579,26 +1579,17 @@ bool cGZWinFileBrowser::SetFileListLayout(const uint32* columns, uint32 count) {
     return ok;
 }
 
-// Not matching yet: register allocation differs.
 int cGZWinFileBrowser::FindGridRow(cRZString* text) {
-    cRZString* name = text;
     int row = 0;
-    if (!mpGrid || !mColumns[1].mbShown) {
-        return 0;
-    }
-    uint32 column = mColumns[1].mColumn;
-    cIGZWinGrid::GridInfo info;
-    cRZString cell;
-    mpGrid->Grid56(info);
-    int maxRows = info.mUnknown[3] + 1;
-    if (maxRows == 0 || maxRows == -1) {
-        maxRows = 0x400;
-    } else if (maxRows <= 0) {
-        return 0;
-    }
-    for (; row < maxRows; row++) {
-        if (mpGrid->GetCellText(column, row, cell) && cell == *name) {
-            return row;
+    if (mpGrid && mColumns[1].mbShown) {
+        uint32 column = mColumns[1].mColumn;
+        cIGZWinGrid::GridInfo info;
+        cRZString cell;
+        mpGrid->Grid56(info);
+        int maxRows = info.mUnknown[3] + 1;
+        if (maxRows == 0 || maxRows == -1) maxRows = 0x400;
+        for (; row < maxRows; row++) {
+            if (mpGrid->GetCellText(column, row, cell) && cell == *text) return row;
         }
     }
     return 0;
