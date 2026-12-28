@@ -73,7 +73,7 @@ public:
     virtual void Win35();
     virtual void Win36();
     virtual void Win37();
-    virtual void Win38();
+    virtual cIGZWin* Win38(uint32 id);  // guess
     virtual void Win39();
     virtual void Win40();
     virtual void Win41();
@@ -118,7 +118,7 @@ public:
     virtual void Win80();
     virtual void Win81();
     virtual void Win82();
-    virtual void Win83();
+    virtual void Win83(uint32 flag, bool value);  // guess
     virtual void Win84(int flag);  // guess
     virtual void Hide();  // guess
     virtual void Win85();  // guess
@@ -530,7 +530,12 @@ public:
     virtual void RemoveNotification(cIGZMessageTarget2* target);  // guess
 };
 
-class cVariantBool {  // guess
+class cITSProperty {  // guess
+public:
+    virtual ~cITSProperty() {}
+};
+
+class cVariantBool : public cITSProperty {  // guess
 public:
     cVariantBool() : mValue(false) {}
     virtual ~cVariantBool() {}
@@ -981,6 +986,7 @@ public:
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {  // guess
 public:
+    virtual ~cTSWinProcGrid();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -992,6 +998,7 @@ public:
     uint32 GetSelectedIndex();                                // guess
     int GetSelectedKey();                                     // guess
     void ClearSelection();                                    // guess
+    void SetStyle(uint32 style, bool value);                  // guess
 
     std::pair<cIGZWin*, cIGZUnknown*>* mItems;  // guess
     char pad14[8];
@@ -1003,7 +1010,9 @@ public:
     cITSCatalogOwner* mOwner;            // guess
     cITSCatalogColors* mThumbImages[2];  // guess
     cITSCatalogColors* mSliderImages[2]; // guess
-    char pad68[0x3c];
+    cIGZWin* mUnknown68[2];  // guess
+    cIGZWin* mUnknown70[2];  // guess
+    char pad78[0x2c];
     uint32 mSelectionCount;  // guess
     char padA8[0xac];
     cIGZWin* mWindow154;    // guess
@@ -1012,7 +1021,7 @@ public:
 
 class cITSWinProcCatalog : public cIGZUnknown {
 public:
-    virtual void Catalog03();
+    virtual void ShowKind(int kind);                                            // guess
     virtual void LoadObjectsByRoom(uint32 room, uint32 subSort);                // guess
     virtual void LoadObjectsByCommunity(uint32 type, uint32 subSort);           // guess
     virtual void LoadObjectsByFunction(uint32 function, uint32 subSort);        // guess
@@ -1038,7 +1047,7 @@ public:
 class cTSWinProcCatalog : public cTSWinProcGrid, public cITSWinProcCatalog, public cIGZMessageTarget2 {
 public:
     cTSWinProcCatalog();
-    virtual ~cTSWinProcCatalog();
+    virtual ~cTSWinProcCatalog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -1055,6 +1064,7 @@ public:
     virtual uint32 GetSliderContainerImageID();
     virtual bool DoMessage(cGZMessage& message);
     virtual bool DoMessage(cIGZUnknown* message);
+    virtual void ShowKind(int kind);  // guess
     virtual void LoadObjectsByRoom(uint32 room, uint32 subSort);
     virtual void LoadObjectsByCommunity(uint32 type, uint32 subSort);
     virtual void LoadObjectsByFunction(uint32 function, uint32 subSort);
@@ -1081,6 +1091,7 @@ public:
     void LoadAllObjects();              // guess
     void LoadPatternProducts();         // guess
     void ShowDecksAndFoundations();     // guess
+    void ShowApartmentTools();          // guess
     void ShowFloorPatterns(char* subsort);  // guess
     void ShowFences();                  // guess
     void ShowFireplaces();              // guess
@@ -1119,7 +1130,7 @@ public:
 cTSWinProcCatalog::cTSWinProcCatalog() {  // guess
 }
 
-cTSWinProcCatalog::~cTSWinProcCatalog() {}
+cTSWinProcCatalog::~cTSWinProcCatalog() throw() {}
 
 bool cTSWinProcCatalog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -1659,6 +1670,227 @@ void cTSWinProcCatalog::ShowFloorPatterns(char* subsort) {
     PostLoadProducts();
 }
 
+void cTSWinProcCatalog::ShowKind(int kind) {
+    mCollection = 0;
+    mProducts.clear();
+    SetStyle(0x10, true);
+    mKeepProducts = true;
+    switch (kind) {
+    case 0x00:
+        SetStyle(0x10, false);
+        ShowWalls();
+        break;
+    case 0x34:
+        ShowHalfWalls();
+        break;
+    case 0x11:
+        ShowFences();
+        ShowFenceArches();
+        break;
+    case 0x03:
+        ShowFloorPatterns("all");
+        break;
+    case 0x01:
+        ShowWallPatterns("all");
+        break;
+    case 0x1c:
+        ShowWallPatterns("brick");
+        break;
+    case 0x1d:
+        ShowWallPatterns("masonry");
+        break;
+    case 0x1e:
+        ShowWallPatterns("siding");
+        break;
+    case 0x1f:
+        ShowWallPatterns("poured");
+        break;
+    case 0x20:
+        ShowWallPatterns("paint");
+        break;
+    case 0x21:
+        ShowWallPatterns("wallpaper");
+        break;
+    case 0x22:
+        ShowWallPatterns("tile");
+        break;
+    case 0x23:
+        ShowWallPatterns("paneling");
+        break;
+    case 0x24:
+        ShowWallPatterns("other");
+        break;
+    case 0x25:
+        ShowFloorPatterns("stone");
+        break;
+    case 0x26:
+        ShowFloorPatterns("brick");
+        break;
+    case 0x27:
+        ShowFloorPatterns("wood");
+        break;
+    case 0x28:
+        ShowFloorPatterns("carpet");
+        break;
+    case 0x29:
+        ShowFloorPatterns("lino");
+        break;
+    case 0x2a:
+        ShowFloorPatterns("tile");
+        break;
+    case 0x2b:
+        ShowFloorPatterns("poured");
+        break;
+    case 0x2c:
+        ShowFloorPatterns("other");
+        break;
+    case 0x06:
+        ShowBasicRoofs();
+        break;
+    case 0x0c:
+        ShowMansardToDiagonalRoofs();
+        break;
+    case 0x0d:
+        ShowRoofPatterns();
+        break;
+    case 0x0e:
+        LoadObjectsByCommunity(1, 0x20);
+        break;
+    case 0x12:
+        LoadObjectsByCommunity(1, 8);
+        break;
+    case 0x04:
+        LoadObjectsByCommunity(8, 1);
+        break;
+    case 0x13:
+        LoadObjectsByCommunity(8, 2);
+        break;
+    case 0x14:
+        LoadObjectsByCommunity(8, 4);
+        break;
+    case 0x15:
+        LoadObjectsByCommunity(8, 8);
+        break;
+    case 0x16:
+        LoadObjectsByCommunity(8, 0x10);
+        break;
+    case 0x17:
+        LoadObjectsByCommunity(8, 1);
+        LoadObjectsByCommunity(8, 2);
+        LoadObjectsByCommunity(8, 4);
+        LoadObjectsByCommunity(8, 0x10);
+        LoadObjectsByCommunity(8, 0x100);
+        break;
+    case 0x31:
+        LoadObjectsByCommunity(1, 0x100);
+        break;
+    case 0x33:
+        LoadObjectsByCommunity(8, 0x100);
+        break;
+    case 0x18:
+        LoadObjectsByCommunity(4, 1);
+        break;
+    case 0x19:
+        LoadObjectsByCommunity(4, 2);
+        break;
+    case 0x1a:
+        LoadObjectsByCommunity(4, 4);
+        break;
+    case 0x3c:
+        ShowApartmentTools();
+        break;
+    case 0x1b:
+        LoadObjectsByCommunity(4, 0);
+        break;
+    case 0x35:
+        LoadObjectsByCommunity(1, 0x400);
+        break;
+    case 0x3d:
+        LoadObjectsByCommunity(1, 0x1000);
+        break;
+    case 0x02:
+        ShowFireplaces();
+        break;
+    case 0x36:
+        LoadObjectsByCommunity(1, 0x800);
+        break;
+    case 0x08:
+        SetStyle(0x10, false);
+        ShowDecksAndFoundations();
+        break;
+    case 0x37:
+        LoadAllObjects();
+        break;
+    case 0x2e:
+        LoadPatternProducts();
+        LoadObjectsByCommunity(1, 0x40);
+        break;
+    case 0x10:
+        ShowModularStairs();
+        break;
+    case 0x09:
+        ShowTerrainPaints();
+        break;
+    case 0x0b:
+        AddProductByID(0xaae62c5b);
+        ShowTerrainBrushes();
+        break;
+    case 0x0a:
+        AddProductByID(0x8b71a04c);
+        break;
+    case 0x32:
+        LoadObjectsByCommunity(1, 0x200);
+        break;
+    case 0x42:
+        ShowNeighborhoodObjects(0);
+        break;
+    case 0x43:
+        ShowNeighborhoodObjects(1);
+        break;
+    case 0x44:
+        ShowNeighborhoodObjects(2);
+        break;
+    case 0x45:
+        ShowNeighborhoodObjects(3);
+        break;
+    case 0x46:
+        ShowNeighborhoodObjects(4);
+        break;
+    default:
+        break;
+    }
+    mKeepProducts = false;
+    PostLoadProducts();
+}
+
+void cTSWinProcCatalog::ShowApartmentTools() {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (!system) return;
+    cITSProductWorld* world = system->GetProductWorld();
+    if (!world) return;
+    bool buildAllowed = IsBuildAllowed();
+    LoadObjectsByCommunity(4, 0x10);
+    cCatalogPrefsRef preferences;
+    cVariantBool subLotSpecificToolsDisabled;
+    cVariantBool baseLotSpecificToolsDisabled;
+    if (preferences.mPtr) {
+        preferences.mPtr->GetValue("aptSubLotSpecificToolsDisabled", subLotSpecificToolsDisabled);
+        preferences.mPtr->GetValue("aptBaseLotSpecificToolsDisabled", baseLotSpecificToolsDisabled);
+    }
+    if (!buildAllowed && !subLotSpecificToolsDisabled.mValue && !baseLotSpecificToolsDisabled.mValue) {
+        int count = world->World24();
+        for (int i = 0; i < count; i++) {
+            cITSProductObject* product = world->World25(i);
+            if (product->Object11()) AddProduct(product);
+        }
+        count = world->GetRoofCount();
+        for (int i = 0; i < count; i++) {
+            cITSProductObject* product = world->GetRoof(i);
+            if (IsApartmentRoofType(product->GetRoofType())) AddProduct(product);
+        }
+    }
+}
+
 void cTSWinProcCatalog::ShowFences() {
     cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
     if (system) {
@@ -1855,6 +2087,36 @@ void cTSWinProcCatalog::ShowWalls() {
     PostLoadProducts();
 }
 
+void cTSWinProcCatalog::RefreshGridItems() {
+    bool selected = false;
+    if (mSelectionCount) {
+        if (mCollection) selected = true;
+        else {
+            cITSProduct* product = GetSelectedProduct();
+            if (product && product->Product29()) selected = true;
+            else selected = false;
+        }
+    }
+    for (int i = 0; i < 2; i++) {
+        if (mUnknown70[i]) {
+            cIGZWin* child = mUnknown70[i]->Win38(0xa);
+            if (child) {
+                child->Win83(1, mCollection != 0);
+                child->Win83(2, selected);
+            }
+            child = mUnknown70[i]->Win38(0x8003);
+            if (child) {
+                child->Win83(1, selected && !mCollection);
+                child->Win83(2, selected);
+            }
+        }
+        if (mUnknown68[i]) {
+            cIGZWin* child = mUnknown68[i]->Win38(0x3001);
+            if (child) child->Win83(1, mCollection != 0);
+        }
+    }
+}
+
 bool cTSWinProcCatalog::ValidForCatalog(cITSObjectDefinition* definition) {
     if (IsUnlocked(definition)) {
         uint32 flags = definition->GetValue(0x69);
@@ -1925,7 +2187,8 @@ void cTSWinProcCatalog::SetThumbnailID(cThumbnailItem& item, uint32 id) {
 void cTSWinProcCatalog::SetSelectedProduct(cITSProduct* product) {
     if (product) {
         uint32 i;
-        for (i = 0; i < mProducts.size(); i++) {
+        uint32 count = mProducts.size();
+        for (i = 0; i < count; i++) {
             if ((cITSProduct*)(cITSProductTerrainPaint*)mProducts[i] == product) break;
         }
         if (i < mProducts.size()) SetSelection(i, true, false, true);
