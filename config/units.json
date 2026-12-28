@@ -23317,6 +23317,7 @@
    "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
    "??_GcTSWinProcEnthusiasmThumbnail@@UAEPAXI@Z": "a078a321",
+   "?OnDecrease@cTSWinProcEnthusiasmThumbnail@@QAEXXZ": "a078a4b7",
    "?QueryInterface@cTSWinProcEnthusiasmThumbnail@@UAE_NIPAPAX@Z": "a0661f8e",
    "?Refresh@cTSWinProcEnthusiasmThumbnail@@UAEXPAVcIGZUnknown@@@Z": "a078b03f",
    "?SetInterestID@cTSWinProcEnthusiasmThumbnail@@UAEXI@Z": "a078b356",
