@@ -71,6 +71,7 @@
  "src/GZ/Gimex_size.cpp": {
   "category": "game",
   "functions": {
+   "?GimexCloseRead@@YG_NPAUGimexStream@@@Z": "a087d7dd",
    "?GimexSetType@@YGXH@Z": "a087d96b"
   },
   "locals": {},
