@@ -415,6 +415,7 @@ public:
     unsigned char mFlags;                // +0x38 // guess
 };
 
+// Not matching yet
 cTSWantInstance::cTSWantInstance()
     : mRefCount(0), mOwner(0), mWantID(0), mSubject(), mUnknown20(), mContext(),
       mScore(0), mInfluenceScore(0), mTimeWhenAchieved(0), mPriority(0), mFlags(0) {}
@@ -430,6 +431,7 @@ void* cTSWantInstance::operator new(uint32 size) {
     return ptr;
 }
 
+// Not matching yet
 void cTSWantInstance::operator delete(void* ptr) {
     if (ptr) {
         cRZPage* page = reinterpret_cast<cRZPage*>(reinterpret_cast<uint32>(ptr) & 0xfffff000);
