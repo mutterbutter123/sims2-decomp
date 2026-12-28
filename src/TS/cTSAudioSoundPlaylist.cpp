@@ -72,6 +72,9 @@ public:
 // guess: stub, needed so that the vtable and ??_G are emitted
 cTSAudioSoundPlaylist::cTSAudioSoundPlaylist() : mFlags(0), mInitialized(false), mCurrent(0) {}
 
+// The destructor only has to tear down the sound list; the base classes are trivial here.
+cTSAudioSoundPlaylist::~cTSAudioSoundPlaylist() {}
+
 bool cTSAudioSoundPlaylist::QueryInterface(uint32 id, void** out) {
     if (id != 0xcea5d76e) return cRZUnknown::QueryInterface(id, out);
     *out = static_cast<cITSAudioSoundPlaylist*>(this);
