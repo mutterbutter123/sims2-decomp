@@ -10754,6 +10754,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cSoundInstancePool.cpp": {
+  "category": "game",
+  "functions": {
+   "?Free@cSoundInstancePool@@QAEXPAX@Z": "a022f908"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAlbumEntryLoader.cpp": {
   "category": "game",
   "functions": {
