@@ -4743,7 +4743,8 @@
  "src/GZ/cGZWinGrid_CellData.cpp": {
   "category": "game",
   "functions": {
-   "??0CellData@cIGZWinGrid@@QAE@JJJJJJ@Z": "a0940a3e"
+   "??0CellData@cIGZWinGrid@@QAE@JJJJJJ@Z": "a0940a3e",
+   "??2CellData@cIGZWinGrid@@SAPAXI@Z": "a0940e68"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -20943,6 +20944,14 @@
   },
   "locals": {},
   "profile": "cpp"
+ },
+ "src/TSUI/cSkillBars.cpp": {
+  "category": "game",
+  "functions": {
+   "?Reset@cSkillBars@@QAEXXZ": "a07c36e5"
+  },
+  "locals": {},
+  "profile": "cpp_size"
  },
  "src/TSUI/cTSCatalogThumbnail.cpp": {
   "category": "game",
