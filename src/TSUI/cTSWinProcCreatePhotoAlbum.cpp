@@ -270,10 +270,11 @@ public:
     void AddSelectedEntryToAlbum();                                   // guess
     void RemoveSelectedEntryFromAlbum();                              // guess
     void CreateThumbnailNameFromSnapshotName(cRZString& name, bool addPath);  // guess
-    void UpdateSnapshotBin(bool reset);                               // guess
-    void UpdateAlbumShotsBin();                                       // guess
-    void UpdatePreviewThumbnail();                                    // guess
+    void UpdateSnapshotBin();                                         // guess
+    bool UpdateAlbumShotsBin();                                       // guess
+    bool UpdatePreviewThumbnail();                                    // guess
     void UpdatePurchaseButtons();                                     // guess
+    bool SavePainting();                                              // guess
     void PrepareAlbumEntry();                                         // guess
 
     cWinPtr<cIGZWin> mWindow;                  // guess
@@ -413,7 +414,7 @@ bool cTSWinProcCreatePhotoAlbum::DoMessage(cIGZMessage2* message) {
                     cRZString& name = mSnapshotName;
                     name.assign(text->ToChar());
                     CreateThumbnailNameFromSnapshotName(name, true);
-                    UpdateSnapshotBin(false);
+                    UpdateSnapshotBin();
                     UpdateAlbumShotsBin();
                     UpdatePreviewThumbnail();
                     UpdatePurchaseButtons();
@@ -438,4 +439,11 @@ void cTSWinProcCreatePhotoAlbum::RemoveSelectedEntryFromAlbum() {
     mStatus = 2;
     mUnknown68->TargetUnknown20(0, 1);
     Close();
+}
+
+void cTSWinProcCreatePhotoAlbum::PrepareAlbumEntry() {
+    UpdateSnapshotBin();
+    if (UpdateAlbumShotsBin() && UpdatePreviewThumbnail()) {
+        SavePainting();
+    }
 }
