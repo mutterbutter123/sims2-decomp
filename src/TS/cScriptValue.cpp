@@ -2,8 +2,10 @@
 
 class cScriptValue {  // guess
 public:
+    cScriptValue(const char* text);
     int ToInt() const;
     void SetType(int type);
+    void SetString(const char* text);
     void Clear();  // guess
 
     unsigned char mType;  // guess
@@ -13,6 +15,12 @@ public:
         const char* mString;
     } mValue;
 };
+
+cScriptValue::cScriptValue(const char* text) {
+    mType = 4;
+    mValue.mInt = 0;
+    SetString(text);
+}
 
 int cScriptValue::ToInt() const {
     switch (mType) {
