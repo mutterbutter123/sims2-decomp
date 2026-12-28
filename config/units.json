@@ -21099,6 +21099,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/NeighborLookup.cpp": {
+  "category": "game",
+  "functions": {
+   "?LookupSimHandle@@YAPAVcIGZWin@@H@Z": "a0549fb0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSUI/NeighborhoodMainMenu.cpp": {
   "category": "game",
   "functions": {
