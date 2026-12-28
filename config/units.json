@@ -1955,6 +1955,14 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZLua5ThreadMap.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetLuaThreadMap@@YAPAVcGZLua5ThreadMap@@PAUlua_State@@@Z": "a0c7d5b0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZMadCowPlayer.cpp": {
   "category": "game",
   "functions": {
