@@ -1,4 +1,6 @@
-// Gimex codec dispatch wrappers.
+// Gimex codec dispatch wrappers and format table helpers.
+// These are plain __stdcall functions with no class, so they live in their own
+// source file (the reader/writer units only declare them as externs).
 // This unit uses the cpp_size profile (/O1) because the game's Gimex library
 // glue was built size-optimised, unlike the surrounding cGZGimexReader /
 // cGZGimexWriter units (cpp_size_noeh).
@@ -19,4 +21,16 @@ extern int sGimexCurrentCodec;     // guess
 
 bool __stdcall GimexCloseRead(GimexStream* stream) {
     return sGimexCodecs[sGimexCurrentCodec].CloseRead(stream) != 0;
+}
+
+// guess: number of formats in the Gimex format table (defined in another unit)
+int __stdcall GimexGetFormatCount();
+
+extern int gGimexCurrentFormat;  // guess
+
+// guess: sets the current format; 0 for a negative id or one past the table
+void __stdcall GimexSetType(int type) {
+    if (type >= GimexGetFormatCount() || type < 0)
+        type = 0;
+    gGimexCurrentFormat = type;
 }
