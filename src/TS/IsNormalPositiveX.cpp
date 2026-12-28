@@ -9,10 +9,6 @@ bool IsNormalPositiveX(const cVector3& normal) {
     return normal.x > 0.1f;
 }
 
-bool IsNormalNegativeX(const cVector3& normal) {
-    return -0.1f > normal.x;
-}
-
 bool IsNormalNegativeY(const cVector3& normal) {
     return -0.1f > normal.y;
 }
