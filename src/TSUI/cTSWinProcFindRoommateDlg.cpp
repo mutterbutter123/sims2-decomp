@@ -103,6 +103,8 @@ public:
 class cTSWinProcSimList {  // guess
 public:
     void Clear();                  // guess
+    void UpdateSkills(cITSSimDescription* description);  // guess
+    void ClearSkills();            // guess
     uint32 mUnknown00[11];         // guess
 };
 
@@ -294,6 +296,12 @@ public:
 };
 
 cIGZSimManager* GetSimManager();  // guess
+
+void cTSWinProcFindRoommateDialog::UpdateSkills() {
+    cITSSimDescription* description = mDescription;
+    if (description) mSimList.UpdateSkills(description);
+    else mSimList.ClearSkills();
+}
 
 void cTSWinProcFindRoommateDialog::ShowSim(uint32 id) {
     if (mDescription && mDescription->GetSimID() == id) return;
