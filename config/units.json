@@ -15535,6 +15535,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSObjectFileManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?ShutdownObjectFiles@@YAXXZ": "a01f42b0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSObjectFileRef.cpp": {
   "category": "game",
   "functions": {
