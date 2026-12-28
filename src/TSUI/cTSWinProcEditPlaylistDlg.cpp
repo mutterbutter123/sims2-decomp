@@ -1,5 +1,6 @@
 // cTSWinProcEditCustomPlaylistDialog: the dialog for choosing the tracks of a custom playlist.
 #include <string>
+#include <unordered_map>
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
@@ -76,15 +77,15 @@ public:
     virtual void ZWin42();
     virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
     virtual void ZWin44();
-    virtual void ZWin45();
+    virtual bool GetChildInterfaceRecursive(uint32 id, uint32 iid, void** out);  // guess
     virtual void ZWin46();
     virtual void ZWin47();
     virtual void ZWin48();
     virtual int GetWidth();  // guess
-    virtual void ZWin50();
-    virtual void ZWin51();
-    virtual void ZWin52();
-    virtual void ZWin53();
+    virtual int GetHeight();  // guess
+    virtual int GetLeft();  // guess
+    virtual int GetTop();  // guess
+    virtual int GetRight();  // guess
     virtual void ZWin54();
     virtual void ZWin55();
     virtual void ZWin56();
@@ -97,7 +98,7 @@ public:
     virtual void ZWin63();
     virtual void ZWin64();
     virtual void ZWin65();
-    virtual void ZWin66();
+    virtual void MoveTo(int x, int y);  // guess
     virtual void ZWin67();
     virtual void ZWin68();
     virtual void ZWin69();
@@ -115,6 +116,12 @@ public:
     virtual void ZWin81();
     virtual void ZWin82();
     virtual void SetFlag(uint32 flag, bool value);  // guess
+    virtual void ZWin84();
+    virtual void Hide();  // guess
+    virtual void ZWin86();
+    virtual void ZWin87();
+    virtual void ZWin88();
+    virtual cIGZString* GetCaption();  // guess
 };
 
 class cIGZDialogWindow : public cIGZUnknown {  // guess
@@ -135,7 +142,7 @@ public:
     virtual void Button06();
     virtual void Button07();
     virtual void Button08();
-    virtual void SetState(bool state);  // guess
+    virtual void SetOnState(bool state);  // guess
 };
 
 class cIListBox : public cIGZUnknown {  // guess
@@ -159,11 +166,11 @@ public:
     virtual uint32 GetCount();  // guess
     virtual void List20();
     virtual void List21();
-    virtual void List22();
+    virtual void AddTextRow(const cIGZString* name, const cIGZString* other, int a, uint32 row);  // guess
     virtual void List23();
     virtual void List24();
-    virtual void List25();
-    virtual void List26();
+    virtual void AddTextCell(uint32 row, const cIGZString* name, const cIGZString* other, int a);  // guess
+    virtual void ClearRows(bool clear);  // guess
     virtual void List27();
     virtual void List28();
     virtual void List29();
@@ -178,7 +185,7 @@ public:
     virtual void List38();
     virtual void List39();
     virtual void List40();
-    virtual void List41();
+    virtual void SelectRow(int row, bool a, bool b, bool c);  // guess
     virtual void List42();
     virtual int GetCurSel();  // guess
 };
@@ -476,8 +483,27 @@ public:
 
 bool GetUIResource(uint32 type, uint32 group, void** out, uint32 iid);  // guess
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);  // guess
+void ReleaseManageExtra(cIGZUnknown* object, int value);  // guess
+bool DefaultTextFilter(const cRZString& name);  // guess
 
-class cITSPlaylistTrack : public cIGZUnknown {};  // guess
+class cITSPlaylistTrack : public cIGZUnknown {  // guess
+public:
+    cRZAutoRefCount<cIGZString> mName;  // +0x04, guess
+    unsigned __int64 mTrack;            // +0x08, guess
+    uint32 mRefCount;                   // +0x10, guess
+};
+
+class cTSTrackEntry : public cIGZUnknown {  // guess
+public:
+    cTSTrackEntry();
+    ~cTSTrackEntry();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    cRZAutoRefCount<cIGZString> mName;  // +0x04, guess
+    unsigned __int64 mTrack;            // +0x08, guess
+    uint32 mRefCount;                   // +0x10, guess
+};
 extern uint32 kMaxPlaylistTracks;  // guess
 extern uint32 kEditPlaylistScriptID;  // guess
 
@@ -518,6 +544,18 @@ public:
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
 
+class cITSWinProcSongTrack : public cIGZUnknown {  // guess
+public:
+    virtual void ClearTracks();
+    virtual void SetStation(unsigned __int64 station);
+    virtual void SetLeft(int left);
+    virtual void Refresh();
+    virtual void SetActiveTrack(int index);
+    virtual void SetTrackSpacingY(uint32 spacing);
+    virtual void GetActiveTrack();
+    virtual void SetHidePlay(bool hide);
+};
+
 class cRZWinProc4 : public cIGZWinProc {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -548,6 +586,15 @@ public:
     uint32 mRefCount;                      // guess
 };
 
+class cTSWinProcSongTrack : public cRZWinProc4, public cITSWinProcSongTrack {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    cTSWinProcSongTrack();
+    uint32 mData[27];  // guess
+};
+
 class cITSWinProcEditCustomPlaylistDialog : public cIGZUnknown {};  // guess
 
 class cTSWinProcEditCustomPlaylistDialog : public cRZWinProc4,
@@ -567,17 +614,22 @@ public:
     virtual bool Show(cIGZDialogWindow** dialog);                        // guess
     virtual bool DoMessage(cIGZMessage2* message);                       // guess
 
+    static cITSWinProcEditCustomPlaylistDialog* Create();               // guess
     bool GetAndConfigureDefaultListBox(uint32 id, uint32 iid, void** out);  // guess
     bool OnListCommand(cIGZWin* window, const cGZMessage& message);         // guess
     bool IsNameValid(cIGZWinTextEdit* edit);                                // guess
     void LoadPlaylist();                                                    // guess
     void SetupControls();                                                   // guess
     void SetupButtons();                                                    // guess
+    void LoadListStyle();                                                   // guess
+    void LoadListFont();                                                    // guess
     void RefreshTrackList();  // guess
+    void MakeSongTrack();                                                   // guess
     void UpdateTracks();                                                    // guess
     void UpdateGenres();                                                    // guess
     void UpdateSelection();                                                 // guess
     void UpdateButtons();                                                   // guess
+    void UpdateAcceptButton();                                              // guess
     void OnClose();                                                         // guess
     void SavePlaylist();                                                    // guess
     void RemoveTrack();                                                     // guess
@@ -588,35 +640,65 @@ public:
     void PreviewTrack();                                                    // guess
     void OnMusicGroup();                                                    // guess
     void OnOtherKey(const cGZMessage& message);                             // guess
+    void OnStationClick(const cGZMessage& message);                         // guess
     void SelectTrack(uint32 id);                                            // guess
     void SelectGenre(uint32 id);                                            // guess
     void StopPreview(int flag);                                             // guess
     void OnTrackCommand(uint32 a, uint32 b, uint32 c);                      // guess
+    bool HideWindow();                                                      // guess
+    void Close();                                                           // guess
+    void SelectStationButton(uint32 id);                                    // guess
+    void LayOutStationButtons();                                            // guess
+    void ScrollStationsDown();                                              // guess
+    void ScrollStationsUp();                                                // guess
+    void ShowStation();                                                     // guess
+    void RefillList();                                                      // guess
+    void MoveTrackDown();                                                   // guess
+    void MoveTrackUp();                                                     // guess
+    bool OnRowSelected(cIGZWin* window, const cGZMessage& message);         // guess
 
-    cRZAutoRefCount<cIGZWin> mWindow;          // guess
-    cIGZWinButton* mNameButton;                // guess
-    uint32 mUnknown18;  // guess
-    cIGZWinButton* mImportButton;                      // guess
-    cRZAutoRefCount<cIGZWinButton> mOkButton;  // guess
-    uint32 mUnknown24[2];                      // guess
-    cWinPtr<cIGZWinButton> mAddButton;         // guess
-    cWinPtr<cIGZWinButton> mRemoveButton;      // guess
-    uint32 mUnknown34[6];                      // guess
-    cWinPtr<cIListBox> mListBox;               // guess
-    uint32 mUnknown50[3];                      // guess
-    cWinPtr<cIGZWinTextEdit> mNameEdit;        // guess
-    uint32 mUnknown60[17];  // guess
-    std::vector<cRZAutoRefCount<cITSPlaylistTrack> > mTracks;  // guess
-    int mSelectedIndex;                     // guess
-    cRZAutoRefCount<cIGZUnknown> mIconB4;      // guess
-    cRZAutoRefCount<cIGZUnknown> mIconB8;      // guess
-    cRZAutoRefCount<cIGZUnknown> mIconBC;      // guess
-    uint32 mUnknownC0;                         // guess
-    cRZAutoRefCount<cIGZString> mName;         // guess
-    uint32 mUnknownC8[17];                     // guess
-    uint32 mSelected;                          // guess
-    unsigned char mPreviewFlag;  // guess
-    uint32 mUnknown114;                     // guess
+    cRZAutoRefCount<cIGZWin> mWindow;          // 0x10, guess
+    cRZAutoRefCount<cIGZWinButton> mAcceptButton;  // 0x14, guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown18;       // 0x18, guess
+    cRZAutoRefCount<cIGZWinButton> mAddButton;     // 0x1c, guess
+    cRZAutoRefCount<cIGZWinButton> mRemoveButton;  // 0x20, guess
+    cRZAutoRefCount<cIGZWinButton> mMoveUpButton;  // 0x24, guess
+    cRZAutoRefCount<cIGZWinButton> mMoveDownButton;  // 0x28, guess
+    cWinPtr<cIGZWinButton> mPlayButton;        // 0x2c, guess
+    cWinPtr<cIGZWinButton> mStopButton;        // 0x30, guess
+    cRZAutoRefCount<cIGZWinButton> mStationsDownButton;  // 0x34, guess
+    cRZAutoRefCount<cIGZWinButton> mStationsUpButton;    // 0x38, guess
+    cRZAutoRefCount<cIGZUnknown> mFont;        // 0x3c, guess
+    cWinPtr<cIGZUnknown> mScrollbarContainer;  // 0x40, guess
+    cWinPtr<cIGZUnknown> mScrollbarArrows;     // 0x44, guess
+    cWinPtr<cIGZUnknown> mScrollbarThumb;      // 0x48, guess
+    cWinPtr<cIListBox> mListBox;               // 0x4c, guess
+    uint32 mUnknown50[3];                      // 0x50, guess
+    cWinPtr<cIGZWinTextEdit> mNameEdit;        // 0x5c, guess
+    bool mShowing;                             // 0x60, guess
+    uint32 mUnknown64;                         // 0x64, guess
+    cUIParams mProperties;                     // 0x68, guess
+    cRZColor mColors[5];                       // 0x8c, guess
+    uint32 mRowHeight;                         // 0xa0, guess
+    std::vector<cRZAutoRefCount<cITSPlaylistTrack> > mTracks;  // 0xa4, guess
+    int mSelectedRow;                          // 0xb0, guess
+    cRZAutoRefCount<cIGZUnknown> mPlaylist;    // 0xb4, guess
+    cRZAutoRefCount<cIGZUnknown> mStationTemplate;  // 0xb8, guess
+    cRZAutoRefCount<cIGZWinButton> mStationHeader;  // 0xbc, guess
+    cRZAutoRefCount<cITSWinProcSongTrack> mSongTrack;  // 0xc0, guess
+    cRZAutoRefCount<cIGZString> mName;         // 0xc4, guess
+    uint32 mStationTitleCount;                 // 0xc8, guess
+    uint32 mStationCount;                      // 0xcc, guess
+    std::unordered_map<uint32, unsigned __int64> mStations;  // 0xd0, guess
+    unsigned __int64 mFirstStation;            // 0xf0, guess
+    uint32 mSelectedStation;                   // 0xf8, guess
+    uint32 mFirstVisibleButton;                // 0xfc, guess
+    int mScrollOffset;                         // 0x100, guess
+    uint32 mTrackSpacingY;                     // 0x104, guess
+    uint32 mVisibleStations;                   // 0x108, guess
+    uint32 mPlayingSound;                      // 0x10c, guess
+    unsigned char mPreviewActive;              // 0x110, guess
+    bool mEditing;                             // 0x111, guess
 };
 
 // Not matching yet
@@ -636,8 +718,11 @@ bool cTSWinProcEditCustomPlaylistDialog::DoWinProcMessage(cIGZWin* window, cGZMe
     default:
         return cRZWinProc4::DoWinProcMessage(window, message);
     case 0x9b1552d8: {
-        bool valid = IsNameValid(mNameEdit);
-        if (mNameButton) mNameButton->AsIGZWin()->SetFlag(2, valid);
+        const bool valid = IsNameValid(mNameEdit);
+        if (mAcceptButton) {
+            cIGZWin* acceptWindow = mAcceptButton->AsIGZWin();
+            acceptWindow->SetFlag(2, valid);
+        }
         break;
     }
     case 0x11: {
@@ -656,7 +741,7 @@ bool cTSWinProcEditCustomPlaylistDialog::onAttach(cIGZWin* window, const cGZMess
     LoadPlaylist();
     SetupControls();
     SetupButtons();
-    mOkButton->AsIGZWin()->SetFlag(2, false);
+    mRemoveButton->AsIGZWin()->SetFlag(2, false);
     if (GetAndConfigureDefaultListBox(0x6000, 0xac17ce2e, mListBox.AsPPVoid())) {
         mListBox->SetColumnWidth(3);
         mListBox->SetColumnWidth(mListBox->AsIGZWin()->GetWidth() - 0x21);
@@ -674,9 +759,9 @@ bool cTSWinProcEditCustomPlaylistDialog::onAttach(cIGZWin* window, const cGZMess
 bool cTSWinProcEditCustomPlaylistDialog::onDetach(cIGZWin* window, const cGZMessage& message) {
     mWindow = 0;
     mListBox = 0;
-    mIconB4 = 0;
-    mIconB8 = 0;
-    mIconBC = 0;
+    mPlaylist = 0;
+    mStationTemplate = 0;
+    mStationHeader = 0;
     mName = 0;
     return true;
 }
@@ -727,11 +812,11 @@ bool cTSWinProcEditCustomPlaylistDialog::OnButton(cIGZWin* window, const cGZMess
         OnClose();
         return true;
     case 0x2dd:
-        mRemoveButton->SetState(false);
-        SelectTrack(mSelected);
+        mStopButton->SetOnState(false);
+        SelectTrack(mPlayingSound);
         break;
     case 0x2cc:
-        mAddButton->SetState(false);
+        mPlayButton->SetOnState(false);
         ImportTrack();
         break;
     case 0x2bb:
@@ -785,16 +870,16 @@ bool cTSWinProcEditCustomPlaylistDialog::DoMessage(cIGZMessage2* message) {
 }
 
 void cTSWinProcEditCustomPlaylistDialog::SelectTrack(uint32 id) {
-    if (id == mSelected) {
+    if (id == mPlayingSound) {
         cMusicPlayerRef player;
         if (player) player->StopTrack(id, true);
-        mSelected = 0;
+        mPlayingSound = 0;
     }
 }
 
 void cTSWinProcEditCustomPlaylistDialog::OnTrackCommand(uint32 group, uint32 instance, uint32 id) {
-    if (mSelected) SelectTrack(mSelected);
-    mSelected = id;
+    if (mPlayingSound) SelectTrack(mPlayingSound);
+    mPlayingSound = id;
     cMusicPlayerRef player;
     if (player) player->PlayTrack(group, instance, id, 0, 4, 0);
 }
@@ -804,24 +889,248 @@ void cTSWinProcEditCustomPlaylistDialog::StopPreview(int flag) {
     if (lists.mPtr) {
         unsigned char previewing = static_cast<unsigned char>(flag);
         if (previewing) {
-            if (!mPreviewFlag) lists.mPtr->Pause(0.1f);
-        } else if (mPreviewFlag) {
+            if (!mPreviewActive) lists.mPtr->Pause(0.1f);
+        } else if (mPreviewActive) {
             lists.mPtr->Resume(0.0f);
-            SelectTrack(mSelected);
+            SelectTrack(mPlayingSound);
         }
-        mPreviewFlag = previewing;
+        mPreviewActive = previewing;
     }
 }
 
 void cTSWinProcEditCustomPlaylistDialog::RemoveTrack() {
     if (!mListBox) return;
-    mSelectedIndex = mListBox->GetCurSel();
-    if (mSelectedIndex != -1) {
-        auto track = mTracks.begin() + mSelectedIndex;
+    mSelectedRow = mListBox->GetCurSel();
+    if (mSelectedRow != -1) {
+        auto track = mTracks.begin() + mSelectedRow;
         if (track != mTracks.end()) {
             mTracks.erase(track);
             RefreshTrackList();
         }
     }
-    mImportButton->AsIGZWin()->SetFlag(2, mListBox->GetCount() <= kMaxPlaylistTracks);
+    mAddButton->AsIGZWin()->SetFlag(2, mListBox->GetCount() <= kMaxPlaylistTracks);
+}
+
+void cTSWinProcEditCustomPlaylistDialog::LoadListFont() {
+    cWinFactoryRef factory;
+    if (factory.mPtr) {
+        mFont = factory->GetFont(mProperties.GetInt("kListBoxFont", 1));
+        if (!mFont) mFont = factory->GetFont(0x6c17c8f0);
+    }
+}
+
+void cTSWinProcEditCustomPlaylistDialog::LoadListStyle() {
+    if (!mProperties.Load(mWindow, 0xcccc)) return;
+    GetUIResource(mProperties.GetInt("kListBoxScrollbarThumb", 1), 0x20732180,
+                  mScrollbarThumb.AsPPVoid(), 0x499db772);
+    GetUIResource(mProperties.GetInt("kListBoxScrollbarArrows", 1), 0x20732180,
+                  mScrollbarArrows.AsPPVoid(), 0x499db772);
+    GetUIResource(mProperties.GetInt("kListBoxScrollbarContainer", 1), 0x20732180,
+                  mScrollbarContainer.AsPPVoid(), 0x499db772);
+    mProperties.GetColor("kListBoxTextColorNormal", mColors[0]);
+    mProperties.GetColor("kListBoxTextColorSelected", mColors[1]);
+    mProperties.GetColor("kListBoxTextColorHighlited", mColors[2]);
+    mProperties.GetColor("kListBoxTextColorDisabled", mColors[3]);
+    mProperties.GetColor("kListBoxSelectedRowColor", mColors[4]);
+    mRowHeight = mProperties.GetInt("kListBoxRowHeight", 0);
+}
+
+bool cTSWinProcEditCustomPlaylistDialog::HideWindow() {
+    if (mWindow) {
+        mWindow->Hide();
+        mShowing = false;
+    }
+    return true;
+}
+
+void cTSWinProcEditCustomPlaylistDialog::Close() {
+    SelectTrack(mPlayingSound);
+    HideWindow();
+    ReleaseManageExtra(mWindow, 1);
+}
+
+void cTSWinProcEditCustomPlaylistDialog::OnStationClick(const cGZMessage& message) {
+    uint32 id = message.mData2;
+    if (id < 0x201 || id > 0x201 + mStationTitleCount) return;
+    mSelectedStation = id - 0x201;
+    SelectStationButton(id);
+    ShowStation();
+}
+
+void cTSWinProcEditCustomPlaylistDialog::UpdateAcceptButton() {
+    if (!mListBox) return;
+    if (!mAcceptButton) return;
+    mAcceptButton->AsIGZWin()->SetFlag(2, mListBox->GetCount() && IsNameValid(mNameEdit));
+}
+
+cITSWinProcEditCustomPlaylistDialog* cTSWinProcEditCustomPlaylistDialog::Create() {
+    return new cTSWinProcEditCustomPlaylistDialog();
+}
+
+// Not matching yet
+bool cTSWinProcEditCustomPlaylistDialog::IsNameValid(cIGZWinTextEdit* edit) {
+    if (edit) {
+        cRZString name(*edit->AsIGZWin()->GetCaption());
+        name.Trim();
+        uint32 length = name.Strlen();
+        return DefaultTextFilter(name) && name.Find("_", 0, true) >= length;
+    }
+    return true;
+}
+
+void cTSWinProcEditCustomPlaylistDialog::SelectStationButton(uint32 id) {
+    if (!mWindow) return;
+    if (mStationTitleCount == 0) return;
+    for (uint32 i = 0; i < mStationTitleCount; ++i) {
+        cRZAutoRefCount<cIGZWinButton> button;
+        uint32 buttonId = 0x201 + i;
+        if (mWindow->GetChildInterfaceRecursive(buttonId, 0x8810, reinterpret_cast<void**>(button.AsPPObj()))) {
+            button->SetOnState(buttonId == id);
+        }
+    }
+}
+
+void cTSWinProcEditCustomPlaylistDialog::ShowStation() {
+    if (!mSongTrack) return;
+    mSongTrack->SetLeft(mStationHeader->AsIGZWin()->GetRight());
+    mSongTrack->SetStation(mStations[mSelectedStation]);
+}
+
+// Not matching yet
+void cTSWinProcEditCustomPlaylistDialog::MoveTrackDown() {
+    mMoveDownButton->SetOnState(false);
+    if (mSelectedRow != -1) {
+        auto trackIt = mTracks.begin() + mSelectedRow;
+        if (trackIt != mTracks.end()) {
+            cRZAutoRefCount<cITSPlaylistTrack> track;
+            track.mPtr = *trackIt;
+            if (track.mPtr) track.mPtr->AddRef();
+            mTracks.erase(trackIt);
+            mTracks.insert(mTracks.begin() + mSelectedRow + 1, track);
+        }
+    }
+    RefreshTrackList();
+    ++mSelectedRow;
+    mListBox->SelectRow(mSelectedRow, true, true, false);
+}
+
+// Not matching yet
+void cTSWinProcEditCustomPlaylistDialog::MoveTrackUp() {
+    mMoveUpButton->SetOnState(false);
+    if (mSelectedRow != -1) {
+        auto trackIt = mTracks.begin() + mSelectedRow;
+        if (trackIt != mTracks.end()) {
+            cRZAutoRefCount<cITSPlaylistTrack> track;
+            track.mPtr = *trackIt;
+            if (track.mPtr) track.mPtr->AddRef();
+            mTracks.erase(trackIt);
+            mTracks.insert(mTracks.begin() + mSelectedRow - 1, track);
+        }
+    }
+    RefreshTrackList();
+    --mSelectedRow;
+    mListBox->SelectRow(mSelectedRow, true, true, false);
+}
+
+bool cTSWinProcEditCustomPlaylistDialog::OnRowSelected(cIGZWin* window, const cGZMessage& message) {
+    if (!mListBox || message.mData2 != 0x6000) return false;
+    int row = mListBox->GetCurSel();
+    if (row != -1) {
+        if (mRemoveButton) mRemoveButton->AsIGZWin()->SetFlag(2, true);
+        mMoveUpButton->AsIGZWin()->SetFlag(2, row != 0);
+        mMoveDownButton->AsIGZWin()->SetFlag(2, row != static_cast<int>(mListBox->GetCount()) - 1);
+    } else {
+        if (mRemoveButton) mRemoveButton->AsIGZWin()->SetFlag(2, false);
+        mMoveDownButton->AsIGZWin()->SetFlag(2, false);
+        mMoveUpButton->AsIGZWin()->SetFlag(2, false);
+    }
+    mSelectedRow = row;
+    return true;
+}
+
+void cTSWinProcEditCustomPlaylistDialog::ScrollStationsDown() {
+    mStationsUpButton->SetOnState(false);
+    ++mSelectedStation;
+    SelectStationButton(0x201 + mSelectedStation);
+    ++mScrollOffset;
+    LayOutStationButtons();
+    mFirstVisibleButton = 0x201 + mScrollOffset;
+    bool upEnabled = mScrollOffset != 0;
+    mStationsUpButton->AsIGZWin()->SetFlag(2, upEnabled);
+    bool downEnabled = mVisibleStations + mScrollOffset < mStationCount;
+    mStationsDownButton->AsIGZWin()->SetFlag(2, downEnabled);
+    ShowStation();
+}
+
+void cTSWinProcEditCustomPlaylistDialog::ScrollStationsUp() {
+    mStationsUpButton->SetOnState(false);
+    --mSelectedStation;
+    SelectStationButton(0x201 + mSelectedStation);
+    --mScrollOffset;
+    LayOutStationButtons();
+    mFirstVisibleButton = 0x201 + mScrollOffset;
+    bool upEnabled = mScrollOffset != 0;
+    mStationsUpButton->AsIGZWin()->SetFlag(2, upEnabled);
+    bool downEnabled = mVisibleStations + mScrollOffset < mStationCount;
+    mStationsDownButton->AsIGZWin()->SetFlag(2, downEnabled);
+    ShowStation();
+}
+
+void cTSWinProcEditCustomPlaylistDialog::LayOutStationButtons() {
+    if (!mWindow || mStationTitleCount == 0) return;
+    int top = 0;
+    int left = 0;
+    int height = 0;
+    cRZAutoRefCount<cIGZWinButton> firstVisible;
+    if (mWindow->GetChildInterfaceRecursive(mFirstVisibleButton, 0x8810, reinterpret_cast<void**>(firstVisible.AsPPObj()))) {
+        top = firstVisible->AsIGZWin()->GetTop();
+        left = firstVisible->AsIGZWin()->GetLeft();
+        height = firstVisible->AsIGZWin()->GetHeight();
+    }
+    for (uint32 i = 0; i < mStationCount; ++i) {
+        cRZAutoRefCount<cIGZWinButton> button;
+        int row = static_cast<int>(i) - mScrollOffset;
+        if (row < 0) --row;
+        if (mWindow->GetChildInterfaceRecursive(0x201 + i, 0x8810, reinterpret_cast<void**>(button.AsPPObj()))) {
+            button->AsIGZWin()->MoveTo(left, row * height + top);
+        }
+    }
+}
+
+void cTSWinProcEditCustomPlaylistDialog::MakeSongTrack() {
+    mSongTrack = new cTSWinProcSongTrack;
+    if (mSongTrack) {
+        mSongTrack->SetHidePlay(true);
+        mSongTrack->SetTrackSpacingY(mTrackSpacingY);
+        cRZAutoRefCount<cIGZWin> host;
+        mWindow->GetChildInterfaceRecursive(0xcc3ba9b, 0x5386d516, reinterpret_cast<void**>(host.AsPPObj()));
+        if (host) {
+            cRZAutoRefCount<cIGZWinProc> procedure;
+            if (mSongTrack->QueryInterface(0x22e85d8e, reinterpret_cast<void**>(procedure.AsPPObj())))
+                host->SetWinProc(reinterpret_cast<cRZWinProc4*>(procedure.mPtr));
+        }
+    }
+}
+
+uint32 cTSTrackEntry::Release() {
+    uint32 count = mRefCount - 1;
+    mRefCount = count;
+    if (count == 0) {
+        delete this;
+        return 0;
+    }
+    return count;
+}
+
+// Not matching yet
+void cTSWinProcEditCustomPlaylistDialog::RefillList() {
+    mListBox->ClearRows(true);
+    for (auto it = mTracks.begin(); it != mTracks.end(); ++it) {
+        cRZAutoRefCount<cITSPlaylistTrack> track;
+        track.mPtr = *it;
+        if (track.mPtr) track.mPtr->AddRef();
+        cRZString name(track.mPtr->mName->ToChar());
+        mListBox->AddTextRow(&cRZString(), 0, 0, 0);
+        mListBox->AddTextCell(mListBox->GetCount() - 1, &name, 0, 0);
+    }
 }
