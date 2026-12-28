@@ -16,7 +16,8 @@ public:
 };
 
 struct cGZPersistResourceKey {
-    cGZPersistResourceKey() {}
+    cGZPersistResourceKey()  // guess
+        : mType(0), mGroup(0), mInstance(0), mInstanceHigh(0) {}
     cGZPersistResourceKey(uint32 type, uint32 group, uint32 instance)  // guess
         : mType(type), mGroup(group), mInstance(instance), mInstanceHigh(0) {}
     uint32 mType;
@@ -175,6 +176,8 @@ struct cCareerInfo {  // guess
     cRZString mName;            // guess
     cGZPersistResourceKey mKey;  // guess
 };
+
+cCareerInfo::cCareerInfo() {}  // guess
 
 class cITSUICollegeMajorInfo : public cIGZUnknown {  // guess
 public:
