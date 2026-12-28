@@ -5579,6 +5579,7 @@
  "src/GZ/cGZWinMgrW32.cpp": {
   "category": "game",
   "functions": {
+   "?ConvertKeyFlags@@YAII@Z": "a0970f72",
    "?FlushInputMessageQueue@cGZWinMgrW32@@UAEJXZ": "a0971302",
    "?GZShowCursor@cGZWinMgrW32@@UAEJ_N@Z": "a0971314",
    "?GZWinMsgPost_Keyboard@cGZWinMgrW32@@UAE_NIII@Z": "a0971333",
