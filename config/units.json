@@ -8922,6 +8922,7 @@
    "?Resume@cRZThread@@UAEXXZ": "a01b9ec9",
    "?SetThreadName@cRZThread@@UAE_NPAD@Z": "a01b9f30",
    "?Sleep@cRZThread@@UAEXI@Z": "a01b9f77",
+   "?SleepMicroseconds@@YAXJ@Z": "a01b9f95",
    "?Suspend@cRZThread@@UAEXXZ": "a01b9fb1",
    "?ThreadExit@@YAXPAVcRZThreadData@@I@Z": "a01b9fd2",
    "?ThreadFunctionProc@@YGIPAX@Z": "a01b9d56",
