@@ -27259,6 +27259,7 @@
    "?DoWinProcMessage@cTSWinProcTwoGridsDialogBase@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07c7e8a",
    "?OnButtonPressed@cTSWinProcTwoGridsDialogBase@@UAE_NI@Z": "a07c7eaf",
    "?Refresh@cTSWinProcTwoGridsDialogBase@@QAEXXZ": "a07c7f99",
+   "?SetGrids@cTSWinProcTwoGridsDialogBase@@QAEXPAVcTSWinProcGrid@@0@Z": "a07c7f31",
    "?UpdateButtons@cTSWinProcTwoGridsDialogBase@@UAEXXZ": "a07c7f50",
    "?onDetach@cTSWinProcTwoGridsDialogBase@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c7fbc"
   },
