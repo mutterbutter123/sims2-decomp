@@ -7191,6 +7191,16 @@
   },
   "profile": "cpp_size"
  },
+ "src/GZ/cHitRegisterID.cpp": {
+  "category": "game",
+  "functions": {
+   "?LookupRegisterID@@YAII@Z": "a0b2d9a8"
+  },
+  "locals": {
+   "?kRegisterIDs@@3QBIB": "a1078628"
+  },
+  "profile": "cpp_size"
+ },
  "src/GZ/cHitTrackPlayer.cpp": {
   "category": "game",
   "functions": {
