@@ -477,7 +477,7 @@ bool cTSWinProcUCP::onLevelChanged() {
             long maxLevel = world->GetMaxLevel();
             long minLevel = world->GetMinLevel();
             SetWindowVisible(mWindow, 0x2001, level < maxLevel);
-            if (minLevel < 0) minLevel = 0;
+            minLevel = minLevel < 0 ? 0 : minLevel;
             SetWindowVisible(mWindow, 0x2000, level > minLevel);
         }
     }
@@ -499,8 +499,7 @@ cITSWinProcUCPSubPanel* cTSWinProcUCP::LivePanel() {
 }
 
 cITSWinProcUCP* cTSWinProcUCP::Create() {
-    cTSWinProcUCP* proc = new cTSWinProcUCP;
-    return proc ? static_cast<cITSWinProcUCP*>(proc) : 0;
+    return new cTSWinProcUCP;
 }
 
 uint32 cTSWinProcUCP::PanelWindowId(int index) {
