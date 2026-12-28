@@ -23773,6 +23773,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcFileThumbnailGrid_GetSize.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetSize@sFileEntry@@QBEXAAUsSize@@@Z": "a0147810"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSUI/cTSWinProcFillDialog.cpp": {
   "category": "game",
   "functions": {
