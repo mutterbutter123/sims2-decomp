@@ -17511,14 +17511,23 @@
  },
  "src/TS/cTSSimulator.cpp": {
   "category": "game",
+  "copies": {
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@AAEXXZ": "a032ab30"
+  },
   "functions": {
+   "??$_Allocate_at_least_helper@V?$cRZAllocator@D@@@std@@YAPADAAV?$cRZAllocator@D@@AAI@Z": "a04abb30",
+   "??$_Allocate_for_capacity@$0A@@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@CAPADAAV?$cRZAllocator@D@@AAI@Z": "a0177110",
+   "??1?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@QAE@XZ": "a032ab30",
    "??1?$vector@V?$cAutoPtr@VcITSExpenseHistory@@@@V?$allocator@V?$cAutoPtr@VcITSExpenseHistory@@@@@std@@@std@@QAE@XZ": "a014c060",
    "??_GcTSSimulator@@UAEPAXI@Z": "a0480510",
+   "??_GcUnknown08@@UAEPAXI@Z": "a04804d0",
    "?AddRef@cTSSimulator@@UAEIXZ": "a0192140",
+   "?AddRef@cTSSimulator@@W3AEIXZ": "a04805dd",
    "?AdjustFunds@cTSSimulator@@UAEXH@Z": "a04805f0",
    "?AdjustTicks@cTSSimulator@@UAEXHH@Z": "a0483100",
    "?ClearHistory@cTSSimulator@@UAEXXZ": "a0480620",
    "?ComputeTimeOfDay@cTSSimulator@@UAEHXZ": "a0480650",
+   "?GetCurrentHistory@cTSSimulator@@QAEPAPAVcITSExpenseHistory@@XZ": "a0480a00",
    "?GetExpensesHistory@cTSSimulator@@UAEXPAVcITSExpenseReport@@@Z": "a0480ac0",
    "?GetGZCLSID@cTSSimulator@@UAEIXZ": "a04808d0",
    "?GetGlobal@cTSSimulator@@UAEFF@Z": "a0480b30",
@@ -17549,17 +17558,26 @@
    "?SetSpeedGlobal@cTSSimulator@@UAEXH@Z": "a0482620",
    "?SetTicks@cTSSimulator@@UAEXH@Z": "a04822d0",
    "?Shutdown@cTSSimulator@@UAEXXZ": "a04826e0",
+   "?Unknown21@cTSSimulator@@UAEHXZ": "a0480ce0",
+   "?Unknown27@cTSSimulator@@UAEHXZ": "a0480b50",
+   "?Unknown37@cTSSimulator@@UAEXH@Z": "a04820e0",
    "?WriteExpensesReport@cTSSimulator@@UAEXHPAVITSExpenseReport@@@Z": "a0480cb0",
-   "?WriteHistory@cTSSimulator@@UAEXPAVITSExpenseReport@@@Z": "a0480d00"
+   "?WriteHistory@cTSSimulator@@UAEXPAVITSExpenseReport@@@Z": "a0480d00",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@AAEXXZ": "a032ab30",
+   "?deallocate@?$allocator@V?$cAutoPtr@VcITSExpenseHistory@@@@@std@@QAEXQAV?$cAutoPtr@VcITSExpenseHistory@@@@I@Z": "a0152c10"
   },
   "locals": {
+   "__ehhandler$??$_Allocate_at_least_helper@V?$cRZAllocator@D@@@std@@YAPADAAV?$cRZAllocator@D@@AAI@Z": "a0d1a9d1",
+   "__ehhandler$??$_Allocate_for_capacity@$0A@@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@CAPADAAV?$cRZAllocator@D@@AAI@Z": "a0d1a9d1",
+   "__ehhandler$??1?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@QAE@XZ": "a0d18e90",
    "__ehhandler$??1?$vector@V?$cAutoPtr@VcITSExpenseHistory@@@@V?$allocator@V?$cAutoPtr@VcITSExpenseHistory@@@@@std@@@std@@QAE@XZ": "a0d18e90",
    "__ehhandler$??_GcTSSimulator@@UAEPAXI@Z": "a0d18b00",
    "__ehhandler$?Init@cTSSimulator@@UAEXXZ": "a0d1bd7d",
    "__ehhandler$?Pause@cTSSimulator@@UAEX_N@Z": "a0d39178",
    "__ehhandler$?SetSpeed@cTSSimulator@@UAEXI_N@Z": "a0d39178",
    "__ehhandler$?SetSpeedGlobal@cTSSimulator@@UAEXH@Z": "a0d39178",
-   "__ehhandler$?Shutdown@cTSSimulator@@UAEXXZ": "a0d18d70"
+   "__ehhandler$?Shutdown@cTSSimulator@@UAEXXZ": "a0d18d70",
+   "__ehhandler$?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@AAEXXZ": "a0d18e90"
   },
   "profile": "cpp"
  },
