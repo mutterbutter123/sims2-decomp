@@ -78,11 +78,23 @@ public:
 };
 
 struct cHTMLTag {  // guess
+    cHTMLTag() {}  // guess
+    cHTMLTag(const cHTMLTag& other);
     cRZString mName;  // guess
     uint32 mUnknown20[4];  // guess
     bool mbUnknown30;  // guess
     bool mbUnknown31;  // guess
 };
+
+cHTMLTag::cHTMLTag(const cHTMLTag& other)
+    : mName(other.mName) {
+    mUnknown20[0] = other.mUnknown20[0];
+    mUnknown20[1] = other.mUnknown20[1];
+    mUnknown20[2] = other.mUnknown20[2];
+    mUnknown20[3] = other.mUnknown20[3];
+    mbUnknown30 = other.mbUnknown30;
+    mbUnknown31 = other.mbUnknown31;
+}
 
 struct cHTMLAnchor {  // guess
     char mUnknown00[0x30];
