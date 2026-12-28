@@ -55,14 +55,32 @@ public:
 
 class cTSWinProcNeighborGrid : public cIGZUnknown {  // guess
 public:
+    virtual ~cTSWinProcNeighborGrid();
     virtual bool CreateThumbnail(cIGZWin* parent, cThumbnailItem& item, cTSWinProcSimThumbnail* thumbnail);  // guess
 
     char mGridData[0x160 - 4];  // guess
 };
 
+// The popup window a customer popup owns; Hide is the third virtual after the
+// IUnknown slots (vtable offset 0x14).  // guess
+class cITSPopupWindow : public cIGZUnknown {  // guess
+public:
+    virtual void Popup03();
+    virtual void Popup04();
+    virtual void Hide();  // guess
+};
+
+// The customer popup itself; GetWindow is the first virtual after IUnknown
+// (vtable offset 0xc).  // guess
+class cITSPopup : public cIGZUnknown {  // guess
+public:
+    virtual cITSPopupWindow* GetWindow();  // guess
+};
+
 class cTSWinProcCustomerGrid : public cTSWinProcNeighborGrid, public cIGZWinMessageFilter {
 public:
     cTSWinProcCustomerGrid();  // guess
+    virtual ~cTSWinProcCustomerGrid();
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool DoMessage(cIGZWin* window, cGZMessage& message);
@@ -70,10 +88,15 @@ public:
 
     void ShowCustomerPopup(cIGZWin* window);  // guess
     void HideCustomerPopup();                 // guess
+
+    char mUnknown164[0x190 - 0x164];  // guess
+    cRZAutoRefCount<cITSPopup> mPopup;  // guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinProcCustomerGrid::cTSWinProcCustomerGrid() {}
+
+cTSWinProcCustomerGrid::~cTSWinProcCustomerGrid() {}
 
 // Not matching yet
 bool cTSWinProcCustomerGrid::CreateThumbnail(cIGZWin* parent, cThumbnailItem& item) {
@@ -95,4 +118,8 @@ bool cTSWinProcCustomerGrid::DoMessage(cIGZWin* window, cGZMessage& message) {
         }
     }
     return false;
+}
+
+void cTSWinProcCustomerGrid::HideCustomerPopup() {
+    if (mPopup) mPopup->GetWindow()->Hide();
 }
