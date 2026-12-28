@@ -100,6 +100,8 @@ public:
     virtual void ZWin81();
     virtual void ZWin82();
     virtual void SetFlag(uint32 flag, bool value);  // guess
+    virtual void ZWin84();
+    virtual void Hide();  // guess
 };
 
 class cIGZDialogWindow : public cIGZUnknown {  // guess
@@ -148,6 +150,7 @@ public:
 class cServiceRef {  // guess
 public:
     void Release();
+    ~cServiceRef();
 };
 
 class cWinFactoryRef : public cServiceRef {  // guess
@@ -157,6 +160,44 @@ public:
     cITSWinFactory* operator->() const { return mPtr; }
     operator cITSWinFactory*() const { return mPtr; }
     cITSWinFactory* mPtr;
+};
+
+class cITSPlaylists : public cIGZUnknown {  // guess
+public:
+    virtual void Playlists03();
+    virtual void Playlists04();
+    virtual void* GetList();  // guess
+};
+
+class cITSSongLists : public cIGZUnknown {  // guess
+public:
+    virtual void Songs03();
+    virtual void Songs04();
+    virtual void Songs05();
+    virtual void Songs06();
+    virtual void Songs07();
+    virtual void Songs08();
+    virtual void Songs09();
+    virtual void Songs10();
+    virtual void Songs11();
+    virtual void Songs12();
+    virtual void Songs13();
+    virtual void Songs14();
+    virtual void Songs15();
+    virtual void Songs16();
+    virtual void Songs17();
+    virtual void Songs18();
+    virtual void Songs19();
+    virtual void Songs20();
+    virtual cITSPlaylists* GetPlaylists();  // guess
+};
+
+class cSongListsRef : public cServiceRef {  // guess
+public:
+    cSongListsRef();
+    ~cSongListsRef();
+    cITSSongLists* operator->() const { return mPtr; }
+    cITSSongLists* mPtr;
 };
 
 class cUIParams {  // guess
@@ -169,6 +210,7 @@ public:
 
 bool GetUIResource(uint32 type, uint32 group, void** out, uint32 iid);  // guess
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);  // guess
+void ReleaseManageExtra(cIGZUnknown* object, int value);  // guess
 
 extern uint32 kCustomPlaylistScriptID;  // guess
 
@@ -263,6 +305,8 @@ public:
     void RemoveSelected();                                                  // guess
     void OnAddTrack();                                                      // guess
     void OnClose();                                                         // guess
+    bool HideWindow();                                                      // guess
+    void FetchPlaylists();                                                  // guess
 
     cRZAutoRefCount<cIGZWin> mWindow;          // guess
     cWinPtr<cIListBox> mListBox;               // guess
@@ -278,7 +322,9 @@ public:
     cRZColor mTextColors[4];                   // guess
     cRZColor mSelectedRowColor;                // guess
     int mRowHeight;                            // guess
-    uint32 mUnknown74[2];                      // guess
+    bool mShowing;                             // 0x74, guess
+    unsigned char mUnknown75[3];               // padding, guess
+    void* mPlaylists;                          // 0x78, guess
 };
 
 // Not matching yet
@@ -380,4 +426,24 @@ bool cTSWinProcCustomPlaylistDialog::DoMessage(cIGZMessage2* message) {
         return true;
     }
     return false;
+}
+
+// The game's symbol for this routine is UpdateButtons, but it is the dialog's
+// close handler: it hides the window and releases the managed extra reference.
+void cTSWinProcCustomPlaylistDialog::UpdateButtons() {
+    HideWindow();
+    ReleaseManageExtra(mWindow, 1);
+}
+
+bool cTSWinProcCustomPlaylistDialog::HideWindow() {
+    if (mWindow) {
+        mWindow->Hide();
+        mShowing = false;
+    }
+    return true;
+}
+
+void cTSWinProcCustomPlaylistDialog::FetchPlaylists() {
+    cSongListsRef lists;
+    mPlaylists = lists->GetPlaylists()->GetList();
 }
