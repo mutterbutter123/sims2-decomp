@@ -42,7 +42,7 @@ public:
     virtual bool IsPlaying() = 0;  // guess
     virtual bool Idle() = 0;  // guess
     virtual bool Stop() = 0;  // guess
-    virtual void Snd10() = 0; virtual void Snd11() = 0; virtual uint32 Snd12() = 0; virtual void Snd13() = 0;
+    virtual void Snd10() = 0; virtual void Snd11() = 0; virtual uint32 Snd12() = 0; virtual void Snd13(uint32 id) = 0;
     virtual bool Snd14() = 0; virtual bool Snd15() = 0; virtual bool Snd16() = 0; virtual bool Snd17(long value) = 0;
     virtual bool Snd18() = 0; virtual bool Snd19() = 0; virtual long Snd20() = 0; virtual bool Snd21(long value) = 0;
     virtual void Snd22() = 0; virtual void Snd23() = 0; virtual long Snd24() = 0; virtual bool Snd25(long value) = 0;
@@ -66,6 +66,11 @@ public:
     virtual void Snd3D12() = 0;  // guess
     virtual void Snd3D13() = 0;  // guess
     virtual bool Snd3D14(float value) = 0;  // guess
+    virtual long GetMaxDistance(long value) = 0;  // guess
+    virtual long GetMinDistance(long value) = 0;  // guess
+    virtual bool SetMinDistance(float value) = 0;  // guess
+    virtual bool Snd3D15(bool value) = 0;  // guess
+    virtual bool Snd3D16() = 0;  // guess
 };
 
 class cIGZSndUpdateTarget : public cIGZUnknown {
@@ -144,6 +149,9 @@ public:
     virtual bool IsPlaying();
     virtual bool Idle();
     virtual bool Stop();
+    virtual uint32 Snd12();  // guess
+    virtual void Snd13(uint32 id);  // guess
+    virtual long Snd28();  // guess
 
     virtual void GetPosition(float* x, float* y, float* z);
     virtual bool SetPosition(float x, float y, float z);
@@ -152,6 +160,11 @@ public:
     virtual void GetAll(float* x, float* y, float* z, float* vx, float* vy, float* vz);
     virtual bool SetAll(float x, float y, float z, float vx, float vy, float vz);
     virtual bool Snd3D14(float value);  // guess
+    virtual long GetMaxDistance(long value);  // guess
+    virtual long GetMinDistance(long value);  // guess
+    virtual bool SetMinDistance(float value);  // guess
+    virtual bool Snd3D15(bool value);  // guess
+    virtual bool Snd3D16();  // guess
 
     virtual bool SetRegisterValue(uint32 id, long value, bool notify);
     virtual long GetRegisterValue(uint32 id);
@@ -293,6 +306,31 @@ bool cHitChannel::Idle() {
 
 bool cHitChannel::Stop() {
     return DoStop();
+}
+
+bool cHitChannel::DoStop() {
+    if (mSound)
+        mSound->Stop();
+    return true;
+}
+
+bool cHitChannel::DoIsPlaying() {
+    if (!mSound)
+        return false;
+    return mSound->IsPlaying();
+}
+
+uint32 cHitChannel::Snd12() {  // guess
+    return mSound ? mSound->Snd12() : 0;
+}
+
+void cHitChannel::Snd13(uint32 id) {  // guess
+    if (mSound)
+        mSound->Snd13(id);
+}
+
+long cHitChannel::Snd28() {  // guess
+    return mSound ? mSound->Snd28() : 0;
 }
 
 __forceinline void cHitChannel::GetPosition(float* x, float* y, float* z) {
@@ -476,7 +514,6 @@ bool cHitChannel::Snd17(long value) {  // guess
     return true;
 }
 
-// Not matching yet
 bool cHitChannel::Snd18() {  // guess
     RegisterSet().SetRegisterValue(0x18, 0, false);
     return true;
@@ -596,6 +633,28 @@ bool cHitChannel::SetHighPassCutoff(long cutoff) {
 
 bool cHitChannel::Snd3D14(float value) {
     return RegisterSet().SetRegisterValue(0xffa6a614, static_cast<long>(value), false);
+}
+
+long cHitChannel::GetMaxDistance(long value) {  // guess
+    // The game ignores the argument.
+    return RegisterSet().GetRegisterValue(0xffa6a614);
+}
+
+long cHitChannel::GetMinDistance(long value) {  // guess
+    // The game ignores the argument.
+    return RegisterSet().GetRegisterValue(0xffaab623);
+}
+
+bool cHitChannel::SetMinDistance(float value) {  // guess
+    return RegisterSet().SetRegisterValue(0xffaab623, static_cast<long>(value), false);
+}
+
+bool cHitChannel::Snd3D15(bool value) {  // guess
+    return RegisterSet().SetRegisterValue(0xffcaa344, value, false);
+}
+
+bool cHitChannel::Snd3D16() {  // guess
+    return RegisterSet().GetRegisterValue(0xffcaa344) != 0;
 }
 
 bool cHitChannel::Refresh() {  // guess
