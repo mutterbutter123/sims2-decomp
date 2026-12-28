@@ -18224,6 +18224,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSSimulator_MakeLotKey.cpp": {
+  "category": "game",
+  "functions": {
+   "?MakeLotKey@@YA?AUcGZPersistResourceKey@@PAVcITSLotInfo@@@Z": "a054c9e0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/TS/cTSSlot.cpp": {
   "category": "game",
   "functions": {
