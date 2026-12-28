@@ -171,6 +171,8 @@ public:
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinProcCollarGrid::cTSWinProcCollarGrid() {}
 
+cTSWinProcCollarGrid::~cTSWinProcCollarGrid() {}
+
 bool cTSWinProcCollarGrid::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id != 0xb19c0cb3) return cTSWinProcGrid::QueryInterface(id, out);

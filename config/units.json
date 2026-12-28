@@ -22619,6 +22619,7 @@
  "src/TSUI/cTSWinProcCollarGrid.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcCollarGrid@@UAE@XZ": "a07c578f",
    "??_GcTSWinProcCollarGrid@@UAEPAXI@Z": "a07c57ec",
    "?Init@cTSWinProcCollarGrid@@UAE_NPAX0@Z": "a077c3c5",
    "?MakeCollarThumbnail@cTSWinProcCollarGrid@@UAEPAVcTSWinProcCollarThumbnail@@XZ": "a07c582d",
