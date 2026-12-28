@@ -8257,6 +8257,8 @@
  "?T2K_NewTransformation@@YAXPAUT2K@@HJJPAUT2K_TRANS_MATRIX@@HPAH@Z": "a091c300",
  "?TakeThumbnailExtra@@YAXPAPAVcIGZUnknown@@I@Z": "a054c930",
  "?Target@cUnknownRouteThunk@@QAEGXZ": "a020d9c0",
+ "?TerrainBrushAddAction@@YAXXZ": "a01a9f00",
+ "?TerrainBrushRemoveAction@@YAXXZ": "a02b5b00",
  "?Test@cFlagSet@@QAE_NI@Z": "a0232ee8",
  "?Test@cFlagSet@@QBE_NI@Z": "a07a9f5a",
  "?TestForPossibleScrollBarAdditionOrRemoval@cGZWinTextEdit@@QAEXXZ": "a09505ce",
