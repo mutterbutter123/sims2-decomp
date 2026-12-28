@@ -19020,6 +19020,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolOneButtonActivate.cpp": {
+  "category": "game",
+  "functions": {
+   "?Activate@cTSUserToolOneButton@@UAEXXZ": "a078eb4b"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolPlaceFromInv.cpp": {
   "category": "game",
   "functions": {
