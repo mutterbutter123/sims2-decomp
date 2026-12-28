@@ -7823,6 +7823,7 @@
  "?ShowFrame@cTSWinAnimatedBMP@@QAEXI@Z": "a062a03a",
  "?ShowHighlight@cTSUserToolEyedropper@@QAEXXZ": "a06af13e",
  "?ShowIcons@cTSWinProcWitchSpellbook@@QAEXAAV?$vector@PAVcIGZWin@@V?$allocator@PAVcIGZWin@@@std@@@std@@@Z": "a071c88f",
+ "?ShowInfo@cTSWinProcFindRoommateDialog@@QAEXXZ": "a071f779",
  "?ShowKissingPointsDialog@cTSWinProcOptionsPanelGameplay@@QAEXXZ": "a0651162",
  "?ShowMajorDescriptionPopup@cTSWinProcPanelJob@@QAEXXZ": "a0658d8c",
  "?ShowMemoryDescription@cTSWinProcPanelMemories@@QAEXJ@Z": "a078909b",
