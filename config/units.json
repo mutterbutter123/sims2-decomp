@@ -455,6 +455,14 @@
   },
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZBufferColorType_size.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetBits@cGZBufferColorType@@QAEJJ@Z": "a05ba211"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZBufferFontRenderer.cpp": {
   "category": "game",
   "functions": {
@@ -8615,8 +8623,10 @@
    "?GetFolder@cRZPath@@QAEABVcRZString@@XZ": "a01c8674",
    "?GetFullPath@cRZPath@@AAE?AVcRZString@@XZ": "a01c882a",
    "?GetName@cRZPath@@QBE?AVcRZString@@XZ": "a01c87c7",
+   "?IsCanonicalAbsolutePathString@@YA_NPBD@Z": "a01c2215",
    "?IsDirectory@cRZPath@@QAE_NXZ": "a01c88cd",
    "?IsFile@cRZPath@@QAE_NXZ": "a01c8936",
+   "?IsValidPath@@YA_NABVcRZString@@@Z": "a01c21fe",
    "?SetPath@cRZPath@@AAE_NABVcRZString@@@Z": "a01c8bb8",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
@@ -19687,6 +19697,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolGardenPlot_PlaceStart.cpp": {
+  "category": "game",
+  "functions": {
+   "?PlaceStart@cTSUserToolGardenPlot@@QAEXABUcTSLocation@@@Z": "a06b52a5"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolGroundCursor.cpp": {
   "category": "game",
   "functions": {
@@ -28952,6 +28970,14 @@
   "locals": {
    "?sDisplay@?1??GetRealtimeDebugDisplay@@YAPAVcIGZRealtimeDebugDisplay@@XZ@4PAV2@A": "a10f51a0"
   },
+  "profile": "cpp_size"
+ },
+ "src/rz/nGZLog_size.cpp": {
+  "category": "game",
+  "functions": {
+   "?HashString@@YAIPBD@Z": "a09cbcdb"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "third_party/lua-5.0/src/lapi.c": {
