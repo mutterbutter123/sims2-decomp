@@ -19626,6 +19626,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolTerrainPaint_RefreshBrush.cpp": {
+  "category": "game",
+  "functions": {
+   "?RefreshBrush@cTSUserToolTerrainPaint@@QAEXXZ": "a0690d29"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolTerrainSculpt.cpp": {
   "category": "game",
   "functions": {
@@ -28345,6 +28353,16 @@
   },
   "locals": {
    "__ehhandler$??0?$_Hash@V?$_Umap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@V?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@@2@$0A@@std@@@std@@IAE@ABV?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@1@ABV?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@@1@@Z": "a0d4f48f"
+  },
+  "profile": "cpp_size"
+ },
+ "src/gz/cGZWinGrid_CellData.cpp": {
+  "category": "game",
+  "functions": {
+   "??3CellData@cIGZWinGrid@@SAXPAX@Z": "a0940eaa"
+  },
+  "locals": {
+   "?s_pCellDataFreeList@@3PAXA": "a1062238"
   },
   "profile": "cpp_size"
  },
