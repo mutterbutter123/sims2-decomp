@@ -11497,6 +11497,7 @@
    "?GetPrimitiveId@cTSAudioAmbienceSystem@@UAEIABVcRZString@@@Z": "a02248ac",
    "?GetRoomSize@cTSAudioAmbienceSystem@@UAEMI@Z": "a02249a2",
    "?HandleUnknownB4@cTSAudioAmbienceSystem@@QAE_NPAVcIGZMessage2@@@Z": "a0224af6",
+   "?HandleUnknownB8d8@cTSAudioAmbienceSystem@@QAE_NPAVcIGZMessage2@@@Z": "a0224a68",
    "?Init@cTSAudioAmbienceSystem@@UAE_NXZ": "a0224bd4",
    "?OnTick@cTSAudioAmbienceSystem@@UAE_NI@Z": "a0225212",
    "?ResetLayerIterators@cTSAudioAmbienceSystem@@QAEXXZ": "a0225425",

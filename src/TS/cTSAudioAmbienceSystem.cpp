@@ -7,6 +7,10 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
+struct cVector3 {  // guess
+    float x, y, z;
+};
+
 template <class T>
 class cRZAllocator : public std::allocator<T> {  // guess
 public:
@@ -130,6 +134,22 @@ public:
     virtual float GetRoomSize(uint32 id) = 0;
 };
 
+class cITSAudioListener : public cIGZUnknown {  // guess
+public:
+    virtual bool Init() = 0;
+    virtual bool Shutdown() = 0;
+    virtual void GetLookPoint(cVector3& point) = 0;
+    virtual bool GetListenerPosition(cVector3& position) = 0;
+    virtual bool GetListenerPositionAndDirection(cVector3& position, cVector3& direction) = 0;
+    virtual bool GetSecondaryListenerPosition(cVector3& position) = 0;
+    virtual bool GetPrimaryAndSecondaryListenerPositions(cVector3& primary, cVector3& secondary) = 0;
+    virtual bool GetCameraPosition(cVector3& position) = 0;
+    virtual bool GetCameraPositionAndDirection(cVector3& position, cVector3& direction) = 0;
+    virtual long LookAtRoomId() = 0;
+    virtual long LookAtLevel() = 0;
+};
+cITSAudioListener* GetAudioListener();  // guess
+
 class cIGZMessageTarget2 : public cIGZUnknown {
 public:
     virtual bool DoMessage(cIGZMessage2* message) = 0;
@@ -242,6 +262,7 @@ public:
     bool HandleUnknownB2b2(cIGZMessage2* message);  // guess
     bool HandleUnknown4c32(cIGZMessage2* message);  // guess
     bool HandleUnknownB8d8(cIGZMessage2* message);  // guess
+    void SetState(const cVector3& position, float roomScale);  // guess
 
     uint32 mUnknown24[3];                                           // guess
     bool mEnabled;                                                  // 0x30  guess
@@ -404,3 +425,16 @@ void cTSAudioAmbienceSystem::ResetLayerIterators() {
     std::list<void*>* partitions = static_cast<std::list<void*>*>(mSceneCache->GetPartitionList());
     mPartitionIt = mPartitionEnd = partitions->end();
 }
+
+bool cTSAudioAmbienceSystem::HandleUnknownB8d8(cIGZMessage2* message) {
+    // The game doesn't inspect the message either.
+    cVector3 position;
+    cVector3 lookPoint;
+    GetAudioListener()->GetListenerPosition(position);
+    GetAudioListener()->GetLookPoint(lookPoint);
+    // The game passes the look point for both arguments.
+    SetState(lookPoint, lookPoint.z);
+    return true;
+}
+
+// SetState is defined in another translation unit, so the compiler does not inline it here.
