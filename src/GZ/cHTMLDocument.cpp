@@ -122,6 +122,7 @@ public:
 bool IsSpaceAt(const cRZString& text, unsigned long position);                    // guess
 unsigned long NextPosition(const cRZString& text, unsigned long position);  // guess
 uint32 GetNextCharacterLength(const char* text, uint32 length, int inputType);  // guess
+bool IsSpaceCharacter(const char* text, int length);  // guess
 
 class cIHTMLDocument : public cIGZUnknown {
 public:
@@ -413,4 +414,8 @@ void cHTMLDocument::FinishLayout() {
 
 unsigned long NextPosition(const cRZString& text, unsigned long position) {
     return position + GetNextCharacterLength(text.data() + position, text.size() - position, -2);
+}
+
+bool IsSpaceAt(const cRZString& text, unsigned long position) {
+    return IsSpaceCharacter(text.data() + position, text.size() - position);
 }
