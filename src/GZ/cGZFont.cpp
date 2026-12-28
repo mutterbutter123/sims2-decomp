@@ -1,5 +1,6 @@
 #include <list>
 #include <vector>
+#include <cmath>
 
 #include "IGZUnknown.h"
 #include "cRZString.h"
@@ -51,7 +52,7 @@ struct T2K {
 };
 
 void T2K_NewTransformation(T2K* scaler, int doSetUpNow, long xRes, long yRes, T2K_TRANS_MATRIX* matrix, int enableSbits, int* errCode);
-uint16 GetSfntClassGlyphIndex(T2K* scaler, int ch, int* errCode);  // guess
+uint16 GetSfntClassGlyphIndex(T2K* scaler, uint16 ch, int* errCode);  // guess
 int GetT2KGlyphIndex(T2K* scaler, uint16 ch, int flags, int* errCode);  // guess
 
 long GetSystemCodePage();  // guess
@@ -102,6 +103,8 @@ void FreeFontResource00(void* resource);  // guess
 
 class cGZFontData {  // guess
 public:
+    cGZFontData();
+    ~cGZFontData();
     bool Open(const cIGZString& path);        // guess
     void Close();                             // guess
     void GetFaceName(cIGZString& name, int id);  // guess
@@ -112,8 +115,11 @@ public:
     T2K* mpScaler;  // guess
     cRZFile* mUnknown0C;  // guess
     void* mUnknown10;  // guess
-    char mUnknown14[0x10];
+    char mUnknown14[0xc];
+    uint16 mFlags;  // guess
     int mFormat;  // guess
+    char mUnknown28[8];  // guess
+
 };
 
 
@@ -154,6 +160,7 @@ public:
 
 extern uint8 gFontRenderLookup[32][32][32];  // guess
 uint8 gFontRenderTableReady;  // guess
+extern float gGammaTableScale;  // guess
 
 void operator delete(void* p, unsigned int size);
 
@@ -172,6 +179,8 @@ struct cGZCharCacheMap {  // guess
 
 class cGZCharCache {  // guess
 public:
+    cGZCharCache();
+    ~cGZCharCache();
     void Clear();  // guess
 
     uint8* mpData;  // guess
@@ -256,20 +265,17 @@ public:
     virtual void SetRenderer(cGZBufferFontRenderer* renderer) = 0;
     virtual bool Unknown56(uint32 a) = 0;  // guess
     virtual bool Unknown57(uint32 a) = 0;  // guess
-    virtual ~cIGZFont();
-    virtual long GetXOffset(const void* text, unsigned long length) = 0;
-    virtual uint32 FormatForEllipsisParagraph(cIGZString& text, const cIGZString& ellipsis, const cRZRect& rect) = 0;
-    virtual cGZCharCache* Unknown61() = 0;  // guess
-    virtual CachedBitmapData* GetCharData(uint32 ch) = 0;
 };
 
 class cGZFont : public cIGZFont {
 public:
     cGZFont();
+    virtual ~cGZFont();
     virtual uint32 FormatForEllipsis(cIGZString& text, const cIGZString& ellipsis, const cRZRect& rect,
                                      bool paragraph);
     virtual bool Unknown56(uint32 a);  // guess
     virtual long GetXOffset(const void* text, unsigned long length);
+    virtual uint32 FormatForEllipsisParagraph(cIGZString& text, const cIGZString& ellipsis, const cRZRect& rect);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 Release();
     virtual bool Init();
@@ -331,9 +337,11 @@ public:
     long UnderlineThickness() const;  // guess
     long ThaiSign(uint16 ch);  // guess
     bool HasThai(const uint16* text, unsigned long length);  // guess
+    void ShapeThai(uint16* chars, unsigned long length, uint16*& outChars, unsigned long& outCount, bool flag);  // guess
     bool GetTextAsUnicode(const void* text, unsigned long length, uint16*& chars, unsigned long& count, int extra,
                           bool flag);
     uint32 ConvertCharToUnicode(const void* text, unsigned long length, unsigned long* used);
+    unsigned long ToUtf16(const void* text, unsigned long length, std::vector<uint16>& chars);  // guess
     bool HasNewline(const void* text, unsigned long length);
     static long MapAntialiasingMode(long mode);  // guess
 
@@ -351,7 +359,7 @@ public:
     uint32 mUnknown68;
     float mGamma;  // guess
     float mSharpness;  // guess
-    uint32 mUnknown74[3];
+    std::vector<char> mGammaTable;  // guess
     float mScaleX;  // guess
     float mScaleY;  // guess
     float mAdvanceScale;  // guess
@@ -362,20 +370,32 @@ public:
     long mAscent;  // guess
     long mDescent;  // guess
     cGZBufferFontRenderer* mpRenderer;  // guess
-    char mUnknownA8[0x48];
+    std::vector<uint16> mLayout[6];  // guess
     std::vector<unsigned long> mCharOffsets;  // guess
-    uint16 mDefaultChar;  // guess
+    uint32 mDefaultChar;  // guess
     long mDefaultGlyph;   // guess
     cGZFontData* mpFontData;  // guess
-    char mUnknown108[0xc];
+    std::vector<long long> mGlyphRun;  // guess
     uint32 mUnknown114;
     std::list<uint8*> mBuffers;  // guess
     cGZCharCache mCache;           // guess
     cGZCharCache mMetricsCache;    // guess
 };
 
-// Not matching yet (stands in for the constructor, so the vtable is emitted here)
-cGZFont::cGZFont() {}  // guess
+cGZFont::cGZFont()
+    : mbInitialized(false), mRefCount(0), mFontType(0), mSize(0x10), mLineHeight(0x10), mStyle(0), mPaletteFirst(0),
+      mPaletteSecond(0), mAntialiasing(1), mUnknown68(2), mGamma(1.0f), mSharpness(0.0f), mScaleX(1.0f), mScaleY(1.0f),
+      mAdvanceScale(1.0f), mSpacingX(0), mSpacingY(0), mCodePage(0), mUnknown98(0), mAscent(0), mDescent(0),
+      mpRenderer(0), mDefaultChar(0x20), mDefaultGlyph(0), mpFontData(0), mUnknown114(0) {
+    mpFontData = new cGZFontData;
+}
+
+cGZFont::~cGZFont() {
+    Shutdown();
+    if (mpFontData)
+        delete mpFontData;
+    mpFontData = 0;
+}
 
 static bool IsSpaceCharacter(uint32 ch) {  // guess
     return ch == 0x20 || (ch >= 0x2002 && ch <= 0x200b);
@@ -472,7 +492,7 @@ bool cGZFont::Unknown65(FontBuffer* buffer, unsigned long width, unsigned long h
             unsigned char* dest = newData;
             for (unsigned long row = 0; row < buffer->mHeight; row++)
             {
-                memmove(dest, buffer->mData + row * buffer->mStride, buffer->mWidth);
+                memcpy(dest, buffer->mData + row * buffer->mStride, buffer->mWidth);
                 dest += width;
             }
         }
@@ -577,9 +597,8 @@ bool cRZFile::ReadAll(std::vector<unsigned char>& buffer, unsigned long maxSize)
         buffer.resize(maxSize);
         SeekToPosition(mUnknown9C);
         return ReadXored(buffer.data(), 0, maxSize);
-    } else {
-        return 0L;
     }
+    return false;
 }
 
 long ReadCallback(cRZFile* file, void* buffer, unsigned long offset, unsigned long length) {  // guess
@@ -640,8 +659,9 @@ long cGZFontData::GetStyle() {
     if (info) {
         T2KStyleBits* bits = info->mBits;
         if (bits) {
-            style = (bits->mFlags & 1) ? 1 : 0;
-            if (bits->mFlags & 2) style |= 2;
+            style = (bits->mFlags & 1) != 0;
+            if (bits->mFlags & 2)
+                style |= 2;
         }
     }
     cRZString faceName;
@@ -744,6 +764,30 @@ bool cGZFont::SetSize(unsigned long size) {
         return true;
     }
     return false;
+}
+
+void cGZFont::BuildAntialiasingLookupArray() {
+    if (mGamma == 1.0f && mSharpness == 0.0f) {
+        mGammaTable.clear();
+        mMetricsCache.Clear();
+        return;
+    }
+    mGammaTable.resize(0x100, 0);
+    mMetricsCache.Clear();
+    float base = pow(1.0 + mSharpness, 1.0 / log10(2.0));
+    for (int i = 0; i <= 0xff; i++) {
+        float value = (float)i / gGammaTableScale;
+        if (mGamma != 1.0f)
+            value = (float)pow((double)value, (double)mGamma);
+        if (mSharpness != 0.0f) {
+            float clamped = 1.0f < value ? 1.0f : value;
+            if (i <= 0x7f)
+                value = 0.5f * (float)pow((double)(clamped + clamped), base);
+            else
+                value = 1.0f - 0.5f * (float)pow((double)((1.0f - clamped) + (1.0f - clamped)), base);
+        }
+        mGammaTable[i] = (char)(int)(value * gGammaTableScale);
+    }
 }
 
 void cGZFont::SetCurrentPalette(unsigned long first, unsigned long second) {
@@ -969,6 +1013,17 @@ uint32 cGZFont::ConvertCharToUnicode(const void* text, unsigned long length, uns
     return 0;
 }
 
+unsigned long cGZFont::ToUtf16(const void* text, unsigned long length, std::vector<uint16>& chars) {
+    if (mCodePage == 0x10) {
+        chars.resize(length);
+        memcpy(chars.data(), text, length * 2);
+        return length;
+    }
+    int count = chars.size();
+    ConvertStringEncoding((const char*)text, length, mCodePage, (char*)chars.data(), &count, 0x10);
+    return count;
+}
+
 long cGZFont::CharWidth(const void* text, unsigned long length) {
     if (mbInitialized) {
         CachedBitmapData* data = GetCharData(
@@ -1119,12 +1174,12 @@ unsigned long cGZFont::CalculateCharsToFitInWidth(const void* text, unsigned lon
     while (count < length && current < width) {
         lastWidth = current;
         lastCount = count;
-        unsigned long offset;
+        const char* p = (const char*)text;
         if (mCodePage == 0x10)
-            offset = count * 2;
+            p += count * 2;
         else
-            offset = count;
-        count += GetNextCharacterLength((const char*)text + offset, length - count, mCodePage);
+            p += count;
+        count += GetNextCharacterLength(p, length - count, mCodePage);
         current = GetStringWidth(text, count);
     }
     if (current > width) {
@@ -1144,10 +1199,11 @@ unsigned long cGZFont::CalculateNumberOfLines(const void* text, unsigned long le
     width = width ? width : 1;
     const char* end = p + (mCodePage != 0x10 ? length : length * 2);
     int wrapMode = wrap + 1;
+    unsigned long count;
+    unsigned long visible;
     overflow = false;
     while (p < end) {
-        unsigned long count = CalculateWordsToFitInWidth(p, length, width, 0, wrapMode);
-        unsigned long visible;
+        count = CalculateWordsToFitInWidth(p, length, width, 0, wrapMode);
         if (GetStringVisibleWidth(p, count, visible) > width)
             overflow = true;
         if (mCodePage == 0x10)
@@ -1189,14 +1245,14 @@ void cGZFont::CalculateTextArea(const void* text, unsigned long length, cRZRect&
         if (fit) {
             if (lines) {
                 long lineHeight = GetLineHeight();
-                rect.mBottom = rect.mTop + CalculateNumberOfLines(text, length, rect.mRight - rect.mLeft) * lineHeight;
+                rect.mBottom = CalculateNumberOfLines(text, length, rect.mRight - rect.mLeft) * lineHeight + rect.mTop;
             } else {
                 long width = CalculateWidthOfLines(text, length, rect.mBottom - rect.mTop);
-                rect.mRight = rect.mLeft + width;
+                rect.mRight = width + rect.mLeft;
             }
         } else {
             rect.mRight = GetStringWidth(text, length) + rect.mLeft;
-            rect.mBottom = rect.mTop + GetLineHeight();
+            rect.mBottom = GetLineHeight() + rect.mTop;
         }
     } else {
         rect.mRight = rect.mLeft;
@@ -1263,17 +1319,16 @@ void cGZFont::TextArea(const void* text, unsigned long length, cRZRect& rect) {
 
 // Not matching yet.
 unsigned long cGZFont::GetStringWidth(const void* text, unsigned long length) {
-    uint16* chars;
-    unsigned long count;
-    const uint16* p;
-    const uint16* end;
-    long codePage;
     long width = 0;
     if (length) {
+        uint16* chars;
+        unsigned long count;
         GetTextAsUnicode(text, length, chars, count, 4, false);
-        codePage = mCodePage;
+        long codePage = mCodePage;
         mCodePage = 0x10;
-        for (p = chars, end = p + count; p < end;) {
+        const uint16* p = chars;
+        const uint16* end = p + count;
+        while (p < end) {
             width += GetAdvanceWidth(p, 1);
             p += GetPreviousCharacterLength((const char*)p, end - p, mCodePage);
         }
