@@ -13,7 +13,72 @@ public:
     uint32 mColor;
 };
 
-class cIGZBuffer : public cIGZUnknown {};
+struct cRZRect {  // guess
+    // Not matching yet
+    cRZRect() {}
+    // Not matching yet
+    cRZRect(long l, long t, long r, long b) : left(l), top(t), right(r), bottom(b) {}
+    long left;
+    long top;
+    long right;
+    long bottom;
+};
+
+class cIGZBuffer : public cIGZUnknown {
+public:
+    virtual void Buffer3();
+    virtual void Buffer4();
+    virtual void Buffer5();
+    virtual void Buffer6();
+    virtual void Buffer7();
+    virtual void Buffer8();
+    virtual void Buffer9();
+    virtual void Buffer10();
+    virtual void Buffer11();
+    virtual void* GetBuffer12(cRZRect& rect, long a, long b);  // guess
+};
+
+class cIGZWinDrawContext : public cIGZUnknown {  // guess
+public:
+    virtual void Context3();
+    virtual void Context4();
+    virtual void Context5();
+    virtual void Context6();
+    virtual void Context7();
+    virtual void Context8();
+    virtual void Context9();
+    virtual void Context10();
+    virtual void Context11();
+    virtual void Context12();
+    virtual void Context13();
+    virtual void Context14();
+    virtual void Context15();
+    virtual void Context16();
+    virtual void Context17();
+    virtual void Context18();
+    virtual void Context19();
+    virtual void Context20();
+    virtual void SetColor(uint32 color);  // guess
+    virtual void Context22();
+    virtual void Context23();
+    virtual void Context24();
+    virtual void Context25();
+    virtual void Context26();
+    virtual void Context27();
+    virtual void Context28();
+    virtual void Context29();
+    virtual void Context30();
+    virtual void Context31();
+    virtual void Context32();
+    virtual void Context33();
+    virtual void Context34();
+    virtual void Context35();
+    virtual void FillRect(const cRZRect& rect);  // guess
+    virtual void Context37();
+    virtual void Context38();
+    virtual void Context39();
+    virtual void DrawImage(cIGZBuffer* image, void* data);  // guess
+};
 
 class cIGZFontSys : public cIGZUnknown {  // guess
 public:
@@ -228,7 +293,7 @@ public:
     virtual void Edit45();
     virtual void Edit46();
     virtual void GetText(cIGZString& text);  // guess
-    virtual void Edit48();
+    virtual const char* GetTextPtr();  // guess
     virtual void Edit49();
     virtual bool SetText(const cIGZString& text, bool notify);  // guess
 };
@@ -322,7 +387,7 @@ public:
     virtual void Win61();
     virtual void Win62();
     virtual void Win63();
-    virtual void Win64();
+    virtual void SetArea(long left, long top, long right, long bottom);  // guess
     virtual void Win65();
     virtual void Win66();
     virtual void Win67();
@@ -359,7 +424,7 @@ public:
     virtual void Win98();
     virtual void Win99();
     virtual void Win100();
-    virtual void Win101();
+    virtual bool Draw();  // guess
     virtual void Win102();
     virtual void Win103();
     virtual void Win104();
@@ -433,6 +498,7 @@ class cGZWin : public cIGZWin {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void SetFlag(uint32 flag, bool value);
+    virtual void SetArea(long left, long top, long right, long bottom);  // guess
     virtual ~cGZWin();
     bool IsVisible();
     void UnknownWindowCall();  // guess
@@ -440,10 +506,14 @@ public:
     cIGZWinMgr* mWinMgr;  // guess
     uint32 mUnknown08;
     uint32 mRefCount;
-    char mUnknown10[0x48];
+    char mUnknown10[0x24];
+    cRZRect mLocalArea;     // 0x34
+    char mUnknown44[0x14];
     uint32 mID;  // guess
     uint32 mUnknown5C;  // guess
-    char mUnknown60[0x98];
+    char mUnknown60[0x28];
+    cIGZWinDrawContext* mpDrawContext;  // 0x88
+    char mUnknown8C[0x6c];
 };
 
 class cIGZWinFileBrowser : public cIGZUnknown {
@@ -467,7 +537,7 @@ public:
     virtual void Unknown11();
     virtual void SetButtonBuffer(uint32 type, cIGZBuffer* buffer);
     virtual void SetIconBuffer(uint32 type, cIGZBuffer* buffer);
-    virtual void Unknown14();
+    virtual bool GetDirectory(cIGZString& path);  // guess
     virtual bool SetInitialDirectory(const cIGZString& directory);  // guess
     virtual void Unknown16();
     virtual bool SetDefaultDirectoryLocation(const cIGZString& directory);  // guess
@@ -526,13 +596,27 @@ struct cGZFileColumn {  // guess
 
 class cGZFileDrive {  // guess
 public:
+    cGZFileDrive();  // guess
     cRZString mName;
     uint32 mUnknown20;
     uint32 mUnknown24;
     uint32 mUnknown28;
 };
 
+cGZFileDrive::cGZFileDrive() : mUnknown20(0), mUnknown24(0), mUnknown28(0) {}
+
 struct sUnknownFileItem;  // guess
+
+namespace winfilebrowser {  // guess
+struct Selection {  // guess
+    uint32 mKind;
+    uint32 mNumber;
+    cRZString mPath;
+    cRZString mDirectory;
+    cRZString mName;
+    ~Selection();
+};
+}
 
 class cGZWinFileBrowser : public cIGZWinFileBrowser, public cGZWin {
 public:
@@ -547,12 +631,15 @@ public:
     virtual void EndDialog(uint32 result);
     virtual void SetFlag(long flag);
     virtual void SetFlag(uint32 flag, bool value);
+    virtual void SetArea(long left, long top, long right, long bottom);  // guess
+    virtual bool Draw();  // guess
     virtual void SetFlags(long flags);
     virtual void ClearFlag(long flag);
     virtual bool IsFlagSet(long flag);
     virtual bool Unknown10();
     virtual void SetButtonBuffer(uint32 type, cIGZBuffer* buffer);
     virtual void SetIconBuffer(uint32 type, cIGZBuffer* buffer);
+    virtual bool GetDirectory(cIGZString& path);  // guess
     virtual bool SetInitialDirectory(const cIGZString& directory);
     virtual bool SetDefaultDirectoryLocation(const cIGZString& directory);
     virtual bool GetSelection(Selection& selection);
@@ -669,7 +756,8 @@ public:
 
     cGZWin& Window() { return *this; }
 
-    uint32 FindGridRow(const cRZString* text) const;  // guess
+    int FindGridRow(cRZString* text);  // guess
+    void ApplyTypedFilter();  // guess
     cIGZBuffer* GetUnknown37C();  // guess
     uint32 GetUnknownValue();  // guess
     bool ClearUnknownItems();  // guess
@@ -731,16 +819,12 @@ public:
     bool mbLineGrid;            // guess
     bool mbColumnGrid;          // guess
     bool mbOutlineUse;          // guess
-    bool mUnknown377[1];        // 0x377
+    bool mUnknown377;           // 0x377
     uint32 mHighlightColor;     // 0x378  guess
     cIGZBuffer* mpUnknown37C;   // 0x37c // guess
     char mUnknown380[8];        // 0x380
     bool mbDirty;
-    long mSelectionType;
-    long mSelectionData;
-    cRZString mSelectionPath;
-    cRZString mSelectionDirectory;
-    cRZString mSelectionName;
+    winfilebrowser::Selection mSelection;
     bool mbFilterChanged;  // guess
     bool mbLiveFilter;     // guess
     cRZString mUnknown3F8; // guess
@@ -876,22 +960,22 @@ bool cGZWinFileBrowser::SetDefaultDirectoryLocation(const cIGZString& directory)
 }
 
 bool cGZWinFileBrowser::GetSelection(Selection& selection) {
-    selection.mType = mSelectionType;
-    selection.mData = mSelectionData;
-    selection.mpPath = &mSelectionPath;
-    selection.mpDirectory = &mSelectionDirectory;
-    selection.mpName = &mSelectionName;
+    selection.mType = mSelection.mKind;
+    selection.mData = mSelection.mNumber;
+    selection.mpPath = &mSelection.mPath;
+    selection.mpDirectory = &mSelection.mDirectory;
+    selection.mpName = &mSelection.mName;
     if (mpNameEdit) {
         cRZString text;
         mpNameEdit->GetText(text);
-        if (mSelectionType == 2) {
-            mSelectionName = text;
-            mSelectionPath = mSelectionDirectory;
-            mSelectionPath.append(mSelectionName);
+        if (mSelection.mKind == 2) {
+            mSelection.mName = text;
+            mSelection.mPath = mSelection.mDirectory;
+            mSelection.mPath.append(mSelection.mName);
         } else if (!text.empty()) {
-            mSelectionName = text;
-            mSelectionPath = mSelectionDirectory;
-            mSelectionPath.append(mSelectionName);
+            mSelection.mName = text;
+            mSelection.mPath = mSelection.mDirectory;
+            mSelection.mPath.append(mSelection.mName);
             selection.mType = 2;
         }
     }
@@ -908,12 +992,12 @@ bool cGZWinFileBrowser::SetSelection(const cIGZString& path) {
     directory.assign(drive);
     directory.append(folder);
     if (DirectoryExists(directory)) {
-        mSelectionDirectory = directory;
-        mSelectionName.assign(name);
-        mSelectionName.append(extension);
-        mSelectionPath = mSelectionDirectory;
-        mSelectionPath.append(mSelectionName);
-        mSelectionType = 2;
+        mSelection.mDirectory = directory;
+        mSelection.mName.assign(name);
+        mSelection.mName.append(extension);
+        mSelection.mPath = mSelection.mDirectory;
+        mSelection.mPath.append(mSelection.mName);
+        mSelection.mKind = 2;
         mDirectory = directory;
         mbDirty = true;
         Invalidate();
@@ -1254,11 +1338,11 @@ bool cGZWinFileBrowser::Browser99(uint32 width) {
 }
 
 bool cGZWinFileBrowser::Browser106() {
-    return mUnknown377[0] == 0;
+    return mUnknown377 == 0;
 }
 
 void cGZWinFileBrowser::Browser107(bool value) {
-    mUnknown377[0] = !value;
+    mUnknown377 = !value;
     if (value) {
         cGZWin& window = Window();
         window.SetFlag(0x20000, true);
@@ -1306,11 +1390,11 @@ bool cGZWinFileBrowser::Browser122(int index) {
 }
 
 bool cGZWinFileBrowser::Browser111(Selection& selection) {
-    selection.mType = mSelectionType;
-    selection.mData = mSelectionData;
-    selection.mpPath = &mSelectionPath;
-    selection.mpDirectory = &mSelectionDirectory;
-    selection.mpName = &mSelectionName;
+    selection.mType = mSelection.mKind;
+    selection.mData = mSelection.mNumber;
+    selection.mpPath = &mSelection.mPath;
+    selection.mpDirectory = &mSelection.mDirectory;
+    selection.mpName = &mSelection.mName;
     return true;
 }
 
@@ -1359,7 +1443,6 @@ cIGZBuffer* cGZWinFileBrowser::GetUnknown37C() {
     return mpUnknown37C;
 }
 
-// Not matching yet
 bool cGZWinFileBrowser::SetUnknown37C(cIGZBuffer* buffer) {
     if (buffer != mpUnknown37C) {
         if (buffer) {
@@ -1368,10 +1451,9 @@ bool cGZWinFileBrowser::SetUnknown37C(cIGZBuffer* buffer) {
         if (mpUnknown37C) {
             mpUnknown37C->Release();
         }
-        cGZWin* window = &Window();
         mpUnknown37C = buffer;
-        mUnknown377[0] = 1;
-        window->Invalidate();
+        mUnknown377 = 1;
+        Invalidate();
     }
     return true;
 }
@@ -1384,7 +1466,52 @@ void cGZWinFileBrowser::SetFlag(uint32 flag, bool value) {
     cGZWin::SetFlag(flag, value);
 }
 
+void cGZWinFileBrowser::SetArea(long left, long top, long right, long bottom) {
+    mbDirty = true;
+    Invalidate();
+    cGZWin::SetArea(left, top, right, bottom);
+}
+
+// Not matching yet
+bool cGZWinFileBrowser::Draw() {
+    if (mUnknown377) {
+        cRZRect area = mLocalArea;
+        if (mpUnknown37C) {
+            mpDrawContext->DrawImage(mpUnknown37C, mpUnknown37C->GetBuffer12(area, 0, 0));
+        } else {
+            mpDrawContext->SetColor(mHighlightColor);
+            mpDrawContext->FillRect(cRZRect(area.left, area.top, area.right, area.bottom));
+        }
+    }
+    if (mbDirty) {
+        Browser113();
+        UpdatePath();
+        mbDirty = false;
+    }
+    return true;
+}
+
+bool cGZWinFileBrowser::GetDirectory(cIGZString& path) {
+    path.FromChar(mDirectory.c_str(), mDirectory.size());
+    return true;
+}
+
+void cGZWinFileBrowser::ApplyTypedFilter() {
+    const char* text = mpNameEdit->GetTextPtr();
+    mUnknown3F8.assign(text);
+    if (!mUnknown3F8.EndsWith("*", 1, true)) {
+        mUnknown3F8.append("*", 1);
+    }
+    mbFilterChanged = false;
+    mbDirty = true;
+    Invalidate();
+}
+
 cGZWinFileBrowser::~cGZWinFileBrowser() {}
+
+namespace winfilebrowser {
+    Selection::~Selection() {}
+}
 
 bool cGZWinFileBrowser::RemoveFilters(uint32 start, uint32 count, uint32 set) {
     if (set == -1) {
@@ -1419,14 +1546,13 @@ bool cGZWinFileBrowser::RemoveFilters(uint32 start, uint32 count, uint32 set) {
 
 // Not matching yet: register allocation differs.
 bool cGZWinFileBrowser::SetFileListLayout(const uint32* columns, uint32 count) {
-    const uint32* p = columns;
     for (uint32 i = 0; i < 6; i++) {
         mColumns[i].mbShown = false;
         mColumns[i].mColumn = -1;
     }
     bool ok = true;
-    for (uint32 i = 0; i < count; i++, ++p) {
-        uint32 column = *p;
+    for (uint32 i = 0; i < count; i++) {
+        uint32 column = columns[i];
         switch (column) {
             case 0:
             case 1:
@@ -1441,7 +1567,7 @@ bool cGZWinFileBrowser::SetFileListLayout(const uint32* columns, uint32 count) {
     }
     mColumnCount = count;
     mbDirty = true;
-    if (count == 0 || !mColumns[1].mbShown) {
+    if (!(mColumns[1].mbShown && count != 0)) {
         mColumns[0].mColumn = 0;
         mColumns[0].mbShown = true;
         mColumns[1].mbShown = true;
@@ -1449,28 +1575,29 @@ bool cGZWinFileBrowser::SetFileListLayout(const uint32* columns, uint32 count) {
         mColumnCount = 2;
         ok = false;
     }
-    Window().Invalidate();
+    Invalidate();
     return ok;
 }
 
 // Not matching yet: register allocation differs.
-uint32 cGZWinFileBrowser::FindGridRow(const cRZString* text) const {
-    cIGZWinGrid* grid = mpGrid;
-    if (!grid || !mColumns[1].mbShown) {
+int cGZWinFileBrowser::FindGridRow(cRZString* text) {
+    cRZString* name = text;
+    int row = 0;
+    if (!mpGrid || !mColumns[1].mbShown) {
         return 0;
     }
     uint32 column = mColumns[1].mColumn;
-    cRZString cell;
     cIGZWinGrid::GridInfo info;
-    grid->Grid56(info);
+    cRZString cell;
+    mpGrid->Grid56(info);
     int maxRows = info.mUnknown[3] + 1;
     if (maxRows == 0 || maxRows == -1) {
         maxRows = 0x400;
     } else if (maxRows <= 0) {
         return 0;
     }
-    for (int row = 0; row < maxRows; row++) {
-        if (grid->GetCellText(column, row, cell) && cell == *text) {
+    for (; row < maxRows; row++) {
+        if (mpGrid->GetCellText(column, row, cell) && cell == *name) {
             return row;
         }
     }
@@ -1478,6 +1605,7 @@ uint32 cGZWinFileBrowser::FindGridRow(const cRZString* text) const {
 }
 
 struct sUnknownFileItem {  // guess
+    sUnknownFileItem();  // guess
     uint32 mType;
     uint32 mUnknown04;
     uint32 mUnknown08;
@@ -1486,6 +1614,10 @@ struct sUnknownFileItem {  // guess
     cRZString mUnknown4C;
     ~sUnknownFileItem();
 };
+
+sUnknownFileItem::sUnknownFileItem() : mType(0), mUnknown04(0), mUnknown08(0) {}
+
+sUnknownFileItem::~sUnknownFileItem() {}
 
 bool cGZWinFileBrowser::ClearUnknownItems() {
     for (std::vector<sUnknownFileItem*>::iterator it = mUnknownFC.begin(); it != mUnknownFC.end(); ++it) {
@@ -1609,16 +1741,15 @@ uint32 cGZWinFileBrowser::GetHighlightNativeColor() {
 
 bool cGZWinFileBrowser::SetHighlightColor(uint32 color) {
     mHighlightColor = color;
-    mUnknown377[0] = 1;
+    mUnknown377 = 1;
     Window().Invalidate();
     return true;
 }
 
-// Not matching yet
 bool cGZWinFileBrowser::SetHighlightRZColor(cRZColor color) {
-    mHighlightColor = Window().ConvertNativeColor(color.mColor);
-    mUnknown377[0] = 1;
-    Window().Invalidate();
+    mHighlightColor = ConvertNativeColor(color.mColor);
+    mUnknown377 = 1;
+    Invalidate();
     return true;
 }
 
