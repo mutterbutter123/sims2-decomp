@@ -24666,6 +24666,7 @@
    "??_G?$pair@$$CBIVcTSUIGroupInfoRef@@@std@@QAEPAXI@Z": "a021455d",
    "??_GcNeighborRef@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcManageGroups@@UAEPAXI@Z": "a06e6ca4",
+   "?CancelGroupName@cTSWinProcManageGroups@@QAEXXZ": "a06e879a",
    "?DoWinProcMessage@cTSWinProcManageGroups@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06e7960",
    "?FillEligibleList@cTSWinProcManageGroups@@QAEXXZ": "a06e71f2",
    "?FillMembersList@cTSWinProcManageGroups@@QAEXXZ": "a06e73be",
