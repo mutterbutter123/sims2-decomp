@@ -6989,6 +6989,7 @@
  "?IsSet@cFlagSet@@QAE_NI@Z": "a0b1557f",
  "?IsSizeUnknown@sFileEntry@@QBE_NXZ": "a07c4ca0",
  "?IsSpaceAt@@YA_NABVcRZString@@K@Z": "a0987f1b",
+ "?IsSpaceCharacter@@YA_NPBDH@Z": "a0987f42",
  "?IsStairs@@YA_NPAVcITSObject@@@Z": "a0777f30",
  "?IsStreamed@cGZSndEa@@QAE_NXZ": "a0b143c7",
  "?IsSwitchableObject@@YA_NPAVcITSObject@@H@Z": "a07e87a0",
