@@ -5,6 +5,30 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 
+template <>
+class cRZAutoRefCount<cIGZUnknown> {  // guess
+public:
+    cRZAutoRefCount() : mPtr(0) {}
+    explicit cRZAutoRefCount(cIGZUnknown* other) : mPtr(other) {
+        if (mPtr) mPtr->AddRef();
+    }
+    cRZAutoRefCount(const cRZAutoRefCount& other) : mPtr(other.mPtr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    ~cRZAutoRefCount() {
+        if (mPtr) mPtr->Release();
+    }
+    cRZAutoRefCount& operator=(cIGZUnknown* other);
+    cRZAutoRefCount& operator=(const cRZAutoRefCount& other) {
+        if (&other != this) operator=(other.mPtr);
+        return *this;
+    }
+    cIGZUnknown* operator->() const { return mPtr; }
+    operator cIGZUnknown*() const { return mPtr; }
+    cIGZUnknown** AsPPObj() { return &mPtr; }
+    cIGZUnknown* mPtr;
+};
+
 struct cGZMessage {  // guess
     uint32 mType;   // guess
     uint32 mData1;  // guess
@@ -443,7 +467,6 @@ void cTSWinProcOptionsPanelGameTips::SelectCategory(long category) {
     }
 }
 
-// Not matching yet
 bool cTSWinProcOptionsPanelGameTips::OnButtonClicked(long id) {
     if (id != 0xaabbccdd) {
         id &= 0xffff1fff;
@@ -468,7 +491,6 @@ void cTSWinProcOptionsPanelGameTips::UpdateCategoryButtons() {
     }
 }
 
-// Not matching yet
 void cTSWinProcOptionsPanelGameTips::UpdateControls() {
     if (mGrid) {
         mGrid->SetTips(&mTipsByPack[mSelectedPack], true);
@@ -481,7 +503,6 @@ cITSWinProcOptionsPanelGameTips* cTSWinProcOptionsPanelGameTips::Create() {
     return new cTSWinProcOptionsPanelGameTips;
 }
 
-// Not matching yet
 void cTSWinProcOptionsPanelGameTips::UpdateGameTips() {
     if (!mTips) {
         mTips = GetGameTipStrings();
@@ -493,10 +514,8 @@ void cTSWinProcOptionsPanelGameTips::UpdateGameTips() {
         for (std::vector<cRZAutoRefCount<cIGZUnknown> >::iterator it = tips.begin(); it != tips.end(); ++it) {
             cITSGameTip* tip = static_cast<cITSGameTip*>(it->mPtr);
             uint32 category = tip->GetCategory();
-            cRZAutoRefCount<cIGZUnknown> item;
-            item.mPtr = it->mPtr;
-            item.mPtr->AddRef();
-            mTipsByPack[category].emplace_back(item);
+            cRZAutoRefCount<cIGZUnknown> item(tip);
+            mTipsByPack[category].push_back(item);
         }
     }
 }
