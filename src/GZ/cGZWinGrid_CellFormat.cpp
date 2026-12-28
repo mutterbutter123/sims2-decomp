@@ -1,6 +1,6 @@
-// cIGZWinGrid::CellFormat constructor. It lives in its own unit because the existing
-// src/GZ/cGZWinGrid.cpp is recorded with profile cpp_size_noeh and this function only
-// matches with cpp_size.
+// cIGZWinGrid::CellFormat constructor and operator delete. They live in their own
+// unit because the existing src/GZ/cGZWinGrid.cpp is recorded with profile
+// cpp_size_noeh and these functions only match with cpp_size.
 #include "IGZUnknown.h"
 
 class cIGZFont;
@@ -9,6 +9,8 @@ class cIGZWinGrid : public cIGZUnknown {
 public:
     struct CellFormat {
         CellFormat();
+
+        static void operator delete(void* p);
 
         cIGZFont* mFont;                 // guess
         uint32 mTextColor;               // guess
@@ -25,6 +27,9 @@ public:
     };
 };
 
+// Head of the free list of recycled CellFormat blocks. // guess
+static void* s_pCellFormatFreeList;
+
 cIGZWinGrid::CellFormat::CellFormat() {
     // The game writes these four bytes as a single dword: 0xff, 0, 0, 0.
     mWrap = 0xff;
@@ -39,4 +44,11 @@ cIGZWinGrid::CellFormat::CellFormat() {
     mDisabledBackColor = 0x40000000;
     mSelectedTextColor = 0x40000000;
     mSelectedBackColor = 0x40000000;
+}
+
+void cIGZWinGrid::CellFormat::operator delete(void* p) {
+    if (p) {
+        *(void**)p = s_pCellFormatFreeList;
+        s_pCellFormatFreeList = p;
+    }
 }
