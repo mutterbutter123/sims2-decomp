@@ -1226,7 +1226,7 @@ bool cTSUIBridge::GetPersonRelationInfo(cITSPerson* person, cIGZUnknownList* lis
     return false;
 }
 
-// Not matching yet.
+// Not matching yet
 cTSRelationshipInfo::cTSRelationshipInfo() {
     for (int i = 0; i < 13; i++) mData[i] = 0;
     mData[9] = 0xffffffff;
