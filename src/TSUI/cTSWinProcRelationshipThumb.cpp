@@ -233,7 +233,7 @@ public:
     virtual void Person07();
     virtual void Person08();
     virtual void Person09();
-    virtual void Person10();
+    virtual short GetData2(int index, int flags);  // guess
     virtual void Person11();
     virtual void Person12();
     virtual void Person13();
@@ -432,6 +432,7 @@ public:
 };
 
 cITSDialogSource* GetDialogSource();
+cITSPerson* GetSelectedPerson();  // guess
 void ApplyThumbnailMask(cIGZUnknown* mask, cIGZBuffer* buffer);
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
@@ -517,7 +518,7 @@ public:
     cWinPtr<cITSUIBridgeRelationshipInfo> mInfo;       // guess
 };
 
-cTSWinProcRelationshipThumbnail::cTSWinProcRelationshipThumbnail() {}  // guess
+cTSWinProcRelationshipThumbnail::cTSWinProcRelationshipThumbnail() {}
 
 cTSWinProcRelationshipThumbnail::~cTSWinProcRelationshipThumbnail() {}
 
@@ -630,6 +631,12 @@ void cTSWinProcRelationshipThumbnail::SetSelected(bool selected) {
             mButton->Uncheck();
         }
     }
+}
+
+bool cTSWinProcRelationshipThumbnail::InvolvesPet() {
+    if (mInfo->Info04()) return true;
+    cITSPerson* person = GetSelectedPerson();
+    return person && person->GetData2(0xba, 1);
 }
 
 void cTSWinProcRelationshipThumbnail::UpdateUnknown1() {
