@@ -118,6 +118,39 @@ public:
     virtual void AddInteraction(cITSInteractionItem* item);  // guess
 };
 
+class cITSRelationshipData {  // guess
+public:
+    virtual void Relation00();
+    virtual void Relation04();
+    virtual void Relation08();
+    virtual void Relation0c();
+    virtual void Relation10();
+    virtual void Relation14();
+    virtual void Relation18();
+    virtual void Relation1c();
+    virtual void Relation20();
+    virtual void Relation24();
+    virtual void Relation28();
+    virtual void Relation2c();
+    virtual void Relation30();
+    virtual void Relation34();
+    virtual void Relation38();
+    virtual void Relation3c();
+    virtual void Relation40();
+    virtual void Relation44();
+    virtual void Relation48();
+    virtual void Relation4c();
+    virtual void Relation50();
+    virtual void Relation54();
+    virtual void Relation58();
+    virtual void Relation5c();
+    virtual void Relation60();
+    virtual void Relation64();
+    virtual void Relation68();
+    virtual void Relation6c();
+    virtual uint32 Relation70();  // guess
+};
+
 class cITSPersonMood {  // guess
 public:
     virtual void Mood00();
@@ -181,7 +214,7 @@ public:
     virtual void Moode8();
     virtual void Moodec();
     virtual void Moodf0();
-    virtual void* GetRelationshipData();  // guess
+    virtual cITSRelationshipData* GetRelationshipData();  // guess
 };
 
 class cITSTraitSet {  // guess
@@ -788,9 +821,11 @@ public:
 
 class cTerrainMessageRegistration {
 public:
-    cTerrainMessageRegistration() { mData[0] = 0; mData[1] = 0; }
+    cTerrainMessageRegistration();
+    ~cTerrainMessageRegistration();
     void Attach(cIGZMessageTarget2* target, int flags);
     void RemoveAll(cIGZMessageTarget2* target, int flags);
+    void NeedsNotification(uint32 id);  // guess
 
     uint32 mData[2];
 };
@@ -868,8 +903,26 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     void Init(cITSNeighbor* from, cITSNeighbor* to);  // guess
+    bool IsValue9Bit0Set();  // guess
+    bool IsBestFriend();  // guess
+    bool HasCrush();  // guess
+    bool IsEnemy();  // guess
+    bool IsEngaged();  // guess
+    bool IsFriend();  // guess
+    bool IsGoingSteady();  // guess
+    bool IsUnknown();  // guess
+    bool IsMarried();  // guess
+    bool UnidentifiedFlag10();  // guess
+    bool UnidentifiedFlag11();  // guess
+    bool UnidentifiedFlag9();  // guess
+    bool UnidentifiedFlag13();  // guess
+    bool UnidentifiedFlag12();  // guess
+    bool IsInLove();  // guess
 
-    uint32 mData[37];
+    uint32 mData[13];
+    cRZString mText1;  // guess
+    cRZString mText2;  // guess
+    cRZString mText3;  // guess
 };
 
 class cITSContactInfo : public cIGZUnknown {  // guess
@@ -949,17 +1002,54 @@ public:
     virtual bool CreateObjectInteractionsContainer(cITSPerson* person, cITSObject* object, uint32 iid, void** out);
     virtual bool AppendObjectInteractionsContainer(cITSPerson* person, cITSObject* object, cITSInteractionList* list);
     virtual bool ObjectHasInteractions(cITSPerson* person, cITSObject* object);
-    virtual ~cTSUIBridge();
+    virtual ~cTSUIBridge() throw();
     virtual bool GetZodiacSignString(cITSNeighbor* neighbor, cIGZString* string);
 
     void get_related_neighbors(cITSNeighbor* neighbor, std::vector<cITSNeighbor*>& neighbors);  // guess
+    bool IsSelectedPerson(cITSPerson* person);  // guess
+    static cTSUIBridge* Create();  // guess
 
     uint32 mRefCount;
     cTerrainMessageRegistration mRegistration;
     cRZAutoRefCount<cIGZMessageTarget> mMessageServer;  // guess
 };
 
-cTSUIBridge::cTSUIBridge() : mRefCount(0) {}
+cTSUIBridge::cTSUIBridge() : mRefCount(0) {
+    mRegistration.NeedsNotification(0x88);
+    mRegistration.NeedsNotification(0x86);
+    mRegistration.NeedsNotification(0x95);
+    mRegistration.NeedsNotification(0x93);
+    mRegistration.NeedsNotification(0x97);
+    mRegistration.NeedsNotification(0x2d2fa4e6);
+    mRegistration.NeedsNotification(0x0ea990bf);
+    mRegistration.NeedsNotification(0x0ea990d1);
+    mRegistration.NeedsNotification(0x2d2fa4e7);
+    mRegistration.NeedsNotification(0x2d2fa4e8);
+    mRegistration.NeedsNotification(0x2d2fa4e9);
+    mRegistration.NeedsNotification(0x2d2fa4ea);
+    mRegistration.NeedsNotification(0x2d2fa4eb);
+    mRegistration.NeedsNotification(0x0ea990d2);
+    mRegistration.NeedsNotification(0x726ef7d5);
+    mRegistration.NeedsNotification(0x9415ffb1);
+    mRegistration.NeedsNotification(0xe2);
+    mRegistration.NeedsNotification(0xe4);
+}
+
+bool cTSUIBridge::IsSelectedPerson(cITSPerson* person) {
+    cITSPerson* selected = GetSelectedPerson();
+    if (selected && selected->GetPersonData()->GetRelationshipData()
+        && person && person->GetPersonData()->GetRelationshipData()) {
+        return selected->GetPersonData()->GetRelationshipData()->Relation70()
+            == person->GetPersonData()->GetRelationshipData()->Relation70();
+    }
+    return false;
+}
+
+cTSUIBridge::~cTSUIBridge() throw() {}
+
+cTSUIBridge* cTSUIBridge::Create() {
+    return new cTSUIBridge;
+}
 
 bool cTSUIBridge::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -1044,12 +1134,11 @@ void cTSUIBridge::Notify(uint32 message, uint32 data1, uint32 data2, bool post) 
     case 0xeda61371: type = 0xcda61347; break;
     default: return;
     }
-    cIGZMessageTarget* server = mMessageServer;
     cBridgeMessage msg = {type, data1, data2, 0};
     if (post)
-        server->MessagePost(&msg, 0);
+        mMessageServer->MessagePost(&msg, 0);
     else
-        server->MessageSend(&msg);
+        mMessageServer->MessageSend(&msg);
 }
 
 // Not matching yet.
@@ -1136,6 +1225,43 @@ bool cTSUIBridge::GetPersonRelationInfo(cITSPerson* person, cIGZUnknownList* lis
     }
     return false;
 }
+
+// Not matching yet.
+cTSRelationshipInfo::cTSRelationshipInfo() {
+    for (int i = 0; i < 13; i++) mData[i] = 0;
+    mData[9] = 0xffffffff;
+    mData[10] = 0x01000000;
+}
+
+bool cTSRelationshipInfo::IsValue9Bit0Set() { return (mData[10] & 1) != 0; }
+
+bool cTSRelationshipInfo::IsBestFriend() { return ((mData[8] >> 5) & 1) != 0; }
+
+bool cTSRelationshipInfo::HasCrush() { return (mData[8] & 1) != 0; }
+
+bool cTSRelationshipInfo::IsEnemy() { return ((mData[8] >> 7) & 1) != 0; }
+
+bool cTSRelationshipInfo::IsEngaged() { return ((mData[8] >> 2) & 1) != 0; }
+
+bool cTSRelationshipInfo::IsFriend() { return ((mData[8] >> 4) & 1) != 0; }
+
+bool cTSRelationshipInfo::IsGoingSteady() { return ((mData[8] >> 6) & 1) != 0; }
+
+bool cTSRelationshipInfo::IsUnknown() { return !((mData[8] >> 15) & 1); }
+
+bool cTSRelationshipInfo::IsMarried() { return ((mData[8] >> 3) & 1) != 0; }
+
+bool cTSRelationshipInfo::UnidentifiedFlag10() { return ((mData[8] >> 10) & 1) != 0; }
+
+bool cTSRelationshipInfo::UnidentifiedFlag11() { return ((mData[8] >> 11) & 1) != 0; }
+
+bool cTSRelationshipInfo::UnidentifiedFlag9() { return ((mData[8] >> 9) & 1) != 0; }
+
+bool cTSRelationshipInfo::UnidentifiedFlag13() { return ((mData[8] >> 13) & 1) != 0; }
+
+bool cTSRelationshipInfo::UnidentifiedFlag12() { return ((mData[8] >> 12) & 1) != 0; }
+
+bool cTSRelationshipInfo::IsInLove() { return ((mData[8] >> 1) & 1) != 0; }
 
 // Not matching yet.
 bool cTSUIBridge::CreateRelationshipInfo(cITSNeighbor* from, cITSNeighbor* to, uint32 iid, void** out) {
