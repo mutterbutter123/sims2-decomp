@@ -194,7 +194,7 @@ public:
     virtual bool Update(uint32 v);
     virtual bool IsReady(); // guess
     virtual void SetDataDirectory(const cIGZString& path);
-    virtual void Unknown20(); virtual void Unknown21(); virtual void Unknown22();
+    virtual void Unknown20(); virtual bool Unknown21(); virtual void Unknown22(bool v); // guess
     virtual bool SetExtensionDefaultDataSourceClassId(cIGZString* ext, uint32 id);
     virtual bool GetExtensionDefaultDataSourceClassId(cIGZString* ext, uint32& id);
     virtual void Unknown25();
@@ -213,7 +213,7 @@ public:
     virtual uint32 NumRenderers();
     virtual bool FindPlayingGZSnd(uint32 id, uint32 riid, void** out);
     virtual bool IsSndPlaying(uint32 id);
-    virtual void Unknown41();
+    virtual cRZCriticalSection* Unknown41(); // guess
     virtual unsigned int GetElapsedTime(); // guess
     virtual void Unknown43();
     virtual bool GetSndInstanceCache(cIGZUnknown** out);
@@ -236,6 +236,7 @@ public:
     virtual void Unknown06(); // guess
     virtual bool StartSnd(); // guess
     virtual bool StopSnd(); // guess
+    virtual bool OnTick(uint32 v); // guess
 };
 class cIGZMessageTarget2 : public cIGZUnknown {
 public:
@@ -316,6 +317,8 @@ public:
     virtual bool UnregisterEventHandler(cIGZSndEventHandler* h);
     virtual bool Update(uint32 v);
     virtual void SetDataDirectory(const cIGZString& path);
+    virtual bool Unknown21(); // guess
+    virtual void Unknown22(bool v); // guess
     virtual bool SetExtensionDefaultDataSourceClassId(cIGZString* ext, uint32 id);
     virtual bool GetExtensionDefaultDataSourceClassId(cIGZString* ext, uint32& id);
     virtual bool GetExtensionDefaultDataSourceClassIdMappingClassId(uint32 index, uint32& id);
@@ -329,8 +332,10 @@ public:
     virtual bool RegisterRenderer(cIGZSndRenderer* r);
     virtual bool UnregisterRenderer(cIGZSndRenderer* r);
     virtual bool IsRegisteredRenderer(cIGZSndRenderer* r);
+    virtual uint32 NumRenderers();
     virtual bool FindPlayingGZSnd(uint32 id, uint32 riid, void** out);
     virtual bool IsSndPlaying(uint32 id);
+    virtual cRZCriticalSection* Unknown41(); // guess
     virtual unsigned int GetElapsedTime(); // guess
     virtual bool GetSndInstanceCache(cIGZUnknown** out);
     virtual bool GetCache108(cIGZUnknown** out); // guess
@@ -347,6 +352,7 @@ public:
     virtual void CommitListener();
     virtual bool StartSnd(); // guess
     virtual bool StopSnd(); // guess
+    virtual bool OnTick(uint32 v); // guess
     virtual cIGZSnd3DListenerEx* GetListenerEx(); // guess
     virtual void GetVec3(float* a, float* b, float* c); // guess
     virtual bool SetVec3(float a, float b, float c); // guess
@@ -356,6 +362,8 @@ public:
     virtual bool SetExVec3(float a, float b, float c); // guess
     virtual void GetExAll(float* a, float* b, float* c, float* d, float* e, float* f,
                           float* g, float* h, float* i, float* j, float* k, float* l); // guess
+    virtual bool SetExAll(float a, float b, float c, float d, float e, float f,
+                          float g, float h, float i, float j, float k, float l); // guess
     virtual void GetExF12(float* out); // guess
     virtual bool SetExF12(float v); // guess
     virtual void GetExF13(float* out); // guess
@@ -681,6 +689,26 @@ void cGZSndSys::SetDataDirectory(const cIGZString& path) {
     mPathSet = true;
 }
 
+bool cGZSndSys::Unknown21() { // guess
+    return mFlag44;
+}
+
+void cGZSndSys::Unknown22(bool v) { // guess
+    mFlag44 = v;
+}
+
+uint32 cGZSndSys::NumRenderers() {
+    return mRenderers.size();
+}
+
+cRZCriticalSection* cGZSndSys::Unknown41() { // guess
+    return &mEventLock;
+}
+
+bool cGZSndSys::OnTick(uint32 v) { // guess
+    return false;
+}
+
 bool cGZSndSys::SetExtensionDefaultDataSourceClassId(cIGZString* ext, uint32 id) {
     cRZString key;
     key.Copy(*ext);
@@ -925,7 +953,8 @@ uint32 cGZSndSys::AddRef() {
     return ++mRefCount;
 }
 
-bool cGZSndSys::DoMessage(cSndMessage* msg) { // Not matching yet
+// Not matching yet
+bool cGZSndSys::DoMessage(cSndMessage* msg) {
     if (msg->GetType() == 0xdb53383b) {
         bool result = false;
         cRZAutoRefCount<cIGZSndEventStd> e;
@@ -981,20 +1010,22 @@ void cGZSndSys::GetVec6(float* a, float* b, float* c, float* d, float* e, float*
     *f = mF8;
 }
 
-bool cGZSndSys::SetVec6(float a, float b, float c, float d, float e, float f) { // Not matching yet
+bool cGZSndSys::SetVec6(float a, float b, float c, float d, float e, float f) {
     mF3 = a;
     mF4 = b;
     mF5 = c;
     mF6 = d;
     mF7 = e;
     mF8 = f;
-    cSndGuard guard(mRendererLock);
+    cRZCriticalSection& lock = mRendererLock;
+    lock.Lock();
     ++mRendererBusy;
     for (RendererList::iterator it = mRenderers.begin(); it != mRenderers.end(); ++it) {
         cSndRef<cIGZSnd3DListener> l;
         if (it->mPtr->QueryInterface(0x406077d2, (void**)&l.mPtr)) l->SetVec6(a, b, c, d, e, f);
     }
     --mRendererBusy;
+    lock.Unlock();
     return true;
 }
 
@@ -1032,6 +1063,40 @@ void cGZSndSys::GetExAll(float* a, float* b, float* c, float* d, float* e, float
     *d = mF9;
     *e = mF10;
     *f = mF11;
+}
+
+// The game ignores the parameters and re-applies the stored values.
+bool cGZSndSys::SetExAll(float a, float b, float c, float d, float e, float f,
+                         float g, float h, float i, float j, float k, float l) {
+    float f0 = mF0;
+    float f1 = mF1;
+    float f2 = mF2;
+    float f3 = mF3;
+    float f4 = mF4;
+    float f5 = mF5;
+    float f6 = mF6;
+    float f7 = mF7;
+    float f8 = mF8;
+    float f9 = mF9;
+    float f10 = mF10;
+    float f11 = mF11;
+    mRendererLock.Lock();
+    ++mRendererBusy;
+    for (RendererList::iterator it = mRenderers.begin(); it != mRenderers.end(); ++it) {
+        cIGZSndRenderer* r = it->mPtr;
+        cSndRef<cIGZSnd3DListener> listener;
+        if (r->QueryInterface(0x406077d2, (void**)&listener.mPtr)) {
+            cSndRef<cIGZSnd3DListenerEx> ex;
+            if (r->QueryInterface(0x5b30e7b3, (void**)&ex.mPtr)) {
+                ex->SetExVec3(f9, f10, f11);
+            }
+            listener->SetVec6(f3, f4, f5, f6, f7, f8);
+            listener->SetVec3(f0, f1, f2);
+        }
+    }
+    --mRendererBusy;
+    mRendererLock.Unlock();
+    return true;
 }
 
 void cGZSndSys::GetExF12(float* out) {
@@ -1119,7 +1184,8 @@ bool cGZSndSys::GetExtensionDefaultDataSourceClassIdMappingExtension(uint32 inde
     return false;
 }
 
-void cGZSndSys::Unknown48() { // Not matching yet
+// Not matching yet
+void cGZSndSys::Unknown48() {
     mEventLock.Lock();
     mTargetLock.Lock();
     ++mTargetBusy;
@@ -1147,7 +1213,7 @@ void cGZSndSys::Unknown48() { // Not matching yet
         --mTargetBusy;
     }
     mTargetLock.Unlock();
-    return mEventLock.Unlock();
+    mEventLock.Unlock();
 }
 
 uint32 gSndLastTime; // guess
@@ -1160,6 +1226,9 @@ void SndTimerCallback(cGZSndSys* sys) {
     gSndLastTime = now;
 }
 
-cGZSndSys::~cGZSndSys() { // Not matching yet
+// Not matching yet
+cGZSndSys::~cGZSndSys() {
     DisableUpdates();
 }
+
+
