@@ -286,6 +286,7 @@ cCustomerData* cTSBusinessInfo::FindRecord(short id) {
     return 0;
 }
 
+// Not matching yet
 void cTSBusinessInfo::AddCustomerData(short id) {
     mCustomers[id];
     mbDirty = true;
@@ -319,6 +320,7 @@ cEmployeeData* cTSBusinessInfo::FindPair(short id) {
     return 0;
 }
 
+// Not matching yet
 void cTSBusinessInfo::AddEmployeeData(short id) {
     mEmployees[id];
     mbDirty = true;
