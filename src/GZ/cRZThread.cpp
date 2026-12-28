@@ -207,6 +207,11 @@ void cRZThread::Sleep(uint32 microseconds) {
     SleepEx((microseconds + 999) / 1000, TRUE);
 }
 
+void SleepMicroseconds(long microseconds) {
+    // The game divides as unsigned here.
+    SleepEx(static_cast<unsigned long>(microseconds + 999) / 1000, TRUE);
+}
+
 void cRZThread::Wake() {
     if (mpData->mHandle)
         QueueUserAPC(ThreadWakeProc, mpData->mHandle, 0);
