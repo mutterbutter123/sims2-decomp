@@ -67,6 +67,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/GraphicServices.cpp": {
+  "category": "game",
+  "functions": {
+   "?GraphicsDevice@@YAPAVcGraphicsDevice@@XZ": "a018b470"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/ParseSndDataSourceDef.cpp": {
   "category": "game",
   "functions": {
