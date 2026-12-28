@@ -9239,7 +9239,8 @@
  "src/TS/GetCurrentGroupID.cpp": {
   "category": "game",
   "functions": {
-   "?GetCurrentGroupID@@YAIXZ": "a054a3a0"
+   "?GetCurrentGroupID@@YAIXZ": "a054a3a0",
+   "?GetOutfitGroup@@YAIXZ": "a054a380"
   },
   "locals": {},
   "profile": "cpp"
