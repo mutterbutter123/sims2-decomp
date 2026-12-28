@@ -45,6 +45,9 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 GetID();
 
+    void SetGameTip(cITSGameTip* tip, bool refresh);
+    void Update();  // guess
+
     cRZAutoRefCount<cITSGameTip> mGameTip;  // guess
 };
 
@@ -62,4 +65,9 @@ bool cTSWinProcGameTipThumbnail::QueryInterface(uint32 id, void** out) {
 
 uint32 cTSWinProcGameTipThumbnail::GetID() {
     return mGameTip ? mGameTip->GetID() : 0;
+}
+
+void cTSWinProcGameTipThumbnail::SetGameTip(cITSGameTip* tip, bool refresh) {
+    mGameTip = tip;
+    if (refresh) Update();
 }
