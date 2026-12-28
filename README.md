@@ -21,10 +21,10 @@ For documentation fixes, skip the claim and game setup.
 <!-- progress -->
 | | Matched | Total | Progress |
 |---|---:|---:|---:|
-| Code (bytes) | 1,278,363 | 12,186,414 | **10.49%** |
-| Functions | 15,356 | 63,993 | 24.00% |
+| Code (bytes) | 1,278,534 | 12,186,414 | **10.49%** |
+| Functions | 15,358 | 63,993 | 24.00% |
 
-Functions matched from contributor source: 14,930. Public library source: 426 functions.
+Functions matched from contributor source: 14,932. Public library source: 426 functions.
 <!-- /progress -->
 
 The [progress page](https://mutterbutter123.github.io/sims2-decomp/) updates after a successful build on `main`. If these totals change, a checked pull request synchronizes the table and progress history. That update can take a few minutes or wait until the maintainer's reviewer is online.
