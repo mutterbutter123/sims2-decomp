@@ -10870,6 +10870,7 @@
    "?GetPrimitive@cTSAudioAmbienceSystem@@UAE_NIIPAPAX@Z": "a022477f",
    "?GetPrimitiveId@cTSAudioAmbienceSystem@@UAEIABVcRZString@@@Z": "a02248ac",
    "?GetRoomSize@cTSAudioAmbienceSystem@@UAEMI@Z": "a02249a2",
+   "?HandleUnknownB4@cTSAudioAmbienceSystem@@QAE_NPAVcIGZMessage2@@@Z": "a0224af6",
    "?Init@cTSAudioAmbienceSystem@@UAE_NXZ": "a0224bd4",
    "?OnTick@cTSAudioAmbienceSystem@@UAE_NI@Z": "a0225212",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
@@ -11540,6 +11541,7 @@
    "??$?0_K@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@_KPAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@_KPAX@std@@@1@$$QA_K@Z": "a0234079",
    "??$_Emplace@_K@?$list@_KV?$allocator@_K@std@@@std@@QAEPAU?$_List_node@_KPAX@1@QAU21@$$QA_K@Z": "a02340c1",
    "??$_Free_non_head@V?$allocator@U?$_List_node@_KPAX@std@@@std@@@?$_List_node@_KPAX@std@@SAXAAV?$allocator@U?$_List_node@_KPAX@std@@@1@PAU01@@Z": "a0218351",
+   "??1cTSAudioSoundPlaylist@@UAE@XZ": "a02341a8",
    "??_GcTSAudioSoundPlaylist@@UAEPAXI@Z": "a02341c8",
    "?Add@cTSAudioSoundPlaylist@@UAE_NII@Z": "a02341e7",
    "?ClearFlags@cTSAudioSoundPlaylist@@UAEXI@Z": "a023420e",
@@ -11550,6 +11552,7 @@
    "?Reset@cTSAudioSoundPlaylist@@UAEXXZ": "a0234418",
    "?SetFlags@cTSAudioSoundPlaylist@@UAEXI@Z": "a0234430",
    "?Shutdown@cTSAudioSoundPlaylist@@UAE_NXZ": "a023443a",
+   "?_Tidy@?$list@_KV?$allocator@_K@std@@@std@@AAEXXZ": "a022207d",
    "?clear@?$list@_KV?$allocator@_K@std@@@std@@QAEXXZ": "a0225a90",
    "?erase@?$list@_KV?$allocator@_K@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@_K@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@_K@std@@@std@@@2@@Z": "a0234441"
   },
@@ -15418,6 +15421,14 @@
   "locals": {
    "__ehhandler$?SetUnknownParam@cTSParticlesEffect@@UAE_NHPAVcIGZUnknown@@@Z": "a0d1ff9d"
   },
+  "profile": "cpp"
+ },
+ "src/TS/cTSParticlesEffect_Update.cpp": {
+  "category": "game",
+  "functions": {
+   "?UpdateDescriptionForExistingParticles@cTSParticlesEffect@@QAEXXZ": "a0bc1160"
+  },
+  "locals": {},
   "profile": "cpp"
  },
  "src/TS/cTSParticlesRenderable.cpp": {
@@ -23249,6 +23260,7 @@
    "?OnButton@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fbd9",
    "?OnCancel@cTSWinProcFindRoommateDialog@@QAE_NXZ": "a071f407",
    "?QueryInterface@cTSWinProcFindRoommateDialog@@UAE_NIPAPAX@Z": "a071f49a",
+   "?UpdateList@cTSWinProcFindRoommateDialog@@QAEXXZ": "a071f724",
    "?onAttach@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fb15",
    "?onCommand@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fc19",
    "?onDetach@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fc85"
@@ -23264,6 +23276,7 @@
    "?GetUIScriptID@cTSWinProcFoodJudgingTableDialog@@UAEIXZ": "a0700d41",
    "?OnOk@cTSWinProcFoodJudgingTableDialog@@UAE_NXZ": "a0700d47",
    "?QueryInterface@cTSWinProcFoodJudgingTableDialog@@UAE_NIPAPAX@Z": "a07151bd",
+   "?UpdateSelection@cTSWinProcFoodJudgingTableDialog@@QAEXXZ": "a0700e67",
    "?onAttach@cTSWinProcFoodJudgingTableDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0700e89",
    "?onDetach@cTSWinProcFoodJudgingTableDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f529b"
   },
@@ -23318,7 +23331,8 @@
    "??1cTSWinProcGameTipThumbnail@@UAE@XZ": "a077bfdd",
    "??_GcTSWinProcGameTipThumbnail@@UAEPAXI@Z": "a077c03a",
    "?GetID@cTSWinProcGameTipThumbnail@@UAEIXZ": "a077c11e",
-   "?QueryInterface@cTSWinProcGameTipThumbnail@@UAE_NIPAPAX@Z": "a077c1d8"
+   "?QueryInterface@cTSWinProcGameTipThumbnail@@UAE_NIPAPAX@Z": "a077c1d8",
+   "?SetGameTip@cTSWinProcGameTipThumbnail@@QAEXPAVcITSGameTip@@_N@Z": "a077c305"
   },
   "locals": {
    "__ehhandler$??1cTSWinProcGameTipThumbnail@@UAE@XZ": "a0d18e90"
@@ -24348,6 +24362,7 @@
    "??_GcTSWinProcLearnedBehaviorThumbnail@@UAEPAXI@Z": "a07d5027",
    "?GetTooltipID@cTSWinProcLearnedBehaviorThumbnail@@UAEIXZ": "a07d5046",
    "?QueryInterface@cTSWinProcLearnedBehaviorThumbnail@@UAE_NIPAPAX@Z": "a07d5055",
+   "?SetBehavior@cTSWinProcLearnedBehaviorThumbnail@@QAEXPAVcITSLearnedBehavior@@_N@Z": "a07d52d1",
    "?onAttach@cTSWinProcLearnedBehaviorThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d5318",
    "?onDetach@cTSWinProcLearnedBehaviorThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d5468"
   },
@@ -26921,6 +26936,7 @@
   "functions": {
    "??_GcTSWinProcSubNeighborhoodPreview@@UAEPAXI@Z": "a07db89b",
    "?DoWinProcMessage@cTSWinProcSubNeighborhoodPreview@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07db8ba",
+   "?SaveDescription@cTSWinProcSubNeighborhoodPreview@@QAEXXZ": "a07dbf9d",
    "?onBtnClickedID@cTSWinProcSubNeighborhoodPreview@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07dc2df",
    "?onCommand@cTSWinProcSubNeighborhoodPreview@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07dc31d",
    "?onDetach@cTSWinProcSubNeighborhoodPreview@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07dc50d"
