@@ -19769,6 +19769,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolModularStairs_RemoveStairs.cpp": {
+  "category": "game",
+  "functions": {
+   "?RemoveStairs@@YA_NHPAVcStairsPreview@@PAUcPlacementErrorList@@@Z": "a0797639"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolMoveLot.cpp": {
   "category": "game",
   "functions": {
