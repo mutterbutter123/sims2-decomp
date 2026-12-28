@@ -25530,6 +25530,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcOptionsPanelPerformance_apply.cpp": {
+  "category": "game",
+  "functions": {
+   "?ApplyChanges@cTSWinProcOptionsPanelPerformance@@QAEXXZ": "a064c42a"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcOptionsPanelSound.cpp": {
   "category": "game",
   "functions": {
