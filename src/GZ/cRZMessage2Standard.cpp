@@ -1,4 +1,4 @@
-﻿#include "cRZAutoRefCount.h"
+#include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
 void* FastAllocate(size_t size);  // guess
