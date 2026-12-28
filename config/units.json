@@ -6272,8 +6272,6 @@
    "??_GcGZWinTreeView@@UAEPAXI@Z": "a093b393",
    "?AddDefaultImage@cGZWinTreeView@@UAE_NIPAVcIGZBuffer@@PBUcRZRect@@@Z": "a093b3d7",
    "?AddImage@cGZWinTreeView@@UAEJPAVcIGZBuffer@@ABUcRZRect@@@Z": "a093b4c9",
-   "?AddNode@cGZWinTreeView@@QAEJJJABVcIGZString@@PAX@Z": "a093df9f",
-   "?AddNodeWithImages@cGZWinTreeView@@QAEJJJABVcIGZString@@JJJJ@Z": "a093deff",
    "?ClearImageList@cGZWinTreeView@@UAEXXZ": "a093b7fc",
    "?ClearSelection@cGZWinTreeView@@UAE_NXZ": "a093b846",
    "?DeselectSubtree@cGZWinTreeView@@QAEXPAUGZWinTreeView_TreeNode@@_N1@Z": "a093f434",

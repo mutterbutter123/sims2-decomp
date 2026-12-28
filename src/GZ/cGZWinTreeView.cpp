@@ -555,9 +555,6 @@ public:
     void EnsureHScrollbar();  // guess
     void EnsureVScrollbar();  // guess
     void InitDefaultImages();  // guess
-    long AddNodeWithImages(long parent, long after, const cIGZString& text, long icon0, long icon1,
-                           long icon2, long icon3);  // guess
-    long AddNode(long parent, long after, const cIGZString& text, void* userData);  // guess
     long AddNodeStruct(TV_NodeInsertInfo* info);  // guess
     void LayoutScrollbars();  // guess
     void UpdateScrollbarVisibility();  // guess
@@ -769,49 +766,6 @@ void cGZWinTreeView::ClearImageList() {
         }
         mImages.resize(4);
     }
-}
-
-long cGZWinTreeView::AddNodeWithImages(long parent, long after, const cIGZString& text, long icon0,
-                                       long icon1, long icon2, long icon3) {
-    if (!mbInitialized) InternalInit();
-    TV_NodeInsertInfo info;
-    info.mParent = parent;
-    info.mInsertAfter = after;
-    info.mText.mpString->Copy(text);
-    info.mUserData = 0;
-    info.mbExpanded = false;
-    info.mbSelected = false;
-    info.mIcons[2] = icon2;
-    info.mIcons[3] = icon3;
-    info.mIcons[0] = icon0;
-    info.mIcons[1] = icon1;
-    info.mFont = mpDefaultFont;
-    info.mColors[0] = mDefaultColors[0];
-    info.mColors[1] = mDefaultColors[2];
-    info.mColors[2] = mDefaultColors[1];
-    info.mColors[3] = mDefaultColors[3];
-    return InsertNode(&info);
-}
-
-long cGZWinTreeView::AddNode(long parent, long after, const cIGZString& text, void* userData) {
-    if (!mbInitialized) InternalInit();
-    TV_NodeInsertInfo info;
-    info.mParent = parent;
-    info.mInsertAfter = after;
-    info.mText.mpString->Copy(text);
-    info.mUserData = userData;
-    info.mbExpanded = false;
-    info.mbSelected = false;
-    info.mIcons[2] = 2;
-    info.mIcons[3] = 3;
-    info.mIcons[0] = 0;
-    info.mIcons[1] = 1;
-    info.mFont = mpDefaultFont;
-    info.mColors[0] = mDefaultColors[0];
-    info.mColors[1] = mDefaultColors[2];
-    info.mColors[2] = mDefaultColors[1];
-    info.mColors[3] = mDefaultColors[3];
-    return InsertNode(&info);
 }
 
 // Not matching yet
