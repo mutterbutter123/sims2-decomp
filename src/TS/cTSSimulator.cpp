@@ -99,7 +99,14 @@ public:
 };
 
 class cITSSimLoopProbe;
-struct cGZPersistResourceKey;
+struct cGZPersistResourceKey {
+// Not matching yet
+    cGZPersistResourceKey() {}  // guess
+    uint32 mType;  // guess
+    uint32 mGroup;  // guess
+    uint32 mInstance;  // guess
+    uint32 mInstanceHigh;  // guess
+};
 
 class cIGZPersistResource : public cIGZUnknown {
 public:
@@ -198,6 +205,29 @@ public:
     virtual int GetKind();  // guess
 };
 
+class cIGZPersistResourceManager : public cIGZUnknown {  // guess
+public:
+    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 iid, void** out);  // guess
+};
+
+class cITSLotInfo : public cIGZUnknown {  // guess
+public:
+    SLOTS10(L)
+    SLOTS10(M)
+    virtual void N0(); virtual void N1(); virtual void N2(); virtual void N3(); virtual void N4();
+    virtual void N5(); virtual void N6(); virtual void N7(); virtual void N8();
+    virtual int GetSomething();  // guess
+};
+
+struct cTSSimulatorLocal {  // guess
+    unsigned char mUnknown00;
+    bool mUnknown01;
+    int mUnknown04;
+    int mUnknown08;
+    int mUnknown0C;
+    bool mUnknown10;
+};
+
 class cITSGlobals : public cIGZUnknown {  // guess
 public:
     virtual void U3(); virtual void U4();
@@ -205,8 +235,19 @@ public:
     virtual cITSLot* GetLot();  // guess
     virtual void U7(); virtual void U8();
     virtual cITSBusiness* GetBusiness();  // guess
+    virtual cITSLotInfo* GetLotInfo();  // guess
+    virtual void G1(); virtual void G2(); virtual void G3(); virtual void G4();
+    virtual void G5(); virtual void G6(); virtual void G7(); virtual void G8(); virtual void G9();
+    virtual void H0(); virtual void H1(); virtual void H2(); virtual void H3();
+    virtual void H4(); virtual void H5(); virtual void H6(); virtual void H7();
+    virtual void FillLocal(cTSSimulatorLocal* local);  // guess
+    virtual void H9();
+    virtual void I0(); virtual void I1(); virtual void I2(); virtual void I3();
+    virtual cIGZPersistResourceManager* GetResource(uint32 id);  // guess
 };
 cITSGlobals* GetTSGlobals();  // guess
+cGZPersistResourceKey MakeLotKey(cITSLotInfo* info);  // guess
+bool IsExpansionInstalled(uint32 id);  // guess
 
 class cITSTuning {  // guess
 public:
@@ -362,13 +403,13 @@ public:
     virtual void Unknown18() {}
     virtual void Method19() = 0;
     virtual void SetSpeed(unsigned int speed, bool notify) = 0;
-    virtual void Unknown21() {}
+    virtual int Unknown21() = 0;
     virtual cITSSimLoopProbe* GetProbe() = 0;
     virtual void SetProbe(cITSSimLoopProbe* probe) = 0;
     virtual void Pause(bool notify) = 0;
     virtual void Unknown25() {}
     virtual bool IsPaused() = 0;
-    virtual void Unknown27() {}
+    virtual int Unknown27() = 0;
     virtual void SetMode(short mode, short other) = 0;
     virtual int GetTicks() = 0;
     virtual void SetTicks(int ticks) = 0;
@@ -378,7 +419,7 @@ public:
     virtual void Unknown34() {}
     virtual int GetTotalObjectsValue() = 0;
     virtual void Unknown36() {}
-    virtual void Unknown37() {}
+    virtual void Unknown37(int value) = 0;
     virtual void Unknown38() {}
     virtual void SetArchValue(int value) = 0;
     virtual int GetNetNonCashAssetsValue(bool all) = 0;
@@ -392,7 +433,7 @@ public:
     virtual int GetSpeed() = 0;
     virtual void SetSpeedGlobal(int speed) = 0;
     virtual int ComputeTimeOfDay() = 0;
-    virtual void Unknown51() {}
+    virtual int Unknown51(int year, int month, int day) = 0;
     virtual void AdjustFunds(int amount) = 0;  // guess
     virtual void Unknown53() {}
     virtual void SetBusinessInfo(cITSBusinessInfo* info) = 0;
@@ -401,7 +442,7 @@ public:
 class cUnknown08 {  // guess
 public:
     virtual void Unknown00() {}
-    ~cUnknown08() {
+    virtual ~cUnknown08() {
         if (mFlags & 1) ImportedFree(this);
     }
     unsigned char mFlags;
@@ -417,11 +458,10 @@ public:
     char mUnknown1B[0x2d];
 };
 
-class cTSResult {  // guess
+class cTSResult : public cIGZUnknown {  // guess
 public:
     SLOTS10(A)
     virtual void B0(); virtual void B1(); virtual void B2(); virtual void B3(); virtual void B4();
-    virtual void B5(); virtual void B6(); virtual void B7();
     virtual cITSExpenseHistory** GetHistory();  // guess
 };
 
@@ -443,16 +483,19 @@ public:
     virtual short* GetGlobalAddress(short id);
     virtual void Method19();
     virtual void SetSpeed(unsigned int speed, bool notify);
+    virtual int Unknown21();
     virtual cITSSimLoopProbe* GetProbe();
     virtual void SetProbe(cITSSimLoopProbe* probe);
     virtual void Pause(bool notify);
     virtual bool IsPaused();
+    virtual int Unknown27();
     virtual void SetMode(short mode, short other);
     virtual int GetTicks();
     virtual void SetTicks(int ticks);
     virtual void SetLotValue(int value);
     virtual void SetLotObjectsValue(int value);
     virtual int GetTotalObjectsValue();
+    virtual void Unknown37(int value);
     virtual void SetArchValue(int value);
     virtual int GetNetNonCashAssetsValue(bool all);
     virtual void ClearHistory();
@@ -464,12 +507,14 @@ public:
     virtual int GetSpeed();
     virtual void SetSpeedGlobal(int speed);
     virtual int ComputeTimeOfDay();
+    virtual int Unknown51(int year, int month, int day);
     virtual void AdjustFunds(int amount);  // guess
     virtual void SetBusinessInfo(cITSBusinessInfo* info);
     virtual ~cTSSimulator();
 
     void OnSpeedChanged();  // guess
     cTSResult* GetCurrent();  // guess
+    cITSExpenseHistory** GetCurrentHistory();  // guess
 
     cUnknown08 mUnknown08;
     int mRefCount;
@@ -492,7 +537,7 @@ public:
     cAutoPtr<cITSExpenseHistory> mTotals;
     int mUnknown120;
     bool mUnknown124;
-    cAutoPtr<cIGZUnknown> mUnknown128;
+    cAutoPtr<cTSResult> mUnknown128;
     int mUnknown12C;
 };
 
@@ -618,6 +663,76 @@ void cTSSimulator::SetGlobal(short id, short value) {
 
 short* cTSSimulator::GetGlobalAddress(short id) {
     return &mGlobals[id];
+}
+
+int cTSSimulator::Unknown21() {
+    return mGlobals[16];
+}
+
+int cTSSimulator::Unknown27() {
+    return mGlobals[19];
+}
+
+void cTSSimulator::Unknown37(int value) {
+    mFamilyValue = value;
+}
+
+// Not matching yet
+int cTSSimulator::Unknown51(int year, int month, int day) {
+    int currentYear = mGlobals[8];
+    int current;
+    if (currentYear >= 1900 && (unsigned)(mGlobals[7] - 1) <= 11) {
+        int currentMonth = mGlobals[7];
+        int days = mGlobals[1] - 1;
+        if (currentMonth > 1) days += (currentMonth - 1) * 30;
+        current = (currentYear - 1900) * 360 + days;
+    } else {
+        current = 0;
+    }
+    int other;
+    if (year >= 1900 && (unsigned)(month - 1) <= 11) {
+        int days = day - 1;
+        if (month > 1) days += (month - 1) * 30;
+        other = (year - 1900) * 360 + days;
+    } else {
+        other = 0;
+    }
+    return current - other;
+}
+
+cITSExpenseHistory** cTSSimulator::GetCurrentHistory() {
+    cTSResult* current = GetCurrent();
+    return current ? current->GetHistory() : 0;
+}
+
+// Not matching yet
+cTSResult* cTSSimulator::GetCurrent() {
+    if (!mUnknown124) return mUnknown128;
+    if (mUnknown128) return mUnknown128;
+    mUnknown124 = false;
+    cITSGlobals* globals = GetTSGlobals();
+    cTSSimulatorLocal local;
+    local.mUnknown00 = 0;
+    local.mUnknown01 = false;
+    local.mUnknown04 = 0;
+    local.mUnknown08 = 0;
+    local.mUnknown0C = 0;
+    local.mUnknown10 = false;
+    globals->FillLocal(&local);
+    int value = globals->GetLotInfo()->GetSomething();
+    if (!IsExpansionInstalled(8)) return mUnknown128;
+    if (!local.mUnknown01 && value) return mUnknown128;
+    globals = GetTSGlobals();
+    cITSLotInfo* lotInfo = globals->GetLotInfo();
+    if (lotInfo) {
+        cIGZPersistResourceManager* manager = globals->GetResource(0xd0590041);
+        if (manager) {
+            cGZPersistResourceKey key = MakeLotKey(lotInfo);
+            mUnknown128 = 0;
+            manager->GetResource(key, 0x104f6a72, (void**)&mUnknown128);
+        }
+    }
+    return mUnknown128;
 }
 
 void cTSSimulator::SetSpeed(unsigned int speed, bool notify) {
