@@ -537,6 +537,8 @@ public:
     virtual bool Extra97();  // guess
     virtual bool Extra98();  // guess
     virtual bool Extra99(long index, uint32 value);  // guess
+    virtual void Win119(uint32 arg);  // guess
+    virtual bool Win118(cRZColor arg);  // guess
 };
 
 class cIGZWinPos : public cIGZUnknown {  // guess
@@ -1888,11 +1890,8 @@ void cGZWinTextEdit::Win176(long count) {
 bool cGZWinTextEdit::Win175() {
     if (mFlags & 0x200) {
         uint32 size = mText.size();
-        if (mIndex < size && mScrollColumn < size) {
-            mScrollColumn += GetNextCharacterLength(mText.c_str() + mScrollColumn, size - mScrollColumn, mInputType);
-        } else {
-            return true;
-        }
+        if (mIndex >= size || mScrollColumn >= size) return true;
+        mScrollColumn += GetNextCharacterLength(mText.c_str() + mScrollColumn, size - mScrollColumn, mInputType);
     } else {
         if (!mScrollbarHorizontal && !mScrollbar2Horizontal && (mFlags & 2)) return true;
         long scroll = mScrollPixel;
