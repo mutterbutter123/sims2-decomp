@@ -207,7 +207,7 @@ public:
     virtual void Win150();
     virtual void Win151();
     virtual void Win152();
-    virtual void Win153();
+    virtual bool Win153(cIGZWin* previous);  // guess
     virtual void Win154();
     virtual void Win155();
     virtual void Win156();
@@ -243,17 +243,21 @@ public:
     virtual ~cGZWin();
 
     virtual bool DispatchChildMessage(cGZMessage& message);
+    virtual bool Win153(cIGZWin* previous);  // guess
 
     void Refresh();
     uint32 GetWinFillColor();
     bool IsVisible();
     void SetInitializationFlag(uint32 enabled);  // guess
+    bool SetFocusChild(cIGZWin* window);  // guess
     void SetDragOrigin(long x, long y);  // guess
 
 private:
     char mUnknown04[8];
     uint32 mRefCount;  // guess
-    char mUnknown10[0x90];
+    char mUnknown10[0x4c];
+    cIGZWin* mUnknown5C;  // guess
+    char mUnknown60[0x40];
     std::list<cRZAutoRefCount<cIGZWinMessageFilter>> mMessageFilters;  // guess
     char mUnknownA8[8];
     bool mbDispatchingMessage;  // guess
@@ -360,4 +364,12 @@ void cGZWin::Refresh() {
             }
         }
     }
+}
+
+bool cGZWin::Win153(cIGZWin* previous) {
+    // The game ignores the previous window and uses its own stored window instead.
+    if (!GetFlag(1)) {
+        SetFocusChild(mUnknown5C);
+    }
+    return false;
 }
