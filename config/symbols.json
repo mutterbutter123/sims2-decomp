@@ -3521,6 +3521,8 @@
  "??_7cEdithObjectFunction@@6B@": "a0dc4b44",
  "??_7cEdithObjectTestSim@@6B@": "a0dc8490",
  "??_7cEmptyEventHeader@nGZEvent@@6B@": "a0d9ca78",
+ "??_7cEventModifierBase@@6BcIGZMessageTarget2@@@": "a0dad628",
+ "??_7cEventModifierBase@@6BcITSAudioEventModifier@@@": "a0dad608",
  "??_7cFillModeState@@6B@": "a0da00c4",
  "??_7cFogState@@6B@": "a0da00e8",
  "??_7cFreshDimensionPlayer@@6BcIFreshDimensionPlayer@@@": "a0e7fdf8",
