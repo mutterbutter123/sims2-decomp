@@ -8780,6 +8780,7 @@
  "src/TS/TSLocation.cpp": {
   "category": "game",
   "functions": {
+   "??0cLocationIterator@@QAE@PBUcTSLocation@@@Z": "a07dde80",
    "?DirectionFromData@@YAHG@Z": "a07dcde0",
    "?DirectionToRadians@@YAMG@Z": "a07dcdb0",
    "?GetCurrent@cLocationIterator@@QAE?AUcTSTileLocation@@XZ": "a07f19e0",
