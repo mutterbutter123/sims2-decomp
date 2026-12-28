@@ -27759,6 +27759,7 @@
    "?QueryInterface@cTSWinProcViewPhotoAlbum@@UAE_NIPAPAX@Z": "a070b53c",
    "?UpdateAlbumShotsBin@cTSWinProcViewPhotoAlbum@@QAEXXZ": "a070b772",
    "?onAttach@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070b9ce",
+   "?onBtnClickedID@cTSWinProcViewPhotoAlbum@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070bae4",
    "?onCommand@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070bb16",
    "?onDetach@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070bb34"
   },
