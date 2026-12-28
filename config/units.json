@@ -4872,8 +4872,8 @@
  "src/GZ/cGZWinGrid_CellFormat.cpp": {
   "category": "game",
   "functions": {
-   "??0CellFormatExtra@cIGZWinGrid@@QAE@ABUCellFormat@1@@Z": "a0940a96",
    "??0CellFormat@cIGZWinGrid@@QAE@XZ": "a0940a6e",
+   "??0CellFormatExtra@cIGZWinGrid@@QAE@ABUCellFormat@1@@Z": "a0940a96",
    "??3CellFormat@cIGZWinGrid@@SAXPAX@Z": "a0940ec0"
   },
   "locals": {
@@ -19829,6 +19829,7 @@
    "?Deactivate@cTSUserToolRoof@@UAEXXZ": "a06a0ff8",
    "?GetID@cTSUserToolRoof@@UAEIXZ": "a06a2770",
    "?Init@cTSUserToolRoof@@UAE_NPAVcIGZVariant@@@Z": "a06a27a1",
+   "?IsFloorRoofType@@YA_NH@Z": "a07a7e44",
    "?IsGlassRoof@cTSUserToolRoof@@QAE_NH@Z": "a06a8525",
    "?OnButtonDown@cTSUserToolRoof@@UAEXABUcRZPoint@@@Z": "a06a6fa9",
    "?OnRelease@cTSUserToolRoof@@UAEXABUcTSLocation@@@Z": "a06a7a6d",
