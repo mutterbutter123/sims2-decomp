@@ -27176,6 +27176,7 @@
    "??_GcTSWinProcPhoneBookServices@@UAEPAXI@Z": "a06df42f",
    "?AddAvailableServices@cTSWinProcPhoneBookServices@@UAEXXZ": "a06df512",
    "?AsITSWinProcPhoneBookDialog@cTSWinProcPhoneBookServices@@UAEPAVcITSWinProcPhoneBookDialog@@XZ": "a06df598",
+   "?ClearAvailableServices@cTSWinProcPhoneBookServices@@QAEXXZ": "a06df5aa",
    "?OnOk@cTSWinProcPhoneBookServices@@UAE_NXZ": "a06df64b",
    "?PreShow@cTSWinProcPhoneBookServices@@UAE_NXZ": "a06df6a7",
    "?QueryInterface@cTSWinProcPhoneBookServices@@UAE_NIPAPAX@Z": "a06df771",
