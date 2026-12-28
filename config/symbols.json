@@ -6200,6 +6200,7 @@
  "?Free@cRectAllocator@@QAEXJ@Z": "a018be20",
  "?Free@cSoundInstancePool@@QAEXPAX@Z": "a022f908",
  "?FreeAllLibraries@cGZCOM@@QAEXXZ": "a0145556",
+ "?FreeInternal@cRZFastAllocator@@QAEXPAX@Z": "a01c6cc1",
  "?FreePage@cRZPagePool@@QAEXPAUcRZPage@@@Z": "a01be02b",
  "?FreeSlab@cRZSlabParent@@QAEXPAXH@Z": "a01be133",
  "?FreeSpaceInternal@cGZDBSegmentPackedFile@@QAE_NII_N@Z": "a09ab860",

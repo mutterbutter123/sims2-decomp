@@ -3,7 +3,8 @@
   "category": "game",
   "functions": {
    "?Allocate@cRZFastAllocator@@QAEPAXII@Z": "a01c70cc",
-   "?FastAllocate@@YAPAXI@Z": "a01be3b0"
+   "?FastAllocate@@YAPAXI@Z": "a01be3b0",
+   "?Free@cRZFastAllocator@@QAEXPAX@Z": "a01c6c5a"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -10739,6 +10740,14 @@
    "__ehhandler$?Execute@cMotiveDecayCheat@@UAEXPAVcICommandArguments@@@Z": "a0d1ba9d"
   },
   "profile": "cpp"
+ },
+ "src/TS/cSoundInstancePool.cpp": {
+  "category": "game",
+  "functions": {
+   "?Free@cSoundInstancePool@@QAEXPAX@Z": "a022f908"
+  },
+  "locals": {},
+  "profile": "cpp_size"
  },
  "src/TS/cTSAlbumEntryLoader.cpp": {
   "category": "game",
