@@ -6272,6 +6272,7 @@
  "?GZLuaSetLocked@@YAXH@Z": "a09cfeee",
  "?GZShowCursor@cGZWinMgrBase@@UAEJ_N@Z": "a0973561",
  "?GZUnitProvider@@YAPAVcIGZUnitProvider@@XZ": "a09c5a5d",
+ "?GZWinDrawBevel@@YAXPAVcIGZDrawContext@@PBUcRZRect@@I_NJ@Z": "a092ee00",
  "?GeometryManager@@YAPAVcGeometryManager@@XZ": "a018dcf0",
  "?Get104@cTSNHDCGet104@@UAEJXZ": "a0418aa0",
  "?GetActiveWants@cTSPersonWants@@QAEXAAV?$list@V?$cRZAutoRefCount@VcITSWantInstance@@@@V?$cRZAllocator@V?$cRZAutoRefCount@VcITSWantInstance@@@@@@@std@@H@Z": "a0550d80",
