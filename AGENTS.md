@@ -37,8 +37,10 @@ Without it, stop and ask before the first public step.
 3. Run `python tools/claim.py start` once per function or use the [batch workflow](CONTRIBUTING.md#plan-and-reserve-a-batch).
    Both open one public issue per function. Never use both for the same address.
    It selects a short named function, or accepts one requested address. Save the issue number.
-   Start with one function. Once one has merged, a pull request can hold up to 20 claimed functions,
-   best from one class. Claim only what you can finish within seven days.
+   Start with one function. **Once one has merged, work in batches: 5 to 10 functions of one class per pull request**, at
+   most 20. Pull requests merge one at a time, so a batch of ten finishes about as fast as a single function, and its
+   functions share the same layout work. Leave out and release what doesn't match, and submit the rest.
+   Claim only what you can finish within seven days.
    Prefer one related group per experienced worker. Preview with
    `python tools/claim.py batch --class CLASS --count 5 --dry-run` and omit `--dry-run` to request it.
    Save the receipt and reconcile any partial batch before retrying.
