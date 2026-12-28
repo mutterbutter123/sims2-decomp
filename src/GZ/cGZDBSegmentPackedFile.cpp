@@ -4,6 +4,7 @@
 #include <list>
 #include <unordered_map>
 #include <unordered_set>
+#include <time.h>
 #include "cRZString.h"
 
 struct cGZPersistResourceKey {
@@ -270,7 +271,7 @@ public:
     virtual uint32 GetRecordCount();  // guess
     virtual uint32 GetIndexStart();  // guess
     virtual uint32 GetIndexEnd();  // guess
-    virtual void IndexUnknown06();
+    virtual uint32 GetDataEnd();  // guess
     virtual uint32 GetIndexSize();  // guess
     virtual void GetTypes(std::set<uint32>& types);  // guess
     virtual void GetGroups(std::set<uint32>& groups);  // guess
@@ -300,8 +301,10 @@ struct cGZDBIndexStaticEntry {  // guess
 
 class cGZDBPFIndexStatic : public cIGZDBIndex {
 public:
+    cGZDBPFIndexStatic();  // guess
     virtual bool IsEmpty();
     virtual uint32 GetRecordCount();  // guess
+    virtual uint32 GetDataEnd();  // guess
     virtual uint32 GetIndexSize();
 
     std::vector<cGZDBIndexStaticEntry> mEntries;  // guess
@@ -311,6 +314,7 @@ public:
 class cGZDBPFIndexModifiable : public cIGZDBIndex {
 public:
     ~cGZDBPFIndexModifiable();
+    virtual uint32 GetDataEnd();  // guess
     virtual void GetTypes(std::set<uint32>& types);
     virtual void GetGroups(std::set<uint32>& groups);
 
@@ -500,6 +504,8 @@ public:
     virtual uint32 DoGetResourceKeyList(tKeyList* keys, cIGZPersistResourceKeyFilter* filter);  // guess
     virtual uint32 GetSegmentChangeID();  // guess
     virtual bool GetRecordChangeID(const cGZPersistResourceKey& key, uint32& changeID);  // guess
+    virtual void GetPath(cIGZString& path);  // guess
+    virtual bool SetPath(const cIGZString& path);  // guess
 };
 
 
@@ -569,7 +575,7 @@ public:
     virtual void PackedUnknown03();
     virtual bool Init();
     virtual bool Shutdown();
-    virtual void PackedUnknown06();
+    virtual uint32 PackedUnknown06();  // guess
     virtual bool SetFileStartingOffset(uint32 offset);
     virtual void GetPath(cIGZString& path);
     virtual bool SetPath(const cIGZString& path);
@@ -581,14 +587,14 @@ public:
     virtual bool SetHoleUseFlags(long flags);
     virtual void SetHoleCompactionMinimumRatio(float ratio);
     virtual void SetAutoClearOnCorruptFile(bool value);  // guess
-    virtual void PackedUnknown18();
+    virtual void PackedUnknown18(bool value);  // guess
     virtual bool IsRecordOpen(const cGZPersistResourceKey& key);
     virtual bool GetRecordAsIGZFile(cIGZPersistDBRecord* record, cIGZFile** file);
     virtual void PackedUnknown21();
     virtual void PackedUnknown22();
     virtual bool Flush();
     virtual bool IsModified();  // guess
-    virtual void PackedUnknown25();
+    virtual uint32 PackedUnknown25();  // guess
     virtual void SetProductID(uint32 id);
     virtual uint32 GetRecordSizeRaw(const cGZPersistResourceKey& key);
     virtual int ReadRecordRaw(const cGZPersistResourceKey& key, void* buffer, uint32& size);
@@ -597,8 +603,8 @@ public:
     virtual uint32 GetUsedTypeCount();
     virtual uint32 GetUsedGroupCount();
     virtual void EnableUsedTypeAndGroupCounting(bool enable);
-    virtual int CopyDatabaseRecords(cIGZPersistDBSegment* target, cIGZPersistResourceKeyFilter* filter, bool a, bool b);
     virtual int CopyDatabaseRecords(const cIGZString& path, cIGZPersistResourceKeyFilter* filter, bool a, bool b);
+    virtual int CopyDatabaseRecords(cIGZPersistDBSegment* target, cIGZPersistResourceKeyFilter* filter, bool a, bool b);
     virtual bool CompactDatabase();
     virtual bool VerifyDatabase();
     virtual bool EnableCompressionForAllRecords(bool value);  // guess
@@ -625,6 +631,8 @@ public:
 };
 
 extern const char kInvalidHeaderMagic[];  // guess
+extern uint32 gGZDBSegmentHeaderVersion;  // guess
+extern bool gGZDBSegmentHeaderSearching;  // guess
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile, public cGZPersistDBSegment {
 public:
@@ -634,6 +642,9 @@ public:
     virtual uint32 Release();
     virtual bool Init();
     virtual bool Shutdown();
+    virtual uint32 PackedUnknown06();  // guess
+    virtual void PackedUnknown18(bool value);  // guess
+    virtual uint32 PackedUnknown25();  // guess
     virtual bool IsOpen();
     virtual bool SetAutoOpen(bool read, bool write);
     virtual bool IsWritable();
@@ -666,8 +677,8 @@ public:
     virtual uint32 GetUsedTypeCount();
     virtual uint32 GetUsedGroupCount();
     virtual void EnableUsedTypeAndGroupCounting(bool enable);
-    virtual int CopyDatabaseRecords(cIGZPersistDBSegment* target, cIGZPersistResourceKeyFilter* filter, bool a, bool b);
     virtual int CopyDatabaseRecords(const cIGZString& path, cIGZPersistResourceKeyFilter* filter, bool a, bool b);
+    virtual int CopyDatabaseRecords(cIGZPersistDBSegment* target, cIGZPersistResourceKeyFilter* filter, bool a, bool b);
     virtual bool CompactDatabase();
     virtual bool VerifyDatabase();
     virtual bool EnableCompressionForAllRecords(bool value);
@@ -710,6 +721,13 @@ public:
     bool RemoveOpenRecords();  // guess
     uint32 GetTypeCount();     // guess
     uint32 GetGroupCount();    // guess
+    uint32 LookupRecordEnd(const cGZPersistResourceKey& key);  // guess
+    bool PassesFilter(const cGZPersistResourceKey& key, uint32 size);  // guess
+    bool CheckExtents();  // guess
+    bool ReadHeader();  // guess
+    unsigned char WriteHeader();  // guess
+    unsigned char InitHeader();  // guess
+    uint32 FindHeader();  // guess
 
     bool mbModified;
     char mUnknown35[3];
@@ -920,6 +938,18 @@ void cGZDBSegmentPackedFile::SetHoleCompactionMinimumRatio(float ratio) {
 
 void cGZDBSegmentPackedFile::SetAutoClearOnCorruptFile(bool value) {
     mbAutoClear = value;
+}
+
+uint32 cGZDBSegmentPackedFile::PackedUnknown06() {
+    return mStartOffset;
+}
+
+void cGZDBSegmentPackedFile::PackedUnknown18(bool value) {
+    mUnknown27[0] = value;
+}
+
+uint32 cGZDBSegmentPackedFile::PackedUnknown25() {
+    return mProductID;
 }
 
 bool cGZDBSegmentPackedFile::IsRecordOpen(const cGZPersistResourceKey& key) {
@@ -1249,7 +1279,7 @@ bool cGZDBSegmentPackedFile::WriteFileSpan(const void* data, uint32 offset, uint
 // Not matching yet
 int cGZDBSegmentPackedFile::ReadRecordRaw(const cGZPersistResourceKey& key, void* buffer, uint32& size) {
     cRZCriticalSectionHolder lock(mLock);
-    int result = -1;
+    uint32 result = 0xffffffff;
     uint32 count = 0;
     TryAutoOpen();
     if ((mFlags & 3) && (mFlags & 1)) {
@@ -1257,7 +1287,7 @@ int cGZDBSegmentPackedFile::ReadRecordRaw(const cGZPersistResourceKey& key, void
             std::map<cGZPersistResourceKey, cGZDBRecordData*>::iterator it = mOpenRecords.find(key);
             if (it != mOpenRecords.end() && (it->second->GetAccessFlags() & 2)) {
                 size = count;
-                result = -1;
+                result = 0xffffffff;
                 return result;
             }
         }
@@ -1274,7 +1304,7 @@ int cGZDBSegmentPackedFile::ReadRecordRaw(const cGZPersistResourceKey& key, void
                 result = count;
             } else {
                 size = 0;
-                result = info->mSize;
+                result = info->mSize & 0x7fffffff;
             }
         }
     }
@@ -1441,6 +1471,30 @@ uint32 cGZDBPFIndexStatic::GetRecordCount() {
 
 uint32 cGZDBPFIndexStatic::GetIndexSize() {
     return (mEntries.size() * 7 + mExtras.size()) * 4 + 0x20;
+}
+
+cGZDBPFIndexStatic::cGZDBPFIndexStatic() {
+}
+
+uint32 cGZDBPFIndexStatic::GetDataEnd() {
+    uint32 result = 0;
+    for (std::vector<cGZDBIndexStaticEntry>::iterator it = mEntries.begin(); it != mEntries.end(); ++it) {
+        uint32 end = it->mWords[4] + it->mWords[5];
+        if (result < end)
+            result = end;
+    }
+    return result;
+}
+
+// Not matching yet
+uint32 cGZDBPFIndexModifiable::GetDataEnd() {
+    uint32 result = 0;
+    for (tRecordMap::iterator it = mRecords.begin(), last = mRecords.end(); it != last; ++it) {
+        uint32 end = it->second.mOffset + it->second.mLength;
+        if (result < end)
+            result = end;
+    }
+    return result;
 }
 
 // Not matching yet
@@ -1732,6 +1786,137 @@ bool cGZDBSegmentPackedFile::AllocateSpaceInternal(uint32& offset, uint32 size) 
             if (mFile.SetLength(fileLength + size)) {
                 offset = fileLength;
                 return true;
+            }
+        }
+    }
+    return result;
+}
+
+uint32 cGZDBSegmentPackedFile::LookupRecordEnd(const cGZPersistResourceKey& key) {
+    cGZPersistResourceKey localKey = key;
+    cGZDBRecordInfo* info = mpIndex->Find(localKey, mbFindFlagA, mbFindFlagB);
+    uint32 result = 0xffffffff;
+    if (info) {
+        uint32 size = info->mSize & 0x7fffffff;
+        if (size > info->mLength)
+            result = size;
+    }
+    return result;
+}
+
+// Not matching yet
+bool cGZDBSegmentPackedFile::PassesFilter(const cGZPersistResourceKey& key, uint32 size) {
+    bool result = false;
+    if (size - 50 > 15999950)
+        return result;
+    if (key.mType == 0xe86b1eef)
+        return result;
+    if (mbCompressAll)
+        return true;
+    if (mpCompressedTypes) {
+        uint32 type = key.mType;
+        if (mpCompressedTypes->find(type) != mpCompressedTypes->end())
+            return true;
+    }
+    if (mpCompressedGroups) {
+        uint32 group = key.mGroup;
+        if (mpCompressedGroups->find(group) != mpCompressedGroups->end())
+            result = true;
+    }
+    return result;
+}
+
+bool cGZDBSegmentPackedFile::CheckExtents() {
+    bool result = false;
+    if (*(uint32*)&mUnknown118[0] == gGZDBSegmentHeaderVersion
+        && *(uint32*)&mUnknown118[4] <= 1
+        && mPendingHoleA.mUnknown0 < 0x7ffffff
+        && mPendingHoleA.mOffset < mFile.Length()
+        && mPendingHoleA.mOffset + mPendingHoleA.mLength <= mFile.Length()
+        && mPendingHoleB.mUnknown0 < 0x7ffffff
+        && mPendingHoleB.mOffset < mFile.Length()
+        && mPendingHoleB.mOffset + mPendingHoleB.mLength <= mFile.Length()) {
+        if (mUnknown154)
+            result = true;
+    }
+    return result;
+}
+
+// Not matching yet
+bool cGZDBSegmentPackedFile::ReadHeader() {
+    bool result = false;
+    if (mFile.SeekPosition(mStartOffset) == mStartOffset) {
+        if (mFile.Read(&mUnknown118[0], 0x60)) {
+            uint32 majorVersion = *(uint32*)&mUnknown118[4];
+            uint32 minorVersion = *(uint32*)&mUnknown118[8];
+            if (majorVersion < 1 || (majorVersion == 1 && minorVersion == 0))
+                mUnknown154 = 1;
+            if (majorVersion < 1 || (majorVersion == 1 && minorVersion <= 1))
+                mProductID = 0;
+            if (CheckExtents()) {
+                result = true;
+            } else {
+                mStartOffset = FindHeader();
+                if (mStartOffset == 0xffffffff) {
+                    mStartOffset = 0;
+                    result = false;
+                } else if (!gGZDBSegmentHeaderSearching) {
+                    gGZDBSegmentHeaderSearching = true;
+                    bool nested = ReadHeader();
+                    gGZDBSegmentHeaderSearching = false;
+                    return nested;
+                }
+            }
+        }
+    }
+    return result;
+}
+
+// Not matching yet
+unsigned char cGZDBSegmentPackedFile::InitHeader() {
+    memset(mUnknown15C, 0, sizeof(mUnknown15C));
+    *(uint32*)&mUnknown118[0] = gGZDBSegmentHeaderVersion;
+    mMajorVersion = mNextMajorVersion;
+    *(uint32*)&mUnknown118[4] = 1;
+    *(uint32*)&mUnknown118[8] = 2;
+    mMinorVersion = mNextMinorVersion;
+    mUnknown12C = 0;
+    mCreated = 0;
+    mModified = 0;
+    mUnknown138 = 7;
+    mPendingHoleA.mUnknown0 = 0;
+    mPendingHoleA.mOffset = 0;
+    mPendingHoleA.mLength = 0;
+    mPendingHoleB.mUnknown0 = 0;
+    mPendingHoleB.mOffset = 0;
+    mPendingHoleB.mLength = 0;
+    mUnknown154 = 1;
+    mProductID = 0;
+    mbHeaderModified = true;
+    if (WriteHeader())
+        return mFile.SetLength(0x60);
+    return 0;
+}
+
+// Not matching yet
+unsigned char cGZDBSegmentPackedFile::WriteHeader() {
+    unsigned char result = 0;
+    if (mFlags & 2) {
+        if (mFile.DBFileUnknown04()) {
+            if (!mbHeaderModified)
+                return 1;
+            if (mFile.SeekPosition(mStartOffset) == mStartOffset) {
+                uint32 header[0x60 / 4];
+                memcpy(header, &mUnknown118[0], 0x60);
+                header[0] = gGZDBSegmentHeaderVersion;
+                header[1] = 1;
+                header[2] = 2;
+                header[4] = mNextMinorVersion;
+                _time64(0);
+                header[6] = 0;
+                header[7] = 0;
+                if (mFile.Write(header, 0x60))
+                    result = 1;
             }
         }
     }
