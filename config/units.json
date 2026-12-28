@@ -28854,6 +28854,16 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/rz/ServiceGetters.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetRealtimeDebugDisplay@@YAPAVcIGZRealtimeDebugDisplay@@XZ": "a09c5afa"
+  },
+  "locals": {
+   "?sDisplay@?1??GetRealtimeDebugDisplay@@YAPAVcIGZRealtimeDebugDisplay@@XZ@4PAV2@A": "a10f51a0"
+  },
+  "profile": "cpp_size"
+ },
  "third_party/lua-5.0/src/lapi.c": {
   "category": "library",
   "functions": {
