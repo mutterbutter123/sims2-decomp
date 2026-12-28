@@ -1,8 +1,27 @@
 #include "cRZString.h"
+#include <ctype.h>
+#include <string.h>
 
 void SplitPath(const cRZString& path, cRZString* drive, cRZString* directory,
                cRZString* name, cRZString* extension);
 bool IsValidPath(const cRZString& path);  // guess
+bool IsCanonicalAbsolutePathString(const char* path);  // guess
+
+bool IsValidPath(const cRZString& path) {
+    return IsCanonicalAbsolutePathString(path.c_str());
+}
+
+// An absolute path is either "X:\..." or "\\...", and it must not contain a ".." component.
+bool IsCanonicalAbsolutePathString(const char* path) {
+    if (!(isalpha(path[0]) && path[1] == ':' && path[2] == '\\') &&
+        !(path[0] == '\\' && path[1] == '\\')) {
+        return false;
+    }
+    if (strstr(path, "..\\") != 0) {
+        return false;
+    }
+    return strstr(path, "\\..") == 0;
+}
 void MakeAbsolutePath(cIGZString& result, const cIGZString& path,
                       const cIGZString& base);  // guess
 
