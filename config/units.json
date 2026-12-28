@@ -22028,6 +22028,8 @@
  "src/TSUI/cTSUIThumbFactoryDtors.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSUIThumbnailFactoryFloorPattern@@QAE@XZ": "a0734716",
+   "??1cTSUIThumbnailFactoryFloorPattern@@UAE@XZ": "a0734735",
    "??_GcTSUIThumbnailFactoryAwning@@UAEPAXI@Z": "a073686e",
    "??_GcTSUIThumbnailFactoryCANHObjects@@UAEPAXI@Z": "a073ab7f",
    "??_GcTSUIThumbnailFactoryDeckFoundation@@UAEPAXI@Z": "a0735556",
@@ -22041,9 +22043,12 @@
    "??_GcTSUIThumbnailFactoryRoofPattern@@UAEPAXI@Z": "a073799c",
    "??_GcTSUIThumbnailFactorySimHeadShadow@@UAEPAXI@Z": "a072dfd1",
    "??_GcTSUIThumbnailFactoryTerrainPattern@@UAEPAXI@Z": "a0734ddd",
-   "??_GcTSUIThumbnailFactoryWallPattern@@UAEPAXI@Z": "a0733ef1"
+   "??_GcTSUIThumbnailFactoryWallPattern@@UAEPAXI@Z": "a0733ef1",
+   "?Create@cTSUIThumbnailFactoryFloorPattern@@SAPAVcITSUIThumbnailFactory@@XZ": "a0734766"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?Create@cTSUIThumbnailFactoryFloorPattern@@SAPAVcITSUIThumbnailFactory@@XZ": "a0d5496d"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSUIThumbFactoryPhotoBooth.cpp": {
