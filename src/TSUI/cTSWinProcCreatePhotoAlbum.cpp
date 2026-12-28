@@ -1,4 +1,5 @@
 // cTSWinProcCreatePhotoAlbum: the dialog that names and fills a new photo album.
+#include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
 class cIGZWin : public cIGZUnknown {  // guess
@@ -67,6 +68,7 @@ public:
     virtual void AlbumViewUnknown07();
     virtual void AlbumViewUnknown08();
     virtual void SetSelection(uint32 index);  // guess
+    virtual void AlbumViewUnknown10();        // guess
 };
 
 class cITSAlbumBin : public cIGZUnknown {  // guess
@@ -174,7 +176,36 @@ public:
     uint32 mData[2];  // guess
 };
 
-cIGZString* GetAlbumDirectory();  // guess
+class cIGZCOM : public cIGZUnknown {  // guess
+public:
+    virtual bool GetClassObject(uint32 classID, uint32 interfaceID, void** out);  // slot 3
+    virtual void Com04();
+    virtual void Com05();
+    virtual void Com06();
+    virtual bool CreateGuid(uint32* guid);  // slot 7 (0x1c), guess
+};
+cIGZCOM* GetCOM();  // guess
+
+class cTSResourceString : public cRZString {  // guess
+public:
+    cTSResourceString(uint32 table, int index, int group, int language, uint32 type);
+    int mUnknown20[5];  // guess
+};
+
+cIGZString* GetAlbumDirectory();               // guess
+bool GetCurrentLotSegment(void** outSegment);  // guess
+void ReleaseManageExtra(cIGZUnknown* window, int value);  // guess
+uint32 GetOutfitGroup();  // guess
+bool ResolveResourceName(cRZString* out, const char* name, uint32 group, uint32 type);  // guess
+
+namespace custom_painting {  // guess
+bool SaveMaterial(const cRZString& material, const cRZString& pictureName,
+                  cIGZUnknown* segment);  // guess
+bool LoadPictureFile(const cRZString& picture, cIGZUnknown* painting, uint32 type,
+                     uint32 background);  // guess
+bool SaveTexture(cIGZUnknown* painting, const cRZString& pictureName,
+                 cIGZUnknown* segment);  // guess
+}
 
 struct cGZMessage {  // guess
     uint32 mType;   // guess
@@ -248,6 +279,146 @@ public:
     virtual cITSObjectDialog* AsITSObjectDialog() = 0;
 };
 
+class cITSObjectSelector;
+
+class cITSObject : public cIGZUnknown {  // guess
+public:
+    virtual void Object_3(); virtual void Object_4(); virtual void Object_5(); virtual void Object_6();
+    virtual void Object_7(); virtual void Object_8();
+    virtual bool GetSceneObject(uint32 clsid, uint32 iid, void** out);  // slot 9, guess
+    virtual void Object_10(); virtual void Object_11(); virtual void Object_12(); virtual void Object_13();
+    virtual void Object_14(); virtual void Object_15(); virtual void Object_16(); virtual void Object_17();
+    virtual void Object_18(); virtual short GetTemp(short index); virtual void Object_20(); virtual void Object_21();  // slot 19, guess
+    virtual void Object_22(); virtual void Object_23(); virtual void Object_24(); virtual void Object_25();
+    virtual void Object_26(); virtual void Object_27(); virtual void Object_28(); virtual void Object_29();
+    virtual void Object_30(); virtual void Object_31(); virtual void Object_32(); virtual void Object_33();
+    virtual void Object_34(); virtual void Object_35(); virtual void Object_36(); virtual void Object_37();
+    virtual void Object_38(); virtual void Object_39(); virtual void Object_40(); virtual void Object_41();
+    virtual void Object_42(); virtual void Object_43(); virtual void Object_44(); virtual void Object_45();
+    virtual void Object_46(); virtual void Object_47(); virtual void Object_48(); virtual void Object_49();
+    virtual void Object_50(); virtual void Object_51(); virtual void Object_52(); virtual void Object_53();
+    virtual void Object_54(); virtual void Object_55(); virtual void Object_56(); virtual void Object_57();
+    virtual void Object_58(); virtual void Object_59(); virtual void Object_60(); virtual cITSObjectSelector* GetSelector();  // slot 61, guess
+    virtual void Object_62(); virtual void Object_63(); virtual void Object_64(); virtual void Object_65();
+    virtual void Object_66(); virtual void Object_67(); virtual void Object_68(); virtual void Object_69();
+    virtual void Object_70(); virtual void Object_71(); virtual void Object_72(); virtual void Object_73();
+    virtual void Object_74(); virtual void Object_75(); virtual void Object_76(); virtual void Object_77();
+    virtual void Object_78(); virtual void Object_79(); virtual void Object_80(); virtual void Object_81();
+    virtual void Object_82(); virtual void Object_83(); virtual void Object_84(); virtual void Object_85();
+    virtual void Object_86(); virtual void Object_87(); virtual void Object_88(); virtual void Object_89();
+    virtual void Object_90(); virtual void Object_91(); virtual void Object_92(); virtual void Object_93();
+    virtual void Object_94(); virtual void Object_95(); virtual void Object_96(); virtual void Object_97();
+    virtual void Object_98(); virtual void Object_99(); virtual void Object_100(); virtual void Object_101();
+    virtual void Object_102(); virtual void Object_103(); virtual void Object_104(); virtual void Object_105();
+    virtual void Object_106(); virtual void Object_107(); virtual void Object_108(); virtual void Object_109();
+    virtual void Object_110(); virtual void Object_111(); virtual void Object_112(); virtual void Object_113();
+    virtual void Object_114(); virtual void Object_115(); virtual void Object_116(); virtual void Object_117();
+    virtual void Object_118(); virtual void Object_119(); virtual void Object_120(); virtual void Object_121();
+    virtual void Object_122(); virtual void Object_123(); virtual void Object_124(); virtual void Object_125();
+    virtual void Object_126(); virtual void Object_127(); virtual void Object_128(); virtual void Object_129();
+    virtual void Object_130(); virtual void Object_131(); virtual void Object_132(); virtual void Object_133();
+    virtual void Object_134(); virtual void Object_135(); virtual void Object_136(); virtual void Object_137();
+    virtual void Object_138(); virtual void Object_139(); virtual void Object_140(); virtual void Object_141();
+    virtual void Object_142(); virtual void Object_143(); virtual void Object_144(); virtual void Object_145();
+    virtual void Object_146(); virtual void Object_147(); virtual void Object_148(); virtual void Object_149();
+    virtual void Object_150(); virtual void Object_151(); virtual void Object_152(); virtual void Object_153();
+    virtual void Object_154(); virtual void Object_155(); virtual void Object_156(); virtual void Object_157();
+    virtual void Object_158(); virtual void Object_159(); virtual void Object_160(); virtual void Object_161();
+    virtual void Object_162(); virtual void Object_163(); virtual void Object_164(); virtual void Object_165();
+    virtual void Object_166(); virtual void Object_167(); virtual void Object_168(); virtual void Object_169();
+    virtual void Object_170(); virtual void Object_171(); virtual void Object_172(); virtual void Object_173();
+    virtual void Object_174(); virtual void Object_175(); virtual void Object_176(); virtual void Object_177();
+    virtual void Object_178(); virtual void Object_179(); virtual void Object_180(); virtual void Object_181();
+    virtual void Object_182(); virtual void Object_183(); virtual void Object_184(); virtual void Object_185();
+    virtual void Object_186(); virtual void Object_187(); virtual void Object_188(); virtual void Object_189();
+    virtual void Object_190(); virtual void Object_191(); virtual void Object_192(); virtual void Object_193();
+    virtual void Object_194(); virtual void Object_195(); virtual void Object_196(); virtual void Object_197();
+    virtual void Object_198(); virtual void Object_199(); virtual void Object_200(); virtual void Object_201();
+    virtual void Object_202(); virtual void Object_203(); virtual void Object_204(); virtual void Object_205();
+    virtual void Object_206(); virtual void Object_207(); virtual void Object_208(); virtual void Object_209();
+    virtual void Object_210(); virtual void Object_211(); virtual void Object_212(); virtual void Object_213();
+    virtual void Object_214(); virtual void Object_215(); virtual void Object_216(); virtual void Object_217();
+    virtual void Object_218(); virtual void Object_219(); virtual void Object_220(); virtual void Object_221();
+    virtual void Object_222(); virtual void Object_223(); virtual void Object_224(); virtual void Object_225();
+    virtual void Object_226(); virtual void Object_227(); virtual void Object_228(); virtual void Object_229();
+    virtual void Object_230(); virtual void Object_231(); virtual void Object_232(); virtual void Object_233();
+    virtual void Object_234(); virtual void Object_235(); virtual void Object_236(); virtual void Object_237();
+    virtual void Object_238(); virtual void Object_239(); virtual void Object_240(); virtual void Object_241();
+    virtual void Object_242(); virtual void Object_243(); virtual void Object_244(); virtual void Object_245();
+    virtual void Object_246(); virtual void Object_247(); virtual void Object_248(); virtual void Object_249();
+    virtual void Object_250(); virtual void Object_251(); virtual void Object_252(); virtual void Object_253();
+    virtual void Object_254(); virtual void Object_255(); virtual void Object_256(); virtual void Object_257();
+    virtual void Object_258(); virtual void Object_259(); virtual void Object_260(); virtual void Object_261();
+    virtual void Object_262(); virtual void Object_263(); virtual void Object_264(); virtual void Object_265();
+    virtual void Object_266(); virtual void Object_267(); virtual void Object_268(); virtual void Object_269();
+    virtual void Object_270(); virtual void Object_271(); virtual void Object_272(); virtual void Object_273();
+    virtual void Object_274(); virtual void Object_275(); virtual void Object_276(); virtual void Object_277();
+    virtual void Object_278(); virtual void Object_279(); virtual void Object_280(); virtual void Object_281();
+    virtual void Object_282(); virtual void Object_283(); virtual void Object_284(); virtual void Object_285();
+    virtual void Object_286(); virtual void Object_287(); virtual void Object_288(); virtual void Object_289();
+    virtual void Object_290(); virtual void Object_291(); virtual void Object_292(); virtual void Object_293();
+    virtual void Object_294(); virtual void Object_295();
+    virtual void Unknown296(bool flag);  // slot 296, guess
+};
+
+class cITSObjectDefinition : public cIGZUnknown {  // guess
+public:
+    virtual void Definition03(); virtual void Definition04(); virtual void Definition05(); virtual void Definition06(); virtual void Definition07();
+    virtual void Definition08(); virtual void Definition09(); virtual void Definition10();
+    virtual uint32 GetValue();  // slot 11 (0x2c), guess
+};
+
+class cITSObjectSelector : public cIGZUnknown {  // guess
+public:
+    virtual void Selector03(); virtual void Selector04(); virtual void Selector05(); virtual void Selector06(); virtual void Selector07();
+    virtual void Selector08(); virtual void Selector09(); virtual void Selector10(); virtual void Selector11(); virtual void Selector12();
+    virtual void Selector13(); virtual void Selector14(); virtual void Selector15(); virtual void Selector16(); virtual void Selector17();
+    virtual cITSObjectDefinition* GetDefinition();  // slot 18 (0x48), guess
+    virtual void Selector19(); virtual void Selector20(); virtual void Selector21(); virtual void Selector22(); virtual void Selector23();
+    virtual void Selector24(); virtual void Selector25(); virtual void Selector26(); virtual void Selector27(); virtual void Selector28();
+    virtual void Selector29(); virtual void Selector30(); virtual void Selector31(); virtual void Selector32(); virtual void Selector33();
+    virtual void Selector34(); virtual void Selector35(); virtual void Selector36(); virtual void Selector37(); virtual void Selector38();
+    virtual void Selector39(); virtual void Selector40(); virtual void Selector41(); virtual void Selector42(); virtual void Selector43();
+    virtual void Selector44(); virtual void Selector45(); virtual void Selector46(); virtual void Selector47(); virtual void Selector48();
+    virtual void Selector49(); virtual void Selector50(); virtual void Selector51(); virtual void Selector52(); virtual void Selector53();
+    virtual void Selector54(); virtual void Selector55(); virtual void Selector56(); virtual void Selector57(); virtual void Selector58();
+    virtual void Selector59(); virtual void Selector60(); virtual void Selector61(); virtual void Selector62(); virtual void Selector63();
+    virtual void Selector64(); virtual void Selector65(); virtual void Selector66(); virtual void Selector67(); virtual void Selector68();
+    virtual void Selector69();
+    virtual cITSObjectDefinition* GetOtherDefinition();  // slot 70 (0x118), guess
+};
+
+class cISGObject : public virtual cIGZUnknown {  // guess
+public:
+    virtual void SGObject_0(); virtual void SGObject_1(); virtual void SGObject_2(); virtual void SGObject_3();
+    virtual void SGObject_4(); virtual void SGObject_5(); virtual void SGObject_6(); virtual void SGObject_7();
+    virtual void SGObject_8(); virtual void SGObject_9(); virtual void SGObject_10(); virtual void SGObject_11();
+    virtual void SGObject_12(); virtual void SGObject_13(); virtual void SGObject_14(); virtual void SGObject_15();
+    virtual void SGObject_16(); virtual void SGObject_17(); virtual void SGObject_18(); virtual void SGObject_19();
+    virtual void SGObject_20(); virtual void SGObject_21(); virtual void SGObject_22(); virtual void SGObject_23();
+    virtual void SGObject_24(); virtual void SGObject_25(); virtual void SGObject_26(); virtual void SGObject_27();
+    virtual void SGObject_28(); virtual void SGObject_29(); virtual void SGObject_30(); virtual void SGObject_31();
+    virtual void SGObject_32(); virtual void SGObject_33(); virtual void SGObject_34(); virtual void SGObject_35();
+    virtual void SGObject_36(); virtual void SGObject_37(); virtual void SGObject_38(); virtual void SGObject_39();
+    virtual void SGObject_40(); virtual void SGObject_41(); virtual void SGObject_42(); virtual void SGObject_43();
+    virtual void SGObject_44(); virtual void SGObject_45(); virtual void SGObject_46(); virtual void SGObject_47();
+    virtual void SGObject_48(); virtual void SGObject_49(); virtual void SGObject_50(); virtual void SGObject_51();
+    virtual void SGObject_52(); virtual void SGObject_53(); virtual void SGObject_54(); virtual void SGObject_55();
+    virtual void SGObject_56(); virtual void SGObject_57(); virtual void SGObject_58(); virtual void SGObject_59();
+    virtual void SGObject_60(); virtual void SGObject_61(); virtual void SGObject_62(); virtual void SGObject_63();
+    virtual void SGObject_64(); virtual void SGObject_65(); virtual void SGObject_66(); virtual void SGObject_67();
+    virtual void SGObject_68(); virtual void SGObject_69(); virtual void SGObject_70(); virtual void SGObject_71();
+    virtual void SGObject_72(); virtual void SGObject_73(); virtual void SGObject_74(); virtual void SGObject_75();
+    virtual void SGObject_76(); virtual void SGObject_77(); virtual void SGObject_78(); virtual void SGObject_79();
+    virtual void SGObject_80(); virtual void SGObject_81(); virtual void SGObject_82(); virtual void SGObject_83();
+    virtual void SGObject_84(); virtual void SGObject_85(); virtual void SGObject_86(); virtual void SGObject_87();
+    virtual void SGObject_88(); virtual void SGObject_89(); virtual void SGObject_90(); virtual void SGObject_91();
+    virtual void SGObject_92(); virtual void SGObject_93(); virtual void SGObject_94(); virtual void SGObject_95();
+    virtual void SGObject_96(); virtual void SGObject_97(); virtual void SGObject_98(); virtual void SGObject_99();
+    virtual void SGObject_100(); virtual void SGObject_101(); virtual void SGObject_102(); virtual void SGObject_103();
+    virtual void SetMaterial(const char* material, const char* subset, bool flag);  // slot 104, guess
+};
+
 class cTSWinProcCreatePhotoAlbum : public cRZWinProc4,
                                    public cIGZMessageTarget2,
                                    public cITSObjectDialog,
@@ -265,6 +436,7 @@ public:
     virtual cITSObjectDialog* AsITSObjectDialog();
     bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
     void Close();                                                     // guess
+    bool Hide();                                                      // guess
     void HandleOrderAlbum();                                          // guess
     void HandleOrderPrint();                                          // guess
     void AddSelectedEntryToAlbum();                                   // guess
@@ -291,9 +463,9 @@ public:
     cWinPtr<cIGZUnknown> mObject;              // guess
     int mStatus;                               // guess
     cIGZWinTarget* mUnknown68;                 // guess
-    int mUnknown6c;                            // guess
+    cITSObject* mUnknown6c;                    // guess
     int mUnknown70;                            // guess
-    int mUnknown74;                            // guess
+    uint32 mUnknown74;                         // guess
     cRZString mString78;                       // guess
     cRZString mString98;                       // guess
     cRZString mStringB8;                       // guess
@@ -439,6 +611,74 @@ void cTSWinProcCreatePhotoAlbum::RemoveSelectedEntryFromAlbum() {
     mStatus = 2;
     mUnknown68->TargetUnknown20(0, 1);
     Close();
+}
+
+bool cTSWinProcCreatePhotoAlbum::UpdatePreviewThumbnail() {
+    cWinPtr<cIGZUnknown> segment;
+    GetCurrentLotSegment(segment.AsPPVoid());
+    return custom_painting::SaveMaterial(mStringB8, mString78, segment);
+}
+
+bool cTSWinProcCreatePhotoAlbum::UpdateAlbumShotsBin() {
+    if (mSnapshotName == "") return false;
+    custom_painting::LoadPictureFile(mSnapshotName, mObject, 0x16, mUnknown70);
+    if (!mObject) return false;
+    cWinPtr<cIGZUnknown> segment;
+    GetCurrentLotSegment(segment.AsPPVoid());
+    return custom_painting::SaveTexture(mObject, mString78, segment);
+}
+
+bool cTSWinProcCreatePhotoAlbum::SavePainting() {
+    if (!mUnknown6c) return false;
+    cRZAutoRefCount<cISGObject> scene;
+    if (!mUnknown6c->GetSceneObject(0xfa1c39f7, 0xfa1c39ed, (void**)scene.AsPPObj()))
+        return false;
+    scene->SetMaterial(mString98.ToChar(), mStringD8.ToChar(), true);
+    mUnknown6c->Unknown296(true);
+    return true;
+}
+
+void cTSWinProcCreatePhotoAlbum::UpdateSnapshotBin() {
+    if (mUnknown74) return;
+    GetCOM()->CreateGuid(&mUnknown74);
+    mUnknown68->TargetUnknown20(5, (uint16)(mUnknown74 >> 16));
+    mUnknown68->TargetUnknown20(4, (uint16)mUnknown74);
+    mString78.Sprintf("painting_%08lx", mUnknown74);
+    ResolveResourceName(&mString98, mString78.ToChar(), GetOutfitGroup(), 0);
+
+    cITSObject* object = mUnknown6c;
+    if (object) {
+        cITSObjectSelector* selector = object->GetSelector();
+        if (selector) {
+            uint32 group = selector->GetDefinition()->GetValue();
+            mStringB8 = cTSResourceString(0x88, 1, group, 1, 0x2026960b);
+            int index = (uint16)(object->GetTemp(0) + 1);
+            uint32 subGroup = group;
+            switch (object->GetTemp(1)) {
+            case 1:
+                subGroup = selector->GetOtherDefinition()->GetValue();
+                break;
+            case 2:
+                subGroup = 0x7fd46cd0;
+                break;
+            }
+            mStringD8 = cTSResourceString(0x87, index, subGroup, 1, 0x2026960b);
+        }
+    }
+}
+
+void cTSWinProcCreatePhotoAlbum::AddSelectedEntryToAlbum() {
+    mView->AlbumViewUnknown10();
+    mUnknown68->TargetUnknown20(2, mBin->GetSelection() >> 16);
+    mUnknown68->TargetUnknown20(1, mBin->GetSelection());
+    mUnknown68->TargetUnknown20(0, 0);
+    mStatus = 2;
+    Close();
+}
+
+void cTSWinProcCreatePhotoAlbum::Close() {
+    Hide();
+    ReleaseManageExtra(mWindow, 1);
 }
 
 void cTSWinProcCreatePhotoAlbum::PrepareAlbumEntry() {
