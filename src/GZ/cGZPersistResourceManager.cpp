@@ -264,7 +264,7 @@ public:
     virtual bool FindObjectFactory(uint32 type, cIGZPersistResourceFactory** out);
     virtual uint32 GetFactoryCount();
     virtual cIGZPersistResourceFactory* GetFactoryByIndex(uint32 index);
-    virtual void Unknown27();
+    virtual bool AddSegment(cIGZPersistDBSegment* segment);
     virtual bool RegisterDBSegmentFront(cIGZPersistDBSegment& segment);
     virtual bool RegisterDBSegmentBack(cIGZPersistDBSegment& segment);
     virtual bool UnregisterDBSegment(cIGZPersistDBSegment& segment);
@@ -561,11 +561,12 @@ bool cGZPersistResourceManager::RegisterObjectFactory(uint32 classID, uint32 typ
 bool cGZPersistResourceManager::UnregisterObjectFactory(uint32 classID) {
     mFactoryLock.Lock();
     bool result = false;
-    for (std::unordered_multimap<uint32, cIGZPersistResourceFactory*>::iterator it = mFactories.find(classID);
-         it != mFactories.end(); it = mFactories.find(classID)) {
+    std::unordered_multimap<uint32, cIGZPersistResourceFactory*>::iterator it = mFactories.find(classID);
+    while (it != mFactories.end()) {
+        result = true;
         it->second->Release();
         mFactories.erase(it);
-        result = true;
+        it = mFactories.find(classID);
     }
     std::unordered_multimap<uint32, uint32>::iterator typeIt = mTypeToFactory.begin();
     std::unordered_multimap<uint32, uint32>::iterator typeEnd = mTypeToFactory.end();
@@ -620,6 +621,10 @@ cIGZPersistResourceFactory* cGZPersistResourceManager::GetFactoryByIndex(uint32 
     }
     mFactoryLock.Unlock();
     return factory;
+}
+
+bool cGZPersistResourceManager::AddSegment(cIGZPersistDBSegment* segment) {
+    return RegisterDBSegmentFront(*segment);
 }
 
 bool cGZPersistResourceManager::RegisterDBSegmentFront(cIGZPersistDBSegment& segment) {
@@ -847,8 +852,7 @@ uint32 cGZPersistResourceManager::GetAvailableResourceList(tKeyVector* list, cIG
     mSegmentLock.Lock();
     uint32 count = 0;
     for (tSegmentIterator it = mSegments.begin(), end = mSegments.end(); it != end; ++it) {
-        cIGZPersistDBSegment* segment = *it;
-        count += segment->GetResourceKeyList(list, filter);
+        count += (*it)->GetResourceKeyList(list, filter);
     }
     mSegmentLock.Unlock();
     return count;
@@ -866,13 +870,16 @@ bool cGZPersistResourceManager::GetCachedResource(const cGZPersistResourceKey& k
     mCacheLock.Lock();
     tStrategyIterator it = mStrategies.begin();
     while (it != mStrategies.end()) {
-        cCacheStrategyRef strategy(it->mPtr);
-        if (strategy.mPtr->GetResource(key, resource.AsPPObj())) {
+        cIGZPersistCacheStrategy* strategy = it->mPtr;
+        if (strategy) strategy->AddRef();
+        if (strategy->GetResource(key, resource.AsPPObj())) {
             bool result = resource.mPtr->QueryInterface(id, out);
+            if (strategy) strategy->Release();
             mCacheLock.Unlock();
             return result;
         }
         ++it;
+        if (strategy) strategy->Release();
     }
     mCacheLock.Unlock();
     return false;
