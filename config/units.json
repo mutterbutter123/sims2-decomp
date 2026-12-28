@@ -24359,6 +24359,7 @@
    "??_GcTSWinProcLearnedBehaviorThumbnail@@UAEPAXI@Z": "a07d5027",
    "?GetTooltipID@cTSWinProcLearnedBehaviorThumbnail@@UAEIXZ": "a07d5046",
    "?QueryInterface@cTSWinProcLearnedBehaviorThumbnail@@UAE_NIPAPAX@Z": "a07d5055",
+   "?SetBehavior@cTSWinProcLearnedBehaviorThumbnail@@QAEXPAVcITSLearnedBehavior@@_N@Z": "a07d52d1",
    "?onAttach@cTSWinProcLearnedBehaviorThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d5318",
    "?onDetach@cTSWinProcLearnedBehaviorThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d5468"
   },
