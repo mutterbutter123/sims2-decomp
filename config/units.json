@@ -21,6 +21,7 @@
    "?GZFontSys@@YAPAVcIGZFontSys@@XZ": "a09c5baa",
    "?GZLanguageManager@@YAPAVcIGZLanguageManager@@XZ": "a09c5a5d",
    "?GetGZMessageSink@@YAPAVcIGZMessageSink@@XZ": "a09c5bd6",
+   "?GetGZResourceManager@@YAPAVcIGZPersistResourceManager@@XZ": "a09c5b26",
    "?GetGraphicSystem@@YAPAVcIGZGraphicSystem@@XZ": "a09c5a05",
    "?GetHitMan@@YAPAVcIHitMan@@XZ": "a09c5a31",
    "?GetMessageServer@@YAPAVcIGZMessageServer@@XZ": "a09c5a89",

@@ -10102,6 +10102,7 @@
  "?gGZMessageServer@@3PAVcIGZMessageServer@@A": "a10f519c",
  "?gGZMessageSink@@3PAVcIGZMessageSink@@A": "a10f51ac",
  "?gGZMessageTarget@@3PAVcIGZMessageTarget@@A": "a10f5198",
+ "?gGZResourceManager@@3PAVcIGZPersistResourceManager@@A": "a10f51a8",
  "?gGZSound@@3PAVcTSSound@@A": "a10f51b4",
  "?gGameMode@@3PAVcTSGameMode@@A": "a10cc2ac",
  "?gGameTipService@@3PAVcITSGameTipService@@A": "a10faf8c",
