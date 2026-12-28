@@ -24180,11 +24180,20 @@
  },
  "src/TSUI/cTSWinProcDressEmployeeDlg.cpp": {
   "category": "game",
+  "copies": {
+   "?_Tidy@?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@AAEXXZ": "a022586c"
+  },
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Destroy_range@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@YAXPAV?$cRZAutoRefCount@VcIGZUnknown@@@@QAV1@AAV?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@0@@Z": "a02226cc",
+   "??1cTSWinProcDressEmployeeDialog@@UAE@XZ": "a06eeff4",
+   "??_G?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcDressEmployeeDialog@@UAEPAXI@Z": "a06ef0ab",
+   "?ActivateCASComponent@cTSWinProcDressEmployeeDialog@@QAEXW4eComponentIndex@1@@Z": "a06ef0cd",
    "?AsITSObjectDialog@cTSWinProcDressEmployeeDialog@@UAEPAVcITSObjectDialog@@XZ": "a06ef146",
    "?AttachCASComponents@cTSWinProcDressEmployeeDialog@@QAE_NXZ": "a06ef396",
    "?AttachCategoryTabs@cTSWinProcDressEmployeeDialog@@QAE_NXZ": "a06ef34a",
+   "?AttachSimViewWin@cTSWinProcDressEmployeeDialog@@QAEXXZ": "a06ef68e",
    "?DoWinProcMessage@cTSWinProcDressEmployeeDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06ef49c",
    "?GetUIScriptID@cTSWinProcDressEmployeeDialog@@UAEIXZ": "a06ef688",
    "?InitCASComponents@cTSWinProcDressEmployeeDialog@@QAE_NXZ": "a06ef3e3",
@@ -24192,13 +24201,22 @@
    "?OnPrevious@cTSWinProcDressEmployeeDialog@@QAE_NXZ": "a06ef78b",
    "?QueryInterface@cTSWinProcDressEmployeeDialog@@UAE_NIPAPAX@Z": "a06ef836",
    "?SetObject@cTSWinProcDressEmployeeDialog@@UAEXPAVcITSObject@@I@Z": "a06efd83",
+   "?UpdateControls@cTSWinProcDressEmployeeDialog@@QAEXXZ": "a06efdf2",
+   "?UpdatePreview@cTSWinProcDressEmployeeDialog@@QAEXI@Z": "a06efeec",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@AAEXXZ": "a022586c",
    "?clear@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@QAEXXZ": "a022ea82",
    "?onAttach@cTSWinProcDressEmployeeDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06eff84",
    "?onBtnClickedID@cTSWinProcDressEmployeeDialog@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06effea",
    "?onCommand@cTSWinProcDressEmployeeDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f004d",
    "?onDetach@cTSWinProcDressEmployeeDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f00b5"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinProcDressEmployeeDialog@@UAE@XZ": "a0d1a1f0",
+   "__ehhandler$??_G?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?ActivateCASComponent@cTSWinProcDressEmployeeDialog@@QAEXW4eComponentIndex@1@@Z": "a0d1bd7d",
+   "__ehhandler$?AttachSimViewWin@cTSWinProcDressEmployeeDialog@@QAEXXZ": "a0d5d2dd"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcEditPlaylistDlg.cpp": {
