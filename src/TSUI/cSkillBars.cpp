@@ -2,6 +2,18 @@
 //
 // guess: the class, member and method names here are inferred from behaviour.
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
+
+template <class T>
+cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
+    if (other != mPtr) {
+        T* old = mPtr;
+        if (other) other->AddRef();
+        mPtr = other;
+        if (old) old->Release();
+    }
+    return *this;
+}
 
 // guess: the bar widget.  Only the vtable slots the game actually calls are
 // named; the placeholders keep the slot numbering honest.
@@ -26,9 +38,10 @@ public:
 class cSkillBars {  // guess
 public:
     void Reset();  // guess
+    void Clear();  // guess
 
-    uint32 mUnknown00;      // guess
-    cIGZWinBar* mBars[10];  // guess
+    uint32 mUnknown00;                              // guess
+    cRZAutoRefCount<cIGZWinBar> mBars[10];          // guess
 };
 
 void cSkillBars::Reset() {
@@ -38,5 +51,11 @@ void cSkillBars::Reset() {
             bar->SetValue(bar->GetValue(0, 0));
             bar->SetVisible(true);
         }
+    }
+}
+
+void cSkillBars::Clear() {
+    for (int i = 0; i < 10; i++) {
+        mBars[i] = 0;
     }
 }
