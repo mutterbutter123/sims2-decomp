@@ -4864,6 +4864,7 @@
  "src/GZ/cGZWinGrid_CellFormat.cpp": {
   "category": "game",
   "functions": {
+   "??0CellFormatExtra@cIGZWinGrid@@QAE@ABUCellFormat@1@@Z": "a0940a96",
    "??0CellFormat@cIGZWinGrid@@QAE@XZ": "a0940a6e",
    "??3CellFormat@cIGZWinGrid@@SAXPAX@Z": "a0940ec0"
   },
