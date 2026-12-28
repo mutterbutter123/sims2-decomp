@@ -993,7 +993,6 @@ public:
 
     void DoUpdate(cTSMetaPerson& person, int a, int b);  // guess
     void Process(int a, int b);                          // guess
-    void Process(int a, short b);                        // guess
     void Reset(int a);                                   // guess
     cTSPersonWants* GetPersonWants(short id);            // guess
     cITSNeighborhoodAgent* GetNeighborhoodAgent();       // guess
