@@ -22,6 +22,8 @@ class cIGZFontRenderer : public cIGZUnknown {};
 
 class cIGZSystemService : public cIGZUnknown {
 public:
+    virtual bool Init() = 0;                     // guess
+    virtual bool Shutdown() = 0;                 // guess
     virtual uint32 GetServiceID() = 0;           // guess
     virtual void SetServiceID(uint32 id) = 0;    // guess
     virtual uint32 GetServicePriority() = 0;     // guess
@@ -364,26 +366,22 @@ uint32 cGZFontSys::EnumerateFontSubstitutions(const cIGZString& name, cIGZString
     return 0;
 }
 
-// Not matching yet
 bool cGZFontSys::IsFontAvailable(const cIGZString& name, uint32 style, long size) {
-    bool result = false;
     cRZString lowerName(name);
     lowerName.MakeLower();
-    tNameMap::iterator found = mNames.find(lowerName);
-    if (found != mNames.end()) {
+    if (mNames.find(lowerName) != mNames.end()) {
+        uint32 wanted = size & 3;
         tFamilyMap::iterator end = mFamilies.end();
         for (tFamilyMap::iterator it = mFamilies.begin(); it != end; ++it) {
-            if (it->second.mStyle != (size & 3))
+            if (it->second.mStyle != wanted)
                 continue;
             cRZString familyName(it->second.mName);
             familyName.MakeLower();
-            if (familyName == lowerName) {
-                result = true;
-                break;
-            }
+            if (familyName == lowerName)
+                return true;
         }
     }
-    return result;
+    return false;
 }
 
 bool cGZFontSys::IsSubstitutionAvailable(const cIGZString& name, cIGZString& substitution) {
