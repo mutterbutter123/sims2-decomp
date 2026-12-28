@@ -655,3 +655,11 @@ bool cTSUserToolFireplace::Grabbable(cIObject* object) {
     }
     return false;
 }
+
+bool IsFireplaceObject(cITSObject* object) {
+    int first;
+    int second;
+    int type;
+    if (!object || !GetObjectInfo(object, &first, &second, &type)) return false;
+    return type == 4;
+}
