@@ -20287,6 +20287,7 @@
  "src/TS/cTSWantInstance.cpp": {
   "category": "game",
   "functions": {
+   "??2cTSWantInstance@@SAPAXI@Z": "a054e570",
    "??_GcTSWantInstance@@UAEPAXI@Z": "a054e6a0",
    "?AddRef@cTSWantInstance@@UAEIXZ": "a0145260",
    "?AddRef@cTSWantInstance@@W3AEIXZ": "a01448e9",
