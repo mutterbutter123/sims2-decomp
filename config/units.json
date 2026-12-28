@@ -21304,6 +21304,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TSUI/SendWindowMessageValues.cpp": {
+  "category": "game",
+  "functions": {
+   "?SendWindowMessageValues@@YA_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0b6e1d0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/TSUI/TSUIUtils.cpp": {
   "category": "game",
   "functions": {
