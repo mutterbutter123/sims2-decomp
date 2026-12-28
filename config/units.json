@@ -10750,6 +10750,16 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cStockInventory.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cStockInventory@@QAE@XZ": "a054da10"
+  },
+  "locals": {
+   "__ehhandler$??1cStockInventory@@QAE@XZ": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSAlbumEntryLoader.cpp": {
   "category": "game",
   "functions": {
