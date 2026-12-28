@@ -55,6 +55,7 @@ public:
 
 class cTSUIThumbnailFactoryFloorPattern : public cTSUIThumbnailFactorySceneBased {
 public:
+    static cITSUIThumbnailFactory* Create();  // guess
     cTSUIThumbnailFactoryFloorPattern();
     virtual ~cTSUIThumbnailFactoryFloorPattern();
 };
@@ -131,6 +132,12 @@ cTSUIThumbnailFactoryRoofPattern::cTSUIThumbnailFactoryRoofPattern() {}
 cTSUIThumbnailFactoryModularStairs::cTSUIThumbnailFactoryModularStairs() {}
 
 cTSUIThumbnailFactoryFloorPattern::cTSUIThumbnailFactoryFloorPattern() {}
+
+cTSUIThumbnailFactoryFloorPattern::~cTSUIThumbnailFactoryFloorPattern() {}
+
+cITSUIThumbnailFactory* cTSUIThumbnailFactoryFloorPattern::Create() {
+    return new cTSUIThumbnailFactoryFloorPattern;
+}
 
 cTSUIThumbnailFactoryFireplace::cTSUIThumbnailFactoryFireplace() {}
 
