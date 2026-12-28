@@ -5876,6 +5876,7 @@
  "?CanDrag@cTSUserToolObject@@QAE_NXZ": "a067f078",
  "?CanMoveLeft@cTSWinProcSortDialog@@QAE_NXZ": "a07d8f96",
  "?CanMoveRight@cTSWinProcSortDialog@@QAE_NXZ": "a07d8fb4",
+ "?CanPickUpGroup@@YA_NHPAUcPlacementErrorList@@@Z": "a079802d",
  "?CanPlace@cTSUserToolObject@@QAE_NXZ": "a04749c0",
  "?CanPlaceCurvedPool@cTSUserToolCurvedPool@@QAE_NXZ": "a06a9008",
  "?CanPlaceLot@cTSUserToolPlaceLotFromInventory@@QAE_NHPAVcITSInventoryLot@@UcRZPoint@@J_N@Z": "a07ac904",
