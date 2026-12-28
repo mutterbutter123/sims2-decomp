@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <string.h>
+#include <algorithm>
 #include <map>
 #include <set>
 #include <list>
@@ -22,6 +23,7 @@ public:
 };
 
 extern const float kScoreDivisor;  // guess
+extern const int kScoreBands[];    // guess
 
 struct cTSWantFlags {  // guess
     int mUnknown0;
@@ -50,10 +52,34 @@ public:
     int m1C;  // guess
 };
 
+class cTSWantTarget {  // guess
+public:
+    virtual void TargetUnknown00();
+    virtual void TargetUnknown01();
+    virtual void TargetUnknown02();
+    virtual void TargetUnknown03();
+    virtual void TargetUnknown04();
+    virtual void TargetUnknown05();
+    virtual void TargetUnknown06();
+    virtual void TargetUnknown07();
+    virtual void TargetUnknown08();
+    virtual void TargetUnknown09();
+    virtual void TargetUnknown10();
+    virtual void TargetUnknown11();
+    virtual void TargetUnknown12();
+    virtual void TargetUnknown13();
+    virtual void TargetUnknown14();
+    virtual void TargetUnknown15();
+    virtual void TargetUnknown16();
+    virtual int TargetMethod44();   // guess
+    virtual void TargetUnknown18();
+    virtual int TargetMethod4c();   // guess
+};
+
 class cITSWantInstance : public cIGZUnknown {
 public:
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual bool Unknown03(cITSWantInstance* other);  // guess
+    virtual bool Unknown04(cITSWantInstance* other);  // guess
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
@@ -61,7 +87,7 @@ public:
     virtual void Unknown09();
     virtual void Unknown10();
     virtual void Unknown11();
-    virtual void Unknown12();
+    virtual cTSWantTarget* Unknown12();  // guess
     virtual int GetType();   // guess
     virtual cTSWantFlags* GetFlags();  // guess
     virtual void WantUnknown15();
@@ -74,7 +100,7 @@ public:
     virtual void WantUnknown22();
     virtual void WantUnknown23();
     virtual void WantUnknown24();
-    virtual void WantUnknown25();
+    virtual float WantUnknown25();  // guess
     virtual void WantUnknown26();
     virtual void WantUnknown27();
     virtual void WantUnknown28();
@@ -82,7 +108,7 @@ public:
     virtual void WantUnknown30();
     virtual void WantUnknown31();
     virtual void WantUnknown32();
-    virtual void WantUnknown33();
+    virtual void WantUnknown33(float value);  // guess
     virtual void WantUnknown34();
     virtual void WantUnknown35();
     virtual void WantUnknown36();
@@ -740,6 +766,7 @@ public:
     void CallA(int value);  // guess
     void CallB(int value);  // guess
     void Init();  // guess
+    void Tick();  // guess
     void GetActiveWants(std::list<cRZAutoRefCount<cITSWantInstance>, cRZAllocator<cRZAutoRefCount<cITSWantInstance> > >& list, int value);  // guess
     char mUnknown[0x10];
 };
@@ -823,7 +850,7 @@ public:
     virtual void SetScore(cITSPerson* person, int score, bool flag);  // guess
     virtual void SetLevel(cITSPerson* person, int level);             // guess
     virtual int Adjust(int type, int score);                          // guess
-    virtual void Unknown43();
+    virtual int Unknown43(int ageStage, int value);                   // guess
     virtual void Notify(void* data);  // guess
     virtual void Unknown45();
     virtual void Unknown46(short id);
@@ -898,7 +925,10 @@ public:
     void MarkAchievedP(cITSPerson* person, cITSWantInstance* object);
     void RequestUpdate(short id, int a, int b);
     void FlushUpdates();
+    void SetScore(cITSPerson* person, int score, bool flag);
     void SetLevel(cITSPerson* person, int level);
+    int Adjust(int type, int score);       // guess
+    int Unknown43(int ageStage, int value);  // guess
     void Notify(void* data);
     void CallFirst(short id, int value);
     void CallSecond(short id, int value);
@@ -921,6 +951,12 @@ public:
     void ReadTunableValues();
     void AddIsBornAchievement(short id);
     void SetupPersonWants(short id);  // guess
+    void RestartTick(bool catchUp);  // guess
+    void ScoreCandidates(cITSPerson* person, std::vector<cITSWantInstance*>& candidates);  // guess
+    float ScoreWant(cITSPerson* person, cITSWantInstance* want, int flag);  // guess
+    int IndexOfMatchingEvent(cITSWantInstance* item, std::vector<cITSWantInstance*>& list, cITSWantInstance** out);  // guess
+    int IndexOfMatch(cITSWantInstance* item, std::vector<cITSWantInstance*>& list, cITSWantInstance** out);  // guess
+    bool IsWantAllowed(cITSWantInstance* want);  // guess
 
     void DoUpdate(cTSMetaPerson& person, int a, int b);  // guess
     void Process(int a, int b);                          // guess
@@ -1589,4 +1625,175 @@ public:
 std::vector<int>& cTSWantVecHolder::Copy(const std::vector<int>& other) {
     if (&mVec != &other) mVec.assign(other.begin(), other.end());
     return mVec;
+}
+
+void GetTunableSkills(std::set<short>* skills) {
+    short ids[] = {9, 10, 12, 11, 17, 18, 15};
+    skills->insert(ids, ids + 7);
+}
+
+bool WantScoreGreater(cITSWantInstance* a, cITSWantInstance* b) {  // guess
+    return a->WantUnknown25() > b->WantUnknown25();
+}
+
+void cTSWantSimulator::ScoreCandidates(cITSPerson* person, std::vector<cITSWantInstance*>& candidates) {
+    for (std::vector<cITSWantInstance*>::iterator it = candidates.begin(); it != candidates.end(); ++it) {
+        cITSWantInstance* want = *it;
+        float score = ScoreWant(person, want, 0);
+        want->WantUnknown33(score);
+    }
+    std::sort(candidates.begin(), candidates.end(), WantScoreGreater);
+}
+
+int cTSWantSimulator::IndexOfMatchingEvent(cITSWantInstance* item, std::vector<cITSWantInstance*>& list, cITSWantInstance** out) {
+    for (size_t i = 0; i < list.size(); i++) {
+        cITSWantInstance* current = list[i];
+        *out = current;
+        if (current && current->Unknown04(item)) return (int)i;
+    }
+    *out = 0;
+    return -1;
+}
+
+int cTSWantSimulator::IndexOfMatch(cITSWantInstance* item, std::vector<cITSWantInstance*>& list, cITSWantInstance** out) {
+    for (size_t i = 0; i < list.size(); i++) {
+        cITSWantInstance* current = list[i];
+        *out = current;
+        if (current && current->Unknown03(item)) return (int)i;
+    }
+    *out = 0;
+    return -1;
+}
+
+void cTSWantSimulator::RestartTick(bool catchUp) {
+    if (catchUp) {
+        for (std::map<short, int>::iterator it = mPeople.begin(); it != mPeople.end(); ++it) {
+            ((cTSPersonWants*)it->second)->Tick();
+        }
+    }
+    mCounter = 0;
+    for (std::map<short, int>::iterator it = mPeople.begin(); it != mPeople.end(); ++it) {
+        ((cTSPersonWants*)it->second)->Tick();
+    }
+}
+
+int cTSWantSimulator::Adjust(int ageStage, int value) {
+    if (value < -0x50000) value = -0x50000;
+    if (value > 0x4fff6) value = 0x4fff6;
+    std::vector<int>& thresholds = mThresholds[ageStage];
+    int score = 0;
+    if (thresholds.size() >= 7) {
+        int level = 0;
+        if (value >= thresholds[1]) level = 1;
+        if (value >= thresholds[2]) level = 2;
+        if (value >= thresholds[3]) level = 3;
+        if (value >= thresholds[4]) level = 4;
+        if (value >= thresholds[5]) level = 5;
+        int low = thresholds[level];
+        int high = thresholds[level + 1];
+        int bandLow = kScoreBands[level];
+        int bandHigh = kScoreBands[level + 1];
+        float x = (float)(value - low) / (float)(high - low);
+        x = 0.0f > x ? 0.0f : x;
+        x = 1.0f < x ? 1.0f : x;
+        float result = (float)(bandHigh - bandLow) * x + (float)bandLow;
+        union {
+            float mFloat;
+            int mInt;
+        } bits;
+        bits.mFloat = result + 12582912.0f;
+        score = bits.mInt - 0x4b400000;
+        if (score < -100) score = -100;
+        if (score > 100) score = 100;
+    }
+    return score;
+}
+
+// Not matching yet
+int cTSWantSimulator::Unknown43(int ageStage, int score) {
+    if (score < -100) score = -100;
+    if (score > 100) score = 100;
+    int level = 0;
+    if (score >= -50) level = 1;
+    if (score >= 0) level = 2;
+    if (score >= 25) level = 3;
+    if (score >= 50) level = 4;
+    if (score >= 75) level = 5;
+    int bandLow = kScoreBands[level];
+    int bandHigh = kScoreBands[level + 1];
+    float x = (float)(score - bandLow) / (float)(bandHigh - bandLow);
+    x = 0.0f > x ? 0.0f : x;
+    x = 1.0f < x ? 1.0f : x;
+    std::vector<int>& thresholds = mThresholds[ageStage];
+    int value;
+    if (thresholds.size() >= 7) {
+        int low = thresholds[level];
+        int high = thresholds[level + 1];
+        float result = (float)(high - low) * x + (float)low;
+        union {
+            float mFloat;
+            int mInt;
+        } bits;
+        bits.mFloat = result + 12582912.0f;
+        value = bits.mInt - 0x4b400000;
+    } else {
+        value = 0;
+    }
+    int minValue = -1000;
+    int maxValue = 16000;
+    if (thresholds.size() != 0) {
+        minValue = thresholds[0];
+        if (thresholds.size() >= 7) maxValue = thresholds[6];
+    }
+    if (value < minValue) value = minValue;
+    if (value > maxValue) value = maxValue;
+    if (value < -327680) value = -327680;
+    if (value > 327670) value = 327670;
+    return value;
+}
+
+// Not matching yet
+void cTSWantSimulator::SetScore(cITSPerson* person, int value, bool isScore) {
+    if (!person) return;
+    if (person->GetData(0xc1, 1)) return;
+    int storedValue = value;
+    int score = value;
+    if (isScore) {
+        if (score < -100) score = -100;
+        if (score > 100) score = 100;
+        storedValue = Unknown43(person->GetAspiration(), score);
+    } else {
+        if (storedValue < -0x50000) storedValue = -0x50000;
+        if (storedValue > 0x4fff6) storedValue = 0x4fff6;
+        score = Adjust(person->GetAspiration(), storedValue);
+    }
+    person->SetData(0xa2, storedValue / 10, true);
+    person->SetData(0xa0, score, true);
+    cTSWantMessagePtr message(new cTSWantMessage);
+    if (message.mPtr) {
+        message.mPtr->SetType(0x2d2fa4e7);
+        message.mPtr->SetData(person);
+        GetMessageServer()->Post(message.mPtr, 0);
+    }
+}
+
+// Not matching yet
+bool cTSWantSimulator::IsWantAllowed(cITSWantInstance* want) {
+    if (!want) return false;
+    if (!want->Unknown12()) return false;
+    if (!(mFlags & want->Unknown12()->TargetMethod4c())) return false;
+    cTSWantFlags* flags = want->GetFlags();
+    if (flags->mUnknown0 != 3) return true;
+    int value = 0;
+    if (!GetValue((short)flags->mUnknown4, &value)) return false;
+    int kind = want->Unknown12()->TargetMethod44();
+    switch (kind) {
+    case 3:
+        if (value <= flags->mUnknown8) return false;
+        return true;
+    case 5:
+        if (value >= flags->mUnknown8) return true;
+        return false;
+    }
+    return true;
 }
