@@ -76,6 +76,14 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/RZTextTrail.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetCharLength@@YAIIH@Z": "a01b06a6"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/GZ/SetEnvironmentValue.cpp": {
   "category": "game",
   "functions": {
