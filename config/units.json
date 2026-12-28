@@ -9234,6 +9234,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/ObjectToolQueries.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetRotationFlags@@YAGH@Z": "a067cbec"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/StringNotEqual.cpp": {
   "category": "game",
   "functions": {
