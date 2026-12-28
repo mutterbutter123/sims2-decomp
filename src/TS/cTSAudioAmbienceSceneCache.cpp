@@ -78,6 +78,8 @@ public:
 // guess: stub, so that the vtable and ??_G are emitted
 cTSAudioAmbienceSceneCache::cTSAudioAmbienceSceneCache() {}
 
+cTSAudioAmbienceSceneCache::~cTSAudioAmbienceSceneCache() {}
+
 bool cTSAudioAmbienceSceneCache::Shutdown() {
     ReleasePartitions();
     return true;
