@@ -23272,6 +23272,7 @@
    "?GetUIScriptID@cTSWinProcFoodJudgingTableDialog@@UAEIXZ": "a0700d41",
    "?OnOk@cTSWinProcFoodJudgingTableDialog@@UAE_NXZ": "a0700d47",
    "?QueryInterface@cTSWinProcFoodJudgingTableDialog@@UAE_NIPAPAX@Z": "a07151bd",
+   "?UpdateSelection@cTSWinProcFoodJudgingTableDialog@@QAEXXZ": "a0700e67",
    "?onAttach@cTSWinProcFoodJudgingTableDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0700e89",
    "?onDetach@cTSWinProcFoodJudgingTableDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f529b"
   },
