@@ -11656,11 +11656,16 @@
    "??$?0_K@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@_KPAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@_KPAX@std@@@1@$$QA_K@Z": "a0234079",
    "??$_Emplace@_K@?$list@_KV?$allocator@_K@std@@@std@@QAEPAU?$_List_node@_KPAX@1@QAU21@$$QA_K@Z": "a02340c1",
    "??$_Free_non_head@V?$allocator@U?$_List_node@_KPAX@std@@@std@@@?$_List_node@_KPAX@std@@SAXAAV?$allocator@U?$_List_node@_KPAX@std@@@1@PAU01@@Z": "a0218351",
+   "??0?$list@_KV?$allocator@_K@std@@@std@@QAE@XZ": "a0234122",
+   "??0cTSAudioSoundPlaylist@@QAE@XZ": "a023413f",
    "??1cTSAudioSoundPlaylist@@UAE@XZ": "a02341a8",
    "??_GcTSAudioSoundPlaylist@@UAEPAXI@Z": "a02341c8",
    "?Add@cTSAudioSoundPlaylist@@UAE_NII@Z": "a02341e7",
    "?ClearFlags@cTSAudioSoundPlaylist@@UAEXI@Z": "a023420e",
+   "?Create@cTSAudioSoundPlaylist@@SAPAVcITSAudioSoundPlaylist@@XZ": "a023421a",
    "?GetNext@cTSAudioSoundPlaylist@@UAE_KXZ": "a023425d",
+   "?Init@cTSAudioSoundPlaylist@@UAE_NXZ": "a02342a0",
+   "?Playlist13@cTSAudioSoundPlaylist@@UAEIXZ": "a0234257",
    "?QueryInterface@cTSAudioSoundPlaylist@@UAE_NIPAPAX@Z": "a02342c6",
    "?Remove@cTSAudioSoundPlaylist@@UAE_NII@Z": "a02343b8",
    "?RemoveAll@cTSAudioSoundPlaylist@@UAE_NXZ": "a02343ff",
@@ -11672,7 +11677,9 @@
    "?erase@?$list@_KV?$allocator@_K@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@_K@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@_K@std@@@std@@@2@@Z": "a0234441"
   },
   "locals": {
-   "__ehhandler$??$?0_K@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@_KPAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@_KPAX@std@@@1@$$QA_K@Z": "a0d202a6"
+   "__ehhandler$??$?0_K@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@_KPAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@_KPAX@std@@@1@$$QA_K@Z": "a0d202a6",
+   "__ehhandler$??0cTSAudioSoundPlaylist@@QAE@XZ": "a0d221a7",
+   "__ehhandler$?Create@cTSAudioSoundPlaylist@@SAPAVcITSAudioSoundPlaylist@@XZ": "a0d221c5"
   },
   "profile": "cpp_size"
  },
