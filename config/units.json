@@ -28927,6 +28927,14 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/rz/RZMemset.cpp": {
+  "category": "game",
+  "functions": {
+   "?RZMemset@@YAPAXPAXEI@Z": "a01b2d1b"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/rz/ServiceGetters.cpp": {
   "category": "game",
   "functions": {
