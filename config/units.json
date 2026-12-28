@@ -27447,6 +27447,7 @@
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Destroy_range@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@YAXPAV?$cRZAutoRefCount@VcIGZUnknown@@@@QAV1@AAV?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@0@@Z": "a02226cc",
+   "??0cTSWinProcSimEditorDialog@@QAE@I@Z": "a07c70b5",
    "??1cTSWinProcSimEditorDialog@@UAE@XZ": "a06fbb98",
    "??_EcTSWinProcSimEditorDialog@@WDCA@AEPAXI@Z": "a07c7139",
    "??_G?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAXI@Z": "a021450d",
@@ -27464,9 +27465,11 @@
    "?CopySim@cTSWinProcSimEditorDialog@@QAEJJ@Z": "a07c7281",
    "?CreateSim@cTSWinProcSimEditorDialog@@QAEJII@Z": "a07c7297",
    "?DoWinProcMessage@cTSWinProcSimEditorDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07c72b1",
+   "?Find@cCASTabs@@QAEPAVcTSCASPage@@I@Z": "a07c3e56",
    "?GetButtonID@cCASTabs@@QAEIH@Z": "a07c3ea2",
    "?GetNeighborID@cTSWinProcSimEditorDialog@@UAEJXZ": "a07c735a",
    "?GetOutfitPage@cTSWinProcSimEditorDialog@@QAEIXZ": "a07c732c",
+   "?GetPage@cCASTabs@@QAEPAVcTSCASPage@@H@Z": "a07c3bb4",
    "?GetPanel@cTSWinProcSimEditorDialog@@QAEPAVcTSCASPage@@I@Z": "a07c734f",
    "?GetSelectedPage@cCASTabs@@QAEPAVcTSCASPage@@XZ": "a07c3dee",
    "?NotifyComponentChange@cTSWinProcSimEditorDialog@@UAEXI@Z": "a07c75b6",
@@ -27476,8 +27479,10 @@
    "?Release@cTSWinProcSimEditorDialog@@WDCA@AEIXZ": "a07c745b",
    "?Release@cTSWinProcSimEditorDialog@@WDCM@AEIXZ": "a07c7466",
    "?SaveEditedSim@cTSWinProcSimEditorDialog@@UAEXXZ": "a07c7471",
+   "?SelectWindow@cCASTabs@@QAEXI@Z": "a07c3c99",
    "?SetNeighborID@cTSWinProcSimEditorDialog@@UAEXJ_N@Z": "a07c7527",
    "?SetOutfitPage@cTSWinProcSimEditorDialog@@QAEXI@Z": "a07c7166",
+   "?UpdatePreview@cTSWinProcSimEditorDialog@@UAE_NXZ": "a07c7361",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy@?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@AAEXXZ": "a022586c",
    "?onAttach@cTSWinProcSimEditorDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c75cf",
@@ -27485,10 +27490,13 @@
   },
   "locals": {
    "??_EcTSWinProcSimEditorDialog@@UAEPAXI@Z": "a07c7144",
+   "__ehhandler$??0cTSWinProcSimEditorDialog@@QAE@I@Z": "a0d6a54b",
    "__ehhandler$??_G?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?AttachCASComponents@cTSWinProcSimEditorDialog@@QAEXXZ": "a0d1fdfd",
+   "__ehhandler$?GetPage@cCASTabs@@QAEPAVcTSCASPage@@H@Z": "a0d5683b",
    "__ehhandler$?SaveEditedSim@cTSWinProcSimEditorDialog@@UAEXXZ": "a0d6a588",
-   "__ehhandler$?SetOutfitPage@cTSWinProcSimEditorDialog@@QAEXI@Z": "a0d4cf9f"
+   "__ehhandler$?SetOutfitPage@cTSWinProcSimEditorDialog@@QAEXI@Z": "a0d4cf9f",
+   "__ehhandler$?UpdatePreview@cTSWinProcSimEditorDialog@@UAE_NXZ": "a0d6a56c"
   },
   "profile": "cpp_size"
  },
