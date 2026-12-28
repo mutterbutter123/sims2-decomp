@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
 
 class cIGZIStream;
 
@@ -45,11 +46,13 @@ public:
 
     uint32 mRefCount;    // guess
     bool mbNativeOrder;  // guess
-    uint32 mUnknownC;    // guess
+    cRZAutoRefCount<cIGZUnknown> mOwner;  // guess: releases the owner on destruction
 };
 
 // guess: stands in for the constructor, so the deleting destructor is emitted here
 cRZIStream::cRZIStream() {}
+
+cRZIStream::~cRZIStream() {}
 
 bool cRZIStream::QueryInterface(uint32 id, void** out) {
     switch (id) {
