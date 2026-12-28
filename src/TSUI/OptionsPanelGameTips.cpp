@@ -1,7 +1,41 @@
 // cTSWinProcOptionsPanelGameTips: the game tips page of the options dialog.
+#include <algorithm>
 #include <map>
 #include <vector>
+#include "cRZString.h"
 #include "cRZAutoRefCount.h"
+
+template <>
+class cRZAutoRefCount<cIGZUnknown> {  // guess
+public:
+// Not matching yet
+    cRZAutoRefCount() : mPtr(0) {}
+// Not matching yet
+    explicit cRZAutoRefCount(cIGZUnknown* other) : mPtr(other) {
+        if (mPtr) mPtr->AddRef();
+    }
+// Not matching yet
+    cRZAutoRefCount(const cRZAutoRefCount& other) : mPtr(other.mPtr) {
+        if (mPtr) mPtr->AddRef();
+    }
+// Not matching yet
+    ~cRZAutoRefCount() {
+        if (mPtr) mPtr->Release();
+    }
+    cRZAutoRefCount& operator=(cIGZUnknown* other);
+// Not matching yet
+    cRZAutoRefCount& operator=(const cRZAutoRefCount& other) {
+        if (&other != this) operator=(other.mPtr);
+        return *this;
+    }
+// Not matching yet
+    cIGZUnknown* operator->() const { return mPtr; }
+// Not matching yet
+    operator cIGZUnknown*() const { return mPtr; }
+// Not matching yet
+    cIGZUnknown** AsPPObj() { return &mPtr; }
+    cIGZUnknown* mPtr;
+};
 
 struct cGZMessage {  // guess
     uint32 mType;   // guess
@@ -160,6 +194,8 @@ class cTSWinProcOptionsSubPanel : public cRZWinProc4,
                                   public cITSWinProcOptionsSubPanel,
                                   public cIGZMessageTarget2 {  // guess
 public:
+    cTSWinProcOptionsSubPanel();  // guess
+    virtual ~cTSWinProcOptionsSubPanel();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -180,11 +216,141 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    void* GetSelectedTip();              // guess
+    void SetTips(void* tips, bool update);  // guess
     char mData[0x15c];  // guess
 };
 
 unsigned int GetNeighborhoodCount();
 unsigned int GetInstalledExpansionFlags();
+void SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);  // guess
+bool GetUIResource(uint32 type, uint32 group, void** out, uint32 instance);  // guess
+
+class cITSGameTip : public cIGZUnknown {  // guess
+public:
+    virtual uint32 GetID();                   // guess
+    virtual uint32 GetCategory();             // guess
+    virtual void Tip05();                     // guess
+    virtual void Tip06();                     // guess
+    virtual void Tip07();                     // guess
+    virtual uint32 GetImageID();              // guess
+    virtual void Tip09();                     // guess
+    virtual bool GetText(cIGZString& out);    // guess
+    virtual bool GetTitle(cIGZString& out);   // guess
+};
+
+class cGameTipFilter {  // guess
+public:
+    // Not matching yet
+    cGameTipFilter(uint32 mask) : mMask(mask) {}
+    virtual bool IsIncluded(cITSGameTip* tip);  // guess
+    uint32 mMask;  // guess
+};
+
+class cITSGameTipStrings : public cIGZUnknown {  // guess
+public:
+    virtual uint32 GetGameTipStringCount();  // guess
+    virtual bool GetGameTip(uint32 id, cITSGameTip** out);  // guess
+    virtual int GetGameTips(std::vector<cRZAutoRefCount<cIGZUnknown> >& tips,
+                            cGameTipFilter* filter, bool append);  // guess
+};
+
+cITSGameTipStrings* GetGameTipStrings();
+
+bool CompareGameTips(cIGZUnknown* a, cIGZUnknown* b);  // guess
+
+// Window controls share a long interface; only the slots used here are named.
+class cIGZWinView : public cIGZUnknown {  // guess
+public:
+    virtual void View03();                             // guess
+    virtual void SetImage(void* image);                // guess
+    virtual void View05();                             // guess
+    virtual void View06();                             // guess
+    virtual void View07();                             // guess
+    virtual void View08();                             // guess
+    virtual void View09();                             // guess
+    virtual void View10();                             // guess
+    virtual void View11();                             // guess
+    virtual void View12();                             // guess
+    virtual void View13();                             // guess
+    virtual void View14();                             // guess
+    virtual void View15();                             // guess
+    virtual void View16();                             // guess
+    virtual void View17();                             // guess
+    virtual void View18();                             // guess
+    virtual void View19();                             // guess
+    virtual void View20();                             // guess
+    virtual void View21();                             // guess
+    virtual void View22();                             // guess
+    virtual void View23();                             // guess
+    virtual void View24();                             // guess
+    virtual void View25();                             // guess
+    virtual void View26();                             // guess
+    virtual void View27();                             // guess
+    virtual void Refresh();                            // guess
+    virtual void View29();                             // guess
+    virtual void View30();                             // guess
+    virtual void View31();                             // guess
+    virtual void View32();                             // guess
+    virtual void View33();                             // guess
+    virtual void View34();                             // guess
+    virtual void View35();                             // guess
+    virtual void View36();                             // guess
+    virtual void View37();                             // guess
+    virtual void View38();                             // guess
+    virtual void View39();                             // guess
+    virtual void View40();                             // guess
+    virtual void View41();                             // guess
+    virtual void View42();                             // guess
+    virtual void View43();                             // guess
+    virtual void View44();                             // guess
+    virtual void View45();                             // guess
+    virtual void View46();                             // guess
+    virtual void View47();                             // guess
+    virtual void View48();                             // guess
+    virtual void View49();                             // guess
+    virtual void SetCaption(const cIGZString& text, bool value);  // guess
+    virtual void View51();                             // guess
+    virtual void View52();                             // guess
+    virtual void View53();                             // guess
+    virtual void View54();                             // guess
+    virtual void View55();                             // guess
+    virtual void View56();                             // guess
+    virtual void View57();                             // guess
+    virtual void View58();                             // guess
+    virtual void View59();                             // guess
+    virtual void View60();                             // guess
+    virtual void View61();                             // guess
+    virtual void View62();                             // guess
+    virtual void View63();                             // guess
+    virtual void View64();                             // guess
+    virtual void View65();                             // guess
+    virtual void View66();                             // guess
+    virtual void View67();                             // guess
+    virtual void View68();                             // guess
+    virtual void View69();                             // guess
+    virtual void View70();                             // guess
+    virtual void View71();                             // guess
+    virtual void View72();                             // guess
+    virtual void View73();                             // guess
+    virtual void View74();                             // guess
+    virtual void View75();                             // guess
+    virtual void View76();                             // guess
+    virtual void View77();                             // guess
+    virtual void View78();                             // guess
+    virtual void View79();                             // guess
+    virtual void View80();                             // guess
+    virtual void View81();                             // guess
+    virtual void View82();                             // guess
+    virtual void View83();                             // guess
+    virtual void View84();                             // guess
+    virtual void View85();                             // guess
+    virtual void View86();                             // guess
+    virtual void View87();                             // guess
+    virtual void View88();                             // guess
+    virtual void View89();                             // guess
+    virtual void SetText(const cIGZString& text);      // guess
+};
 
 class cITSWinProcOptionsPanelGameTips : public cIGZUnknown {};  // guess
 
@@ -192,7 +358,7 @@ class cTSWinProcOptionsPanelGameTips : public cTSWinProcOptionsSubPanel,
                                        public cITSWinProcOptionsPanelGameTips {
 public:
     cTSWinProcOptionsPanelGameTips();
-    virtual ~cTSWinProcOptionsPanelGameTips();
+    virtual ~cTSWinProcOptionsPanelGameTips() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -207,19 +373,36 @@ public:
     void UpdateControls();            // guess
     void UpdateSelGameTipInfo();      // guess
     bool OnButtonClicked(long id);    // guess
+    bool IsCategoryAvailable(uint32 category);  // guess
+    void SelectCategory(long category);         // guess
+    void UpdateCategoryButtons();               // guess
+    void ResetGameTips();                       // guess
+    static cITSWinProcOptionsPanelGameTips* Create();  // guess
 
     cWinRef<cIGZUnknown> mText;                    // guess
     cWinRef<cIGZUnknown> mButton;                  // guess
     cWinRef<cIGZUnknown> mImage;                   // guess
     cRZAutoRefCount<cTSWinProcGameTipsGrid> mGrid;  // guess
     cRZAutoRefCount<cIGZUnknown> mTips;            // guess
-    long mSelectedPack;                            // guess
+    uint32 mSelectedPack;                          // guess
     uint32 mPackMask;                              // guess
     uint32 mUnknown48;                             // guess
     std::map<uint32, std::vector<cRZAutoRefCount<cIGZUnknown> > > mTipsByPack;  // guess
 };
 
-cTSWinProcOptionsPanelGameTips::cTSWinProcOptionsPanelGameTips() {}  // guess
+cTSWinProcOptionsPanelGameTips::cTSWinProcOptionsPanelGameTips()
+    : mSelectedPack(1), mPackMask(0), mUnknown48(0xffffffff) {}  // guess
+
+cTSWinProcOptionsPanelGameTips::~cTSWinProcOptionsPanelGameTips() throw() {}
+
+bool CompareGameTips(cIGZUnknown* a, cIGZUnknown* b) {
+    return static_cast<cITSGameTip*>(a)->GetID() < static_cast<cITSGameTip*>(b)->GetID();
+}
+
+bool cGameTipFilter::IsIncluded(cITSGameTip* tip) {
+    if (!tip) return false;
+    return (mMask & (1u << tip->GetCategory())) != 0;
+}
 
 bool cTSWinProcOptionsPanelGameTips::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -277,4 +460,90 @@ bool cTSWinProcOptionsPanelGameTips::onCommand(cIGZWin* window, const cGZMessage
 void cTSWinProcOptionsPanelGameTips::RefreshPanel() {
     if (!Init()) UpdateGameTips();
     UpdateControls();
+}
+
+bool cTSWinProcOptionsPanelGameTips::IsCategoryAvailable(uint32 category) {
+    return category < 0x20 && (mPackMask & (1u << category)) != 0;
+}
+
+void cTSWinProcOptionsPanelGameTips::SelectCategory(long category) {
+    if (category != mSelectedPack) {
+        mSelectedPack = category;
+        UpdateControls();
+    } else {
+        UpdateCategoryButtons();
+    }
+}
+
+// Not matching yet
+bool cTSWinProcOptionsPanelGameTips::OnButtonClicked(long id) {
+    if (id != 0xaabbccdd) {
+        id &= 0xffff1fff;
+        if (IsCategoryAvailable(id)) {
+            SelectCategory(id);
+            return true;
+        }
+        return false;
+    }
+    ResetGameTips();
+    return true;
+}
+
+void cTSWinProcOptionsPanelGameTips::UpdateCategoryButtons() {
+    uint32 count = GetNeighborhoodCount();
+    uint32 selected = mSelectedPack | 0xe000;
+    for (uint32 i = 0; i <= count; i++) {
+        if (IsCategoryAvailable(i)) {
+            uint32 id = i | 0xe000;
+            SetButtonEnabled(GetWindow(), id, id == selected);
+        }
+    }
+}
+
+// Not matching yet
+void cTSWinProcOptionsPanelGameTips::UpdateControls() {
+    if (mGrid) {
+        mGrid->SetTips(&mTipsByPack[mSelectedPack], true);
+    }
+    UpdateSelGameTipInfo();
+    UpdateCategoryButtons();
+}
+
+cITSWinProcOptionsPanelGameTips* cTSWinProcOptionsPanelGameTips::Create() {
+    return new cTSWinProcOptionsPanelGameTips;
+}
+
+void cTSWinProcOptionsPanelGameTips::UpdateGameTips() {
+    if (!mTips) {
+        mTips = GetGameTipStrings();
+        if (!mTips) return;
+        std::vector<cRZAutoRefCount<cIGZUnknown> > tips;
+        cGameTipFilter filter(mPackMask);
+        static_cast<cITSGameTipStrings*>(mTips.mPtr)->GetGameTips(tips, &filter, false);
+        std::sort(tips.begin(), tips.end(), CompareGameTips);
+        for (std::vector<cRZAutoRefCount<cIGZUnknown> >::iterator it = tips.begin(); it != tips.end(); ++it) {
+            cITSGameTip* tip = static_cast<cITSGameTip*>(it->mPtr);
+            uint32 category = tip->GetCategory();
+            cRZAutoRefCount<cIGZUnknown> item(tip);
+            mTipsByPack[category].push_back(item);
+        }
+    }
+}
+
+void cTSWinProcOptionsPanelGameTips::UpdateSelGameTipInfo() {
+    cITSGameTip* tip = mGrid ? static_cast<cITSGameTip*>(mGrid->GetSelectedTip()) : 0;
+    cWinRef<cIGZUnknown> image;
+    cRZString text1;
+    cRZString text2;
+    if (tip) {
+        GetUIResource(tip->GetImageID(), 0x20732180, image.AsPPVoid(), 0x499db772);
+        tip->GetText(text1);
+        tip->GetTitle(text2);
+    }
+    if (mText) static_cast<cIGZWinView*>(mText.mPtr)->SetImage(image.mPtr);
+    if (mButton) static_cast<cIGZWinView*>(mButton.mPtr)->SetText(text1);
+    if (mImage) {
+        static_cast<cIGZWinView*>(mImage.mPtr)->SetCaption(text2, false);
+        static_cast<cIGZWinView*>(mImage.mPtr)->Refresh();
+    }
 }

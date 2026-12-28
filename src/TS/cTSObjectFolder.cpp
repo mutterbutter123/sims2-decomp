@@ -864,6 +864,7 @@ public:
 
 class cTSObjectFolder : public cITSBehaviorFinder, public cITSObjectFolder, public cIGZMessageTarget2 {
 public:
+    static cITSObjectFolder* Create();
     cTSObjectFolder();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -1045,6 +1046,10 @@ void cTSObjectFolder::ResetSelector(cITSObjectSelector* selector) {
         other->Sel55(0);
         other->Sel23(0);
     }
+}
+
+cITSObjectFolder* cTSObjectFolder::Create() {
+    return new cTSObjectFolder;
 }
 
 cTSObjectFolder::cTSObjectFolder() {}

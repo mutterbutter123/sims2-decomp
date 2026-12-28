@@ -128,6 +128,7 @@ public:
     virtual void GetTypes(std::set<uint32>& types);
     virtual void GetGroups(std::set<uint32>& groups);
     virtual uint32 GetKeyList(tKeyList* keys, cIGZPersistResourceKeyFilter* filter);
+    virtual cGZDBRecordInfo* FindRecord(const cGZPersistResourceKey& key, bool a, bool b);
     virtual void AddRecord(const cGZPersistResourceKey& key, const cGZDBRecordInfo& info);
     virtual bool DeleteRecord(const cGZPersistResourceKey& key, cGZDBRecordInfo& info, bool a, bool b);
     virtual void SetDecompressedSize(const cGZPersistResourceKey& key, uint32 size);
@@ -221,6 +222,25 @@ uint32 cGZDBPFIndexModifiable::GetKeyList(tKeyList* keys, cIGZPersistResourceKey
 
 void cGZDBPFIndexModifiable::AddRecord(const cGZPersistResourceKey& key, const cGZDBRecordInfo& info) {
     mRecords.insert(std::pair<const cGZPersistResourceKey, cGZDBRecordInfo>(key, info));
+}
+
+cGZDBRecordInfo* cGZDBPFIndexModifiable::FindRecord(const cGZPersistResourceKey& key, bool a, bool b) {
+    tRecordMap::iterator it = mRecords.find(key);
+    if (it == mRecords.end()) {
+        bool anyInstanceHigh = a && key.mInstanceHigh == 0;
+        bool plainRecord = b && key.mInstanceHigh != 0;
+        if (anyInstanceHigh || plainRecord) {
+            for (it = mRecords.begin(); it != mRecords.end(); ++it) {
+                const cGZPersistResourceKey& existing = it->first;
+                if (existing.mInstance == key.mInstance && existing.mType == key.mType
+                    && existing.mGroup == key.mGroup
+                    && (anyInstanceHigh || (plainRecord && existing.mInstanceHigh == 0)))
+                    return &it->second;
+            }
+        }
+        return 0;
+    }
+    return &it->second;
 }
 
 bool cGZDBPFIndexModifiable::DeleteRecord(const cGZPersistResourceKey& key, cGZDBRecordInfo& info, bool a, bool b) {

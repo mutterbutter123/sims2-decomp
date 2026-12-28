@@ -30,6 +30,7 @@ struct cRZSocketAddress {
 };
 
 int MapSocketError(int code);  // guess
+void CloseSocketTimeout(void* socket);  // guess
 
 class cRZSocketError {
 public:
@@ -43,6 +44,63 @@ public:
     int mCode;  // guess
     int mRaw;  // guess
 };
+
+int MapSocketError(int code) {
+    switch (code) {
+    case WSAEINTR: return 2;
+    case WSAEBADF: return 3;
+    case WSAEACCES: return 4;
+    case WSAEFAULT: return 5;
+    case WSAEINVAL: return 6;
+    case WSAEMFILE: return 7;
+    case WSAEWOULDBLOCK: return 8;
+    case WSAEINPROGRESS: return 9;
+    case WSAEALREADY: return 10;
+    case WSAENOTSOCK: return 11;
+    case WSAEDESTADDRREQ: return 12;
+    case WSAEMSGSIZE: return 13;
+    case WSAEPROTOTYPE: return 14;
+    case WSAENOPROTOOPT: return 15;
+    case WSAEPROTONOSUPPORT: return 16;
+    case WSAESOCKTNOSUPPORT: return 17;
+    case WSAEOPNOTSUPP: return 18;
+    case WSAEPFNOSUPPORT: return 19;
+    case WSAEAFNOSUPPORT: return 20;
+    case WSAEADDRINUSE: return 21;
+    case WSAEADDRNOTAVAIL: return 22;
+    case WSAENETDOWN: return 23;
+    case WSAENETUNREACH: return 24;
+    case WSAENETRESET: return 25;
+    case WSAECONNABORTED: return 26;
+    case WSAECONNRESET: return 27;
+    case WSAENOBUFS: return 28;
+    case WSAEISCONN: return 29;
+    case WSAENOTCONN: return 30;
+    case WSAESHUTDOWN: return 31;
+    case WSAETOOMANYREFS: return 32;
+    case WSAETIMEDOUT: return 33;
+    case WSAECONNREFUSED: return 34;
+    case WSAELOOP: return 35;
+    case WSAENAMETOOLONG: return 36;
+    case WSAEHOSTDOWN: return 37;
+    case WSAEHOSTUNREACH: return 38;
+    case WSAENOTEMPTY: return 39;
+    case WSAEPROCLIM: return 40;
+    case WSAEUSERS: return 41;
+    case WSAEDQUOT: return 42;
+    case WSAESTALE: return 43;
+    case WSAEREMOTE: return 44;
+    case WSAEDISCON: return 45;
+    case WSASYSNOTREADY: return 46;
+    case WSAVERNOTSUPPORTED: return 47;
+    case WSANOTINITIALISED: return 48;
+    case WSAHOST_NOT_FOUND: return 49;
+    case WSATRY_AGAIN: return 50;
+    case WSANO_RECOVERY: return 51;
+    case WSANO_DATA: return 52;
+    }
+    return 1;
+}
 
 class cIGZNetSocket : public cIGZUnknown {
 public:
@@ -115,6 +173,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual bool Init();
     virtual bool Shutdown();
     virtual bool IsSocketCreated();
     virtual bool CloseSocket();
@@ -164,6 +223,11 @@ public:
     virtual void FinalRelease();
     virtual bool InitAsyncSystem();
     virtual bool ShutdownAsyncSystem();
+    virtual cIGZMessageTarget2* GetMessageTarget();  // guess
+    virtual void SetKeepOpen(bool keep);  // guess
+    virtual bool SetHandle(uint32 handle);  // guess
+    virtual void SetUnidentifiedC(uint32 value);  // guess
+    virtual int GetError();  // guess
 
     bool mbInitialized;             // guess
     uint32 mRefCount;  // guess
@@ -250,6 +314,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual bool ReceiveFrom(void* buffer, long* length, cRZSocketAddress* address);
     virtual unsigned long GetGlobal();
     virtual bool SetGlobal(unsigned long value);
     virtual bool SendToAddr(const void* buffer, long* length);
@@ -278,19 +343,55 @@ public:
     virtual bool Send(const void* buffer, long* length, int flags);
     virtual bool ReceiveOOB(void* buffer, long* length);
     virtual bool SendOOB(const void* buffer, long* length, int flags);
+    virtual int GetState();  // guess
+    virtual bool SetState(int state);  // guess
 
     int mUnknown68;  // guess
 };
 
+// Not matching yet
 cRZNetDatagramSocket::cRZNetDatagramSocket() {  // guess
+    mProtocol = 0;
+    mFamily = AF_INET;
+    mType = SOCK_DGRAM;
 }
 
-// Not matching yet: the game spills this into an extra stack slot.
+// Not matching yet
 cRZNetStreamSocket::cRZNetStreamSocket() {
     mUnknown68 = 0;
     mProtocol = 0;
     mFamily = AF_INET;
     mType = SOCK_STREAM;
+}
+
+cIGZMessageTarget2* cRZNetSocket::GetMessageTarget() {
+    return mpTarget;
+}
+
+void cRZNetSocket::SetKeepOpen(bool keep) {
+    mbSaveSocketOnDelete = keep;
+}
+
+bool cRZNetSocket::SetHandle(uint32 handle) {
+    mSocket = handle;
+    return true;
+}
+
+void cRZNetSocket::SetUnidentifiedC(uint32 value) {
+    mUnknown0C = value;
+}
+
+int cRZNetSocket::GetError() {
+    return mLastError.mCode;
+}
+
+int cRZNetStreamSocket::GetState() {
+    return mUnknown68;
+}
+
+bool cRZNetStreamSocket::SetState(int state) {
+    mUnknown68 = state;
+    return true;
 }
 
 int cRZSocketError::Set(int code) {
@@ -309,24 +410,42 @@ bool cRZNetDatagramSocket::SetGlobal(unsigned long value) {
     return true;
 }
 
+// Not matching yet
+bool cRZNetDatagramSocket::ReceiveFrom(void* buffer, long* length, cRZSocketAddress* address) {
+    int addressLength = sizeof(*address);
+    if (*length > 0) {
+        int result = recvfrom(mSocket, (char*)buffer, *length, 0, (sockaddr*)address, &addressLength);
+        if (result == SOCKET_ERROR) {
+            int errorCode = WSAGetLastError();
+            *length = 0;
+            cRZSocketError error(errorCode);
+            mLastError = error;
+            if (errorCode != 0x2733 && errorCode != 0x2738 && errorCode != 0x2734)
+                return false;
+            return true;
+        }
+        *length = result >= 0 ? result : 0;
+        return true;
+    }
+    return *length == 0;
+}
+
 bool cRZNetDatagramSocket::SendToAddr(const void* buffer, long* length) {
     return SendTo(buffer, length, &mPeerAddress);
 }
 
-// Not matching yet: register allocation differs slightly.
+// Not matching yet
 bool cRZNetDatagramSocket::SendTo(const void* buffer, long* length, const cRZSocketAddress* address) {
     if (*length > 0) {
         int result = sendto(mSocket, (const char*)buffer, *length, 0, (const sockaddr*)address, sizeof(*address));
         if (result == SOCKET_ERROR) {
-            *length = 0;
             int errorCode = WSAGetLastError();
+            *length = 0;
             cRZSocketError error(errorCode);
             mLastError = error;
-            if (errorCode == 0x2733)
-                return true;
-            if (errorCode == 0x2734)
-                return true;
-            return false;
+            if (errorCode != 0x2733 && errorCode != 0x2734)
+                return false;
+            return true;
         }
         *length = result;
         return true;
@@ -389,6 +508,57 @@ bool cRZNetStreamSocket::Close() {
             return false;
         }
         mUnknown68 = 0;
+    }
+    return true;
+}
+
+// Not matching yet
+bool cRZNetStreamSocket::Receive(void* buffer, long* length) {
+    if (*length > 0) {
+        int result = recv(mSocket, (char*)buffer, *length, 0);
+        if (result == SOCKET_ERROR) {
+            int errorCode = WSAGetLastError();
+            *length = 0;
+            cRZSocketError error(errorCode);
+            mLastError = error;
+            if (errorCode != 0x2733 && errorCode != 0x2734)
+                return false;
+            return true;
+        }
+        if (result == 0) {
+            *length = 0;
+            cRZSocketError error(0x2749);
+            mLastError = error;
+            CloseSocket();
+            return false;
+        }
+        *length = result >= 0 ? result : 0;
+        return true;
+    }
+    return *length == 0;
+}
+
+bool cRZNetStreamSocket::ReceiveOOB(void* buffer, long* length) {
+    if (*length > 0) {
+        int result = recv(mSocket, (char*)buffer, *length, MSG_OOB);
+        if (result == SOCKET_ERROR) {
+            int errorCode = WSAGetLastError();
+            *length = 0;
+            cRZSocketError error(errorCode);
+            mLastError = error;
+            if (errorCode != 0x2733 && errorCode != 0x2734)
+                return false;
+            return true;
+        }
+        if (result == 0) {
+            *length = 0;
+            cRZSocketError error(0x2749);
+            mLastError = error;
+            CloseSocket();
+            return false;
+        }
+        *length = result;
+        return true;
     }
     return true;
 }
@@ -469,6 +639,12 @@ cRZNetSocket::cRZNetSocket()
     : mbInitialized(false), mRefCount(0), mUnknown0C(0), mSocket(INVALID_SOCKET),
       mbBound(false), mFamily(AF_INET), mType(SOCK_STREAM), mProtocol(0),
       mLastError(0), mbSaveSocketOnDelete(false), mpTarget(0), mEvents(0), mpWindow(0) {
+}
+
+bool cRZNetSocket::Init() {
+    if (!mbInitialized)
+        mbInitialized = true;
+    return true;
 }
 
 void cRZNetSocket::FinalRelease() {
@@ -1044,6 +1220,11 @@ LRESULT CALLBACK SocketWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam
     return DefWindowProcA(hwnd, msg, wParam, lParam);
 }
 
+void CloseSocketTimeout(void* socket) {  // guess
+    if (closesocket((SOCKET)socket))
+        WSAGetLastError();
+}
+
 bool cRZNetSocket::InitAsyncSystem() {
     if (!mpWindow) {
         mpWindow = new HWND;
@@ -1084,3 +1265,61 @@ void cRZSocketError::Report(void* target) {
     const char* description = Describe();
     static_cast<cIGZString*>(target)->Sprintf("Winsock error %d %s", mRaw, description);
 }
+
+const char* cRZSocketError::Describe() {
+    switch (mRaw) {
+    case WSAEINTR: return "(WSAEINTR): Interrupted system call";
+    case WSAEBADF: return "(WSAEBADF): Bad file number";
+    case WSAEACCES: return "(WSAEACCES): Permission denied";
+    case WSAEFAULT: return "(WSAEFAULT): Invalid parameter passed, or address is bad.";
+    case WSAEINVAL: return "(WSAEINVAL): Invalid parameter passed";
+    case WSAEMFILE: return "(WSAEMFILE): Too many open files";
+    case WSAEWOULDBLOCK: return "(WSAEWOULDBLOCK): Operation would block";
+    case WSAEINPROGRESS: return "(WSAEINPROGRESS): Operation is now in progress";
+    case WSAEALREADY: return "(WSAEALREADY): Operation is already in progress";
+    case WSAENOTSOCK: return "(WSAENOTSOCK): Socket operation on non-socket";
+    case WSAEDESTADDRREQ: return "(WSAEDESTADDRREQ): Destination address required";
+    case WSAEMSGSIZE: return "(WSAEMSGSIZE): Message is too long";
+    case WSAEPROTOTYPE: return "(WSAEPROTOTYPE): The protocol is of the wrong type for the socket";
+    case WSAENOPROTOOPT: return "(WSAENOPROTOOPT): The requested protocol is not available";
+    case WSAEPROTONOSUPPORT: return "(WSAEPROTONOSUPPORT): The requested protocol is not supported";
+    case WSAESOCKTNOSUPPORT: return "(WSAESOCKTNOSUPPORT): The specified socket type is not supported";
+    case WSAEOPNOTSUPP: return "(WSAEOPNOTSUPP): The specified operation is not supported";
+    case WSAEPFNOSUPPORT: return "(WSAEPFNOSUPPORT): The specified protocol family is not supported";
+    case WSAEAFNOSUPPORT: return "(WSAEAFNOSUPPORT): The specified address family is not supported";
+    case WSAEADDRINUSE: return "(WSAEADDRINUSE): The specified address is already in use";
+    case WSAEADDRNOTAVAIL: return "(WSAEADDRNOTAVAIL): The requested address is unassignable";
+    case WSAENETDOWN: return "(WSAENETDOWN): The network appears to be down";
+    case WSAENETUNREACH: return "(WSAENETUNREACH): The network is unreachable";
+    case WSAENETRESET: return "(WSAENETRESET): The network dropped the connection on reset";
+    case WSAECONNABORTED: return "(WSAECONNABORTED): Software caused a connection abort";
+    case WSAECONNRESET: return "(WSAECONNRESET): Connection was reset by peer";
+    case WSAENOBUFS: return "(WSAENOBUFS): Out of buffer space";
+    case WSAEISCONN: return "(WSAEISCONN): Socket is already connected";
+    case WSAENOTCONN: return "(WSAENOTCONN): Socket is not presently connected";
+    case WSAESHUTDOWN: return "(WSAESHUTDOWN): Can't send data because socket is shut down";
+    case WSAETOOMANYREFS: return "(WSAETOOMANYREFS): Too many references, unable to splice";
+    case WSAETIMEDOUT: return "(WSAETIMEDOUT): The connection timed out";
+    case WSAECONNREFUSED: return "(WSAECONNREFUSED): The connection was refused";
+    case WSAELOOP: return "(WSAELOOP): Too many symbolic link levels";
+    case WSAENAMETOOLONG: return "(WSAENAMETOOLONG): File name is too long";
+    case WSAEHOSTDOWN: return "(WSAEHOSTDOWN): The host appears to be down";
+    case WSAEHOSTUNREACH: return "(WSAEHOSTUNREACH): The host is unreachable";
+    case WSAENOTEMPTY: return "(WSAENOTEMPTY): The directory is not empty";
+    case WSAEPROCLIM: return "(WSAEPROCLIM): There are too many processes";
+    case WSAEUSERS: return "(WSAEUSERS): There are too many users";
+    case WSAEDQUOT: return "(WSAEDQUOT): The disk quota is exceeded";
+    case WSAESTALE: return "(WSAESTALE): Bad NFS file handle";
+    case WSAEREMOTE: return "(WSAEREMOTE): There are too many levels of remote in the path";
+    case WSAEDISCON: return "(WSAEDISCO): Disconnect";
+    case WSASYSNOTREADY: return "(WSASYSNOTREADY): Network sub-system is not ready or unusable";
+    case WSAVERNOTSUPPORTED: return "(WSAVERNOTSUPPORTED): The requested version is not supported";
+    case WSANOTINITIALISED: return "(WSANOTINITIALISED): Socket system is not initialized";
+    case WSAHOST_NOT_FOUND: return "(WSAHOST_NOT_FOUND): The host was not found";
+    case WSATRY_AGAIN: return "(WSATRY_AGAIN): Non-authoritative host not found";
+    case WSANO_RECOVERY: return "(WSANO_RECOVERY): Non-recoverable error";
+    case WSANO_DATA: return "(WSANO_DATA): No information of the requested type was available";
+    }
+    return "(???): Unknown error or no error";
+}
+

@@ -123,13 +123,14 @@ public:
     cTSMessageRegistration mMessages;       // guess
     uint32 mUnknown3c[35];
     tPreloadList mHitLists;                 // guess
-    uint32 mUnknownD0[3];
+    tPreloadList mDBRecordList;             // guess
+    uint32 mUnknownD8[1];
     tPreloadList::iterator mHitListIter;    // guess
     uint32 mUnknownE0[27];
     sIntList mIdleList;                     // guess
     uint32 mUnknown154[19];
     uint32 mPreloadIndex;                   // guess
-    uint32 mUnknown1A4[1];
+    uint32 mDBRecordIndex;                  // guess
     uint32 mConfigPropertySet;              // guess
 };
 
@@ -198,6 +199,12 @@ void cTSAudioResourceManager::BeginPreloadHitLists() {
     mPreloadIndex = 0;
     mHitListIter = mHitLists.begin();
     SetPreloadState(6);
+}
+
+void cTSAudioResourceManager::BeginPreloadDBRecords() {
+    mDBRecordIndex = 0;
+    mHitListIter = mDBRecordList.begin();
+    SetPreloadState(8);
 }
 
 void cTSAudioResourceManager::Update(long time) {

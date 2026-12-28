@@ -2,6 +2,26 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 
+// The engine's allocator for standard containers.
+template <class T>
+class cRZAllocator {
+public:
+    typedef T value_type;
+// Not matching yet
+    cRZAllocator() {}
+    template <class U>
+// Not matching yet
+    cRZAllocator(const cRZAllocator<U>&) {}
+    T* allocate(size_t count);
+    void deallocate(T* ptr, size_t count);
+// Not matching yet
+    bool operator==(const cRZAllocator&) const { return true; }
+// Not matching yet
+    bool operator!=(const cRZAllocator&) const { return false; }
+};
+
+typedef std::vector<short, cRZAllocator<short> > tPersonIdList;  // guess
+
 struct cGZMessage {  // guess
     uint32 mType;  // guess
     uint32 mData1;  // guess
@@ -153,8 +173,10 @@ public:
     virtual void List57();
     virtual void List58();
     virtual void List59();
-    virtual void List60();
+    virtual void ClearSortCriteria();  // guess
     virtual void Refresh();  // guess
+    virtual void AddSortCriterion(uint32 column, bool ascending,
+                                  signed char (*compare)(uint32, uint32, uint32, uint32, bool));  // guess
 };
 
 class cIGZWinButton : public cIGZUnknown {  // guess
@@ -484,6 +506,37 @@ public:
     virtual std::vector<short>* GetNeighborList(int index);  // guess
 };
 
+class cITSUIPhoneBookEntryNeighbor : public cIGZUnknown {  // guess
+public:
+    virtual void Entry03();  // guess
+    virtual uint16 GetFamilyId();  // guess
+    virtual void Entry05();  // guess
+    virtual void Entry06();  // guess
+    virtual void Entry07();  // guess
+    virtual void Entry08();  // guess
+    virtual void Entry09();  // guess
+    virtual void Entry10();  // guess
+    virtual void Entry11();  // guess
+    virtual void Entry12();  // guess
+    virtual void Entry13();  // guess
+    virtual void Entry14();  // guess
+    virtual void Entry15();  // guess
+    virtual void Entry16();  // guess
+    virtual void Entry17();  // guess
+    virtual void Entry18();  // guess
+    virtual void Entry19();  // guess
+    virtual void Entry20();  // guess
+    virtual void Entry21();  // guess
+    virtual void Entry22();  // guess
+    virtual void Entry23();  // guess
+    virtual void Entry24();  // guess
+    virtual void Entry25();  // guess
+    virtual void Entry26();  // guess
+    virtual signed char CompareByName(cITSUIPhoneBookEntryNeighbor* other);  // guess
+    virtual signed char CompareByRelationship(cITSUIPhoneBookEntryNeighbor* other);  // guess
+    virtual signed char CompareBySortValue(cITSUIPhoneBookEntryNeighbor* other);  // guess
+};
+
 class cITSWinProcPhoneBookDialog : public cIGZUnknown {};  // guess
 class cITSObjectDialog : public cIGZUnknown {};            // guess
 
@@ -491,6 +544,7 @@ class cTSWinProcPhoneBookDialog : public cRZWinProc4,
                                   public cITSWinProcPhoneBookDialog,
                                   public cITSObjectDialog {
 public:
+    cTSWinProcPhoneBookDialog();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);        // guess
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);       // guess
@@ -502,9 +556,16 @@ public:
     virtual bool Show();                                                      // guess
     virtual void SetSortEnabled(bool enabled);                                // guess
     virtual bool GetControl(uint32 id, uint32 iid, void** out);               // guess
+    virtual void Proc33();                                                    // guess
+    virtual void Proc34();                                                    // guess
+    virtual void Proc35();                                                    // guess
+    virtual void Proc36();                                                    // guess
+    virtual cITSUIPhoneBookEntryNeighbor* FindEntry(uint32 id);               // guess
 
     cRZAutoRefCount<cIGZWin> mWindow;  // guess
-    uint32 mUnknown14[65];             // guess
+    uint32 mUnknown14[12];             // guess
+    uint32 mScriptInstance;            // guess
+    uint32 mUnknown48[52];             // guess
     cITSPhoneCallTarget* mTarget;      // guess
     uint32 mUnknown11c[2];             // guess
 };
@@ -523,12 +584,17 @@ public:
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool OnOk();                                                      // guess
 
-    bool GetSelectedPartyParticipants(std::vector<short>& ids);  // guess
+    static cITSWinProcPhoneBookParty* Create();                  // guess
+    bool GetSelectedPartyParticipants(tPersonIdList& ids);       // guess
+    bool AddEntryRow(cITSUIPhoneBookEntryNeighbor* entry, cIGZWinListBox* list);  // guess
     bool AddEntryToInviteListBox(uint32 id);                     // guess
     bool AddEntryToNeighborListBox(uint32 id);                   // guess
     void SetInviteListBoxSort(uint32 sort);                      // guess
     void SetNeighborListBoxSort(uint32 sort);                    // guess
     void ShowSelectedSim();                                      // guess
+    static signed char CompareByName(uint32 dialogA, uint32 dialogB, uint32 idA, uint32 idB, bool);  // guess
+    static signed char CompareByRelationship(uint32 dialogA, uint32 dialogB, uint32 idA, uint32 idB, bool);  // guess
+    static signed char CompareBySortValue(uint32 dialogA, uint32 dialogB, uint32 idA, uint32 idB, bool);  // guess
 
     cWinPtr<cIGZWinButton> mInviteButton;      // guess
     cWinPtr<cIGZWinButton> mRemoveButton;      // guess
@@ -541,8 +607,16 @@ public:
     uint32 mMaxInvites;                        // guess
 };
 
-// Not matching yet (guess: stands in for the constructor, so the vtables are emitted here)
-cTSWinProcPhoneBookParty::cTSWinProcPhoneBookParty() {}
+void SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);  // guess
+
+// Not matching yet
+cTSWinProcPhoneBookParty::cTSWinProcPhoneBookParty() {
+    mScriptInstance = 0x8c159242;
+}
+
+cITSWinProcPhoneBookParty* cTSWinProcPhoneBookParty::Create() {
+    return new cTSWinProcPhoneBookParty;
+}
 
 bool cTSWinProcPhoneBookParty::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -677,15 +751,103 @@ bool cTSWinProcPhoneBookParty::onBtnClickedID(cIGZWin* window, const cGZMessage&
     return cTSWinProcPhoneBookDialog::onBtnClickedID(window, message);
 }
 
+bool cTSWinProcPhoneBookParty::AddEntryToInviteListBox(uint32 id) {
+    if (mInviteList) {
+        cITSUIPhoneBookEntryNeighbor* entry = FindEntry(id);
+        return AddEntryRow(entry, mInviteList);
+    }
+    return false;
+}
+
+bool cTSWinProcPhoneBookParty::AddEntryToNeighborListBox(uint32 id) {
+    if (mNeighborList) {
+        cITSUIPhoneBookEntryNeighbor* entry = FindEntry(id);
+        return AddEntryRow(entry, mNeighborList);
+    }
+    return false;
+}
+
+bool cTSWinProcPhoneBookParty::GetSelectedPartyParticipants(tPersonIdList& ids) {
+    ids.clear();
+    if (mInviteList) {
+        for (uint32 row = 0; row < mInviteList->GetRowCount(); row++) {
+            uint32 id;
+            if (!mInviteList->GetRowData(row, &id)) continue;
+            cITSUIPhoneBookEntryNeighbor* entry = FindEntry(id);
+            if (entry) ids.push_back(static_cast<short>(entry->GetFamilyId()));
+        }
+    }
+    return !ids.empty();
+}
+
+signed char cTSWinProcPhoneBookParty::CompareByName(uint32 dialogA, uint32 dialogB, uint32 idA,
+                                                    uint32 idB, bool) {
+    cTSWinProcPhoneBookParty* dialog = reinterpret_cast<cTSWinProcPhoneBookParty*>(dialogA);
+    if (!dialog || !dialogB) return 0;
+    cITSUIPhoneBookEntryNeighbor* a = dialog->FindEntry(idA);
+    cITSUIPhoneBookEntryNeighbor* b = dialog->FindEntry(idB);
+    if (!a || !b) return 0;
+    return a->CompareByName(b);
+}
+
+signed char cTSWinProcPhoneBookParty::CompareByRelationship(uint32 dialogA, uint32 dialogB, uint32 idA,
+                                                            uint32 idB, bool) {
+    cTSWinProcPhoneBookParty* dialog = reinterpret_cast<cTSWinProcPhoneBookParty*>(dialogA);
+    if (!dialog || !dialogB) return 0;
+    cITSUIPhoneBookEntryNeighbor* a = dialog->FindEntry(idA);
+    cITSUIPhoneBookEntryNeighbor* b = dialog->FindEntry(idB);
+    if (!a || !b) return 0;
+    return a->CompareByRelationship(b);
+}
+
+signed char cTSWinProcPhoneBookParty::CompareBySortValue(uint32 dialogA, uint32 dialogB, uint32 idA,
+                                                         uint32 idB, bool) {
+    cTSWinProcPhoneBookParty* dialog = reinterpret_cast<cTSWinProcPhoneBookParty*>(dialogA);
+    if (!dialog || !dialogB) return 0;
+    cITSUIPhoneBookEntryNeighbor* a = dialog->FindEntry(idA);
+    cITSUIPhoneBookEntryNeighbor* b = dialog->FindEntry(idB);
+    if (!a || !b) return 0;
+    return a->CompareBySortValue(b);
+}
+
+void cTSWinProcPhoneBookParty::SetInviteListBoxSort(uint32 sort) {
+    if (!mInviteList || !mWindow) return;
+    mInviteList->ClearSortCriteria();
+    if (sort == 1)
+        mInviteList->AddSortCriterion(0, true, &CompareByName);
+    else if (sort == 2)
+        mInviteList->AddSortCriterion(0, true, &CompareByRelationship);
+    else if (sort == 3)
+        mInviteList->AddSortCriterion(0, true, &CompareBySortValue);
+    SetButtonEnabled(mWindow, 0x7000, sort == 1);
+    SetButtonEnabled(mWindow, 0x8000, sort == 2);
+    SetButtonEnabled(mWindow, 0xf000, sort == 3);
+}
+
+void cTSWinProcPhoneBookParty::SetNeighborListBoxSort(uint32 sort) {
+    if (!mNeighborList || !mWindow) return;
+    mNeighborList->ClearSortCriteria();
+    if (sort == 1)
+        mNeighborList->AddSortCriterion(0, true, &CompareByName);
+    else if (sort == 2)
+        mNeighborList->AddSortCriterion(0, true, &CompareByRelationship);
+    else if (sort == 3)
+        mNeighborList->AddSortCriterion(0, true, &CompareBySortValue);
+    SetButtonEnabled(mWindow, 0x3000, sort == 1);
+    SetButtonEnabled(mWindow, 0x4000, sort == 2);
+    SetButtonEnabled(mWindow, 0xe000, sort == 3);
+}
+
 // Not matching yet
 bool cTSWinProcPhoneBookParty::OnOk() {
     if (!cTSWinProcPhoneBookDialog::OnOk() || !mTarget) return false;
     std::vector<short>* list = mTarget->GetNeighborList(0);
     if (list) {
         list->clear();
-        std::vector<short> ids;
+        tPersonIdList ids;
         if (GetSelectedPartyParticipants(ids)) {
-            for (size_t i = 0, count = ids.size(); i < count; i++) list->push_back(ids[i]);
+            for (tPersonIdList::iterator it = ids.begin(), last = ids.end(); it != last; ++it)
+                list->push_back(*it);
         }
     }
     return true;
