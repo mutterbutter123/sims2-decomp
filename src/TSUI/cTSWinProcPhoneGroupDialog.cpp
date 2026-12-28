@@ -872,6 +872,8 @@ public:
 // Not matching yet (guess: stands in for the constructor, so the vtables are emitted here)
 cTSWinProcPhoneGroupDialog::cTSWinProcPhoneGroupDialog() {}
 
+cTSWinProcPhoneGroupDialog::~cTSWinProcPhoneGroupDialog() {}
+
 bool cTSWinProcPhoneGroupDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id != 0xf99fa37) return cTSWinProcManageGroups::QueryInterface(id, out);
