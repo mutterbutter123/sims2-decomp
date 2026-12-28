@@ -22,7 +22,6 @@ public:
     void ReusePage(cRZPage* page);
     void* AllocatePage();
 
-private:
     cRZPage* mAvailable;  // guess
     cRZPage* mFull;       // guess
 };
@@ -32,6 +31,15 @@ public:
     void* Alloc();
     void Free(void* block);
 };
+
+void* cSoundInstancePool::Alloc() {
+    void* block = mAvailable->mFreeList;
+    if (!block)
+        block = AllocatePage();
+    mAvailable->mFreeList = *static_cast<void**>(block);
+    mAvailable->mUsedCount++;
+    return block;
+}
 
 void cSoundInstancePool::Free(void* block) {
     cRZPage* page = (cRZPage*)((unsigned int)block & 0xffff8000);

@@ -10945,6 +10945,7 @@
  "src/TS/cSoundInstancePool.cpp": {
   "category": "game",
   "functions": {
+   "?Alloc@cSoundInstancePool@@QAEPAXXZ": "a014a2d0",
    "?Free@cSoundInstancePool@@QAEXPAX@Z": "a022f908"
   },
   "locals": {},
