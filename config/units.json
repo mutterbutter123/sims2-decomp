@@ -20935,6 +20935,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TSUI/cSkillBars.cpp": {
+  "category": "game",
+  "functions": {
+   "?Reset@cSkillBars@@QAEXXZ": "a07c36e5"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSCatalogThumbnail.cpp": {
   "category": "game",
   "functions": {
