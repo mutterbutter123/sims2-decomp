@@ -28964,6 +28964,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/rz/nGZLog_size.cpp": {
+  "category": "game",
+  "functions": {
+   "?HashString@@YAIPBD@Z": "a09cbcdb"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "third_party/lua-5.0/src/lapi.c": {
   "category": "library",
   "functions": {
