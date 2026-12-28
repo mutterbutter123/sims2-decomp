@@ -19626,6 +19626,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolTerrainPaint_RefreshBrush.cpp": {
+  "category": "game",
+  "functions": {
+   "?RefreshBrush@cTSUserToolTerrainPaint@@QAEXXZ": "a0690d29"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolTerrainSculpt.cpp": {
   "category": "game",
   "functions": {
