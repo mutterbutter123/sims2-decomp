@@ -108,9 +108,12 @@
  "src/GZ/RZTextTrail.cpp": {
   "category": "game",
   "functions": {
-   "?GetCharLength@@YAIIH@Z": "a01b06a6"
+   "?GetCharLength@@YAIIH@Z": "a01b06a6",
+   "?GetCodePageTrailCount@@YAIIH@Z": "a01b0dc9"
   },
-  "locals": {},
+  "locals": {
+   "?IsLeadByte@@YA_NDH@Z": "a01b0de2"
+  },
   "profile": "cpp_size"
  },
  "src/GZ/SetEnvironmentValue.cpp": {
