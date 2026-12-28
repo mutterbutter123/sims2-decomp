@@ -7962,6 +7962,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZKeyboard_IsFeatureEnabled.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsFeatureEnabled@@YA_NH@Z": "a09d0006"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/GZ/cRZLanguageManager.cpp": {
   "category": "game",
   "copies": {
