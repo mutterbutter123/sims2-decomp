@@ -10,6 +10,13 @@ struct cGZMessage {  // guess
     uint32 mData3;  // guess
 };
 
+struct cRZRect {  // guess
+    int mLeft;
+    int mTop;
+    int mRight;
+    int mBottom;
+};
+
 // Owning pointer whose out-parameter accessor drops the old reference.
 template <class T>
 class cWinPtr {  // guess
@@ -29,6 +36,18 @@ public:
     }
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
+    T* mPtr;
+};
+
+template <class T>
+class cRefLocal {  // guess
+public:
+    cRefLocal(T* ptr = 0) : mPtr(ptr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    ~cRefLocal() {
+        if (mPtr) mPtr->Release();
+    }
     T* mPtr;
 };
 
@@ -139,6 +158,32 @@ public:
     virtual void Invalidate();  // guess
 };
 
+class cIGZBuffer : public cIGZUnknown {};  // guess
+
+class cIGZWinBMP : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* AsIGZWin();                    // guess
+    virtual void SetImage(cIGZBuffer* image);       // guess
+    virtual bool GetImage(uint32 iid, void** out);  // guess
+};
+
+class cIGZWinText : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* AsIGZWin();               // guess
+    virtual void SetCaption(const char* text); // guess
+};
+
+class cITSRatioClock : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* GetWindow();               // slot 3 (0x0c), guess
+    virtual void Clock04();
+    virtual void Clock05();
+    virtual void Clock06();
+    virtual void Clock07();
+    virtual void SetArea(const cRZRect& area);  // slot 8 (0x20), guess
+    virtual void GetArea(cRZRect& area);        // slot 9 (0x24), guess
+};
+
 class cIGZWinButton : public cIGZUnknown {  // guess
 public:
     virtual cIGZWin* AsIGZWin();  // guess
@@ -177,6 +222,7 @@ public:
 };
 
 void PlayCatalogSound(int window, int type, uint32 sound, int id, int data);
+const char* FormatFunds(int funds);
 
 class cITSPerson : public cIGZUnknown {  // guess
 public:
@@ -309,8 +355,36 @@ cITSNeighborhoodSystem* GetNeighborhoodSystem();
 class cITSUIBridgeRelationshipInfo : public cIGZUnknown {  // guess
 public:
     virtual void Info03();
-    virtual void Info04();
+    virtual void* Info04();
     virtual uint32 GetGUID();  // guess
+    virtual void Info06();  // guess
+    virtual void Info07();  // guess
+    virtual const cIGZString& Info08();  // guess
+    virtual int Info09();  // guess
+    virtual void Info10();
+    virtual bool Info11();  // guess
+    virtual void Info12();
+    virtual void Info13();
+    virtual void Info14();
+    virtual void Info15();
+    virtual void Info16();
+    virtual bool Info17();
+    virtual void Info18();
+    virtual void Info19();
+    virtual void Info20();
+    virtual bool Info21();  // guess
+    virtual void Info22();
+    virtual void Info23();
+    virtual void Info24();
+    virtual void Info25();
+    virtual void Info26();
+    virtual void Info27();
+    virtual void Info28();
+    virtual void Info29();
+    virtual int Info30();
+    virtual void Info31();
+    virtual float GetRatioA();  // slot 32 (0x80), guess
+    virtual float GetRatioB();  // slot 33 (0x84), guess
 };
 
 class cITSWinProcStepFillBar : public cIGZUnknown {  // guess
@@ -320,7 +394,7 @@ public:
     virtual void Bar05();
     virtual void Bar06();
     virtual void Bar07();
-    virtual void Bar08();
+    virtual void SetValue(int value, int notify, int animate);  // guess
     virtual void Bar09();
     virtual void Bar10();
     virtual void Refresh(int flag);  // guess
@@ -336,6 +410,29 @@ public:
     virtual void Bar21();
     virtual bool IsChanged();  // guess
 };
+
+class cITSThumbnailMaker : public cIGZUnknown {  // guess
+public:
+    virtual void Maker03();  // guess
+    virtual void Maker04();  // guess
+    virtual void Maker05();  // guess
+    virtual void Maker06();  // guess
+    virtual void Maker07();  // guess
+    virtual void Maker08();  // guess
+    virtual void Maker09();  // guess
+    virtual void Maker10();  // guess
+    virtual bool GetThumbnail(uint32 id, int width, int height, uint32 iid, void** out,
+                              int a, int b);  // guess
+};
+
+class cITSDialogSource : public cIGZUnknown {  // guess
+public:
+    virtual void Source03();                          // guess
+    virtual cITSThumbnailMaker* GetThumbnailMaker();  // guess
+};
+
+cITSDialogSource* GetDialogSource();
+void ApplyThumbnailMask(cIGZUnknown* mask, cIGZBuffer* buffer);
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
@@ -385,6 +482,8 @@ public:
     virtual void SetRelationship(cITSUIBridgeRelationshipInfo* info, bool pet);
     virtual void SetSelected(bool selected);
     void UpdateUnknown1();  // guess
+    bool InvolvesPet();  // guess
+    void ShowRelationshipIcon(cIGZWinBMP* bitmap, uint32 icon);  // guess
     void UpdateUnknown2();  // guess
     void UpdateUnknown3();  // guess
     void UpdateUnknown4();  // guess
@@ -397,20 +496,21 @@ public:
     uint32 mGUID;                                      // guess
     cRZAutoRefCount<cIGZWin> mWindow;                  // guess
     cWinPtr<cIGZUnknown> mUnknown14;                   // guess
-    cWinPtr<cIGZUnknown> mUnknown18;                   // guess
-    cWinPtr<cIGZUnknown> mUnknown1c;                   // guess
+    cWinPtr<cIGZWinBMP> mUnknown18;                    // guess
+    cWinPtr<cIGZWinBMP> mUnknown1c;                    // guess
     cWinPtr<cIGZUnknown> mUnknown20;                   // guess
     cWinPtr<cIGZUnknown> mUnknown24;                   // guess
     cWinPtr<cIGZUnknown> mUnknown28;                   // guess
     cWinPtr<cIGZUnknown> mUnknown2c;                   // guess
     cWinPtr<cIGZWinButton> mButton;                    // guess
-    cWinPtr<cIGZUnknown> mUnknown34;                   // guess
+    cWinPtr<cIGZWinText> mUnknown34;                   // guess
     cWinPtr<cIGZUnknown> mUnknown38;                   // guess
     cWinPtr<cIGZUnknown> mFamilyIcons[5];              // guess
     cWinPtr<cIGZUnknown> mRelationshipIcons[9];        // guess
     cWinPtr<cIGZUnknown> mUnknown74;                   // guess
     cWinPtr<cIGZUnknown> mUnknown78;                   // guess
-    uint32 mUnknown7c[2];                              // guess
+    int mRatioAFrame;                                  // guess
+    int mRatioBFrame;                                  // guess
     bool mbPet;                                        // guess
     cWinPtr<cITSWinProcStepFillBar> mDailyBar;         // guess
     cWinPtr<cITSWinProcStepFillBar> mLifetimeBar;      // guess
@@ -529,5 +629,146 @@ void cTSWinProcRelationshipThumbnail::SetSelected(bool selected) {
         } else {
             mButton->Uncheck();
         }
+    }
+}
+
+void cTSWinProcRelationshipThumbnail::UpdateUnknown1() {
+    if (mButton) {
+        // The game doesn't check mInfo either.
+        mButton->SetCaption(mInfo->Info08());
+    }
+}
+
+void cTSWinProcRelationshipThumbnail::UpdateUnknown9() {
+    if (!mUnknown28) return;
+    if (!GetDialogSource() || !GetDialogSource()->GetThumbnailMaker()) return;
+    cWinPtr<cIGZBuffer> image;
+    if (GetDialogSource()->GetThumbnailMaker()->GetThumbnail(
+            mGUID,
+            static_cast<cIGZWinBMP*>(mUnknown28.mPtr)->AsIGZWin()->GetW(),
+            static_cast<cIGZWinBMP*>(mUnknown28.mPtr)->AsIGZWin()->GetH(),
+            0x20732180, image.AsPPVoid(), 1, 1)) {
+        if (mUnknown2c) ApplyThumbnailMask(mUnknown2c, image);
+        static_cast<cIGZWinBMP*>(mUnknown28.mPtr)->SetImage(image);
+        static_cast<cIGZWinBMP*>(mUnknown28.mPtr)->AsIGZWin()->Invalidate();
+    }
+}
+
+void cTSWinProcRelationshipThumbnail::UpdateUnknown2() {
+    if (mUnknown34) {
+        mUnknown34->SetCaption(FormatFunds(mInfo->Info09()));
+    }
+    if (mDailyBar) {
+        mDailyBar->SetValue(mInfo->Info09(), 0, 0);
+    }
+    bool involvesPet = InvolvesPet();
+    if (mUnknown18) {
+        if (!involvesPet && mInfo->Info21()) {
+            ShowRelationshipIcon(mUnknown18, 1);
+        } else {
+            mUnknown18->AsIGZWin()->HideWindow();
+        }
+    }
+    if (mUnknown1c) {
+        if (!involvesPet && (mInfo->Info11() || mInfo->GetRatioB() > 0.001f)) {
+            ShowRelationshipIcon(mUnknown1c, 7);
+        } else {
+            mUnknown1c->AsIGZWin()->HideWindow();
+        }
+    }
+}
+
+void cTSWinProcRelationshipThumbnail::UpdateUnknown4() {
+    if (mUnknown14) {
+        static_cast<cIGZWin*>(mUnknown14.mPtr)->ShowWindow(mInfo->Info17() && mInfo->Info04() == 0);
+    }
+}
+
+void cTSWinProcRelationshipThumbnail::UpdateUnknown5() {
+    int index;
+    switch (mInfo->Info30()) {
+    case 1:
+    case 2:
+    case 3:
+        index = 0;
+        break;
+    case 4:
+        index = 1;
+        break;
+    case 5:
+        index = 2;
+        break;
+    case 6:
+        index = 3;
+        break;
+    case 7:
+        index = 4;
+        break;
+    default:
+        index = -1;
+        break;
+    }
+    for (int i = 0; i < 5; i++) {
+        cRefLocal<cIGZUnknown> mark(mFamilyIcons[i]);
+        if (mark.mPtr) {
+            static_cast<cIGZWinButton*>(mark.mPtr)->AsIGZWin()->ShowWindow(mbPet && index == i);
+        }
+    }
+}
+
+void cTSWinProcRelationshipThumbnail::UpdateUnknown6() {
+    int frame = 0;
+    if (!mUnknown74) return;
+    float ratio = mInfo->GetRatioA();
+    if (ratio > 0.001f) {
+        frame = static_cast<int>((1.0f - ratio) * 24.0f);
+        if (frame < 0) {
+            frame = 0;
+        } else if (frame >= 24) {
+            frame = 23;
+        }
+        if (frame + 1 != mRatioAFrame) {
+            mRatioAFrame = frame + 1;
+            cRZRect area;
+            static_cast<cITSRatioClock*>(mUnknown74.mPtr)->GetArea(area);
+            int width = area.mRight - area.mLeft;
+            area.mLeft = frame * 50;
+            area.mRight = area.mLeft + width;
+            static_cast<cITSRatioClock*>(mUnknown74.mPtr)->SetArea(area);
+            static_cast<cITSRatioClock*>(mUnknown74.mPtr)->GetWindow()->Invalidate();
+        }
+        static_cast<cITSRatioClock*>(mUnknown74.mPtr)->GetWindow()->ShowWindow(true);
+    } else {
+        static_cast<cITSRatioClock*>(mUnknown74.mPtr)->GetWindow()->HideWindow();
+        mRatioAFrame = 0;
+    }
+}
+
+void cTSWinProcRelationshipThumbnail::UpdateUnknown7() {
+    int frame = 0;
+    if (!mUnknown78) return;
+    float ratioA = mInfo->GetRatioA();
+    float ratioB = mInfo->GetRatioB();
+    if (ratioA <= 0.001f && ratioB > 0.001f) {
+        frame = static_cast<int>((1.0f - ratioB) * 24.0f);
+        if (frame < 0) {
+            frame = 0;
+        } else if (frame >= 24) {
+            frame = 23;
+        }
+        if (frame + 1 != mRatioBFrame) {
+            mRatioBFrame = frame + 1;
+            cRZRect area;
+            static_cast<cITSRatioClock*>(mUnknown78.mPtr)->GetArea(area);
+            int width = area.mRight - area.mLeft;
+            area.mLeft = frame * 50;
+            area.mRight = area.mLeft + width;
+            static_cast<cITSRatioClock*>(mUnknown78.mPtr)->SetArea(area);
+            static_cast<cITSRatioClock*>(mUnknown78.mPtr)->GetWindow()->Invalidate();
+        }
+        static_cast<cITSRatioClock*>(mUnknown78.mPtr)->GetWindow()->ShowWindow(true);
+    } else {
+        static_cast<cITSRatioClock*>(mUnknown78.mPtr)->GetWindow()->HideWindow();
+        mRatioBFrame = 0;
     }
 }
