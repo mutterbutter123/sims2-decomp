@@ -4801,6 +4801,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/GZ/cGZWinGrid_CellFormat.cpp": {
+  "category": "game",
+  "functions": {
+   "??0CellFormat@cIGZWinGrid@@QAE@XZ": "a0940a6e"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/GZ/cGZWinGrid_b.cpp": {
   "category": "game",
   "functions": {
