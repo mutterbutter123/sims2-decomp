@@ -28958,6 +28958,14 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/rz/LockCriticalSection.cpp": {
+  "category": "game",
+  "functions": {
+   "?LockCriticalSection@@YAXPAVcRZCriticalSection@@@Z": "a01c7667"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/rz/RZMemset.cpp": {
   "category": "game",
   "functions": {
