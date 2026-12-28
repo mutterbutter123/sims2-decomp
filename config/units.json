@@ -6270,8 +6270,15 @@
   "functions": {
    "??$_Copy_memmove@PBKPAK@std@@YAPAKPBK0PAK@Z": "a01ab36d",
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Destroy_range@V?$allocator@UcHTMLTag@@@std@@@std@@YAXPAUcHTMLTag@@QAU1@AAV?$allocator@UcHTMLTag@@@0@@Z": "a097d848",
    "??$_Emplace_one_at_back@ABUcHTMLTag@@@?$vector@UcHTMLTag@@V?$allocator@UcHTMLTag@@@std@@@std@@AAEAAUcHTMLTag@@ABU2@@Z": "a097d9a3",
+   "??$_Emplace_reallocate@ABUcHTMLTag@@@?$vector@UcHTMLTag@@V?$allocator@UcHTMLTag@@@std@@@std@@AAEPAUcHTMLTag@@QAU2@ABU2@@Z": "a097daa4",
+   "??$_Uninitialized_copy@PAUcHTMLTag@@PAU1@V?$allocator@UcHTMLTag@@@std@@@std@@YAPAUcHTMLTag@@PAU1@00AAV?$allocator@UcHTMLTag@@@0@@Z": "a097dd40",
+   "??$_Uninitialized_move@PAUcHTMLTag@@V?$allocator@UcHTMLTag@@@std@@@std@@YAPAUcHTMLTag@@QAU1@0PAU1@AAV?$allocator@UcHTMLTag@@@0@@Z": "a097dd40",
    "??$fill@PAKK@std@@YAXQAK0ABK@Z": "a0978b35",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cHTMLTag@@QAE@ABU0@@Z": "a097e31a",
+   "??0cRZString@@QAE@ABV0@II@Z": "a0141eb3",
    "??_GcHTMLDocument@@UAEPAXI@Z": "a097e63b",
    "??_GcHTMLTag@@QAEPAXI@Z": "a097e683",
    "?AbortAllImageRequests@cHTMLDocument@@QAEXXZ": "a09872ef",
@@ -6297,9 +6304,17 @@
    "?SetFontSizeTable@cHTMLDocument@@UAEXPBKH@Z": "a0986fa8",
    "?SetLayoutValid@cHTMLDocument@@UAEX_N@Z": "a0983617",
    "?SetOriginalBaseURL@cHTMLDocument@@UAEXABVcRZString@@@Z": "a0985c19",
-   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
+   "?_Calculate_growth@?$vector@UcHTMLTag@@V?$allocator@UcHTMLTag@@@std@@@std@@ABEII@Z": "a0987506",
+   "?_Change_array@?$vector@UcHTMLTag@@V?$allocator@UcHTMLTag@@@std@@@std@@AAEXQAUcHTMLTag@@II@Z": "a0987570",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlength@?$vector@UcHTMLTag@@V?$allocator@UcHTMLTag@@@std@@@std@@CAXXZ": "a01443b0",
+   "?allocate@?$allocator@UcHTMLTag@@@std@@QAEPAUcHTMLTag@@I@Z": "a0987da5",
+   "?deallocate@?$allocator@UcHTMLTag@@@std@@QAEXQAUcHTMLTag@@I@Z": "a0987e83"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??$_Emplace_reallocate@ABUcHTMLTag@@@?$vector@UcHTMLTag@@V?$allocator@UcHTMLTag@@@std@@@std@@AAEPAUcHTMLTag@@QAU2@ABU2@@Z": "a0d6e508"
+  },
   "profile": "cpp_size_noeh_fp"
  },
  "src/GZ/cHTMLDrawContext.cpp": {
