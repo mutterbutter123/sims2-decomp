@@ -120,6 +120,8 @@ public:
     virtual void Win81();
     virtual void Win82();
     virtual void SetFlag(uint32 flag, bool value);  // guess
+    virtual void Win84(bool value);  // guess
+    virtual void Win85();            // guess
 };
 
 class cITSPerson : public cIGZUnknown {  // guess
@@ -274,6 +276,7 @@ public:
 
 class cTSUISimEditorLite : public cRZUnknown, public cTSUISimEditorBase {  // guess
 public:
+    cTSUISimEditorLite(uint32 features);  // guess
     virtual ~cTSUISimEditorLite();
     virtual void Lite04();
     virtual void Lite05();
@@ -365,6 +368,7 @@ public:
 
 class cTSWinProcBaseObjectDialog : public cTSWinProcBaseDialog, public cITSObjectDialog {
 public:
+    cTSWinProcBaseObjectDialog();  // guess
     virtual ~cTSWinProcBaseObjectDialog();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -403,6 +407,7 @@ public:
 
 class cCASComponents {  // guess
 public:
+    cCASComponents();  // guess
     ~cCASComponents();
     void Update();
     void Clear();
@@ -459,7 +464,7 @@ public:
 
 class cTSWinProcSimEditorDialog : public cTSUISimEditorLite, public cTSWinProcBaseObjectDialog {
 public:
-    cTSWinProcSimEditorDialog();
+    cTSWinProcSimEditorDialog(uint32 features);  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -492,8 +497,8 @@ public:
     uint32 mUnknown35c;          // guess
 };
 
-// Not matching yet
-cTSWinProcSimEditorDialog::cTSWinProcSimEditorDialog() {}  // guess
+cTSWinProcSimEditorDialog::cTSWinProcSimEditorDialog(uint32 features)
+    : cTSUISimEditorLite(features), cTSWinProcBaseObjectDialog(), mNeighborID(0) {}  // guess
 
 bool cTSWinProcSimEditorDialog::QueryInterface(uint32 id, void** out) {
     return cTSWinProcBaseObjectDialog::QueryInterface(id, out);
@@ -507,24 +512,19 @@ uint32 cTSWinProcSimEditorDialog::Release() {
     return cTSWinProcBaseObjectDialog::Release();
 }
 
-// Not matching yet
 bool cTSWinProcSimEditorDialog::UpdatePreview() {
     long id = GetNeighborID();
     if (!id) return false;
     cAutoRef<cITSPerson> person(LookupSimHandle(id));
-    bool result = false;
-    if (person) {
-        cOutRef<cIGZUnknown> data;
-        if (GetSimDescription(person, data.AsPPVoid())) {
-            SetSimData(data);
-            if (HasSimView()) {
-                cITSSimView* view = mSimView;
-                view->SetSim(person->GetSimID());
-            }
-            result = true;
-        }
+    if (!person) return false;
+    cOutRef<cIGZUnknown> data;
+    if (!GetSimDescription(person, data.AsPPVoid())) return false;
+    SetSimData(data);
+    if (HasSimView()) {
+        cITSSimView* view = mSimView;
+        view->SetSim(person->GetSimID());
     }
-    return result;
+    return true;
 }
 
 void cTSWinProcSimEditorDialog::SetNeighborID(long id, bool update) {
@@ -541,6 +541,33 @@ long cTSWinProcSimEditorDialog::GetNeighborID() {
 uint32 cTSWinProcSimEditorDialog::GetOutfitPage() {
     cTSCASPage* page = mTabs.GetSelectedPage();
     if (page) return page->GetComponent()->Win78();
+    return 0;
+}
+
+cTSCASPage* cCASTabs::GetPage(int index) {
+    return (index >= 0 && index < GetCount())
+        ? cAutoRef<cTSCASPage>(static_cast<cTSCASPage*>(mPages[index].mPtr))
+        : 0;
+}
+
+void cCASTabs::SelectWindow(uint32 id) {
+    for (int i = 0; i < GetCount(); i++) {
+        cTSCASPage* page = static_cast<cTSCASPage*>(mPages[i].mPtr);
+        if (page->GetComponent()->Win78() == id) {
+            page->GetComponent()->Win84(true);
+            if (!page->IsSelected()) page->Page06();
+        } else {
+            page->GetComponent()->Win85();
+            if (page->IsSelected()) page->Page07();
+        }
+    }
+}
+
+cTSCASPage* cCASTabs::Find(uint32 id) {
+    for (int i = 0; i < GetCount(); i++) {
+        if (static_cast<cTSCASPage*>(mPages[i].mPtr)->GetComponent()->Win78() == id)
+            return static_cast<cTSCASPage*>(mPages[i].mPtr);
+    }
     return 0;
 }
 
