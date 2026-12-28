@@ -22,6 +22,18 @@ public:
     bool operator!=(const cRZAllocator&) const { return false; }
 };
 
+template <class T>
+// Not matching yet
+cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
+    if (other != mPtr) {
+        T* old = mPtr;
+        if (other) other->AddRef();
+        mPtr = other;
+        if (old) old->Release();
+    }
+    return *this;
+}
+
 extern const float kScoreDivisor;  // guess
 extern const int kScoreBands[];    // guess
 
@@ -99,7 +111,7 @@ public:
     virtual void WantUnknown21();
     virtual void WantUnknown22();
     virtual void WantUnknown23();
-    virtual void WantUnknown24();
+    virtual int WantUnknown24();  // guess
     virtual float WantUnknown25();  // guess
     virtual void WantUnknown26();
     virtual void WantUnknown27();
@@ -121,6 +133,8 @@ public:
 struct WantCompare {  // guess
     bool operator()(cITSWantInstance* a, cITSWantInstance* b) const;
 };
+
+bool WantCompareByIdAsc(cITSWantInstance* a, cITSWantInstance* b);  // guess
 
 class cIGZSerializable : public cIGZUnknown {
 public:
@@ -975,13 +989,15 @@ public:
     std::map<short, std::vector<cITSWantInstance*> > mFears;
     std::map<short, int> mClocks;
     std::map<short, short> mLocks;
-    char mUnknown50[0x24];
+    char mUnknown50[0x10];
+    std::map<int, std::vector<cITSWantInstance*> > mCategoryWants;  // guess
+    char mUnknown68[0xc];
     std::map<int, std::vector<int> > mThresholds;
     std::map<short, cTSWantImages> mImages;
     std::map<int, int> mValues;
     int mCounter;
     int mUnknown90;
-    cITSNeighborhoodAgent* mNeighborhoodAgent;
+    cRZAutoRefCount<cITSNeighborhoodAgent> mNeighborhoodAgent;
     char mUnknown98[0x18];
     uint32 mFlags;                               // guess
     tUpdateType mPendingType;                    // guess
@@ -1558,6 +1574,10 @@ bool WantCompare::operator()(cITSWantInstance* a, cITSWantInstance* b) const {
     return typeA < typeB;
 }
 
+bool WantCompareByIdAsc(cITSWantInstance* a, cITSWantInstance* b) {  // guess
+    return a->WantUnknown24() < b->WantUnknown24();
+}
+
 cTSWantSimulator* CreateWantSimulator() {  // guess
     return new cTSWantSimulator;
 }
@@ -1565,13 +1585,7 @@ cTSWantSimulator* CreateWantSimulator() {  // guess
 cITSNeighborhoodAgent* cTSWantSimulator::GetNeighborhoodAgent() {  // guess
     cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
     if (!mNeighborhoodAgent) {
-        cITSNeighborhoodAgent* agent = system->GetPersonFinder()->FindNeighborhoodAgent(0x6d9e58f0);
-        cITSNeighborhoodAgent* old = mNeighborhoodAgent;
-        if (agent != old) {
-            if (agent) agent->AddRef();
-            mNeighborhoodAgent = agent;
-            if (old) old->Release();
-        }
+        mNeighborhoodAgent = system->GetPersonFinder()->FindNeighborhoodAgent(0x6d9e58f0);
         if (!mNeighborhoodAgent) {
             system->Unknown23()->DelegateAction();
         }
