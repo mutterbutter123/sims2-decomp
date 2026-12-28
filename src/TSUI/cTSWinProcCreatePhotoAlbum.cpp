@@ -24,6 +24,28 @@ public:
     virtual bool DeleteChild(cIGZWin* child);  // guess
 };
 
+class cIGZWinTarget : public cIGZUnknown {  // guess
+public:
+    virtual void TargetUnknown03();
+    virtual void TargetUnknown04();
+    virtual void TargetUnknown05();
+    virtual void TargetUnknown06();
+    virtual void TargetUnknown07();
+    virtual void TargetUnknown08();
+    virtual void TargetUnknown09();
+    virtual void TargetUnknown10();
+    virtual void TargetUnknown11();
+    virtual void TargetUnknown12();
+    virtual void TargetUnknown13();
+    virtual void TargetUnknown14();
+    virtual void TargetUnknown15();
+    virtual void TargetUnknown16();
+    virtual void TargetUnknown17();
+    virtual void TargetUnknown18();
+    virtual void TargetUnknown19();
+    virtual void TargetUnknown20(int, int);  // guess
+};
+
 class cITSThumbnailWindow : public cIGZUnknown {  // guess
 public:
     virtual void ThumbnailWindowUnknown03();
@@ -252,6 +274,7 @@ public:
     void UpdateAlbumShotsBin();                                       // guess
     void UpdatePreviewThumbnail();                                    // guess
     void UpdatePurchaseButtons();                                     // guess
+    void PrepareAlbumEntry();                                         // guess
 
     cWinPtr<cIGZWin> mWindow;                  // guess
     cWinPtr<cITSAlbumView> mView;              // guess
@@ -266,7 +289,7 @@ public:
     int mUnknown5c;                            // guess
     cWinPtr<cIGZUnknown> mObject;              // guess
     int mStatus;                               // guess
-    int mUnknown68;                            // guess
+    cIGZWinTarget* mUnknown68;                 // guess
     int mUnknown6c;                            // guess
     int mUnknown70;                            // guess
     int mUnknown74;                            // guess
@@ -408,4 +431,11 @@ bool cTSWinProcCreatePhotoAlbum::DoMessage(cIGZMessage2* message) {
 
 cITSObjectDialog* cTSWinProcCreatePhotoAlbum::AsITSObjectDialog() {
     return static_cast<cITSObjectDialog*>(this);
+}
+
+void cTSWinProcCreatePhotoAlbum::RemoveSelectedEntryFromAlbum() {
+    PrepareAlbumEntry();
+    mStatus = 2;
+    mUnknown68->TargetUnknown20(0, 1);
+    Close();
 }

@@ -3346,9 +3346,11 @@
    "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
    "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@IPAX@std@@@std@@@?$_List_node@IPAX@std@@SAXAAV?$allocator@U?$_List_node@IPAX@std@@@1@PAU01@@Z": "a01af7ef",
    "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBDI@Z": "a0144e13",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
    "??0cRZString@@QAE@ABVcIGZString@@@Z": "a0144f2a",
+   "??1cGZSndSegmentDataSourceCreator@@UAE@XZ": "a0b26909",
    "??_GcGZSndSegmentDataSourceCreator@@UAEPAXI@Z": "a0b26928",
    "?AddSndDataSourceDef@cGZSndSegmentDataSourceCreator@@UAE_NIABVcIGZString@@@Z": "a0b26947",
    "?QueryInterface@cGZSndSegmentDataSourceCreator@@UAE_NIPAPAX@Z": "a0b26c66",
@@ -3357,6 +3359,7 @@
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy@?$list@IV?$allocator@I@std@@@std@@AAEXXZ": "a01b2cb6",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?_Xlen_string@std@@YAXXZ": "a01411c0",
    "?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@I@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@I@std@@@std@@@2@@Z": "a01ce31e"
@@ -3836,6 +3839,7 @@
    "?SetInitializationFlag@cGZWin@@QAEXI@Z": "a0933f35",
    "?Win119@cGZWin@@UAEXI@Z": "a0932c3a",
    "?Win120@cGZWin@@UAEXJJJ@Z": "a0932c18",
+   "?Win153@cGZWin@@UAE_NPAVcIGZWin@@@Z": "a0930f25",
    "?Win84@cGZWin@@UAEXI@Z": "a09330b0"
   },
   "locals": {},
@@ -7141,6 +7145,7 @@
    "?GetHour@cRZUnknownTimeValue@@QAEIXZ": "a0145821",
    "?GetId@cRZUnknownConstantId@@QAEIXZ": "a01448f1",
    "?GetTarget@cRZCursor@@UAEPAVcIGZUnknown@@XZ": "a01457d0",
+   "?GetTotalSeconds@cRZUnknownTimeValue@@QAEIXZ": "a0145ad1",
    "?HandleFlags@cRZUnknownFlagOwner@@QAE_NI@Z": "a01480b0",
    "?HideCursor@cRZCursorManager@@UAEXXZ": "a09d03d6",
    "?Init@cRZCursorManager@@UAE_NXZ": "a09d03fa",
@@ -8236,6 +8241,7 @@
  "src/GZ/cRZSocketError.cpp": {
   "category": "game",
   "functions": {
+   "??0cRZSocketError@@QAE@H@Z": "a09999b0",
    "??4cRZSocketError@@QAEAAV0@ABV0@@Z": "a09999d9"
   },
   "locals": {},
@@ -17500,14 +17506,23 @@
  },
  "src/TS/cTSSimulator.cpp": {
   "category": "game",
+  "copies": {
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@AAEXXZ": "a032ab30"
+  },
   "functions": {
+   "??$_Allocate_at_least_helper@V?$cRZAllocator@D@@@std@@YAPADAAV?$cRZAllocator@D@@AAI@Z": "a04abb30",
+   "??$_Allocate_for_capacity@$0A@@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@CAPADAAV?$cRZAllocator@D@@AAI@Z": "a0177110",
+   "??1?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@QAE@XZ": "a032ab30",
    "??1?$vector@V?$cAutoPtr@VcITSExpenseHistory@@@@V?$allocator@V?$cAutoPtr@VcITSExpenseHistory@@@@@std@@@std@@QAE@XZ": "a014c060",
    "??_GcTSSimulator@@UAEPAXI@Z": "a0480510",
+   "??_GcUnknown08@@UAEPAXI@Z": "a04804d0",
    "?AddRef@cTSSimulator@@UAEIXZ": "a0192140",
+   "?AddRef@cTSSimulator@@W3AEIXZ": "a04805dd",
    "?AdjustFunds@cTSSimulator@@UAEXH@Z": "a04805f0",
    "?AdjustTicks@cTSSimulator@@UAEXHH@Z": "a0483100",
    "?ClearHistory@cTSSimulator@@UAEXXZ": "a0480620",
    "?ComputeTimeOfDay@cTSSimulator@@UAEHXZ": "a0480650",
+   "?GetCurrentHistory@cTSSimulator@@QAEPAPAVcITSExpenseHistory@@XZ": "a0480a00",
    "?GetExpensesHistory@cTSSimulator@@UAEXPAVcITSExpenseReport@@@Z": "a0480ac0",
    "?GetGZCLSID@cTSSimulator@@UAEIXZ": "a04808d0",
    "?GetGlobal@cTSSimulator@@UAEFF@Z": "a0480b30",
@@ -17538,17 +17553,26 @@
    "?SetSpeedGlobal@cTSSimulator@@UAEXH@Z": "a0482620",
    "?SetTicks@cTSSimulator@@UAEXH@Z": "a04822d0",
    "?Shutdown@cTSSimulator@@UAEXXZ": "a04826e0",
+   "?Unknown21@cTSSimulator@@UAEHXZ": "a0480ce0",
+   "?Unknown27@cTSSimulator@@UAEHXZ": "a0480b50",
+   "?Unknown37@cTSSimulator@@UAEXH@Z": "a04820e0",
    "?WriteExpensesReport@cTSSimulator@@UAEXHPAVITSExpenseReport@@@Z": "a0480cb0",
-   "?WriteHistory@cTSSimulator@@UAEXPAVITSExpenseReport@@@Z": "a0480d00"
+   "?WriteHistory@cTSSimulator@@UAEXPAVITSExpenseReport@@@Z": "a0480d00",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@AAEXXZ": "a032ab30",
+   "?deallocate@?$allocator@V?$cAutoPtr@VcITSExpenseHistory@@@@@std@@QAEXQAV?$cAutoPtr@VcITSExpenseHistory@@@@I@Z": "a0152c10"
   },
   "locals": {
+   "__ehhandler$??$_Allocate_at_least_helper@V?$cRZAllocator@D@@@std@@YAPADAAV?$cRZAllocator@D@@AAI@Z": "a0d1a9d1",
+   "__ehhandler$??$_Allocate_for_capacity@$0A@@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@CAPADAAV?$cRZAllocator@D@@AAI@Z": "a0d1a9d1",
+   "__ehhandler$??1?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@QAE@XZ": "a0d18e90",
    "__ehhandler$??1?$vector@V?$cAutoPtr@VcITSExpenseHistory@@@@V?$allocator@V?$cAutoPtr@VcITSExpenseHistory@@@@@std@@@std@@QAE@XZ": "a0d18e90",
    "__ehhandler$??_GcTSSimulator@@UAEPAXI@Z": "a0d18b00",
    "__ehhandler$?Init@cTSSimulator@@UAEXXZ": "a0d1bd7d",
    "__ehhandler$?Pause@cTSSimulator@@UAEX_N@Z": "a0d39178",
    "__ehhandler$?SetSpeed@cTSSimulator@@UAEXI_N@Z": "a0d39178",
    "__ehhandler$?SetSpeedGlobal@cTSSimulator@@UAEXH@Z": "a0d39178",
-   "__ehhandler$?Shutdown@cTSSimulator@@UAEXXZ": "a0d18d70"
+   "__ehhandler$?Shutdown@cTSSimulator@@UAEXXZ": "a0d18d70",
+   "__ehhandler$?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@AAEXXZ": "a0d18e90"
   },
   "profile": "cpp"
  },
@@ -19322,6 +19346,7 @@
    "??$_Uninitialized_copy@PAV?$cRefHolder@VcTSUserToolUndoableObject@@@@PAV1@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@PAV1@00AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a02228b4",
    "??$_Uninitialized_move@PAV?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@QAV1@0PAV1@AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a02228b4",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??1cTSUserToolUndoableModularStairs@@UAE@XZ": "a06bd4d6",
    "??_G?$cRefHolder@VcTSUserToolUndoableObject@@@@QAEPAXI@Z": "a021450d",
    "??_GcTSUserToolUndoableModularStairs@@UAEPAXI@Z": "a06bd4fe",
    "?AddObject@cTSUserToolUndoableModularStairs@@UAE_NIABUcTSLocation@@ABUtDirection@@MJ_N2F@Z": "a06bd51d",
@@ -19332,6 +19357,7 @@
    "?_Calculate_growth@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@ABEII@Z": "a014396a",
    "?_Change_array@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEXQAV?$cRefHolder@VcTSUserToolUndoableObject@@@@II@Z": "a0225811",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEXXZ": "a022586c",
    "?_Xlength@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@CAXXZ": "a01443b0",
    "?allocate@?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@QAEPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@I@Z": "a01443c6",
    "?clear@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@QAEXXZ": "a0225aac",
@@ -22787,6 +22813,7 @@
    "??_GcTSWinProcCreatePhotoAlbum@@UAEPAXI@Z": "a0709436",
    "?AsITSObjectDialog@cTSWinProcCreatePhotoAlbum@@UAEPAVcITSObjectDialog@@XZ": "a0709921",
    "?QueryInterface@cTSWinProcCreatePhotoAlbum@@UAE_NIPAPAX@Z": "a070a0aa",
+   "?RemoveSelectedEntryFromAlbum@cTSWinProcCreatePhotoAlbum@@QAEXXZ": "a0709d61",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onBtnClickedID@cTSWinProcCreatePhotoAlbum@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070b038",
@@ -23256,6 +23283,7 @@
    "?AsITSObjectDialog@cTSWinProcFindRoommateDialog@@UAEPAVcITSObjectDialog@@XZ": "a01490a0",
    "?OnButton@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fbd9",
    "?OnCancel@cTSWinProcFindRoommateDialog@@QAE_NXZ": "a071f407",
+   "?OnShowInfo@cTSWinProcFindRoommateDialog@@QAE_NXZ": "a071f42e",
    "?QueryInterface@cTSWinProcFindRoommateDialog@@UAE_NIPAPAX@Z": "a071f49a",
    "?UpdateList@cTSWinProcFindRoommateDialog@@QAEXXZ": "a071f724",
    "?onAttach@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fb15",
@@ -25312,6 +25340,7 @@
    "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIP8cRZWinProc4@@AEXPAVcIGZWin@@I@Z@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIP8cRZWinProc4@@AEXPAVcIGZWin@@I@Z@std@@@std@@@std@@@0@0ABV10@@Z": "a0141b97",
    "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBJJ@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBJJ@std@@@std@@@std@@@0@0ABV10@@Z": "a0141b97",
    "??_GcTSWinProcPOVFamilyTree@@UAEPAXI@Z": "a05d37be",
+   "?AddButtonHandler@cTSWinProcPOVFamilyTree@@QAEXIP8cRZWinProc4@@AEXPAVcIGZWin@@I@Z@Z": "a05d5d44",
    "?DoWinProcMessage@cTSWinProcPOVFamilyTree@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a05d4949",
    "?Initialize@cTSWinProcPOVFamilyTree@@UAEXPAVcIGZWin@@J@Z": "a05d502b",
    "?QueryInterface@cTSWinProcPOVFamilyTree@@UAE_NIPAPAX@Z": "a05d583f",
@@ -25874,6 +25903,7 @@
   "category": "game",
   "functions": {
    "??$_Emplace_one_at_back@F@?$vector@FV?$allocator@F@std@@@std@@AAEAAF$$QAF@Z": "a06df2de",
+   "??1cTSWinProcPhoneGroupDialog@@UAE@XZ": "a06ea8c4",
    "??_GcTSWinProcPhoneGroupDialog@@UAEPAXI@Z": "a06ea8e7",
    "?InitMembersListBox@cTSWinProcPhoneGroupDialog@@UAEXXZ": "a06eab2e",
    "?OnOk@cTSWinProcPhoneGroupDialog@@UAE_NXZ": "a06eac1e",
