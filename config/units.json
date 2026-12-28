@@ -14937,10 +14937,21 @@
  },
  "src/TS/cTSObjectFolder.cpp": {
   "category": "game",
+  "copies": {
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@QAEPAU?$_Tree_node@IPAX@2@U?$_Tree_id@PAU?$_Tree_node@IPAX@std@@@2@QAU32@@Z": "a0148bb0"
+  },
   "functions": {
+   "??$_Allocate_at_least_helper@V?$allocator@UHoleRecord@@@std@@@std@@YAPAUHoleRecord@@AAV?$allocator@UHoleRecord@@@0@AAI@Z": "a050d090",
    "??$_Find_last@H@?$_Hash@V?$_Umap_traits@HV?$tPtr@VcITSObjectSelector@@@@V?$_Uhash_compare@HUcTSGuidHash@@U?$equal_to@H@std@@@std@@V?$allocator@U?$pair@$$CBHV?$tPtr@VcITSObjectSelector@@@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@U?$pair@$$CBHV?$tPtr@VcITSObjectSelector@@@@@std@@PAX@std@@@1@ABHI@Z": "a015ac20",
+   "??$erase@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBHV?$tPtr@VcITSObjectSelector@@@@@std@@@std@@@std@@@std@@$0A@@?$_Hash@V?$_Umap_traits@HV?$tPtr@VcITSObjectSelector@@@@V?$_Uhash_compare@HUcTSGuidHash@@U?$equal_to@H@std@@@std@@V?$allocator@U?$pair@$$CBHV?$tPtr@VcITSObjectSelector@@@@@std@@@3@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBHV?$tPtr@VcITSObjectSelector@@@@@std@@@std@@@std@@@1@V21@@Z": "a04ceaf0",
    "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBHV?$tPtr@VcITSObjectSelector@@@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBHV?$tPtr@VcITSObjectSelector@@@@@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
+   "??$insert@$0A@$0A@@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$cRZAllocator@I@@$0A@@std@@@std@@QAE?AU?$pair@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@@std@@_N@1@$$QAI@Z": "a02ec230",
+   "??1?$_Alloc_construct_ptr@V?$cRZAllocator@U?$_Tree_node@IPAX@std@@@@@std@@QAE@XZ": "a01fcc80",
+   "??1?$_Tree_temp_node@V?$cRZAllocator@U?$_Tree_node@IPAX@std@@@@@std@@QAE@XZ": "a01fccc0",
+   "??1?$_Tree_temp_node_alloc@V?$cRZAllocator@U?$_Tree_node@IPAX@std@@@@@std@@QAE@XZ": "a01fccc0",
+   "??1?$pair@$$CBHV?$tPtr@VcITSObjectSelector@@@@@std@@QAE@XZ": "a0380150",
    "??1?$unordered_map@HV?$tPtr@VcITSObjectSelector@@@@UcTSGuidHash@@U?$equal_to@H@std@@V?$allocator@U?$pair@$$CBHV?$tPtr@VcITSObjectSelector@@@@@std@@@4@@std@@QAE@XZ": "a04cf260",
+   "??1?$vector@UcTSResourceID@@V?$allocator@UcTSResourceID@@@std@@@std@@QAE@XZ": "a029b310",
    "??1ObjectSaveTypeTable@@UAE@XZ": "a04cf490",
    "??_GObjectSaveTypeTable@@UAEPAXI@Z": "a04cfb60",
    "??_GcTSObjectFolder@@UAEPAXI@Z": "a04cfbf0",
@@ -14948,6 +14959,7 @@
    "?CountObjectSelectors@cTSObjectFolder@@UAEHXZ": "a04d09e0",
    "?CountSelectors@cTSObjectFolder@@UAEHXZ": "a04d09c0",
    "?CountSemiGlobalSelectors@cTSObjectFolder@@UAEHXZ": "a04d0a10",
+   "?Create@cTSObjectFolder@@SAPAVcITSObjectFolder@@XZ": "a04d3280",
    "?Extra48@cTSObjectFolder@@UAEPAVcITSObjectSelector@@XZ": "a04d3370",
    "?Extra49@cTSObjectFolder@@UAE_NPAVcITSObjectSelector@@@Z": "a04d4130",
    "?Extra50@cTSObjectFolder@@UAE_NPAVcITSObjectSelector@@@Z": "a04d4180",
@@ -14999,11 +15011,22 @@
    "?ShutdownMessages@cTSObjectFolder@@QAEXXZ": "a04d5610",
    "?SuspendObjectFiles@cTSObjectFolder@@UAEXXZ": "a04d4670",
    "?WriteBehavior@cTSObjectFolder@@UAEHPAVcITSSaveStream@@PAVcITSThreadRef@@@Z": "a04d7130",
-   "?WriteBehavior@cTSObjectFolder@@W3AEHPAVcITSSaveStream@@PAVcITSThreadRef@@@Z": "a04d716c"
+   "?WriteBehavior@cTSObjectFolder@@W3AEHPAVcITSSaveStream@@PAVcITSThreadRef@@@Z": "a04d716c",
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@QAEPAU?$_Tree_node@IPAX@2@U?$_Tree_id@PAU?$_Tree_node@IPAX@std@@@2@QAU32@@Z": "a0148bb0",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162",
+   "?_Tidy@?$vector@UcTSResourceID@@V?$allocator@UcTSResourceID@@@std@@@std@@AAEXXZ": "a029b310",
+   "?deallocate@?$allocator@UHoleRecord@@@std@@QAEXQAUHoleRecord@@I@Z": "a0524a10"
   },
   "locals": {
+   "__ehhandler$??$erase@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBHV?$tPtr@VcITSObjectSelector@@@@@std@@@std@@@std@@@std@@$0A@@?$_Hash@V?$_Umap_traits@HV?$tPtr@VcITSObjectSelector@@@@V?$_Uhash_compare@HUcTSGuidHash@@U?$equal_to@H@std@@@std@@V?$allocator@U?$pair@$$CBHV?$tPtr@VcITSObjectSelector@@@@@std@@@3@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBHV?$tPtr@VcITSObjectSelector@@@@@std@@@std@@@std@@@1@V21@@Z": "a0d18d70",
+   "__ehhandler$??$insert@$0A@$0A@@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$cRZAllocator@I@@$0A@@std@@@std@@QAE?AU?$pair@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@@std@@_N@1@$$QAI@Z": "a0d2b41d",
+   "__ehhandler$??1?$_Alloc_construct_ptr@V?$cRZAllocator@U?$_Tree_node@IPAX@std@@@@@std@@QAE@XZ": "a0d18a50",
+   "__ehhandler$??1?$_Tree_temp_node@V?$cRZAllocator@U?$_Tree_node@IPAX@std@@@@@std@@QAE@XZ": "a0d18e90",
+   "__ehhandler$??1?$_Tree_temp_node_alloc@V?$cRZAllocator@U?$_Tree_node@IPAX@std@@@@@std@@QAE@XZ": "a0d18e90",
+   "__ehhandler$??1?$pair@$$CBHV?$tPtr@VcITSObjectSelector@@@@@std@@QAE@XZ": "a0d18e90",
    "__ehhandler$??1ObjectSaveTypeTable@@UAE@XZ": "a0d18e90",
    "__ehhandler$??_GObjectSaveTypeTable@@UAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?Create@cTSObjectFolder@@SAPAVcITSObjectFolder@@XZ": "a0d415e7",
    "__ehhandler$?Extra54@cTSObjectFolder@@UAEXPAVcITSObject@@@Z": "a0d18d8d",
    "__ehhandler$?LoadObjectRecord@cTSObjectFolder@@UAEXPAVcITSObject@@@Z": "a0d18d8d",
    "__ehhandler$?Save@ObjectSaveTypeTable@@UAE_NPAVcITSSaveStream@@@Z": "a0d19104",
