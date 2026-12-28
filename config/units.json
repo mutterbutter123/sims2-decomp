@@ -331,6 +331,14 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cFreshRecordReader.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cFreshRecordReader@@QAE@PAVcIGZUnknown@@@Z": "a09a70c0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cFreshScore.cpp": {
   "category": "game",
   "functions": {
