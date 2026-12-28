@@ -11467,6 +11467,7 @@
   "category": "game",
   "functions": {
    "?AddRef@cTSAudioResourceManager@@UAEIXZ": "a022b7cc",
+   "?BeginPreloadDBRecords@cTSAudioResourceManager@@QAEXXZ": "a022bb12",
    "?BeginPreloadHitLists@cTSAudioResourceManager@@QAEXXZ": "a022bb2f",
    "?ConfigPropertySet@cTSAudioResourceManager@@UAEIXZ": "a022bb69",
    "?QueryInterface@cTSAudioResourceManager@@UAE_NIPAPAX@Z": "a022e529",
