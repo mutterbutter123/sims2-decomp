@@ -100,6 +100,7 @@ public:
 
     void OnGridSelChanged(uint32 index);  // guess
     void Refresh();                       // guess
+    void SetGrids(cTSWinProcGrid* grid0, cTSWinProcGrid* grid1);  // guess
 
     cRZAutoRefCount<cTSWinProcGrid> mGrid0;  // guess
     cRZAutoRefCount<cTSWinProcGrid> mGrid1;  // guess
@@ -141,4 +142,9 @@ void cTSWinProcTwoGridsDialogBase::UpdateButtons() {
 void cTSWinProcTwoGridsDialogBase::Refresh() {
     if (mGrid0) static_cast<cITSWinProcGrid*>(mGrid0)->Refresh();
     if (mGrid1) static_cast<cITSWinProcGrid*>(mGrid1)->Refresh();
+}
+
+void cTSWinProcTwoGridsDialogBase::SetGrids(cTSWinProcGrid* grid0, cTSWinProcGrid* grid1) {
+    mGrid0 = grid0;
+    mGrid1 = grid1;
 }

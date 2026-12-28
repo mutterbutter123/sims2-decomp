@@ -92,6 +92,8 @@ public:
 // guess: stub, needed so that the vtables and ??_G are emitted
 cTSAudioResourceSoundMetaData::cTSAudioResourceSoundMetaData()  {}
 
+cTSAudioResourceSoundMetaData::~cTSAudioResourceSoundMetaData() {}
+
 bool cTSAudioResourceSoundMetaData::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 0x456b8f1d:

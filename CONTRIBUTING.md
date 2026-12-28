@@ -100,8 +100,17 @@ This shows both projects' sizes, the arguments, the class layout and where to re
 
 ## Plan and reserve a batch
 
-Start with one function. After your first claim-linked PR merges, use a fresh branch at
-upstream main and preview a related group. These commands open no issues.
+Start with one function. **After your first claim-linked PR merges, put 5 to 10 functions of one class in each pull
+request** (at most 20). Three reasons:
+
+- Functions of a class share its layout, so each one after the first takes less work.
+- Pull requests are checked and merged one at a time. Ten functions together take about as long as one.
+- It keeps the queue short for everyone.
+
+You don't need the whole group to match. Leave out what doesn't, release those reservations and submit the rest.
+A single function is still fine when nothing related is left.
+
+Use a fresh branch at upstream main and preview a related group. These commands open no issues.
 
 ```powershell
 python tools/preflight.py

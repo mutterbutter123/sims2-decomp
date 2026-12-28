@@ -7,7 +7,7 @@ A matching decompilation of The Sims 2 Legacy Collection for Windows. The goal i
 - **New to decompilation?** Follow [your first function](docs/first-match.md). You can rebuild and verify existing matches without the game.
 - **Have an AI coding agent?** Give it this prompt in a Windows workspace with GitHub CLI signed in and your own supported executable configured privately via `TS2_EXE` or `local.json`.
 
-> Contribute matched functions to https://github.com/mutterbutter123/sims2-decomp on your own, from claim to merge. Read AGENTS.md and CONTRIBUTING.md on upstream main first and follow them. You have my permission, for this whole session, to open and close public claim issues, push branches to my fork, open ready-for-review pull requests and update them until they merge, and to download the TS2Decomp lookup with `python tools/reference.py --setup`, all without asking me again. I confirm that what you write for me is my own contribution, not copied from leaked source or another project, that I am allowed to contribute it, and that I dedicate it under CC0 1.0; tick those boxes for me as long as your work keeps to that. Start with one function, then continue with small batches. Never share game files, machine code or disassembly.
+> Contribute matched functions to https://github.com/mutterbutter123/sims2-decomp on your own, from claim to merge. Read AGENTS.md and CONTRIBUTING.md on upstream main first and follow them. You have my permission, for this whole session, to open and close public claim issues, push branches to my fork, open ready-for-review pull requests and update them until they merge, and to download the TS2Decomp lookup with `python tools/reference.py --setup`, all without asking me again. I confirm that what you write for me is my own contribution, not copied from leaked source or another project, that I am allowed to contribute it, and that I dedicate it under CC0 1.0; tick those boxes for me as long as your work keeps to that. Start with one function, then continue with batches of 5 to 10 functions of one class. Never share game files, machine code or disassembly.
 
 Remove any permission you don't want to give; the agent then stops and asks at that step.
 
@@ -21,10 +21,10 @@ For documentation fixes, skip the claim and game setup.
 <!-- progress -->
 | | Matched | Total | Progress |
 |---|---:|---:|---:|
-| Code (bytes) | 1,210,783 | 12,186,414 | **9.94%** |
-| Functions | 14,623 | 63,993 | 22.85% |
+| Code (bytes) | 1,215,370 | 12,186,414 | **9.97%** |
+| Functions | 14,681 | 63,993 | 22.94% |
 
-Functions matched from contributor source: 14,197. Public library source: 426 functions.
+Functions matched from contributor source: 14,255. Public library source: 426 functions.
 <!-- /progress -->
 
 The [progress page](https://mutterbutter123.github.io/sims2-decomp/) updates after a successful build on `main`. If these totals change, a checked pull request synchronizes the table and progress history. That update can take a few minutes or wait until the maintainer's reviewer is online.
