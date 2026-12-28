@@ -6675,6 +6675,7 @@
  "?GetSelectedNeighborID@@YAFH@Z": "a068d975",
  "?GetSelectedNeighborID@cTSWinProcPhoneBookNeighbors@@QAEGXZ": "a06e00b6",
  "?GetSelectedPage@cCASTabs@@QAEPAVcTSCASPage@@XZ": "a07c3dee",
+ "?GetSelectedPerson@@YAPAVcITSPerson@@XZ": "a065efe1",
  "?GetSelectedService@cTSWinProcPhoneBookServices@@QAEIXZ": "a06df60a",
  "?GetSelectedTip@cTSWinProcGameTipsGrid@@QAEPAXXZ": "a077c143",
  "?GetSelectedZodiac@cTSWinProcZodiacCtrl@@QAEGXZ": "a075e555",

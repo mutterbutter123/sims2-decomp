@@ -27544,6 +27544,7 @@
   "category": "game",
   "functions": {
    "??_GcTSWinProcRelationshipThumbnail@@UAEPAXI@Z": "a065eaee",
+   "?InvolvesPet@cTSWinProcRelationshipThumbnail@@QAE_NXZ": "a065f40c",
    "?QueryInterface@cTSWinProcRelationshipThumbnail@@UAE_NIPAPAX@Z": "a065fbff",
    "?SetRelationship@cTSWinProcRelationshipThumbnail@@UAEXPAVcITSUIBridgeRelationshipInfo@@_N@Z": "a065fd7e",
    "?SetSelected@cTSWinProcRelationshipThumbnail@@UAEX_N@Z": "a0660088",
