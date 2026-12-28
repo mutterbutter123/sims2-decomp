@@ -30,9 +30,12 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+// Not matching yet
     virtual ~cRZString() {}
+// Not matching yet
     virtual bool IsEmpty() const { return mText.empty(); }
     virtual cIGZString& operator=(const cIGZString& other);
+// Not matching yet
     void clear() { mText.clear(); }
 
     std::string mText;
@@ -56,7 +59,9 @@ public:
 
 class cVariantRef {
 public:
+// Not matching yet
     cVariantRef() : mPtr(0) {}
+// Not matching yet
     ~cVariantRef() {
         if (mPtr) static_cast<cIGZUnknown*>(mPtr)->Release();
     }
@@ -318,6 +323,7 @@ bool cTSWinProcFileThumbnailGrid::GetSelectedFile(cIGZString* path, bool* isTooB
     return true;
 }
 
+// Not matching yet
 bool sSize::operator!=(const sSize& other) const {
     return mWidth != other.mWidth || mHeight != other.mHeight;
 }
