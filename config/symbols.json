@@ -3557,6 +3557,7 @@
  "??_7cRZSerializableStream@@6BcIGZSerializableStream@@@": "a0e61b08",
  "??_7cRZSerializableStream@@6BcRZIStream@@@": "a0e61aa4",
  "??_7cRZSerializableStream@@6BcRZOStream@@@": "a0e61a3c",
+ "??_7cRZSocketError@@6B@": "a0e5d97c",
  "??_7cRZString@@6B@": "a0d9b470",
  "??_7cRZStringResource@@6BcGZPersistResource@@@": "a0da67c4",
  "??_7cRZStringResource@@6BcRZString@@@": "a0da6738",

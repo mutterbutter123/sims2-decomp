@@ -8236,6 +8236,7 @@
  "src/GZ/cRZSocketError.cpp": {
   "category": "game",
   "functions": {
+   "??0cRZSocketError@@QAE@H@Z": "a09999b0",
    "??4cRZSocketError@@QAEAAV0@ABV0@@Z": "a09999d9"
   },
   "locals": {},
