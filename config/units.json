@@ -58,6 +58,14 @@
   },
   "profile": "cpp"
  },
+ "src/GZ/Gimex.cpp": {
+  "category": "game",
+  "functions": {
+   "?GimexWriteFrame@@YG_NPAUGimexStream@@PAUcGZGimexInfo@@PAXI@Z": "a087d9ad"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/ParseSndDataSourceDef.cpp": {
   "category": "game",
   "functions": {
