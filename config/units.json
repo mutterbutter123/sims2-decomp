@@ -23328,7 +23328,8 @@
    "??1cTSWinProcGameTipThumbnail@@UAE@XZ": "a077bfdd",
    "??_GcTSWinProcGameTipThumbnail@@UAEPAXI@Z": "a077c03a",
    "?GetID@cTSWinProcGameTipThumbnail@@UAEIXZ": "a077c11e",
-   "?QueryInterface@cTSWinProcGameTipThumbnail@@UAE_NIPAPAX@Z": "a077c1d8"
+   "?QueryInterface@cTSWinProcGameTipThumbnail@@UAE_NIPAPAX@Z": "a077c1d8",
+   "?SetGameTip@cTSWinProcGameTipThumbnail@@QAEXPAVcITSGameTip@@_N@Z": "a077c305"
   },
   "locals": {
    "__ehhandler$??1cTSWinProcGameTipThumbnail@@UAE@XZ": "a0d18e90"
