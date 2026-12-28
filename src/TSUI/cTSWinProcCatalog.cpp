@@ -186,6 +186,39 @@ public:
     virtual cITSObjectDefinition* GetDefinition();  // guess
 };
 
+class cITSProduct32BitGUID : public virtual cITSProduct {  // guess
+public:
+    virtual void Guid00();
+    virtual void Guid01();
+    virtual void Guid02();
+    virtual void Guid03();
+    virtual void Guid04();
+};
+
+class cITSProductPartition : public virtual cITSProduct32BitGUID {  // guess
+public:
+    virtual void Partition00(); virtual void Partition01(); virtual void Partition02(); virtual void Partition03(); virtual void Partition04();
+    virtual void Partition05(); virtual void Partition06(); virtual void Partition07(); virtual void Partition08(); virtual void Partition09();
+    virtual void Partition10(); virtual void Partition11(); virtual void Partition12(); virtual void Partition13(); virtual void Partition14();
+    virtual void Partition15(); virtual void Partition16(); virtual void Partition17(); virtual void Partition18(); virtual void Partition19();
+    virtual void Partition20(); virtual void Partition21(); virtual void Partition22(); virtual void Partition23(); virtual void Partition24();
+    virtual void Partition25(); virtual void Partition26(); virtual void Partition27(); virtual void Partition28(); virtual void Partition29();
+    virtual void Partition30(); virtual void Partition31(); virtual void Partition32(); virtual void Partition33(); virtual void Partition34();
+    virtual void Partition35(); virtual void Partition36(); virtual void Partition37(); virtual void Partition38(); virtual void Partition39();
+    virtual void Partition40();
+    virtual int GetWallType();  // guess
+    virtual void Partition42();
+    virtual void Partition43();
+};
+
+class cITSProductWall : public virtual cITSProductPartition {  // guess
+public:
+    virtual void Wall00();
+    virtual void Wall01();
+    virtual void Wall02();
+    virtual void Wall03();
+};
+
 class cITSProductObject : public virtual cITSProduct {  // guess
 public:
     virtual void Object00();
@@ -203,13 +236,10 @@ public:
     virtual int Object12();   // guess
 };
 
-class cITSProductWorld {  // guess
+class cITSProductWorld : public cIGZUnknown {  // guess
 public:
-    virtual void World00();
-    virtual void World01();
-    virtual void World02();
-    virtual void World03();
-    virtual void World04();
+    virtual void World03(cIGZUnknown* collection);  // guess
+    virtual void World04();  // guess
     virtual void World05();
     virtual void World06();
     virtual void World07();
@@ -225,8 +255,8 @@ public:
     virtual void World17();
     virtual void World18();
     virtual void World19();
-    virtual void World20();
-    virtual void World21();
+    virtual int World20();  // guess
+    virtual cITSProductWall* World21(int index);  // guess
     virtual void World22();
     virtual void World23();
     virtual int World24();  // guess
@@ -455,7 +485,7 @@ public:
     virtual void Dialogs02();
     virtual void Dialogs03();
     virtual void Dialogs04();
-    virtual void Dialogs05();
+    virtual cITSNeighborhoodSystem* Dialogs05();  // guess
     virtual void Dialogs06();
     virtual void Dialogs07();
     virtual void Dialogs08();
@@ -564,6 +594,12 @@ public:
     ~cCatalogPrefsRef();
     cITSPreferences* mPtr;
 };
+class cModeSourceRef : public cServiceRef {  // guess
+public:
+    cModeSourceRef();
+    ~cModeSourceRef();
+    cITSDialogSource* mPtr;
+};
 
 class cTSCatalogThumbnail : public cIGZUnknown {  // guess
 public:
@@ -614,6 +650,33 @@ bool IsBuildAllowed();                                         // guess
 bool IsMansardToDiagonalRoofType(int roofType);                // guess
 bool IsApartmentRoofType(uint32 roofType);                     // guess
 bool IsBasicRoofType(uint32 roofType);                         // guess
+namespace appinit {
+bool IsOptionSet(uint32 index);  // guess
+}
+
+class cITSBusiness {  // guess
+public:
+    virtual void Business00(); virtual void Business01(); virtual void Business02(); virtual void Business03(); virtual void Business04();
+    virtual void Business05(); virtual void Business06(); virtual void Business07(); virtual void Business08(); virtual void Business09();
+    virtual void Business10(); virtual void Business11(); virtual void Business12(); virtual void Business13(); virtual void Business14();
+    virtual void Business15(); virtual void Business16(); virtual void Business17(); virtual void Business18(); virtual void Business19();
+    virtual void Business20(); virtual void Business21(); virtual void Business22(); virtual void Business23(); virtual void Business24();
+    virtual void Business25(); virtual void Business26(); virtual void Business27(); virtual void Business28(); virtual void Business29();
+    virtual void Business30(); virtual void Business31();
+    virtual int GetKind();  // guess
+};
+
+class cITSGlobals : public cIGZUnknown {  // guess
+public:
+    virtual void Global03();
+    virtual void Global04();
+    virtual void Global05();
+    virtual void Global06();
+    virtual void Global07();
+    virtual void Global08();
+    virtual cITSBusiness* GetBusiness();  // guess
+};
+cITSGlobals* GetTSGlobals();
 
 // Owning pointer constructed from a new object.
 template <class T>
@@ -740,6 +803,22 @@ public:
     virtual cIGZUnknown* Holder06();
 };
 
+class cITSCatalogController {  // guess
+public:
+    virtual void Controller00();  // guess
+    virtual void Controller01();  // guess
+    virtual void Controller02();  // guess
+    virtual void Controller03();  // guess
+    virtual void Controller04();  // guess
+    virtual void Controller05();  // guess
+    virtual void Controller06();  // guess
+    virtual void Controller07();  // guess
+    virtual void Controller08();  // guess
+    virtual void Controller09();  // guess
+    virtual void SendCatalogMessage(cIGZUnknown* root, int type, uint32 message,
+                                    cITSProduct* product, int data);  // guess
+};
+
 class cITSCatalogOwner {  // guess
 public:
     virtual void Owner00();
@@ -748,7 +827,7 @@ public:
     virtual void Owner03();
     virtual void Owner04();
     virtual void Owner05();
-    virtual void Owner06();
+    virtual cITSCatalogController* Owner06();  // guess
     virtual void Owner07();
     virtual void Owner08();
     virtual void Owner09();
@@ -924,7 +1003,9 @@ public:
     cITSCatalogOwner* mOwner;            // guess
     cITSCatalogColors* mThumbImages[2];  // guess
     cITSCatalogColors* mSliderImages[2]; // guess
-    char pad68[0xec];
+    char pad68[0x3c];
+    uint32 mSelectionCount;  // guess
+    char padA8[0xac];
     cIGZWin* mWindow154;    // guess
     char pad158[8];
 };
@@ -990,6 +1071,8 @@ public:
     virtual void SetSelectedProduct(cITSProduct* product);
     virtual void SetCommunityLotMode(bool enabled);
 
+    cITSProduct* GetSelectedProduct();  // guess
+    bool IsUnlocked(cITSObjectDefinition* definition);  // guess
     bool ValidForCatalog(cITSObjectDefinition* definition);
     void AddProduct(cITSProduct* product);
     void AddProductByID(uint32 id);     // guess
@@ -1011,7 +1094,11 @@ public:
     void ShowTerrainPaints();           // guess
     void ShowTerrainBrushes();          // guess
     void ShowWallPatterns(char* subsort);  // guess
+    void ShowWalls();
+    void ShowDescription(uint32 index);  // guess
+    void Select(uint32 index, bool notify, bool showDescription);  // guess
     void SelectProduct(long index, bool a, bool b);
+    bool SortCollection();  // guess
     void HideAll();              // guess
     bool OnHover();              // guess
     bool OnReorder();            // guess
@@ -1147,6 +1234,37 @@ bool cTSWinProcCatalog::onThumbnailClicked(cIGZWin* window, cGZMessage& message)
     cTSWinProcGrid::onThumbnailClicked(window, message);
     SelectProduct(message.data, message.data2 == 0, true);
     return false;
+}
+
+void cTSWinProcCatalog::Select(uint32 index, bool notify, bool showDescription) {
+    SetSelection(index, true, false, true);
+    SelectProduct((long)index, notify, showDescription);
+}
+
+bool cTSWinProcCatalog::SortCollection() {
+    cModeSourceRef modeSource;
+    cITSNeighborhoodSystem* system = 0;
+    if (modeSource.mPtr) system = modeSource.mPtr->Dialogs05();
+    tProductPtr<cITSProductWorld> world(system ? system->GetProductWorld() : 0);
+    if (world) {
+        world.mPtr->World03(mCollection);
+        world.mPtr->World04();
+    }
+    LoadObjectsFromCollection(mCollection);
+    Grid03();
+    return true;
+}
+
+void cTSWinProcCatalog::SelectProduct(long index, bool notify, bool showDescription) {
+    if (!mOwner) return;
+    if (index >= (long)mProducts.size()) return;
+    RefreshGridItems();
+    if (showDescription && mSelectionCount) ShowDescription((uint32)index);
+    if (notify && mSelectionCount) {
+        cITSCatalogOwner* owner = mOwner;
+        cITSCatalogController* controller = owner->Owner06();
+        controller->SendCatalogMessage(owner->GetRoot(), 3, 0x977cae0, GetSelectedProduct(), 0);
+    }
 }
 
 void cTSWinProcCatalog::onResize() {
@@ -1716,6 +1834,34 @@ void cTSWinProcCatalog::ShowWallPatterns(char* subsort) {
         }
     }
     PostLoadProducts();
+}
+
+void cTSWinProcCatalog::ShowWalls() {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->World20();
+            for (int i = 0; i < count; i++) {
+                cAutoRef<cITSProductWall> product(world->World21(i));
+                // The game has two separate AddProduct paths; they merge in the compiler's tail block.
+                if (product->GetWallType() != 2 && product->GetWallType() != 3)
+                    AddProduct(product);
+                else if (appinit::IsOptionSet(6))
+                    AddProduct(product);
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+bool cTSWinProcCatalog::ValidForCatalog(cITSObjectDefinition* definition) {
+    if (IsUnlocked(definition)) {
+        uint32 flags = definition->GetValue(0x69);
+        if (flags & (1 << GetTSGlobals()->GetBusiness()->GetKind())) return false;
+        return true;
+    }
+    return false;
 }
 
 void cTSWinProcCatalog::PostLoadProducts() {

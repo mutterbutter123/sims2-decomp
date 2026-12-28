@@ -23508,6 +23508,8 @@
    "?QueryInterface@cTSWinProcCatalog@@WBGA@AE_NIPAPAX@Z": "a07520a8",
    "?QueryInterface@cTSWinProcCatalog@@WBGE@AE_NIPAPAX@Z": "a07520b3",
    "?QueryInterface@cTSWinProcCatalog@@WM@AE_NIPAPAX@Z": "a07520be",
+   "?Select@cTSWinProcCatalog@@QAEXI_N0@Z": "a07520c6",
+   "?SelectProduct@cTSWinProcCatalog@@QAEXJ_N0@Z": "a0751ee8",
    "?SetCommunityLotMode@cTSWinProcCatalog@@UAEX_N@Z": "a07520ef",
    "?SetThumbnailItem@cTSWinProcCatalog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRefHolder@VcIGZUnknown@@@@@std@@I@Z": "a07521ed",
    "?ShowBasicRoofs@cTSWinProcCatalog@@QAEXXZ": "a0751408",
@@ -23524,7 +23526,10 @@
    "?ShowTerrainBrushes@cTSWinProcCatalog@@QAEXXZ": "a07514f4",
    "?ShowTerrainPaints@cTSWinProcCatalog@@QAEXXZ": "a0751492",
    "?ShowWallPatterns@cTSWinProcCatalog@@QAEXPAD@Z": "a0751556",
+   "?ShowWalls@cTSWinProcCatalog@@QAEXXZ": "a0751633",
    "?Shutdown@cTSWinProcCatalog@@UAE_NPAX0@Z": "a0752890",
+   "?SortCollection@cTSWinProcCatalog@@QAE_NXZ": "a0751e43",
+   "?ValidForCatalog@cTSWinProcCatalog@@QAE_NPAVcITSObjectDefinition@@@Z": "a07525e6",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?clear@?$vector@V?$tProductPtr@VcITSProductTerrainPaint@@@@V?$allocator@V?$tProductPtr@VcITSProductTerrainPaint@@@@@std@@@std@@QAEXXZ": "a066ecd9",
@@ -23543,7 +23548,9 @@
    "__ehhandler$?PostLoadProducts@cTSWinProcCatalog@@QAEXXZ": "a0d22ead",
    "__ehhandler$?SetThumbnailItem@cTSWinProcCatalog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRefHolder@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d",
    "__ehhandler$?ShowDecksAndFoundations@cTSWinProcCatalog@@QAEXXZ": "a0d6324c",
-   "__ehhandler$?Shutdown@cTSWinProcCatalog@@UAE_NPAX0@Z": "a0d1bd7d"
+   "__ehhandler$?ShowWalls@cTSWinProcCatalog@@QAEXXZ": "a0d6324c",
+   "__ehhandler$?Shutdown@cTSWinProcCatalog@@UAE_NPAX0@Z": "a0d1bd7d",
+   "__ehhandler$?SortCollection@cTSWinProcCatalog@@QAE_NXZ": "a0d54414"
   },
   "profile": "cpp_size"
  },
