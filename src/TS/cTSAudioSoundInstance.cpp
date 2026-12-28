@@ -1107,8 +1107,8 @@ void cTSAudioSoundInstance::Unknown76(bool flag) {
     mFollowers.clear();
 }
 
-// Not matching yet
 // The game inlines this helper into its callers, so it needs forced inlining here.
+// Not matching yet
 __forceinline void cTSAudioSoundInstance::QuerySoundFaces() {
     QueryInto(mFilter, mSound, 0x306077d2);
     QueryInto(mChannel, mSound, 0x6b0446eb);
