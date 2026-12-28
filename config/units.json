@@ -9470,6 +9470,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cEdithLanguage_anim.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsAnimationSingleExit@@YA_NH@Z": "a0465800"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cEdithMTObject.cpp": {
   "category": "game",
   "functions": {
