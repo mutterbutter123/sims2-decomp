@@ -5,9 +5,18 @@
 
 class cIGZRealtimeDebugDisplay : public cIGZUnknown {};
 
+class cIGZServiceManager : public cIGZUnknown {
+public:
+    virtual void Manager03();
+    virtual void Manager04();
+    virtual bool GetService(uint32 serviceID, uint32 interfaceID, void** out);  // guess
+};
+
+cIGZServiceManager* GetServiceManager();
+
 // guess: reference-counted holder that looks the service up through the
-// service manager. Its constructor and destructor live in another unit, so
-// they stay out of line here.
+// service manager. Its destructor lives in another unit, so it stays out of
+// line here.
 class cRealtimeDebugDisplayRef {
 public:
     cRealtimeDebugDisplayRef();
@@ -15,6 +24,12 @@ public:
 
     cIGZRealtimeDebugDisplay* mPtr;
 };
+
+cRealtimeDebugDisplayRef::cRealtimeDebugDisplayRef() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0x8414a2c2, 0x6054a2fb, reinterpret_cast<void**>(&mPtr));
+}
 
 cIGZRealtimeDebugDisplay* GetRealtimeDebugDisplay() {
     static cIGZRealtimeDebugDisplay* sDisplay;  // guess
