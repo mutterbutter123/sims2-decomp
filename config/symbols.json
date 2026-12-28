@@ -6604,6 +6604,7 @@
  "?GetPreloadState@cTSAudioResourceManager@@QAEHXZ": "a022e983",
  "?GetPreviousCharacter@@YAIPBDAAIH@Z": "a01b08b0",
  "?GetPreviousCharacterLength2@@YAIPBDIH@Z": "a01b0759",
+ "?GetPreviousCharacterLength3@@YAIPBDIH@Z": "a01b07f4",
  "?GetPreviousCharacterLength@@YAIPBDIH@Z": "a01b05ed",
  "?GetPreviousMode@cTSWinProcPhoneBookNeighbors@@QAEII@Z": "a06e10c0",
  "?GetPriceLevel@cTSWinProcSetPriceDialog@@QAEIXZ": "a015e550",
