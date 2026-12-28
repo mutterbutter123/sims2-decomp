@@ -4704,6 +4704,14 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinGrid_CellData.cpp": {
+  "category": "game",
+  "functions": {
+   "??0CellData@cIGZWinGrid@@QAE@JJJJJJ@Z": "a0940a3e"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/GZ/cGZWinGrid_b.cpp": {
   "category": "game",
   "functions": {
