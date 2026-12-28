@@ -9272,6 +9272,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/RoofFaces.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsNormalPositiveY@@YA_NABUcVector3@@@Z": "a07a7c30"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/StringNotEqual.cpp": {
   "category": "game",
   "functions": {
