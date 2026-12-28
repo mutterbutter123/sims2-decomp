@@ -15296,6 +15296,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSNeighborSync.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetPersistentPersonFieldCount@@YAHXZ": "a04b8fd0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSNeighbor_b.cpp": {
   "category": "game",
   "functions": {
