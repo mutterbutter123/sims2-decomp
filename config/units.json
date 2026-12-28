@@ -28356,6 +28356,16 @@
   },
   "profile": "cpp_size"
  },
+ "src/gz/cGZWinGrid_CellData.cpp": {
+  "category": "game",
+  "functions": {
+   "??3CellData@cIGZWinGrid@@SAXPAX@Z": "a0940eaa"
+  },
+  "locals": {
+   "?s_pCellDataFreeList@@3PAXA": "a1062238"
+  },
+  "profile": "cpp_size"
+ },
  "third_party/lua-5.0/src/lapi.c": {
   "category": "library",
   "functions": {
