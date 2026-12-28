@@ -35,7 +35,92 @@ public:
     operator T*() const { return mPtr; }
     T* mPtr;
 };
-class cIGZWin : public cIGZUnknown {};  // guess
+class cIGZWin : public cIGZUnknown {  // guess
+public:
+    virtual void Win03();
+    virtual void Win04();
+    virtual void Win05();
+    virtual void Win06();
+    virtual void Win07();
+    virtual void Win08();
+    virtual void Win09();
+    virtual void Win10();
+    virtual void Win11();
+    virtual void Win12();
+    virtual void Win13();
+    virtual void Win14();
+    virtual void Win15();
+    virtual void Win16();
+    virtual void Win17();
+    virtual void Win18();
+    virtual void Win19();
+    virtual void Win20();
+    virtual void Win21();
+    virtual void Win22();
+    virtual void Win23();
+    virtual void Win24();
+    virtual void Win25();
+    virtual void Win26();
+    virtual void Win27();
+    virtual void Win28();
+    virtual void Win29();
+    virtual void Win30();
+    virtual void Win31();
+    virtual void Win32();
+    virtual void Win33();
+    virtual void Win34();
+    virtual void Win35();
+    virtual void Win36();
+    virtual void Win37();
+    virtual void Win38();
+    virtual void Win39();
+    virtual void Win40();
+    virtual void Win41();
+    virtual void Win42();
+    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
+    virtual void Win44();
+    virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
+    virtual void Win46();
+    virtual void Win47();
+    virtual void Win48();
+    virtual void Win49();
+    virtual void Win50();
+    virtual void Win51();
+    virtual void Win52();
+    virtual void Win53();
+    virtual void Win54();
+    virtual void Win55();
+    virtual void Win56();
+    virtual void Win57();
+    virtual void Win58();
+    virtual void Win59();
+    virtual void Win60();
+    virtual void Win61();
+    virtual void Win62();
+    virtual void Win63();
+    virtual void Win64();
+    virtual void Win65();
+    virtual void Win66();
+    virtual void Win67();
+    virtual void Win68();
+    virtual void Win69();
+    virtual void Win70();
+    virtual void Win71();
+    virtual void Win72();
+    virtual void Win73();
+    virtual void Win74();
+    virtual void Win75();
+    virtual void Win76();
+    virtual void Win77();
+    virtual void Win78();
+    virtual void Win79();
+    virtual void Win80();
+    virtual void Win81();
+    virtual void Win82();
+    virtual void Win83();
+    virtual void SetVisible(bool visible);  // guess
+    virtual void HideWindow();  // guess
+};
 
 class cIGZWinListBox : public cIGZUnknown {  // guess
 public:
@@ -55,14 +140,14 @@ public:
     virtual void List16();
     virtual void List17();
     virtual void List18();
-    virtual void List19();
-    virtual void List20();
+    virtual int List19();  // guess
+    virtual void List20(int, int, long, int);  // guess
     virtual void List21();
     virtual void List22();
     virtual void List23();
-    virtual void List24();
+    virtual void List24(int index, const cIGZString& text, uint32* colors, int, int);  // guess
     virtual void List25();
-    virtual void List26();
+    virtual void List26(int);  // guess
     virtual void List27();
     virtual void List28();
     virtual void List29();
@@ -77,9 +162,27 @@ public:
     virtual void List38();
     virtual void List39();
     virtual void List40();
-    virtual void List41();
+    virtual void List41(int index, bool select, bool keep, bool notify);  // guess
     virtual void List42();
     virtual int GetCurSel();  // guess
+    virtual void List44();  // guess
+    virtual void List45();  // guess
+    virtual void List46();  // guess
+    virtual void List47();  // guess
+    virtual void List48();  // guess
+    virtual void List49();  // guess
+    virtual void List50();  // guess
+    virtual void List51();  // guess
+    virtual void List52();  // guess
+    virtual void List53();  // guess
+    virtual void List54();  // guess
+    virtual void List55();  // guess
+    virtual void List56();  // guess
+    virtual void List57();  // guess
+    virtual void List58();  // guess
+    virtual int List59();  // guess
+    virtual void List60();  // guess
+    virtual void List61();  // guess
 };
 
 class cITSBadgeGrid : public cIGZUnknown {  // guess
@@ -108,7 +211,7 @@ public:
     virtual void Description12();
     virtual void Description13();
     virtual void Description14();
-    virtual void Description15();
+    virtual uint32 GetSimID();  // slot 15 (0x3c), guess
     virtual void Description16();
     virtual void Description17();
     virtual void Description18();
@@ -216,10 +319,20 @@ public:
 class cITSWinProcHireEmployeesDialog : public cIGZUnknown {};  // guess
 
 void RegisterNotification(cIGZWin* window, uint32 id, void* data);
+cIGZString* FormatIntegerLocalized(int value);  // guess
+bool HasJob(void* neighbor);  // guess
 
 uint32 GetSimSpecies(cITSSimDescription* description);  // guess
 cIGZString* GetSpeciesName(uint32 species);
 void SetWindowCaption(cIGZWin* window, uint32 id, const cIGZString& text);
+
+class cTSResourceString : public cRZString {  // guess
+public:
+    cTSResourceString(uint32 set, uint32 index, uint32 group, uint32 type);  // guess
+    int mUnknown20[5];  // guess
+};
+
+bool GetJobTitle(void* neighbor, void* title);  // guess
 
 class cSkillBars {  // guess
 public:
@@ -228,6 +341,35 @@ public:
     void Reset();  // guess
     void Clear();          // guess
     uint32 mUnknown00[11];  // guess
+};
+
+class cTSBadgeArray;  // guess
+
+class cITSWinProcBadgeGrid : public cIGZUnknown {  // guess
+public:
+    virtual bool Init(cIGZWin* window, uint32 count);  // guess
+    virtual void Update(const cTSBadgeArray& badges);  // guess
+    virtual void Show();                               // guess
+    virtual void Clear();                              // guess
+};
+
+void SetWindowVisible(cIGZWin* window, uint32 id, bool visible);  // guess
+void UpdateThumbnailButton(cIGZWin* window, uint32 id, bool value, uint32 extra);  // guess
+
+class cTSWinProcBadgeGridBase {  // guess
+public:
+    virtual void Base00();
+    char mUnknown04[0x15c];  // guess
+};
+
+class cTSWinProcBadgeGrid : public cTSWinProcBadgeGridBase,
+                            public cITSWinProcBadgeGrid {  // guess
+public:
+    cTSWinProcBadgeGrid();  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    char mUnknown164[0x10];  // guess
 };
 
 class cTSWinProcHireEmployeesDialog : public cRZWinProc4,
@@ -262,6 +404,10 @@ public:
     void UpdateCandidates();        // guess
     void UpdateSelCandidateName();  // guess
     void SelectCandidate(long id);  // guess
+    bool IsSelectedHired();         // guess
+    int CountHiredWithJob();        // guess
+    int GetHiredCount();            // guess
+    void MarkSelectedRow();         // guess
     bool OnHire();                  // guess
     bool OnUnhire();                // guess
     bool OnOk();                    // guess
@@ -272,7 +418,8 @@ public:
     cRZAutoRefCount<cIGZWinListBox> mListBox;          // guess
     uint32 mUnknown1c[5];                              // guess
     cSkillBars mSkillBars;                             // guess
-    uint32 mUnknown5c[2];                              // guess
+    cRZAutoRefCount<cITSWinProcBadgeGrid> mBadges;     // guess
+    cRZAutoRefCount<cIGZUnknown> mHiredIcon;           // guess
     cRZString mHireText;                               // guess
     cRZString mUnhireText;                             // guess
     cRZString mHiredText;                              // guess
@@ -283,8 +430,8 @@ public:
     std::vector<long> mCandidates;                     // guess
     cRZAutoRefCount<cITSSimDescription> mDescription;  // guess
     std::map<long, long> mWages;                       // guess
-    cRZAutoRefCount<cITSBadgeGrid> mBadgeGrid;         // guess
-    uint32 mUnknown10c;                                // guess
+    cRZAutoRefCount<cITSBadgeGrid> mBadgeGrid;                 // guess
+    int mJobCount;                                             // guess
 };
 
 cTSWinProcHireEmployeesDialog::cTSWinProcHireEmployeesDialog() {}  // guess
@@ -407,6 +554,36 @@ void cTSWinProcHireEmployeesDialog::UpdateSkills() {
     SetWindowCaption(mDialog, 0x1001, text);
 }
 
+bool cTSWinProcHireEmployeesDialog::InitStrings() {
+    if (!mDialog) return false;
+    cWinPtr<cIGZWin> child;
+    if (!mDialog->GetChildAsRecursive(0x2000, 0x5386d516, child.AsPPVoid())) return false;
+    mBadges = new cTSWinProcBadgeGrid;
+    mBadges->Init(child, 0xabba4004);
+    return true;
+}
+
+void cTSWinProcHireEmployeesDialog::UpdateCandidates() {
+    bool hired = IsSelectedHired();
+    int jobCount = mJobCount;
+    SetWindowVisible(mDialog, 0x3001, jobCount < 0 || GetHiredCount() < jobCount);
+    UpdateThumbnailButton(mDialog, 0x3001, !hired, 0);
+    UpdateThumbnailButton(mDialog, 0x3002, hired, 0);
+    SetWindowVisible(mDialog, 0xaaaa, !mWages.empty());
+}
+
+void cTSWinProcHireEmployeesDialog::UpdateHireButtons() {
+    cRZString jobTitle;
+    if (mDescription && !GetJobTitle(mDescription, &jobTitle)) {
+        jobTitle = cTSResourceString(0x88, 8, 0x7f96c284, 0x2026960b);
+    }
+    cRZString text;
+    if (!jobTitle.empty()) {
+        text.Sprintf(mUnhireText.ToChar(), jobTitle.ToChar());
+    }
+    SetWindowCaption(mDialog, 0x1002, text);
+}
+
 void cTSWinProcHireEmployeesDialog::UpdateDetails() {
     if (mDescription)
         mSkillBars.SetDescription(mDescription);
@@ -436,4 +613,25 @@ bool cTSWinProcHireEmployeesDialog::InitCandidatesListBox() {
 void cTSWinProcHireEmployeesDialog::CloseDialog() {
     OnOk();
     mResult = 5;
+}
+
+bool cTSWinProcHireEmployeesDialog::IsSelectedHired() {
+    bool hired = mDescription && mWages.find(*(long*)&mDescription) != mWages.end();
+    return hired;
+}
+
+int cTSWinProcHireEmployeesDialog::CountHiredWithJob() {
+    int count = 0;
+    for (std::map<long, long>::iterator it = mWages.begin(); it != mWages.end(); ++it) {
+        if (HasJob((void*)it->first))
+            count++;
+    }
+    return count;
+}
+
+void cTSWinProcHireEmployeesDialog::UpdateSelCandidateName() {
+    int jobsLeft = mJobCount - GetHiredCount();
+    cRZString text;
+    text.Sprintf(mCountText.ToChar(), FormatIntegerLocalized(jobsLeft)->ToChar());
+    SetWindowCaption(mDialog, 0x30c646ee, text);
 }
