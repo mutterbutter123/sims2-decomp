@@ -446,6 +446,9 @@ public:
     uint32 mUnknown38[11];
 };
 
+// External function at 0xa079b957 that the game calls
+void __fastcall BrushFunction(cTSUserToolTerrainBrush* brush, void* params);
+
 class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
 };
 
@@ -713,6 +716,38 @@ void cTSUserToolTerrainSculpt::OnDrag(const cTSLocation& location) {
         PlaceCursor(location);
         if (mTool.mHolder.mPtr) SetToolState(mTool->GetCost());
     }
+}
+
+void cTSUserToolTerrainSculpt::ApplyTerrainSculptBrush(const cTSLocation& location) {
+    // The game uses a specific float conversion pattern for coordinates
+    
+    // Convert mX: reinterpret as float, add 12582912.0f, then bit manipulation
+    float x_temp = *(float*)&location.mX + 12582912.0f;
+    int x_bits = *(int*)&x_temp + (int)0xb4c00000;
+    float x_result = (float)x_bits;
+    
+    // Convert mY: same pattern
+    float y_temp = *(float*)&location.mY + 12582912.0f;
+    int y_bits = *(int*)&y_temp + (int)0xb4c00000;
+    float y_result = (float)y_bits;
+    
+    // mLevel stays as int
+    int level = location.mLevel;
+    
+    // Build params struct
+    struct BrushParams {
+        float x;
+        float y;
+        int level;
+    };
+    BrushParams params;
+    params.x = x_result;
+    params.y = y_result;
+    params.level = level;
+    
+    // Call the external function with the brush object (this+0x64) and params
+    cTSUserToolTerrainBrush* brush = (cTSUserToolTerrainBrush*)((char*)this + 0x64);
+    BrushFunction(brush, &params);
 }
 
 void cTSUserToolTerrainSculpt::SetInverted(uint32 inverted) {
