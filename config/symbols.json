@@ -7782,6 +7782,7 @@
  "?SetWindowCaption@@YAXPAVcIGZWin@@IABVcIGZString@@@Z": "a0935247",
  "?SetWindowStyle@@YAXPAVcIGZWin@@I_N@Z": "a0b6e440",
  "?SetWindowVisible@@YAXPAVcIGZWin@@I_N@Z": "a093526f",
+ "?SetWindowVisible@@YA_NPAVcIGZWin@@I_N@Z": "a093526f",
  "?SetZoomDuration@cTSCameraSmoothSims1Controller@@UAEXK@Z": "a0b4bb90",
  "?SetZoomLevels@cTSCameraSmoothSims1Controller@@UAEXABV?$vector@MV?$cRZAllocator@M@@@std@@0@Z": "a0b4bbb0",
  "?Setup@cTSNeighborhood@@QAEXXZ": "a0473a70",
