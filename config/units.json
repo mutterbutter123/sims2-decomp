@@ -10867,6 +10867,7 @@
    "?GetPrimitive@cTSAudioAmbienceSystem@@UAE_NIIPAPAX@Z": "a022477f",
    "?GetPrimitiveId@cTSAudioAmbienceSystem@@UAEIABVcRZString@@@Z": "a02248ac",
    "?GetRoomSize@cTSAudioAmbienceSystem@@UAEMI@Z": "a02249a2",
+   "?HandleUnknownB4@cTSAudioAmbienceSystem@@QAE_NPAVcIGZMessage2@@@Z": "a0224af6",
    "?Init@cTSAudioAmbienceSystem@@UAE_NXZ": "a0224bd4",
    "?OnTick@cTSAudioAmbienceSystem@@UAE_NI@Z": "a0225212",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",

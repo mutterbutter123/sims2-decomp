@@ -227,6 +227,8 @@ public:
     bool LoadSceneNodeConstants();   // guess
     void LoadInitLayers();           // guess
     void UpdateAmbienceLayers(uint32 seconds);
+    void SetEnabled(bool enabled);   // guess
+    void ResetLayerIterators();      // guess
     bool HandleUnknownB2(cIGZMessage2* message);    // guess
     bool HandleUnknownB3(cIGZMessage2* message);    // guess
     bool HandleUnknownB4(cIGZMessage2* message);    // guess
@@ -352,6 +354,15 @@ bool cTSAudioAmbienceSystem::DoMessage(cIGZMessage2* message) {
         return HandleUnknownB8d8(message);
     }
     return false;
+}
+
+bool cTSAudioAmbienceSystem::HandleUnknownB4(cIGZMessage2* message) {
+    // The game doesn't inspect the message either.
+    SetEnabled(false);
+    mSceneCache->Cache06();
+    ResetLayerIterators();
+    UpdateAmbienceLayers(0);
+    return true;
 }
 
 bool cTSAudioAmbienceSystem::OnTick(uint32 elapsed) {
