@@ -1,5 +1,4 @@
 // cTSWinProcInventoryGrid: a thumbnail grid of the tokens in an inventory.
-#include <algorithm>
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
@@ -238,7 +237,6 @@ public:
     void UpdateSelection();                                             // guess
     void SelectIndex(int index, bool select, bool keep, bool notify);   // guess
     int GetSelectedIndex();                                             // guess
-    void ClearSelection();                                              // guess
 
     std::vector<cThumbnailItem> mItems;  // guess
     uint32 mViewMode;       // guess
@@ -334,40 +332,7 @@ public:
     virtual short GetID();  // guess
 };
 
-class cITSInventoryToken;  // guess
-
-class cITSInventory : public cIGZUnknown {  // guess
-public:
-    virtual void Inventory03();
-    virtual void Inventory04();
-    virtual void Inventory05();
-    virtual void Inventory06();
-    virtual void Inventory07();
-    virtual void Inventory08();
-    virtual void Inventory09();
-    virtual void Inventory10();
-    virtual void Inventory11();
-    virtual void Inventory12();
-    virtual void Inventory13();
-    virtual void Inventory14();
-    virtual void Inventory15();
-    virtual void Inventory16();
-    virtual void Inventory17();
-    virtual void Inventory18();
-    virtual void Inventory19();
-    virtual void Inventory20();
-    virtual void Inventory21();
-    virtual void Inventory22();
-    virtual void Inventory23();
-    virtual void Inventory24();
-    virtual void Inventory25();
-    virtual void Inventory26();
-    virtual cITSInventoryToken* GetSingularTokenAtIndex(short index);  // slot 27, guess
-    virtual void Inventory28();
-    virtual void Inventory29();
-    virtual void Inventory30();
-    virtual uint16 GetSingularTokenCount();  // slot 31, guess
-};
+class cITSInventory;  // guess
 
 class cTSInventory : public cIGZUnknown {  // guess
 public:
@@ -375,10 +340,9 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    cITSObject* GetObject(uint16 id);          // guess
-    void Clear();                              // guess
-    void SetSource(cITSInventory* source);     // guess
-    char mUnknown04[0x18 - 4];                 // guess
+    cITSObject* GetObject(uint16 id);  // guess
+    void Clear();                      // guess
+    char mUnknown04[0x18 - 4];         // guess
 };
 
 class cTSWinProcThumbnail : public cIGZUnknown {  // guess
@@ -565,13 +529,11 @@ public:
     void SetInventory(cTSInventory* inventory);  // guess
     short GetSelectedToken();                    // guess
     int GetSelectedObjectId();                   // guess
-    void AddToken(short token, bool update);     // guess
-    void RemoveSelected(bool unused);            // guess
     void LoadPerson(cITSPerson* person, cGridFilter& filter, bool update);  // guess
     void LoadInventory(cITSInventory* inventory, cGridFilter* filter, bool update);  // guess
 
     cRZAutoRefCount<cTSInventory> mInventory;  // guess
-    std::vector<short> mTokens;                // guess
+    std::vector<uint16> mTokens;               // guess
     bool mOwnsInventory;                       // guess
     bool mRemovable;                           // guess
 };
@@ -627,41 +589,6 @@ int cTSWinProcInventoryGrid::GetSelectedObjectId() {
     if (!object)
         return 0;
     return object->GetID();
-}
-
-void cTSWinProcInventoryGrid::AddToken(short token, bool update) {
-    std::vector<short>::const_iterator it = std::find(mTokens.cbegin(), mTokens.cend(), token);
-    if (it == mTokens.cend())
-        mTokens.push_back(token);
-    if (update)
-        Refresh();
-}
-
-void cTSWinProcInventoryGrid::RemoveSelected(bool unused) {
-    int index = GetSelectedIndex();
-    uint16 token = GetSelectedToken();
-    if ((short)token < 0)
-        return;
-    mTokens.erase(std::find(mTokens.cbegin(), mTokens.cend(), (short)token));
-    if (mTokens.empty()) {
-        ClearSelection();
-    } else if (index == (int)mTokens.size()) {
-        SelectIndex(index - 1, true, false, true);
-    }
-    Refresh();
-}
-
-void cTSWinProcInventoryGrid::LoadInventory(cITSInventory* inventory, cGridFilter* filter, bool update) {
-    mInventory->SetSource(inventory);
-    mTokens.clear();
-    short count = inventory ? inventory->GetSingularTokenCount() : 0;
-    for (short i = 0; i < count; i++) {
-        cITSInventoryToken* token = inventory->GetSingularTokenAtIndex(i);
-        if (token && (!filter || filter->Accept(token)))
-            mTokens.push_back(i);
-    }
-    if (update)
-        Refresh();
 }
 
 void cTSWinProcInventoryGrid::LoadPerson(cITSPerson* person, cGridFilter& filter, bool update) {
