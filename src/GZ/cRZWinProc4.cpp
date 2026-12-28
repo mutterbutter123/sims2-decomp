@@ -22,8 +22,9 @@ public:
     uint32 mRefCount;  // guess
 };
 
-// guess: stands in for the constructor, so the vtable is emitted here
-cRZWinProc4::cRZWinProc4() {}
+// The destructor is defined in cRZWinProc4_dtor.cpp: the game's deleting
+// destructor calls it out of line rather than inlining it.
+cRZWinProc4::cRZWinProc4() : mRefCount(0) {}
 
 bool cRZWinProc4::QueryInterface(uint32 id, void** out) {
     switch (id) {
