@@ -22769,6 +22769,7 @@
    "??1cTSWinProcCollarThumbnail@@UAE@XZ": "a07c57a8",
    "??_GcTSWinProcCollarThumbnail@@UAEPAXI@Z": "a07c580e",
    "?QueryInterface@cTSWinProcCollarThumbnail@@UAE_NIPAPAX@Z": "a07c59cb",
+   "?SetCollar@cTSWinProcCollarThumbnail@@QAEXIPAVcITSMeshOverlayEntry@nTSCASCore@@@Z": "a07c5b01",
    "?onAttach@cTSWinProcCollarThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c5bcf",
    "?onDetach@cTSWinProcCollarThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c5c56"
   },
