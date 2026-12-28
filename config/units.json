@@ -2040,6 +2040,7 @@
    "??$_Uninitialized_move@PAUcFrameEvent@@V?$allocator@UcFrameEvent@@@std@@@std@@YAPAUcFrameEvent@@QAU1@0PAU1@AAV?$allocator@UcFrameEvent@@@0@@Z": "a0c5a640",
    "??_GcGZMadCowPlayer@@UAEPAXI@Z": "a0c5ad10",
    "?AddRef@cGZMadCowPlayer@@UAEIXZ": "a0c5ad40",
+   "?Init@cGZMadCowPlayer@@UAE_NXZ": "a0c5c290",
    "?IsPlaying@cGZMadCowPlayer@@UAE_NXZ": "a0c5c6d0",
    "?Release@cGZMadCowPlayer@@UAEIXZ": "a0c5cc30",
    "?SetAudioEnabled@cGZMadCowPlayer@@UAEX_N@Z": "a0c5cc60",

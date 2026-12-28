@@ -6955,6 +6955,7 @@
  "?InitUnknown2@cTSWinProcWriteNovelDialog@@QAEXXZ": "a0717415",
  "?InitUnknown3@cTSWinProcWriteNovelDialog@@QAEXXZ": "a0717794",
  "?InitVertexPropertyLayer@cTSNHoodTerrain@@QAEXXZ": "a04aff00",
+ "?InitYuvTables2@cGZMadCowPlayer@@QAEXJ@Z": "a0c5c360",
  "?InitializeSSLThreads@@YAHXZ": "a0c64de3",
  "?InitializeUseCountsFromIndex@cGZDBSegmentPackedFile@@QAEXXZ": "a09ad3b0",
  "?InsertHole@cGZDBSegmentPackedFile@@SAXAAV?$set@UHoleRecord@@U?$less@UHoleRecord@@@std@@V?$cRZFastSTLAllocatorThreadSafe@UHoleRecord@@@@@std@@II@Z": "a09ad570",
