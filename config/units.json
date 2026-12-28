@@ -1315,6 +1315,7 @@
    "?HandleNotification@cGZEventReflector@@UAE_NIIIPAX@Z": "a01a9e5f",
    "?HandleRequest@cGZEventReflector@@UAE_NIII@Z": "a01a9f05",
    "?Init@cGZEventReflector@@UAEXXZ": "a01a9fb2",
+   "?QueryInterface@cAbstractBehaviorTypeBase@@UAE_NIPAPAX@Z": "a01aa007",
    "?QueryInterface@cGZEventReflector@@UAE_NIPAPAX@Z": "a01aa03e",
    "?SetServer@cGZEventReflector@@UAEXPAVcIGZReflectorServer@@@Z": "a01aa15e",
    "?Shutdown@cGZEventReflector@@UAEXXZ": "a01aa166",
