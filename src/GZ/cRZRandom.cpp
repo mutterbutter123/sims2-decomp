@@ -42,6 +42,7 @@ uint32 cRZRandom::RandomUint32Uniform() {
     return (uint32)(v >> 16);
 }
 
+// Not matching yet
 uint32 cRZRandom::RandomUint32Uniform(uint32 range) {
     if (range == 0) {
         return 0;
