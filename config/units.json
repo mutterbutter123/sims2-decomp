@@ -10268,13 +10268,16 @@
  "src/TS/cEventModifierBase.cpp": {
   "category": "game",
   "functions": {
+   "??1cEventModifierBase@@UAE@XZ": "a023f437",
    "??_GcEventModifierBase@@UAEPAXI@Z": "a0225ff1",
    "?Init@cEventModifierBase@@UAE_NXZ": "a0240684",
    "?QueryInterface@cEventModifierBase@@UAE_NIPAPAX@Z": "a0241d4d",
    "?Release@cEventModifierBase@@UAEIXZ": "a0241d7e",
    "?Shutdown@cEventModifierBase@@UAE_NXZ": "a0241dae"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cEventModifierBase@@UAE@XZ": "a0d18b50"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cFlagSet.cpp": {
