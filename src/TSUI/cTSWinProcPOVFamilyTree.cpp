@@ -416,6 +416,10 @@ bool cTSWinProcPOVFamilyTree::onBtnClickedID(cIGZWin* window, const cGZMessage& 
     return false;
 }
 
+void cTSWinProcPOVFamilyTree::AddButtonHandler(uint32 id, ButtonHandler handler) {
+    mHandlers[id] = handler;
+}
+
 void cTSWinProcPOVFamilyTree::SetCurrentSim(long id) {
     SelectSim(id);
 }
