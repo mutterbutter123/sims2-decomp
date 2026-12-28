@@ -2546,12 +2546,22 @@
  "src/GZ/cGZPersistResourceManager.cpp": {
   "category": "game",
   "functions": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@VcCacheStrategyRef@@PAX@std@@@std@@@?$_List_node@VcCacheStrategyRef@@PAX@std@@SAXAAV?$allocator@U?$_List_node@VcCacheStrategyRef@@PAX@std@@@1@PAU01@@Z": "a099df40",
    "??$emplace@U?$pair@$$CBIPAVcIGZPersistResourceFactory@@@std@@@?$_Hash@V?$_Umap_traits@IPAVcIGZPersistResourceFactory@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIPAVcIGZPersistResourceFactory@@@std@@@3@$00@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIPAVcIGZPersistResourceFactory@@@std@@@std@@@std@@@1@$$QAU?$pair@$$CBIPAVcIGZPersistResourceFactory@@@1@@Z": "a09b3cf0",
+   "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBII@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBII@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
+   "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIPAVcIGZPersistResourceFactory@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIPAVcIGZPersistResourceFactory@@@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
    "??$find@X@?$_Hash@V?$_Umap_traits@IPAVcIGZPersistResourceFactory@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIPAVcIGZPersistResourceFactory@@@std@@@3@$00@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIPAVcIGZPersistResourceFactory@@@std@@@std@@@std@@@1@ABI@Z": "a09b3eb0",
+   "??0cGZPersistResourceManager@@QAE@XZ": "a09b3f30",
+   "??1?$_Hash@V?$_Umap_traits@IIV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$00@std@@@std@@QAE@XZ": "a015d6a0",
+   "??1?$_Hash@V?$_Umap_traits@IPAVcIGZPersistResourceFactory@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIPAVcIGZPersistResourceFactory@@@std@@@3@$00@std@@@std@@QAE@XZ": "a015d6a0",
+   "??1cGZPersistResourceManager@@UAE@XZ": "a09b4120",
+   "??_EcGZPersistResourceManager@@W7AEPAXI@Z": "a09b41c4",
+   "??_GcGZPersistResourceManager@@UAEPAXI@Z": "a09b41d0",
    "?AddCacheStrategy@cGZPersistResourceManager@@UAE_NPAVcIGZPersistCacheStrategy@@@Z": "a09b4290",
    "?AddResourceToCache@cGZPersistResourceManager@@UAE_NABUcGZPersistResourceKey@@PAVcIGZPersistResource@@@Z": "a09b4360",
    "?CloseDBRecord@cGZPersistResourceManager@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord@@@Z": "a09b43e0",
    "?CommitSegmentCache@cGZPersistResourceManager@@UAEXXZ": "a09b4400",
+   "?Create@cGZPersistResourceManager@@SAPAXXZ": "a09b3120",
    "?CreateAndSerialize@cGZPersistResourceManager@@UAE_NABUcGZPersistResourceKey@@IPAPAXIPAVcIGZUnknown@@PAVcIGZPersistDBSegment@@@Z": "a09b4430",
    "?CreateNewResource@cGZPersistResourceManager@@UAE_NABUcGZPersistResourceKey@@IPAPAXIPAVcIGZUnknown@@@Z": "a09b44c0",
    "?EnumerateDBSegments@cGZPersistResourceManager@@UAEIPAPAVcIGZPersistDBSegment@@AAI@Z": "a09b4520",
@@ -2593,15 +2603,26 @@
    "?SaveResource@cGZPersistResourceManager@@UAE_NPAVcIGZPersistResource@@ABUcGZPersistResourceKey@@AAVcIGZPersistDBSegment@@@Z": "a09b5610",
    "?SetGarbageCollectionActive@cGZPersistResourceManager@@UAEX_N@Z": "a09b5740",
    "?SetSegmentCacheSegment@cGZPersistResourceManager@@UAEXPAVcIGZPersistDBSegment@@@Z": "a09b5790",
+   "?Shutdown@cGZPersistResourceManager@@UAE_NXZ": "a09b57e0",
    "?TestDBSegment@cGZPersistResourceManager@@UAE_NAAVcIGZPersistDBSegment@@@Z": "a09b5940",
    "?TestForKey@cGZPersistResourceManager@@UAE_NABUcGZPersistResourceKey@@@Z": "a09b59c0",
    "?UnregisterDBSegment@cGZPersistResourceManager@@UAE_NAAVcIGZPersistDBSegment@@@Z": "a09b5a60",
    "?UnregisterResource@cGZPersistResourceManager@@UAE_NABUcGZPersistResourceKey@@@Z": "a09b5d30",
+   "?_Assign_grow@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBII@std@@@std@@@std@@@std@@@std@@@std@@QAEXIV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBII@std@@@std@@@std@@@2@@Z": "a015fdc0",
+   "?_Assign_grow@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIPAVcIGZPersistResourceFactory@@@std@@@std@@@std@@@std@@@std@@@std@@QAEXIV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIPAVcIGZPersistResourceFactory@@@std@@@std@@@std@@@2@@Z": "a015fdc0",
+   "?_Forced_rehash@?$_Hash@V?$_Umap_traits@IPAVcIGZPersistResourceFactory@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIPAVcIGZPersistResourceFactory@@@std@@@3@$00@std@@@std@@IAEXI@Z": "a01601c0",
    "?_Growmap@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@std@@@std@@AAEXI@Z": "a01d4740",
+   "?_Tidy@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@std@@@std@@AAEXXZ": "a03cfe90",
+   "?_Unchecked_erase@?$_Hash@V?$_Umap_traits@IIV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$00@std@@@std@@AAEPAU?$_List_node@U?$pair@$$CBII@std@@PAX@2@PAU32@QAU32@@Z": "a09b5db0",
+   "?_Unchecked_erase@?$_Hash@V?$_Umap_traits@IPAVcIGZPersistResourceFactory@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIPAVcIGZPersistResourceFactory@@@std@@@3@$00@std@@@std@@AAEPAU?$_List_node@U?$pair@$$CBIPAVcIGZPersistResourceFactory@@@std@@PAX@2@PAU32@QAU32@@Z": "a09b5db0",
    "?_Xlen@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@std@@@std@@CAXXZ": "a01ac030",
+   "?clear@?$_Hash@V?$_Umap_traits@IIV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$00@std@@@std@@QAEXXZ": "a09b5f50",
+   "?clear@?$_Hash@V?$_Umap_traits@IPAVcIGZPersistResourceFactory@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIPAVcIGZPersistResourceFactory@@@std@@@3@$00@std@@@std@@QAEXXZ": "a09b5f50",
    "?erase@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@std@@@std@@QAE?AV?$_Deque_iterator@V?$_Deque_val@U?$_Deque_simple_types@PAVcIGZPersistDBSegment@@@std@@@std@@@2@V?$_Deque_const_iterator@V?$_Deque_val@U?$_Deque_simple_types@PAVcIGZPersistDBSegment@@@std@@@std@@@2@0@Z": "a02e9d10"
   },
-  "locals": {},
+  "locals": {
+   "??_EcGZPersistResourceManager@@UAEPAXI@Z": "a09b41d0"
+  },
   "profile": "cpp_noeh"
  },
  "src/GZ/cGZPersistSurveyorWriter.cpp": {
@@ -8858,6 +8879,7 @@
  "src/GZ/cRZWinProc4.cpp": {
   "category": "game",
   "functions": {
+   "??0cRZWinProc4@@QAE@XZ": "a0b6d920",
    "??_GcRZWinProc4@@UAEPAXI@Z": "a0b6d940",
    "?QueryInterface@cRZWinProc4@@UAE_NIPAPAX@Z": "a0b6e020",
    "?Release@cRZWinProc4@@UAEIXZ": "a0b6e050"
