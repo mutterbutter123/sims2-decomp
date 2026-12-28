@@ -46,6 +46,7 @@ public:
 };
 
 struct cLocationIterator {  // guess
+    cLocationIterator(const cTSLocation* location);
     cTSTileLocation GetCurrent();
 
     int mIndex;             // guess
@@ -119,6 +120,11 @@ cTSTileIterator& cTSTileIterator::Next() {
         }
     }
     return *this;
+}
+
+cLocationIterator::cLocationIterator(const cTSLocation* location)
+    : mIndex(0), mTile(*reinterpret_cast<const cTSTileLocation*>(location)) {
+    // The game copies the location's three dwords straight into the tile member.
 }
 
 cTSTileLocation cLocationIterator::GetCurrent() {
