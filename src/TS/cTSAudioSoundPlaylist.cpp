@@ -7,6 +7,7 @@
 
 class cRZUnknown : public cIGZUnknown {
 public:
+    cRZUnknown();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -19,6 +20,7 @@ public:
 
 class cHitRandom {  // guess
 public:
+    cHitRandom(int seed);
     int Next(int range);
     uint32 mState[6];
 };
@@ -35,12 +37,13 @@ public:
     virtual uint32 Count() = 0;                                // guess
     virtual void Randomize() = 0;                              // guess
     virtual unsigned long long GetNext() = 0;                  // guess
-    virtual void Playlist13() = 0;
+    virtual uint32 Playlist13() = 0;
     virtual void Reset() = 0;                                  // guess
 };
 
 class cTSAudioSoundPlaylist : public cRZUnknown, public cITSAudioSoundPlaylist {
 public:
+    static cITSAudioSoundPlaylist* Create();
     cTSAudioSoundPlaylist();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -56,7 +59,7 @@ public:
     virtual uint32 Count();
     virtual void Randomize();
     virtual unsigned long long GetNext();
-    virtual void Playlist13();
+    virtual uint32 Playlist13();
     virtual void Reset();
 
     uint32 mFlags;                                    // guess
@@ -68,9 +71,12 @@ public:
     cHitRandom mRandom;                               // guess
 };
 
-// Not matching yet
-// guess: stub, needed so that the vtable and ??_G are emitted
-cTSAudioSoundPlaylist::cTSAudioSoundPlaylist() : mFlags(0), mInitialized(false), mCurrent(0) {}
+cITSAudioSoundPlaylist* cTSAudioSoundPlaylist::Create() {
+    return new cTSAudioSoundPlaylist;
+}
+
+cTSAudioSoundPlaylist::cTSAudioSoundPlaylist()
+    : mFlags(7), mInitialized(false), mCurrent(0), mRandom(-1) {}
 
 // The destructor only has to tear down the sound list; the base classes are trivial here.
 cTSAudioSoundPlaylist::~cTSAudioSoundPlaylist() {}
@@ -82,13 +88,11 @@ bool cTSAudioSoundPlaylist::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-// Not matching yet
 bool cTSAudioSoundPlaylist::Init() {
-    if (!mInitialized) {
-        Reset();
-        if ((mFlags & 6) == 2) Randomize();
-        mInitialized = true;
-    }
+    if (mInitialized) return true;
+    Reset();
+    if ((mFlags & 6) == 2) Randomize();
+    mInitialized = true;
     return true;
 }
 
@@ -163,4 +167,8 @@ unsigned long long cTSAudioSoundPlaylist::GetNext() {
 void cTSAudioSoundPlaylist::Reset() {
     if (mFlags & 4) Randomize();
     mNext = mList.begin();
+}
+
+uint32 cTSAudioSoundPlaylist::Playlist13() {
+    return 0x7b1acfcd;
 }
