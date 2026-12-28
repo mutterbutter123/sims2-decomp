@@ -1805,6 +1805,7 @@
    "?GetGraphicSystem@cGZGimexFactory@@QAEPAVcIGZGraphicSystem@@XZ": "a087c015",
    "?GetImageSize@cGZGimexFactory@@UAE_NABVcIGZString@@AAUcRZSize@@@Z": "a087c045",
    "?GetResMan@cGZGimexFactory@@QAEPAVcIGZPersistResourceManager@@XZ": "a087c13c",
+   "?InitGimexVersion@@YAXXZ": "a087c189",
    "?IsSupportedFile@cGZGimexFactory@@UAE_NABVcIGZString@@@Z": "a087c16c",
    "?LoadFromFile@cGZGimexFactory@@UAE_NABVcIGZString@@PAPAVcIGZBuffer@@J@Z": "a087c1b3",
    "?LoadFromFile@cGZGimexFactory@@UAE_NABVcIGZString@@PAVcIGZBuffer@@J@Z": "a087c1f1",
@@ -1828,7 +1829,9 @@
    "?_Tidy@?$vector@IV?$allocator@I@std@@@std@@AAEXXZ": "a01441c5"
   },
   "locals": {
-   "?gGimexGraphicSystem@@3PAVcIGZGraphicSystem@@A": "a10e6928"
+   "?gGimexGraphicSystem@@3PAVcIGZGraphicSystem@@A": "a10e6928",
+   "?sGimexIjlLibrary@@3PAUHINSTANCE__@@A": "a10e6930",
+   "?sGimexIjlTried@@3_NA": "a10e692c"
   },
   "profile": "cpp_size_noeh"
  },

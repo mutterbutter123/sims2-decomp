@@ -1,4 +1,8 @@
 #include <vector>
+
+#define NOMINMAX
+#include <windows.h>
+
 #include "cRZString.h"
 
 struct cRZRect {
@@ -348,7 +352,16 @@ public:
     cIGZGimexReader* mPtr;
 };
 
-void InitGimexVersion();  // guess
+// guess: the IJL library handle and the "already tried" flag.
+static HINSTANCE sGimexIjlLibrary;
+static bool sGimexIjlTried;
+
+void InitGimexVersion() {
+    if (!sGimexIjlLibrary && !sGimexIjlTried) {
+        sGimexIjlLibrary = LoadLibraryA("ijl15.dll");
+        sGimexIjlTried = true;
+    }
+}
 
 cGZGimexFactory::~cGZGimexFactory() {}
 
@@ -359,7 +372,7 @@ bool cGZGimexFactory::QueryInterface(uint32 id, void** out) {
         AddRef();
         return true;
     case 0x2ffbb60:
-        *out = static_cast<cIGZGimexFactory*>(this);
+        *out = static_cast<cGZGimexFactory*>(this);
         AddRef();
         return true;
     }
