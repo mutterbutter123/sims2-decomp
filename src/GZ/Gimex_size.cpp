@@ -6,6 +6,8 @@
 // cGZGimexWriter units (cpp_size_noeh).
 
 struct GimexStream;  // guess
+struct cGZGimexInfo;  // guess
+class cIGZFile;
 
 // guess: one entry of the Gimex codec table (0x24 bytes each). The read
 // codec table starts with the read-frame hook, followed by the close-read
@@ -23,14 +25,50 @@ bool __stdcall GimexCloseRead(GimexStream* stream) {
     return sGimexCodecs[sGimexCurrentCodec].CloseRead(stream) != 0;
 }
 
-// guess: number of formats in the Gimex format table (defined in another unit)
-int __stdcall GimexGetFormatCount();
+// guess: one row of the Gimex format table (0x24 bytes each). The first
+// field is null past the last row.
+struct GimexFormat {
+    void* mAbout;  // guess: null marks the end of the table
+    int (__stdcall *Identify)(cIGZFile* file);  // guess
+    char mUnknown08[4];  // guess
+    cGZGimexInfo* (__stdcall *GetInfo)(GimexStream* stream, unsigned int index);  // guess
+    char mUnknown10[0x14];  // guess
+};
 
-extern int gGimexCurrentFormat;  // guess
+extern GimexFormat gGimexFormats[];  // guess
+extern int gGimexCurrentFormat;      // guess
+
+// guess: number of formats in the Gimex format table
+int __stdcall GimexGetFormatCount() {
+    int count = 0;
+    if (gGimexFormats[0].mAbout) {
+        const GimexFormat* format = gGimexFormats;
+        do {
+            format++;
+            count++;
+        } while (format->mAbout);
+    }
+    return count;
+}
 
 // guess: sets the current format; 0 for a negative id or one past the table
 void __stdcall GimexSetType(int type) {
     if (type >= GimexGetFormatCount() || type < 0)
         type = 0;
     gGimexCurrentFormat = type;
+}
+
+// guess: the current format id
+int __stdcall GimexGetType() {
+    return gGimexCurrentFormat;
+}
+
+// guess: asks the current format to identify a file
+int __stdcall GimexIdentify(cIGZFile* file) {
+    return gGimexFormats[gGimexCurrentFormat].Identify(file);
+}
+
+// guess: asks the current format for frame info
+cGZGimexInfo* __stdcall GimexGetInfo(GimexStream* stream, unsigned int index) {
+    return gGimexFormats[gGimexCurrentFormat].GetInfo(stream, index);
 }

@@ -5,7 +5,8 @@
    "?Allocate@cRZFastAllocator@@QAEPAXII@Z": "a01c70cc",
    "?FastAllocate@@YAPAXI@Z": "a01be3b0",
    "?FastReallocate@@YAPAXPAXI@Z": "a01be3c1",
-   "?Free@cRZFastAllocator@@QAEXPAX@Z": "a01c6c5a"
+   "?Free@cRZFastAllocator@@QAEXPAX@Z": "a01c6c5a",
+   "?Reallocate@cRZFastAllocator@@QAEPAXPAXII@Z": "a01c7693"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -72,6 +73,10 @@
   "category": "game",
   "functions": {
    "?GimexCloseRead@@YG_NPAUGimexStream@@@Z": "a087d7dd",
+   "?GimexGetFormatCount@@YGHXZ": "a087d7f6",
+   "?GimexGetInfo@@YGPAUcGZGimexInfo@@PAUGimexStream@@I@Z": "a087d91f",
+   "?GimexGetType@@YGHXZ": "a087d919",
+   "?GimexIdentify@@YGHPAVcIGZFile@@@Z": "a087d92c",
    "?GimexSetType@@YGXH@Z": "a087d96b"
   },
   "locals": {},
@@ -9261,7 +9266,8 @@
  "src/TS/GetCurrentGroupID.cpp": {
   "category": "game",
   "functions": {
-   "?GetCurrentGroupID@@YAIXZ": "a054a3a0"
+   "?GetCurrentGroupID@@YAIXZ": "a054a3a0",
+   "?GetOutfitGroup@@YAIXZ": "a054a380"
   },
   "locals": {},
   "profile": "cpp"
@@ -9284,6 +9290,14 @@
   "locals": {
    "__ehhandler$??$insert@$0A@$0A@@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAE?AU?$pair@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@@std@@_N@1@ABH@Z": "a0d29c8d"
   },
+  "profile": "cpp"
+ },
+ "src/TS/IsNormalNegativeX.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsNormalNegativeX@@YA_NABUcVector3@@@Z": "a07a7bd0"
+  },
+  "locals": {},
   "profile": "cpp"
  },
  "src/TS/NeighborQueries.cpp": {
@@ -15294,6 +15308,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSNeighborSync.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetPersistentPersonFieldCount@@YAHXZ": "a04b8fd0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSNeighbor_b.cpp": {
   "category": "game",
   "functions": {
@@ -20559,6 +20581,7 @@
    "??0?$map@HV?$vector@HV?$allocator@H@std@@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$vector@HV?$allocator@H@std@@@std@@@std@@@2@@std@@QAE@XZ": "a0cddf00",
    "??0?$map@HV?$vector@PAVcITSWantInstance@@V?$allocator@PAVcITSWantInstance@@@std@@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$vector@PAVcITSWantInstance@@V?$allocator@PAVcITSWantInstance@@@std@@@std@@@std@@@2@@std@@QAE@XZ": "a0cddf00",
    "??0?$set@FU?$less@F@std@@V?$allocator@F@2@@std@@QAE@XZ": "a05108e0",
+   "??0cTSMetaPerson@@QAE@F@Z": "a04854b0",
    "??0cTSWantData@@QAE@XZ": "a0148da0",
    "??1?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE@XZ": "a02fe5b0",
    "??1?$set@IU?$less@I@std@@V?$allocator@I@2@@std@@QAE@XZ": "a015d790",
@@ -20609,6 +20632,7 @@
    "?GetWants@cTSWantSimulator@@UAEAAV?$vector@PAVcITSWantInstance@@V?$allocator@PAVcITSWantInstance@@@std@@@std@@F@Z": "a048dcb0",
    "?IndexOfMatch@cTSWantSimulator@@QAEHPAVcITSWantInstance@@AAV?$vector@PAVcITSWantInstance@@V?$allocator@PAVcITSWantInstance@@@std@@@std@@PAPAV2@@Z": "a048ce50",
    "?IndexOfMatchingEvent@cTSWantSimulator@@QAEHPAVcITSWantInstance@@AAV?$vector@PAVcITSWantInstance@@V?$allocator@PAVcITSWantInstance@@@std@@@std@@PAPAV2@@Z": "a048cdf0",
+   "?IsWantAllowed@cTSWantSimulator@@QAE_NPAVcITSWantInstance@@@Z": "a048e2f0",
    "?MarkAchieved@cTSWantSimulator@@UAEXFPAVcITSWantInstance@@@Z": "a04918f0",
    "?MarkAchievedP@cTSWantSimulator@@UAEXPAVcITSPerson@@PAVcITSWantInstance@@@Z": "a0491920",
    "?Notify@cTSWantSimulator@@UAEXPAX@Z": "a048ec20",
@@ -20649,6 +20673,7 @@
    "??__Fempty@?1??Unknown25@cTSWantSimulator@@UAEPAXH@Z@YAXXZ": "a0d92b70",
    "?empty@?1??Unknown25@cTSWantSimulator@@UAEPAXH@Z@4V?$vector@HV?$allocator@H@std@@@std@@A": "a10daa94",
    "__ehhandler$??$_Free_non_head@V?$cRZAllocator@U?$_List_node@V?$cRZAutoRefCount@VcITSWantInstance@@@@PAX@std@@@@@?$_List_node@V?$cRZAutoRefCount@VcITSWantInstance@@@@PAX@std@@SAXAAV?$cRZAllocator@U?$_List_node@V?$cRZAutoRefCount@VcITSWantInstance@@@@PAX@std@@@@PAU01@@Z": "a0d18b50",
+   "__ehhandler$??0cTSMetaPerson@@QAE@F@Z": "a0d3dc6b",
    "__ehhandler$??1cTSMetaPerson@@QAE@XZ": "a0d18b50",
    "__ehhandler$??A?$map@FFU?$less@F@std@@V?$allocator@U?$pair@$$CBFF@std@@@2@@std@@QAEAAFABF@Z": "a0d29c8d",
    "__ehhandler$??A?$map@FHU?$less@F@std@@V?$allocator@U?$pair@$$CBFH@std@@@2@@std@@QAEAAHABF@Z": "a0d1bdfd",
