@@ -16624,6 +16624,7 @@
  "src/TS/cTSPersonCareer.cpp": {
   "category": "game",
   "functions": {
+   "?IsCareerExcluded@@YA_NI@Z": "a054b2d0",
    "?IsCareerKnown@@YA_NI@Z": "a054b020"
   },
   "locals": {},
