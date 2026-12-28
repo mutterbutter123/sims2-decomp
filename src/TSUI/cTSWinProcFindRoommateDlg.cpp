@@ -4,7 +4,15 @@
 #include "cRZString.h"
 
 class cIGZWin;
-class cITSSimDescription : public cIGZUnknown {};  // guess
+class cITSSimDescription : public cIGZUnknown {  // guess
+public:
+    virtual void D00();
+    virtual void D01();
+    virtual void D02();
+    virtual void D03();
+    virtual void D04();
+    virtual short GetSimID();  // guess
+};
 
 struct cGZMessage {  // guess
     uint32 mType;   // guess
@@ -130,6 +138,11 @@ public:
     void UpdateButtons();                                      // guess
     void UpdateList();                                         // guess
     void ShowSim(uint32 id);                                   // guess
+    void UpdateName();                                         // guess
+    void UpdateJob();                                          // guess
+    void UpdateInfo();                                         // guess
+    void UpdatePersonality();                                  // guess
+    void UpdateSkills();                                       // guess
     void ShowInfo();                                           // guess
     bool OnOk();                                               // guess
     bool OnCancel();                                           // guess
@@ -247,4 +260,52 @@ bool cTSWinProcFindRoommateDialog::OnShowInfo() {
 
 void cTSWinProcFindRoommateDialog::UpdateList() {
     SetWindowVisible(mWindow, 0xaaaa, true);
+}
+
+// guess: manager singleton and its description lookup
+class cIGZSimManager2 : public cIGZUnknown {  // guess
+public:
+    virtual void M00();
+    virtual void M01();
+    virtual void M02();
+    virtual void M03();
+    virtual void M04();
+    virtual void M05();
+    virtual void M06();
+    virtual void M07();
+    virtual void M08();
+    virtual void M09();
+    virtual void M10();
+    virtual void M11();
+    virtual void M12();
+    virtual cITSSimDescription* GetSimDescription(uint32 id, int flag);  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void M00();
+    virtual void M01();
+    virtual void M02();
+    virtual void M03();
+    virtual void M04();
+    virtual void M05();
+    virtual void M06();
+    virtual cIGZSimManager2* GetSimManager2();  // guess
+};
+
+cIGZSimManager* GetSimManager();  // guess
+
+void cTSWinProcFindRoommateDialog::ShowSim(uint32 id) {
+    if (mDescription && mDescription->GetSimID() == id) return;
+    cIGZSimManager2* mgr = GetSimManager()->GetSimManager2();
+    if (!mgr) return;
+    // The game doesn't check the result of the lookup either.
+    mDescription = mgr->GetSimDescription(id, 1);
+    if (!mWindow) return;
+    UpdateName();
+    UpdateJob();
+    UpdateInfo();
+    UpdatePersonality();
+    UpdateSkills();
+    UpdateList();
 }
