@@ -152,7 +152,7 @@ public:
     virtual void View05();
     virtual void View06();
     virtual void View07();
-    virtual void View08();
+    virtual void View08(cIGZUnknown* item);  // guess
     virtual void View09();
     virtual void View10();
     virtual void View11();
@@ -175,6 +175,17 @@ public:
     virtual void Tool04();
     virtual void Tool05();
     virtual void SetMask(uint32 mask);  // guess
+    virtual void Tool07();
+    virtual void Tool08();
+    virtual void Tool09();
+    virtual void Tool10();
+    virtual void Tool11();
+    virtual void Tool12();
+    virtual void Tool13();
+    virtual void Tool14();
+    virtual void Tool15();
+    virtual void Tool16();
+    virtual cIGZUnknown* GetSortItem();  // guess
 };
 
 class cIGZMessageTarget2 : public cIGZUnknown {  // guess
@@ -378,6 +389,22 @@ void cTSWinProcBuyPanel::Configure() {
     if (mbLocked) {
         mSettings[14] = 0xa000;
         EnableAvailableSorts();
+    }
+}
+
+void cTSWinProcBuyPanel::SetCollectionsSort() {
+    if (mTool && mView) {
+        cIGZUnknown* item = mTool->GetSortItem();
+        if (item) {
+            mView->View14();
+            mView->View08(item);
+        } else {
+            mView->View15();
+        }
+        ShowCollectionItems();
+        if (!mbPending) {
+            SelectTool(0x492def1c, 0, 0);
+        }
     }
 }
 
