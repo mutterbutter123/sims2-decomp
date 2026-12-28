@@ -237,6 +237,41 @@ public:
     virtual void RequestStop(uint32 mode);
 };
 
+class ITSSoundCompletionNotification : public cIGZUnknown {  // guess
+public:
+    virtual bool SetCompletionFunction(cIGZUnknown* function);  // guess
+};
+
+class ITSSoundCompletionFunction : public cIGZUnknown {  // guess
+};
+
+template <>
+class cRZAutoRefCount<ITSSoundCompletionFunction> {  // guess
+public:
+// Not matching yet
+    cRZAutoRefCount() : mPtr(0) {}
+// Not matching yet
+    explicit cRZAutoRefCount(ITSSoundCompletionFunction* other) : mPtr(other) {
+        if (mPtr) mPtr->AddRef();
+    }
+// Not matching yet
+    cRZAutoRefCount(const cRZAutoRefCount& other) : mPtr(other.mPtr) {
+        if (mPtr) mPtr->AddRef();
+    }
+// Not matching yet
+    ~cRZAutoRefCount() {
+        if (mPtr) mPtr->Release();
+    }
+    cRZAutoRefCount& operator=(ITSSoundCompletionFunction* other);
+// Not matching yet
+    ITSSoundCompletionFunction* operator->() const { return mPtr; }
+// Not matching yet
+    operator ITSSoundCompletionFunction*() const { return mPtr; }
+// Not matching yet
+    ITSSoundCompletionFunction** AsPPObj() { return &mPtr; }
+    ITSSoundCompletionFunction* mPtr;
+};
+
 class ITSSoundFilter : public cIGZUnknown {  // guess
 public:
     virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07();
@@ -354,7 +389,7 @@ public:
     virtual void Unknown75(); virtual void Unknown76(bool flag); virtual void Unknown77(cITSAudioSoundInstance* other);
     virtual uint32* Unknown78();
     virtual ITSSound* Unknown79(); virtual ITSPropertyHolder* Unknown80(); virtual ITSPropertyHolder* Unknown81(); virtual ITSSound* Unknown82(); virtual void Unknown83();
-    virtual void Unknown84();
+    virtual bool SetCompletionNotify(bool notify);
     virtual uint32 Unknown85();
     virtual float Unknown86(); virtual void Unknown87(uint32 param);
     virtual uint32 Unknown88();
@@ -450,6 +485,7 @@ public:
     virtual void Unknown77(cITSAudioSoundInstance* other);
     virtual uint32 Unknown85();
     virtual float Unknown86();
+    virtual bool SetCompletionNotify(bool notify);
     virtual void Unknown89(bool flag);
 
     float GetEffectiveVolume();
@@ -1037,6 +1073,18 @@ bool cTSAudioSoundInstance::Unknown61(bool play) {
 
 bool cTSAudioSoundInstance::IsPlaying() {
     if (mSound) return mSound->IsPlaying();
+    return false;
+}
+
+bool cTSAudioSoundInstance::SetCompletionNotify(bool notify) {
+    if (mSound) {
+        cRZAutoRefCount<ITSSoundCompletionNotification> notification;
+        if (!mSound->QueryInterface(0xe9d00a9a, (void**)notification.AsPPObj())) return false;
+        cRZAutoRefCount<ITSSoundCompletionFunction> completion;
+        if (!mManager->QueryInterface(0x1b3637c6, (void**)completion.AsPPObj())) return false;
+        return notification->SetCompletionFunction(
+            notify ? completion : cRZAutoRefCount<ITSSoundCompletionFunction>());
+    }
     return false;
 }
 
