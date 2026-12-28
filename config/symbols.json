@@ -8171,6 +8171,7 @@
  "?UpdateObjects@cTSUserToolUndoableModularStairs@@QAEXXZ": "a06bdbf8",
  "?UpdateOkButton@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb659",
  "?UpdateParticleDensity@cTSEffectsManager@@QAEXXZ": "a0bcb210",
+ "?UpdateParticleDescription@cTSParticlesEffect@@QAEXPAVcTSParticle@@@Z": "a0bc1120",
  "?UpdatePetInfo@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb6e3",
  "?UpdatePlacement@cTSUserToolObject@@QAEXXZ": "a067e870",
  "?UpdatePlacementValidity@cTSUserToolPlaceLotFromInventory@@QAEXXZ": "a06ad599",
