@@ -23385,6 +23385,18 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcEmployeePanel_SetSelection.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetSelected@cTSWinProcEmployeePanel@@QAEPAVcIGZCatalogResource@@XZ": "a06f27b2",
+   "?SetEmployees@cTSWinProcEmployeePanel@@QAEXABV?$vector@FV?$allocator@F@std@@@std@@@Z": "a06f3e2f",
+   "?SetSelection@cTSWinProcEmployeePanel@@QAEXI@Z": "a06f2c0a",
+   "?Update@cTSWinProcEmployeePanel@@QAEXXZ": "a06f3f9f",
+   "?UpdateSkills@cTSWinProcEmployeePanel@@QAEXXZ": "a06f41a5"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcEnthusiasmPopup.cpp": {
   "category": "game",
   "functions": {
