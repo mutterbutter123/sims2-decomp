@@ -2,6 +2,7 @@
 #include <deque>
 #include <list>
 #include <set>
+#include <unordered_map>
 
 #include "IGZUnknown.h"
 
@@ -37,10 +38,16 @@ class cIClassFactory;  // guess
 class cTSPlacementView;  // guess
 class cTSUserToolUndoableObject;  // guess
 
+struct cPlacementErrorList {  // guess
+    cPlacementErrorList();
+    ~cPlacementErrorList();
+    int mData[8];
+};
+
 class cPlacementTile {  // guess
 public:
     void Reset();  // guess
-    uint32 mData[8];
+    cPlacementErrorList mErrors;  // guess
 };
 
 class cITSObject : public cIGZUnknown {  // guess
@@ -346,6 +353,7 @@ public:
 class cTSUserToolObject : public cTSUserToolGroundBased {  // guess
 public:
     virtual bool Init(cIGZVariant* args);
+    virtual ~cTSUserToolObject();
     virtual void Deactivate();
     virtual void OnRelease(const cTSLocation& location);
     virtual void OnDrag(const cTSLocation& location);
@@ -424,7 +432,8 @@ public:
     cUndoableDeque mChimneys;  // guess
     cUndoableDeque mParts;     // guess
     cUndoableDeque mOthers;    // guess
-    uint32 mUnknown1ac[16];
+    std::unordered_map<uint32, uint32> mMap1ac;  // guess
+    std::unordered_map<uint32, uint32> mMap1cc;  // guess
     cPlacementTile mTile;  // guess
 };
 
