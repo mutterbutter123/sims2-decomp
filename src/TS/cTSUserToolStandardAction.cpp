@@ -108,6 +108,16 @@ public:
     virtual void Manager27();
     virtual void Manager28();
     virtual cITSNeighbor* GetNeighbor(long id);  // guess
+    virtual void Manager30();
+    virtual void Manager31();
+    virtual void Manager32();
+    virtual void Manager33();
+    virtual void Manager34();
+    virtual void Manager35();
+    virtual void Manager36();
+    virtual void Manager37();
+    virtual void Manager38();
+    virtual int GetFloorVisibilityLevel();  // guess
 };
 
 class cITSNeighborhoodSystem {  // guess
@@ -209,6 +219,10 @@ public:
     bool mUnknown39;                          // guess
     bool mbModifier;                          // 3a, guess
 };
+
+int GetFloorVisibilityLevel() {
+    return GetNeighborhoodSystem()->GetNeighborManager()->GetFloorVisibilityLevel();
+}
 
 bool cTSUserToolStandardAction::DoMessage(cIGZMessage2* message) {
     if (!message) return false;
