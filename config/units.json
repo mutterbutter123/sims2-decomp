@@ -28017,6 +28017,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcStepFillBar_Interpolate.cpp": {
+  "category": "game",
+  "functions": {
+   "?Interpolate@@YAMMMMMM@Z": "a0624359"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSubNbrPreview.cpp": {
   "category": "game",
   "functions": {
