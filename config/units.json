@@ -20004,6 +20004,7 @@
   "category": "game",
   "functions": {
    "?DoMessage@cTSUserToolStandardAction@@UAE_NPAVcIGZMessage2@@@Z": "a068bdb7",
+   "?GetFloorVisibilityLevel@@YAHXZ": "a068c554",
    "?Init@cTSUserToolStandardAction@@UAE_NPAVcIGZVariant@@@Z": "a068c50a",
    "?Shutdown@cTSUserToolStandardAction@@UAE_NXZ": "a068e207"
   },
