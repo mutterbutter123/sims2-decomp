@@ -12,6 +12,7 @@ import subprocess
 import coverage_guard
 import progress
 import project
+import reuse
 from coff import functions
 from fingerprint import from_object
 
@@ -35,10 +36,10 @@ def check_files():
     return errors
 
 
-def check_unit(item, index, symbols):
+def check_unit(item, index, symbols, compile_unit=project.compile_unit):
     source, unit = item
     try:
-        built = {f.name: f for f in functions(project.compile_unit(source, unit))}
+        built = {f.name: f for f in functions(compile_unit(source, unit))}
     except RuntimeError as e:
         return source, {}, [str(e)]
     good, errors = {}, []
@@ -88,11 +89,17 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--base", help="reject loss of any match registered at this Git revision")
     p.add_argument("--write", action="store_true")
+    p.add_argument("--reuse", action="store_true", help="reuse unchanged files from main's build (pull request checks)")
+    p.add_argument("--record", action="store_true", help="after a full build, note what it was made from")
     args = p.parse_args()
+    if args.reuse and args.record:
+        p.error("--record needs a full build")
+    store = reuse.Store() if args.reuse else None
+    build = store.compile if store else project.compile_unit
     index, symbols, units = project.load_index(), project.load("symbols.json"), project.load("units.json")
     errors, matched = check_files(), {}
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        for source, good, bad in pool.map(lambda i: check_unit(i, index, symbols), units.items()):
+        for source, good, bad in pool.map(lambda i: check_unit(i, index, symbols, build), units.items()):
             errors += bad
             for a, size in good.items():
                 if units[source]["category"] == "game" or a not in matched:
@@ -107,8 +114,12 @@ def main():
           f"{stats['matched']['bytes']:,} of {stats['total']['bytes']:,} bytes match")
     for e in errors:
         print("ERROR:", e)
+    if store:
+        print(f"Compiled {len(units) - store.used} of {len(units)} files, reused {store.used} unchanged ones from main.")
     if errors:
         raise SystemExit(1)
+    if args.record:
+        reuse.record(units)
     if args.write:
         progress.write(stats)
 
