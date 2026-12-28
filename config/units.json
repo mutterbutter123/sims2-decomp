@@ -447,6 +447,14 @@
   },
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZBufferColorType_size.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetBits@cGZBufferColorType@@QAEJJ@Z": "a05ba211"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZBufferFontRenderer.cpp": {
   "category": "game",
   "functions": {
