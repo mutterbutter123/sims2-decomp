@@ -5826,6 +5826,7 @@
  "?AttributeInfo@cTSCameraGenericController@@UAE?AUcAttributeInfo@nGZEvent@@K@Z": "a0b4d5a0",
  "?AttributeInfo@cTSCameraMouseController@@UAE?AUcAttributeInfo@nGZEvent@@K@Z": "a0cbfe40",
  "?AttributeInfo@cTSCameraSmoothSims1Controller@@UAE?AUcAttributeInfo@nGZEvent@@K@Z": "a0b46cf0",
+ "?Attributes@cTSCameraGenericController@@SAAAV?$map@IUcAttributeInfo@nGZEvent@@U?$less@I@std@@V?$cRZAllocator@U?$pair@$$CBIUcAttributeInfo@nGZEvent@@@std@@@@@std@@IABUcAttributeInfo@nGZEvent@@@Z": "a0cc0660",
  "?Attributes@cTSCameraGenericController@@SAAAV?$map@KUcAttributeInfo@nGZEvent@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUcAttributeInfo@nGZEvent@@@std@@@4@@std@@KABUcAttributeInfo@nGZEvent@@@Z": "a0b49da0",
  "?AutoSize@cGZWinFlatRect@@UAE_NABUcRZRect@@@Z": "a093a478",
  "?AwningUnknown00@cTSProductAwning@@UAEXJ@Z": "a0c246b2",
