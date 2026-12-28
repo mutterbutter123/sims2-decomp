@@ -9,6 +9,7 @@ class cIGZMessageTarget;
 class cTSSound;
 class cIGZFontSys;
 class cIGZMessageSink;
+class cIGZPersistResourceManager;
 
 class cIGZServiceManager : public cIGZUnknown {
 public:
@@ -74,6 +75,15 @@ public:
     ~cWinMgrRef() { Release(); }
 };
 
+// The resource manager holder. Its constructor and destructor are out of line (the destructor is
+// shared with the other service holders), so they stay real calls here.
+class cResourceManagerPtr {  // guess
+public:
+    cResourceManagerPtr();
+    ~cResourceManagerPtr();
+    cIGZPersistResourceManager* mPtr;
+};
+
 extern cIGZGraphicSystem* gGZGraphicSystem;  // guess
 extern cIHitMan* gGZHitMan;  // guess
 extern cIGZLanguageManager* gGZLanguageManager;  // guess
@@ -82,6 +92,7 @@ extern cIGZMessageTarget* gGZMessageTarget;  // guess
 extern cTSSound* gGZSound;  // guess
 extern cIGZFontSys* gGZFontSys;  // guess
 extern cIGZMessageSink* gGZMessageSink;  // guess
+extern cIGZPersistResourceManager* gGZResourceManager;  // guess
 
 cMessageServerPtr::cMessageServerPtr() {
     mPtr = 0;
@@ -154,6 +165,14 @@ cIGZMessageTarget* GetMessageTarget() {
         gGZMessageTarget = static_cast<cIGZMessageTarget*>(ref.mPtr);
     }
     return gGZMessageTarget;
+}
+
+cIGZPersistResourceManager* GetGZResourceManager() {
+    if (!gGZResourceManager) {
+        cResourceManagerPtr ref;
+        gGZResourceManager = ref.mPtr;
+    }
+    return gGZResourceManager;
 }
 
 cTSSound* GetSound() {

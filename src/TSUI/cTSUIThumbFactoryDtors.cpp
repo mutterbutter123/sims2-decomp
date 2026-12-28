@@ -70,6 +70,7 @@ class cTSUIThumbnailFactoryFenceArch : public cTSUIThumbnailFactorySceneBased {
 public:
     cTSUIThumbnailFactoryFenceArch();
     virtual ~cTSUIThumbnailFactoryFenceArch();
+    static cITSUIThumbnailFactory* Create();  // guess
 };
 
 class cTSUIThumbnailFactoryFence : public cTSUIThumbnailFactorySceneBased {
@@ -142,6 +143,12 @@ cITSUIThumbnailFactory* cTSUIThumbnailFactoryFloorPattern::Create() {
 cTSUIThumbnailFactoryFireplace::cTSUIThumbnailFactoryFireplace() {}
 
 cTSUIThumbnailFactoryFenceArch::cTSUIThumbnailFactoryFenceArch() {}
+
+cTSUIThumbnailFactoryFenceArch::~cTSUIThumbnailFactoryFenceArch() {}
+
+cITSUIThumbnailFactory* cTSUIThumbnailFactoryFenceArch::Create() {
+    return new cTSUIThumbnailFactoryFenceArch;
+}
 
 cTSUIThumbnailFactoryFence::cTSUIThumbnailFactoryFence() {}
 

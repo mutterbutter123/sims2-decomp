@@ -1,4 +1,4 @@
-﻿#include <list>
+#include <list>
 #include <vector>
 #include <cmath>
 

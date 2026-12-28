@@ -23,6 +23,7 @@ CODE = {
 DESTRUCTOR = re.compile(r"(~\s*\w+\s*\(\s*(?:void)?\s*\)\s*)throw\s*\(\s*\)")
 # An empty constructor that only makes the compiler emit a class's tables is allowed.
 HELPER = r"stands? in for(?![^\n]*constructor)|stand-in"
+NAME = re.compile(r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:h|hpp|cpp|c)")
 TOKEN = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
 
 
@@ -39,6 +40,24 @@ def scan():
     files = sorted(p for d in ("src", "include") for p in (ROOT / d).rglob("*") if p.suffix in (".cpp", ".h", ".c"))
     found = {p.relative_to(ROOT).as_posix(): count(p.read_text(encoding="utf8", errors="replace")) for p in files}
     return {f: c for f, c in found.items() if c}
+
+
+def unusable(root=ROOT):
+    """Files the automatic review can't take, with how to fix them."""
+    bad = []
+    files = sorted(p for d in ("src", "include") for p in (root / d).rglob("*") if p.is_file())
+    for path in (p for p in files if p.name != ".gitkeep"):
+        f = path.relative_to(root).as_posix()
+        if not NAME.fullmatch(f):
+            stem = re.sub(r"[^A-Za-z0-9_-]+", "_", path.stem)
+            bad.append(f"{f}: rename it, for example to {stem}{path.suffix}, also in config/units.json. Names use only "
+                       "letters, digits, _ and -, with one dot before h, hpp, cpp or c.")
+        for number, line in enumerate(path.read_bytes().splitlines(), 1):
+            if not line.isascii():
+                bad.append(f"{f}:{number}: use plain ASCII only (look for curly quotes, long dashes or a "
+                           "byte order mark; save as UTF-8 without BOM).")
+                break
+    return bad
 
 
 def excess(found, known):
@@ -58,7 +77,10 @@ def main():
     bad = excess(found, known)
     for f, name, n, allowed in bad:
         print(f"ERROR: {f}: {name} is not allowed ({n} found, {allowed} known). See CONTRIBUTING.md.")
-    if bad:
+    files = unusable()
+    for line in files:
+        print("ERROR:", line)
+    if bad or files:
         raise SystemExit(1)
     if "--lower" in sys.argv:
         known = lowered(found, known)

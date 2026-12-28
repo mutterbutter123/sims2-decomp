@@ -411,6 +411,19 @@ public:
 uint32 ConvertKeyFlags(uint32 flags);     // guess
 uint32 ConvertMessageType(uint32 type);   // guess
 
+uint32 ConvertKeyFlags(uint32 flags) {
+    uint32 result = (flags & 1) << 2;
+    if (flags & 2)
+        result |= 8;
+    if (flags & 0x10)
+        result |= 1;
+    if (flags & 0x20)
+        result |= 2;
+    if (flags & 0x40)
+        result |= 0x10;
+    return result;
+}
+
 class cIGZMessageTarget2 : public cIGZUnknown {};
 
 class cIGZMessageServer2 : public cIGZUnknown {  // guess

@@ -13,6 +13,8 @@ class cRZFastAllocator {  // guess
 public:
     void* Allocate(unsigned int size, unsigned int flags);          // guess
     void* AllocateInternal(unsigned int size, unsigned int flags);  // guess
+    void* Reallocate(void* ptr, unsigned int size, unsigned int flags);  // guess
+    void* ReallocateInternal(void* ptr, unsigned int size, unsigned int flags);  // guess
     void Free(void* ptr);
     void FreeInternal(void* ptr);  // guess
 
@@ -32,6 +34,16 @@ void* cRZFastAllocator::Allocate(unsigned int size, unsigned int flags) {
     return result;
 }
 
+void* cRZFastAllocator::Reallocate(void* ptr, unsigned int size, unsigned int flags) {
+    cRZCriticalSection* lock = mpLock;
+    if (lock)
+        LockCriticalSection(lock);
+    void* result = ReallocateInternal(ptr, size, flags);
+    if (lock)
+        UnlockCriticalSection(lock);
+    return result;
+}
+
 void cRZFastAllocator::Free(void* ptr) {
     cRZCriticalSection* lock = mpLock;
     if (lock)
@@ -43,4 +55,8 @@ void cRZFastAllocator::Free(void* ptr) {
 
 void* FastAllocate(size_t size) {  // guess
     return gFastAllocator.Allocate(size, 0);
+}
+
+void* FastReallocate(void* ptr, unsigned int size) {  // guess
+    return gFastAllocator.Reallocate(ptr, size, 0);
 }
