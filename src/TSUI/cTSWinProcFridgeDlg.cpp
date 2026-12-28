@@ -209,7 +209,7 @@ public:
     virtual void Grid23();
     virtual void Grid24();
     virtual int GetItemCount();  // guess
-    void SetShowNames(bool show);                  // guess
+    void SetShowNames(int show);                   // guess
     void Attach(cIGZWin* window, uint32 flags);    // guess
     uint32 mUnknown04[90];                         // guess
 };

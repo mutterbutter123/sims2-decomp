@@ -8267,7 +8267,7 @@
  "?SetSelection@cTSWinProcGrid@@QAEXI_N00@Z": "a0747d8b",
  "?SetSelection@cTSWinProcMaterialCatalog@@QAEXI_N@Z": "a07c2e2b",
  "?SetServiceRunning@cRZSystemService@@QAEX_N@Z": "a01b9690",
- "?SetShowNames@cTSWinProcGrid@@QAEX_N@Z": "a0747d75",
+ "?SetShowNames@cTSWinProcGrid@@QAEXH@Z": "a0747d75",
  "?SetSim@cTSWinProcSimThumbnail@@QAEXJ_N@Z": "a07daa41",
  "?SetSimPose@@YAXJJPAVcIGZUnknown@@@Z": "a03ad940",
  "?SetSize@cGZDBSDFRecord@@UAE_NI@Z": "a09a2a40",

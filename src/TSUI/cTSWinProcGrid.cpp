@@ -120,7 +120,7 @@ public:
     virtual ~cTSWinProcGrid() throw();  // the game's destructor calls __EH_prolog
     bool Attach(cIGZWin* win, uint32 maxItems);
     void SetMaxItems(uint32 maxItems);
-    void SetShowNames(bool show);
+    void SetShowNames(int show);
     void SetGridMode(int mode);
     bool HasStyle(uint32 style, bool exact);
     void SetStyle(uint32 style, bool value);  // guess
@@ -257,9 +257,8 @@ bool cTSWinProcGrid::onThumbnailClicked(cIGZWin* window, cGZMessage& message) {
     return IsSelectedKey(key) != wasSelected;
 }
 
-void cTSWinProcGrid::SetShowNames(bool show) {
-    // The game tests the full 32-bit stack argument against 1.
-    SetStyle(4, *reinterpret_cast<int*>(&show) == 1);
+void cTSWinProcGrid::SetShowNames(int show) {
+    SetStyle(4, show == 1);
 }
 
 void cTSWinProcGrid::SetGridMode(int mode) {
