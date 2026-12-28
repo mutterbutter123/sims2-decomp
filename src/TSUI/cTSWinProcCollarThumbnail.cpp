@@ -131,6 +131,10 @@ public:
     uint32 mUnknown0c[2];      // guess
 };
 
+namespace nTSCASCore {
+class cITSMeshOverlayEntry : public cIGZUnknown {};  // guess
+}
+
 class cTSWinProcCollarThumbnail : public cTSWinProcGridThumbnail {
 public:
     cTSWinProcCollarThumbnail();
@@ -138,10 +142,13 @@ public:
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
 
-    uint32 mUnknown14;           // guess
-    uint32 mCollarKey;           // guess
-    cWinPtr<cIGZBuffer> mImage;  // guess
-    uint32 mUnknown20;           // guess
+    void SetCollar(uint32 index, nTSCASCore::cITSMeshOverlayEntry* entry);
+    void UpdateCollar();  // guess: defined elsewhere in the game
+
+    uint32 mUnknown14;                              // guess
+    nTSCASCore::cITSMeshOverlayEntry* mCollarKey;   // guess
+    cWinPtr<cIGZBuffer> mImage;                     // guess
+    uint32 mUnknown20;                              // guess
 };
 
 // Not matching yet (the game inlines this into the function that creates the thumbnail)
@@ -154,6 +161,12 @@ bool cTSWinProcCollarThumbnail::QueryInterface(uint32 id, void** out) {
         return true;
     }
     return cTSWinProcGridThumbnail::QueryInterface(id, out);
+}
+
+void cTSWinProcCollarThumbnail::SetCollar(uint32 index, nTSCASCore::cITSMeshOverlayEntry* entry) {
+    mUnknown14 = index;
+    mCollarKey = entry;
+    UpdateCollar();
 }
 
 bool cTSWinProcCollarThumbnail::onAttach(cIGZWin* window, const cGZMessage& message) {
