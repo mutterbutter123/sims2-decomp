@@ -19696,10 +19696,16 @@
  },
  "src/TS/cTSUserToolFireplace.cpp": {
   "category": "game",
+  "copies": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBII@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBII@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBII@std@@PAX@std@@@1@PAU01@@Z": "a0218351"
+  },
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBII@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBII@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBII@std@@PAX@std@@@1@PAU01@@Z": "a0218351",
    "??$_Free_non_head@V?$allocator@U?$_List_node@UtFireplaceLinkInfo@@PAX@std@@@std@@@?$_List_node@UtFireplaceLinkInfo@@PAX@std@@SAXAAV?$allocator@U?$_List_node@UtFireplaceLinkInfo@@PAX@std@@@1@PAU01@@Z": "a01adf40",
    "??0?$list@UtFireplaceLinkInfo@@V?$allocator@UtFireplaceLinkInfo@@@std@@@std@@QAE@XZ": "a023b6ef",
+   "??1?$deque@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@QAE@XZ": "a069b930",
+   "??1cTSUserToolFireplace@@UAE@XZ": "a069b949",
    "??_G?$cRefHolder@VcTSUserToolUndoableObject@@@@QAEPAXI@Z": "a021450d",
    "??_GcTSUserToolFireplace@@UAEPAXI@Z": "a069b9bd",
    "?Deactivate@cTSUserToolFireplace@@UAEXXZ": "a069b9df",
@@ -19717,7 +19723,9 @@
    "?UpdateObjectState@cTSUserToolFireplace@@UAEXXZ": "a069ec4c",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Reset_map@?$deque@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEXXZ": "a06669d6",
+   "?_Tidy@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBII@std@@@std@@@std@@@std@@@std@@@std@@QAEXXZ": "a014416d",
    "?_Tidy@?$deque@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEXXZ": "a069feb2",
+   "?_Tidy@?$list@U?$pair@$$CBII@std@@V?$allocator@U?$pair@$$CBII@std@@@2@@std@@AAEXXZ": "a022207d",
    "?pop_back@?$deque@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@QAEXXZ": "a069fed4"
   },
   "locals": {
