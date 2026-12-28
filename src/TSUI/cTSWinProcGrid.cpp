@@ -123,7 +123,6 @@ public:
     void SetShowNames(bool show);
     void SetGridMode(int mode);
     bool HasStyle(uint32 style, bool exact);
-    bool HasFlags(uint32 style, bool exact);  // guess
     void SetStyle(uint32 style, bool value);  // guess
     bool BindStandardControls();              // guess
     void SelectIndex(uint32 index);
@@ -230,9 +229,10 @@ bool cTSWinProcGrid::onCommand(cIGZWin* window, const cGZMessage& message) {
     return false;
 }
 
+// Not matching yet
 bool cTSWinProcGrid::onThumbnailClicked(cIGZWin* window, cGZMessage& message) {
     int key = (int)message.mData1;
-    uint32 flags = HasFlags(0x2000, false) ? 0 : message.mData2;
+    uint32 flags = HasStyle(0x2000, false) ? 0 : message.mData2;
     bool wasSelected = IsSelectedKey(key);
     switch (GetGridMode()) {
     case 0:

@@ -25031,8 +25031,7 @@
    "?clear@?$list@U?$pair@$$CBI_N@std@@V?$allocator@U?$pair@$$CBI_N@std@@@2@@std@@QAEXXZ": "a0225a90",
    "?clear@?$vector@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@V?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@2@@std@@QAEXXZ": "a06cf329",
    "?onCommand@cTSWinProcGrid@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0748b8a",
-   "?onDetach@cTSWinProcGrid@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0748c31",
-   "?onThumbnailClicked@cTSWinProcGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0748c8f"
+   "?onDetach@cTSWinProcGrid@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0748c31"
   },
   "locals": {
    "__ehhandler$??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a0d18a50",
