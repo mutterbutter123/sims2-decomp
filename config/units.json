@@ -21277,6 +21277,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/PlayCatalogSound.cpp": {
+  "category": "game",
+  "functions": {
+   "?PlayCatalogSound@@YAXHHIHH@Z": "a0b6e1f0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSUI/TSUIUtils.cpp": {
   "category": "game",
   "functions": {
