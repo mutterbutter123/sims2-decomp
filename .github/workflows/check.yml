@@ -43,17 +43,33 @@ jobs:
       - name: Source rules
         run: python tools/test_check_rules.py && python tools/check_rules.py
       - name: Test regression and review policy
-        run: python tools/test_policy.py && python tools/test_reviewer_policy.py && python tools/test_rounds.py && python tools/test_queue_policy.py
+        run: python tools/test_policy.py && python tools/test_reviewer_policy.py && python tools/test_rounds.py && python tools/test_queue_policy.py && python tools/test_reuse.py
+      - name: Get main's build for unchanged files
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/reuse.py fetch
       - name: Verify matches
         env:
+          MODE: ${{ github.event_name == 'pull_request' && '--reuse' || '--record' }}
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         shell: pwsh
         run: |
           if ($env:BASE -and $env:BASE -notmatch '^0+$') {
-            python tools/check.py --write --base $env:BASE
+            python tools/check.py --write $env:MODE --base $env:BASE
           } else {
-            python tools/check.py --write --base HEAD
+            python tools/check.py --write $env:MODE --base HEAD
           }
+      - name: Keep main's build for pull request checks
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: objects
+          path: |
+            build/*.obj
+            build/keys.json
+          retention-days: 2
       - name: Test repository health metrics
         run: python tools/test_health.py
       - name: Generate public health snapshot
