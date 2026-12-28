@@ -4298,6 +4298,7 @@
   "functions": {
    "??$_Free_non_head@V?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@std@@@?$_List_node@VcDialogRef@@PAX@std@@SAXAAV?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@1@PAU01@@Z": "a0213db2",
    "??$_Freenode@V?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@std@@@?$_List_node@VcDialogRef@@PAX@std@@SAXAAV?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@1@PAU01@@Z": "a0213e55",
+   "??0cDragData@@QAE@XZ": "a096f321",
    "??1cDragData@@QAE@XZ": "a096f3cb",
    "?AddDropSourceProxy@cGZWinDragAndDropManager@@UAE_NIPAVcIGZWin@@_N@Z": "a096f509",
    "?CancelDrag@cGZWinDragAndDropManager@@UAE_NXZ": "a096f9f1",
@@ -18237,6 +18238,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSSimulator_MakeLotKey.cpp": {
+  "category": "game",
+  "functions": {
+   "?MakeLotKey@@YA?AUcGZPersistResourceKey@@PAVcITSLotInfo@@@Z": "a054c9e0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/TS/cTSSlot.cpp": {
   "category": "game",
   "functions": {
@@ -28009,6 +28018,14 @@
   "locals": {
    "__ehhandler$?Init@cTSWinProcStepFillBar@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d1ff9d"
   },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSWinProcStepFillBar_Interpolate.cpp": {
+  "category": "game",
+  "functions": {
+   "?Interpolate@@YAMMMMMM@Z": "a0624359"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcSubNbrPreview.cpp": {
