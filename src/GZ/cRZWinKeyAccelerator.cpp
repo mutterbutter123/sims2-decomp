@@ -83,7 +83,10 @@ public:
     cIGZMessageServer* mpMessageServer;  // guess
 };
 
-cRZWinKeyAccelerator::cRZWinKeyAccelerator() {}  // guess: stands in for the constructor, so the vtables are emitted
+cRZWinKeyAccelerator::cRZWinKeyAccelerator()
+    : mRefCount(0), mbInitialized(false), mpMessageServer(0) {}
+
+cRZWinKeyAccelerator::~cRZWinKeyAccelerator() {}
 
 bool cRZWinKeyAccelerator::QueryInterface(uint32 id, void** out) {
     if (id == 0xe2c1b3c4) {
