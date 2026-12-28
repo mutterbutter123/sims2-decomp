@@ -7558,6 +7558,7 @@
  "?ReadVector3@@YAXAAVcIGZIStream@@AAUcVector3@@@Z": "a01a81f0",
  "?ReadWithCount@cRZFile@@QAE_NPAXAAI@Z": "a01c2c97",
  "?ReadXored@cRZFile@@QAE_NPAXKK@Z": "a090e280",
+ "?Reallocate@cRZFastAllocator@@QAEPAXPAXII@Z": "a01c7693",
  "?RebuildAfterClear@cEdithMTObject@@QAEXXZ": "a05ac760",
  "?RebuildState@cTSUserToolObject@@QAEXXZ": "a067be06",
  "?RecalcLayout@cTSWinCalloutBox@@QAEXXZ": "a0b6ba70",
