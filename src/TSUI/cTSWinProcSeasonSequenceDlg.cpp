@@ -1,5 +1,6 @@
 // cTSWinProcSeasonSequenceUIDialog: chooses the season for each quarter of a neighborhood's year.
 #include "cRZAutoRefCount.h"
+#include <vector>
 
 typedef unsigned char uint8;
 
@@ -253,8 +254,11 @@ public:
     bool SetOpen(bool open);       // guess
     bool Select(uint32 season);    // guess
     int GetSelected();             // guess
+    bool GetSeason(uint32 index, uint32* season);  // guess
+    bool SetSelected(uint32 season);               // guess
 
-    uint32 mUnknown00[4];  // guess
+    uint32 mUnknown00;                // guess
+    std::vector<cIGZWin*> mButtons;   // guess
 };
 
 class cTSWinProcSeasonSequenceUIDialog : public cTSWinProcBaseUIDialog,
@@ -450,4 +454,11 @@ bool cTSWinProcSeasonSequenceUIDialog::SetPopoutVisible(int quadrant, bool visib
 bool cTSWinProcSeasonSequenceUIDialog::SetQuadrantSeason(int quadrant, uint32 season) {
     if (quadrant >= 0 && quadrant < 4 && season <= 3) return mButtons[(uint8)quadrant].Select(season);
     return false;
+}
+
+bool cTSSeasonButtons::Select(uint32 season) {
+    if (season > 3) return false;
+    uint32 selected = 0;
+    if (!GetSeason(season, &selected)) return false;
+    return SetSelected(selected);
 }
