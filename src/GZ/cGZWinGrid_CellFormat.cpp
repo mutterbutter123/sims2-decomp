@@ -1,6 +1,7 @@
-// cIGZWinGrid::CellFormat constructor and operator delete. They live in their own
-// unit because the existing src/GZ/cGZWinGrid.cpp is recorded with profile
-// cpp_size_noeh and these functions only match with cpp_size.
+// cIGZWinGrid::CellFormat constructor and operator delete, and CellFormatExtra's
+// converting constructor. They live in their own unit because the existing
+// src/GZ/cGZWinGrid.cpp is recorded with profile cpp_size_noeh and these functions
+// only match with cpp_size.
 #include "IGZUnknown.h"
 
 class cIGZFont;
@@ -24,6 +25,13 @@ public:
         unsigned char mVerticalAlign;    // guess
         unsigned char mUnidentified1f;   // guess
         uint32 mUnidentified20;          // guess
+    };
+
+    struct CellFormatExtra : public CellFormat {
+        CellFormatExtra(const CellFormat& format);
+
+        short mSize;     // guess
+        short mAutoSize; // guess
     };
 };
 
@@ -51,4 +59,10 @@ void cIGZWinGrid::CellFormat::operator delete(void* p) {
         *(void**)p = s_pCellFormatFreeList;
         s_pCellFormatFreeList = p;
     }
+}
+
+cIGZWinGrid::CellFormatExtra::CellFormatExtra(const CellFormat& format)
+    : mSize(-1), mAutoSize(-1) {
+    // The base part is overwritten wholesale by the copy below.
+    *static_cast<CellFormat*>(this) = format;
 }
