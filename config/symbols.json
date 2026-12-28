@@ -8166,6 +8166,7 @@
  "?SetThumbnailItem@cTSWinProcNeighborGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a06f3496",
  "?SetTimeoutSeconds@cWebTransport@@QAEXJ@Z": "a099127a",
  "?SetTipTarget@@YAXPAVcIGZWin@@0@Z": "a0744802",
+ "?SetTipTargetOfTree@@YA_NPAVcIGZWin@@K00@Z": "a07447d3",
  "?SetTips@cTSWinProcGameTipsGrid@@QAEXPAX_N@Z": "a077c326",
  "?SetToolFloat@cTSUserToolBase@@QAEXM@Z": "a078e7fd",
  "?SetToolState@cTSUserToolBase@@QAEXH@Z": "a078e7c8",
