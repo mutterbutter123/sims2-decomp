@@ -24010,6 +24010,7 @@
    "?ShowHelp@cTSWinProcCustomDraftDialog@@QAE_NXZ": "a06f98d3",
    "?UpdateButtons@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f9004",
    "?UpdateText@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f8fd0",
+   "?ValidateDraft@cTSWinProcCustomDraftDialog@@QAE_NXZ": "a06f880d",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onAttach@cTSWinProcCustomDraftDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f9bcb",
@@ -24017,7 +24018,8 @@
    "?onDetach@cTSWinProcCustomDraftDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f93a6"
   },
   "locals": {
-   "__ehhandler$?UpdateButtons@cTSWinProcCustomDraftDialog@@QAEXXZ": "a0d1ba9d"
+   "__ehhandler$?UpdateButtons@cTSWinProcCustomDraftDialog@@QAEXXZ": "a0d1ba9d",
+   "__ehhandler$?ValidateDraft@cTSWinProcCustomDraftDialog@@QAE_NXZ": "a0d18d8d"
   },
   "profile": "cpp_size"
  },
