@@ -96,6 +96,7 @@ public:
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinProcCustomerGrid::cTSWinProcCustomerGrid() {}
 
+// Not matching yet
 cTSWinProcCustomerGrid::~cTSWinProcCustomerGrid() {}
 
 // Not matching yet
