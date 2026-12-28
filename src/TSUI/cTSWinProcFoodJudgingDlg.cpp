@@ -186,6 +186,8 @@ public:
     virtual void Dialog29();         // guess
     virtual void UpdateDialog();     // guess
 
+    void EnableButton(uint32 id, bool enabled);  // guess
+
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
 };
 
@@ -399,7 +401,9 @@ public:
     uint16 GetSelectedIndex();  // guess
     void SelectIndex(int index, bool a, bool b, bool c);     // guess
     void SetEntries(void* entries);                          // guess
-    uint32 mUnknown04[92];                                   // guess
+    uint32 mUnknown04[40];                                   // guess
+    uint32 mItemTotal;                                       // 0xa4  guess
+    uint32 mUnknownA8[51];                                   // guess
 };
 
 class cITSWinProcFoodJudgingTableDialog : public cIGZUnknown {};  // guess
@@ -475,4 +479,8 @@ void cTSWinProcFoodJudgingTableDialog::UpdateDialog() {
         if (mGrid->GetCount() == 1) mGrid->SelectIndex(0, true, false, true);
     }
     UpdateSelection();
+}
+
+void cTSWinProcFoodJudgingTableDialog::UpdateSelection() {
+    EnableButton(0x11111111, mGrid && mGrid->mItemTotal);
 }
