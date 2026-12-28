@@ -257,6 +257,10 @@ public:
     uint32 mFlags;                             // 0x40  guess
 };
 
+// The members are released in reverse declaration order; the variant's
+// destructor is a tail call.
+cDragData::~cDragData() {}
+
 class cDialogRef : public cRZAutoRefCount<cIGZWin> {  // guess
 public:
     cDialogRef(cIGZWin* window) {
