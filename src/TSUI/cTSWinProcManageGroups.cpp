@@ -99,18 +99,24 @@ public:
     virtual void Disable();  // guess
 };
 
+struct cRZColor {  // guess
+    cRZColor() {}
+    cRZColor(const cRZColor& other) : mValue(other.mValue) {}
+    uint32 mValue;  // guess
+};
+
 class cIGZWinListBox : public cIGZUnknown {  // guess
 public:
     virtual cIGZWin* AsIGZWin();  // guess
-    virtual void IGZWinListBox_4();
-    virtual void IGZWinListBox_5();
+    virtual void SetVisibleRows(int rows);  // guess
+    virtual void SetRowHeight(int height);  // guess
     virtual void IGZWinListBox_6();
     virtual void IGZWinListBox_7();
     virtual void IGZWinListBox_8();
     virtual void IGZWinListBox_9();
     virtual void IGZWinListBox_10();
     virtual void IGZWinListBox_11();
-    virtual void IGZWinListBox_12();
+    virtual uint32 GetRowHeight();  // guess
     virtual void AddColumn(int width);  // guess
     virtual void IGZWinListBox_14();
     virtual void IGZWinListBox_15();
@@ -121,9 +127,9 @@ public:
     virtual void AddImageRow(cIGZUnknown* image, void* data, uint32 name, int flags);  // guess
     virtual void IGZWinListBox_21();
     virtual void AddTextRow(const cIGZString& text, int flags, void* data, uint32 name);  // guess
-    virtual void IGZWinListBox_23();
+    virtual void SetCellImage(int row, cIGZUnknown* image, void* data, int column);  // guess
     virtual void SetCellText(int row, const cIGZString& text, int column, void* data);  // guess
-    virtual void IGZWinListBox_25();
+    virtual void SetCellTextColumn(int row, const cIGZString& text, int column, void* data);  // guess
     virtual void RemoveAll(bool redraw);  // guess
     virtual void IGZWinListBox_27();
     virtual void IGZWinListBox_28();
@@ -146,10 +152,10 @@ public:
     virtual void ClearSelection();  // guess
     virtual void IGZWinListBox_46();
     virtual void IGZWinListBox_47();
-    virtual void IGZWinListBox_48();
-    virtual void IGZWinListBox_49();
-    virtual void IGZWinListBox_50();
-    virtual void IGZWinListBox_51();
+    virtual void SetTextColor(cRZColor color, int state);  // guess
+    virtual void SetBackColor(cRZColor color, int state);  // guess
+    virtual void SetHighlightColor(cRZColor color, int state);  // guess
+    virtual void SetSelectColor(cRZColor color, int state);  // guess
     virtual void IGZWinListBox_52();
     virtual void IGZWinListBox_53();
     virtual void IGZWinListBox_54();
@@ -169,7 +175,16 @@ public:
     virtual void SetCaption(const cIGZString& text);  // guess
 };
 
-class cIGZWinButton : public cIGZUnknown {};  // guess
+class cIGZWinButton : public cIGZUnknown {  // guess
+public:
+    virtual void IGZWinButton_3();
+    virtual void IGZWinButton_4();
+    virtual void IGZWinButton_5();
+    virtual void IGZWinButton_6();
+    virtual void Update();  // guess
+    virtual void IGZWinButton_8();
+    virtual void SetToggled(bool toggled);  // guess
+};
 
 class cITSGroupDialog : public cIGZUnknown {  // guess
 public:
@@ -410,6 +425,7 @@ public:
     bool OnRemoveGroup();  // guess
     bool OnAddSim();  // guess
     bool OnRemoveSim();  // guess
+    void CancelGroupName();  // guess
 
     uint32 mUnknown10;  // guess
     cTSUIGroupInfoRef mCurrentGroup;  // guess
@@ -700,4 +716,9 @@ void cTSWinProcManageGroups::FillMembersList() {
         }
         mMembersList->Refresh();
     }
+}
+
+void cTSWinProcManageGroups::CancelGroupName() {
+    mUnknown90 = 0;
+    if (mButton88) mButton88->SetToggled(false);
 }
