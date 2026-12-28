@@ -28852,6 +28852,7 @@
  "src/rz/ServiceGetters.cpp": {
   "category": "game",
   "functions": {
+   "??0cRealtimeDebugDisplayRef@@QAE@XZ": "a09c5954",
    "?GetRealtimeDebugDisplay@@YAPAVcIGZRealtimeDebugDisplay@@XZ": "a09c5afa"
   },
   "locals": {
