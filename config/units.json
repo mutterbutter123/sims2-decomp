@@ -713,9 +713,22 @@
  "src/GZ/cGZDBPFIndexModifiable.cpp": {
   "category": "game",
   "functions": {
+   "??$_Allocate_at_least_helper@V?$allocator@I@std@@@std@@YAPAIAAV?$allocator@I@0@AAI@Z": "a0158c00",
+   "??$_Copy_backward_memmove@PAPBUcGZPersistResourceKey@@PAPBU1@@std@@YAPAPBUcGZPersistResourceKey@@PAPBU1@00@Z": "a01d1350",
+   "??$_Guess_median_unchecked@PAPBUcGZPersistResourceKey@@U?$less@X@std@@@std@@YAXPAPBUcGZPersistResourceKey@@00U?$less@X@0@@Z": "a01d5f30",
+   "??$_Move_unchecked@PAIPAI@std@@YAPAIPAI00@Z": "a0146090",
+   "??$_Partition_by_median_guess_unchecked@PAPBUcGZPersistResourceKey@@U?$less@X@std@@@std@@YA?AU?$pair@PAPBUcGZPersistResourceKey@@PAPBU1@@0@PAPBUcGZPersistResourceKey@@0U?$less@X@0@@Z": "a01d6e50",
+   "??$_Pop_heap_hole_by_index@PAPBUcGZPersistResourceKey@@PBU1@U?$less@X@std@@@std@@YAXPAPBUcGZPersistResourceKey@@HH$$QAPBU1@U?$less@X@0@@Z": "a01d6fc0",
+   "??$_Sort_unchecked@PAPBUcGZPersistResourceKey@@U?$less@X@std@@@std@@YAXPAPBUcGZPersistResourceKey@@0HU?$less@X@0@@Z": "a01d70f0",
    "??$erase@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@std@@@std@@@std@@$0A@@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcGZDBRecordInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$cRZFastSTLAllocatorThreadSafe@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@std@@@std@@@1@V21@@Z": "a09a6910",
+   "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
+   "??$find@X@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcGZDBRecordInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$cRZFastSTLAllocatorThreadSafe@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@std@@@std@@@1@ABUcGZPersistResourceKey@@@Z": "a099e180",
+   "??0cGZDBPFIndexModifiable@@QAE@XZ": "a09a6cf0",
+   "??1?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcGZDBRecordInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$cRZFastSTLAllocatorThreadSafe@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@@$0A@@std@@@std@@QAE@XZ": "a09a7460",
+   "??1?$vector@PBUcGZPersistResourceKey@@V?$allocator@PBUcGZPersistResourceKey@@@std@@@std@@QAE@XZ": "a014beb0",
    "?AddRecord@cGZDBPFIndexModifiable@@UAEXABUcGZPersistResourceKey@@ABUcGZDBRecordInfo@@@Z": "a09a7cd0",
    "?DeleteRecord@cGZDBPFIndexModifiable@@UAE_NABUcGZPersistResourceKey@@AAUcGZDBRecordInfo@@_N2@Z": "a09a9320",
+   "?FindRecord@cGZDBPFIndexModifiable@@UAEPAUcGZDBRecordInfo@@ABUcGZPersistResourceKey@@_N1@Z": "a09ab220",
    "?GetMemoryFootprint@cGZDBPFIndexModifiable@@UAEIXZ": "a09ac720",
    "?GetTotalCompressedBytes@cGZDBPFIndexModifiable@@UAEIXZ": "a09acc10",
    "?GetTotalDecompressedBytes@cGZDBPFIndexModifiable@@UAEIXZ": "a09acca0",
@@ -726,9 +739,17 @@
    "?Write@cGZDBPFIndexModifiable@@UAEXPAUcGZDBPFIndexRecordTGI@@PAVcIGZPersistDBSegmentNamespace@@@Z": "a09b1030",
    "?WriteDiskCompressedSet@cGZDBPFIndexModifiable@@UAEXAAV?$vector@IV?$allocator@I@std@@@std@@PAVcIGZPersistDBSegmentNamespace@@H@Z": "a09b1320",
    "?WriteDiskIndex@cGZDBPFIndexModifiable@@UAEXAAV?$vector@IV?$allocator@I@std@@@std@@PAVcIGZPersistDBSegmentNamespace@@H@Z": "a09b1630",
-   "?insert@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcGZDBRecordInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$cRZFastSTLAllocatorThreadSafe@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@@$0A@@std@@@std@@QAE?AU?$pair@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@std@@@std@@@std@@_N@2@$$QAU?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@2@@Z": "a09b2c90"
+   "?_Assign_grow@?$_Hash_vec@V?$cRZFastSTLAllocatorThreadSafe@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@std@@@std@@@std@@@@@std@@QAEXIV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@std@@@std@@@2@@Z": "a09b26f0",
+   "?_Change_array@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXQAUcGZPersistResourceKey@@II@Z": "a01d4700",
+   "?_Desired_grow_bucket_count@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcGZDBRecordInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$cRZFastSTLAllocatorThreadSafe@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@@$0A@@std@@@std@@IBEII@Z": "a0b63f10",
+   "?_Xlength@?$vector@IV?$allocator@I@std@@@std@@CAXXZ": "a01443b0",
+   "?deallocate@?$cRZFastSTLAllocatorThreadSafe@U?$_List_node@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@PAX@std@@@@QAEXPAU?$_List_node@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@PAX@std@@I@Z": "a0524a50",
+   "?insert@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcGZDBRecordInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$cRZFastSTLAllocatorThreadSafe@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@@$0A@@std@@@std@@QAE?AU?$pair@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@std@@@std@@@std@@_N@2@$$QAU?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@2@@Z": "a09b2c90",
+   "?push_back@?$vector@PBUcGZPersistResourceKey@@V?$allocator@PBUcGZPersistResourceKey@@@std@@@std@@QAEX$$QAPBUcGZPersistResourceKey@@@Z": "a09e5a30"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??$_Insert_counted_range@PAI@?$vector@IV?$allocator@I@std@@@std@@AAEXV?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@I@std@@@std@@@1@PAII@Z": "a0d6eda0"
+  },
   "profile": "cpp_noeh"
  },
  "src/GZ/cGZDBPFIndexStatic.cpp": {
