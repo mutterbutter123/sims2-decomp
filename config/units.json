@@ -9306,9 +9306,6 @@
  "src/TS/RoofFaces.cpp": {
   "category": "game",
   "functions": {
-   "?IsNormalNegativeX@@YA_NABUcVector3@@@Z": "a07a7bd0",
-   "?IsNormalNegativeY@@YA_NABUcVector3@@@Z": "a07a7bf0",
-   "?IsNormalPositiveX@@YA_NABUcVector3@@@Z": "a07a7c10",
    "?IsNormalPositiveY@@YA_NABUcVector3@@@Z": "a07a7c30"
   },
   "locals": {},
