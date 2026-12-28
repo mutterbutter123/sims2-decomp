@@ -16587,6 +16587,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSPersonCareer.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsCareerKnown@@YA_NI@Z": "a054b020"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSPerson_b.cpp": {
   "category": "game",
   "functions": {
