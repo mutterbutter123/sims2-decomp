@@ -28615,15 +28615,23 @@
   "category": "game",
   "functions": {
    "??_GcTSWinProcUCP@@UAEPAXI@Z": "a0671f61",
+   "?Create@cTSWinProcUCP@@SAPAVcITSWinProcUCP@@XZ": "a0672620",
    "?Deactivate@cTSWinProcUCP@@UAE_NXZ": "a0672984",
    "?DoWinProcMessage@cTSWinProcUCP@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a067251c",
    "?GetCachedWindow@cTSWinProcUCP@@UAEPAVcIGZWin@@I@Z": "a067267b",
+   "?HasSelection@cTSWinProcUCP@@QAE_NXZ": "a06729e4",
+   "?LivePanel@cTSWinProcUCP@@QAEPAVcITSWinProcUCPSubPanel@@XZ": "a0672663",
+   "?PanelClass@cTSWinProcUCP@@QAEIH@Z": "a0672761",
+   "?PanelScript@cTSWinProcUCP@@QAEIH@Z": "a0672710",
+   "?PanelWindowId@cTSWinProcUCP@@QAEIH@Z": "a06726bf",
    "?QueryInterface@cTSWinProcUCP@@UAE_NIPAPAX@Z": "a0672a43",
    "?UpdateCeilingsButton@cTSWinProcUCP@@UAEXXZ": "a0672e7e",
    "?onCommand@cTSWinProcUCP@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0673e7e",
+   "?onLevelChanged@cTSWinProcUCP@@QAE_NXZ": "a0674403",
    "?onUserAreaChanged@cTSWinProcUCP@@UAE_NPAVcIGZWin@@ABUcRZRect@@@Z": "a06748d5"
   },
   "locals": {
+   "__ehhandler$?Create@cTSWinProcUCP@@SAPAVcITSWinProcUCP@@XZ": "a0d4aef9",
    "__ehhandler$?UpdateCeilingsButton@cTSWinProcUCP@@UAEXXZ": "a0d56ae4",
    "__ehhandler$?onCommand@cTSWinProcUCP@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d1ff9d",
    "__ehhandler$?onUserAreaChanged@cTSWinProcUCP@@UAE_NPAVcIGZWin@@ABUcRZRect@@@Z": "a0d1b5b4"

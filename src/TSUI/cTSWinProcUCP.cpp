@@ -252,6 +252,48 @@ public:
     cIGZUnknown* mPtr;
 };
 
+class cTSSimulatorMode {  // guess
+public:
+    virtual void Sim00(); virtual void Sim01(); virtual void Sim02(); virtual void Sim03();
+    virtual void Sim04(); virtual void Sim05(); virtual void Sim06(); virtual void Sim07();
+    virtual void Sim08(); virtual void Sim09(); virtual void Sim10(); virtual void Sim11();
+    virtual void Sim12(); virtual void Sim13(); virtual void Sim14(); virtual void Sim15();
+    virtual void Sim16(); virtual void Sim17(); virtual void Sim18(); virtual void Sim19();
+    virtual void Sim20(); virtual void Sim21(); virtual void Sim22(); virtual void Sim23();
+    virtual void Sim24(); virtual void Sim25();
+    virtual long GetLevel();  // guess
+};
+cTSSimulatorMode* GetSimulatorMode();  // guess
+
+class cITSWorldSystem {  // guess
+public:
+    virtual void World00(); virtual void World01(); virtual void World02(); virtual void World03();
+    virtual void World04(); virtual void World05(); virtual void World06(); virtual void World07();
+    virtual void World08(); virtual void World09(); virtual void World10(); virtual void World11();
+    virtual void World12(); virtual void World13(); virtual void World14(); virtual void World15();
+    virtual void World16(); virtual void World17(); virtual void World18(); virtual void World19();
+    virtual void World20(); virtual void World21(); virtual void World22(); virtual void World23();
+    virtual void World24(); virtual void World25(); virtual void World26(); virtual void World27();
+    virtual void World28(); virtual void World29(); virtual void World30(); virtual void World31();
+    virtual void World32(); virtual void World33(); virtual void World34(); virtual void World35();
+    virtual void World36(); virtual void World37(); virtual void World38(); virtual void World39();
+    virtual void World40(); virtual void World41(); virtual void World42(); virtual void World43();
+    virtual void World44(); virtual void World45(); virtual void World46(); virtual void World47();
+    virtual void World48(); virtual void World49(); virtual void World50(); virtual void World51();
+    virtual void World52(); virtual void World53(); virtual void World54(); virtual void World55();
+    virtual void World56(); virtual void World57(); virtual void World58(); virtual void World59();
+    virtual void World60(); virtual void World61(); virtual void World62(); virtual void World63();
+    virtual void World64(); virtual void World65(); virtual void World66(); virtual void World67();
+    virtual void World68(); virtual void World69(); virtual void World70(); virtual void World71();
+    virtual void World72(); virtual void World73(); virtual void World74(); virtual void World75();
+    virtual void World76(); virtual void World77(); virtual void World78(); virtual void World79();
+    virtual void World80(); virtual void World81(); virtual void World82(); virtual void World83();
+    virtual void World84(); virtual void World85(); virtual void World86(); virtual void World87();
+    virtual long GetMinLevel();  // guess
+    virtual long GetMaxLevel();  // guess
+};
+cITSWorldSystem* GetWorldSystem();  // guess
+
 void AlignWindow(cIGZWin* window, cIGZWin* other, uint32 flags);  // guess
 void SetWindowVisible(cIGZWin* window, uint32 id, bool visible);  // guess
 void SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);  // guess
@@ -279,6 +321,14 @@ public:
     bool onLevelChanged();                                                 // guess
     bool onWallChanged();                                                  // guess
     bool onModeChanged();                                                  // guess
+
+    cTSWinProcUCP();
+    static cITSWinProcUCP* Create();                                       // guess
+    bool HasSelection();                                                   // guess
+    cITSWinProcUCPSubPanel* LivePanel();                                   // guess
+    uint32 PanelWindowId(int index);                                       // guess
+    uint32 PanelScript(int index);                                         // guess
+    uint32 PanelClass(int index);                                          // guess
 
     cITSWinProcUCPSubPanel* mPanels[6];  // guess
     uint32 m28[2];                       // guess
@@ -414,6 +464,76 @@ cIGZWin* cTSWinProcUCP::GetCachedWindow(uint32 id) {
         return mPanelB ? mPanelB->GetWin() : 0;
     case 0x0f8760d3:
         return mPanelA ? mPanelA->GetWin() : 0;
+    }
+    return 0;
+}
+
+bool cTSWinProcUCP::onLevelChanged() {
+    cTSSimulatorMode* mode = GetSimulatorMode();
+    if (mode && mWindow) {
+        cITSWorldSystem* world = GetWorldSystem();
+        if (world) {
+            long level = mode->GetLevel();
+            long maxLevel = world->GetMaxLevel();
+            long minLevel = world->GetMinLevel();
+            SetWindowVisible(mWindow, 0x2001, level < maxLevel);
+            minLevel = minLevel < 0 ? 0 : minLevel;
+            SetWindowVisible(mWindow, 0x2000, level > minLevel);
+        }
+    }
+    return true;
+}
+
+bool cTSWinProcUCP::HasSelection() {
+    return mMode != 0;
+}
+
+cITSWinProcUCPSubPanel* cTSWinProcUCP::LivePanel() {
+    switch (mMode) {
+    case 1:
+        return mPanels[0];
+    case 2:
+        return mPanels[1];
+    }
+    return 0;
+}
+
+cITSWinProcUCP* cTSWinProcUCP::Create() {
+    return new cTSWinProcUCP;
+}
+
+uint32 cTSWinProcUCP::PanelWindowId(int index) {
+    switch (index) {
+    case 0: return 0x77d986a1;
+    case 1: return 0x77d986a4;
+    case 2: return 0x37d986a2;
+    case 3: return 0x17d986a3;
+    case 4: return 0x6c759b24;
+    case 5: return 0x37d986aa;
+    }
+    return 0;
+}
+
+uint32 cTSWinProcUCP::PanelScript(int index) {
+    switch (index) {
+    case 0: return 0x49060005;
+    case 1: return 0xfeed2000;
+    case 2: return 0x49060004;
+    case 3: return 0x49060003;
+    case 4: return 0x49060007;
+    case 5: return 0x49060001;
+    }
+    return 0;
+}
+
+uint32 cTSWinProcUCP::PanelClass(int index) {
+    switch (index) {
+    case 0: return 0x77d98e46;
+    case 1: return 0x715335af;
+    case 2: return 0x27d98e43;
+    case 3: return 0x17d98e3f;
+    case 4: return 0x8c75943d;
+    case 5: return 0x57d98e37;
     }
     return 0;
 }
