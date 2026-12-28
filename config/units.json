@@ -4781,7 +4781,8 @@
  "src/GZ/cGZWinGrid_CellData.cpp": {
   "category": "game",
   "functions": {
-   "??0CellData@cIGZWinGrid@@QAE@JJJJJJ@Z": "a0940a3e"
+   "??0CellData@cIGZWinGrid@@QAE@JJJJJJ@Z": "a0940a3e",
+   "??2CellData@cIGZWinGrid@@SAPAXI@Z": "a0940e68"
   },
   "locals": {},
   "profile": "cpp_size"
