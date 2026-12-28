@@ -6972,6 +6972,7 @@
  "?PreDelete@cRZClipboard@@QAEXXZ": "a02b5d40",
  "?PreShow@cTSWinProcPhoneBookDialog@@UAE_NXZ": "a0144910",
  "?Prepare@cHTMLDrawContext@@QAEXXZ": "a097d3c2",
+ "?PrepareAlbumEntry@cTSWinProcCreatePhotoAlbum@@QAEXXZ": "a07098f9",
  "?PrepareBackgroundsAndCatalog@cTSWinProcNeighborhoodUCPSubPanelCANHObjects@@QAEXXZ": "a05dc281",
  "?PrepareCallHost19@cTSUserToolObject@@QAEXXZ": "a078eb3c",
  "?PrepareDraft@cTSWinProcCustomDraftDialog@@QAE_NXZ": "a06f87b2",
