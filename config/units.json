@@ -9287,6 +9287,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/IsNormalNegativeX.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsNormalNegativeX@@YA_NABUcVector3@@@Z": "a07a7bd0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/NeighborQueries.cpp": {
   "category": "game",
   "functions": {
