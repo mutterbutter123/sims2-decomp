@@ -958,15 +958,14 @@ bool cTSNHoodOccupantManager::ReadPropOccupants(cIGZIStream& stream) {
     return true;
 }
 
-// The game clears and reserves the wrong list from here on.
 // Not matching yet
 bool cTSNHoodOccupantManager::ReadRoadOccupants(cIGZIStream& stream) {
-    mProps.clear();
+    mRoads.clear();
     uint16 version;
     stream.GetUint16(version);
     uint32 count;
     stream.GetUint32(count);
-    mProps.reserve(count);
+    mRoads.reserve(count);
     for (uint32 i = 0; i < count; i++) {
         cAutoPtr<cITSNHoodRoadOccupant> occupant(CreateRoadOccupant());
         if (!occupant->Read(stream, version)) return false;
@@ -981,7 +980,7 @@ bool cTSNHoodOccupantManager::ReadRoadOccupantsWithModel(cIGZIStream& stream) {
     stream.GetUint16(version);
     uint32 count;
     stream.GetUint32(count);
-    mRoads.reserve(count);
+    mModelRoads.reserve(count);
     for (uint32 i = 0; i < count; i++) {
         cAutoPtr<cITSNHoodRoadOccupantWithModel> occupant(CreateRoadOccupantWithModel());
         if (!occupant->Read(stream, version)) return false;
@@ -992,12 +991,12 @@ bool cTSNHoodOccupantManager::ReadRoadOccupantsWithModel(cIGZIStream& stream) {
 
 // Not matching yet
 bool cTSNHoodOccupantManager::ReadFloraOccupants(cIGZIStream& stream) {
-    mModelRoads.clear();
+    mFlora.clear();
     uint16 version;
     stream.GetUint16(version);
     uint32 count;
     stream.GetUint32(count);
-    mModelRoads.reserve(count);
+    mFlora.reserve(count);
     for (uint32 i = 0; i < count; i++) {
         cAutoPtr<cITSNHoodFloraOccupant> occupant(CreateFloraOccupant());
         if (!occupant->Read(stream, version)) return false;
@@ -1138,12 +1137,11 @@ void cTSNHoodOccupantManager::RemoveFromGrid(cITSNHoodOccupant* occupant) {
 // Not matching yet
 bool cTSNHoodOccupantManager::HasMarkedRoadInRect(const cRZRect& rect) {
     std::vector<cAutoPtr<cITSNHoodOccupant> > found;
-    if (GetOccupants(rect, 2, &found)) {
+    if (GetOccupants(rect, 2, &found))
         for (std::vector<cAutoPtr<cITSNHoodOccupant> >::iterator it = found.begin(), end = found.end(); it != end; ++it) {
             cAutoPtr<cITSNHoodRoadOccupant> road;
             if ((*it)->QueryInterface(0xabd4c3f4, road.AsPPVoid()) && road->GetVisitCount()) return true;
         }
-    }
     return false;
 }
 
