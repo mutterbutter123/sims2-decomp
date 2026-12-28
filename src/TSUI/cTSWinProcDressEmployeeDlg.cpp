@@ -1,6 +1,25 @@
 // cTSWinProcDressEmployeeDialog: the dialog that picks an employee's work outfit.
 #include <map>
+#include <vector>
 #include "cRZAutoRefCount.h"
+
+// The engine's allocator for standard containers.
+template <class T>
+class cRZAllocator {  // guess
+public:
+    typedef T value_type;
+    T* allocate(size_t count);
+    void deallocate(T* ptr, size_t);
+};
+
+namespace nTSCASCore {
+class CASItem {  // guess
+public:
+    ~CASItem();  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown00[9];  // guess
+    uint32 mUnknown24;  // guess
+};
+}
 
 struct cGZMessage {  // guess
     uint32 mType;   // guess
@@ -134,16 +153,80 @@ public:
     virtual void SetOwner(cIGZWin* owner);  // guess
 };
 
+class cITSCursor : public cIGZUnknown {  // guess
+public:
+    virtual void Cursor03();  // guess
+    virtual void Cursor04();  // guess
+    virtual void SetActive(bool active);  // guess
+};
+
+class cITSCursorManager : public cIGZUnknown {  // guess
+public:
+    virtual void CursorManager03();  // guess
+    virtual void CursorManager04();  // guess
+    virtual void CursorManager05();  // guess
+    virtual void CursorManager06();  // guess
+    virtual void CursorManager07();  // guess
+    virtual void CursorManager08();  // guess
+    virtual cITSCursor* SetCursor(int id);  // guess
+};
+
+class cIGZWinMgr : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* GetMainWindow();  // guess
+    virtual void WinMgr04();  // guess
+    virtual void WinMgr05();  // guess
+    virtual void WinMgr06();  // guess
+    virtual void WinMgr07();  // guess
+    virtual void WinMgr08();  // guess
+    virtual void WinMgr09();  // guess
+    virtual void WinMgr10();  // guess
+    virtual void WinMgr11();  // guess
+    virtual void WinMgr12();  // guess
+    virtual void WinMgr13();  // guess
+    virtual void WinMgr14();  // guess
+    virtual void WinMgr15();  // guess
+    virtual void WinMgr16();  // guess
+    virtual void WinMgr17();  // guess
+    virtual void WinMgr18();  // guess
+    virtual void WinMgr19();  // guess
+    virtual void WinMgr20();  // guess
+    virtual void WinMgr21();  // guess
+    virtual void WinMgr22();  // guess
+    virtual void WinMgr23();  // guess
+    virtual void WinMgr24();  // guess
+    virtual void WinMgr25();  // guess
+    virtual void WinMgr26();  // guess
+    virtual void WinMgr27();  // guess
+    virtual void WinMgr28();  // guess
+    virtual void WinMgr29();  // guess
+    virtual void WinMgr30();  // guess
+    virtual void WinMgr31();  // guess
+    virtual void WinMgr32();  // guess
+    virtual cITSCursorManager* GetCursorManager();  // guess
+};
+
+class cWinMgrRef {  // guess
+public:
+    cWinMgrRef();
+    ~cWinMgrRef();
+    cIGZWinMgr* mPtr;  // guess
+};
+
 class cITSResourceFactory : public cIGZUnknown {  // guess
 public:
     virtual bool Create(uint32 type, uint32 iid, void** out);  // guess
 };
 
 cITSResourceFactory* GetResourceFactory();
+bool UpdateThumbnailButton(cIGZWin* window, uint32 id, bool value, bool refresh);  // guess
+bool SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);                   // guess
+bool SetWindowVisible(cIGZWin* window, uint32 id, bool visible);                   // guess
 class cITSSimDescription;
 
 class cUIParams {  // guess
 public:
+    ~cUIParams();  // guess
     bool Load(cIGZWin* window, uint32 id);  // guess
     void Reset();                           // guess
     uint32 mUnknown00[9];                   // guess
@@ -157,6 +240,35 @@ struct cGZPersistResourceKey {  // guess
     uint32 mInstanceHigh;  // guess
 };
 
+// Resource collection, IID 0x6c4f3599.  // guess
+class cITSResourceCollection : public cIGZUnknown {  // guess
+public:
+    virtual cGZPersistResourceKey GetKey();  // guess
+    virtual void Unknown04(void* key);       // guess
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual uint32 GetCollectionType();      // guess
+    virtual void Unknown13(uint32 value);    // guess
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual void Unknown19();
+    virtual void Unknown20();
+    virtual void Unknown21();
+    virtual void Unknown22();
+    virtual void Unknown23();
+    virtual void Unknown24();
+    virtual void Unknown25();
+    virtual void Unknown26(uint32 value);    // guess
+};
+
 class cTSCASPage : public cIGZUnknown {  // guess
 public:
     virtual void Page03();
@@ -164,7 +276,7 @@ public:
     virtual void SetState(int state);  // guess
     virtual void Page06();
     virtual void Page07();
-    virtual void Page08();
+    virtual void Page08(int value);  // guess
     virtual void Page09();
     virtual void Page10();
     virtual void Page11();
@@ -179,12 +291,14 @@ public:
     cTSCASPage* GetPage(int index);  // guess
     int GetSelected();               // guess
     uint32 GetButtonID(int index);   // guess
+    void Select(int index);          // guess
     void Clear();                    // guess
-    uint32 mUnknown00[3];            // guess
+    std::vector<cRZAutoRefCount<cIGZUnknown> > mUnknown00;  // guess
 };
 
 class cCASComponents {  // guess
 public:
+    ~cCASComponents();  // guess
     bool Init(cIGZWin* dialog);  // guess
     void Activate(cITSSimDescription* sim, uint32 flags, int a, int b);  // guess
     void Update();         // guess
@@ -228,11 +342,73 @@ public:
     virtual void SetData(int index, uint32 value, int flag);  // guess
 };
 
-class cITSSimDescription : public cIGZUnknown {};  // guess
+class cITSSimDescription : public cIGZUnknown {  // guess
+public:
+    virtual void Description03(); virtual void Description04(); virtual void Description05(); virtual void Description06();
+    virtual void Description07(); virtual void Description08(); virtual void Description09(); virtual void Description10();
+    virtual void Description11(); virtual void Description12(); virtual void Description13(); virtual void Description14();
+    virtual void Description15(); virtual void Description16(); virtual void Description17(); virtual void Description18();
+    virtual void Description19(); virtual void Description20(); virtual void Description21();  // guess
+    virtual uint32 Description22();  // guess
+    virtual uint32 Description23();  // guess
+    virtual uint32 Description24(uint32 a, uint32 b, uint32 c);  // guess
+    virtual void Description25(); virtual void Description26(); virtual void Description27(); virtual void Description28();
+    virtual void Description29(); virtual void Description30(); virtual void Description31(); virtual void Description32();
+    virtual void Description33(); virtual void Description34(); virtual void Description35(); virtual void Description36();
+    virtual void Description37(); virtual void Description38(); virtual void Description39(); virtual void Description40();
+    virtual uint32 GetOutfit();  // guess
+    virtual void Description42(); virtual void Description43(); virtual void Description44(); virtual void Description45();
+    virtual void Description46(); virtual void Description47(); virtual void Description48(); virtual void Description49();
+    virtual void Description50(); virtual void Description51(); virtual void Description52(); virtual void Description53();
+    virtual void Description54(); virtual void Description55(); virtual void Description56(); virtual void Description57();
+    virtual void Description58(); virtual void Description59(); virtual void Description60(); virtual void Description61();
+    virtual void Description62(); virtual void Description63(); virtual void Description64(); virtual void Description65();
+    virtual void Description66(); virtual void Description67(); virtual void Description68(); virtual void Description69();
+    virtual void Description70(); virtual void Description71(); virtual void Description72(); virtual void Description73();
+    virtual void Description74(); virtual void Description75();
+    virtual void SetOutfit(uint32 value, uint32 flags, int b, int c);  // guess
+};
 class cTSUIGroupInfo : public cIGZUnknown {
 public:
     virtual cIGZWin* GetWindow();  // guess
-};      // guess
+    virtual void Group04();  // guess
+    virtual void Group05();  // guess
+    virtual void Group06();  // guess
+    virtual void Group07();  // guess
+    virtual void Group08();  // guess
+    virtual bool SetChecked(bool checked);  // guess
+};
+
+class cITSSettings : public cIGZUnknown {  // guess
+public:
+    virtual void Settings03();  // guess
+    virtual void Settings04();  // guess
+    virtual void Settings05();  // guess
+    virtual void Settings06();  // guess
+    virtual void Settings07();  // guess
+    virtual void Settings08();  // guess
+    virtual void Settings09();  // guess
+    virtual void Settings10();  // guess
+    virtual void Settings11();  // guess
+    virtual void Settings12();  // guess
+    virtual void Settings13();  // guess
+    virtual void Settings14();  // guess
+    virtual void Settings15();  // guess
+    virtual void Settings16();  // guess
+    virtual void Settings17();  // guess
+    virtual void Settings18();  // guess
+    virtual void Settings19();  // guess
+    virtual void Settings20();  // guess
+    virtual void Settings21();  // guess
+    virtual void Settings22();  // guess
+    virtual void Settings23();  // guess
+    virtual void Settings24();  // guess
+    virtual bool Settings25(cITSResourceCollection* group,
+                            std::vector<nTSCASCore::CASItem, cRZAllocator<nTSCASCore::CASItem> >& items,
+                            uint32 a, uint32 b, uint32 c);  // guess
+};
+
+cITSSettings* GetSettings();  // guess
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
 
@@ -348,7 +524,7 @@ public:
     };
 
     cTSWinProcDressEmployeeDialog();
-    virtual ~cTSWinProcDressEmployeeDialog();
+    virtual ~cTSWinProcDressEmployeeDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -373,6 +549,7 @@ public:
     void AttachSimViewWin();                             // guess
     void UpdateControls();                               // guess
     void UpdatePreview(uint32 key);                      // guess
+    bool IsChanged();                                    // guess
     bool SaveSimBin();                                   // guess
     void ActivateCASComponent(eComponentIndex index);    // guess
     bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
@@ -385,15 +562,15 @@ public:
     cRZAutoRefCount<cITSSimDescription> mDescription;  // guess
     uint32 mUnknown4c;                              // guess
     std::map<uint32, uint32> mOutfits;              // guess
-    cRZAutoRefCount<cTSUIGroupInfo> mGroup58;       // guess
+    cWinPtr<cITSResourceCollection> mGroup58;       // guess
     uint32 mUnknown5c;                              // guess
     cUIParams mParams;                              // guess
-    uint32 mUnknown84;  // guess
+    bool mUnknown84;  // guess
     cGZPersistResourceKey mOutfitKey;               // guess
-    uint32 mUnknown98;  // guess
+    bool mUnknown98;  // guess
 };
 
-cTSWinProcDressEmployeeDialog::~cTSWinProcDressEmployeeDialog() {}
+cTSWinProcDressEmployeeDialog::~cTSWinProcDressEmployeeDialog() throw() {}
 
 bool cTSWinProcDressEmployeeDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -534,6 +711,66 @@ bool cTSWinProcDressEmployeeDialog::OnPrevious() {
     if (SaveSimBin()) mTabs.GetPage(0)->SetSelection(mOutfitKey);
     UpdateControls();
     return true;
+}
+
+void cTSWinProcDressEmployeeDialog::ActivateCASComponent(eComponentIndex index) {
+    cITSCursorManager* cursorManager = cWinMgrRef().mPtr->GetCursorManager();
+    cursorManager->SetCursor(0xf)->SetActive(true);
+    mTabs.Select(index);
+    UpdateControls();
+    cursorManager->SetCursor(1)->SetActive(true);
+}
+
+void cTSWinProcDressEmployeeDialog::UpdateControls() {
+    int selected = mTabs.GetSelected();
+    UpdateThumbnailButton(mDialog, 0x10000, selected != 0, 1);
+    UpdateThumbnailButton(mDialog, 0x20000, selected == 0, 1);
+    UpdateThumbnailButton(mDialog, 0x2cedf326, selected == 1, 1);
+    UpdateThumbnailButton(mDialog, 0x3086de9b, selected == 2, 1);
+    UpdateThumbnailButton(mDialog, 0xa002, selected != 0, 1);
+    SetButtonEnabled(mDialog, 0xa004, selected == 0);
+    SetButtonEnabled(mDialog, 0xa003, selected != 0);
+    SetWindowVisible(mDialog.mPtr, 0xa002, IsChanged());
+    SetWindowVisible(mDialog.mPtr, 0xa000, IsChanged() || !mOutfits.empty());
+    mGroup34->SetChecked(selected == 1);
+}
+
+void cTSWinProcDressEmployeeDialog::UpdatePreview(uint32 key) {
+    if (mTabs.GetSelected() == 0 && key == (uint32)-1) {
+        mTabs.GetPage(0)->Page08(-1);
+    } else {
+        uint32 value = mDescription->GetOutfit();
+        int extra = 0;
+        switch (key) {
+        case 0x20:
+            extra = 1;
+            value = 1;
+            mUnknown4c |= 4;
+            break;
+        case 0x200:
+            mUnknown4c |= 0x20;
+            extra = 0x1c;
+            break;
+        }
+        mDescription->SetOutfit(value, 0x400, 1, extra);
+        mComponents.Activate(mDescription, 0x400, 0, 0);
+    }
+    mUnknown98 = true;
+    UpdateControls();
+}
+
+void cTSWinProcDressEmployeeDialog::AttachSimViewWin() {
+    if (mUnknown84) return;
+    bool ok = false;
+    if (mGroup58 && mDescription) {
+        cITSSettings* settings = GetSettings();
+        std::vector<nTSCASCore::CASItem, cRZAllocator<nTSCASCore::CASItem> > items;
+        ok = settings->Settings25(mGroup58, items, mDescription->Description22(),
+                                  mDescription->Description23(),
+                                  mDescription->Description24(0, 0, 1));
+    }
+    ActivateCASComponent(ok ? kComponent0 : kComponent1);
+    mUnknown84 = true;
 }
 
 uint32 GetOutfitGroup();  // guess
