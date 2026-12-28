@@ -22795,6 +22795,7 @@
    "??_GcTSWinProcCreatePhotoAlbum@@UAEPAXI@Z": "a0709436",
    "?AsITSObjectDialog@cTSWinProcCreatePhotoAlbum@@UAEPAVcITSObjectDialog@@XZ": "a0709921",
    "?QueryInterface@cTSWinProcCreatePhotoAlbum@@UAE_NIPAPAX@Z": "a070a0aa",
+   "?RemoveSelectedEntryFromAlbum@cTSWinProcCreatePhotoAlbum@@QAEXXZ": "a0709d61",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onBtnClickedID@cTSWinProcCreatePhotoAlbum@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070b038",
