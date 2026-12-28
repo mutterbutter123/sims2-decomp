@@ -436,6 +436,7 @@ public:
     virtual void InitBrushContext(const cTSLocation& location);  // guess
     void InitBrush(long id, long left, long top, long right, long bottom);  // guess
     void Done();  // guess
+    void ApplyBrush(void* params);  // guess
 
     uint32 mUnknown04[8];
     uint32 mUnknown24;
@@ -713,6 +714,35 @@ void cTSUserToolTerrainSculpt::OnDrag(const cTSLocation& location) {
         PlaceCursor(location);
         if (mTool.mHolder.mPtr) SetToolState(mTool->GetCost());
     }
+}
+
+void cTSUserToolTerrainSculpt::ApplyTerrainSculptBrush(const cTSLocation& location) {
+    // The game reuses the argument slot as scratch space for intermediate values.
+    // Use a union to force the compiler to reuse the same stack location.
+    union {
+        float f;
+        int i;
+    } temp;
+    
+    // Build 12-byte params struct
+    struct Params { float x, y; int level; } params;
+    
+    // Convert mX: reinterpret as float, add magic constant, bit manipulation, convert back
+    temp.f = *(float*)&location.mX;
+    temp.f = temp.f + 12582912.0f;
+    temp.i = temp.i + (int)0xb4c00000;
+    params.x = (float)temp.i;
+    
+    // Convert mY: same pattern
+    temp.f = *(float*)&location.mY;
+    temp.f = temp.f + 12582912.0f;
+    temp.i = temp.i + (int)0xb4c00000;
+    params.y = (float)temp.i;
+    
+    params.level = location.mLevel;
+    
+    // Call ApplyBrush on the brush subobject at this+0x64
+    ((cTSUserToolTerrainBrush*)((char*)this + 0x64))->ApplyBrush(&params);
 }
 
 void cTSUserToolTerrainSculpt::SetInverted(uint32 inverted) {

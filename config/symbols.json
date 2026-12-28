@@ -5826,6 +5826,7 @@
  "?Apply@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f9574",
  "?ApplyAt@cTSUserToolWater@@QAEXABUcTSLocation@@@Z": "a06910fe",
  "?ApplyBodyToModel@cTSUISimEditorBase@@UAEXXZ": "a07558bd",
+ "?ApplyBrush@cTSUserToolTerrainBrush@@QAEXPAX@Z": "a079b957",
  "?ApplyChanges@cTSWinProcOptionsPanelPerformance@@QAEXXZ": "a064c42a",
  "?ApplyChemistryIcon@@YAXPAVcIGZBuffer@@0H@Z": "a074437e",
  "?ApplyClipRect@cGZDrawContextRenderToHardware@@QAEXXZ": "a08ba660",

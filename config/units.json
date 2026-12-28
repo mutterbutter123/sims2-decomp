@@ -20148,6 +20148,7 @@
   "functions": {
    "??_GcTSUserToolTerrainSculpt@@UAEPAXI@Z": "a068effa",
    "?Activate@cTSUserToolTerrainSculpt@@UAEXXZ": "a068f14f",
+   "?ApplyTerrainSculptBrush@cTSUserToolTerrainSculpt@@QAEXABUcTSLocation@@@Z": "a068f6e4",
    "?DoMessage@cTSUserToolTerrainSculpt@@UAE_NPAVcIGZMessage2@@@Z": "a068f15f",
    "?GetID@cTSUserToolTerrainSculpt@@UAEIXZ": "a068f221",
    "?InitBrushContext@cTSUserToolTerrainSculpt@@UAEXABUcTSLocation@@@Z": "a068f3a4",
