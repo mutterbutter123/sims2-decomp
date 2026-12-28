@@ -7898,6 +7898,7 @@
  "?SendToBottom@cGZWin@@QAEXXZ": "a0930f61",
  "?SendWantMessage@cTSEffectsManager@@QAEXPBD@Z": "a0bca590",
  "?SendWindowMessage@@YAXPAVcIGZWin@@AAUcGZMessage@@@Z": "a0b6dfb0",
+ "?SendWindowMessageValues@@YA_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0b6e1d0",
  "?Set@cFlagSet@@QAEXI_N@Z": "a0220c69",
  "?SetAccessoriesBin@cTSWinProcPetVanityDialog@@QAEXXZ": "a06fc608",
  "?SetActive@cFloorTool@@QAEXH@Z": "a06b7da0",
