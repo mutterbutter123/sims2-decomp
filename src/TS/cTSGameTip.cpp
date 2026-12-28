@@ -110,6 +110,9 @@ public:
 // Only here so that the compiler emits the class's tables.
 cTSGameTip::cTSGameTip() {}
 
+// The destructor is defined in cTSGameTipDtor.cpp: the game's deleting destructor calls it
+// instead of inlining it, so it lives in a separate translation unit.
+
 bool cTSGameTip::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 0xe4fda3d4:
