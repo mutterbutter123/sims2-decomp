@@ -1,8 +1,15 @@
 #include "IGZUnknown.h"
 #include <list>
 #include <map>
+#include <string>
+#include <string.h>
 
-struct cGZMessage;
+struct cGZMessage {  // guess
+    long mUnknown00;  // guess
+    long mUnknown04;  // guess
+    long mUnknown08;  // guess
+    long mUnknown0C;  // guess
+};
 void* FastAllocate(uint32 size);  // guess
 
 class cGZWinGridCellPool {  // guess
@@ -201,8 +208,8 @@ public:
     virtual void Win116();
     virtual void Win117();
     virtual void Win118();
-    virtual void Win119();
-    virtual void Win120();
+    virtual void Win119(uint32 color);  // guess
+    virtual void Win120(long red, long green, long blue);  // guess
     virtual void Win121();
     virtual void Win122();
     virtual void Win123();
@@ -227,6 +234,31 @@ public:
     virtual void Win142();
     virtual uint32 ConvertColor(uint32 color);  // guess
     virtual uint32 ConvertNativeColor(uint32 color);  // guess
+    virtual void Win145();
+    virtual void Win146();
+    virtual void Win147();
+    virtual void Win148();
+    virtual void Win149();
+    virtual bool Win150(cIGZWin* window, cGZMessage* message);  // guess
+    virtual void Win151();
+    virtual void Win152();
+    virtual bool Win153(cIGZWin* window);  // guess
+    virtual bool Win154(cIGZWin* window);  // guess
+    virtual void Win155();
+    virtual void Win156();
+    virtual void Win157();
+    virtual void Win158();
+    virtual void Win159();
+    virtual void Win160();
+    virtual void Win161();
+    virtual void Win162();
+    virtual void Win163();
+    virtual void Win164();
+    virtual void Win165();
+    virtual void Win166();
+    virtual bool Win167(cIGZWin* window, cGZMessage* message);  // guess
+    virtual void Win168();
+    virtual void Win169();
 };
 
 class cGZWin : public cIGZWin {
@@ -236,6 +268,11 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
     virtual void SetFlag(uint32 flag, bool value);
+    virtual void Win119(uint32 color);  // guess
+    virtual bool Win153(cIGZWin* window);  // guess
+    virtual bool Win154(cIGZWin* window);  // guess
+    virtual bool OnMouseWheel(long x, long y, uint32 keys, long delta);  // guess
+    virtual bool OnKeyUp(uint32 key, uint32 modifiers);  // guess
     void SetArea(long left, long top, long right, long bottom);
     bool IsVisible();
     bool IsOnTop();      // guess
@@ -244,7 +281,9 @@ public:
 
     char mUnknown04[8];
     uint32 mRefCount;  // guess
-    char mUnknown10[0xe8];
+    char mUnknown10[0x4c];
+    cIGZWin* mUnknown5C;  // guess
+    char mUnknown60[0x98];
 };
 
 class cIGZWinScrollBar : public cIGZUnknown {  // guess
@@ -502,17 +541,31 @@ struct cIGZWinGrid::CellFormatExtra : public CellFormat {  // guess
     short mSize2;  // guess
 };
 
+struct cGZWinGridCellText {  // guess
+    long mUnknown00;  // guess
+    std::string mText;  // guess
+};
+
 struct cIGZWinGrid::CellData {
     CellData(long a, long b, long c, long d, long e, long f);  // guess
     static void* operator new(size_t size);
     static void operator delete(void* p);
 
-    void* mExtraData;      // guess
+    long mType;            // guess
     long mUnknown04[2];
-    long mWindow;          // guess
+    union {
+        cGZWinGridCellText* mContent;  // guess
+        cIGZWin* mWindow;              // guess
+    };
     CellFormat* mFormat;   // guess
     void* mUserData;       // guess
     long mUnknown18;
+};
+
+struct cGZWinGridCellWindow {  // guess
+    long mColumn;  // guess
+    long mRow;     // guess
+    cIGZWin* mWindow;  // guess
 };
 
 class cGZWinGrid : public cIGZWinGrid, public cGZWin {
@@ -629,6 +682,11 @@ public:
     virtual void Grid110();
     virtual void Grid111();
     virtual bool GetCellRect(long column, long row, cRZRect& rect);
+    virtual void Win119(uint32 color);  // guess
+    virtual bool Win153(cIGZWin* window);  // guess
+    virtual bool Win154(cIGZWin* window);  // guess
+    virtual bool OnMouseWheel(long x, long y, uint32 keys, long delta);  // guess
+    virtual bool OnKeyUp(uint32 key, uint32 modifiers);  // guess
 
     void FinalRelease();
     void DisposeOfAllCellData();         // guess
@@ -641,6 +699,16 @@ public:
     void UpdateColumnWidth(long column, long count, long width);  // guess
     void UpdateRowHeight(long row, long count, long height);      // guess
     long GetCellHeight(long column, long row, CellData* data);    // guess
+    void UpdateChildWindowCell(CellData* cell);  // guess
+    uint32 GetGridFlags();
+    long GetDefaultColumnWidth();  // guess
+    static int CompareTexts(const CellData* a, const CellData* b);  // guess
+    bool ScrollPageColumns(bool left);  // guess
+    bool ScrollPageRows(bool up);       // guess
+    bool PageDown();  // guess
+    bool PageLeft();  // guess
+    bool PageRight(); // guess
+    bool PageUp();    // guess
 
     uint32 mFlags;           // guess
     long mUnit;              // guess
@@ -664,7 +732,8 @@ public:
     long mCellHeight;        // guess
     long mFirstColumn;       // guess
     long mFirstRow;          // guess
-    long mUnknown150[2];
+    float mVisibleColumns;   // guess
+    float mVisibleRows;      // guess
     long mColumnCount;       // guess
     long mRowCount;          // guess
     long mExtraData;         // guess
@@ -683,7 +752,10 @@ public:
     cRZSparseMatrix<CellData*> mCells;                // guess
     cRZGridRefPtr<cIGZFont> mFont;  // guess
     uint32 mFontColors[6];            // guess
-    long mUnknown23C[10];
+    long mUnknown23C[2];
+    std::map<long, cGZWinGridCellWindow> mChildWindows;  // guess
+    long mLastClick[3];  // guess
+    long mLastHover[3];  // guess
     uint32 mFontStyle;  // guess
     long mUnknown268[5];
     cRZGridRefPtr<cIGZWinScrollBar> mVerticalScrollBar;    // guess
@@ -966,6 +1038,95 @@ bool cGZWinGrid::ScrollPagesVertically(long count) {
 
 bool cGZWinGrid::ScrollPagesHorizontally(long count) {
     return ScrollCellsHorizontally(count * 4);
+}
+
+void cGZWinGrid::Win119(uint32 color) {
+    cGZWin::Win119(color);
+    if (mFlags & 0x100) SetScrollBarValues();
+}
+
+bool cGZWinGrid::Win153(cIGZWin* window) {
+    if (mFlags & 1) SetScrollBarValues();
+    return cGZWin::Win153(window);
+}
+
+bool cGZWinGrid::Win154(cIGZWin* window) {
+    if (mFlags & 1) SetScrollBarValues();
+    return cGZWin::Win154(window);
+}
+
+bool cGZWinGrid::OnMouseWheel(long x, long y, uint32 keys, long delta) {
+    ScrollCellsVertically(delta / -100);
+    return true;
+}
+
+bool cGZWinGrid::OnKeyUp(uint32 key, uint32 modifiers) {
+    if (key == 0x1b) {
+        cGZMessage message;
+        message.mUnknown0C = 0;
+        message.mUnknown00 = 6;
+        message.mUnknown04 = 0x1b;
+        message.mUnknown08 = modifiers;
+        return Win167(mUnknown5C, &message);
+    }
+    return true;
+}
+
+uint32 cGZWinGrid::GetGridFlags() {
+    return mFlags;
+}
+
+long cGZWinGrid::GetDefaultColumnWidth() {
+    return mExtraData;
+}
+
+int cGZWinGrid::CompareTexts(const CellData* a, const CellData* b) {
+    if (a->mType == b->mType && a->mContent && b->mContent && a->mType == 2) {
+        return _stricmp(a->mContent->mText.c_str(), b->mContent->mText.c_str());
+    }
+    return 0;
+}
+
+void cGZWinGrid::UpdateChildWindowCell(CellData* cell) {
+    if (cell->mType == 1) {
+        cIGZWin* window = cell->mWindow;
+        for (std::map<long, cGZWinGridCellWindow>::iterator it = mChildWindows.begin();
+             it != mChildWindows.end(); ++it) {
+            if (it->first == 1 && it->second.mWindow == window) {
+                it->second.mColumn = cell->mUnknown04[0];
+                it->second.mRow = cell->mUnknown04[1];
+                break;
+            }
+        }
+    }
+}
+
+bool cGZWinGrid::ScrollPageColumns(bool left) {
+    float count = mVisibleColumns;
+    if (left) count = -count;
+    return ScrollCellsHorizontally((long)count);
+}
+
+bool cGZWinGrid::ScrollPageRows(bool up) {
+    float count = mVisibleRows;
+    if (up) count = -count;
+    return ScrollCellsVertically((long)count);
+}
+
+bool cGZWinGrid::PageDown() {
+    return ScrollPageRows(false);
+}
+
+bool cGZWinGrid::PageLeft() {
+    return ScrollPageColumns(true);
+}
+
+bool cGZWinGrid::PageRight() {
+    return ScrollPageColumns(false);
+}
+
+bool cGZWinGrid::PageUp() {
+    return ScrollPageRows(true);
 }
 
 bool cGZWinGrid::ScrollToCell(long column, long row) {
