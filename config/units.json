@@ -11300,6 +11300,7 @@
  "src/TS/cTSAudioResSoundMetaData.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSAudioResourceSoundMetaData@@UAE@XZ": "a0241fb0",
    "??_GcTSAudioResourceSoundMetaData@@UAEPAXI@Z": "a0242007",
    "?GetKey@cTSAudioResourceSoundMetaData@@UAE?AUcGZPersistResourceKey@@XZ": "a0242036",
    "?QueryInterface@cTSAudioResourceSoundMetaData@@UAE_NIPAPAX@Z": "a02424fa",
