@@ -22955,6 +22955,7 @@
    "??1cTSWinProcCreatePhotoAlbum@@UAE@XZ": "a07092ff",
    "??_GcTSWinProcCreatePhotoAlbum@@UAEPAXI@Z": "a0709436",
    "?AsITSObjectDialog@cTSWinProcCreatePhotoAlbum@@UAEPAVcITSObjectDialog@@XZ": "a0709921",
+   "?PrepareAlbumEntry@cTSWinProcCreatePhotoAlbum@@QAEXXZ": "a07098f9",
    "?QueryInterface@cTSWinProcCreatePhotoAlbum@@UAE_NIPAPAX@Z": "a070a0aa",
    "?RemoveSelectedEntryFromAlbum@cTSWinProcCreatePhotoAlbum@@QAEXXZ": "a0709d61",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
