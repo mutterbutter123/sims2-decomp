@@ -26978,6 +26978,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSelectGrid.cpp": {
+  "category": "game",
+  "functions": {
+   "?Restore@cTSWinProcSelectGrid@@QAEXH_N@Z": "a07c810a"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSelectItemsDialog.cpp": {
   "category": "game",
   "functions": {
