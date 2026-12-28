@@ -1,4 +1,5 @@
 #include <windows.h>
+#include <time.h>
 
 #include <deque>
 #include <map>
@@ -528,10 +529,21 @@ class cRZUnknownTimeValue {  // guess
 public:
     uint32 GetHour();  // guess
     uint32 GetTotalSeconds();  // guess
+    int IsDST();  // guess
+    uint32 mValue;  // guess
 };
 
 uint32 cRZUnknownTimeValue::GetHour() {  // guess
     return (GetTotalSeconds() % 86400) / 3600;
+}
+
+uint32 cRZUnknownTimeValue::GetTotalSeconds() {  // guess
+    uint32 seconds = mValue - _timezone;
+    cRZUnknownTimeValue local;  // guess
+    local.mValue = seconds;
+    if (local.IsDST())
+        seconds += 3600;
+    return seconds;
 }
 
 class cIGZUnknownTarget : public cIGZUnknown {  // guess
