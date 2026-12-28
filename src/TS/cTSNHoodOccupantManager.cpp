@@ -672,7 +672,6 @@ bool cTSNHoodOccupantManager::InsertOccupant(cITSNHoodOccupant* occupant) {
     return true;
 }
 
-// Not matching yet
 void cTSNHoodOccupantManager::RemoveInstancesOfProduct(cITSProductNeighborhoodObject* product) {
     if (!product) return;
     std::vector<cAutoPtr<cITSNHoodOccupant> > found;
@@ -680,7 +679,8 @@ void cTSNHoodOccupantManager::RemoveInstancesOfProduct(cITSProductNeighborhoodOb
     case 0:
         for (std::vector<cAutoPtr<cITSNHoodPropOccupant> >::iterator it = mProps.begin(), end = mProps.end(); it != end; ++it) {
             cITSNHoodOccupant* occupant = (*it)->AsOccupant();
-            if (occupant->GetProduct() == product) found.push_back(occupant);
+            cITSProductNeighborhoodObject* owner = occupant->GetProduct();
+            if (owner == product) found.push_back(occupant);
         }
         break;
     case 1:
@@ -689,7 +689,8 @@ void cTSNHoodOccupantManager::RemoveInstancesOfProduct(cITSProductNeighborhoodOb
     case 4:
         for (std::vector<cAutoPtr<cITSNHoodFloraOccupant> >::iterator it = mFlora.begin(), end = mFlora.end(); it != end; ++it) {
             cITSNHoodOccupant* occupant = (*it)->AsOccupant();
-            if (occupant->GetProduct() == product) found.push_back(occupant);
+            cITSProductNeighborhoodObject* owner = occupant->GetProduct();
+            if (owner == product) found.push_back(occupant);
         }
         break;
     }
@@ -1067,20 +1068,43 @@ bool cTSNHoodOccupantManager::DoMessage(cIGZMessage2* message) {
     return false;
 }
 
-// Not matching yet
 void cTSNHoodOccupantManager::BuildSurroundingVertexRect(const cRZRect& rect, cRZRect& cells) {
-    cells.mLeft = rect.mLeft / 4;
-    cells.mTop = rect.mTop / 4;
-    cells.mRight = rect.mRight / 4;
-    cells.mBottom = rect.mBottom / 4;
-    if (cells.mLeft < 0) cells.mLeft = 0;
-    if (cells.mLeft >= mGridWidth) cells.mLeft = mGridWidth - 1;
-    if (cells.mTop < 0) cells.mTop = 0;
-    if (cells.mTop >= mGridHeight) cells.mTop = mGridHeight - 1;
-    if (cells.mRight < 0) cells.mRight = 0;
-    if (cells.mRight >= mGridWidth) cells.mRight = mGridWidth - 1;
-    if (cells.mBottom < 0) cells.mBottom = 0;
-    if (cells.mBottom >= mGridHeight) cells.mBottom = mGridHeight - 1;
+    long left = cells.mLeft = rect.mLeft / 4;
+    long top = cells.mTop = rect.mTop / 4;
+    long right = cells.mRight = rect.mRight / 4;
+    long bottom = cells.mBottom = rect.mBottom / 4;
+    if (left < 0) {
+        cells.mLeft = 0;
+        left = 0;
+    }
+    if (left >= mGridWidth) {
+        left = mGridWidth - 1;
+        cells.mLeft = left;
+    }
+    if (top < 0) {
+        cells.mTop = 0;
+        top = 0;
+    }
+    if (top >= mGridHeight) {
+        top = mGridHeight - 1;
+        cells.mTop = top;
+    }
+    if (right < 0) {
+        cells.mRight = 0;
+        right = 0;
+    }
+    if (right >= mGridWidth) {
+        right = mGridWidth - 1;
+        cells.mRight = right;
+    }
+    if (bottom < 0) {
+        cells.mBottom = 0;
+        bottom = 0;
+    }
+    if (bottom >= mGridHeight) {
+        bottom = mGridHeight - 1;
+        cells.mBottom = bottom;
+    }
 }
 
 void cTSNHoodOccupantManager::InitGridStructure() {
@@ -1115,16 +1139,16 @@ void cTSNHoodOccupantManager::InsertIntoGrid(cITSNHoodOccupant* occupant) {
     }
 }
 
-// Not matching yet
 void cTSNHoodOccupantManager::RemoveFromGrid(cITSNHoodOccupant* occupant) {
     cRZRect bounds;
     cRZRect cells;
     occupant->GetBounds(bounds);
     BuildSurroundingVertexRect(bounds, cells);
+    std::vector<cAutoPtr<cITSNHoodOccupant> >::iterator it, end;
     for (int z = cells.mTop; z <= cells.mBottom; z++) {
         for (int x = cells.mLeft; x <= cells.mRight; x++) {
             std::vector<cAutoPtr<cITSNHoodOccupant> >& cell = mGrid[z * mGridWidth + x];
-            for (std::vector<cAutoPtr<cITSNHoodOccupant> >::iterator it = cell.begin(); it != cell.end(); ++it) {
+            for (it = cell.begin(), end = cell.end(); it != end; ++it) {
                 if (*it == occupant) {
                     cell.erase(it);
                     break;

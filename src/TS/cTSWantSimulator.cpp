@@ -22,8 +22,29 @@ public:
     bool operator!=(const cRZAllocator&) const { return false; }
 };
 
+template <class T>
+// Not matching yet
+cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
+    if (other != mPtr) {
+        T* old = mPtr;
+        if (other) other->AddRef();
+        mPtr = other;
+        if (old) old->Release();
+    }
+    return *this;
+}
+
 extern const float kScoreDivisor;  // guess
 extern const int kScoreBands[];    // guess
+
+struct StrLess {  // guess
+    bool operator()(const cRZString& a, const cRZString& b) const;  // guess
+};
+
+// Not matching yet
+bool StrLess::operator()(const cRZString& a, const cRZString& b) const {
+    return a < b;
+}
 
 struct cTSWantFlags {  // guess
     int mUnknown0;
@@ -99,7 +120,7 @@ public:
     virtual void WantUnknown21();
     virtual void WantUnknown22();
     virtual void WantUnknown23();
-    virtual void WantUnknown24();
+    virtual int WantUnknown24();  // guess
     virtual float WantUnknown25();  // guess
     virtual void WantUnknown26();
     virtual void WantUnknown27();
@@ -121,6 +142,8 @@ public:
 struct WantCompare {  // guess
     bool operator()(cITSWantInstance* a, cITSWantInstance* b) const;
 };
+
+bool WantCompareByIdAsc(cITSWantInstance* a, cITSWantInstance* b);  // guess
 
 class cIGZSerializable : public cIGZUnknown {
 public:
@@ -760,14 +783,34 @@ cTSMetaPerson& cTSMetaPerson::operator=(const cTSMetaPerson& other) {
     mUnknown0c = other.mUnknown0c;
     return *this;
 }
+struct WantInstanceParam {  // guess
+    uint32 mKind;   // guess
+    uint32 mValue;  // guess
+    short mExtra;   // guess
+    WantInstanceParam();  // guess
+};
+
+class cTSWantInstance {  // guess
+public:
+    cTSWantInstance(short id, uint32 guid, const WantInstanceParam& param, void* context, void* other);  // guess
+    static void* operator new(size_t size);  // guess
+    static void operator delete(void* ptr);  // guess
+
+    char mData[0x3c];  // guess
+};
+
 class cTSPersonWants {
 public:
     cTSPersonWants();  // guess
+    ~cTSPersonWants();  // guess
     void CallA(int value);  // guess
     void CallB(int value);  // guess
     void Init();  // guess
     void Tick();  // guess
+    void Clear();  // guess
     void GetActiveWants(std::list<cRZAutoRefCount<cITSWantInstance>, cRZAllocator<cRZAutoRefCount<cITSWantInstance> > >& list, int value);  // guess
+    void CollectMemoriesForGuid(uint32 guid, std::list<cRZAutoRefCount<cITSWantInstance>, cRZAllocator<cRZAutoRefCount<cITSWantInstance> > >* out);  // guess
+    void AddMemory(cTSWantInstance* want);  // guess
     char mUnknown[0x10];
 };
 
@@ -832,7 +875,7 @@ public:
     virtual std::vector<cITSWantInstance*>& GetFears(short id);  // guess
     virtual int ForwardA();
     virtual int ForwardB();
-    virtual void Unknown25();
+    virtual void* Unknown25(int category);
     virtual void Unknown26();
     virtual void GetObjectCategoryName(short id, tPhraseType type, cIGZString& name);
     virtual cTSResourceKey GetFirstKey(short id);   // guess
@@ -852,7 +895,7 @@ public:
     virtual int Adjust(int type, int score);                          // guess
     virtual int Unknown43(int ageStage, int value);                   // guess
     virtual void Notify(void* data);  // guess
-    virtual void Unknown45();
+    virtual void Unknown45(short id);
     virtual void Unknown46(short id);
     virtual void CallFirst(short id, int value);   // guess
     virtual void CallSecond(short id, int value);  // guess
@@ -918,11 +961,13 @@ public:
     std::vector<cITSWantInstance*>& GetFears(short id);
     int ForwardA();
     int ForwardB();
+    void* Unknown25(int category);
     cTSResourceKey GetFirstKey(short id);
     cTSResourceKey GetSecondKey(short id);
     bool GetValue(short id, int* out);
     void MarkAchieved(short id, cITSWantInstance* object);
     void MarkAchievedP(cITSPerson* person, cITSWantInstance* object);
+    void RequestWantsUpdate(short id, tUpdateType type);
     void RequestUpdate(short id, int a, int b);
     void FlushUpdates();
     void SetScore(cITSPerson* person, int score, bool flag);
@@ -937,6 +982,7 @@ public:
     bool ToggleSkipCheck();
     bool SkipCheck();
     void Unknown31(cITSPerson* person, int value);
+    void Unknown45(short id);
     void Unknown46(short id);
     uint32 GetObjectClassID();  // guess
     virtual ~cTSWantSimulator();
@@ -951,6 +997,7 @@ public:
     void ReadTunableValues();
     void AddIsBornAchievement(short id);
     void SetupPersonWants(short id);  // guess
+    void AddDefaultMemory(short id);  // guess
     void RestartTick(bool catchUp);  // guess
     void ScoreCandidates(cITSPerson* person, std::vector<cITSWantInstance*>& candidates);  // guess
     float ScoreWant(cITSPerson* person, cITSWantInstance* want, int flag);  // guess
@@ -975,18 +1022,21 @@ public:
     std::map<short, std::vector<cITSWantInstance*> > mFears;
     std::map<short, int> mClocks;
     std::map<short, short> mLocks;
-    char mUnknown50[0x24];
+    char mUnknown50[0x10];
+    std::map<int, std::vector<cITSWantInstance*> > mCategoryWants;  // guess
+    char mUnknown68[0xc];
     std::map<int, std::vector<int> > mThresholds;
     std::map<short, cTSWantImages> mImages;
     std::map<int, int> mValues;
     int mCounter;
     int mUnknown90;
-    cITSNeighborhoodAgent* mNeighborhoodAgent;
+    cRZAutoRefCount<cITSNeighborhoodAgent> mNeighborhoodAgent;
     char mUnknown98[0x18];
     uint32 mFlags;                               // guess
     tUpdateType mPendingType;                    // guess
     int mPendingB;
     short mPendingPerson;                        // guess
+    short mUnknownBE;                            // guess
     char mUnknownC0[0x2c];
     std::vector<cITSWantInstance*> mPendingWants;  // guess
     char mUnknownF8[8];
@@ -1400,6 +1450,53 @@ int cTSWantSimulator::ForwardA() {
     return mForward->Forward05();
 }
 
+// Not matching yet
+void cTSWantSimulator::Unknown45(short id) {
+    if (!id) return;
+    std::map<short, long>& pending = *reinterpret_cast<std::map<short, long>*>(mUnknownF8 + 4);
+    while (pending.find(id) != pending.end() || mPendingPerson == id) {
+        Process(100, id);
+    }
+    std::map<short, long>& people = *reinterpret_cast<std::map<short, long>*>(&mPeople);
+    std::map<short, long>::iterator it = people.find(id);
+    if (it == people.end()) {
+        ReadPerson(id);
+        it = people.find(id);
+    }
+    if (it != people.end()) {
+        cTSPersonWants* store = (cTSPersonWants*)it->second;
+        people.erase(it);
+        cTSPersonWants*& currentStore = *reinterpret_cast<cTSPersonWants**>(mUnknownC0 + 0xc);
+        if (currentStore == store) currentStore = 0;
+        store->Clear();
+        delete store;
+    }
+    GetPersonWants(id);
+}
+
+void* cTSWantSimulator::Unknown25(int category) {
+    switch (category) {
+    case 1:
+    case 2:
+    case 4:
+    case 0x10:
+    case 0x20:
+    case 0x40:
+    case 0x80:
+    case 0x100: {
+        std::map<int, std::vector<int> >& categories =
+            *reinterpret_cast<std::map<int, std::vector<int> >*>(mUnknown50 + 0x10);
+        std::map<int, std::vector<int> >::iterator it = categories.find(category);
+        if (it != categories.end()) return &it->second;
+        break;
+    }
+    default:
+        break;
+    }
+    static std::vector<int> empty;
+    return &empty;
+}
+
 int cTSWantSimulator::ForwardB() {
     return mForward->Forward07();
 }
@@ -1433,6 +1530,30 @@ void cTSWantSimulator::MarkAchieved(short id, cITSWantInstance* object) {
 
 void cTSWantSimulator::MarkAchievedP(cITSPerson* person, cITSWantInstance* object) {
     MarkAchievedFull(person->GetID(), object->GetType(), object->GetFlags(), 0);
+}
+
+void cTSWantSimulator::RequestWantsUpdate(short id, tUpdateType type) {
+    if (!id) return;
+    std::map<short, long>& pending = *reinterpret_cast<std::map<short, long>*>(mUnknownF8 + 4);
+    int priority = (int)type;
+    std::map<short, long>::iterator it = pending.find(id);
+    if (it != pending.end()) {
+        if (priority < it->second) it->second = priority;
+        return;
+    }
+    pending[id] = priority;
+    switch (priority) {
+    case 0:
+    case 1: {
+        std::map<short, std::vector<cITSWantInstance*> >& map50 =
+            *reinterpret_cast<std::map<short, std::vector<cITSWantInstance*> >*>(mUnknown50);
+        std::map<short, std::vector<cITSWantInstance*> >& map58 =
+            *reinterpret_cast<std::map<short, std::vector<cITSWantInstance*> >*>(mUnknown50 + 8);
+        map50[id] = mWants[id];
+        map58[id] = mFears[id];
+        break;
+    }
+    }
 }
 
 void cTSWantSimulator::RequestUpdate(short id, int a, int b) {
@@ -1542,6 +1663,17 @@ cTSPersonWants* cTSWantSimulator::GetPersonWants(short id) {
     return wants;
 }
 
+void cTSWantSimulator::AddDefaultMemory(short id) {
+    cTSPersonWants* store = GetPersonWants(id);
+    std::list<cRZAutoRefCount<cITSWantInstance>, cRZAllocator<cRZAutoRefCount<cITSWantInstance> > > memories;
+    store->CollectMemoriesForGuid(0xad9acd9a, &memories);
+    if (memories.empty()) {
+        cTSWantInstance* want = new cTSWantInstance(id, 0xad9acd9a, WantInstanceParam(), 0, 0);
+        store->AddMemory(want);
+    }
+}
+
+
 
 bool WantCompare::operator()(cITSWantInstance* a, cITSWantInstance* b) const {
     uint32 typeA = a->GetType();
@@ -1558,6 +1690,10 @@ bool WantCompare::operator()(cITSWantInstance* a, cITSWantInstance* b) const {
     return typeA < typeB;
 }
 
+bool WantCompareByIdAsc(cITSWantInstance* a, cITSWantInstance* b) {  // guess
+    return a->WantUnknown24() < b->WantUnknown24();
+}
+
 cTSWantSimulator* CreateWantSimulator() {  // guess
     return new cTSWantSimulator;
 }
@@ -1565,13 +1701,7 @@ cTSWantSimulator* CreateWantSimulator() {  // guess
 cITSNeighborhoodAgent* cTSWantSimulator::GetNeighborhoodAgent() {  // guess
     cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
     if (!mNeighborhoodAgent) {
-        cITSNeighborhoodAgent* agent = system->GetPersonFinder()->FindNeighborhoodAgent(0x6d9e58f0);
-        cITSNeighborhoodAgent* old = mNeighborhoodAgent;
-        if (agent != old) {
-            if (agent) agent->AddRef();
-            mNeighborhoodAgent = agent;
-            if (old) old->Release();
-        }
+        mNeighborhoodAgent = system->GetPersonFinder()->FindNeighborhoodAgent(0x6d9e58f0);
         if (!mNeighborhoodAgent) {
             system->Unknown23()->DelegateAction();
         }
@@ -1635,6 +1765,7 @@ void GetTunableSkills(std::set<short>* skills) {
 bool WantScoreGreater(cITSWantInstance* a, cITSWantInstance* b) {  // guess
     return a->WantUnknown25() > b->WantUnknown25();
 }
+
 
 void cTSWantSimulator::ScoreCandidates(cITSPerson* person, std::vector<cITSWantInstance*>& candidates) {
     for (std::vector<cITSWantInstance*>::iterator it = candidates.begin(); it != candidates.end(); ++it) {
