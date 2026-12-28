@@ -8,9 +8,11 @@
 
 class cRZUnknown : public cIGZUnknown {
 public:
+    cRZUnknown();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    uint32 RefCount();
     virtual ~cRZUnknown();
 
     int mUnknown04;  // guess
@@ -151,11 +153,15 @@ public:
 
 class cTSBusinessInfo : public cITSBusinessInfo, public cIGZSerializable, public cRZUnknown {
 public:
+    cTSBusinessInfo();
+// Not matching yet
+    virtual ~cTSBusinessInfo() {}
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool SetGroup(uint32 group);
     virtual bool SetInstance(uint32 instance);
+    virtual uint32 GetRefCount();
     virtual void SetName(const cIGZString& name);
     virtual void SetDirty(bool dirty);
     virtual bool GetName(cIGZString& name);
@@ -194,6 +200,13 @@ public:
     long mNumPeriods;  // guess
 };
 
+// Not matching yet
+cTSBusinessInfo::cTSBusinessInfo()
+    : mKey(), mName("BusinessInfo"), mbDirty(true), mUnknown44(0), mUnknown48(0), mUnknown4C(0),
+      mUnknown50(1.0f), mUnknown54(0) {
+    mNumPeriods = 0;
+}
+
 bool cTSBusinessInfo::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     switch (id) {
@@ -227,6 +240,10 @@ bool cTSBusinessInfo::SetGroup(uint32 group) {
 bool cTSBusinessInfo::SetInstance(uint32 instance) {
     mKey.mInstance = instance;
     return true;
+}
+
+uint32 cTSBusinessInfo::GetRefCount() {
+    return cRZUnknown::RefCount();
 }
 
 void cTSBusinessInfo::SetName(const cIGZString& name) {
@@ -319,13 +336,12 @@ bool cTSBusinessInfo::RemoveEmployeeData(short id) {
     return false;
 }
 
-// Not matching yet
 long cTSBusinessInfo::GetMinValue(long type, uint32 count) {
     long result = 0x7fffffff;
     uint32 periods = mProfitAndLoss.size();
     if (count != -1) {
-        periods = mNumPeriods > 0u ? periods - 1 : periods;
-        periods = std::min(periods, count);
+        if (mNumPeriods > 0u) periods--;
+        if (count < periods) periods = count;
     }
     for (uint32 i = 0; i < periods; i++) {
         long value = GetProfitAndLossData(i)->mData->GetMinValue(type);
@@ -334,13 +350,12 @@ long cTSBusinessInfo::GetMinValue(long type, uint32 count) {
     return result;
 }
 
-// Not matching yet
 long cTSBusinessInfo::GetMaxValue(long type, uint32 count) {
     long result = 0x80000000;
     uint32 periods = mProfitAndLoss.size();
     if (count != -1) {
-        periods = mNumPeriods > 0u ? periods - 1 : periods;
-        periods = std::min(periods, count);
+        if (mNumPeriods > 0u) periods--;
+        if (count < periods) periods = count;
     }
     for (uint32 i = 0; i < periods; i++) {
         long value = GetProfitAndLossData(i)->mData->GetMaxValue(type);
@@ -362,13 +377,12 @@ long cTSBusinessInfo::GetTotal(long type, uint32 count) {
     return result;
 }
 
-// Not matching yet
 long cTSBusinessInfo::GetTotalHours(uint32 count) {
     long result = 0;
     uint32 periods = mProfitAndLoss.size();
     if (count != -1) {
-        periods = mNumPeriods > 0u ? periods - 1 : periods;
-        periods = std::min(periods, count);
+        if (mNumPeriods > 0u) periods--;
+        if (count < periods) periods = count;
     }
     for (uint32 i = 0; i < periods; i++) {
         result += GetProfitAndLossData(i)->mHours;
