@@ -15431,6 +15431,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSParticlesEffect_UpdateParticle.cpp": {
+  "category": "game",
+  "functions": {
+   "?UpdateParticleDescription@cTSParticlesEffect@@QAEXPAVcTSParticle@@@Z": "a0bc1120"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSParticlesRenderable.cpp": {
   "category": "game",
   "functions": {
