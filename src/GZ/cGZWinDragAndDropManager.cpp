@@ -230,6 +230,7 @@ public:
 
 class cRZVariant {  // guess
 public:
+    cRZVariant();
     cRZVariant(cIGZUnknown* value);
     virtual ~cRZVariant();
     cRZVariant& operator=(const cRZVariant& other);
@@ -256,6 +257,17 @@ public:
     bool mbPending;                            // 0x3c  guess
     uint32 mFlags;                             // 0x40  guess
 };
+
+cDragData::cDragData()
+    : mType(0),
+      mVariant(),
+      mX(0),
+      mY(0),
+      mData1(0),
+      mData2(0),
+      mUnknown38(0),
+      mbPending(false),
+      mFlags(0xac0c7f4a) {}
 
 class cDialogRef : public cRZAutoRefCount<cIGZWin> {  // guess
 public:
@@ -331,15 +343,15 @@ bool cGZWinDragAndDropManager::QueryInterface(uint32 id, void** out) {
         return true;
     case 0x4c0874d7:
         *out = static_cast<cIGZWinDragAndDropManager*>(this);
-        static_cast<cIGZWinDragAndDropManager*>(this)->AddRef();
+        static_cast<cGZWinDragAndDropManager*>(this)->AddRef();
         return true;
     case 0x287fb697:
         *out = static_cast<cIGZSystemService*>(this);
-        static_cast<cIGZWinDragAndDropManager*>(this)->AddRef();
+        static_cast<cGZWinDragAndDropManager*>(this)->AddRef();
         return true;
     case 0x22ba0121:
         *out = static_cast<cGZWin*>(this);
-        static_cast<cIGZWinDragAndDropManager*>(this)->AddRef();
+        static_cast<cGZWinDragAndDropManager*>(this)->AddRef();
         return true;
     default:
         return false;
