@@ -131,6 +131,8 @@ public:
     virtual bool OnOk();                      // guess
     virtual bool OnCancel();                  // guess
 
+    bool ShowNotice(uint32, uint32, uint32, int, int, int);  // guess
+
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
 };
 
@@ -165,6 +167,9 @@ public:
 
     bool OnSelChange();                                                 // guess
     bool OnListCommand(cIGZWin* window, const cGZMessage& message);     // guess
+    bool ShowHelp();                                                    // guess
+    bool RefreshPictures();                                             // guess
+    bool SetFitMode(uint32 mode);                                       // guess
     void ReadDraft();  // guess
     bool ValidateDraft();  // guess
     bool PrepareDraft();  // guess
@@ -274,4 +279,41 @@ bool cTSWinProcCustomDraftDialog::OnSelChange() {
     UpdatePrice();
     UpdateButtons();
     return true;
+}
+
+bool cTSWinProcCustomDraftDialog::ShowHelp() {
+    return ShowNotice(0xe6, 0x56, 0x7f96c284, 0, 0, 0);
+}
+
+bool cTSWinProcCustomDraftDialog::RefreshPictures() {
+    UpdatePreview();
+    UpdatePrice();
+    UpdateButtons();
+    return true;
+}
+
+bool cTSWinProcCustomDraftDialog::SetFitMode(uint32 mode) {
+    if (mode != mSelectedTab) {
+        mSelectedTab = mode;
+        UpdatePrice();
+    }
+    UpdateText();
+    return true;
+}
+
+bool cTSWinProcCustomDraftDialog::OnListCommand(cIGZWin* window, const cGZMessage& message) {
+    if (!window) return false;
+    switch (message.mData2) {
+    case 0xa1:
+        return OnCancel();
+    case 0xa2:
+        return OnOk();
+    case 0xa3:
+        return RefreshPictures();
+    case 0x55550001:
+        return ShowHelp();
+    }
+    if (message.mData2 >= 0xb1 && message.mData2 <= 0xb3)
+        return SetFitMode(message.mData2 - 0xb1);
+    return false;
 }
