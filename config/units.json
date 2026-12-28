@@ -13356,6 +13356,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSGameTipDtor.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSGameTip@@UAE@XZ": "a0cb5a40"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSGameTipService.cpp": {
   "category": "game",
   "functions": {
