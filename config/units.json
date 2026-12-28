@@ -27547,10 +27547,20 @@
    "?QueryInterface@cTSWinProcRelationshipThumbnail@@UAE_NIPAPAX@Z": "a065fbff",
    "?SetRelationship@cTSWinProcRelationshipThumbnail@@UAEXPAVcITSUIBridgeRelationshipInfo@@_N@Z": "a065fd7e",
    "?SetSelected@cTSWinProcRelationshipThumbnail@@UAEX_N@Z": "a0660088",
+   "?UpdateUnknown1@cTSWinProcRelationshipThumbnail@@QAEXXZ": "a0660e92",
+   "?UpdateUnknown2@cTSWinProcRelationshipThumbnail@@QAEXXZ": "a0660c9f",
+   "?UpdateUnknown4@cTSWinProcRelationshipThumbnail@@QAEXXZ": "a06607b0",
+   "?UpdateUnknown5@cTSWinProcRelationshipThumbnail@@QAEXXZ": "a06605d8",
+   "?UpdateUnknown6@cTSWinProcRelationshipThumbnail@@QAEXXZ": "a06607eb",
+   "?UpdateUnknown7@cTSWinProcRelationshipThumbnail@@QAEXXZ": "a06606b4",
+   "?UpdateUnknown9@cTSWinProcRelationshipThumbnail@@QAEXXZ": "a0660d93",
    "?onCommand@cTSWinProcRelationshipThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066147f",
    "?onDetach@cTSWinProcRelationshipThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06616c1"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?UpdateUnknown5@cTSWinProcRelationshipThumbnail@@QAEXXZ": "a0d49c4d",
+   "__ehhandler$?UpdateUnknown9@cTSWinProcRelationshipThumbnail@@QAEXXZ": "a0d18d8d"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcReputationDialog.cpp": {
