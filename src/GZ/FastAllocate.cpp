@@ -14,6 +14,7 @@ public:
     void* Allocate(unsigned int size, unsigned int flags);          // guess
     void* AllocateInternal(unsigned int size, unsigned int flags);  // guess
     void* Reallocate(void* ptr, unsigned int size, unsigned int flags);  // guess
+    void* ReallocateInternal(void* ptr, unsigned int size, unsigned int flags);  // guess
     void Free(void* ptr);
     void FreeInternal(void* ptr);  // guess
 
@@ -28,6 +29,16 @@ void* cRZFastAllocator::Allocate(unsigned int size, unsigned int flags) {
     if (lock)
         LockCriticalSection(lock);
     void* result = AllocateInternal(size, flags);
+    if (lock)
+        UnlockCriticalSection(lock);
+    return result;
+}
+
+void* cRZFastAllocator::Reallocate(void* ptr, unsigned int size, unsigned int flags) {
+    cRZCriticalSection* lock = mpLock;
+    if (lock)
+        LockCriticalSection(lock);
+    void* result = ReallocateInternal(ptr, size, flags);
     if (lock)
         UnlockCriticalSection(lock);
     return result;
