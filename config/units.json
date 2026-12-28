@@ -20965,6 +20965,14 @@
   },
   "profile": "cpp"
  },
+ "src/TSUI/ConfirmClose.cpp": {
+  "category": "game",
+  "functions": {
+   "?ConfirmClose@@YA_NPAVcIGZWin@@I@Z": "a0935174"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/GraphicsOptionsDialog.cpp": {
   "category": "game",
   "functions": {
