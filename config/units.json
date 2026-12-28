@@ -4220,6 +4220,7 @@
   "functions": {
    "??$_Free_non_head@V?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@std@@@?$_List_node@VcDialogRef@@PAX@std@@SAXAAV?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@1@PAU01@@Z": "a0213db2",
    "??$_Freenode@V?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@std@@@?$_List_node@VcDialogRef@@PAX@std@@SAXAAV?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@1@PAU01@@Z": "a0213e55",
+   "??1cDragData@@QAE@XZ": "a096f3cb",
    "?AddDropSourceProxy@cGZWinDragAndDropManager@@UAE_NIPAVcIGZWin@@_N@Z": "a096f509",
    "?CancelDrag@cGZWinDragAndDropManager@@UAE_NXZ": "a096f9f1",
    "?ClearDragData@cGZWinDragAndDropManager@@QAEXXZ": "a096f72b",
