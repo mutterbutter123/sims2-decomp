@@ -8842,6 +8842,7 @@
  "src/GZ/cRZWinProc4.cpp": {
   "category": "game",
   "functions": {
+   "??0cRZWinProc4@@QAE@XZ": "a0b6d920",
    "??_GcRZWinProc4@@UAEPAXI@Z": "a0b6d940",
    "?QueryInterface@cRZWinProc4@@UAE_NIPAPAX@Z": "a0b6e020",
    "?Release@cRZWinProc4@@UAEIXZ": "a0b6e050"
