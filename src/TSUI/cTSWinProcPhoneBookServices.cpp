@@ -72,7 +72,7 @@ public:
     virtual void Grid23();
     virtual void Grid24();
     virtual void Grid25();
-    virtual void Grid26();
+    virtual void Grid26(int value);  // guess
     virtual void Grid27();
     virtual void Grid28();
     virtual void Grid29();
@@ -723,6 +723,11 @@ void cTSWinProcPhoneBookServices::AddAvailableServices() {
             }
         }
     }
+}
+
+void cTSWinProcPhoneBookServices::ClearAvailableServices() {
+    if (mList)
+        mList->Grid26(1);
 }
 
 cITSWinProcPhoneBookDialog* cTSWinProcPhoneBookServices::AsITSWinProcPhoneBookDialog() {
