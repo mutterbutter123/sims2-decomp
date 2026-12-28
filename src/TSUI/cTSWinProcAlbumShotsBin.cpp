@@ -273,6 +273,7 @@ public:
 cIGZMessageSink* GetGZMessageSink();
 
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);
+void SetWindowVisible(cIGZWin* window, uint32 id, bool visible);
 
 typedef std::pair<cRZAutoRefCount<cIGZWin>, cWinPtr<cIGZUnknown> > cThumbnailItem;  // guess
 
@@ -379,15 +380,34 @@ public:
     virtual bool DoMessage(cIGZMessage2* message);
 };
 
+class cIAlbumEntry;
+
 namespace nTSUI {
 class cIAlbum : public cIGZUnknown {  // guess
 public:
     virtual void Album03();
     virtual uint32 GetID();  // guess
+    virtual uint32 GetEntryCount();  // guess
+    virtual cIAlbumEntry* GetEntry(uint32 index);  // guess
+    virtual void InsertEntry(cIAlbumEntry* entry, uint32 index);  // guess
+    virtual void Album20();  // guess
+    virtual void RemoveEntry(uint32 index);  // guess
 };
 }
 
-class cIAlbumEntry : public cIGZUnknown {};  // guess
+class cIAlbumEntry : public cIGZUnknown {  // guess
+public:
+    virtual void Entry03();
+    virtual void Entry04();
+    virtual void Entry05();
+    virtual void Entry06();
+    virtual void Entry07();
+    virtual void Entry08();
+    virtual void Entry09();
+    virtual void Entry10();
+    virtual void Entry11();
+    virtual cIGZString* GetName();  // guess
+};
 
 class cITSAlbumShotThumbnail : public cIGZUnknown {  // guess
 public:
@@ -400,6 +420,35 @@ public:
     virtual void SetIndex(uint32 index);      // guess
     virtual void Thumb10();
     virtual void SetEntry(cIAlbumEntry* entry);  // guess
+};
+
+class cITSObjectSelector : public cIGZUnknown {  // guess
+public:
+    virtual void ObjectSelector03();
+    virtual void ObjectSelector04();
+    virtual void Select(int value);              // guess
+    virtual nTSUI::cIAlbum* GetAlbum();          // guess
+};
+
+class cITSModeSource : public cIGZUnknown {  // guess
+public:
+    virtual void Mode03();
+    virtual void Mode04();
+    virtual void Mode05();
+    virtual void Mode06();
+    virtual cITSObjectSelector* GetSelector();   // guess
+};
+
+class cServiceRef {  // guess
+public:
+    void Release();
+};
+
+class cModeSourceRef : public cServiceRef {  // guess
+public:
+    cModeSourceRef();
+    ~cModeSourceRef();
+    cITSModeSource* mPtr;  // guess
 };
 
 class cTSAlbumShotThumbnailBase {  // guess
@@ -429,12 +478,13 @@ public:
     virtual void Bin10() = 0;
     virtual void Bin11() = 0;
     virtual void Bin12() = 0;
-    virtual void onCatalogThumbnailSelected(long id) = 0;  // guess
+    virtual void Select(int index) = 0;                    // guess
+    virtual void GetSelectedThumbnail(cIGZString& out) = 0;  // guess
 };
 
 class cTSWinProcAlbumShotsBin : public cTSWinProcGrid, public cITSWinProcAlbumShotsBin, public cIGZMessageTarget2 {
 public:
-    virtual ~cTSWinProcAlbumShotsBin();
+    virtual ~cTSWinProcAlbumShotsBin() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -450,6 +500,8 @@ public:
 
     virtual void SetAlbum(nTSUI::cIAlbum* album);
     virtual void UpdateAlbumShotsBin();
+    virtual void Select(int index);  // guess
+    virtual void GetSelectedThumbnail(cIGZString& out);  // guess
     virtual bool DoMessage(cIGZMessage2* message);
 
     void SetSelectedThumbnailIndex(uint32 index);  // guess
@@ -462,7 +514,7 @@ public:
     int mAlbumType;                       // guess
     cRZAutoRefCount<nTSUI::cIAlbum> mAlbum;  // guess
     std::vector<cWinPtr<cIAlbumEntry>, cRZAllocator<cWinPtr<cIAlbumEntry> > > mEntries;  // guess
-    char pad184[0x20];
+    cRZString pad184;  // guess
 };
 
 bool cTSWinProcAlbumShotsBin::QueryInterface(uint32 id, void** out) {
@@ -480,7 +532,7 @@ bool cTSWinProcAlbumShotsBin::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-cTSWinProcAlbumShotsBin::~cTSWinProcAlbumShotsBin() {}
+cTSWinProcAlbumShotsBin::~cTSWinProcAlbumShotsBin() throw() {}
 
 // Not matching yet
 bool cTSWinProcAlbumShotsBin::Init(void* a, void* b) {
@@ -602,6 +654,50 @@ bool cTSWinProcAlbumShotsBin::DoWinProcMessage(cIGZWin* window, cGZMessage& mess
     }
 }
 
+void cTSWinProcAlbumShotsBin::UpdateMoveRowButtons() {
+    int selected = mSelected;
+    if (mAlbumType == 0) {
+        SetWindowVisible(mOwner, 0x4c8006db, selected > 0);
+        SetWindowVisible(mOwner, 0x4c8006d8, selected < mEntries.size() - 1);
+    }
+}
+
+void cTSWinProcAlbumShotsBin::MoveEntryRow(long direction) {
+    if (mSelected == -1) return;
+    cModeSourceRef source;
+    if (source.mPtr) {
+        cITSObjectSelector* selector = source.mPtr->GetSelector();
+        if (selector) {
+            nTSUI::cIAlbum* album = selector->GetAlbum();
+            if (album) {
+                cIAlbumEntry* entry = album->GetEntry(mSelected);
+                long newIndex = mSelected + direction;
+                album->GetEntry(newIndex);
+                album->RemoveEntry(mSelected);
+                album->InsertEntry(entry, newIndex);
+                mSelected = newIndex;
+                uint32 page = newIndex / mItemsPerPage;
+                if (page != mPageNumber) mPageNumber = page;
+                LoadAlbumEntries();
+                SetSelectedThumbnailIndex(mSelected);
+                UpdateMoveRowButtons();
+                Refresh();
+            }
+        }
+    }
+}
+
+void cTSWinProcAlbumShotsBin::Select(int index) {
+    if (mItemsPerPage) mPageNumber = index / mItemsPerPage;
+    mSelected = index;
+    SetSelectedThumbnailIndex(index);
+}
+
+void cTSWinProcAlbumShotsBin::GetSelectedThumbnail(cIGZString& out) {
+    if (mSelected == -1) return;
+    out = *mEntries[mSelected]->GetName();
+}
+
 void cTSWinProcAlbumShotsBin::SetAlbum(nTSUI::cIAlbum* album) {
     mAlbum = album;
     SetAlbumId(mAlbum->GetID());
@@ -625,7 +721,7 @@ bool cTSWinProcAlbumShotsBin::DoMessage(cIGZMessage2* message) {
         message->QueryInterface(0x65297976, (void**)standard.AsPPObj());
         if (standard && standard->HasData()) {
             long data = standard->GetData();
-            onCatalogThumbnailSelected(data);
+            Select(data);
         }
         return true;
     }
