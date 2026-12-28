@@ -32,6 +32,11 @@ public:
     void** AsPPVoid() { return reinterpret_cast<void**>(&this->mPtr); }
 };
 
+struct cSimEditInfo {  // guess
+    unsigned char mUnknown00[0x30];  // guess
+    uint32 mUnknown30;               // guess
+};
+
 class cIGZWin : public cIGZUnknown {  // guess
 public:
     virtual void Win03();
@@ -76,7 +81,7 @@ public:
     virtual void Win42();
     virtual void Win43();
     virtual void Win44();
-    virtual void Win45();
+    virtual bool Win45(uint32 a, uint32 b, void** out);  // guess
     virtual void Win46();
     virtual void Win47();
     virtual void Win48();
@@ -230,11 +235,21 @@ public:
     virtual void Editor77();
     virtual void Editor78();
     virtual void Editor79();
-    virtual void Editor80();
+    virtual cSimEditInfo* Editor80();  // guess
     virtual void Editor81();
     virtual void Editor82();
     virtual void OnEditorAttach();  // guess
     virtual void OnEditorDetach();  // guess
+    virtual void Editor85();  // guess
+    virtual void Editor86();  // guess
+    virtual void Editor87();  // guess
+    virtual void Editor88();  // guess
+    virtual void Editor89();  // guess
+    virtual void Editor90();  // guess
+    virtual void Editor91();  // guess
+    virtual void Editor92();  // guess
+    virtual void Editor93();  // guess
+    virtual void Editor94(void* data, uint32 value);  // guess
 };
 
 class cRZUnknown : public cIGZUnknown {  // guess
@@ -249,6 +264,9 @@ public:
 class cTSUISimEditorBase : public cITSUISimEditor {  // guess
 public:
     bool HasSimView();  // guess
+    virtual void ApplyBodyToModel();  // guess
+    virtual void NotifyComponentChange(uint32 what);  // guess
+    virtual void SaveEditedSim();  // guess
 
     uint32 mUnknown04;     // guess
     cITSSimView* mSimView;  // guess
@@ -259,6 +277,8 @@ public:
     virtual ~cTSUISimEditorLite();
     virtual void Lite04();
     virtual void Lite05();
+    long CopySim(long neighborId);  // guess
+    long CreateSim(uint32 age, uint32 gender);  // guess
     uint32 mUnknown14[195];  // guess
 };
 
@@ -307,9 +327,40 @@ public:
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
 };
 
+class cITSBindTarget : public cIGZUnknown {  // guess
+public:
+    virtual void Target03();
+    virtual void Target04();
+    virtual void Target05();
+    virtual void Target06();
+    virtual void Target07();
+    virtual void Target08();
+    virtual void Target09();
+    virtual void Target10();
+    virtual void Target11();
+    virtual void Target12();
+    virtual void Target13();
+    virtual void Target14();
+    virtual void Target15();
+    virtual void Target16();
+    virtual void Target17();
+    virtual void Target18();
+    virtual short Target19(long a);  // guess
+};
+
 class cITSObjectDialog : public cIGZUnknown {  // guess
 public:
     virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void Dialog05();
+    virtual void Dialog06();
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Dialog09();
+    virtual void Dialog10();
+    virtual void Dialog11();
+    virtual cITSBindTarget* Dialog12();  // guess
+    virtual void Bind(void* object, void* parameters);  // guess
 };
 
 class cTSWinProcBaseObjectDialog : public cTSWinProcBaseDialog, public cITSObjectDialog {
@@ -318,6 +369,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual void Bind(void* object, void* parameters);  // guess
 
     uint32 mUnknown10[4];  // guess
 };
@@ -329,7 +381,7 @@ public:
     virtual void SetDirty(bool dirty);  // guess
     virtual void Page06();
     virtual void Page07();
-    virtual void Page08();
+    virtual void Page08(uint32 what);  // guess
     virtual bool IsSelected();  // guess
     virtual cIGZWin* GetComponent();  // guess
 };
@@ -342,6 +394,9 @@ public:
     uint32 GetButtonID(int index);  // guess
     void Clear();
     cTSCASPage* GetSelectedPage();  // guess
+    cTSCASPage* Find(uint32 id);  // guess
+    void SelectWindow(uint32 id);  // guess
+    int Add(cIGZUnknown* component);  // guess
 
     std::vector<cRZAutoRefCount<cIGZUnknown> > mPages;  // guess
 };
@@ -351,9 +406,55 @@ public:
     ~cCASComponents();
     void Update();
     void Clear();
+    bool Init(cIGZWin* window);  // guess
     void Activate(void* component);  // guess
+    void ApplySpeciesSettings();  // guess
 
     uint32 mUnknown00[3];  // guess
+};
+
+class cWaitCursor {  // guess
+public:
+    cWaitCursor();
+    ~cWaitCursor();
+};
+
+class cITSClientData : public cIGZUnknown {  // guess
+public:
+    virtual void Data03();
+    virtual void Data04();
+    virtual void Data05();
+    virtual void Data06();
+    virtual void Data07();
+    virtual void Data08();
+    virtual void Data09();
+    virtual void Data10();
+    virtual void Data11();
+    virtual void Data12(uint32 a, long b);  // guess
+    virtual void Data13();
+    virtual void Data14();
+    virtual void Data15();
+    virtual void Data16();
+    virtual void Data17();
+    virtual void Data18();
+    virtual void Data19();
+    virtual void Data20();
+    virtual void Data21();
+    virtual void Data22();
+    virtual void Data23();
+    virtual uint32 Data24();  // guess
+};
+
+class SimEditorData {  // guess
+public:
+    SimEditorData();
+    ~SimEditorData();
+    void SetNeighborById(long id);
+    void StoreOutfit(uint32 part, uint32 mode);
+
+    unsigned char mUnknown00[0x30];  // guess
+    cITSClientData* mData;           // guess
+    unsigned char mUnknown34[0x2a4]; // guess
 };
 
 class cTSWinProcSimEditorDialog : public cTSUISimEditorLite, public cTSWinProcBaseObjectDialog {
@@ -366,16 +467,24 @@ public:
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);  // guess
     virtual uint32 GetExitMessageID() = 0;            // guess
-    virtual bool Close() = 0;                         // guess
+    virtual uint32 Close() = 0;                       // guess
     virtual bool UpdatePreview();                     // guess
     virtual void SetNeighborID(long id, bool update);  // guess
     virtual long GetNeighborID();                     // guess
+    virtual void ApplyBodyToModel();                  // guess
+    virtual void NotifyComponentChange(uint32 what);  // guess
+    virtual void SaveEditedSim();                     // guess
+    virtual void Bind(void* object, void* parameters);  // guess
     uint32 GetOutfitPage();                           // guess
 
     bool AttachSimViewWin();                  // guess
     void AttachCASComponents();               // guess
     void ActivateCASComponent(long id);       // guess
     void* GetCASComponent(int a, int b, int c);  // guess
+    void SetOutfitPage(uint32 id);            // guess
+    long CopySim(long neighborId);            // guess
+    long CreateSim(uint32 age, uint32 gender);  // guess
+    cTSCASPage* GetPanel(uint32 id);          // guess
 
     cCASTabs mTabs;              // guess
     cCASComponents mComponents;  // guess
@@ -408,7 +517,10 @@ bool cTSWinProcSimEditorDialog::UpdatePreview() {
         cOutRef<cIGZUnknown> data;
         if (GetSimDescription(person, data.AsPPVoid())) {
             SetSimData(data);
-            if (HasSimView()) mSimView->SetSim(person->GetSimID());
+            if (HasSimView()) {
+                cITSSimView* view = mSimView;
+                view->SetSim(person->GetSimID());
+            }
             result = true;
         }
     }
@@ -484,4 +596,76 @@ uint32 cCASTabs::GetButtonID(int index) {
 void cCASTabs::Attach(cITSUISimEditor* editor) {
     for (int i = 0; i < GetCount(); i++)
         static_cast<cTSCASPage*>(mPages[i].mPtr)->Attach(editor);
+}
+
+bool cTSWinProcSimEditorDialog::AttachSimViewWin() {
+    if (!mComponents.Init(mDialog)) return false;
+    mComponents.Activate(GetCASComponent(0, 0, 0));
+    return true;
+}
+
+void cTSWinProcSimEditorDialog::SetOutfitPage(uint32 id) {
+    cWaitCursor wait;
+    mTabs.SelectWindow(id);
+}
+
+long cTSWinProcSimEditorDialog::CopySim(long neighborId) {
+    long result = cTSUISimEditorLite::CopySim(neighborId);
+    mComponents.mUnknown00[1] = result;
+    return result;
+}
+
+long cTSWinProcSimEditorDialog::CreateSim(uint32 age, uint32 gender) {
+    long result = cTSUISimEditorLite::CreateSim(age, gender);
+    mComponents.mUnknown00[1] = result;
+    return result;
+}
+
+cTSCASPage* cTSWinProcSimEditorDialog::GetPanel(uint32 id) {
+    return mTabs.Find(id);
+}
+
+void cTSWinProcSimEditorDialog::ApplyBodyToModel() {
+    cTSUISimEditorBase::ApplyBodyToModel();
+    mComponents.ApplySpeciesSettings();
+}
+
+void cTSWinProcSimEditorDialog::NotifyComponentChange(uint32 what) {
+    cTSCASPage* page = mTabs.GetSelectedPage();
+    if (page) page->Page08(what);
+}
+
+void cTSWinProcSimEditorDialog::AttachCASComponents() {
+    uint32 first = GetExitMessageID();
+    uint32 last = Close();
+    for (uint32 i = first; i <= last; i++) {
+        cOutRef<cIGZUnknown> component;
+        if (mDialog->Win45(i, 0x4bb92321, component.AsPPVoid())) {
+            mTabs.Add(component);
+        }
+    }
+}
+
+void cTSWinProcSimEditorDialog::SaveEditedSim() {
+    cSimEditInfo* info = Editor80();
+    long id = GetNeighborID();
+    if (!info || !id) return;
+    SimEditorData data;
+    data.SetNeighborById(id);
+    if (data.mData) {
+        data.mData->Data12(info->mUnknown30, -1);
+        uint32 mode = data.mData->Data24() == 1 ? 1 : 3;
+        if (HasSimView())
+            Editor94(&data, mode);
+        else
+            data.StoreOutfit(1, mode);
+    }
+}
+
+void cTSWinProcSimEditorDialog::Bind(void* object, void* parameters) {
+    cTSWinProcBaseObjectDialog::Bind(object, parameters);
+    cITSBindTarget* target = Dialog12();
+    if (target) {
+        SetNeighborID(target->Target19(0), false);
+    }
 }
