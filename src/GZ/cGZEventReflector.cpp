@@ -175,6 +175,21 @@ cGZReflectedEventIterator FindEvent(cGZReflectedEvent* first, cGZReflectedEvent*
     return first;
 }
 
+bool cAbstractBehaviorTypeBase::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id == 1 || id == 0x3b253dc7) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    // The game hands out the pointer for this id without an AddRef.
+    if (id == 0xfb859324) {
+        *out = this;
+        return true;
+    }
+    return false;
+}
+
 bool cGZEventReflector::QueryInterface(uint32 id, void** out) {
     if (id != 0xad6c43f1) return cAbstractBehaviorTypeBase::QueryInterface(id, out);
     *out = static_cast<cIGZEventReflector*>(this);
