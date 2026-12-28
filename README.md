@@ -7,9 +7,11 @@ A matching decompilation of The Sims 2 Legacy Collection for Windows. The goal i
 - **New to decompilation?** Follow [your first function](docs/first-match.md). You can rebuild and verify existing matches without the game.
 - **Have an AI coding agent?** Give it this prompt in a Windows workspace with GitHub CLI signed in and your own supported executable configured privately via `TS2_EXE` or `local.json`.
 
-> Contribute matched functions to https://github.com/mutterbutter123/sims2-decomp on your own, from claim to merge. Read AGENTS.md and CONTRIBUTING.md on upstream main first and follow them. You have my permission, for this whole session, to open and close public claim issues, push branches to my fork, open ready-for-review pull requests and update them until they merge, all without asking me again. I confirm that what you write for me is my own contribution, not copied from leaked source or another project, that I am allowed to contribute it, and that I dedicate it under CC0 1.0; tick those boxes for me as long as your work keeps to that. Start with one function, then continue with small batches. Never share game files, machine code or disassembly.
+> Contribute matched functions to https://github.com/mutterbutter123/sims2-decomp on your own, from claim to merge. Read AGENTS.md and CONTRIBUTING.md on upstream main first and follow them. You have my permission, for this whole session, to open and close public claim issues, push branches to my fork, open ready-for-review pull requests and update them until they merge, and to download the TS2Decomp lookup with `python tools/reference.py --setup`, all without asking me again. I confirm that what you write for me is my own contribution, not copied from leaked source or another project, that I am allowed to contribute it, and that I dedicate it under CC0 1.0; tick those boxes for me as long as your work keeps to that. Start with one function, then continue with small batches. Never share game files, machine code or disassembly.
 
 Remove any permission you don't want to give; the agent then stops and asks at that step.
+
+- **Want to match functions faster?** Set up the [TS2Decomp lookup](CONTRIBUTING.md#look-up-facts-in-ts2decomp) first. It shows layouts and arguments that you would otherwise have to work out yourself. Strongly recommended, for people and agents.
 
 [See current claims](https://github.com/mutterbutter123/sims2-decomp/issues?q=is%3Aissue+is%3Aopen+label%3Aclaim) or read [how reservations work](CONTRIBUTING.md#reservations).
 For documentation fixes, skip the claim and game setup.
@@ -19,10 +21,10 @@ For documentation fixes, skip the claim and game setup.
 <!-- progress -->
 | | Matched | Total | Progress |
 |---|---:|---:|---:|
-| Code (bytes) | 1,208,215 | 12,186,414 | **9.91%** |
-| Functions | 14,577 | 63,993 | 22.78% |
+| Code (bytes) | 1,211,180 | 12,186,414 | **9.94%** |
+| Functions | 14,635 | 63,993 | 22.87% |
 
-Functions matched from contributor source: 14,151. Public library source: 426 functions.
+Functions matched from contributor source: 14,209. Public library source: 426 functions.
 <!-- /progress -->
 
 The [progress page](https://mutterbutter123.github.io/sims2-decomp/) updates after a successful build on `main`. If these totals change, a checked pull request synchronizes the table and progress history. That update can take a few minutes or wait until the maintainer's reviewer is online.
@@ -100,6 +102,7 @@ This project was inspired by the [Fallout: New Vegas decompilation](https://gith
 - [sims2_mac_decomp](https://github.com/ChrisNonyminus/sims2_mac_decomp) publishes original names from the Mac version, useful for naming.
 - [gzcom-dll](https://github.com/nsgomez/gzcom-dll) (LGPL-2.1) documents SimCity 4's interfaces, which share an engine with this game. Many engine method names, parameter types and the order of methods come from it.
 - [Las Marionetas](https://github.com/OmniBlade/LasMarionetas) (GPL-2.0), a Sims 2 reimplementation, was used as a reference for names and types.
+- TS2Decomp by sbenson85 (MIT), a non-matching decompilation of the same game build, is a reference for class layouts, argument types and function boundaries.
 - Only facts such as names, types and method order were taken from the projects above, not their code or comments.
 - Lua 5.0 is copyright Tecgraf, PUC-Rio; see `third_party/lua-5.0/COPYRIGHT`.
 

@@ -36,6 +36,7 @@ This coordinates contributors who follow the workflow. It cannot lock files in p
 1. `python -m pip install -r requirements.txt`
 2. `python tools/get_compiler.py`
 3. Create `local.json` (ignored by git): `{"exe": "C:/path/to/your/plain/Sims2EP9.exe"}`
+4. Strongly recommended: `python tools/reference.py --setup`. The [TS2Decomp lookup](#look-up-facts-in-ts2decomp) can save most of the detective work.
 
 If the compiler reports that a path is too long, add `"toolchain": "C:/ts2-toolchain"` to `local.json` and fetch it again.
 
@@ -60,6 +61,42 @@ If the compiler reports that a path is too long, add `"toolchain": "C:/ts2-toolc
 
 Stuck on a few bytes? See the [matching notes](docs/matching-notes.md) and
 [shared knowledge base](docs/knowledge.md) for recorded examples and open questions.
+
+## Look up facts in TS2Decomp
+
+TS2Decomp by sbenson85 is a separate decompilation of the same game build. Its code behaves like the game's but doesn't
+compile to the same bytes.
+
+**Use it if you can: it's the quickest way to speed up matching.** Working out class layouts, arguments and what a
+function does takes much of the effort, and it has already done that for most of the game. In a first small trial, four
+related functions that nobody had matched became byte-identical within three rounds of corrections.
+
+Set it up once with this command. All your checkouts and agents then share the copy:
+
+```powershell
+python tools/reference.py --setup
+```
+
+It downloads only the parts a lookup needs (about 150 MB on disk) to `.ts2-reference` in your user folder, at a fixed
+version. You only read it, so there is nothing to build or run. Delete the folder to remove it.
+
+Look up each function before your first attempt, or a whole class before you plan a batch:
+
+```powershell
+python tools/reference.py a0a23e00
+python tools/reference.py --class cChoreoHandlerLoco
+```
+
+This shows both projects' sizes, the arguments, the class layout and where to read about the function.
+
+- **Take facts only:** layouts, argument types, constants, the order of steps and function boundaries. Then write the
+  function yourself. Its MIT licence requires a notice that this CC0 project doesn't carry, so never copy or paraphrase
+  its code or comments.
+- **Leave out its scaffolding:** adapters, hooks, linker pragmas, forced inlining and small helpers exist only for its own setup.
+- **Its names are often made up.** Mark them `// guess` unless a public source has the same name.
+- **The game decides.** Check every fact with `ts2.py show` and `try`. If its boundary is right and ours is wrong, open an issue.
+- **Say so in the pull request** under "Where names came from", for example "layout facts from TS2Decomp".
+- Don't bring its notes about the game's copy protection here.
 
 ## Plan and reserve a batch
 
@@ -199,8 +236,8 @@ Most held pull requests miss one of these points. Maintainer rounds follow them 
 5. **The game's code wins.** Keep its bugs and missing checks if the match depends on them. Add a one-line comment, for
    example `// The game doesn't check this either.`, so the reviewer knows it's deliberate.
 6. **Explain odd lines** (an unused call, a strange cast) briefly. Mark guessed names `// guess`.
-7. **No game data:** no disassembly or executable bytes. Leave `config/fingerprints.csv` alone and report wrong function
-   boundaries in an issue.
+7. **No game data:** no disassembly or executable bytes, also not in issues, comments or automatic notes.
+   Leave `config/fingerprints.csv` alone and report wrong function boundaries in an issue.
 8. **Reservations stay open** until the merge closes them. Give one up with `python tools/claim.py release NUMBER`.
 9. **Run the check** and fix what it reports: `python tools/preflight.py --submit NUMBER ...`. Read its warnings.
 10. **If your pull request is held,** fix the cause on the same branch before pushing again.
@@ -282,7 +319,7 @@ By opening a pull request you dedicate your own contribution to the public domai
 
 ## Rules
 
-- Never commit or post game files, machine code or disassembly.
+- Never commit or post game files, machine code or disassembly, not even one line of it in a comment. Describe it in words.
 - No leaked source or confidential material, and no code copied from projects whose licence doesn't allow it. Names, types and method order from public sources are fine; say where they came from.
 - No inline assembly, raw bytes or tricks to steer the compiler: no `volatile`, `noexcept`, `throw()`, `goto`, pragmas or `noinline`. The one exception is `throw()` on a destructor, when the game's destructor calls `__EH_prolog` and yours doesn't (see [matching notes](docs/matching-notes.md)). GitHub's check refuses the rest; test with `python tools/check_rules.py`.
 - No invented functions. If a function only matches when the file has a helper that the game doesn't, it isn't matched yet. An empty constructor marked `// guess` is fine when it only makes the compiler emit a class's tables.

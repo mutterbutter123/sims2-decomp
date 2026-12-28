@@ -257,6 +257,7 @@ public:
 
     bool OnCancel();                           // guess
     bool OnOk();                               // guess
+    bool CheckInput(int flags);                // guess
     bool AddStudentToInviteList(uint32 guid);    // guess
     bool AddStudentToEligibleList(uint32 guid);  // guess
     void ShowSelectedSim();                    // guess
@@ -412,6 +413,14 @@ bool cTSWinProcSendSimsToCollege::DoMessage(cGZMessage& message) {
 bool cTSWinProcSendSimsToCollege::OnCancel() {
     if (mWindow) {
         ReleaseManageExtra(mWindow, 0);
+        return true;
+    }
+    return false;
+}
+
+bool cTSWinProcSendSimsToCollege::OnOk() {
+    if (mWindow && CheckInput(1)) {
+        ReleaseManageExtra(mWindow, 1);
         return true;
     }
     return false;

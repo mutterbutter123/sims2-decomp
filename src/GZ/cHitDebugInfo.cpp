@@ -48,6 +48,19 @@ void cHitSourceFile::AddLine(long lineNumber, long offset) {
     mLines.push_back(line);
 }
 
+long cHitSourceFile::OffsetForLine(long lineNumber) {
+    long number = -1;
+    std::list<Line>::iterator it = mLines.begin();
+    for (; it != mLines.end(); ++it) {
+        number = it->number;
+        if (number == lineNumber)
+            break;
+    }
+    if (number == lineNumber)
+        return it->offset;
+    return 0;
+}
+
 long cHitSourceFile::GetLineNumber(uint8* address) {
     if (address >= mData && address < mData + mDataSize)
         return LineForOffset(address - mData);

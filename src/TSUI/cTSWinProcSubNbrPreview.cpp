@@ -250,7 +250,7 @@ public:
     virtual void Edit45();
     virtual void Edit46();
     virtual void Edit47();
-    virtual void Edit48();
+    virtual const char* GetText();  // guess
     virtual void Edit49();
     virtual void SetText(const cIGZString& text);  // guess
     virtual void Edit51();
@@ -290,7 +290,7 @@ class cITSNeighborhoodInfo : public cIGZUnknown {  // guess
 public:
     virtual void Info03();
     virtual void Info04();
-    virtual void Info05();
+    virtual void SetDescription(const char* description);  // guess
     virtual const cIGZString& GetDescription(int index);  // guess
 };
 
@@ -545,6 +545,12 @@ public:
 };
 
 cTSWinProcSubNeighborhoodPreview::cTSWinProcSubNeighborhoodPreview() {}  // guess
+
+void cTSWinProcSubNeighborhoodPreview::SaveDescription() {
+    if (mInfo && mDescription) {
+        mInfo->SetDescription(mDescription->GetText());
+    }
+}
 
 bool cTSWinProcSubNeighborhoodPreview::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     switch (message.mType) {

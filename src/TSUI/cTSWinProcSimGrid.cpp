@@ -311,6 +311,11 @@ uint32 cTSWinProcSimGrid::GetItemCount() {
     return GetNeighborIDs().size();
 }
 
+long cTSWinProcSimGrid::GetNeighborID(uint32 index) {
+    if (index >= GetItemCount()) return 0;
+    return GetNeighborIDs()[index];
+}
+
 bool cTSWinProcSimGrid::SetThumbnailItem(cThumbnailItem& item, uint32 index) {
     if (item.second && index < GetItemCount()) {
         cRefLocal<cTSWinProcSimThumbnail> thumbnail;

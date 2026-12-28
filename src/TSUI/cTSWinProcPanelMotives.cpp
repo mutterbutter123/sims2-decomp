@@ -1,4 +1,5 @@
 // cTSWinProcPanelMotives: the motives sub-panel of the control panel.
+#include <set>
 #include <vector>
 #include "cRZAutoRefCount.h"
 
@@ -112,7 +113,7 @@ class cUIDragHelper {  // guess
 public:
     virtual void Attach(int flags, cIGZWin* window);  // guess
     virtual void Detach(int flags, cIGZWin* window);  // guess
-    uint32 mData[2];                                  // guess
+    std::set<cIGZWin*> mWindows;                      // guess
 };
 
 class cITSWinProcPanelMotives : public cIGZUnknown {};
