@@ -24,4 +24,5 @@ public:
     uint32 mRefCount;  // guess
 };
 
+// Not matching yet
 cRZWinProc4::~cRZWinProc4() {}
