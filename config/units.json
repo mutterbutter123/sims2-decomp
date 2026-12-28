@@ -78,6 +78,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/GZ/GraphicServices.cpp": {
+  "category": "game",
+  "functions": {
+   "?GraphicsDevice@@YAPAVcGraphicsDevice@@XZ": "a018b470"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/ParseSndDataSourceDef.cpp": {
   "category": "game",
   "functions": {
@@ -7181,6 +7189,16 @@
   },
   "locals": {
    "__ehhandler$?Open@cHitMp3DecoderDataSource@@UAE_NXZ": "a0d79ba7"
+  },
+  "profile": "cpp_size"
+ },
+ "src/GZ/cHitRegisterID.cpp": {
+  "category": "game",
+  "functions": {
+   "?LookupRegisterID@@YAII@Z": "a0b2d9a8"
+  },
+  "locals": {
+   "?kRegisterIDs@@3QBIB": "a1078628"
   },
   "profile": "cpp_size"
  },
