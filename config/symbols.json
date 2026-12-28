@@ -10497,6 +10497,8 @@
  "?sDefWidthText@cGZWinRTDEntry@@2IA": "a10621fc",
  "?sEmptyString@@3VcRZString@@A": "a10cb728",
  "?sFGColor@cGZWinRTDEntry@@2IA": "a10621f0",
+ "?sGimexCodecs@@3PAUGimexCodec@@A": "a105b9a0",
+ "?sGimexCurrentCodec@@3HA": "a10e693c",
  "?sHappyCurvesInitialized@@3_NA": "a10da800",
  "?sLayoutFillValue@cTSNeighborhood@@2HA": "a10daa3c",
  "?sLotSizeWeight@cTSNeighborhood@@2MA": "a10daa40",

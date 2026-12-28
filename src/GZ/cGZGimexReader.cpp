@@ -32,8 +32,20 @@ int __stdcall GimexGetType();                                       // guess
 void __stdcall GimexSetType(int type);                              // guess
 int __stdcall GimexIdentify(cIGZFile* file);                        // guess
 cGZGimexInfo* __stdcall GimexGetInfo(GimexStream* stream, uint32 index);  // guess
-bool __stdcall GimexReadFrame(GimexStream* stream, cGZGimexInfo* info, void* pixels, uint32 pitch);  // guess
 bool __stdcall GimexCloseRead(GimexStream* stream);                 // guess
+
+// guess: one entry of the Gimex codec dispatch table.
+struct GimexCodec {
+    int (__stdcall *ReadFrame)(GimexStream* stream, cGZGimexInfo* info, void* pixels, uint32 pitch);  // guess
+    char mUnknown04[0x20];  // guess
+};
+
+extern GimexCodec sGimexCodecs[0x32];  // guess
+extern int sGimexCurrentCodec;         // guess
+
+bool __stdcall GimexReadFrame(GimexStream* stream, cGZGimexInfo* info, void* pixels, uint32 pitch) {
+    return sGimexCodecs[sGimexCurrentCodec].ReadFrame(stream, info, pixels, pitch) != 0;
+}
 
 class cIGZFile : public cIGZUnknown {
 public:
