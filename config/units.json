@@ -3,7 +3,8 @@
   "category": "game",
   "functions": {
    "?Allocate@cRZFastAllocator@@QAEPAXII@Z": "a01c70cc",
-   "?FastAllocate@@YAPAXI@Z": "a01be3b0"
+   "?FastAllocate@@YAPAXI@Z": "a01be3b0",
+   "?Free@cRZFastAllocator@@QAEXPAX@Z": "a01c6c5a"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -4756,7 +4757,8 @@
  "src/GZ/cGZWinGrid_CellData.cpp": {
   "category": "game",
   "functions": {
-   "??0CellData@cIGZWinGrid@@QAE@JJJJJJ@Z": "a0940a3e"
+   "??0CellData@cIGZWinGrid@@QAE@JJJJJJ@Z": "a0940a3e",
+   "??2CellData@cIGZWinGrid@@SAPAXI@Z": "a0940e68"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -20956,6 +20958,14 @@
   },
   "locals": {},
   "profile": "cpp"
+ },
+ "src/TSUI/cSkillBars.cpp": {
+  "category": "game",
+  "functions": {
+   "?Reset@cSkillBars@@QAEXXZ": "a07c36e5"
+  },
+  "locals": {},
+  "profile": "cpp_size"
  },
  "src/TSUI/cTSCatalogThumbnail.cpp": {
   "category": "game",
