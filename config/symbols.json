@@ -7619,6 +7619,7 @@
  "?SetFlags@cTSModelMaterialEntryBase@@QAEXI@Z": "a03bdc80",
  "?SetFloatParams@cTSVisualEffect@@UAE_NHPBMH@Z": "a0be9700",
  "?SetFocus@cTSCameraGenericController@@UAEX_N@Z": "a00300a0",
+ "?SetFocusChild@cGZWin@@QAE_NPAVcIGZWin@@@Z": "a0932ef2",
  "?SetFont@cGZWinTextEdit@@UAEXPAVcIGZFont@@@Z": "a095160c",
  "?SetFontColorEntry@cGZWinTextEdit@@UAEXJI@Z": "a095166a",
  "?SetFractionalCost@cTSUserToolUndoable@@QAEXM@Z": "a04dc9a0",
