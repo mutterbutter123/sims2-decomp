@@ -4,6 +4,15 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
+// The engine's allocator for standard containers.
+template <class T>
+class cRZAllocator {
+public:
+    typedef T value_type;
+    T* allocate(size_t count);
+    void deallocate(T* ptr, size_t);
+};
+
 struct cGZMessage {  // guess
     uint32 mType;   // guess
     uint32 mData1;  // guess
@@ -336,14 +345,75 @@ bool GetJobTitle(void* neighbor, void* title);  // guess
 
 class cSkillBars {  // guess
 public:
+    virtual ~cSkillBars();  // guess
     void Init(cIGZWin* dialog, uint32 id, int count);  // guess
     void SetDescription(cITSSimDescription* description);  // guess
     void Reset();  // guess
     void Clear();          // guess
-    uint32 mUnknown00[11];  // guess
+    uint32 mUnknown00[10];  // guess
 };
 
-class cTSBadgeArray;  // guess
+class cITSBadge : public cIGZUnknown {};  // guess
+
+class cTSBadgeArray : public std::vector<cRZAutoRefCount<cITSBadge>, cRZAllocator<cRZAutoRefCount<cITSBadge> > > {  // guess
+public:
+    bool operator==(const cTSBadgeArray& other) const;  // guess
+};
+
+class cIGZBuffer : public cIGZUnknown {};  // guess
+
+class cIImageSource : public cIGZUnknown {  // guess
+public:
+    virtual void Source03();
+    virtual void SetImage(cIGZBuffer* image);  // guess
+    virtual bool GetImage(uint32 iid, void** out);  // guess
+};
+
+class cIThumbnailMask : public cIGZUnknown {  // guess
+public:
+    virtual void Mask03();
+    virtual void Mask04();
+    virtual void Mask05();
+    virtual void Mask06();
+    virtual void Mask07();
+    virtual void Mask08();
+    virtual int GetImageWidth();  // guess
+    virtual int GetImageFormat(uint32 iid);  // guess
+};
+
+class cITSThumbnailMaker : public cIGZUnknown {  // guess
+public:
+    virtual void Maker03();
+    virtual void Maker04();
+    virtual void Maker05();
+    virtual void Maker06();
+    virtual void Maker07();
+    virtual void Maker08();
+    virtual void Maker09();
+    virtual void Maker10();
+    virtual bool GetThumbnail(uint32 simID, int width, int format, void** out, int a, int b);  // guess
+};
+
+class cITSModeSource : public cIGZUnknown {  // guess
+public:
+    virtual void Mode03();  // guess
+    virtual cITSThumbnailMaker* GetMaker();  // guess
+};
+
+class cServiceRef {  // guess
+public:
+    void Release();
+};
+
+class cModeSourceRef : public cServiceRef {  // guess
+public:
+    cModeSourceRef();
+    ~cModeSourceRef();
+    cITSModeSource* mPtr;
+};
+
+void ApplyThumbnailMask(cIGZUnknown* mask, cIGZBuffer* buffer);
+void CollectBadgesOf(cITSSimDescription* description, cTSBadgeArray* badges, bool earnedOnly);  // guess
 
 class cITSWinProcBadgeGrid : public cIGZUnknown {  // guess
 public:
@@ -377,7 +447,7 @@ class cTSWinProcHireEmployeesDialog : public cRZWinProc4,
                                       public cITSWinProcHireEmployeesDialog {
 public:
     cTSWinProcHireEmployeesDialog();
-    virtual ~cTSWinProcHireEmployeesDialog();
+    virtual ~cTSWinProcHireEmployeesDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -435,6 +505,8 @@ public:
 };
 
 cTSWinProcHireEmployeesDialog::cTSWinProcHireEmployeesDialog() {}  // guess
+
+cTSWinProcHireEmployeesDialog::~cTSWinProcHireEmployeesDialog() throw() {}
 
 bool cTSWinProcHireEmployeesDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -526,6 +598,24 @@ bool cTSWinProcHireEmployeesDialog::OnOk() {
     return true;
 }
 
+bool cTSWinProcHireEmployeesDialog::OnHire() {
+    if (mDescription) mWages.try_emplace(*(long*)&mDescription);
+    UpdateHireButtons();
+    UpdateCandidates();
+    UpdateSelCandidateName();
+    MarkSelectedRow();
+    return true;
+}
+
+bool cTSWinProcHireEmployeesDialog::OnUnhire() {
+    if (mDescription) mWages.erase(*(long*)&mDescription);
+    UpdateHireButtons();
+    UpdateCandidates();
+    UpdateSelCandidateName();
+    MarkSelectedRow();
+    return true;
+}
+
 void cTSWinProcHireEmployeesDialog::SelectCandidate(long id) {
     if (mDescription && mDescription->GetID() == id) return;
     cITSNeighborhood* neighborhood = GetNeighborhoodSystem()->GetNeighborhood();
@@ -552,6 +642,46 @@ void cTSWinProcHireEmployeesDialog::UpdateSkills() {
     cRZString text;
     text.Sprintf(mHireText.ToChar(), GetSpeciesName(GetSpecies())->ToChar());
     SetWindowCaption(mDialog, 0x1001, text);
+}
+
+void cTSWinProcHireEmployeesDialog::UpdateWage() {
+    if (!mDescription) return;
+    cWinPtr<cIGZWin> panel;
+    if (!mDialog->GetChildAs(0x9000, 0x22ba0121, panel.AsPPVoid())) return;
+    panel->HideWindow();
+    cWinPtr<cIImageSource> image;
+    if (!panel->GetChildAs(0x9001, 0xc12cea13, image.AsPPVoid())) return;
+    cWinPtr<cIThumbnailMask> mask;
+    if (!image->GetImage(0x20732180, mask.AsPPVoid())) return;
+    if (!panel->GetChildAs(0x9002, 0xc12cea13, image.AsPPVoid())) return;
+    cModeSourceRef source;
+    if (!source.mPtr) return;
+    cITSThumbnailMaker* maker = source.mPtr->GetMaker();
+    if (!maker) return;
+    cWinPtr<cIGZBuffer> thumbnail;
+    if (!maker->GetThumbnail(mDescription->GetSimID(), mask->GetImageWidth(),
+            mask->GetImageFormat(0x20732180), thumbnail.AsPPVoid(), 1, 1)) return;
+    ApplyThumbnailMask(mask, thumbnail);
+    image->SetImage(thumbnail);
+    panel->SetVisible(true);
+}
+
+void cTSWinProcHireEmployeesDialog::UpdateBadges() {
+    bool empty = true;
+    if (mBadges && mDescription) {
+        cTSBadgeArray badges;
+        CollectBadgesOf(mDescription, &badges, true);
+        mBadges->Update(badges);
+        empty = badges.empty();
+    }
+    if (empty) {
+        cRZString name;
+        GetCandidateName(name);
+        cRZString text;
+        text.Sprintf(mHiredText.ToChar(), name.ToChar());
+        SetWindowCaption(mDialog, 0xb0a441da, text);
+    }
+    UpdateThumbnailButton(mDialog, 0xb0a441da, empty, 0);
 }
 
 bool cTSWinProcHireEmployeesDialog::InitStrings() {
@@ -635,3 +765,5 @@ void cTSWinProcHireEmployeesDialog::UpdateSelCandidateName() {
     text.Sprintf(mCountText.ToChar(), FormatIntegerLocalized(jobsLeft)->ToChar());
     SetWindowCaption(mDialog, 0x30c646ee, text);
 }
+
+
