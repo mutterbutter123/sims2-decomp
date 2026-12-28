@@ -185,8 +185,6 @@ public:
 
     cCustomerData* FindRecord(short id);  // guess
     cEmployeeData* FindPair(short id);  // guess
-    void GetOrAddRecord(short id);  // guess
-    void GetOrAddPair(short id);  // guess
 
     cGZPersistResourceKey mKey;  // guess
     cRZString mName;  // guess
@@ -286,16 +284,6 @@ cCustomerData* cTSBusinessInfo::FindRecord(short id) {
     tCustomerMap::iterator it = mCustomers.find(id);
     if (it != mCustomers.end()) return &it->second;
     return 0;
-}
-
-void cTSBusinessInfo::GetOrAddRecord(short id) {
-    mCustomers[id];
-    mbDirty = true;
-}
-
-void cTSBusinessInfo::GetOrAddPair(short id) {
-    mEmployees[id];
-    mbDirty = true;
 }
 
 void cTSBusinessInfo::AddCustomerData(short id) {

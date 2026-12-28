@@ -12203,8 +12203,6 @@
    "?GetMaxValue@cTSBusinessInfo@@UAEJJI@Z": "a047c5b0",
    "?GetMinValue@cTSBusinessInfo@@UAEJJI@Z": "a047c610",
    "?GetName@cTSBusinessInfo@@UAE_NAAVcIGZString@@@Z": "a047c680",
-   "?GetOrAddPair@cTSBusinessInfo@@QAEXF@Z": "a047be90",
-   "?GetOrAddRecord@cTSBusinessInfo@@QAEXF@Z": "a047be70",
    "?GetProfitAndLossData@cTSBusinessInfo@@UAEPAUcProfitAndLossEntry@@J@Z": "a047c6a0",
    "?GetRefCount@cTSBusinessInfo@@UAEIXZ": "a047c6e0",
    "?GetTotal@cTSBusinessInfo@@UAEJJI@Z": "a047c6f0",
