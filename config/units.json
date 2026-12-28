@@ -9298,9 +9298,7 @@
  "src/TS/IsNormalPositiveX.cpp": {
   "category": "game",
   "functions": {
-   "?IsNormalNegativeY@@YA_NABUcVector3@@@Z": "a07a7bf0",
-   "?IsNormalPositiveX@@YA_NABUcVector3@@@Z": "a07a7c10",
-   "?IsNormalPositiveY@@YA_NABUcVector3@@@Z": "a07a7c30"
+   "?IsNormalPositiveX@@YA_NABUcVector3@@@Z": "a07a7c10"
   },
   "locals": {},
   "profile": "cpp"

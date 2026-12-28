@@ -1,4 +1,4 @@
-// Roof face normal direction helpers.
+// Roof face normal direction helper.
 // guess: the names and the cVector3 layout are inferred from behaviour.
 
 struct cVector3 {  // guess
@@ -7,12 +7,4 @@ struct cVector3 {  // guess
 
 bool IsNormalPositiveX(const cVector3& normal) {
     return normal.x > 0.1f;
-}
-
-bool IsNormalNegativeY(const cVector3& normal) {
-    return -0.1f > normal.y;
-}
-
-bool IsNormalPositiveY(const cVector3& normal) {
-    return normal.y > 0.1f;
 }
