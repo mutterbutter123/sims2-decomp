@@ -1,12 +1,16 @@
 // cGZSndSegmentDataSourceCreator: keeps the ids of the data source definitions that were added.
 #include <list>
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
 
 // guess: class layout and member names are inferred from behaviour.
 
 class cIGZVariant;
 
 uint32 ParseSndDataSourceDef(const char* text);  // guess: name
+
+class cIGZResourceManager : public cIGZUnknown {  // guess
+};
 
 class cIGZSndDataSourceCreator : public cIGZUnknown {
 public:
@@ -28,13 +32,15 @@ public:
     virtual void RemoveSndDataSourceDef(uint32 id);
     virtual ~cGZSndSegmentDataSourceCreator();
 
-    uint32 mRefCount;          // guess
-    uint32 mUnknown08;         // guess
-    std::list<uint32> mDefs;   // 0x0c  guess
+    uint32 mRefCount;                                          // 0x04  guess
+    cRZAutoRefCount<cIGZResourceManager> mResourceManager;     // 0x08  guess
+    std::list<uint32> mDefs;                                   // 0x0c  guess
 };
 
 // guess: stands in for the constructor, so the vtable is emitted here
 cGZSndSegmentDataSourceCreator::cGZSndSegmentDataSourceCreator() : mRefCount(0) {}
+
+cGZSndSegmentDataSourceCreator::~cGZSndSegmentDataSourceCreator() {}
 
 bool cGZSndSegmentDataSourceCreator::QueryInterface(uint32 id, void** out) {
     switch (id) {
