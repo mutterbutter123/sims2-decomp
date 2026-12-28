@@ -192,7 +192,7 @@ public:
     virtual cITSObjectSource* GetSource();  // guess
     virtual void Object02();  // guess
     virtual void Object03();  // guess
-    virtual void Object04();  // guess
+    virtual int GetRoofType();  // guess
     virtual void Object05();  // guess
     virtual void Object06();  // guess
     virtual uint32 Object07();  // guess
@@ -267,8 +267,8 @@ public:
     virtual cITSProductObject* World59(int index);  // guess
     virtual void World60();  // guess
     virtual void World61();  // guess
-    virtual void World62();  // guess
-    virtual void World63();  // guess
+    virtual int GetRoofCount();  // guess
+    virtual cITSProductObject* GetRoof(int index);  // guess
     virtual void World64();  // guess
     virtual int GetRoofPatternCount();  // guess
     virtual cITSProductObject* GetRoofPattern(int index);  // guess
@@ -611,6 +611,9 @@ bool IsProductAvailable(cITSProduct* product);   // guess
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);
 void PlayCatalogSound(int a, int b, uint32 id, int c, int d);  // guess
 bool IsBuildAllowed();                                         // guess
+bool IsMansardToDiagonalRoofType(int roofType);                // guess
+bool IsApartmentRoofType(uint32 roofType);                     // guess
+bool IsBasicRoofType(uint32 roofType);                         // guess
 
 // Owning pointer constructed from a new object.
 template <class T>
@@ -994,6 +997,8 @@ public:
     void RefreshGridItems();            // guess
     void LoadAllObjects();              // guess
     void LoadPatternProducts();         // guess
+    void ShowDecksAndFoundations();     // guess
+    void ShowFloorPatterns(char* subsort);  // guess
     void ShowFences();                  // guess
     void ShowFireplaces();              // guess
     void ShowHalfWalls();               // guess
@@ -1001,8 +1006,11 @@ public:
     void ShowNeighborhoodObjects(uint32 kind);  // guess
     void ShowFenceArches();             // guess
     void ShowRoofPatterns();            // guess
+    void ShowMansardToDiagonalRoofs();  // guess
+    void ShowBasicRoofs();              // guess
     void ShowTerrainPaints();           // guess
     void ShowTerrainBrushes();          // guess
+    void ShowWallPatterns(char* subsort);  // guess
     void SelectProduct(long index, bool a, bool b);
     void HideAll();              // guess
     bool OnHover();              // guess
@@ -1503,6 +1511,36 @@ void cTSWinProcCatalog::LoadPatternProducts() {  // guess
     PostLoadProducts();
 }
 
+void cTSWinProcCatalog::ShowDecksAndFoundations() {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->World36();
+            for (int i = 0; i < count; i++) {
+                cAutoRef<cITSProductObject> product(world->World37(i));
+                if (product->Object12() != 3) AddProduct(product);
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+void cTSWinProcCatalog::ShowFloorPatterns(char* subsort) {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->GetPatternCount(1);
+            for (int i = 0; i < count; i++) {
+                if (!strcmp(subsort, world->GetPattern(1, i)->GetCategory()) || !strcmp(subsort, "all"))
+                    AddProduct(world->GetPattern(1, i));
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
 void cTSWinProcCatalog::ShowFences() {
     cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
     if (system) {
@@ -1606,6 +1644,37 @@ void cTSWinProcCatalog::ShowRoofPatterns() {
     PostLoadProducts();
 }
 
+void cTSWinProcCatalog::ShowMansardToDiagonalRoofs() {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->GetRoofCount();
+            for (int i = 0; i < count; i++) {
+                if (IsMansardToDiagonalRoofType(world->GetRoof(i)->GetRoofType()))
+                    AddProduct(world->GetRoof(i));
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+void cTSWinProcCatalog::ShowBasicRoofs() {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->GetRoofCount();
+            for (int i = 0; i < count; i++) {
+                cITSProductObject* product = world->GetRoof(i);
+                if (IsBasicRoofType(product->GetRoofType()) && !IsApartmentRoofType(product->GetRoofType()))
+                    AddProduct(product);
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
 void cTSWinProcCatalog::ShowTerrainPaints() {
     cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
     if (system) {
@@ -1628,6 +1697,21 @@ void cTSWinProcCatalog::ShowTerrainBrushes() {
             int count = world->GetTerrainBrushCount();
             for (int i = 0; i < count; i++) {
                 AddProduct(world->GetTerrainBrush(i));
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+void cTSWinProcCatalog::ShowWallPatterns(char* subsort) {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->GetPatternCount(0);
+            for (int i = 0; i < count; i++) {
+                if (!strcmp(subsort, world->GetPattern(0, i)->GetCategory()) || !strcmp(subsort, "all"))
+                    AddProduct(world->GetPattern(0, i));
             }
         }
     }
