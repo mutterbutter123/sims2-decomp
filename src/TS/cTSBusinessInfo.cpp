@@ -96,7 +96,14 @@ struct cProfitAndLossEntry {  // guess
     long mHours;  // guess
 };
 
+void GZFillDwords(void* dst, uint32 value, uint32 count);
+
 struct cCustomerData {  // guess
+    // Not matching yet
+    cCustomerData() : mValue(0), mUnknown54(0), mUnknown58(0), mUnknown5C(0) {
+        GZFillDwords(mRatings, 0, 10);
+        GZFillDwords(mHistory, 0, 10);
+    }
     long mValue;  // guess
     long mRatings[10];  // guess
     long mHistory[10];  // guess
@@ -106,6 +113,8 @@ struct cCustomerData {  // guess
 };
 
 struct cEmployeeData {  // guess
+    // Not matching yet
+    cEmployeeData() : mValue(0), mUnknown04(0) {}
     long mValue;  // guess
     long mUnknown04;  // guess
 };
@@ -118,7 +127,7 @@ public:
     virtual void BusinessUnknown16();  // guess
     virtual void BusinessUnknown17();  // guess
     virtual cProfitAndLossEntry& GetCurrentProfitAndLossData();  // guess
-    virtual cProfitAndLossEntry& GetProfitAndLossData(long index);  // guess
+    virtual cProfitAndLossEntry* GetProfitAndLossData(long index);  // guess
     virtual void BusinessUnknown20();  // guess
     virtual void BusinessUnknown21();  // guess
     virtual void AddNewPnLData();  // guess
@@ -145,8 +154,13 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual bool SetGroup(uint32 group);
+    virtual bool SetInstance(uint32 instance);
+    virtual void SetName(const cIGZString& name);
+    virtual void SetDirty(bool dirty);
     virtual bool GetName(cIGZString& name);
     virtual cProfitAndLossEntry& GetCurrentProfitAndLossData();
+    virtual cProfitAndLossEntry* GetProfitAndLossData(long index);  // guess
     virtual void GetCustomerIds(std::vector<short>& ids);
     virtual bool HasCustomerData(short id);
     virtual void AddCustomerData(short id);
@@ -162,6 +176,9 @@ public:
 
     virtual bool Write(cIGZOStream& stream);
     virtual uint32 GetGZCLSID();
+
+    cCustomerData* FindRecord(short id);  // guess
+    cEmployeeData* FindPair(short id);  // guess
 
     cGZPersistResourceKey mKey;  // guess
     cRZString mName;  // guess
@@ -202,6 +219,24 @@ uint32 cTSBusinessInfo::Release() {
     return cRZUnknown::Release();
 }
 
+bool cTSBusinessInfo::SetGroup(uint32 group) {
+    mKey.mGroup = group;
+    return true;
+}
+
+bool cTSBusinessInfo::SetInstance(uint32 instance) {
+    mKey.mInstance = instance;
+    return true;
+}
+
+void cTSBusinessInfo::SetName(const cIGZString& name) {
+    mName = name;
+}
+
+void cTSBusinessInfo::SetDirty(bool dirty) {
+    mbDirty = dirty;
+}
+
 bool cTSBusinessInfo::GetName(cIGZString& name) {
     name = mName;
     return true;
@@ -209,6 +244,11 @@ bool cTSBusinessInfo::GetName(cIGZString& name) {
 
 cProfitAndLossEntry& cTSBusinessInfo::GetCurrentProfitAndLossData() {
     return mProfitAndLoss.back();
+}
+
+cProfitAndLossEntry* cTSBusinessInfo::GetProfitAndLossData(long index) {
+    if (index < 0 || (uint32)index >= mProfitAndLoss.size()) return 0;
+    return &mProfitAndLoss[mProfitAndLoss.size() - 1 - index];
 }
 
 void cTSBusinessInfo::GetCustomerIds(std::vector<short>& ids) {
@@ -221,6 +261,12 @@ void cTSBusinessInfo::GetCustomerIds(std::vector<short>& ids) {
 
 bool cTSBusinessInfo::HasCustomerData(short id) {
     return mCustomers.find(id) != mCustomers.end();
+}
+
+cCustomerData* cTSBusinessInfo::FindRecord(short id) {
+    tCustomerMap::iterator it = mCustomers.find(id);
+    if (it != mCustomers.end()) return &it->second;
+    return 0;
 }
 
 // Not matching yet
@@ -251,6 +297,12 @@ bool cTSBusinessInfo::HasEmployeeData(short id) {
     return mEmployees.find(id) != mEmployees.end();
 }
 
+cEmployeeData* cTSBusinessInfo::FindPair(short id) {
+    tEmployeeMap::iterator it = mEmployees.find(id);
+    if (it != mEmployees.end()) return &it->second;
+    return 0;
+}
+
 // Not matching yet
 void cTSBusinessInfo::AddEmployeeData(short id) {
     mEmployees[id];
@@ -276,7 +328,7 @@ long cTSBusinessInfo::GetMinValue(long type, uint32 count) {
         periods = std::min(periods, count);
     }
     for (uint32 i = 0; i < periods; i++) {
-        long value = GetProfitAndLossData(i).mData->GetMinValue(type);
+        long value = GetProfitAndLossData(i)->mData->GetMinValue(type);
         result = std::min(result, value);
     }
     return result;
@@ -291,7 +343,7 @@ long cTSBusinessInfo::GetMaxValue(long type, uint32 count) {
         periods = std::min(periods, count);
     }
     for (uint32 i = 0; i < periods; i++) {
-        long value = GetProfitAndLossData(i).mData->GetMaxValue(type);
+        long value = GetProfitAndLossData(i)->mData->GetMaxValue(type);
         result = std::max(result, value);
     }
     return result;
@@ -305,7 +357,7 @@ long cTSBusinessInfo::GetTotal(long type, uint32 count) {
         periods = std::min(periods, count);
     }
     for (uint32 i = 0; i < periods; i++) {
-        result += GetProfitAndLossData(i).mData->GetTotal(type);
+        result += GetProfitAndLossData(i)->mData->GetTotal(type);
     }
     return result;
 }
@@ -319,7 +371,7 @@ long cTSBusinessInfo::GetTotalHours(uint32 count) {
         periods = std::min(periods, count);
     }
     for (uint32 i = 0; i < periods; i++) {
-        result += GetProfitAndLossData(i).mHours;
+        result += GetProfitAndLossData(i)->mHours;
     }
     return result;
 }
