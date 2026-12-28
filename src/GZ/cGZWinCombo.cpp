@@ -36,6 +36,49 @@ public:
     virtual long GetHeight();  // guess
 };
 
+class cIGZDrawContext : public cIGZUnknown {  // guess
+public:
+    virtual void Dc3();
+    virtual void Dc4();
+    virtual void Dc5();
+    virtual void Dc6();
+    virtual void Dc7();
+    virtual void Dc8();
+    virtual void Dc9();
+    virtual void Dc10();
+    virtual void Dc11();
+    virtual void Dc12();
+    virtual void Dc13();
+    virtual void Dc14();
+    virtual void Dc15();
+    virtual void Dc16();
+    virtual void Dc17();
+    virtual void Dc18();
+    virtual void Dc19();
+    virtual void Dc20();
+    virtual void Dc21();
+    virtual void Dc22();
+    virtual void Dc23();
+    virtual void Dc24();
+    virtual void Dc25();
+    virtual void Dc26();
+    virtual void Dc27();
+    virtual void Dc28();
+    virtual void Dc29();
+    virtual void Dc30();
+    virtual void Dc31();
+    virtual void Dc32();
+    virtual void Dc33();
+    virtual void Dc34();
+    virtual void Dc35();
+    virtual void Dc36();
+    virtual void Dc37();
+    virtual void Dc38();
+    virtual void DrawTextureStretched(cIGZBuffer* image, const cRZRect* src, const cRZRect* dst);  // guess
+};
+
+void GZWinDrawBevel(cIGZDrawContext* context, const cRZRect* rect, uint32 argb, bool raised, long fill);  // guess
+
 class cIGZFont : public cIGZUnknown {};
 
 class cIGZFontSys : public cIGZUnknown {  // guess
@@ -74,6 +117,13 @@ public:
 
 cIGZFontSys* GZFontSys();  // guess
 
+class cIGZCOM : public cIGZUnknown {  // guess
+public:
+    virtual bool GetClassObject(uint32 clsid, uint32 iid, void** out);  // guess
+};
+
+cIGZCOM* GZCOM();  // guess
+
 class cIGZString;
 class cIGZWin;
 
@@ -88,7 +138,7 @@ public:
     virtual void SetFont(cIGZFont* font);  // guess
     virtual void Edit10();
     virtual void Edit11();
-    virtual void Edit12();
+    virtual bool SetTextColor(uint32 index, uint32 color);  // guess
     virtual void Edit13();
     virtual void Edit14();
     virtual bool SetColor(uint32 index, cRZColor color);  // guess
@@ -181,7 +231,7 @@ public:
     virtual void Win16();
     virtual void Win17();
     virtual void Win18();
-    virtual void Win19();
+    virtual bool InsertChild(cIGZWin* child);  // guess
     virtual void Win20();
     virtual void Win21();
     virtual void Win22();
@@ -228,7 +278,7 @@ public:
     virtual void Win63();
     virtual void Win64(long left, long top, long right, long bottom);  // guess
     virtual void Win65();
-    virtual void Win66();
+    virtual void MoveTo(long x, long y);  // guess
     virtual void Win67();
     virtual void Win68();
     virtual void Win69();
@@ -241,11 +291,11 @@ public:
     virtual void Win76();
     virtual void Win77();
     virtual cIGZWin* Win78();  // guess
-    virtual void Win79();
+    virtual void SetID(uint32 id);  // guess
     virtual void Win80();
     virtual void Win81();
     virtual bool IsWinFlagSet(long flag);           // guess
-    virtual void SetWinFlag(long flag, long value); // guess
+    virtual uint32 SetFlag(uint32 flag, bool value); // guess
     virtual void Win84();
     virtual void HideWindow();  // guess
     virtual void Win86();
@@ -263,7 +313,7 @@ public:
     virtual void Win98();
     virtual void Win99();
     virtual void Win100();
-    virtual void Win101();
+    virtual bool Draw();  // guess
     virtual void Win102();
     virtual void Win103();
     virtual void Win104();
@@ -278,7 +328,7 @@ public:
     virtual void Win113();
     virtual void Win114();
     virtual void Win115();
-    virtual void Win116();
+    virtual uint32 GetNativeBackgroundColor();  // guess
     virtual void Win117();
     virtual void Win118();
     virtual void Win119(uint32 arg);  // guess
@@ -328,7 +378,7 @@ public:
     virtual void Win163();
     virtual void Win164();
     virtual void Win165();
-    virtual void Win166(long a, long b, long c, long d, long e);  // guess
+    virtual bool Win166(long a, long b, long c, long d, long e);  // guess
     virtual void Win167();
     virtual void Win168();
     virtual void Win169();
@@ -339,6 +389,8 @@ public:
 
 class cGZWin : public cIGZWin {
 public:
+    cGZWin();
+    ~cGZWin();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool DoMessage(cGZMessage& message);
     virtual bool Init();
@@ -346,11 +398,26 @@ public:
     virtual void Win119(uint32 arg);  // guess
     bool IsVisible();
     void SetArea(long left, long top, long right, long bottom);  // guess
-    int SetFlag(uint32 flag, bool value);  // guess
+    virtual uint32 SetFlag(uint32 flag, bool value);  // guess
 
-    char mUnknown04[0x58];
+    char mUnknown04[0x10];
+    long mAnchorArea[4];  // guess
+    long mScreenArea[4];  // guess
+    long mLocalArea[4];  // guess
+    char mUnknown44[0x18];
     long mField5c;  // guess
-    char mUnknown5c[0x98];
+    char mUnknown60[0x28];
+    cIGZDrawContext* mDrawContext;  // guess
+    char mUnknown8c[0x6c];
+};
+
+class cGZWinTextEdit : public cGZWin, public cIGZWinTextEdit {  // guess
+public:
+    cGZWinTextEdit(uint32 flags);
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    char mUnknownFc[0x214];
 };
 
 // Adjacent overloads get their vtable slots in reverse declaration order.
@@ -385,7 +452,7 @@ public:
     virtual bool GetIndexFromString(long& index, const cIGZString& text) = 0;
     virtual bool GetIndexFromID(long& index, unsigned long id) = 0;
     virtual bool Combo31(long& count);  // guess
-    virtual bool SetComboDownArrow(cIGZBuffer* buffer, const cRZRect* rect) = 0;
+    virtual bool SetComboDownArrow(cIGZBuffer* buffer, const long* rect) = 0;
     virtual bool GetComboDownArrow(cIGZBuffer*& buffer, cRZRect& rect) = 0;
     virtual bool SetHighlightColor(unsigned long color) = 0;
     virtual bool GetHighlightColor(unsigned long& color) = 0;
@@ -408,6 +475,7 @@ public:
 
 class cGZWinCombo : public cGZWin, public cIGZWinCombo {
 public:
+    cGZWinCombo(bool editable);
     struct cListEntry {
         cListEntry(const cIGZString& text, uint32 id) : mText(text), mID(id) {}
         cRZString mText;
@@ -422,10 +490,12 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
     virtual void Win64(long left, long top, long right, long bottom);  // guess
+    virtual bool Draw();
     virtual void Win119(uint32 arg);  // guess
 
     virtual cIGZWinTextEdit* GetTextEdit();
     virtual void SetFlag(long flag);
+    virtual uint32 SetFlag(uint32 flag, bool value);
     virtual void SetFlags(long flags);
     virtual void ClearFlag(long flag);
     virtual void SetFont(cIGZFont* font);
@@ -448,7 +518,7 @@ public:
     virtual bool GetIndexFromString(long& index, const cIGZString& text);
     virtual bool GetIndexFromID(long& index, unsigned long id);
     virtual bool Combo31(long& count);  // guess
-    virtual bool SetComboDownArrow(cIGZBuffer* buffer, const cRZRect* rect);
+    virtual bool SetComboDownArrow(cIGZBuffer* buffer, const long* rect);
     virtual bool GetComboDownArrow(cIGZBuffer*& buffer, cRZRect& rect);
     virtual bool SetHighlightColor(unsigned long color);
     virtual bool GetHighlightColor(unsigned long& color);
@@ -468,8 +538,7 @@ public:
     virtual bool SetDropDownOutlineColor(unsigned long color);
     virtual bool GetDropDownOutlineColor(unsigned long& color);  // guess
 
-    bool HandleComboKey(long key, unsigned long flags);  // guess
-    int SetFlagEx(uint32 flag, bool value);  // guess
+    bool HandleComboKey(uint32 key, uint32 flags);  // guess
 
     // Own virtual methods of the window, after the cIGZWin slots.
     virtual cIGZWinTextEdit* get_text_edit();
@@ -478,6 +547,7 @@ public:
     virtual bool layout(long width, long height);
     virtual void do_drop_down();
     virtual bool send_combo_changed_msg();
+    virtual ~cGZWinCombo();
 
     uint32 mFlags;
     tEntryList mEntries;
@@ -501,7 +571,40 @@ public:
     signed char mTextGutterX;
     signed char mTextGutterY;
     bool mbDirty;  // guess
+    long mField15c;  // guess
 };
+
+// Not matching yet
+cGZWinCombo::cGZWinCombo(bool editable)
+    : mFlags(0),
+      mEntries(),
+      mSelection(-1),
+      mField10c(false),
+      mCount(0),
+      mFontStyle(0),
+      mFont(),
+      mbEditable(editable),
+      mpArrow(0),
+      mArrowX(0),
+      mArrowY(0),
+      mArrowWidth(0x10),
+      mArrowHeight(8),
+      mField14c(0),
+      mField150(0),
+      mField154(0),
+      mBtnGutter(1),
+      mTextGutterX(3),
+      mTextGutterY(0),
+      mbDirty(false),
+      mField15c(0) {
+    mColors[0] = 0xdeadbeef;
+    mColors[1] = 0xdeadbeef;
+    mColors[2] = 0xdeadbeef;
+    mColors[3] = 0xdeadbeef;
+    mColors[4] = 0xff000000;
+    mColors[5] = 0xdeadbeef;
+    Win119(GZFontSys()->GetColor(0xa8963fb2));
+}
 
 bool cGZWinCombo::QueryInterface(uint32 id, void** out) {
     if (id == 0x412ce496) {
@@ -540,7 +643,7 @@ bool cGZWinCombo::Init() {
     }
     if (!mFont) return false;
     create_text_edit();
-    SetWinFlag(2, IsWinFlagSet(2));
+    SetFlag(2, IsWinFlagSet(2));
     SetSelection(mSelection, false);
     layout(GetW(), GetH());
     return cGZWin::Init();
@@ -554,6 +657,56 @@ bool cGZWinCombo::Shutdown() {
     }
     mFont = 0;
     return cGZWin::Shutdown();
+}
+
+cGZWinCombo::~cGZWinCombo() {
+    Shutdown();
+}
+
+// Not matching yet
+bool cGZWinCombo::Draw() {
+    long left = mField14c + mLocalArea[0];
+    long right = left + mArrowWidth;
+    long top = mField150 + mLocalArea[1];
+    long bottom = top + mArrowHeight;
+    cRZRect rect(left, top, right, bottom);
+    cRZRect src;
+    if (mpArrow) {
+        src.mLeft = mField154;
+        src.mTop = mArrowY;
+        src.mRight = mField154 + mArrowWidth;
+        src.mBottom = mArrowY + mArrowHeight;
+        mDrawContext->DrawTextureStretched(mpArrow, &src, &rect);
+    } else {
+        GZWinDrawBevel(mDrawContext, &rect, mColors[5], !mField10c, 1);
+    }
+    return true;
+}
+
+bool cGZWinCombo::create_text_edit() {
+    if (get_text_edit() != 0) return true;
+    cIGZFontSys* fontSys = GZFontSys();
+    cIGZWinTextEdit* edit = 0;
+    if (!GZCOM()->GetClassObject(0x231a1c58, 0x231a1c57, (void**)&edit)) {
+        edit = new cGZWinTextEdit(0x11ff);
+        edit->AddRef();
+    }
+    cIGZWin* editWin = edit->Edit5();
+    editWin->SetID(0x53430d98);
+    editWin->MoveTo(0, 0);
+    editWin->Win119(GetNativeBackgroundColor());
+    edit->SetFlag(0x200);
+    edit->SetFlag(1);
+    edit->SetFlag(0x400);
+    edit->SetFont(mFont);
+    edit->SetTextGutterX(mTextGutterX);
+    edit->SetTextGutterY(mTextGutterY);
+    edit->SetFlag(0x10);
+    edit->SetTextColor(8, fontSys->GetColor(0xa8963fad));
+    bool inserted = InsertChild(editWin);
+    edit->Release();
+    SetEditable(mbEditable);
+    return inserted;
 }
 
 cIGZWinTextEdit* cGZWinCombo::GetTextEdit() {
@@ -572,11 +725,10 @@ cIGZWinTextEdit* cGZWinCombo::get_text_edit() {
     return 0;
 }
 
-// Not matching yet
 cGZWinCombo::cListEntry* cGZWinCombo::get_entry_from_index(long index) {
     if (index > mCount - 1) return 0;
-    long i = 0;
     tEntryList::iterator it = mEntries.begin();
+    long i = 0;
     while (i < mCount) {
         if (i == index) return &*it;
         ++it;
@@ -599,19 +751,18 @@ bool cGZWinCombo::layout(long width, long height) {
 }
 
 // Not matching yet
-int cGZWinCombo::SetFlagEx(uint32 flag, bool value) {  // guess
-    uint32 savedFlag = flag;
-    bool savedValue = value;
-    if ((savedFlag & 2) && mField10c) return 0;
-    int result = cGZWin::SetFlag(savedFlag, savedValue);
-    if (savedFlag == 2) {
-        cIGZWinTextEdit* edit = get_text_edit();
-        cIGZWin* window = edit->Edit5();
-        if (savedValue) {
-            window->SetWinFlag(2, 1);
+uint32 cGZWinCombo::SetFlag(uint32 flag, bool value) {
+    if ((flag & 2) != 0 && mField10c) {
+        return 0;
+    }
+    const uint32 result = cGZWin::SetFlag(flag, value);
+    if (flag == 2) {
+        cIGZWin* const window = get_text_edit()->Edit5();
+        if (value) {
+            window->SetFlag(2, 1);
             mField154 = mArrowWidth + mArrowX;
         } else {
-            window->SetWinFlag(2, 0);
+            window->SetFlag(2, 0);
             mField154 = mArrowX;
         }
         Invalidate();
@@ -619,21 +770,20 @@ int cGZWinCombo::SetFlagEx(uint32 flag, bool value) {  // guess
     return result;
 }
 
-// Not matching yet
-bool cGZWinCombo::HandleComboKey(long key, unsigned long flags) {  // guess
+bool cGZWinCombo::HandleComboKey(uint32 key, uint32 flags) {  // guess
     switch (key) {
+    case 0x28:
+        if (((unsigned char)(flags >> 2) & 1) != 0)
+            do_drop_down();
+        else
+            SetSelection(mSelection + 1, true);
+        return true;
     case 0x26:
         SetSelection(mSelection - 1, true);
-        break;
-    case 0x28:
-        if (((unsigned char)(flags >> 2) & 1) != 0) do_drop_down();
-        else SetSelection(mSelection + 1, true);
-        break;
+        return true;
     default:
-        Win166(mField5c, 5, key, flags, 0);
-        break;
+        return Win166(mField5c, 5, key, flags, 0);
     }
-    return true;
 }
 
 bool cGZWinCombo::Combo17(long a, long b, long c) {  // guess
@@ -646,6 +796,7 @@ bool cGZWinCombo::send_combo_changed_msg() {
     return true;
 }
 
+// Not matching yet
 void cGZWinCombo::SetFlag(long flag) {
     if (!(mFlags & flag)) SetFlags(mFlags | flag);
 }
@@ -993,7 +1144,7 @@ bool cGZWinCombo::RemoveString(long index) {
 }
 
 // Not matching yet
-bool cGZWinCombo::SetComboDownArrow(cIGZBuffer* buffer, const cRZRect* rect) {
+bool cGZWinCombo::SetComboDownArrow(cIGZBuffer* buffer, const long* rect) {
     if (mpArrow) {
         mpArrow->Release();
     }
@@ -1003,11 +1154,10 @@ bool cGZWinCombo::SetComboDownArrow(cIGZBuffer* buffer, const cRZRect* rect) {
     }
     if (mpArrow) {
         if (rect) {
-            const cRZRect* r = rect;
-            mArrowX = r->mLeft;
-            mArrowWidth = (r->mRight - r->mLeft) / 4;
-            mArrowY = r->mTop;
-            mArrowHeight = r->mBottom - r->mTop;
+            mArrowX = rect[0];
+            mArrowY = rect[1];
+            mArrowWidth = (rect[2] - rect[0]) / 4;
+            mArrowHeight = rect[3] - rect[1];
         } else {
             mArrowWidth = mpArrow->GetWidth() / 4;
             mArrowX = 0;
