@@ -294,12 +294,14 @@ uint64 cTSAudioMusicManager::GetMusicCategoryId(const cIGZString& name) {
     return 0;
 }
 
+// Not matching yet
 const std::list<uint32>* cTSAudioMusicManager::GetMusicCategoryTrackList(uint64 category) {
     cRZAutoRefCount<cTSMusicDirectory> directory;
     if (_FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj()))) return directory->GetTrackList();
     return &mEmptyTrackList;
 }
 
+// Not matching yet
 uint64 cTSAudioMusicManager::GetMusicCategoryTrackId(uint64 category, const cIGZString& name) {
     cRZAutoRefCount<cTSMusicDirectory> directory;
     if (_FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj()))) return directory->GetTrackId(name);
@@ -316,12 +318,14 @@ bool cTSAudioMusicManager::IsMusicSource(uint32 group, uint32 instance, uint32 k
     return false;
 }
 
+// Not matching yet
 void cTSAudioMusicManager::EnableMusicTrack(uint64 category, uint64 track, bool enabled) {
     cRZAutoRefCount<cTSMusicDirectory> directory;
     if (_FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj())))
         directory->EnableTrack(track, enabled);
 }
 
+// Not matching yet
 bool cTSAudioMusicManager::GetMusicTrackEnabledState(uint64 category, uint64 track) {
     cRZAutoRefCount<cTSMusicDirectory> directory;
     if (_FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj()))) return directory->IsTrackEnabled(track);
