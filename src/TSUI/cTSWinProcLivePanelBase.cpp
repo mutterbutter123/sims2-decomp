@@ -694,6 +694,7 @@ public:
     void SetLastOpenPanel(long index);               // guess
     void InitSeasonProgression();                    // guess
     void UpdateSeasonProgression();                  // guess
+    void RefreshSeasonWheel();                       // guess
     void KeepOpenPanel();                            // guess
     long AddPanel(cRZAutoRefCount<cIGZWin> window, cRZAutoRefCount<cITSWinProcUCPSubPanel> panel);  // guess
     bool MakeStepBar(uint32 windowId, uint32 childId, uint32 iid, void** out);  // guess
@@ -1037,6 +1038,11 @@ cITSWinProcUCPSubPanel* cTSWinProcLivePanelBase::GetCurSubPanel() {
 
 void cTSWinProcLivePanelBase::KeepOpenPanel() {
     SetLastOpenPanel(mCurSubPanel);
+}
+
+// The existing UpdateSeasonProgression reference uses this same entry point.
+void cTSWinProcLivePanelBase::RefreshSeasonWheel() {
+    if (mSeasonDial) mSeasonDial->Refresh();
 }
 
 // Not matching yet
