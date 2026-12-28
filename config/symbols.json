@@ -7096,6 +7096,7 @@
  "?MapAntialiasingMode@cGZFont@@SAJJ@Z": "a090ae06",
  "?MapSocketError@@YAHH@Z": "a0999e59",
  "?MatchThisControllerWith@cTSCameraSmoothSims1Controller@@UAEXPBVcIViewerRefNode@nGZSceneGraph@@@Z": "a0b495b0",
+ "?MatrixToEuler@@YAXPAUcVector3@@ABUcMatrix3@@@Z": "a01a7400",
  "?MatrixToQuaternion@@YA?AUcQuaternion@@ABUcMatrix3@@@Z": "a01a7570",
  "?MeasureLine@cHTMLDrawContext@@QAE_NAAJ@Z": "a097d17e",
  "?Method1000@cTSPerson@@QAEHH@Z": "a05197d0",
