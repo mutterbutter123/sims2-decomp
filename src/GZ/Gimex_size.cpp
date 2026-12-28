@@ -29,7 +29,7 @@ bool __stdcall GimexCloseRead(GimexStream* stream) {
 // field is null past the last row.
 struct GimexFormat {
     void* mAbout;  // guess: null marks the end of the table
-    int (__stdcall *Identify)(const cIGZFile* file);  // guess
+    int (__stdcall *Identify)(cIGZFile* file);  // guess
     char mUnknown08[4];  // guess
     cGZGimexInfo* (__stdcall *GetInfo)(GimexStream* stream, unsigned int index);  // guess
     char mUnknown10[0x14];  // guess
@@ -64,7 +64,7 @@ int __stdcall GimexGetType() {
 }
 
 // guess: asks the current format to identify a file
-int __stdcall GimexIdentify(const cIGZFile* file) {
+int __stdcall GimexIdentify(cIGZFile* file) {
     return gGimexFormats[gGimexCurrentFormat].Identify(file);
 }
 
