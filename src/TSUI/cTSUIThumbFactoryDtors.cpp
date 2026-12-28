@@ -6,6 +6,9 @@
 class cIGZPersistResourceFactory : public cIGZUnknown {};  // guess
 class cGZPersistResourceFactory : public cIGZPersistResourceFactory {  // guess
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     virtual ~cGZPersistResourceFactory();
     uint32 mUnknown04[3];  // guess
 };
@@ -13,6 +16,9 @@ class cITSUIThumbnailFactory : public cIGZUnknown {};  // guess
 class cTSUIThumbnailFactory : public cGZPersistResourceFactory, public cITSUIThumbnailFactory {
 public:
     cTSUIThumbnailFactory();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     virtual ~cTSUIThumbnailFactory();
 };
 class cTSUIThumbnailFactorySceneBased : public cTSUIThumbnailFactory {
@@ -26,6 +32,7 @@ class cTSUIThumbnailFactoryWallPattern : public cTSUIThumbnailFactorySceneBased 
 public:
     cTSUIThumbnailFactoryWallPattern();
     virtual ~cTSUIThumbnailFactoryWallPattern();
+    static cITSUIThumbnailFactory* Create();  // guess
 };
 
 class cTSUIThumbnailFactoryTerrainPattern : public cTSUIThumbnailFactorySceneBased {
@@ -48,6 +55,7 @@ public:
 
 class cTSUIThumbnailFactoryFloorPattern : public cTSUIThumbnailFactorySceneBased {
 public:
+    static cITSUIThumbnailFactory* Create();  // guess
     cTSUIThumbnailFactoryFloorPattern();
     virtual ~cTSUIThumbnailFactoryFloorPattern();
 };
@@ -62,6 +70,7 @@ class cTSUIThumbnailFactoryFenceArch : public cTSUIThumbnailFactorySceneBased {
 public:
     cTSUIThumbnailFactoryFenceArch();
     virtual ~cTSUIThumbnailFactoryFenceArch();
+    static cITSUIThumbnailFactory* Create();  // guess
 };
 
 class cTSUIThumbnailFactoryFence : public cTSUIThumbnailFactorySceneBased {
@@ -111,6 +120,12 @@ public:
 
 cTSUIThumbnailFactoryWallPattern::cTSUIThumbnailFactoryWallPattern() {}
 
+cTSUIThumbnailFactoryWallPattern::~cTSUIThumbnailFactoryWallPattern() {}
+
+cITSUIThumbnailFactory* cTSUIThumbnailFactoryWallPattern::Create() {
+    return new cTSUIThumbnailFactoryWallPattern;
+}
+
 cTSUIThumbnailFactoryTerrainPattern::cTSUIThumbnailFactoryTerrainPattern() {}
 
 cTSUIThumbnailFactoryRoofPattern::cTSUIThumbnailFactoryRoofPattern() {}
@@ -119,9 +134,21 @@ cTSUIThumbnailFactoryModularStairs::cTSUIThumbnailFactoryModularStairs() {}
 
 cTSUIThumbnailFactoryFloorPattern::cTSUIThumbnailFactoryFloorPattern() {}
 
+cTSUIThumbnailFactoryFloorPattern::~cTSUIThumbnailFactoryFloorPattern() {}
+
+cITSUIThumbnailFactory* cTSUIThumbnailFactoryFloorPattern::Create() {
+    return new cTSUIThumbnailFactoryFloorPattern;
+}
+
 cTSUIThumbnailFactoryFireplace::cTSUIThumbnailFactoryFireplace() {}
 
 cTSUIThumbnailFactoryFenceArch::cTSUIThumbnailFactoryFenceArch() {}
+
+cTSUIThumbnailFactoryFenceArch::~cTSUIThumbnailFactoryFenceArch() {}
+
+cITSUIThumbnailFactory* cTSUIThumbnailFactoryFenceArch::Create() {
+    return new cTSUIThumbnailFactoryFenceArch;
+}
 
 cTSUIThumbnailFactoryFence::cTSUIThumbnailFactoryFence() {}
 

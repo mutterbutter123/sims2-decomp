@@ -597,12 +597,8 @@ cGZWinCombo::cGZWinCombo(bool editable)
       mTextGutterY(0),
       mbDirty(false),
       mField15c(0) {
-    mColors[0] = 0xdeadbeef;
-    mColors[1] = 0xdeadbeef;
-    mColors[2] = 0xdeadbeef;
-    mColors[3] = 0xdeadbeef;
+    for (int i = 0; i < 6; i++) mColors[i] = 0xdeadbeef;
     mColors[4] = 0xff000000;
-    mColors[5] = 0xdeadbeef;
     Win119(GZFontSys()->GetColor(0xa8963fb2));
 }
 
@@ -663,14 +659,13 @@ cGZWinCombo::~cGZWinCombo() {
     Shutdown();
 }
 
-// Not matching yet
 bool cGZWinCombo::Draw() {
-    long left = mField14c + mLocalArea[0];
-    long right = left + mArrowWidth;
-    long top = mField150 + mLocalArea[1];
-    long bottom = top + mArrowHeight;
-    cRZRect rect(left, top, right, bottom);
+    cRZRect rect;
     cRZRect src;
+    rect.mLeft = mField14c + mLocalArea[0];
+    rect.mTop = mField150 + mLocalArea[1];
+    rect.mRight = rect.mLeft + mArrowWidth;
+    rect.mBottom = rect.mTop + mArrowHeight;
     if (mpArrow) {
         src.mLeft = mField154;
         src.mTop = mArrowY;
@@ -1143,20 +1138,21 @@ bool cGZWinCombo::RemoveString(long index) {
     return true;
 }
 
-// Not matching yet
 bool cGZWinCombo::SetComboDownArrow(cIGZBuffer* buffer, const long* rect) {
     if (mpArrow) {
         mpArrow->Release();
     }
     mpArrow = buffer;
-    if (mpArrow) {
-        mpArrow->AddRef();
+    if (buffer) {
+        buffer->AddRef();
     }
     if (mpArrow) {
         if (rect) {
-            mArrowX = rect[0];
+            long left = rect[0];
+            long width = (rect[2] - left) / 4;
+            mArrowX = left;
             mArrowY = rect[1];
-            mArrowWidth = (rect[2] - rect[0]) / 4;
+            mArrowWidth = width;
             mArrowHeight = rect[3] - rect[1];
         } else {
             mArrowWidth = mpArrow->GetWidth() / 4;
@@ -1170,8 +1166,10 @@ bool cGZWinCombo::SetComboDownArrow(cIGZBuffer* buffer, const long* rect) {
         mArrowWidth = 0x10;
         mArrowHeight = GetH();
     }
-    long width = std::max(mArrowWidth, GetW());
-    long height = std::max(mArrowHeight, GetH());
+    long width = GetW();
+    long height = GetH();
+    if (width < mArrowWidth) width = mArrowWidth;
+    if (height < mArrowHeight) height = mArrowHeight;
     SetSize(width, height);
     return true;
 }

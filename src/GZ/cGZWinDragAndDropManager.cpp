@@ -268,6 +268,9 @@ cDragData::cDragData()
       mUnknown38(0),
       mbPending(false),
       mFlags(0xac0c7f4a) {}
+// The members are released in reverse declaration order; the variant's
+// destructor is a tail call.
+cDragData::~cDragData() {}
 
 class cDialogRef : public cRZAutoRefCount<cIGZWin> {  // guess
 public:
