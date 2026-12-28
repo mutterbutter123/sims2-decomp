@@ -10504,6 +10504,7 @@
  "src/TS/cScriptValue.cpp": {
   "category": "game",
   "functions": {
+   "??0cScriptValue@@QAE@PBD@Z": "a0b61fb0",
    "?SetType@cScriptValue@@QAEXH@Z": "a0b63900",
    "?ToInt@cScriptValue@@QBEHXZ": "a0b62890"
   },
