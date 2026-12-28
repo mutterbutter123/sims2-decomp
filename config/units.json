@@ -28847,6 +28847,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/compgeom/Matrix4.cpp": {
+  "category": "game",
+  "functions": {
+   "?QuaternionToEuler@@YA?AUcVector3@@ABUcQuaternion@@@Z": "a01a77c0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/gz/cGZWinGrid_CellData.cpp": {
   "category": "game",
   "functions": {
