@@ -447,6 +447,14 @@
   },
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZBufferColorType_size.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetBits@cGZBufferColorType@@QAEJJ@Z": "a05ba211"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZBufferFontRenderer.cpp": {
   "category": "game",
   "functions": {
@@ -19679,6 +19687,14 @@
   "locals": {
    "__ehhandler$??1cTSUserToolGardenPlot@@UAE@XZ": "a0d1a890"
   },
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSUserToolGardenPlot_PlaceStart.cpp": {
+  "category": "game",
+  "functions": {
+   "?PlaceStart@cTSUserToolGardenPlot@@QAEXABUcTSLocation@@@Z": "a06b52a5"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolGroundCursor.cpp": {
