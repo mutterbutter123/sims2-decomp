@@ -6601,6 +6601,7 @@
  "?HidePlacementFeedback@cTSUserToolModularStairs@@QAEXXZ": "a069a3b9",
  "?HideRelationshipDescription@cTSWinProcPanelRelationships@@QAEXXZ": "a065f318",
  "?HideThumbnail@cTSWinProcGrid@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a074704a",
+ "?HideWindow@cTSWinProcCustomPlaylistDialog@@QAE_NXZ": "a077b8dc",
  "?HideWindow@cTSWinProcEditCustomPlaylistDialog@@QAE_NXZ": "a0718710",
  "?HitTestElement@cGZWinHTML@@QAE_NJJJ@Z": "a097a2da",
  "?HitTestPart@cGZWinSpinner@@QAEXAAJJJ@Z": "a095d56b",
