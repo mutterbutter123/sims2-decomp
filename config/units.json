@@ -20962,6 +20962,8 @@
  "src/TSUI/cSkillBars.cpp": {
   "category": "game",
   "functions": {
+   "??4?$cRZAutoRefCount@VcIGZWinBar@@@@QAEAAV0@PAVcIGZWinBar@@@Z": "a0142080",
+   "?Clear@cSkillBars@@QAEXXZ": "a07c371c",
    "?Reset@cSkillBars@@QAEXXZ": "a07c36e5"
   },
   "locals": {},
