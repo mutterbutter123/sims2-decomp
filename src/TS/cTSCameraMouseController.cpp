@@ -1,7 +1,22 @@
 #include <cfloat>
 #include <cmath>
+#include <map>
 
 #include "IGZUnknown.h"
+
+// Engine allocator (see src/TS/cTSFamily_b.cpp).
+template <class T>
+class cRZAllocator {
+public:
+    typedef T value_type;
+    cRZAllocator() {}
+    template <class U>
+    cRZAllocator(const cRZAllocator<U>&) {}
+    T* allocate(size_t count, int = 0);
+    void deallocate(T* ptr, size_t count);
+    bool operator==(const cRZAllocator&) const { return true; }
+    bool operator!=(const cRZAllocator&) const { return false; }
+};
 
 struct cVector3 {  // guess
     cVector3() {}
@@ -95,7 +110,14 @@ struct cAttributeIDList {  // guess
     uint32 mUnknown[3];
 };
 struct cAttributeInfo {  // guess
-    uint32 mUnknown[4];
+    cAttributeInfo() : mType(0), mName(""), mUnknown08(0), mUnknown0c(0), mUnknown10(0), mUnknown14(0) {}
+
+    uint32 mType;       // guess
+    const char* mName;  // guess
+    uint32 mUnknown08;
+    uint32 mUnknown0c;
+    uint32 mUnknown10;
+    uint32 mUnknown14;
 };
 
 class cIAbstractBehaviorType : public cIGZUnknown {
@@ -207,6 +229,11 @@ public:
     virtual void Controller01();  // guess
     virtual void Controller02();  // guess
 
+    typedef std::map<uint32, nGZEvent::cAttributeInfo, std::less<uint32>,
+                     cRZAllocator<std::pair<const uint32, nGZEvent::cAttributeInfo> > > tAttributeMap;  // guess
+    static tAttributeMap& Attributes(uint32 id = 0,
+                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
+
     int mUnknown08[20];  // guess
 };
 
@@ -251,6 +278,10 @@ public:
     float mUnknownD4;                 // guess
     float mUnknownD8;                 // guess
 };
+
+uint32 cTSCameraMouseController::NumAttributes() {
+    return Attributes().size();
+}
 
 void cTSCameraMouseController::Reset() {
     mYaw = 1.275f;
