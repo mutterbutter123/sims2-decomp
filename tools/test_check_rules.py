@@ -1,7 +1,9 @@
 """Offline checks for tools/check_rules.py."""
+import pathlib
+import tempfile
 import unittest
 
-from check_rules import count, excess, lowered
+from check_rules import count, excess, lowered, unusable
 
 
 class Rules(unittest.TestCase):
@@ -27,6 +29,18 @@ class Rules(unittest.TestCase):
         self.assertEqual(excess({"a.cpp": {"goto": 3}}, known), [("a.cpp", "goto", 3, 2)])
         self.assertEqual(excess({"c.cpp": {"goto": 1}}, known), [("c.cpp", "goto", 1, 0)])
         self.assertEqual(lowered({"a.cpp": {"goto": 1, "throw()": 5}}, known), {"a.cpp": {"goto": 1}})
+
+    def test_files_the_review_cannot_take(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            for name, data in (("src/GZ/Good_a-1.cpp", b"int a;\r\n"), ("include/a.h", b""), ("src/.gitkeep", b""),
+                               ("src/GZ/Gimex.size.cpp", b""), ("src/b.cpp", "int a;\n// it\u2019s\n".encode())):
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).write_bytes(data)
+            bad = sorted(unusable(root))
+            self.assertEqual(len(bad), 2)
+            self.assertIn("src/GZ/Gimex.size.cpp: rename it, for example to Gimex_size.cpp", bad[0])
+            self.assertIn("src/b.cpp:2: use plain ASCII", bad[1])
 
 
 if __name__ == "__main__":
