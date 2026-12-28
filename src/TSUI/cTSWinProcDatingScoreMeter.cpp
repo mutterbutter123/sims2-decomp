@@ -382,6 +382,16 @@ cIGZMessageSink* GetGZMessageSink();
 
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* proc, cIGZUnknown** out, int flags);  // guess
 
+class cITSSubDisplaySim : public cIGZUnknown {  // guess
+public:
+    virtual void Sim3();
+    virtual void SetSim(uint16 id);  // guess
+    virtual void Sim5();
+    virtual void Sim6();
+    virtual void Sim7();
+    virtual void SetFlag(int flag, bool value);  // guess
+};
+
 class cIGZMessage2 : public cIGZUnknown {};  // guess
 
 class cIGZMessage2Standard : public cIGZMessage2 {  // guess
@@ -757,6 +767,15 @@ void cTSWinProcDatingScoreMeter::SetActive(bool active, bool force) {
                 mWindow->SetVisible(true);
             else
                 mWindow->HideWindow();
+        }
+    }
+}
+
+void cTSWinProcDatingScoreMeter::UpdateBackgrounds() {
+    if (mbPanelShown && mControl88) {
+        cRZAutoRefCount<cITSSubDisplaySim> display;
+        if (mControl88->QueryInterface(0x4d8fb504, (void**)display.AsPPObj())) {
+            display->SetFlag(1, !mbFlag);
         }
     }
 }
