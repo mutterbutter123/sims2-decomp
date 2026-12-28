@@ -19536,6 +19536,7 @@
    "?GetID@cTSUserToolFireplace@@UAEIXZ": "a069d481",
    "?Grabbable@cTSUserToolFireplace@@UAE_NPAVcIObject@@@Z": "a069d813",
    "?Init@cTSUserToolFireplace@@UAE_NPAVcIGZVariant@@@Z": "a069d900",
+   "?IsFireplaceObject@@YA_NPAVcITSObject@@@Z": "a069dd2e",
    "?OnDrag@cTSUserToolFireplace@@UAEXABUcTSLocation@@@Z": "a069e23f",
    "?OnRelease@cTSUserToolFireplace@@UAEXABUcTSLocation@@@Z": "a069e25f",
    "?RefreshCursor@cTSUserToolFireplace@@UAEXXZ": "a069e65d",
