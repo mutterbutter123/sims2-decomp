@@ -24088,12 +24088,14 @@
    "?QueryInterface@cTSWinProcDatingScoreMeter@@UAE_NIPAPAX@Z": "a062b3f2",
    "?SetActive@cTSWinProcDatingScoreMeter@@UAEX_N0@Z": "a062b460",
    "?SetUCPVisible@cTSWinProcDatingScoreMeter@@UAEX_N@Z": "a062b83e",
+   "?UpdateBackgrounds@cTSWinProcDatingScoreMeter@@QAEXXZ": "a062c67e",
    "?onBtnClickedID@cTSWinProcDatingScoreMeter@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a062cf52",
    "?onDetach@cTSWinProcDatingScoreMeter@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a062d028",
    "?onTick@cTSWinProcDatingScoreMeter@@UAE_NPAVcIGZWin@@@Z": "a062d171"
   },
   "locals": {
-   "__ehhandler$?DoMessage@cTSWinProcDatingScoreMeter@@UAE_NPAVcIGZMessage2@@@Z": "a0d4c572"
+   "__ehhandler$?DoMessage@cTSWinProcDatingScoreMeter@@UAE_NPAVcIGZMessage2@@@Z": "a0d4c572",
+   "__ehhandler$?UpdateBackgrounds@cTSWinProcDatingScoreMeter@@QAEXXZ": "a0d1fdfd"
   },
   "profile": "cpp_size"
  },
