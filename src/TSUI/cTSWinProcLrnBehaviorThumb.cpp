@@ -164,6 +164,9 @@ public:
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual uint32 GetTooltipID();
 
+    void SetBehavior(cITSLearnedBehavior* behavior, bool refresh);
+    void Refresh();  // guess
+
     cWinPtr<cITSBehaviorBar> mBar;           // guess
     cWinPtr<cIGZBuffer> mBuffer;             // guess
     uint32 mUnknown1C;                       // guess
@@ -217,4 +220,11 @@ bool cTSWinProcLearnedBehaviorThumbnail::onDetach(cIGZWin* window, const cGZMess
 
 uint32 cTSWinProcLearnedBehaviorThumbnail::GetTooltipID() {
     return mBehavior ? mBehavior->GetID() : 0;
+}
+
+void cTSWinProcLearnedBehaviorThumbnail::SetBehavior(cITSLearnedBehavior* behavior, bool refresh) {
+    mBehavior = behavior;
+    if (refresh) {
+        Refresh();
+    }
 }

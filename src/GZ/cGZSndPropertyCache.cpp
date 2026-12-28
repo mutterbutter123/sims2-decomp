@@ -116,12 +116,14 @@ public:
     virtual void PostPropertyCacheMessage(uint32 message, uint32 a, uint32 b, uint32 c, uint32 d);
 
     long mRefCount;                                                 // 0x04  guess
-    cIGZPersistResourceManager* mpResourceManager;                  // 0x08  guess
+    cRZAutoRefCount<cIGZPersistResourceManager> mpResourceManager;  // 0x08  guess
     std::map<uint32, cSndRef<cIGZSndPropertyRecord> > mInstances;   // 0x0c  guess
 };
 
 // guess: stands in for the constructor, so the vtable is emitted here
 cGZSndPropertyCache::cGZSndPropertyCache() {}
+
+cGZSndPropertyCache::~cGZSndPropertyCache() {}
 
 bool cGZSndPropertyCache::QueryInterface(uint32 id, void** out) {
     if (id == 1) {

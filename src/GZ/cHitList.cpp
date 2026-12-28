@@ -10,6 +10,8 @@ inline cHitValue MakeHitValue(uint32 low, uint32 high) {  // guess
     return (static_cast<cHitValue>(high) << 32) | low;
 }
 
+extern long gHitListCount;  // guess: live instance counter
+
 class cIGZIStream : public cIGZUnknown {};
 
 class cIGZOStream : public cIGZUnknown {
@@ -92,6 +94,10 @@ public:
 
 // guess: stands in for the constructor, so the vtable is emitted here
 cHitList::cHitList() {}
+
+cHitList::~cHitList() {
+    --gHitListCount;
+}
 
 bool cHitList::QueryInterface(uint32 id, void** out) {
     if (id == 1) {
