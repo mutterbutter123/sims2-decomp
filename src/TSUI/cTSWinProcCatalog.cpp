@@ -195,11 +195,11 @@ public:
     virtual void Object04();  // guess
     virtual void Object05();  // guess
     virtual void Object06();  // guess
-    virtual void Object07();  // guess
+    virtual uint32 Object07();  // guess
     virtual void Object08();  // guess
     virtual void Object09();  // guess
     virtual void Object10();  // guess
-    virtual void Object11();  // guess
+    virtual bool Object11();  // guess
     virtual int Object12();   // guess
 };
 
@@ -229,16 +229,16 @@ public:
     virtual void World21();
     virtual void World22();
     virtual void World23();
-    virtual void World24();
-    virtual void World25();
+    virtual int World24();  // guess
+    virtual cITSProductObject* World25(int index);  // guess
     virtual void World26();
     virtual void World27();
     virtual void World28();
-    virtual void World29();
-    virtual void World30();
+    virtual int World29();  // guess
+    virtual cITSProductObject* World30(int index);  // guess
     virtual void World31();
-    virtual void World32();
-    virtual void World33();
+    virtual int World32();  // guess
+    virtual cITSProductObject* World33(int index);  // guess
     virtual void World34();
     virtual void World35();
     virtual int World36();  // guess
@@ -250,18 +250,18 @@ public:
     virtual void World42();  // guess
     virtual void World43();  // guess
     virtual void World44();  // guess
-    virtual void World45();  // guess
-    virtual void World46();  // guess
+    virtual int GetTerrainBrushCount();  // guess
+    virtual cITSProductObject* GetTerrainBrush(int index);  // guess
     virtual void World47();  // guess
-    virtual void World48();  // guess
-    virtual void World49();  // guess
+    virtual int GetTerrainPaintCount();  // guess
+    virtual cITSProductObject* GetTerrainPaint(int index);  // guess
     virtual void World50();  // guess
     virtual void World51();  // guess
-    virtual void World52();  // guess
-    virtual void World53();  // guess
+    virtual int World52();  // guess
+    virtual cITSProductObject* World53(int index);  // guess
     virtual void World54();  // guess
-    virtual void World55();  // guess
-    virtual void World56();  // guess
+    virtual int World55();  // guess
+    virtual cITSProductObject* World56(int index);  // guess
     virtual void World57();  // guess
     virtual int World58();  // guess
     virtual cITSProductObject* World59(int index);  // guess
@@ -270,13 +270,13 @@ public:
     virtual void World62();  // guess
     virtual void World63();  // guess
     virtual void World64();  // guess
-    virtual void World65();  // guess
-    virtual void World66();  // guess
+    virtual int GetRoofPatternCount();  // guess
+    virtual cITSProductObject* GetRoofPattern(int index);  // guess
     virtual void World67();  // guess
     virtual void World68();  // guess
     virtual void World69();  // guess
-    virtual void World70();  // guess
-    virtual void World71();  // guess
+    virtual int World70();  // guess
+    virtual cITSProductObject* World71(int index);  // guess
     virtual void World72();  // guess
     virtual void World73();  // guess
     virtual void World74();  // guess
@@ -994,6 +994,15 @@ public:
     void RefreshGridItems();            // guess
     void LoadAllObjects();              // guess
     void LoadPatternProducts();         // guess
+    void ShowFences();                  // guess
+    void ShowFireplaces();              // guess
+    void ShowHalfWalls();               // guess
+    void ShowModularStairs();           // guess
+    void ShowNeighborhoodObjects(uint32 kind);  // guess
+    void ShowFenceArches();             // guess
+    void ShowRoofPatterns();            // guess
+    void ShowTerrainPaints();           // guess
+    void ShowTerrainBrushes();          // guess
     void SelectProduct(long index, bool a, bool b);
     void HideAll();              // guess
     bool OnHover();              // guess
@@ -1488,6 +1497,137 @@ void cTSWinProcCatalog::LoadPatternProducts() {  // guess
             for (int i = 0; i < count; i++) {
                 cAutoRef<cITSProductObject> product(world->World37(i));
                 if (product->Object12() == 3) AddProduct(product);
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+void cTSWinProcCatalog::ShowFences() {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->World24();
+            for (int i = 0; i < count; i++) {
+                cITSProductObject* product = world->World25(i);
+                // The game doesn't check this either.
+                if (!product->Object11()) AddProduct(product);
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+void cTSWinProcCatalog::ShowFireplaces() {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->World55();
+            for (int i = 0; i < count; i++) {
+                cITSProductObject* product = world->World56(i);
+                AddProduct(product);
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+void cTSWinProcCatalog::ShowNeighborhoodObjects(uint32 kind) {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->World70();
+            for (int i = 0; i < count; i++) {
+                if (world->World71(i)->Object07() == kind) {
+                    AddProduct(world->World71(i));
+                }
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+void cTSWinProcCatalog::ShowFenceArches() {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->World32();
+            for (int i = 0; i < count; i++) {
+                AddProduct(world->World33(i));
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+void cTSWinProcCatalog::ShowHalfWalls() {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->World29();
+            for (int i = 0; i < count; i++) {
+                AddProduct(world->World30(i));
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+void cTSWinProcCatalog::ShowModularStairs() {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->World52();
+            for (int i = 0; i < count; i++) {
+                AddProduct(world->World53(i));
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+void cTSWinProcCatalog::ShowRoofPatterns() {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->GetRoofPatternCount();
+            for (int i = 0; i < count; i++) {
+                AddProduct(world->GetRoofPattern(i));
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+void cTSWinProcCatalog::ShowTerrainPaints() {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->GetTerrainPaintCount();
+            for (int i = 0; i < count; i++) {
+                AddProduct(world->GetTerrainPaint(i));
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+void cTSWinProcCatalog::ShowTerrainBrushes() {
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->GetTerrainBrushCount();
+            for (int i = 0; i < count; i++) {
+                AddProduct(world->GetTerrainBrush(i));
             }
         }
     }
