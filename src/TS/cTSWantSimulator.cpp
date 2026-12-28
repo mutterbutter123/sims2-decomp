@@ -160,7 +160,7 @@ public:
     virtual void Unknown09();
     virtual short GetData(int field, int which);  // guess
     virtual void SetData(int field, short value, bool flag);  // guess
-    virtual void Unknown12();
+    virtual int Unknown12();  // guess
     virtual int GetObjectType();  // guess
     virtual unsigned char GetFlags();  // guess
     virtual int GetNeighborGuid();  // guess
@@ -426,6 +426,9 @@ public:
     virtual void NeighborUnknown13();
     virtual void NeighborUnknown14();
     virtual uint32 GetGUID();  // guess
+    virtual void NeighborUnknown16();
+    virtual void NeighborUnknown17();
+    virtual int NeighborUnknown18(bool flag);  // guess
 };
 
 class cITSNeighborManager {  // guess
@@ -446,7 +449,7 @@ public:
     virtual void ManagerUnknown13();
     virtual void ManagerUnknown14();
     virtual void ManagerUnknown15();
-    virtual cITSNeighbor* GetNeighbor(short id, bool create);  // guess
+    virtual cITSNeighbor* GetNeighbor(int id, bool create);  // guess
 };
 
 class cITSNeighborhoodSystem {
@@ -756,6 +759,30 @@ struct cTSMetaPerson {
     int mUnknown0c;
 };
 
+cTSMetaPerson::cTSMetaPerson(short id) : mID(0), mUnknown0c(0) {
+    if (id) {
+        mID = id;
+        cITSPerson* person = 0;
+        cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+        cITSNeighbor* neighbor = system->GetNeighborManager()->GetNeighbor(id, true);
+        if (neighbor) {
+            uint32 guid = neighbor->GetGUID();
+            person = system->GetPersonFinder()->FindPerson(guid);
+        }
+        mPerson = person;
+        short current = mID;
+        cITSNeighbor* next = GetNeighborhoodSystem()->GetNeighborManager()->GetNeighbor(current, true);
+        mNeighbor = reinterpret_cast<cITSPerson*>(next);
+        mUnknown0c = 0;
+        if (mPerson) {
+            mUnknown0c = static_cast<cITSPerson*>(mPerson.mPtr)->Unknown12();
+        } else {
+            cITSNeighbor* found = reinterpret_cast<cITSNeighbor*>(mNeighbor.mPtr);
+            if (found) mUnknown0c = found->NeighborUnknown18(true);
+        }
+    }
+}
+
 cTSMetaPerson& cTSMetaPerson::operator=(const cTSMetaPerson& other) {
     mID = other.mID;
     const cRZAutoRefCount<cIGZUnknown>* srcPerson = &other.mPerson;
@@ -1007,6 +1034,7 @@ public:
 
     void DoUpdate(cTSMetaPerson& person, int a, int b);  // guess
     void Process(int a, int b);                          // guess
+    void Process(int a, short id);                       // guess
     void Reset(int a);                                   // guess
     cTSPersonWants* GetPersonWants(short id);            // guess
     cITSNeighborhoodAgent* GetNeighborhoodAgent();       // guess
@@ -1908,23 +1936,22 @@ void cTSWantSimulator::SetScore(cITSPerson* person, int value, bool isScore) {
     }
 }
 
-// Not matching yet
 bool cTSWantSimulator::IsWantAllowed(cITSWantInstance* want) {
     if (!want) return false;
     if (!want->Unknown12()) return false;
     if (!(mFlags & want->Unknown12()->TargetMethod4c())) return false;
     cTSWantFlags* flags = want->GetFlags();
-    if (flags->mUnknown0 != 3) return true;
-    int value = 0;
-    if (!GetValue((short)flags->mUnknown4, &value)) return false;
-    int kind = want->Unknown12()->TargetMethod44();
-    switch (kind) {
-    case 3:
-        if (value <= flags->mUnknown8) return false;
-        return true;
-    case 5:
-        if (value >= flags->mUnknown8) return true;
-        return false;
+    if (flags->mUnknown0 == 3) {
+        int value = 0;
+        if (!GetValue((short)flags->mUnknown4, &value)) return false;
+        switch (want->Unknown12()->TargetMethod44()) {
+        case 3:
+            if (value <= flags->mUnknown8) return false;
+            return true;
+        case 5:
+            if (value >= flags->mUnknown8) return true;
+            return false;
+        }
     }
     return true;
 }
