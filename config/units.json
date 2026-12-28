@@ -9300,6 +9300,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/IsNormalPositiveX.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsNormalPositiveX@@YA_NABUcVector3@@@Z": "a07a7c10"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/NeighborQueries.cpp": {
   "category": "game",
   "functions": {
