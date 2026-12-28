@@ -21057,6 +21057,15 @@
   },
   "profile": "cpp"
  },
+ "src/TSUI/ClothingDialogShared.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetTipTarget@@YAXPAVcIGZWin@@0@Z": "a0744802",
+   "?SetTipTargetOfTree@@YA_NPAVcIGZWin@@K00@Z": "a07447d3"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/ConfirmClose.cpp": {
   "category": "game",
   "functions": {
