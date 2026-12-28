@@ -23282,7 +23282,8 @@
  "src/TSUI/cTSWinProcCustomerGrid.cpp": {
   "category": "game",
   "functions": {
-   "?DoMessage@cTSWinProcCustomerGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f230f"
+   "?DoMessage@cTSWinProcCustomerGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f230f",
+   "?HideCustomerPopup@cTSWinProcCustomerGrid@@QAEXXZ": "a06f2904"
   },
   "locals": {},
   "profile": "cpp_size"
