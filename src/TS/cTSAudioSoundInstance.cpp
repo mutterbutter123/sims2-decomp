@@ -10,6 +10,33 @@ void __declspec(noreturn) __cdecl _Xout_of_range(const char* message);
 }
 __declspec(noreturn) void ThrowInvalidBitsetPosition();  // guess
 
+class cRZCriticalSection {  // guess
+public:
+    virtual void Unknown00();
+    virtual void Lock();  // guess
+    virtual void Unlock();  // guess
+};
+
+extern cRZCriticalSection gSoundInstanceLock;  // guess
+
+class cRZAutoLock {
+public:
+// Not matching yet
+    cRZAutoLock(cRZCriticalSection* lock) : mpLock(lock) { mpLock->Lock(); }
+// Not matching yet
+    virtual ~cRZAutoLock() { mpLock->Unlock(); }
+
+    cRZCriticalSection* mpLock;  // guess
+};
+
+class cSoundInstancePool {  // guess
+public:
+    void* Alloc();
+    void Free(void* block);
+};
+
+extern cSoundInstancePool gSoundInstancePool;  // guess
+
 struct Vector3 {
     float x, y, z;
 };
@@ -94,13 +121,14 @@ private:
 
 // Asks an object for another of its interfaces; the old reference is dropped first.
 template <class T>
-__forceinline void QueryInto(cIGZUnknown* object, uint32 id, cRZAutoRefCount<T>& out) {  // guess
+// Not matching yet
+__forceinline bool QueryInto(cRZAutoRefCount<T>& out, cIGZUnknown* object, uint32 id) {  // guess
     if (out.mPtr) {
         T* old = out.mPtr;
         out.mPtr = 0;
         old->Release();
     }
-    object->QueryInterface(id, reinterpret_cast<void**>(out.AsPPObj()));
+    return object->QueryInterface(id, reinterpret_cast<void**>(out.AsPPObj()));
 }
 
 class cTSAudioEvent : public cIGZUnknown {
@@ -128,6 +156,15 @@ public:
     virtual void Unknown08();
     virtual bool GetProperty(const uint32& id, ITSProperty& property);
     virtual bool HasProperty(const uint32& id);
+};
+
+class cRZPropertySet : public ITSPropertyHolder {  // guess
+public:
+    cRZPropertySet();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    char mData[0x14];
 };
 
 #define SLOTS10(p)                                                                           \
@@ -177,15 +214,21 @@ public:
 };
 ISoundDataCache* GetSoundDataCache();  // guess
 
+class cIGZCOM : public cIGZUnknown {  // guess
+public:
+    virtual uint32 GetClassObject(uint32 classId, uint32 iid, void** out);
+};
+cIGZCOM* GetCOM();
+
 class ITSSound : public cIGZUnknown {  // guess
 public:
-    virtual void U00(); virtual void U01(); virtual void U02(); virtual void U03();
+    virtual bool U00(); virtual void U01(); virtual void U02(); virtual void U03();
     virtual bool IsPlaying();  // guess
     virtual void Play();       // guess
     virtual void Stop();       // guess
     virtual void U07(); virtual void U08();
     virtual unsigned long long U09();
-    virtual void U13(); virtual void U14(); virtual void U15(); virtual void U16a();
+    virtual void U13(uint32 value); virtual void U14(); virtual void U15(); virtual void U16a();
     virtual void U16(uint32 value);
     virtual void U17(); virtual void U18(); virtual void U19();
     virtual void SetVolume(uint32 volume);
@@ -221,7 +264,7 @@ ITSSoundLookup* GetSoundLookup();  // guess
 class ITSSoundListener : public cIGZUnknown {  // guess
 public:
     virtual void U03(); virtual void U04(); virtual void U05();
-    virtual Vector3 Position();  // guess
+    virtual void Position(float* position);  // guess
 };
 ITSSoundListener* GetSoundListener();  // guess
 
@@ -259,7 +302,7 @@ public:
     virtual void SetPropertyUint32(uint32 id, uint32 value, bool flag);
     virtual void SetPropertyFloat32(uint32 id, float value, bool flag);
     virtual void SetPosition(const Vector3& position);
-    virtual void SetDirection(const Vector3& direction);
+    virtual void SetDirection(const Vector3* direction);
     virtual void FadeVolume(float volume, float time);
     virtual void FadeVolumeEffect(float target, uint32 time);  // guess
     virtual void FadeVolumeEffect(float from, float to, uint32 time);  // guess
@@ -303,14 +346,14 @@ public:
     virtual uint32 Unknown63(uint32 type, float time); virtual uint32 Unknown64(uint32 type, float time);
     virtual bool Unknown65(uint32 type); virtual bool Unknown66();
     virtual bool Unknown67();
-    virtual void Unknown68(); virtual void Unknown69();
+    virtual bool Unknown68(cIGZUnknown* definition); virtual bool Unknown69(uint32 classId);
     virtual bool Unknown70();
     virtual uint32 Unknown71();
     virtual void Unknown72(uint32 value);
     virtual bool Unknown73(cITSAudioSoundInstance* other); virtual bool Unknown74(cITSAudioSoundInstance* other);
     virtual void Unknown75(); virtual void Unknown76(bool flag); virtual void Unknown77(cITSAudioSoundInstance* other);
     virtual uint32* Unknown78();
-    virtual ITSSound* Unknown79(); virtual ITSPropertyHolder* Unknown80(); virtual ITSPropertyHolder* Unknown81(); virtual void Unknown82(); virtual void Unknown83();
+    virtual ITSSound* Unknown79(); virtual ITSPropertyHolder* Unknown80(); virtual ITSPropertyHolder* Unknown81(); virtual ITSSound* Unknown82(); virtual void Unknown83();
     virtual void Unknown84();
     virtual uint32 Unknown85();
     virtual float Unknown86(); virtual void Unknown87(uint32 param);
@@ -341,7 +384,7 @@ public:
     virtual void SetPropertyUint32(uint32 id, uint32 value, bool flag);
     virtual void SetPropertyFloat32(uint32 id, float value, bool flag);
     virtual void SetPosition(const Vector3& position);
-    virtual void SetDirection(const Vector3& direction);
+    virtual void SetDirection(const Vector3* direction);
     virtual void FadeVolume(float volume, float time);
     virtual void FadeVolumeEffect(float target, uint32 time);  // guess
     virtual void FadeVolumeEffect(float from, float to, uint32 time);  // guess
@@ -354,8 +397,11 @@ public:
     virtual void RequestStop(uint32 mode);  // guess
     virtual uint32 Unknown30();
     virtual uint32 Unknown31();
+    virtual uint32 Unknown32();
     virtual uint32 Unknown33();
+    virtual uint32 Unknown34();
     virtual uint32 Unknown35();
+    virtual uint32 Unknown36();
     virtual float GetVolume();
     virtual uint32 SampleId();  // guess
     virtual uint32 SampleId2();  // guess
@@ -382,10 +428,15 @@ public:
     virtual uint32 Unknown63(uint32 type, float time);
     virtual uint32 Unknown64(uint32 type, float time);
     virtual bool Unknown67();
+    virtual bool Unknown68(cIGZUnknown* definition);
+    virtual bool Unknown69(uint32 classId);
     virtual bool Unknown70();
     virtual uint32 Unknown71();
     virtual void Unknown72(uint32 value);
     virtual uint32* Unknown78();
+    virtual ITSSound* Unknown79();
+    virtual ITSPropertyHolder* Unknown81();
+    virtual ITSSound* Unknown82();
     virtual void Unknown87(uint32 param);
     virtual uint32 Unknown88();
     virtual void Unknown59(uint32 flag);
@@ -406,6 +457,8 @@ public:
     static cTSAudioSoundInstance* CreateInstance();  // guess
     bool CreateDataSource();  // guess
     void SetMuted(bool muted);  // guess
+    void QuerySoundFaces();  // guess
+    bool CreateDefaultSound();  // guess
 
     cFlagSet mFlags;                                  // 0x0c
     int mUnknown10;                                   // 0x10  // guess
@@ -473,6 +526,27 @@ public:
     bool mVisible;                                    // 0x1a8
     float mUnknown1ac;                                // 0x1ac  // guess
 };
+
+// Not matching yet
+void* cTSAudioSoundInstance::operator new(unsigned int size) {
+    if (size == 0x1b0) {
+        cRZAutoLock lock(&gSoundInstanceLock);
+        return gSoundInstancePool.Alloc();
+    }
+    return ::operator new(size);
+}
+
+// Not matching yet
+void cTSAudioSoundInstance::operator delete(void* memory, unsigned int size) {
+    if (!memory)
+        return;
+    if (size == 0x1b0) {
+        cRZAutoLock lock(&gSoundInstanceLock);
+        gSoundInstancePool.Free(memory);
+        return;
+    }
+    ::operator delete(memory);
+}
 
 bool cTSAudioSoundInstance::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -728,8 +802,36 @@ void cTSAudioSoundInstance::Unknown27(ITSSound* sound) {
     mUnknown50 = sound;
 }
 
+uint32 cTSAudioSoundInstance::Unknown30() {
+    return mUnknown58;
+}
+
+uint32 cTSAudioSoundInstance::Unknown32() {
+    return mUnknown60;
+}
+
+uint32 cTSAudioSoundInstance::Unknown36() {
+    return mGroupId;
+}
+
 uint32 cTSAudioSoundInstance::Unknown33() {
     return mSoundId;
+}
+
+ITSSound* cTSAudioSoundInstance::Unknown79() {
+    return mSound;
+}
+
+ITSPropertyHolder* cTSAudioSoundInstance::Unknown81() {
+    return mProperties;
+}
+
+ITSSound* cTSAudioSoundInstance::Unknown82() {
+    return mSound;
+}
+
+uint32 cTSAudioSoundInstance::Unknown34() {
+    return mUnknown88;
 }
 
 uint32 cTSAudioSoundInstance::Unknown35() {
@@ -904,10 +1006,10 @@ void cTSAudioSoundInstance::FadeVolumeEffect(float from, float to, uint32 time) 
     mFadeStart = to;
 }
 
-// Not matching yet
-void cTSAudioSoundInstance::SetDirection(const Vector3& direction) {
+void cTSAudioSoundInstance::SetDirection(const Vector3* direction) {
     if (mFlags.Test(10)) {
-        mDirection = Scaled(direction, 1.0f / Length(direction));
+        const Vector3& normalized = Scaled(*direction, 1.0f / Length(*direction));
+        mDirection = normalized;
     }
 }
 
@@ -948,7 +1050,8 @@ bool cTSAudioSoundInstance::Unknown66() {
     if (mLeader == 0 && TestFlag(10) && TestFlag(1) && Unknown36() != 6 && Unknown36() != 7) {
         Vector3 position;
         GetPosition(position);
-        Vector3 listener = GetSoundListener()->Position();
+        Vector3 listener;
+        GetSoundListener()->Position(&listener.x);
         float distance = Distance(listener, position);
         if (distance >= mMaxDistance) {
             if (!TestFlag(9) && !HasProperty(0xfffbd55d) && Unknown36() != 3 && Unknown36() != 8 &&
@@ -1004,25 +1107,29 @@ void cTSAudioSoundInstance::Unknown76(bool flag) {
     mFollowers.clear();
 }
 
+// The game inlines this helper into its callers, so it needs forced inlining here.
 // Not matching yet
+__forceinline void cTSAudioSoundInstance::QuerySoundFaces() {
+    QueryInto(mFilter, mSound, 0x306077d2);
+    QueryInto(mChannel, mSound, 0x6b0446eb);
+    QueryInto(mUnknown44, mSound, 0x4b79c1a9);
+}
+
 void cTSAudioSoundInstance::Unknown77(cITSAudioSoundInstance* other) {
     mSound = other->Unknown79();
-    QueryInto(mSound, 0x306077d2, mFilter);
-    QueryInto(mSound, 0x6b0446eb, mChannel);
-    QueryInto(mSound, 0x4b79c1a9, mUnknown44);
+    QuerySoundFaces();
     mDefinition = other->Unknown80();
     mProperties = other->Unknown81();
-    mFollowers = *reinterpret_cast<tSoundInstances*>(other->Unknown78());
+    mFollowers.swap(*reinterpret_cast<tSoundInstances*>(other->Unknown78()));
     mLeader = 0;
 }
 
-// Not matching yet
 uint32 cTSAudioSoundInstance::Unknown85() {
     if (TestFlag(9)) return 0xffffffff;
     if (!mManager) return 0;
     uint32 now = mManager->Now();
-    uint32 remaining = mUnknown8c - now;
-    return now > mUnknown8c ? 0 : remaining;
+    uint32 end = mUnknown8c;
+    return now <= end ? end - now : 0;
 }
 
 float cTSAudioSoundInstance::Unknown86() {
@@ -1061,6 +1168,96 @@ void cTSAudioSoundInstance::SetPropertyUint32(uint32 id, uint32 value, bool flag
             }
         }
     }
+}
+
+bool cTSAudioSoundInstance::Unknown68(cIGZUnknown* definition) {
+    if (!definition) return false;
+    cRZAutoRefCount<ITSPropertyHolder> properties;
+    if (!definition->QueryInterface(0xebb10cdd, (void**)properties.AsPPObj())) return false;
+    mProperties = new cRZPropertySet;
+    if (&properties != &mDefinition) mDefinition = properties.mPtr;
+    float scale = 1.0f;
+    float volume = 1.0f;
+    if (HasProperty(0xff90aac8))
+        scale = (float)PropertyUint32(0xff90aac8) * (1.0f / 1024.0f);
+    if (HasProperty(0xff53dbf3))
+        volume = (float)PropertyUint32(0xff53dbf3) * (1.0f / 1024.0f);
+    mUnknown6c = volume * scale;
+    if (HasProperty(0xff050a94))
+        mUnknown100 = PropertyUint32(0xff050a94);
+    return true;
+}
+
+bool cTSAudioSoundInstance::Unknown69(uint32 classId) {
+    cIGZCOM* com = GetCOM();
+    if (mSound) {
+        ITSSound* old = mSound;
+        mSound.mPtr = 0;
+        old->Release();
+    }
+    if (!(unsigned char)com->GetClassObject(classId, 0x206077d2, (void**)mSound.AsPPObj())) {
+        cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioSoundInstance.cpp", 1581).Printf(
+            gAudioLogCategory, 2, "Failed to create sound emitter. Class id %08x.\n", classId);
+        return false;
+    }
+    if (QueryInto(mFilter, mSound, 0x306077d2)) {
+        Unknown58(10);
+        QueryInto(mChannel, mSound, 0x6b0446eb);
+        QueryInto(mUnknown44, mSound, 0x4b79c1a9);
+        mFilter->SetMinDistance(MinDistance());
+        mFilter->SetMaxDistance(Unknown41());
+    }
+    if (!mSound->U00()) {
+        cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioSoundInstance.cpp", 1604).Printf(
+            gAudioLogCategory, 2, "Failed to initialize sound emitter.\n");
+        return false;
+    }
+    mProperties = new cRZPropertySet;
+    return true;
+}
+
+bool cTSAudioSoundInstance::CreateDefaultSound() {
+    if (TestFlag(10)) {
+        cRZAutoRefCount<ITSSound> sound;
+        cIGZCOM* com = GetCOM();
+        if (sound) {
+            ITSSound* old = sound;
+            sound.mPtr = 0;
+            old->Release();
+        }
+        com->GetClassObject(0x8b0446df, 0x206077d2, (void**)sound.AsPPObj());
+        if (!sound) {
+            cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioSoundInstance.cpp", 0x809).Printf(
+                gAudioLogCategory, 2, "Failed to instantiate sound emitter.\n");
+            return false;
+        }
+        if (&sound != &mSound) mSound = sound.mPtr;
+        QuerySoundFaces();
+        mFilter->SetMinDistance(MinDistance());
+        mFilter->SetMaxDistance(Unknown41());
+    } else {
+        cRZAutoRefCount<ITSSound> sound;
+        cIGZCOM* com = GetCOM();
+        if (sound) {
+            ITSSound* old = sound;
+            sound.mPtr = 0;
+            old->Release();
+        }
+        com->GetClassObject(0xa99b181a, 0x206077d2, (void**)sound.AsPPObj());
+        if (!sound) {
+            cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioSoundInstance.cpp", 0x819).Printf(
+                gAudioLogCategory, 2, "Failed to instantiate sound emitter.\n");
+            return false;
+        }
+        if (&sound != &mSound) mSound = sound.mPtr;
+    }
+    if (!mSound->U00()) {
+        cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioSoundInstance.cpp", 0x821).Printf(
+            gAudioLogCategory, 2, "Failed to initialize sound emitter.\n");
+        return false;
+    }
+    mSound->U13(Unknown32());
+    return true;
 }
 
 bool cTSAudioSoundInstance::Unknown67() {
