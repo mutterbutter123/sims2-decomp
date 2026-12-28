@@ -9245,6 +9245,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/NeighborQueries.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetSelectorByGUID@@YAPAVcITSObjectSelector@@I@Z": "a054aad0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/ObjectToolQueries.cpp": {
   "category": "game",
   "functions": {
