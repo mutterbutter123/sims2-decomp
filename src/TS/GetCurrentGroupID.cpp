@@ -10,7 +10,7 @@ public:
     virtual void GlobalsUnknown08();
     virtual void GlobalsUnknown09();
     virtual void GlobalsUnknown10();
-    virtual void GlobalsUnknown11();
+    virtual uint32 GetOutfitGroup();  // guess
     virtual uint32 GetCurrentGroupID();  // guess
 };
 
@@ -22,4 +22,12 @@ uint32 GetCurrentGroupID()
     if (!globals)
         return 0;
     return globals->GetCurrentGroupID();
+}
+
+uint32 GetOutfitGroup()
+{
+    cITSGlobals* globals = GetTSGlobals();
+    if (!globals)
+        return 0;
+    return globals->GetOutfitGroup();
 }
