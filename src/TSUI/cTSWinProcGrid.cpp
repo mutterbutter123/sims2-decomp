@@ -53,6 +53,50 @@ public:
     virtual void Win37();
     virtual void Win38();
     virtual cIGZWin* GetChildWindow(uint32 id);  // guess
+    virtual void Win40();  // guess
+    virtual void Win41();  // guess
+    virtual void Win42();  // guess
+    virtual void Win43();  // guess
+    virtual void Win44();  // guess
+    virtual void Win45();  // guess
+    virtual void Win46();  // guess
+    virtual void Win47();  // guess
+    virtual void Win48();  // guess
+    virtual int GetWidth();  // guess
+    virtual int GetHeight();  // guess
+    virtual void Win51();  // guess
+    virtual void Win52();  // guess
+    virtual void Win53();  // guess
+    virtual void Win54();  // guess
+    virtual void Win55();  // guess
+    virtual void Win56();  // guess
+    virtual void Win57();  // guess
+    virtual void Win58();  // guess
+    virtual void Win59();  // guess
+    virtual void Win60();  // guess
+    virtual void Win61();  // guess
+    virtual void Win62();  // guess
+    virtual void Win63();  // guess
+    virtual void Win64();  // guess
+    virtual void Win65();  // guess
+    virtual void Win66();  // guess
+    virtual void Win67();  // guess
+    virtual void Win68();  // guess
+    virtual void Win69();  // guess
+    virtual void Win70();  // guess
+    virtual void Win71();  // guess
+    virtual void Win72();  // guess
+    virtual void Win73();  // guess
+    virtual void Win74();  // guess
+    virtual void Win75();  // guess
+    virtual void Win76();  // guess
+    virtual void Win77();  // guess
+    virtual void Win78();  // guess
+    virtual void Win79();  // guess
+    virtual void Win80();  // guess
+    virtual void Win81();  // guess
+    virtual void Win82();  // guess
+    virtual uint32 SetFlag(uint32 mask, uint32 value);  // guess
 };
 
 class cUIParams {  // guess
@@ -69,12 +113,23 @@ public:
 template <class T>
 class cWinPtr {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
+    cWinPtr(T* pointer = 0) : mPtr(pointer) {
+        if (pointer) pointer->AddRef();
+    }
     cWinPtr(const cWinPtr& other) : mPtr(other.mPtr) {
         if (mPtr) mPtr->AddRef();
     }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
+    }
+    // Not matching yet
+    void** AsPPVoid() {
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+        return reinterpret_cast<void**>(&mPtr);
     }
     T* mPtr;
 };
@@ -125,6 +180,8 @@ public:
     bool HasStyle(uint32 style, bool exact);
     void SetStyle(uint32 style, bool value);  // guess
     bool BindStandardControls();              // guess
+    bool BindScrollbar(cIGZWin* root, uint32 controlId, uint32 iid, void** out);  // guess
+    void MeasureLayoutMargins(cIGZWin* container, uint32 thumbAreaId, uint32 mode);  // guess
     void SelectIndex(uint32 index);
     void SelectIndex(int index, bool select, bool keep, bool notify);  // guess
     void SyncSelection();
@@ -134,7 +191,7 @@ public:
     virtual void Grid25();
     virtual void Grid26();
     virtual void Grid27();
-    virtual void Grid28();
+    virtual bool CreateCell(cIGZWin* root, cThumbnailItem* sampleCell);  // guess
     virtual void DestroyThumbnail(cThumbnailItem& item);  // guess
     virtual void Grid30();
     virtual void Grid31();
@@ -155,7 +212,6 @@ public:
 
     int GetGridMode();                                        // guess
     bool IsSelectedKey(int key);                              // guess
-    bool Select(int index, bool select, bool keep, bool notify);  // guess
     void ClearSelection();                                    // guess
 
     std::vector<cThumbnailItem> mItems;                    // guess
@@ -240,18 +296,18 @@ bool cTSWinProcGrid::onThumbnailClicked(cIGZWin* window, cGZMessage& message) {
         break;
     case 1:
         if (flags & 2)
-            Select(key, !wasSelected, false, false);
+            SelectIndex(key, !wasSelected, false, false);
         else
-            Select(key, true, false, false);
+            SelectIndex(key, true, false, false);
         break;
     case 2:
         if (flags & 2)
-            Select(key, !wasSelected, true, false);
+            SelectIndex(key, !wasSelected, true, false);
         else
-            Select(key, true, false, false);
+            SelectIndex(key, true, false, false);
         break;
     case 3:
-        Select(key, !wasSelected, true, false);
+        SelectIndex(key, !wasSelected, true, false);
         break;
     }
     return IsSelectedKey(key) != wasSelected;
@@ -291,6 +347,53 @@ bool cTSWinProcGrid::HasStyle(uint32 style, bool exact) {
     uint32 masked = mStyles & style;
     if (exact) return masked == style;
     return masked != 0;
+}
+
+bool cTSWinProcGrid::BindStandardControls() {
+    BindScrollbar(mOwner.mPtr, 0x1008, 0x4b42da53, mUnknown158[0].AsPPVoid());
+    BindScrollbar(mOwner.mPtr, 0x2008, 0x4b42da53, mUnknown158[1].AsPPVoid());
+
+    cThumbnailItem sampleCell;
+    if (CreateCell(mOwner.mPtr, &sampleCell)) {
+        cIGZWin* const cell = sampleCell.first.mPtr;
+        if (cell) {
+            mUnknown1c[4] = cell->GetWidth();
+            mUnknown1c[5] = cell->GetHeight();
+        }
+        DestroyThumbnail(sampleCell);
+    }
+
+    mUnknown11c[0] = mOwner.mPtr->GetChildWindow(0x1004);
+    mUnknown11c[1] = mOwner.mPtr->GetChildWindow(0x2004);
+    mUnknown124[0] = mOwner.mPtr->GetChildWindow(0x1005);
+    mUnknown124[1] = mOwner.mPtr->GetChildWindow(0x2005);
+    mUnknown12c[0] = mOwner.mPtr->GetChildWindow(0x1002);
+    mUnknown12c[1] = mOwner.mPtr->GetChildWindow(0x2002);
+    mUnknown13c[0] = mOwner.mPtr->GetChildWindow(0x1003);
+    mUnknown13c[1] = mOwner.mPtr->GetChildWindow(0x2003);
+    mUnknown134[0] = mOwner.mPtr->GetChildWindow(0x1001);
+    mUnknown134[1] = mOwner.mPtr->GetChildWindow(0x2001);
+    mUnknown60[0] = mOwner.mPtr->GetChildWindow(0x1007);
+    mUnknown60[1] = mOwner.mPtr->GetChildWindow(0x2007);
+    mUnknown14c[0] = mOwner.mPtr->GetChildWindow(0x1009);
+    mUnknown14c[1] = mOwner.mPtr->GetChildWindow(0x2009);
+
+    if (mUnknown68[0]) mUnknown68[0]->SetFlag(1, 0);
+    if (mUnknown68[1]) mUnknown68[1]->SetFlag(1, 0);
+
+    mUnknown68[0] = mOwner.mPtr->GetChildWindow(0x1000);
+    mUnknown68[1] = mOwner.mPtr->GetChildWindow(0x2000);
+    mUnknown70[0] = mOwner.mPtr->GetChildWindow(0x100a);
+    mUnknown70[1] = mOwner.mPtr->GetChildWindow(0x200a);
+    mUnknown58[0] = mOwner.mPtr->GetChildWindow(0x1006);
+    mUnknown58[1] = mOwner.mPtr->GetChildWindow(0x2006);
+    mUnknown154 = mOwner.mPtr->GetChildWindow(0x4000);
+
+    cIGZWin* const collapsedRoot = (mUnknown68[0] ? mUnknown68[0] : mOwner).mPtr;
+    cIGZWin* const expandedRoot = (mUnknown68[1] ? mUnknown68[1] : mOwner).mPtr;
+    MeasureLayoutMargins(collapsedRoot, 0x1006, 0);
+    MeasureLayoutMargins(expandedRoot, 0x2006, 1);
+    return true;
 }
 
 bool cTSWinProcGrid::Init(cIGZWin* window, cGZMessage& message) {

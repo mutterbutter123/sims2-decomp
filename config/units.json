@@ -25015,6 +25015,7 @@
    "??1?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@QAE@XZ": "a06069a8",
    "??1cTSWinProcGrid@@UAE@XZ": "a074668e",
    "?Attach@cTSWinProcGrid@@QAE_NPAVcIGZWin@@I@Z": "a074705f",
+   "?BindStandardControls@cTSWinProcGrid@@QAE_NXZ": "a0747fce",
    "?HasStyle@cTSWinProcGrid@@QAE_NI_N@Z": "a07467f7",
    "?Init@cTSWinProcGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a074892f",
    "?SelectIndex@cTSWinProcGrid@@QAEXI@Z": "a07c6fbe",
@@ -25041,6 +25042,7 @@
    "__ehhandler$??1?$cWinPtr@VcIGZWin@@@@QAE@XZ": "a0d18a50",
    "__ehhandler$??1?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@QAE@XZ": "a0d18b50",
    "__ehhandler$??1cTSWinProcGrid@@UAE@XZ": "a0d18b40",
+   "__ehhandler$?BindStandardControls@cTSWinProcGrid@@QAE_NXZ": "a0d628a8",
    "__ehhandler$?Init@cTSWinProcGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d4c667"
   },
   "profile": "cpp_size"
