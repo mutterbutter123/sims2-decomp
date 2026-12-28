@@ -323,6 +323,10 @@ bool cTSWinProcFileThumbnailGrid::GetSelectedFile(cIGZString* path, bool* isTooB
     return true;
 }
 
+bool sSize::operator==(const sSize& other) const {
+    return mWidth == other.mWidth && mHeight == other.mHeight;
+}
+
 // Not matching yet
 bool sSize::operator!=(const sSize& other) const {
     return mWidth != other.mWidth || mHeight != other.mHeight;
