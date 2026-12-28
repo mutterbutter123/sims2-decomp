@@ -7077,6 +7077,7 @@
  "?LoadIcons@cTSWinProcCollectionDialog@@QAEXXZ": "a07ba256",
  "?LoadInitLayers@cTSAudioAmbienceSystem@@QAEXXZ": "a0224ce3",
  "?LoadInterests@cTSWinProcPanelInterests@@QAEXXZ": "a066213b",
+ "?LoadInventory@cTSWinProcInventoryGrid@@QAEXPAVcITSInventory@@PAUcGridFilter@@_N@Z": "a07c82da",
  "?LoadKeyAcceleratorResource@@YA_NIPAVcIGZWinKeyAccelerator@@@Z": "a074376f",
  "?LoadLanguageStrings@@YA_NPAVcRZLanguageManager@@I@Z": "a0c74831",
  "?LoadMajorInfo@cTSUICollegeSupport@@QAE_NXZ": "a072279b",

@@ -236,6 +236,7 @@ public:
     void SetStyle(uint32 flag, bool value);                             // guess
     void UpdateSelection();                                             // guess
     void SelectIndex(int index, bool select, bool keep, bool notify);   // guess
+    int GetSelectedIndex();                                             // guess
 
     std::vector<cThumbnailItem> mItems;  // guess
     uint32 mViewMode;       // guess
@@ -274,7 +275,10 @@ public:
     T* mPtr;
 };
 
-class cTSWinProcGrid2 : public cTSWinProcGrid {};
+class cTSWinProcGrid2 : public cTSWinProcGrid {
+public:
+    cTSWinProcGrid2();  // defined elsewhere; the constructor calls it
+};
 
 class cITSObject {  // guess
 public:
@@ -328,6 +332,8 @@ public:
     virtual short GetID();  // guess
 };
 
+class cITSInventory;  // guess
+
 class cTSInventory : public cIGZUnknown {  // guess
 public:
     cTSInventory(bool flag);
@@ -356,9 +362,161 @@ public:
     char mUnknown14[0xc];  // guess
 };
 
+struct cGridFilter {  // guess
+    virtual bool Accept(void* item);  // guess
+};
+
+class cITSPerson : public cIGZUnknown {  // guess
+public:
+    virtual void Person03();
+    virtual void Person04();
+    virtual void Person05();
+    virtual void Person06();
+    virtual void Person07();
+    virtual void Person08();
+    virtual void Person09();
+    virtual void Person10();
+    virtual void Person11();
+    virtual void Person12();
+    virtual void Person13();
+    virtual void Person14();
+    virtual void Person15();
+    virtual void Person16();
+    virtual void Person17();
+    virtual void Person18();
+    virtual void Person19();
+    virtual void Person20();
+    virtual void Person21();
+    virtual void Person22();
+    virtual void Person23();
+    virtual void Person24();
+    virtual void Person25();
+    virtual void Person26();
+    virtual void Person27();
+    virtual void Person28();
+    virtual void Person29();
+    virtual void Person30();
+    virtual void Person31();
+    virtual void Person32();
+    virtual void Person33();
+    virtual void Person34();
+    virtual void Person35();
+    virtual void Person36();
+    virtual void Person37();
+    virtual void Person38();
+    virtual void Person39();
+    virtual void Person40();
+    virtual void Person41();
+    virtual void Person42();
+    virtual void Person43();
+    virtual void Person44();
+    virtual void Person45();
+    virtual void Person46();
+    virtual void Person47();
+    virtual void Person48();
+    virtual void Person49();
+    virtual void Person50();
+    virtual void Person51();
+    virtual void Person52();
+    virtual void Person53();
+    virtual void Person54();
+    virtual void Person55();
+    virtual void Person56();
+    virtual void Person57();
+    virtual void Person58();
+    virtual void Person59();
+    virtual void Person60();
+    virtual void Person61();
+    virtual void Person62();
+    virtual void Person63();
+    virtual void Person64();
+    virtual void Person65();
+    virtual void Person66();
+    virtual void Person67();
+    virtual void Person68();
+    virtual void Person69();
+    virtual void Person70();
+    virtual void Person71();
+    virtual void Person72();
+    virtual void Person73();
+    virtual void Person74();
+    virtual void Person75();
+    virtual void Person76();
+    virtual void Person77();
+    virtual void Person78();
+    virtual void Person79();
+    virtual void Person80();
+    virtual void Person81();
+    virtual void Person82();
+    virtual void Person83();
+    virtual void Person84();
+    virtual void Person85();
+    virtual void Person86();
+    virtual void Person87();
+    virtual void Person88();
+    virtual void Person89();
+    virtual void Person90();
+    virtual void Person91();
+    virtual void Person92();
+    virtual void Person93();
+    virtual void Person94();
+    virtual void Person95();
+    virtual void Person96();
+    virtual void Person97();
+    virtual void Person98();
+    virtual void Person99();
+    virtual void Person100();
+    virtual void Person101();
+    virtual void Person102();
+    virtual void Person103();
+    virtual void Person104();
+    virtual void Person105();
+    virtual void Person106();
+    virtual void Person107();
+    virtual void Person108();
+    virtual void Person109();
+    virtual void Person110();
+    virtual void Person111();
+    virtual void Person112();
+    virtual void Person113();
+    virtual void Person114();
+    virtual void Person115();
+    virtual void Person116();
+    virtual void Person117();
+    virtual void Person118();
+    virtual void Person119();
+    virtual void Person120();
+    virtual void Person121();
+    virtual void Person122();
+    virtual void Person123();
+    virtual void Person124();
+    virtual void Person125();
+    virtual void Person126();
+    virtual void Person127();
+    virtual void Person128();
+    virtual void Person129();
+    virtual void Person130();
+    virtual void Person131();
+    virtual void Person132();
+    virtual void Person133();
+    virtual void Person134();
+    virtual void Person135();
+    virtual void Person136();
+    virtual void Person137();
+    virtual void Person138();
+    virtual void Person139();
+    virtual void Person140();
+    virtual void Person141();
+    virtual void Person142();
+    virtual void Person143();
+    virtual void Person144();
+    virtual void Person145();
+    virtual cITSInventory* GetInventory();  // slot 146, guess
+};
+
 class cTSWinProcInventoryGrid : public cTSWinProcGrid2 {
 public:
-    cTSWinProcInventoryGrid();
+    cTSWinProcInventoryGrid(bool ownsInventory);  // guess
     virtual ~cTSWinProcInventoryGrid();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool Init(void* a, void* b);
@@ -368,13 +526,22 @@ public:
     virtual void Reset(bool refresh);
     virtual cTSWinProcInventoryGridThumbnail* CreateThumbnail();  // guess
 
+    void SetInventory(cTSInventory* inventory);  // guess
+    short GetSelectedToken();                    // guess
+    int GetSelectedObjectId();                   // guess
+    void LoadPerson(cITSPerson* person, cGridFilter& filter, bool update);  // guess
+    void LoadInventory(cITSInventory* inventory, cGridFilter* filter, bool update);  // guess
+
     cRZAutoRefCount<cTSInventory> mInventory;  // guess
     std::vector<uint16> mTokens;               // guess
     bool mOwnsInventory;                       // guess
     bool mRemovable;                           // guess
 };
 
-cTSWinProcInventoryGrid::cTSWinProcInventoryGrid() {}  // guess
+cTSWinProcInventoryGrid::cTSWinProcInventoryGrid(bool ownsInventory)
+    : mOwnsInventory(ownsInventory), mRemovable(true) {
+    mInventory = new cTSInventory(true);
+}
 
 cTSWinProcInventoryGrid::~cTSWinProcInventoryGrid() {}
 
@@ -401,6 +568,32 @@ bool cTSWinProcInventoryGrid::Shutdown(void* a, void* b) {
 
 uint32 cTSWinProcInventoryGrid::GetItemCount() {
     return mTokens.size();
+}
+
+void cTSWinProcInventoryGrid::SetInventory(cTSInventory* inventory) {
+    mInventory = inventory;
+}
+
+short cTSWinProcInventoryGrid::GetSelectedToken() {
+    int index = GetSelectedIndex();
+    if (index == -1)
+        return -1;
+    return mTokens[index];
+}
+
+int cTSWinProcInventoryGrid::GetSelectedObjectId() {
+    int index = GetSelectedIndex();
+    if (index == -1)
+        return 0;
+    cITSObject* object = mInventory->GetObject(mTokens[index]);
+    if (!object)
+        return 0;
+    return object->GetID();
+}
+
+void cTSWinProcInventoryGrid::LoadPerson(cITSPerson* person, cGridFilter& filter, bool update) {
+    cITSInventory* inventory = person ? person->GetInventory() : 0;
+    LoadInventory(inventory, &filter, update);
 }
 
 // Not matching yet
