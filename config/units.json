@@ -24994,27 +24994,51 @@
  "src/TSUI/cTSWinProcGrid.cpp": {
   "category": "game",
   "copies": {
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@HPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@HPAX@std@@@1@@Z": "a01c024b",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@HPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@HPAX@std@@@1@PAU?$_Tree_node@HPAX@1@@Z": "a01c026b",
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@QAEPAU?$_Tree_node@HPAX@2@U?$_Tree_id@PAU?$_Tree_node@HPAX@std@@@2@QAU32@@Z": "a0143f5f",
    "?clear@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAEXXZ": "a022ea82"
   },
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Destroy_range@V?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@std@@@std@@YAXPAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@0@QAU10@AAV?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@0@@Z": "a063de7a",
+   "??$_Emplace@ABH@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_Tree_node@HPAX@std@@_N@1@ABH@Z": "a01c01b9",
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@HPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@HPAX@std@@@1@@Z": "a01c024b",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@HPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@HPAX@std@@@1@PAU?$_Tree_node@HPAX@1@@Z": "a01c026b",
    "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBI_N@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBI_N@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBI_N@std@@PAX@std@@@1@PAU01@@Z": "a0218351",
+   "??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a01cbd45",
+   "??1?$cWinPtr@VcIGZWin@@@@QAE@XZ": "a01cbd45",
    "??1?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@QAE@XZ": "a06069a8",
+   "??1cTSWinProcGrid@@UAE@XZ": "a074668e",
    "?Attach@cTSWinProcGrid@@QAE_NPAVcIGZWin@@I@Z": "a074705f",
    "?HasStyle@cTSWinProcGrid@@QAE_NI_N@Z": "a07467f7",
+   "?Init@cTSWinProcGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a074892f",
    "?SelectIndex@cTSWinProcGrid@@QAEXI@Z": "a07c6fbe",
+   "?SetGridMode@cTSWinProcGrid@@QAEXH@Z": "a0747e1c",
+   "?SetShowNames@cTSWinProcGrid@@QAEX_N@Z": "a0747d75",
    "?SyncSelection@cTSWinProcGrid@@QAEXXZ": "a0748759",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@QAEPAU?$_Tree_node@HPAX@2@U?$_Tree_id@PAU?$_Tree_node@HPAX@std@@@2@QAU32@@Z": "a0143f5f",
+   "?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@QAEXPAU?$_Tree_node@HPAX@2@@Z": "a014405e",
+   "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@QAEXPAU?$_Tree_node@HPAX@2@@Z": "a014411f",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162",
+   "?_Tidy@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBI_N@std@@@std@@@std@@@std@@@std@@@std@@QAEXXZ": "a014416d",
+   "?_Tidy@?$list@U?$pair@$$CBI_N@std@@V?$allocator@U?$pair@$$CBI_N@std@@@2@@std@@AAEXXZ": "a022207d",
+   "?_Tidy@?$vector@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@V?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@2@@std@@AAEXXZ": "a0641023",
    "?clear@?$_Hash@V?$_Umap_traits@I_NV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBI_N@std@@@2@$0A@@std@@@std@@QAEXXZ": "a0225a46",
    "?clear@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAEXXZ": "a022ea82",
    "?clear@?$list@U?$pair@$$CBI_N@std@@V?$allocator@U?$pair@$$CBI_N@std@@@2@@std@@QAEXXZ": "a0225a90",
    "?clear@?$vector@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@V?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@2@@std@@QAEXXZ": "a06cf329",
    "?onCommand@cTSWinProcGrid@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0748b8a",
-   "?onDetach@cTSWinProcGrid@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0748c31"
+   "?onDetach@cTSWinProcGrid@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0748c31",
+   "?onThumbnailClicked@cTSWinProcGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0748c8f"
   },
   "locals": {
-   "__ehhandler$??1?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@QAE@XZ": "a0d18b50"
+   "__ehhandler$??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a0d18a50",
+   "__ehhandler$??1?$cWinPtr@VcIGZWin@@@@QAE@XZ": "a0d18a50",
+   "__ehhandler$??1?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@QAE@XZ": "a0d18b50",
+   "__ehhandler$??1cTSWinProcGrid@@UAE@XZ": "a0d18b40",
+   "__ehhandler$?Init@cTSWinProcGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d4c667"
   },
   "profile": "cpp_size"
  },
