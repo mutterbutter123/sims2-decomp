@@ -447,7 +447,7 @@
   },
   "profile": "cpp_noeh"
  },
- "src/GZ/cGZBufferColorType.size.cpp": {
+ "src/GZ/cGZBufferColorType_size.cpp": {
   "category": "game",
   "functions": {
    "?GetBits@cGZBufferColorType@@QAEJJ@Z": "a05ba211"
