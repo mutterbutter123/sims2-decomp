@@ -86,6 +86,7 @@ public:
     virtual bool Read(void* buffer, unsigned long length); // guess
     bool ReadXored(void* buffer, unsigned long offset, unsigned long length);  // guess
     bool ReadAll(std::vector<unsigned char>& buffer, unsigned long maxSize);   // guess
+    unsigned long DataLength();  // guess
 
     char mUnknown04[0x98];     // guess
     unsigned long mUnknown9C;  // guess
@@ -152,6 +153,7 @@ public:
 };
 
 extern uint8 gFontRenderLookup[32][32][32];  // guess
+uint8 gFontRenderTableReady;  // guess
 
 void operator delete(void* p, unsigned int size);
 
@@ -326,6 +328,9 @@ public:
     void FinalRelease();
     void BuildAntialiasingLookupArray();
     int GetSizeClass() const;  // guess
+    long UnderlineThickness() const;  // guess
+    long ThaiSign(uint16 ch);  // guess
+    bool HasThai(const uint16* text, unsigned long length);  // guess
     bool GetTextAsUnicode(const void* text, unsigned long length, uint16*& chars, unsigned long& count, int extra,
                           bool flag);
     uint32 ConvertCharToUnicode(const void* text, unsigned long length, unsigned long* used);
@@ -481,7 +486,6 @@ bool cGZFont::Unknown65(FontBuffer* buffer, unsigned long width, unsigned long h
     return true;
 }
 
-// Not matching yet
 uint16 BlendFontColors(uint32 color1, uint32 color2, int alpha) {  // guess
     uint16 green = gFontRenderLookup[(color1 >> 6) & 0x1f][(color2 >> 6) & 0x1f][alpha];
     uint16 red = gFontRenderLookup[color1 >> 11][color2 >> 11][alpha];
@@ -489,7 +493,21 @@ uint16 BlendFontColors(uint32 color1, uint32 color2, int alpha) {  // guess
     return (uint16)((((red << 5) | green) << 6) | blue);
 }
 
-// Not matching yet
+uint16 BlendFontColors4444(uint32 color1, uint32 color2, int alpha) {  // guess
+    uint16 red = gFontRenderLookup[(color1 >> 8) & 0x0f][(color2 >> 8) & 0x0f][alpha];
+    uint16 green = gFontRenderLookup[(color1 >> 4) & 0x0f][(color2 >> 4) & 0x0f][alpha];
+    uint16 blue = gFontRenderLookup[color1 & 0x0f][color2 & 0x0f][alpha];
+    return (uint16)((((((red | 0xf0) << 4) | green) << 4)) | blue);
+}
+
+cGZBufferFontRenderer::cGZBufferFontRenderer() {
+    mRefCount = 0;
+    if (!gFontRenderTableReady) {
+        BuildLookupTable();
+        gFontRenderTableReady = 1;
+    }
+}
+
 bool cGZBufferFontRenderer::BuildLookupTable() {
     for (int r = 0; r < 32; r++) {
         for (int g = 0; g < 32; g++) {
@@ -564,7 +582,10 @@ bool cRZFile::ReadAll(std::vector<unsigned char>& buffer, unsigned long maxSize)
     }
 }
 
-// Not matching yet
+long ReadCallback(cRZFile* file, void* buffer, unsigned long offset, unsigned long length) {  // guess
+    return file->ReadXored(buffer, offset, length);
+}
+
 bool cRZFile::ReadXored(void* buffer, unsigned long offset, unsigned long length) {
     unsigned char* p = (unsigned char*)buffer;
     SeekToPosition(mUnknown9C + offset);
@@ -579,6 +600,10 @@ bool cRZFile::ReadXored(void* buffer, unsigned long offset, unsigned long length
         return true;
     }
     return false;
+}
+
+unsigned long cRZFile::DataLength() {
+    return Length() - mUnknown9C;
 }
 
 // Not matching yet
@@ -876,7 +901,6 @@ long cGZFont::GetLineHeight() {
     return mSpacingY + mLineHeight;
 }
 
-// Not matching yet
 int cGZFont::GetSizeClass() const {
     if (mSize < 0x18)
         return 1;
@@ -975,6 +999,50 @@ long cGZFont::GetAdvanceWidth(const void* text, unsigned long length) {
             return data->mAdvance + mSpacingX;
     }
     return 0;
+}
+
+long cGZFont::UnderlineThickness() const {
+    if (mSize < 0x10)
+        return 1;
+    if (mSize < 0x1a)
+        return 2;
+    if (mSize < 0x24)
+        return 3;
+    return 4;
+}
+
+long cGZFont::ThaiSign(uint16 ch) {
+    if (ch < 0x0e0d || ch > 0x0e4d)
+        return 0;
+    switch (ch) {
+    case 0x0e0d:
+    case 0x0e31:
+    case 0x0e33:
+    case 0x0e34:
+    case 0x0e35:
+    case 0x0e36:
+    case 0x0e37:
+    case 0x0e47:
+    case 0x0e4d:
+        return 1;
+    case 0x0e48:
+    case 0x0e49:
+    case 0x0e4a:
+    case 0x0e4b:
+    case 0x0e4c:
+        return 3;
+    }
+    return 0;
+}
+
+bool cGZFont::HasThai(const uint16* text, unsigned long length) {
+    const uint16* p = text;
+    const uint16* end = text + length;
+    for (; p < end; p++) {
+        if (ThaiSign(*p))
+            return true;
+    }
+    return false;
 }
 
 // Not matching yet.
@@ -1121,15 +1189,14 @@ void cGZFont::CalculateTextArea(const void* text, unsigned long length, cRZRect&
         if (fit) {
             if (lines) {
                 long lineHeight = GetLineHeight();
-                long height = CalculateNumberOfLines(text, length, rect.mRight - rect.mLeft) * lineHeight;
-                rect.mBottom = height + rect.mTop;
+                rect.mBottom = rect.mTop + CalculateNumberOfLines(text, length, rect.mRight - rect.mLeft) * lineHeight;
             } else {
                 long width = CalculateWidthOfLines(text, length, rect.mBottom - rect.mTop);
                 rect.mRight = rect.mLeft + width;
             }
         } else {
             rect.mRight = GetStringWidth(text, length) + rect.mLeft;
-            rect.mBottom = GetLineHeight() + rect.mTop;
+            rect.mBottom = rect.mTop + GetLineHeight();
         }
     } else {
         rect.mRight = rect.mLeft;
