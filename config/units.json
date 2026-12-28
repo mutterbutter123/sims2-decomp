@@ -9178,6 +9178,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/BusinessLotQueries.cpp": {
+  "category": "game",
+  "functions": {
+   "?FindBusinessInfo@@YAPAVcITSBusinessInfo@@I@Z": "a054a860"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/Expansion.cpp": {
   "category": "game",
   "functions": {
