@@ -195,6 +195,9 @@ public:
 cTSUserToolUndoableModularStairs::cTSUserToolUndoableModularStairs() {  // guess
 }
 
+cTSUserToolUndoableModularStairs::~cTSUserToolUndoableModularStairs() {
+}
+
 long cTSUserToolUndoableModularStairs::CommitSelf() {
     if (mMode == 1) {
         LinkObjects();
