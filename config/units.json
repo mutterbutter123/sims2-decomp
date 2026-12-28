@@ -71,6 +71,7 @@
   "category": "game",
   "functions": {
    "?GimexCloseRead@@YG_NPAUGimexStream@@@Z": "a087d7dd",
+   "?GimexGetFormatCount@@YGHXZ": "a087d7f6",
    "?GimexSetType@@YGXH@Z": "a087d96b"
   },
   "locals": {},
