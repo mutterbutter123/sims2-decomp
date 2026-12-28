@@ -532,6 +532,7 @@ public:
 
 class cITSProperty {  // guess
 public:
+    // Not matching yet
     virtual ~cITSProperty() {}
 };
 
