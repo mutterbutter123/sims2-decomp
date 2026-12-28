@@ -12,7 +12,7 @@ public:
     cRZHTTPClient();  // guess
     virtual void HTTP00();
     virtual void HTTP01();
-    virtual void HTTP02();
+    virtual void Release();  // guess
     virtual void HTTP03();
     virtual void Init();
     void Shutdown(bool wait);
@@ -177,7 +177,7 @@ public:
     virtual void Init();
     virtual void Shutdown();
     virtual void Cache03();
-    virtual void Cache04();
+    virtual void Release();  // guess
     virtual bool GetCacheDirectory(cRZString& directory);
     virtual bool SetCacheDirectory(const cRZString& directory);
     virtual void Cache07();
@@ -195,6 +195,7 @@ public:
     cRZFTPClient();  // guess
     virtual void FTP00();  // guess
     virtual void FTP01();  // guess
+    virtual void Release();  // guess
     void Init();
     void Shutdown(bool wait);
     void SetOwner(void* owner);  // guess
@@ -358,6 +359,7 @@ public:
 class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {
 public:
     cRZSystemService(uint32 unknownA, uint32 unknownB);  // guess
+    virtual ~cRZSystemService();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
 };
@@ -444,6 +446,30 @@ cGZWWWSystem::cGZWWWSystem()
     mFTPClient = new cRZFTPClient;
     mFTPClient->FTP01();
     mFTPClient->SetOwner(this);
+}
+
+cGZWWWSystem::~cGZWWWSystem() {
+    Shutdown();
+    if (mCache) {
+        mCache->Release();
+        mCache = 0;
+    }
+    if (mCookieManager) {
+        mCookieManager->Release();
+        mCookieManager = 0;
+    }
+    if (mHTTPClient) {
+        mHTTPClient->Release();
+        mHTTPClient = 0;
+    }
+    if (mFTPClient) {
+        mFTPClient->Release();
+        mFTPClient = 0;
+    }
+    if (mDefaultTarget) {
+        mDefaultTarget->Release();
+        mDefaultTarget = 0;
+    }
 }
 
 bool cGZWWWSystem::QueryInterface(uint32 id, void** out) {
@@ -1130,6 +1156,9 @@ bool cRZCookieManager::CopyString(const std::string& from, std::string& to) {
 }
 
 Cookie::Cookie() {}
+
+// Not matching yet
+cIGZWWWSystem::Job::Job() {}
 
 cIGZWWWSystem::Job::~Job() {}
 
