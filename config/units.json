@@ -2,6 +2,7 @@
  "src/GZ/FastAllocate.cpp": {
   "category": "game",
   "functions": {
+   "?Allocate@cRZFastAllocator@@QAEPAXII@Z": "a01c70cc",
    "?FastAllocate@@YAPAXI@Z": "a01be3b0"
   },
   "locals": {},
@@ -19613,6 +19614,14 @@
    "?SetBrushWidthChoice@cTSUserToolTerrainPaint@@UAEXI@Z": "a0690609",
    "?Shutdown@cTSUserToolTerrainPaint@@UAE_NXZ": "a0690dad",
    "?UpdateCursorNow@cTSUserToolTerrainPaint@@UAEXXZ": "a0690867"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSUserToolTerrainPaint_RefreshBrush.cpp": {
+  "category": "game",
+  "functions": {
+   "?RefreshBrush@cTSUserToolTerrainPaint@@QAEXXZ": "a0690d29"
   },
   "locals": {},
   "profile": "cpp_size"
