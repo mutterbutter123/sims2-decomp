@@ -231,6 +231,47 @@ public:
     virtual bool DoMessage(cIGZWin* window, cGZMessage& message);
 };
 
+// Only the slots up to GZSetFocus (vtable offset 0x98) are needed here.  // guess
+class cIGZWinMgr : public cIGZUnknown {
+public:
+    virtual void Mgr03();
+    virtual void Mgr04();
+    virtual bool GetMainWinAs(uint32 id, void** out);
+    virtual void Plot();
+    virtual bool GZWinMsgPost_Keyboard(uint32 type, uint32 data1, uint32 data2);
+    virtual bool GZWinMsgPost_Mouse(uint32 type, long x, long y, uint32 flags);
+    virtual void Mgr09();
+    virtual bool SendMessageToTarget(cIGZWin* window, cGZMessage& message);
+    virtual bool SendMessageToTarget(cIGZWin* window, uint32 type, uint32 data1, uint32 data2, uint32 data3);
+    virtual void PostMessageToTarget(cIGZWin* window, const cGZMessage& message);
+    virtual void PostMessageToTarget(cIGZWin* window, uint32 type, uint32 data1, uint32 data2, uint32 data3);
+    virtual void ProcessPostedMessages();
+    virtual bool ProcessMouseMessage(cGZMessage& message);
+    virtual bool ProcessKeyboardMessage(cGZMessage& message);
+    virtual void Mgr17();
+    virtual bool AddWindowToValidList(cIGZWin* window);
+    virtual bool RemoveWindowFromValidList(cIGZWin* window);
+    virtual void CleanUpWindowReferences(cIGZWin* window);
+    virtual bool DestroyWindow(cIGZWin* window);
+    virtual bool IsWindowValid(cIGZWin* window);
+    virtual cIGZWin* GetWindowFromPoint(long x, long y);
+    virtual bool SetCurrentMouseWin(cIGZWin* window);
+    virtual void Mgr25();
+    virtual void Mgr26();
+    virtual void AddWindowToTickList(cIGZWin* window);
+    virtual void RemoveWindowFromTickList(cIGZWin* window);
+    virtual void Mgr29();
+    virtual bool GZSetCapture(cIGZWin* window);
+    virtual bool GZReleaseCapture(cIGZWin* window);
+    virtual long GZShowCursor(bool show);
+    virtual void Mgr33();
+    virtual void GetCursorScreenPosition(long& x, long& y);
+    virtual void GetCursorRelativePosition(cIGZWin* window, long& x, long& y);
+    virtual void Mgr36();
+    virtual void Mgr37();
+    virtual cIGZWin* GZSetFocus(cIGZWin* window);  // guess
+};
+
 class cGZWin : public cIGZWin {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -249,11 +290,13 @@ public:
     uint32 GetWinFillColor();
     bool IsVisible();
     void SetInitializationFlag(uint32 enabled);  // guess
+    bool IsChild(cIGZWin* window);  // guess
     bool SetFocusChild(cIGZWin* window);  // guess
     void SetDragOrigin(long x, long y);  // guess
 
 private:
-    char mUnknown04[8];
+    cIGZWinMgr* mWinMgr;  // guess
+    char mUnknown08[4];
     uint32 mRefCount;  // guess
     char mUnknown10[0x4c];
     cIGZWin* mUnknown5C;  // guess
@@ -364,6 +407,14 @@ void cGZWin::Refresh() {
             }
         }
     }
+}
+
+bool cGZWin::SetFocusChild(cIGZWin* window) {
+    if (IsChild(window)) {
+        mWinMgr->GZSetFocus(window);
+        return true;
+    }
+    return false;
 }
 
 bool cGZWin::Win153(cIGZWin* previous) {
