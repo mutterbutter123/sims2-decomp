@@ -22,6 +22,8 @@ class cIGZFontRenderer : public cIGZUnknown {};
 
 class cIGZSystemService : public cIGZUnknown {
 public:
+    virtual bool Init() = 0;                     // guess
+    virtual bool Shutdown() = 0;                 // guess
     virtual uint32 GetServiceID() = 0;           // guess
     virtual void SetServiceID(uint32 id) = 0;    // guess
     virtual uint32 GetServicePriority() = 0;     // guess
@@ -117,14 +119,14 @@ public:
     void FinalRelease();
     bool FontSetName(long id, const cIGZString& name);
 
-    bool mbInitialized;                     // 0x08  guess
-    long mRefCount;                         // 0x0c  guess
-    uint32 mServiceID;                      // 0x10  guess
-    uint32 mUnknown14;                      // 0x14  guess
-    long mUnantialiasedMinimum;             // 0x18  guess
-    long mUnantialiasedMaximum;             // 0x1c  guess
-    int mCodePage;                          // 0x20  guess
-    cIGZFontRenderer* mpRenderer;           // 0x24  guess
+    bool mbInitialized = false;             // 0x08  guess
+    long mRefCount = 0;                     // 0x0c  guess
+    uint32 mServiceID = 0x20673960;         // 0x10  guess
+    uint32 mUnknown14 = 0;                  // 0x14  guess
+    long mUnantialiasedMinimum = 0;         // 0x18  guess
+    long mUnantialiasedMaximum = 0;         // 0x1c  guess
+    int mCodePage = 0;                      // 0x20  guess
+    cIGZFontRenderer* mpRenderer = 0;       // 0x24  guess
     tNameMap mNames;                        // 0x28  guess
     tSystemNameMap mSystemNames;            // 0x30  guess
     tFamilyMap mFamilies;                   // 0x38  guess
@@ -134,9 +136,7 @@ public:
 };
 
 // Not matching yet
-cGZFontSys::cGZFontSys()
-    : mbInitialized(false), mRefCount(0), mServiceID(0x20673960), mUnknown14(0), mUnantialiasedMinimum(0),
-      mUnantialiasedMaximum(0), mCodePage(0), mpRenderer(0) {
+cGZFontSys::cGZFontSys() {
     mExtensions.emplace_back(cRZString(kFontExtension0));
     mExtensions.emplace_back(cRZString(kFontExtension1));
     mExtensions.emplace_back(cRZString(kFontExtension2));
@@ -238,14 +238,14 @@ void cGZFontSys::SetDefaultFontRenderer(cIGZFontRenderer* renderer) {
     mpRenderer = renderer;
 }
 
-// Not matching yet
 void cGZFontSys::SetDefaultUnantialiasedSizeRange(long minimum, long maximum, const cIGZString* name) {
     if (name) {
         if (minimum >= maximum) {
             mSizeRanges.erase(cRZString(*name));
         } else {
-            std::pair<const cRZString, std::pair<long, long> > entry(cRZString(*name),
-                                                                     std::pair<long, long>(minimum, maximum));
+            cRZString key(*name);
+            const std::pair<const cRZString, std::pair<long, long> > entry(
+                key, std::pair<long, long>(minimum, maximum));
             mSizeRanges.insert(entry);
         }
     } else {
@@ -339,51 +339,49 @@ bool cGZFontSys::AddSubstitution(const cIGZString& name, const cIGZString& subst
         mSubstitutions.insert(entry);
         it = mSubstitutions.find(key);
     }
-    if (it != mSubstitutions.end())
-        it->second.emplace_back(cRZString(substitution));
+    if (it != mSubstitutions.end()) {
+        cRZString alias(substitution);
+        std::vector<cRZString>& list = it->second;
+        list.push_back(alias);
+    }
     return true;
 }
 
-// Not matching yet
 uint32 cGZFontSys::EnumerateFontSubstitutions(const cIGZString& name, cIGZString** substitutions, uint32 count) {
-    uint32 total;
     cRZString key(name);
     tSubstitutionMap::iterator it = mSubstitutions.find(key);
     if (it != mSubstitutions.end()) {
-        total = it->second.size();
+        const std::vector<cRZString>& aliases = it->second;
+        uint32 total = aliases.size();
         if (total > count)
             total = count;
         for (uint32 i = 0; i < count; i++) {
-            const cRZString& candidate = it->second[i];
-            if (substitutions[i]) {
-                substitutions[i]->FromChar(candidate.c_str(), candidate.size());
-            }
+            if (!substitutions[i])
+                continue;
+            const cRZString& alias = aliases[i];
+            substitutions[i]->FromChar(alias.c_str(), alias.size());
         }
-    } else {
-        total = 0;
+        return total;
     }
-    return total;
+    return 0;
 }
 
-// Not matching yet
 bool cGZFontSys::IsFontAvailable(const cIGZString& name, uint32 style, long size) {
     cRZString lowerName(name);
     lowerName.MakeLower();
-    tNameMap::iterator found = mNames.find(lowerName);
-    bool result = false;
-    if (found != mNames.end()) {
-        for (tFamilyMap::iterator it = mFamilies.begin(), end = mFamilies.end(); it != end; ++it) {
-            if (it->second.mStyle == (style & 3)) {
-                cRZString familyName(it->second.mName);
-                familyName.MakeLower();
-                if (familyName == lowerName) {
-                    result = true;
-                    break;
-                }
-            }
+    if (mNames.find(lowerName) != mNames.end()) {
+        uint32 wanted = size & 3;
+        tFamilyMap::iterator end = mFamilies.end();
+        for (tFamilyMap::iterator it = mFamilies.begin(); it != end; ++it) {
+            if (it->second.mStyle != wanted)
+                continue;
+            cRZString familyName(it->second.mName);
+            familyName.MakeLower();
+            if (familyName == lowerName)
+                return true;
         }
     }
-    return result;
+    return false;
 }
 
 bool cGZFontSys::IsSubstitutionAvailable(const cIGZString& name, cIGZString& substitution) {
