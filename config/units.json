@@ -20711,6 +20711,16 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSTrackEntryDtor.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSTrackEntry@@QAE@XZ": "a0717ccf"
+  },
+  "locals": {
+   "__ehhandler$??1cTSTrackEntry@@QAE@XZ": "a0d18e90"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSTutorialEpisodeInfo.cpp": {
   "category": "game",
   "functions": {
