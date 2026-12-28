@@ -1450,6 +1450,7 @@ int cTSWantSimulator::ForwardA() {
     return mForward->Forward05();
 }
 
+// Not matching yet
 void cTSWantSimulator::Unknown45(short id) {
     if (!id) return;
     std::map<short, long>& pending = *reinterpret_cast<std::map<short, long>*>(mUnknownF8 + 4);
