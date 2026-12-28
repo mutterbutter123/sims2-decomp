@@ -1,11 +1,35 @@
 #include <stddef.h>
 
+class cRZCriticalSection {  // guess
+public:
+    char mData[0x1c];  // guess
+};
+
+// The game's lock helpers take the section as a stack argument (cdecl).
+void LockCriticalSection(cRZCriticalSection* section);    // guess
+void UnlockCriticalSection(cRZCriticalSection* section);  // guess
+
 class cRZFastAllocator {  // guess
 public:
-    void* Allocate(size_t size, unsigned int flags);  // guess
+    void* Allocate(unsigned int size, unsigned int flags);          // guess
+    void* AllocateInternal(unsigned int size, unsigned int flags);  // guess
+    void Free(void* ptr);
+
+    char mData[0x4ec];           // guess
+    cRZCriticalSection* mpLock;  // 0x4ec  guess
 };
 
 extern cRZFastAllocator gFastAllocator;  // guess
+
+void* cRZFastAllocator::Allocate(unsigned int size, unsigned int flags) {
+    cRZCriticalSection* lock = mpLock;
+    if (lock)
+        LockCriticalSection(lock);
+    void* result = AllocateInternal(size, flags);
+    if (lock)
+        UnlockCriticalSection(lock);
+    return result;
+}
 
 void* FastAllocate(size_t size) {  // guess
     return gFastAllocator.Allocate(size, 0);

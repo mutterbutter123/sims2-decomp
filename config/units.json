@@ -2,6 +2,7 @@
  "src/GZ/FastAllocate.cpp": {
   "category": "game",
   "functions": {
+   "?Allocate@cRZFastAllocator@@QAEPAXII@Z": "a01c70cc",
    "?FastAllocate@@YAPAXI@Z": "a01be3b0"
   },
   "locals": {},
