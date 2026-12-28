@@ -61,6 +61,7 @@
  "src/GZ/Gimex.cpp": {
   "category": "game",
   "functions": {
+   "?GimexCloseWrite@@YG_NPAUGimexStream@@@Z": "a087d987",
    "?GimexWriteFrame@@YG_NPAUGimexStream@@PAUcGZGimexInfo@@PAXI@Z": "a087d9ad"
   },
   "locals": {},
