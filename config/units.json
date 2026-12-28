@@ -331,6 +331,14 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cFreshRecordReader.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cFreshRecordReader@@QAE@PAVcIGZUnknown@@@Z": "a09a70c0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cFreshScore.cpp": {
   "category": "game",
   "functions": {
@@ -4797,6 +4805,14 @@
   "functions": {
    "??0CellData@cIGZWinGrid@@QAE@JJJJJJ@Z": "a0940a3e",
    "??2CellData@cIGZWinGrid@@SAPAXI@Z": "a0940e68"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/GZ/cGZWinGrid_CellFormat.cpp": {
+  "category": "game",
+  "functions": {
+   "??0CellFormat@cIGZWinGrid@@QAE@XZ": "a0940a6e"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -10801,6 +10817,16 @@
   },
   "locals": {},
   "profile": "cpp_size"
+ },
+ "src/TS/cStockInventory.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cStockInventory@@QAE@XZ": "a054da10"
+  },
+  "locals": {
+   "__ehhandler$??1cStockInventory@@QAE@XZ": "a0d18e90"
+  },
+  "profile": "cpp"
  },
  "src/TS/cTSAlbumEntryLoader.cpp": {
   "category": "game",
@@ -27012,6 +27038,7 @@
    "?OnButtonPressed@cTSWinProcSeasonSequenceUIDialog@@UAE_NI@Z": "a07d8261",
    "?OnQuadrantButtonPressed@cTSWinProcSeasonSequenceUIDialog@@QAE_NI@Z": "a07d8320",
    "?QueryInterface@cTSWinProcSeasonSequenceUIDialog@@UAE_NIPAPAX@Z": "a07d8448",
+   "?Select@cTSSeasonButtons@@QAE_NI@Z": "a07dc8f5",
    "?SetPopoutVisible@cTSWinProcSeasonSequenceUIDialog@@QAE_NH_N@Z": "a07d84a4",
    "?SetQuadrantSeason@cTSWinProcSeasonSequenceUIDialog@@QAE_NHI@Z": "a07d84cd",
    "?Show@cTSWinProcSeasonSequenceUIDialog@@UAEX_N0@Z": "a07d84fc",
@@ -27056,6 +27083,14 @@
    "__ehhandler$?Initialize@cTSWinProcSelectCollectionDialog@@UAE_NPAPAVcIGZWin@@@Z": "a0d2077d",
    "__ehhandler$?onAttach@cTSWinProcSelectCollectionDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d697c4"
   },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSWinProcSelectGrid.cpp": {
+  "category": "game",
+  "functions": {
+   "?Restore@cTSWinProcSelectGrid@@QAEXH_N@Z": "a07c810a"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcSelectItemsDialog.cpp": {
