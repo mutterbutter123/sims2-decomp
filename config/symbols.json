@@ -8356,6 +8356,7 @@
  "?StopAnimations@cTSWinProcWantThumbnail@@QAEXXZ": "a0665553",
  "?StopCellExternal@cFreshCellPlayer@@QAE_NPAVcFreshCell@@@Z": "a0b0f9f9",
  "?StopCursor@cTSUserToolBase@@QAEXXZ": "a079b90d",
+ "?StopCursor@cTSUserToolGroundCursor@@QAEXXZ": "a079b90d",
  "?StopCursor@cTSUserToolWall@@QAEXXZ": "a079b90d",
  "?StopDragScrollTimer@cGZWinTextEdit@@QAEXXZ": "a0952495",
  "?StopPreview@cTSWinProcEditCustomPlaylistDialog@@QAEXH@Z": "a07193eb",

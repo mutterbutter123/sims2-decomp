@@ -146,7 +146,6 @@ public:
     void HideCursorB();  // guess
     cIClassFactory* GetService();  // guess
     void SetCursor(bool value);  // guess
-    void StopCursor();  // guess
 
     uint32 mUnknown04[6];
 };
@@ -197,6 +196,7 @@ public:
 class cTSUserToolGroundCursor : public cTSUserToolObject {
 public:
     virtual bool Shutdown();
+    void StopCursor();  // guess
 };
 
 
@@ -462,4 +462,8 @@ void cTSUserToolRoof::UpdatePreview() {
 
 void cTSUserToolRoof::RemovePreview() {
     if (mPreview && mPreview->GetInfo().mCount) mPreview->SetVisible(0);
+}
+
+bool IsFloorRoofType(int type) {
+    return type == 6 || type == 7 || type == 8 || type == 9 || type == 10 || type == 11;
 }
