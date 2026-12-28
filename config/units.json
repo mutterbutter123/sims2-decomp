@@ -29020,6 +29020,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/sg/DesignMode.cpp": {
+  "category": "game",
+  "functions": {
+   "?FindObject@@YAPAVcITSObject@@H@Z": "a03abe70"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "third_party/lua-5.0/src/lapi.c": {
   "category": "library",
   "functions": {
