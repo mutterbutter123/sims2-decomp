@@ -8568,6 +8568,19 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZRandom.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cRZRandom@@QAE@I@Z": "a01b8bc8",
+   "?RandomDoubleRangeUniform@cRZRandom@@QAENNN@Z": "a01b8c48",
+   "?RandomDoubleUniform@cRZRandom@@QAENXZ": "a01b8c78",
+   "?RandomSint32RangeUniform@cRZRandom@@QAEJJJ@Z": "a01b8d47",
+   "?RandomUint32Uniform@cRZRandom@@QAEIXZ": "a01b8d75",
+   "?Seed@cRZRandom@@QAEXI@Z": "a01b8ecb"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZRect.cpp": {
   "category": "game",
   "functions": {
