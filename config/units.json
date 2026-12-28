@@ -19687,6 +19687,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolGardenPlot_PlaceStart.cpp": {
+  "category": "game",
+  "functions": {
+   "?PlaceStart@cTSUserToolGardenPlot@@QAEXABUcTSLocation@@@Z": "a06b52a5"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolGroundCursor.cpp": {
   "category": "game",
   "functions": {
