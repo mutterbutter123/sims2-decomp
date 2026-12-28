@@ -5401,6 +5401,7 @@
  "?AddRef@cTSObject@@UAEIXZ": "a052dc40",
  "?AddRef@cTSPersistSystem@@UAEIXZ": "a01dab30",
  "?AddRef@cTSRoutingSlot@@UAEIXZ": "a0148fb0",
+ "?AddRef@cTSSimulator@@UAEIXZ": "a0192140",
  "?AddRef@cTSWantInstance@@UAEIXZ": "a0145260",
  "?AddRef@cTSWebService@@UAEIXZ": "a01cc320",
  "?AddRef@cTSWinBtn@@UAEIXZ": "a06288ed",
