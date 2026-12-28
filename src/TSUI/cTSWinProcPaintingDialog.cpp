@@ -122,6 +122,8 @@ public:
     virtual bool OnOk();                      // guess
     virtual bool OnCancel();                  // guess
 
+    bool ShowNotice(uint32, uint32, uint32, int, int, int);  // guess
+
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
 };
 
@@ -156,6 +158,12 @@ public:
 
     bool OnSelChange();                                                   // guess
     bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);      // guess
+    bool ShowHelp();                                                    // guess
+    bool RefreshPictures();                                             // guess
+    bool SetFitMode(uint32 mode);                                       // guess
+    bool ListPictures();                                                // guess
+    void UpdatePreview();                                               // guess
+    void UpdateTabs();                                                  // guess
     void ApplyPainting();   // guess
     void UpdateUnknown1();  // guess
     void UpdateUnknown2();  // guess
@@ -230,4 +238,41 @@ bool cTSWinProcCustomPaintingDialog::OnOk() {
 void cTSWinProcCustomPaintingDialog::ApplyPainting() {
     ReadPainting();
     if (ValidatePainting() && PreparePainting()) CommitPainting();
+}
+
+bool cTSWinProcCustomPaintingDialog::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
+    if (!window) return false;
+    switch (message.mData2) {
+    case 0xa1:
+        return OnCancel();
+    case 0xa2:
+        return OnOk();
+    case 0xa3:
+        return RefreshPictures();
+    case 0x55550001:
+        return ShowHelp();
+    }
+    if (message.mData2 >= 0xb1 && message.mData2 <= 0xb3)
+        return SetFitMode(message.mData2 - 0xb1);
+    return false;
+}
+
+bool cTSWinProcCustomPaintingDialog::ShowHelp() {
+    return ShowNotice(0xe6, 0x30, 0x7f96c284, 0, 0, 0);
+}
+
+bool cTSWinProcCustomPaintingDialog::RefreshPictures() {
+    ListPictures();
+    UpdatePreview();
+    UpdateUnknown8();
+    return true;
+}
+
+bool cTSWinProcCustomPaintingDialog::SetFitMode(uint32 mode) {
+    if (mode != mUnknown24[5]) {  // offset 0x38
+        mUnknown24[5] = mode;
+        UpdatePreview();
+    }
+    UpdateTabs();
+    return true;
 }
