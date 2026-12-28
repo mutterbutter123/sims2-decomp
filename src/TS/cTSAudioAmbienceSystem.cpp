@@ -113,6 +113,10 @@ public:
     virtual void Layer03();
     virtual void Layer04();
     virtual void Update(uint32 seconds);  // guess
+    virtual void Layer06();
+    virtual void Layer07();
+    virtual void Layer08();
+    virtual void SetActive(bool active);  // guess
 };
 
 class cITSAudioAmbienceSystem : public cIGZUnknown {  // guess
@@ -383,6 +387,16 @@ bool cTSAudioAmbienceSystem::OnTick(uint32 elapsed) {
         }
     }
     return true;
+}
+
+void cTSAudioAmbienceSystem::SetEnabled(bool enabled) {
+    // The game expands the bool comparison into separate tests instead of a single cmp.
+    if ((enabled && !mEnabled) || (!enabled && mEnabled)) {
+        for (std::list<cITSAudioAmbienceLayer*>::iterator it = mLayers.begin(), end = mLayers.end(); it != end;
+             ++it)
+            (*it)->SetActive(enabled);
+    }
+    mEnabled = enabled;
 }
 
 void cTSAudioAmbienceSystem::ResetLayerIterators() {
