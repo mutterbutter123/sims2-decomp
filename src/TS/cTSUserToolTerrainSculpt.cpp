@@ -436,6 +436,7 @@ public:
     virtual void InitBrushContext(const cTSLocation& location);  // guess
     void InitBrush(long id, long left, long top, long right, long bottom);  // guess
     void Done();  // guess
+    void ApplyBrush(void* params);  // guess
 
     uint32 mUnknown04[8];
     uint32 mUnknown24;
@@ -445,9 +446,6 @@ public:
     int mUnknown34;
     uint32 mUnknown38[11];
 };
-
-// External function at 0xa079b957 that the game calls
-void __fastcall BrushFunction(cTSUserToolTerrainBrush* brush, void* params);
 
 class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
 };
@@ -719,35 +717,32 @@ void cTSUserToolTerrainSculpt::OnDrag(const cTSLocation& location) {
 }
 
 void cTSUserToolTerrainSculpt::ApplyTerrainSculptBrush(const cTSLocation& location) {
-    // The game uses a specific float conversion pattern for coordinates
+    // The game reuses the argument slot as scratch space for intermediate values.
+    // Use a union to force the compiler to reuse the same stack location.
+    union {
+        float f;
+        int i;
+    } temp;
     
-    // Convert mX: reinterpret as float, add 12582912.0f, then bit manipulation
-    float x_temp = *(float*)&location.mX + 12582912.0f;
-    int x_bits = *(int*)&x_temp + (int)0xb4c00000;
-    float x_result = (float)x_bits;
+    // Build 12-byte params struct
+    struct Params { float x, y; int level; } params;
+    
+    // Convert mX: reinterpret as float, add magic constant, bit manipulation, convert back
+    temp.f = *(float*)&location.mX;
+    temp.f = temp.f + 12582912.0f;
+    temp.i = temp.i + (int)0xb4c00000;
+    params.x = (float)temp.i;
     
     // Convert mY: same pattern
-    float y_temp = *(float*)&location.mY + 12582912.0f;
-    int y_bits = *(int*)&y_temp + (int)0xb4c00000;
-    float y_result = (float)y_bits;
+    temp.f = *(float*)&location.mY;
+    temp.f = temp.f + 12582912.0f;
+    temp.i = temp.i + (int)0xb4c00000;
+    params.y = (float)temp.i;
     
-    // mLevel stays as int
-    int level = location.mLevel;
+    params.level = location.mLevel;
     
-    // Build params struct
-    struct BrushParams {
-        float x;
-        float y;
-        int level;
-    };
-    BrushParams params;
-    params.x = x_result;
-    params.y = y_result;
-    params.level = level;
-    
-    // Call the external function with the brush object (this+0x64) and params
-    cTSUserToolTerrainBrush* brush = (cTSUserToolTerrainBrush*)((char*)this + 0x64);
-    BrushFunction(brush, &params);
+    // Call ApplyBrush on the brush subobject at this+0x64
+    ((cTSUserToolTerrainBrush*)((char*)this + 0x64))->ApplyBrush(&params);
 }
 
 void cTSUserToolTerrainSculpt::SetInverted(uint32 inverted) {
