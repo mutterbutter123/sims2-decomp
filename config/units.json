@@ -22029,7 +22029,11 @@
   "category": "game",
   "functions": {
    "??0cTSUIThumbnailFactoryFenceArch@@QAE@XZ": "a0733817",
+   "??0cTSUIThumbnailFactoryFloorPattern@@QAE@XZ": "a0734716",
+   "??0cTSUIThumbnailFactoryWallPattern@@QAE@XZ": "a0733ec0",
    "??1cTSUIThumbnailFactoryFenceArch@@UAE@XZ": "a0733836",
+   "??1cTSUIThumbnailFactoryFloorPattern@@UAE@XZ": "a0734735",
+   "??1cTSUIThumbnailFactoryWallPattern@@UAE@XZ": "a0733edf",
    "??_GcTSUIThumbnailFactoryAwning@@UAEPAXI@Z": "a073686e",
    "??_GcTSUIThumbnailFactoryCANHObjects@@UAEPAXI@Z": "a073ab7f",
    "??_GcTSUIThumbnailFactoryDeckFoundation@@UAEPAXI@Z": "a0735556",
@@ -22044,10 +22048,14 @@
    "??_GcTSUIThumbnailFactorySimHeadShadow@@UAEPAXI@Z": "a072dfd1",
    "??_GcTSUIThumbnailFactoryTerrainPattern@@UAEPAXI@Z": "a0734ddd",
    "??_GcTSUIThumbnailFactoryWallPattern@@UAEPAXI@Z": "a0733ef1",
-   "?Create@cTSUIThumbnailFactoryFenceArch@@SAPAVcITSUIThumbnailFactory@@XZ": "a0733867"
+   "?Create@cTSUIThumbnailFactoryFenceArch@@SAPAVcITSUIThumbnailFactory@@XZ": "a0733867",
+   "?Create@cTSUIThumbnailFactoryFloorPattern@@SAPAVcITSUIThumbnailFactory@@XZ": "a0734766",
+   "?Create@cTSUIThumbnailFactoryWallPattern@@SAPAVcITSUIThumbnailFactory@@XZ": "a0733f10"
   },
   "locals": {
-   "__ehhandler$?Create@cTSUIThumbnailFactoryFenceArch@@SAPAVcITSUIThumbnailFactory@@XZ": "a0d5496d"
+   "__ehhandler$?Create@cTSUIThumbnailFactoryFenceArch@@SAPAVcITSUIThumbnailFactory@@XZ": "a0d5496d",
+   "__ehhandler$?Create@cTSUIThumbnailFactoryFloorPattern@@SAPAVcITSUIThumbnailFactory@@XZ": "a0d5496d",
+   "__ehhandler$?Create@cTSUIThumbnailFactoryWallPattern@@SAPAVcITSUIThumbnailFactory@@XZ": "a0d5496d"
   },
   "profile": "cpp_size"
  },
