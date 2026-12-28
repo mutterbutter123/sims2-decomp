@@ -18,6 +18,8 @@ struct cGZPersistResourceKey {
 // guess: 8-byte lock object used for each group of members.
 class cRZCriticalSection {
 public:
+    cRZCriticalSection();  // guess
+    ~cRZCriticalSection();  // guess
     virtual void Unknown00();
     virtual void Lock();  // guess
     virtual void Unlock();  // guess
@@ -128,6 +130,17 @@ public:
     virtual bool IsGarbageCollectionActive();  // guess
 };
 
+// guess: default cache strategy created with the manager.
+class cGZPersistCacheStrategyBasic : public cIGZPersistCacheStrategy {
+public:
+    cGZPersistCacheStrategyBasic();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+
+    char mUnknown04[0x30];  // guess
+};
+
 // guess: list element that holds a reference.
 class cCacheStrategyRef {
 public:
@@ -206,10 +219,13 @@ public:
 };
 class cRZUnknownMT : public cIGZUnknown {
 public:
+    virtual ~cRZUnknownMT();
     char mUnknown04[0x14];
 };
 class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {
 public:
+    cRZSystemService(uint32 id, uint32 priority);  // guess
+    virtual ~cRZSystemService();
     virtual bool QueryInterface(uint32 id, void** out);
 };
 
@@ -219,6 +235,8 @@ class cIGZPersistResourceManager : public cIGZUnknown {};
 
 class cGZPersistResourceManager : public cIGZPersistResourceManager, public cRZSystemService {
 public:
+    cGZPersistResourceManager();
+    virtual ~cGZPersistResourceManager();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -275,6 +293,7 @@ public:
     virtual bool ReadRecord(const cGZPersistResourceKey& key, cIGZPersistResourceFactory* factory, cIGZPersistDBSegment* segment, uint32 id, void** out, uint32 flags, cIGZUnknown* unknown);
     virtual bool Shutdown();
     virtual bool OnIdle(uint32 time);
+    static void* Create();  // guess
 
     uint32 GetDefaultGroupID() {
         mIDLock.Lock();
@@ -315,6 +334,17 @@ cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
     }
     return *this;
 }
+
+void* cGZPersistResourceManager::Create() {
+    return new cGZPersistResourceManager;
+}
+
+cGZPersistResourceManager::cGZPersistResourceManager()
+    : cRZSystemService(0x56b906e, 0xf4240), mNextInstanceID(0xffff), mDefaultGroupID(0) {
+    mStrategies.push_front(cCacheStrategyRef(new cGZPersistCacheStrategyBasic));
+}
+
+cGZPersistResourceManager::~cGZPersistResourceManager() {}
 
 bool cGZPersistResourceManager::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -905,7 +935,6 @@ bool cGZPersistResourceManager::ReadRecord(const cGZPersistResourceKey& key, cIG
     return result;
 }
 
-// Not matching yet
 bool cGZPersistResourceManager::Shutdown() {
     mCacheLock.Lock();
     for (tStrategyIterator it = mStrategies.begin(); it != mStrategies.end(); ++it) {
