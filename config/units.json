@@ -12696,6 +12696,7 @@
    "?FillDeviceMap@cTSCameraMouseController@@$4PPPPPPPM@A@AEXPAVcIInputDeviceMap@nGZEvent@@@Z": "a0cbff5f",
    "?HandleRequest@cTSCameraMouseController@@$4PPPPPPPM@A@AE_NKKABUcIEventHeader@nGZEvent@@@Z": "a0cc034b",
    "?NumAttributes@cTSCameraMouseController@@$4PPPPPPPM@A@AEIXZ": "a0cc055b",
+   "?NumAttributes@cTSCameraMouseController@@UAEIXZ": "a0cc0570",
    "?ObjectPosition@cTSCameraMouseController@@UAE?AUcVector3@@XZ": "a0cc05c0",
    "?OnUpdateTargetSet@cTSCameraMouseController@@$4PPPPPPPM@A@AEXPAVcIViewerRefNode@nGZSceneGraph@@@Z": "a0cc05dc",
    "?OnUpdateTargetSet@cTSCameraMouseController@@UAEXPAVcIViewerRefNode@nGZSceneGraph@@@Z": "a0cc05f0",
