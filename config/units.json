@@ -70,6 +70,7 @@
  "src/GZ/Gimex_size.cpp": {
   "category": "game",
   "functions": {
+   "?GimexCloseRead@@YG_NPAUGimexStream@@@Z": "a087d7dd",
    "?GimexSetType@@YGXH@Z": "a087d96b"
   },
   "locals": {},
@@ -28953,6 +28954,14 @@
   },
   "locals": {},
   "profile": "cpp_noeh"
+ },
+ "src/rz/LockCriticalSection.cpp": {
+  "category": "game",
+  "functions": {
+   "?LockCriticalSection@@YAXPAVcRZCriticalSection@@@Z": "a01c7667"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
  },
  "src/rz/RZMemset.cpp": {
   "category": "game",
