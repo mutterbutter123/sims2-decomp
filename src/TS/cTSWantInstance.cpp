@@ -337,32 +337,33 @@ public:
 
 // Block of fixed-size objects; the page allocator that owns it is shared by the engine.
 struct cRZPage {  // guess
-    uint32 mUnknown0;
-    uint32 mUnknown4;
+    cRZPage* mPrev;     // guess
+    cRZPage* mNext;     // guess
     void* mFreeList;    // guess
     uint32 mUsedCount;  // guess
 };
 
 class cRZPagePool {  // guess
 public:
+    virtual void Method00();  // guess
+    virtual void Method01();  // guess
+    virtual cRZPage* CreatePage();  // guess
+    virtual void DestroyPage(cRZPage* page);  // guess
+
     void FreePage(cRZPage* page);     // guess
     void ReusePage(cRZPage* page);    // guess
+    void* AllocatePage();             // guess
+
+    cRZPage* mAvailable;  // guess
+    cRZPage* mFull;       // guess
 };
 extern cRZPagePool gPagePool;  // guess
 
 class cTSWantInstance : public cITSWantInstance, public cIGZSerializable {
 public:
     cTSWantInstance();
-    static void operator delete(void* ptr) {
-        cRZPage* page = reinterpret_cast<cRZPage*>(reinterpret_cast<uint32>(ptr) & 0xfffff000);
-        *static_cast<void**>(ptr) = page->mFreeList;
-        page->mFreeList = ptr;
-        page->mUsedCount -= 1;
-        if (page->mUsedCount == 0)
-            gPagePool.FreePage(page);
-        else if (page->mUsedCount == 0x40000033)
-            gPagePool.ReusePage(page);
-    }
+    static void* operator new(uint32 size);
+    static void operator delete(void* ptr);
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -414,8 +415,35 @@ public:
     unsigned char mFlags;                // +0x38 // guess
 };
 
-cTSWantInstance::cTSWantInstance() {}  // guess
+// Not matching yet
+cTSWantInstance::cTSWantInstance()
+    : mRefCount(0), mOwner(0), mWantID(0), mSubject(), mUnknown20(), mContext(),
+      mScore(0), mInfluenceScore(0), mTimeWhenAchieved(0), mPriority(0), mFlags(0) {}
+
 cTSWantInstance::~cTSWantInstance() {}
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cTSWantInstance::operator new(uint32 size) {
+    void* ptr = gPagePool.mAvailable->mFreeList;
+    if (!ptr) ptr = gPagePool.AllocatePage();
+    gPagePool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gPagePool.mAvailable->mUsedCount++;
+    return ptr;
+}
+
+// Not matching yet
+void cTSWantInstance::operator delete(void* ptr) {
+    if (ptr) {
+        cRZPage* page = reinterpret_cast<cRZPage*>(reinterpret_cast<uint32>(ptr) & 0xfffff000);
+        *static_cast<void**>(ptr) = page->mFreeList;
+        page->mFreeList = ptr;
+        page->mUsedCount -= 1;
+        if (page->mUsedCount == 0)
+            gPagePool.FreePage(page);
+        else if (page->mUsedCount == 0x40000033)
+            gPagePool.ReusePage(page);
+    }
+}
 
 uint32 cTSWantInstance::AddRef() {
     return ++mRefCount;
@@ -674,5 +702,3 @@ bool cTSWantInstance::Compare(int comparison, long left, long right) {  // guess
         return true;
     }
 }
-
-
