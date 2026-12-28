@@ -450,6 +450,19 @@ public:
     char mData[0xc];                  // guess
 };
 
+class cITSPopupWindow : public cIGZUnknown {  // guess
+public:
+    virtual void Popup03();
+    virtual void Popup04();
+    virtual void Hide();  // guess
+};
+
+class cITSPopup : public cIGZUnknown {  // guess
+public:
+    virtual void Popup03();
+    virtual cITSPopupWindow* GetWindow();  // guess
+};
+
 class cITSWinProcEnthusiasmThumbnail : public cIGZUnknown {  // guess
 public:
     virtual void SetInterestID(uint32 id);                                // guess
@@ -483,7 +496,7 @@ public:
     cWinPtr<cIGZWinElement> mStar;                // guess
     cRZAutoRefCount<cITSNeighbor> mNeighbor;      // guess
     uint32 mInterestID;                           // guess
-    uint32 mUnknown28;                            // guess
+    cITSPopup* mPopup;                            // guess
 };
 
 // Not matching yet
@@ -619,4 +632,9 @@ void cTSWinProcEnthusiasmThumbnail::Refresh(cIGZUnknown* info) {
             }
         }
     }
+}
+
+void cTSWinProcEnthusiasmThumbnail::OnDecrease() {
+    // The game doesn't check the window returned by GetWindow() either.
+    if (mPopup) mPopup->GetWindow()->Hide();
 }
