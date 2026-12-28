@@ -9192,6 +9192,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/GetObjectByKey.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetObjectByKey@@YA_NABUcGZPersistResourceKey@@PAPAX@Z": "a0b60b40"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/TS/IntSet.cpp": {
   "category": "game",
   "functions": {
