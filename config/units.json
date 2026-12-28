@@ -331,6 +331,14 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cFreshRecordReader.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cFreshRecordReader@@QAE@PAVcIGZUnknown@@@Z": "a09a70c0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cFreshScore.cpp": {
   "category": "game",
   "functions": {
@@ -27036,6 +27044,7 @@
    "?OnButtonPressed@cTSWinProcSeasonSequenceUIDialog@@UAE_NI@Z": "a07d8261",
    "?OnQuadrantButtonPressed@cTSWinProcSeasonSequenceUIDialog@@QAE_NI@Z": "a07d8320",
    "?QueryInterface@cTSWinProcSeasonSequenceUIDialog@@UAE_NIPAPAX@Z": "a07d8448",
+   "?Select@cTSSeasonButtons@@QAE_NI@Z": "a07dc8f5",
    "?SetPopoutVisible@cTSWinProcSeasonSequenceUIDialog@@QAE_NH_N@Z": "a07d84a4",
    "?SetQuadrantSeason@cTSWinProcSeasonSequenceUIDialog@@QAE_NHI@Z": "a07d84cd",
    "?Show@cTSWinProcSeasonSequenceUIDialog@@UAEX_N0@Z": "a07d84fc",

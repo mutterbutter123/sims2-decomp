@@ -8,23 +8,31 @@
 template <>
 class cRZAutoRefCount<cIGZUnknown> {  // guess
 public:
+// Not matching yet
     cRZAutoRefCount() : mPtr(0) {}
+// Not matching yet
     explicit cRZAutoRefCount(cIGZUnknown* other) : mPtr(other) {
         if (mPtr) mPtr->AddRef();
     }
+// Not matching yet
     cRZAutoRefCount(const cRZAutoRefCount& other) : mPtr(other.mPtr) {
         if (mPtr) mPtr->AddRef();
     }
+// Not matching yet
     ~cRZAutoRefCount() {
         if (mPtr) mPtr->Release();
     }
     cRZAutoRefCount& operator=(cIGZUnknown* other);
+// Not matching yet
     cRZAutoRefCount& operator=(const cRZAutoRefCount& other) {
         if (&other != this) operator=(other.mPtr);
         return *this;
     }
+// Not matching yet
     cIGZUnknown* operator->() const { return mPtr; }
+// Not matching yet
     operator cIGZUnknown*() const { return mPtr; }
+// Not matching yet
     cIGZUnknown** AsPPObj() { return &mPtr; }
     cIGZUnknown* mPtr;
 };
