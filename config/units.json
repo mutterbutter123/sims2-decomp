@@ -25014,6 +25014,7 @@
    "?QueryInterface@cTSWinProcLivePanelBase@@W7AE_NIPAPAX@Z": "a0778d92",
    "?QueryInterface@cTSWinProcLivePanelBase@@WBE@AE_NIPAPAX@Z": "a0778d9a",
    "?QueryInterface@cTSWinProcLivePanelBase@@WBI@AE_NIPAPAX@Z": "a0778da2",
+   "?RefreshSeasonWheel@cTSWinProcLivePanelBase@@QAEXXZ": "a0779200",
    "?SetLastOpenPanel@cTSWinProcLivePanelBase@@QAEXJ@Z": "a0778dca",
    "?SetOpenPanel@cTSWinProcLivePanelBase@@QAEXJ@Z": "a0778daa",
    "?Shutdown@cTSWinProcLivePanelBase@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0779525",
