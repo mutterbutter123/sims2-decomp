@@ -4,7 +4,46 @@
 // guess: names of the shared music strings and the simple sound interface used for the intro.
 extern const char* const gMusicQualityFull;  // guess
 extern const char* const gMusicTypeNHood;    // guess
+extern const char* const gMusicTypeBuild;    // guess
+extern const char* const gMusicTypeBuy;      // guess
 extern const char* const gMusicTypeCAS;      // guess
+
+class cLogStream {  // guess
+public:
+    cLogStream(int level, const char* file, int line);
+    virtual void Stream00();
+    virtual void Stream04();
+    virtual void Printf(uint32 category, int level, const char* format, ...);  // guess
+    uint32 mData[3];
+};
+extern uint32 gAudioMusicLogCategory;  // guess
+
+class cRZLock {  // guess
+public:
+    virtual void Lock0();
+    virtual void Lock();    // guess
+    virtual void Unlock();  // guess
+};
+
+class cRZAutoLock {
+public:
+// Not matching yet
+    cRZAutoLock(cRZLock* lock) : mpLock(lock) { mpLock->Lock(); }
+// Not matching yet
+    virtual ~cRZAutoLock() { mpLock->Unlock(); }
+
+    cRZLock* mpLock;  // guess
+};
+
+class cTSAudioMusicDirectory {  // guess
+public:
+    void Shutdown();  // guess
+};
+
+class cTSAudioMusicManagerState {  // guess
+public:
+    void Shutdown();  // guess
+};
 
 class cIGZMessage2StandardEx : public cIGZMessage2Standard {  // guess
 public:
@@ -12,7 +51,7 @@ public:
     virtual void Message06();
     virtual void Message07();
     virtual void Message08();
-    virtual void Message09();
+    virtual uint32 Message09();  // guess
     virtual void Message0a();
     virtual void Message0b();
     virtual void Message0c();
@@ -97,6 +136,10 @@ bool cTSAudioMusicManager::QueryInterface(uint32 id, void** out) {
         return true;
     }
     return false;
+}
+
+uint32 cTSAudioMusicManager::AddRef() {
+    return ++mRefCount;
 }
 
 uint32 cTSAudioMusicManager::Release() {
@@ -251,18 +294,16 @@ uint64 cTSAudioMusicManager::GetMusicCategoryId(const cIGZString& name) {
     return 0;
 }
 
-// Not matching yet.
 const std::list<uint32>* cTSAudioMusicManager::GetMusicCategoryTrackList(uint64 category) {
     cRZAutoRefCount<cTSMusicDirectory> directory;
-    return _FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj())) ? directory->GetTrackList()
-                                                                                              : &mEmptyTrackList;
+    if (_FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj()))) return directory->GetTrackList();
+    return &mEmptyTrackList;
 }
 
-// Not matching yet.
 uint64 cTSAudioMusicManager::GetMusicCategoryTrackId(uint64 category, const cIGZString& name) {
     cRZAutoRefCount<cTSMusicDirectory> directory;
-    return _FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj())) ? directory->GetTrackId(name)
-                                                                                              : 0;
+    if (_FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj()))) return directory->GetTrackId(name);
+    return 0;
 }
 
 bool cTSAudioMusicManager::IsMusicSource(uint32 group, uint32 instance, uint32 key) {
@@ -275,18 +316,16 @@ bool cTSAudioMusicManager::IsMusicSource(uint32 group, uint32 instance, uint32 k
     return false;
 }
 
-// Not matching yet.
 void cTSAudioMusicManager::EnableMusicTrack(uint64 category, uint64 track, bool enabled) {
     cRZAutoRefCount<cTSMusicDirectory> directory;
     if (_FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj())))
         directory->EnableTrack(track, enabled);
 }
 
-// Not matching yet.
 bool cTSAudioMusicManager::GetMusicTrackEnabledState(uint64 category, uint64 track) {
     cRZAutoRefCount<cTSMusicDirectory> directory;
-    return _FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj())) ? directory->IsTrackEnabled(track)
-                                                                                              : true;
+    if (_FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj()))) return directory->IsTrackEnabled(track);
+    return true;
 }
 
 void cTSAudioMusicManager::Pause(float time) {
@@ -416,6 +455,91 @@ bool cTSAudioMusicManager::_HandleTransitionMessages(cIGZMessage2Standard* messa
         Start(0, 0, 0, type, quality);
     }
     return true;
+}
+
+bool cTSAudioMusicManager::_HandleLotMessage(cIGZMessage2Standard* message) {
+    uint32 mode = static_cast<cIGZMessage2StandardEx*>(message)->Message09();
+    switch (mode) {
+    case 5:
+        SetMusicState(0xec313961, false, false);
+        StopAll();
+        {
+            cRZString quality(gMusicQualityFull);
+            cRZString type(gMusicTypeNHood);
+            Start(0, 0, 0, type, quality);
+        }
+        break;
+    case 3:
+        if (mUnknown64[0] == 0xec313967) {
+            SetMusicState(0x0d8a50ad, false, false);
+            StopAll();
+            {
+                cRZString quality(gMusicQualityFull);
+                cRZString type(gMusicTypeBuy);
+                Start(0, 0, 0, type, quality);
+            }
+        } else {
+            QueueMusicState(0x0d8a50ad, true);
+            QueueMusicStart(0, gMusicTypeBuy);
+        }
+        break;
+    case 4:
+        if (mUnknown64[0] == 0xec313967) {
+            SetMusicState(0xec31396a, false, false);
+            StopAll();
+            {
+                cRZString quality(gMusicQualityFull);
+                cRZString type(gMusicTypeBuild);
+                Start(0, 0, 0, type, quality);
+            }
+        } else {
+            QueueMusicState(0xec31396a, true);
+            QueueMusicStart(0, gMusicTypeBuild);
+        }
+        break;
+    case 2:
+        if (!GetTSGlobals()->Globals13()) SetMusicState(0xec313967, false, false);
+        break;
+    case 6:
+        SetMusicState(0, false, false);
+        break;
+    case 8:
+    case 9:
+        cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioMusicManager.cpp", 0x3d3)
+            .Printf(gAudioMusicLogCategory, 5, "Switching music mode to neighborhood.\n");
+        break;
+    default:
+        cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioMusicManager.cpp", 0x3d7)
+            .Printf(gAudioMusicLogCategory, 5, "Unknown mode %d.\n", mode);
+        break;
+    }
+    return true;
+}
+
+void cTSAudioMusicManager::_ClearStates() {
+    mTrackState = 0;
+    mCurrentState = 0;
+    while (!mStates.empty()) {
+        cAutoPtr<cTSMusicState>& front = mStates.front();
+        cTSMusicState* p = front.mPtr;
+        cAutoPtr<cTSMusicState> state(front);
+        mStates.pop_front();
+        reinterpret_cast<cTSAudioMusicManagerState*>(p)->Shutdown();
+        reinterpret_cast<cRZAutoRefCount<cTSMusicState>&>(state) = 0;
+    }
+}
+
+void cTSAudioMusicManager::_ClearQueue() {
+    cRZAutoLock lock(reinterpret_cast<cRZLock*>(&mUnknown4c));
+    while (!mPlaylists.empty()) {
+        cAutoPtr<cTSMusicPlaylist> playlist(mPlaylists.front());
+        mPlaylists.pop_front();
+        reinterpret_cast<cTSAudioMusicDirectory*>(static_cast<cTSMusicPlaylist*>(playlist))->Shutdown();
+    }
+}
+
+cTSAudioMusicManager* CreateAudioMusicManager() {  // guess
+    return new cTSAudioMusicManager();
 }
 
 cTSAudioMusicManager::cTSAudioMusicManager() {}
