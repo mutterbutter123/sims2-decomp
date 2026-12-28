@@ -67,7 +67,7 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
- "src/GZ/Gimex.size.cpp": {
+ "src/GZ/Gimex_size.cpp": {
   "category": "game",
   "functions": {
    "?GimexCloseRead@@YG_NPAUGimexStream@@@Z": "a087d7dd"
