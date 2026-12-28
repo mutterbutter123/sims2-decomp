@@ -79,9 +79,19 @@ public:
     virtual cITSObjectModule* GetModule();  // guess
 };
 
+uint32 GetInstalledExpansionFlags();  // guess
+
 // The mangled name declares an integer parameter, but the game uses the value
 // directly as an object pointer.
 bool IsCareerKnown(uint32 id) {
     cITSObject* object = (cITSObject*)id;
     return object->GetModule()->GetValue(0xcb) == 0xd07b9ce9;
+}
+
+// Same object-pointer-in-an-int convention as IsCareerKnown.
+bool IsCareerExcluded(uint32 id) {
+    cITSObject* object = (cITSObject*)id;
+    if (object->GetModule()->GetValue(0xcb) != 0xd07b9ce9)
+        return false;
+    return (GetInstalledExpansionFlags() >> 3) & 1;
 }
