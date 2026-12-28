@@ -10740,6 +10740,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cSoundInstancePool.cpp": {
+  "category": "game",
+  "functions": {
+   "?Alloc@cSoundInstancePool@@QAEPAXXZ": "a014a2d0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSAlbumEntryLoader.cpp": {
   "category": "game",
   "functions": {
