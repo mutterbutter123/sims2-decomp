@@ -316,6 +316,14 @@ bool cTSWinProcViewPhotoAlbum::onCommand(cIGZWin* window, const cGZMessage& mess
     return false;
 }
 
+bool cTSWinProcViewPhotoAlbum::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
+    if (message.data != 0xcc800571) return false;
+    mSelector->Select(0);
+    mStatus = 3;
+    Close();
+    return true;
+}
+
 void cTSWinProcViewPhotoAlbum::UpdateAlbumShotsBin() {
     if (mThumbnail) {
         mThumbnail->Preview_04(mObject);
