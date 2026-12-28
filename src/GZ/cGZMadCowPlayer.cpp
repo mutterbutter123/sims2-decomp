@@ -159,7 +159,7 @@ class cIGZGraphicSystem : public cIGZUnknown {  // guess
 public:
     virtual void Graphic03(); virtual void Graphic04(); virtual void Graphic05();  // guess
     virtual void Graphic06(); virtual void Graphic07(); virtual void Graphic08();  // guess
-    virtual const cDisplayMode& GetDisplayMode(cDisplayMode& mode);                // guess
+    virtual cDisplayMode* GetDisplayMode(cDisplayMode& mode);                      // guess
 };
 
 cIGZGraphicSystem* GetGraphicSystem();
@@ -248,6 +248,7 @@ public:
 
     void InitYuvTables(long depth);
     bool StartNextMovie();
+    void InitYuvTables2(long depth);
 
     std::deque<cQueuedMovie> mQueue;                  // 0x08  guess
     long mRefCount;                                   // 0x1c  guess
@@ -321,7 +322,9 @@ void cGZMadCowPlayer::QueueMovie(cIGZFile* file, uint32 userData) {
 bool cGZMadCowPlayer::Init() {
     if (!mbInitialized) {
         cDisplayMode mode;
-        InitYuvTables(GetGraphicSystem()->GetDisplayMode(mode).mDepth);
+        cIGZGraphicSystem* gfx = GetGraphicSystem();
+        cDisplayMode* displayMode = gfx->GetDisplayMode(mode);
+        InitYuvTables2(displayMode->mDepth);
         cSndSysRef sndSys;
         if (sndSys.mPtr)
             mpSndSection = sndSys.mPtr->GetCriticalSection();
