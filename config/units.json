@@ -28946,7 +28946,7 @@
   },
   "profile": "cpp_size"
  },
- "src/rz/nGZLog.size.cpp": {
+ "src/rz/nGZLog_size.cpp": {
   "category": "game",
   "functions": {
    "?HashString@@YAIPBD@Z": "a09cbcdb"
