@@ -7141,6 +7141,7 @@
    "?GetHour@cRZUnknownTimeValue@@QAEIXZ": "a0145821",
    "?GetId@cRZUnknownConstantId@@QAEIXZ": "a01448f1",
    "?GetTarget@cRZCursor@@UAEPAVcIGZUnknown@@XZ": "a01457d0",
+   "?GetTotalSeconds@cRZUnknownTimeValue@@QAEIXZ": "a0145ad1",
    "?HandleFlags@cRZUnknownFlagOwner@@QAE_NI@Z": "a01480b0",
    "?HideCursor@cRZCursorManager@@UAEXXZ": "a09d03d6",
    "?Init@cRZCursorManager@@UAE_NXZ": "a09d03fa",
