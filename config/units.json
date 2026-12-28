@@ -9245,6 +9245,7 @@
  "src/TS/ObjectToolQueries.cpp": {
   "category": "game",
   "functions": {
+   "?AsDoorObject@@YAPAVcDoorObject@@PAVcITSObject@@@Z": "a067cb44",
    "?GetRotationFlags@@YAGH@Z": "a067cbec"
   },
   "locals": {},
