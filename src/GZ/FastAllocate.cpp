@@ -14,6 +14,7 @@ public:
     void* Allocate(unsigned int size, unsigned int flags);          // guess
     void* AllocateInternal(unsigned int size, unsigned int flags);  // guess
     void Free(void* ptr);
+    void FreeInternal(void* ptr);  // guess
 
     char mData[0x4ec];           // guess
     cRZCriticalSection* mpLock;  // 0x4ec  guess
@@ -29,6 +30,15 @@ void* cRZFastAllocator::Allocate(unsigned int size, unsigned int flags) {
     if (lock)
         UnlockCriticalSection(lock);
     return result;
+}
+
+void cRZFastAllocator::Free(void* ptr) {
+    cRZCriticalSection* lock = mpLock;
+    if (lock)
+        LockCriticalSection(lock);
+    FreeInternal(ptr);
+    if (lock)
+        UnlockCriticalSection(lock);
 }
 
 void* FastAllocate(size_t size) {  // guess
