@@ -49,13 +49,24 @@ public:
 class cITSTradeableRewardInfo : public cIGZUnknown {
 };
 
-class cTSTradeableRewardInfo : public cITSTradeableRewardInfo {
+class cRZUnknown : public cIGZUnknown {  // guess
+public:
+    cRZUnknown();
+    virtual bool QueryInterface(uint32 id, void** out);
+    uint32 mRefCount;  // guess
+};
+
+class cTSTradeableRewardInfo : public cITSTradeableRewardInfo, public cRZUnknown {
 public:
     cTSTradeableRewardInfo(long id, unsigned long value, const cRZString& name, const cRZString& owner);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    uint32 mData[20];
+    void SetCode(const cRZString& code);  // guess
+    long mId;                             // guess
+    unsigned long mValue;                 // guess
+    cRZString mName;                      // guess
+    cRZString mOwner;                     // guess
 };
 
 class cTSResourceString : public cRZString {  // guess
@@ -90,6 +101,79 @@ public:
     void* mPtr;
 };
 
+class cTSWantMessage {  // guess
+public:
+    static void* operator new(size_t size);
+    static void operator delete(void* ptr);
+    cTSWantMessage();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Message03();
+    virtual void Message04();
+    virtual void SetType(uint32 type);  // guess
+    int mData[10];
+};
+
+class cTSMessageServer {  // guess
+public:
+    virtual void Server00();
+    virtual void Server01();
+    virtual void Server02();
+    virtual void Post(cTSWantMessage* message);  // guess
+};
+
+cTSMessageServer* GetMessageServer();
+
+template <class T>
+class cQueryRef {  // guess
+public:
+// Not matching yet
+    cQueryRef(T* p) : mPtr(p) {
+        if (mPtr) mPtr->AddRef();
+    }
+// Not matching yet
+    ~cQueryRef() {
+        if (mPtr) mPtr->Release();
+    }
+// Not matching yet
+    T* operator->() const { return mPtr; }
+    T* mPtr;
+};
+
+class cITSStateRegistry : public cIGZUnknown {  // guess
+};
+
+class cITSStateRegistryOwner {  // guess
+public:
+    static cITSStateRegistry* GetRegistry();  // guess
+};
+
+class cTSFragmentFilter {  // guess
+public:
+    cTSFragmentFilter(int mode);  // guess
+    virtual ~cTSFragmentFilter();  // guess
+    virtual bool Accept(void* fragment);  // guess
+    uint32 mUnknown04;  // guess
+    bool mUnknown08;  // guess
+    std::set<cGZPersistResourceKey> mUnknown0c;  // guess
+};
+
+class cObjectKeyFragmentFilter : public cTSFragmentFilter {  // guess
+public:
+    cObjectKeyFragmentFilter(long first, long second);  // guess
+    uint32 mUnknown14;  // guess
+    uint32 mUnknown18;  // guess
+};
+
+class cSkinFamilyIdFragmentFilter : public cTSFragmentFilter {  // guess
+public:
+    cSkinFamilyIdFragmentFilter(long first, long second);  // guess
+    uint32 mUnknown14;  // guess
+    cAutoPtr<cITSStateRegistry> mRegistry;  // guess
+    uint32 mUnknown1c;  // guess
+};
+
 class cIGZServiceManager {  // guess
 public:
     virtual void Manager00();
@@ -101,9 +185,34 @@ public:
 };
 cIGZServiceManager* GetServiceManager();
 
+class cIGZPersistSegment : public cIGZUnknown {  // guess
+public:
+    virtual void Segment0c();
+    virtual void Segment10();
+    virtual void Segment14();
+    virtual void Segment18();
+    virtual void Segment1c();
+    virtual void Segment20();
+    virtual void Segment24();
+    virtual void WriteCode(const cIGZString& code, long index, long flags);  // guess
+    virtual void Segment2c();
+    virtual void Segment30();
+    virtual void AppendCode(const cIGZString& code, long flags);  // guess
+    virtual void Segment38();
+    virtual void Segment3c();
+    virtual void Segment40();
+    virtual void Segment44();
+    virtual void Segment48();
+    virtual void Segment4c();
+    virtual void Segment50();
+    virtual void Commit();  // guess
+};
+
 void GetUnlockCharacters(wchar_t* out);                                              // guess
 bool ParseUnlockCode(const wchar_t* code, short* id, wchar_t* personal);             // guess
 bool BuildUnlockCode(wchar_t* code, long id, const wchar_t* personal);               // guess
+int ConvertStringEncoding(const void* from, uint32 size, int encoding, cIGZString& to);  // guess
+int ConvertStringEncoding(const cIGZString& from, wchar_t* to, unsigned long* count, int encoding);  // guess
 
 class cIGZSystemService : public cIGZUnknown {
 public:
@@ -176,14 +285,20 @@ public:
     cTSReward* GetReward(long id);
     bool IsRewardLocked(long id);
     bool IsRewardAvailable(long id);  // guess
+    bool UnlockBins(const std::set<cGZPersistResourceKey>& first,
+                    const std::set<cGZPersistResourceKey>& second);  // guess
     void SaveRewards(long id);        // guess
     void SaveUnlockCode(const cIGZString& code);
+    bool SaveCode(long id);                   // guess
+    bool AppendCode(const cIGZString& code);  // guess
     void RZStringToUTF16(const cIGZString& from, wchar_t* to, unsigned long size);
     void UTF16ToRZString(const wchar_t* from, unsigned long size, cIGZString& to);
+    bool ConvertWideToText(const wchar_t* from, unsigned long size, cIGZString& to);  // guess
+    bool ConvertTextToWide(const cIGZString& from, wchar_t* to, unsigned long size);  // guess
 
     std::vector<cTSReward> mRewards;                                       // guess
     std::map<cGZPersistResourceKey, cGZPersistResourceKey> mBinPairs;       // guess
-    cAutoPtr<cIGZUnknown> mSegment;                                         // guess
+    cAutoPtr<cIGZPersistSegment> mSegment;                                  // guess
     bool mDataInitialized;                                                  // guess
 };
 
@@ -191,6 +306,21 @@ cTSTradeableRewardsService::cTSTradeableRewardsService()
     : cRZSystemService(0x51817c0d, 0), mSegment(0), mDataInitialized(false) {}
 
 cTSTradeableRewardsService::~cTSTradeableRewardsService() {}
+
+bool cTSTradeableRewardInfo::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+    case 0xb19d0d60:
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return cRZUnknown::QueryInterface(id, out);
+}
+
+void cTSTradeableRewardInfo::SetCode(const cRZString& code) {
+    cIGZString& name = mOwner;
+    name = code;
+}
 
 
 bool cTSTradeableRewardsService::QueryInterface(uint32 id, void** out) {
@@ -368,4 +498,73 @@ bool cTSTradeableRewardsService::GetRewardOwnerName(long id, cIGZString& owner) 
         return true;
     }
     return false;
+}
+
+bool cTSTradeableRewardsService::AppendCode(const cIGZString& code) {
+    if (mSegment.mPtr) {
+        mSegment.mPtr->AppendCode(code, 0);
+        mSegment.mPtr->Commit();
+        return true;
+    }
+    return false;
+}
+
+bool cTSTradeableRewardsService::IsRewardLocked(long id) {
+    CheckDataInit();
+    cTSReward* reward = GetReward(id);
+    if (reward) {
+        if (IsRewardAvailable(id) && UnlockBins(reward->mUnknown10, reward->mUnknown40)) {
+            reward->mFlags = (reward->mFlags & ~1) | 2;
+            cQueryRef<cTSWantMessage> message(new cTSWantMessage);
+            message->SetType(0x91a4f0d0);
+            GetMessageServer()->Post(message.mPtr);
+        }
+        return true;
+    }
+    return false;
+}
+
+bool cTSTradeableRewardsService::SaveCode(long id) {
+    CheckDataInit();
+    cTSReward* reward = GetReward(id);
+    if (!reward) return false;
+    wchar_t wide[20];
+    cRZString code;
+    if (!GenerateUnlockCode(code, id, reward->mOwner)) return false;
+    RZStringToUTF16(code, wide, 19);
+    wchar_t personal[10];
+    short parsedId;
+    ParseUnlockCode(wide, &parsedId, personal);
+    UTF16ToRZString(personal, 8, reward->mOwner);
+    if (!mSegment.mPtr) return false;
+    mSegment.mPtr->WriteCode(code, id + 1, 0);
+    mSegment.mPtr->Commit();
+    return true;
+}
+
+cObjectKeyFragmentFilter::cObjectKeyFragmentFilter(long first, long second)
+    : cTSFragmentFilter(1), mUnknown14(first), mUnknown18(second) {}
+
+cSkinFamilyIdFragmentFilter::cSkinFamilyIdFragmentFilter(long first, long second)
+    : cTSFragmentFilter(1), mUnknown14(first),
+      mRegistry(cITSStateRegistryOwner::GetRegistry()), mUnknown1c(second) {}
+
+bool cTSTradeableRewardsService::ConvertWideToText(const wchar_t* from, unsigned long size, cIGZString& to) {
+    if (!from) return false;
+    cRZString text;
+    ConvertStringEncoding(from, size, 0x10, text);
+    text.Trim();
+    to = text;
+    return true;
+}
+
+bool cTSTradeableRewardsService::ConvertTextToWide(const cIGZString& from, wchar_t* to, unsigned long size) {
+    if (!to) return false;
+    cRZString text(from.Data(), from.Strlen());
+    text.Trim();
+    unsigned long length = text.Strlen();
+    unsigned long count = length < size ? length : size;
+    ConvertStringEncoding(text, to, &count, 0x10);
+    to[count] = 0;
+    return true;
 }
