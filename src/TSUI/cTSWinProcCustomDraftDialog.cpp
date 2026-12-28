@@ -185,14 +185,23 @@ public:
     void UpdateButtons();  // guess
 
     cWinPtr<cDraftGrid> mGrid;     // guess
-    uint32 mUnknown28;              // guess
+    cIGZUnknown* mUnknown28;        // guess
     cWinPtr<cIGZUnknown> mPreview;  // guess
     cWinPtr<cIGZUnknown> mList;     // guess
     uint32 mUnknown34;  // guess
     uint32 mSelectedTab;  // guess
-    uint32 mUnknown3c[33];          // guess
+    uint32 mUnknown3c;              // guess
+    cRZString mString40;            // guess
+    uint32 mUnknown60[24];          // guess
     cWinPtr<cIGZUnknown> mText;     // guess
 };
+
+bool GetCurrentLotSegment(void** outSegment);  // guess
+
+namespace custom_painting {  // guess
+bool SaveTexture(cIGZUnknown* painting, const cRZString& pictureName,
+                 cIGZUnknown* segment);  // guess
+}
 
 cTSWinProcCustomDraftDialog::~cTSWinProcCustomDraftDialog() {}
 
@@ -299,6 +308,13 @@ bool cTSWinProcCustomDraftDialog::SetFitMode(uint32 mode) {
     }
     UpdateText();
     return true;
+}
+
+bool cTSWinProcCustomDraftDialog::ValidateDraft() {
+    if (!mUnknown28) return false;
+    cWinPtr<cIGZUnknown> segment;
+    GetCurrentLotSegment(segment.AsPPVoid());
+    return custom_painting::SaveTexture(mUnknown28, mString40, segment);
 }
 
 bool cTSWinProcCustomDraftDialog::OnListCommand(cIGZWin* window, const cGZMessage& message) {
