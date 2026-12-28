@@ -6544,6 +6544,7 @@
    "?InitTagList@cHTMLDocument@@QAEXXZ": "a0986b60",
    "?InvalidateLayout@cHTMLDocument@@UAEXXZ": "a09834ae",
    "?InvalidateVisual@cHTMLDocument@@UAEXXZ": "a0983455",
+   "?NextPosition@@YAKABVcRZString@@K@Z": "a0987ec2",
    "?ParseHTMLDocument@cHTMLDocument@@UAE_NXZ": "a0984c98",
    "?ParseTextDocument@cHTMLDocument@@UAE_NXZ": "a09869c4",
    "?QueryInterface@cHTMLDocument@@UAE_NIPAPAX@Z": "a0986b73",
