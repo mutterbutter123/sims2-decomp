@@ -448,8 +448,6 @@ class cModeSourceRef : public cServiceRef {  // guess
 public:
     cModeSourceRef();
     ~cModeSourceRef();
-    cITSModeSource* operator->() const { return mPtr; }
-    operator cITSModeSource*() const { return mPtr; }
     cITSModeSource* mPtr;  // guess
 };
 
@@ -667,8 +665,8 @@ void cTSWinProcAlbumShotsBin::UpdateMoveRowButtons() {
 void cTSWinProcAlbumShotsBin::MoveEntryRow(long direction) {
     if (mSelected == -1) return;
     cModeSourceRef source;
-    if (source) {
-        cITSObjectSelector* selector = source->GetSelector();
+    if (source.mPtr) {
+        cITSObjectSelector* selector = source.mPtr->GetSelector();
         if (selector) {
             nTSUI::cIAlbum* album = selector->GetAlbum();
             if (album) {
