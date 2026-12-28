@@ -253,7 +253,11 @@ public:
     cRZAutoRefCount<cIGZUnknown> mStringTable;                      // guess
     uint32 mUnknowncc;                                              // guess
     cRZStopwatch mStopwatch;                                        // guess
-    uint32 mUnknowne8[10];                                          // guess
+    uint32 mUnknowne8[6];                                           // guess
+    std::list<cITSAudioAmbienceLayer*>::iterator mLayerIt;          // 0x100  guess
+    std::list<cITSAudioAmbienceLayer*>::iterator mLayerEnd;         // 0x104  guess
+    std::list<void*>::iterator mPartitionIt;                        // 0x108  guess
+    std::list<void*>::iterator mPartitionEnd;                       // 0x10c  guess
     float mRoomScale;                                               // guess
     std::unordered_map<uint32, uint32> mRoomSizes;                  // guess
 };
@@ -379,4 +383,10 @@ bool cTSAudioAmbienceSystem::OnTick(uint32 elapsed) {
         }
     }
     return true;
+}
+
+void cTSAudioAmbienceSystem::ResetLayerIterators() {
+    mLayerIt = mLayerEnd = mLayers.end();
+    std::list<void*>* partitions = static_cast<std::list<void*>*>(mSceneCache->GetPartitionList());
+    mPartitionIt = mPartitionEnd = partitions->end();
 }
