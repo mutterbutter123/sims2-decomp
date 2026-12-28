@@ -32,6 +32,7 @@ class cTSUIThumbnailFactoryWallPattern : public cTSUIThumbnailFactorySceneBased 
 public:
     cTSUIThumbnailFactoryWallPattern();
     virtual ~cTSUIThumbnailFactoryWallPattern();
+    static cITSUIThumbnailFactory* Create();  // guess
 };
 
 class cTSUIThumbnailFactoryTerrainPattern : public cTSUIThumbnailFactorySceneBased {
@@ -117,6 +118,12 @@ public:
 // guess: empty, only so that the compiler emits the vtables and ??_G
 
 cTSUIThumbnailFactoryWallPattern::cTSUIThumbnailFactoryWallPattern() {}
+
+cTSUIThumbnailFactoryWallPattern::~cTSUIThumbnailFactoryWallPattern() {}
+
+cITSUIThumbnailFactory* cTSUIThumbnailFactoryWallPattern::Create() {
+    return new cTSUIThumbnailFactoryWallPattern;
+}
 
 cTSUIThumbnailFactoryTerrainPattern::cTSUIThumbnailFactoryTerrainPattern() {}
 
