@@ -26,6 +26,7 @@ public:
 };
 
 uint32 HexStringToUint32(const char* text);
+int __stricmp(const char* s1, const char* s2);  // guess
 uint32 ParseSndDataSourceDef(const char* text);  // guess
 bool ReadCaptionParam(cIGZWin* parent, uint32 id, void* child, void* context);  // guess
 
@@ -36,6 +37,7 @@ public:
     bool HasKey(const char* name);
 
     bool GetBool(const char* name);
+    bool GetBool(const char* name, bool* result);
     float GetFloat(const char* name);
     const char* FindValue(const char* name);  // guess
     int GetInt(const char* name, bool hex);
@@ -50,6 +52,15 @@ public:
 bool cUIParams::GetBool(const char* name) {
     const char* value = FindValue(name);
     if (value) return _stricmp(value, "true") == 0;
+    return false;
+}
+
+bool cUIParams::GetBool(const char* name, bool* result) {
+    const char* value = FindValue(name);
+    if (value) {
+        *result = __stricmp(value, "true") == 0;
+        return true;
+    }
     return false;
 }
 

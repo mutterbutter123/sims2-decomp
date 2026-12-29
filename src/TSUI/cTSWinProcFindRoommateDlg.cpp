@@ -100,8 +100,16 @@ public:
     uint32 mRefCount;                      // guess
 };
 
+template <class T>
+class cWinRef {  // guess
+public:
+    ~cWinRef();
+    T* mPtr;  // guess
+};
+
 class cTSWinProcSimList {  // guess
 public:
+    ~cTSWinProcSimList();
     void Clear();                  // guess
     void UpdateSkills(cITSSimDescription* description);  // guess
     void ClearSkills();            // guess
@@ -111,6 +119,8 @@ public:
 void RegisterNotification(cIGZWin* window, uint32 id, void* data);  // guess
 void ReleaseManageExtra(cIGZUnknown* object, int extra);  // guess
 bool SetWindowVisible(cIGZWin* window, uint32 id, bool visible);  // guess
+
+void SetWindowCaption(cIGZWin* window, uint32 id, const cIGZString& caption);
 
 class cITSObjectDialog : public cIGZUnknown {};  // guess
 
@@ -124,7 +134,7 @@ class cTSWinProcFindRoommateDialog : public cRZWinProc4,
                                      public cITSWinProcFindRoommateDialog {
 public:
     cTSWinProcFindRoommateDialog();
-    virtual ~cTSWinProcFindRoommateDialog();
+    virtual ~cTSWinProcFindRoommateDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -140,6 +150,7 @@ public:
     void UpdateButtons();                                      // guess
     void UpdateList();                                         // guess
     void ShowSim(uint32 id);                                   // guess
+    bool GetSelectedName(cIGZString* name) const;  // guess
     void UpdateName();                                         // guess
     void UpdateJob();                                          // guess
     void UpdateInfo();                                         // guess
@@ -155,7 +166,7 @@ public:
     cRZAutoRefCount<cIGZWinListBox> mList;               // guess
     uint32 mUnknown1c[5];                                // guess
     cTSWinProcSimList mSimList;                          // guess
-    cRZAutoRefCount<cIGZUnknown> mColumns[5];            // guess
+    cWinRef<cIGZWin> mMeters[5];                        // guess
     cRZAutoRefCount<cIGZUnknown> mSimView;               // guess
     cRZString mNotification;                             // guess
     uint32 mUnknown94[2];                                // guess
@@ -165,8 +176,8 @@ public:
     uint32 mUnknownb0;                                   // guess
 };
 
-// Not matching yet
-cTSWinProcFindRoommateDialog::~cTSWinProcFindRoommateDialog() {}
+// The original destructor uses the shared exception prologue.
+cTSWinProcFindRoommateDialog::~cTSWinProcFindRoommateDialog() throw() {}
 
 bool cTSWinProcFindRoommateDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -316,4 +327,10 @@ void cTSWinProcFindRoommateDialog::ShowSim(uint32 id) {
     UpdatePersonality();
     UpdateSkills();
     UpdateList();
+}
+
+void cTSWinProcFindRoommateDialog::UpdateName() {
+    cRZString name;
+    GetSelectedName(&name);
+    SetWindowCaption(mWindow, 0x1000, name);
 }
