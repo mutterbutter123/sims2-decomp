@@ -22953,6 +22953,7 @@
   "category": "game",
   "functions": {
    "??_GcTSWinAnimationRecorder@@UAEPAXI@Z": "a07759bc",
+   "?CaptureAndUpdate@cTSWinAnimationRecorder@@QAEXXZ": "a07762f9",
    "?GetFilename@cTSWinAnimationRecorder@@UAEPBXXZ": "a0776028",
    "?OnMouseDown@cTSWinAnimationRecorder@@UAE_NJJJ@Z": "a0775f38",
    "?OnMouseUp@cTSWinAnimationRecorder@@UAE_NJJJ@Z": "a0775fa7",
