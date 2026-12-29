@@ -19298,6 +19298,7 @@
    "?CompareFragmentOrder@@YAHGG@Z": "a0720eac",
    "?CopyCollectionFragments@cTSUICollectionsSupport@@UAE_NPAVcITSBinInfo@@PAV?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@Z": "a072123f",
    "?CreateTSUICollectionsSupport@@YAPAVcITSUICollectionsSupport@@XZ": "a0721128",
+   "?FindObjectInCollection@cTSUICollectionsSupport@@QAEHPAVcITSBinInfo@@ABUcGZPersistResourceKey@@@Z": "a07210b4",
    "?GetCollectionBins@cTSUICollectionsSupport@@UAE_NPAV?$vector@V?$cAutoPtr@VcITSBinInfo@@@@V?$allocator@V?$cAutoPtr@VcITSBinInfo@@@@@std@@@std@@PAVcITSBinFilter@@_N@Z": "a07211a8",
    "?GetCollectionBinsByType@cTSUICollectionsSupport@@UAE_NPAV?$vector@V?$cAutoPtr@VcITSBinInfo@@@@V?$allocator@V?$cAutoPtr@VcITSBinInfo@@@@@std@@@std@@I@Z": "a072116b",
    "?GetCollectionFragments@cTSUICollectionsSupport@@UAEPAV?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@PAVcITSBinInfo@@@Z": "a07211f8",
