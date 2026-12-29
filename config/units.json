@@ -12095,6 +12095,7 @@
    "?DoEvent@cTSAudioMusicPlayingInstance@@UAE_NPAVcIGZSndEventStd@@@Z": "a0238e82",
    "?IsPlaying@cTSAudioMusicPlayingInstance@@QAE_NXZ": "a0238eef",
    "?QueryInterface@cTSAudioMusicPlayingInstance@@UAE_NIPAPAX@Z": "a0239105",
+   "?Restart@cTSAudioMusicPlayingInstance@@QAEXXZ": "a0239555",
    "?Shutdown@cTSAudioMusicPlayingInstance@@QAE_NXZ": "a0239b65",
    "?Update@cTSAudioMusicPlayingInstance@@QAEXJ@Z": "a0239c38",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
