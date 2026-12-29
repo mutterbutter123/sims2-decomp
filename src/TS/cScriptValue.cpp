@@ -64,31 +64,9 @@ int cScriptValue::ToInt() const {
 }
 
 void cScriptValue::SetType(int type) {
+    // Clear is defined in cScriptValueClear.cpp so the compiler cannot inline
+    // it into SetType; the game calls it out-of-line.
     Clear();
     mType = 1;
     mValue.mInt = type;
-}
-
-void cScriptValue::Clear() {
-    if (mType == 4) {
-        if (mValue.mString != 0) {
-            GetScriptStringManager()->ReleaseString(mValue.mString);
-            mType = 2;
-            mValue.mInt = 0;
-            return;
-        }
-    } else if (mType == 5) {
-        if (mValue.mArray != 0) {
-            mValue.mArray->Helper1();
-            // The member is re-read after the helper call because the helper
-            // may have cleared it.
-            cScriptArray* arr = mValue.mArray;
-            if (arr != 0) {
-                arr->Helper2();
-                FreeHelper(arr);
-            }
-        }
-    }
-    mType = 2;
-    mValue.mInt = 0;
 }
