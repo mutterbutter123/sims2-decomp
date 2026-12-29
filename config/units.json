@@ -543,6 +543,7 @@
    "?CreateGuids@cGZCOM@@UAE_NPAII@Z": "a01453ab",
    "?EnumerateLibraries@cGZCOM@@UAEIPAPAVcIGZCOMLibrary@@AAI@Z": "a014548b",
    "?EnumerateLibraries@cGZCOM@@UAEXP6A_NPAVcIGZCOMLibrary@@PAX@Z1@Z": "a01454e7",
+   "?FreeAllLibraries@cGZCOM@@QAEXXZ": "a0145556",
    "?FreeUnusedLibraries@cGZCOM@@UAEXXZ": "a01455a6",
    "?GetClassObject@cGZCOM@@UAE_NIIPAPAX@Z": "a0145702",
    "?QueryInterface@cGZCOM@@UAE_NIPAPAX@Z": "a0145b14",
@@ -14381,6 +14382,21 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSLoadNeighborhoodController.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSLoadNeighborhoodController@@QAE@XZ": "a0c46be5",
+   "??1cTSLoadNeighborhoodController@@UAE@XZ": "a0c46c58",
+   "?RemoveBonVoyageContent@cTSLoadNeighborhoodController@@QAEXXZ": "a0c483ae",
+   "?RemoveFreeTimeContent@cTSLoadNeighborhoodController@@QAEXXZ": "a0c483d2",
+   "?RemoveNightlifeContent@cTSLoadNeighborhoodController@@QAEXXZ": "a0c480e2"
+  },
+  "locals": {
+   "__ehhandler$??0cTSLoadNeighborhoodController@@QAE@XZ": "a0d87886",
+   "__ehhandler$??1cTSLoadNeighborhoodController@@UAE@XZ": "a0d21e80"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSLoaderReleases.cpp": {
   "category": "game",
   "functions": {
@@ -21595,6 +21611,8 @@
   "category": "game",
   "functions": {
    "??$_Emplace@I@?$list@IV?$cRZAllocator@I@@@std@@QAEPAU?$_List_node@IPAX@1@QAU21@$$QAI@Z": "a05ed3a8",
+   "??0cTSWinProcNeighborsPhoneBookGridThumbnail@@QAE@XZ": "a06dfcda",
+   "??1cTSWinProcNeighborsPhoneBookGridThumbnail@@UAE@XZ": "a06dfdc4",
    "??_GcTSWinProcNeighborsPhoneBookGridThumbnail@@UAEPAXI@Z": "a06dfef0",
    "??_GcTSWinProcSetAspirationDialog@@UAEPAXI@Z": "a06dc219",
    "?CheckSomething@cTSWinProcSetAspirationDialog@@UAE_NXZ": "a06dc5ad",
@@ -21613,6 +21631,8 @@
   },
   "locals": {
    "__ehhandler$??$_Emplace@I@?$list@IV?$cRZAllocator@I@@@std@@QAEPAU?$_List_node@IPAX@1@QAU21@$$QAI@Z": "a0d18d70",
+   "__ehhandler$??0cTSWinProcNeighborsPhoneBookGridThumbnail@@QAE@XZ": "a0d5c15b",
+   "__ehhandler$??1cTSWinProcNeighborsPhoneBookGridThumbnail@@UAE@XZ": "a0d20530",
    "__ehhandler$?CreateDialog@cTSWinProcSetAspirationDialog@@UAE_NXZ": "a0d54167",
    "__ehhandler$?SetupDialog@cTSWinProcSetAspirationDialog@@UAE_NH@Z": "a0d5bd52"
   },
@@ -21928,6 +21948,7 @@
  "src/TSUI/cTSSeasonDial_ctor.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSSeasonButtons@@QAE@XZ": "a07d44fe",
    "??0cTSSeasonDial@@QAE@XZ": "a07d4516",
    "??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a01cbd45"
   },
@@ -26883,6 +26904,7 @@
    "??1cTSWinProcOfferJobDialog@@UAE@XZ": "a06f563c",
    "??_GcNeighborRef@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcOfferJobDialog@@UAEPAXI@Z": "a06f56af",
+   "?GetCandidateName@cTSWinProcOfferJobDialog@@QAE?AVcRZString@@XZ": "a06f5711",
    "?GetUIScriptID@cTSWinProcOfferJobDialog@@UAEIXZ": "a06f57f4",
    "?QueryInterface@cTSWinProcOfferJobDialog@@UAE_NIPAPAX@Z": "a06f57fa",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
@@ -26895,6 +26917,7 @@
   "locals": {
    "__ehhandler$??1cTSWinProcOfferJobDialog@@UAE@XZ": "a0d18b50",
    "__ehhandler$??_GcNeighborRef@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?GetCandidateName@cTSWinProcOfferJobDialog@@QAE?AVcRZString@@XZ": "a0d1e4ce",
    "__ehhandler$?onAttach@cTSWinProcOfferJobDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5d883"
   },
   "profile": "cpp_size"
@@ -29052,6 +29075,8 @@
  "src/TSUI/cTSWinProcTutorialEpThumb.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcTutorialEpisodeThumbnail@@QAE@XZ": "a07dad06",
+   "??1cTSWinProcTutorialEpisodeThumbnail@@UAE@XZ": "a07dad84",
    "??_GcTSWinProcTutorialEpisodeThumbnail@@UAEPAXI@Z": "a07dae43",
    "?SetEpisodeInfo@cTSWinProcTutorialEpisodeThumbnail@@UAEXPAVcITSTutorialEpisodeInfo@@@Z": "a07db381",
    "?SetSelected@cTSWinProcTutorialEpisodeThumbnail@@UAEX_N@Z": "a07db389",
@@ -29060,6 +29085,8 @@
    "?onDetach@cTSWinProcTutorialEpisodeThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07db6e7"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcTutorialEpisodeThumbnail@@QAE@XZ": "a0d6bd3b",
+   "__ehhandler$??1cTSWinProcTutorialEpisodeThumbnail@@UAE@XZ": "a0d20530",
    "__ehhandler$?onAttach@cTSWinProcTutorialEpisodeThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d1ff9d"
   },
   "profile": "cpp_size"

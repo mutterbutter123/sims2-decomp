@@ -7,6 +7,9 @@
 // own file.
 #include "cTSSeasonDial.h"
 
+cTSSeasonButtons::cTSSeasonButtons() {
+}
+
 cTSSeasonDial::cTSSeasonDial() :
     mField4c(0),
     mField50(0)
