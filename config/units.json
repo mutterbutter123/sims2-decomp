@@ -21928,6 +21928,7 @@
  "src/TSUI/cTSSeasonDial_ctor.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSSeasonButtons@@QAE@XZ": "a07d44fe",
    "??0cTSSeasonDial@@QAE@XZ": "a07d4516",
    "??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a01cbd45"
   },
