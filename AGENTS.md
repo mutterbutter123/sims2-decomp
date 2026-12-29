@@ -55,6 +55,9 @@ Without it, stop and ask before the first public step.
    contributor must have allowed it, for example with the README's starter prompt. Otherwise ask once and continue without it.
    Take [facts only](CONTRIBUTING.md#look-up-facts-in-ts2decomp) from it: never copy its code, comments or helpers.
    Write natural C++ in src/. Use the guide's try, add and check commands. Do not script variants.
+   Check sibling source files before adding a method. Keep one definition per signature, including
+   table-emission stubs and defaulted destructors. Share declarations. Never split files to prevent
+   inlining. Remove unused files and address preflight warnings before pushing.
    Stop after about five unsuccessful attempts on a function and leave it out.
    Report findings in words, never with instructions or bytes from the game.
 6. Before submission, merge upstream main, commit the intended changes, then run

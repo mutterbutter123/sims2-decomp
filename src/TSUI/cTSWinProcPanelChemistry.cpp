@@ -1,4 +1,5 @@
 // cTSWinProcPanelChemistry: the chemistry sub-panel of the control panel.
+#include <map>
 #include <vector>
 #include "cRZAutoRefCount.h"
 
@@ -54,6 +55,21 @@ public:
     virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
     virtual void Win44();
     virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
+    virtual void Win46(); virtual void Win47(); virtual void Win48(); virtual void Win49();
+    virtual void Win50(); virtual void Win51(); virtual void Win52(); virtual void Win53(); virtual void Win54();
+    virtual void Win55(); virtual void Win56(); virtual void Win57(); virtual void Win58(); virtual void Win59();
+    virtual void Win60(); virtual void Win61(); virtual void Win62(); virtual void Win63(); virtual void Win64();
+    virtual void Win65(); virtual void Win66(); virtual void Win67(); virtual void Win68(); virtual void Win69();
+    virtual void Win70(); virtual void Win71(); virtual void Win72(); virtual void Win73(); virtual void Win74();
+    virtual void Win75(); virtual void Win76(); virtual void Win77(); virtual void Win78(); virtual void Win79();
+    virtual void Win80(); virtual void Win81(); virtual void Win82(); virtual void Edge83();
+    virtual void Win84(bool value);
+    virtual void Win85();
+    virtual void Win86(); virtual void Win87(); virtual void Win88(); virtual void Win89();
+    virtual void Win90(); virtual void Win91(); virtual void Win92(); virtual void Win93(); virtual void Win94();
+    virtual void Win95(); virtual void Win96(); virtual void Win97(); virtual void Win98(); virtual void Win99();
+    virtual void Win100(); virtual void Win101(); virtual void Win102(); virtual void Win103(); virtual void Win104();
+    virtual void Win105();
 };
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
@@ -81,10 +97,10 @@ public:
     virtual void RefreshPanel();  // guess
     virtual void UpdateLayout();  // guess
     virtual void Panel06();
-    virtual void Panel07();
+    virtual void SetShown(bool shown);
     virtual void Panel08();
     virtual void Panel09();
-    virtual void Panel10();
+    virtual void UnidentifiedPanel10(bool look);
     virtual void Panel11();
     virtual void SetSubPanel(long panel);  // guess
     virtual void Panel13();
@@ -112,8 +128,10 @@ class cUIDragHelper {  // guess
 public:
     virtual void Attach(int flags, cIGZWin* window);  // guess
     virtual void Detach(int flags, cIGZWin* window);  // guess
-    uint32 mData[2];                                  // guess
+    std::map<short, short> mMap;                      // guess
 };
+
+bool UpdateThumbnailButton(cIGZWin* window, uint32 id, bool a, bool b);  // guess
 
 // Owning pointer to a thumbnail.
 template <class T>
@@ -149,7 +167,6 @@ class cITSWinProcPanelChemistry : public cIGZUnknown {};
 class cTSWinProcPanelChemistry : public cTSWinProcUCPSubPanel, public cITSWinProcPanelChemistry {
 public:
     cTSWinProcPanelChemistry();
-    virtual ~cTSWinProcPanelChemistry();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -158,6 +175,8 @@ public:
     virtual bool Shutdown(cIGZWin* window, cGZMessage& message);
     virtual void RefreshPanel();
     virtual void UpdateLayout();
+    virtual void SetShown(bool shown);
+    virtual void UnidentifiedPanel10(bool look);
 
     void LoadChemistry();     // guess
     void LayoutThumbnails();  // guess
@@ -169,8 +188,6 @@ public:
 };
 
 cTSWinProcPanelChemistry::cTSWinProcPanelChemistry() {}  // guess
-
-cTSWinProcPanelChemistry::~cTSWinProcPanelChemistry() {}  // guess
 
 bool cTSWinProcPanelChemistry::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -229,4 +246,29 @@ void cTSWinProcPanelChemistry::RefreshPanel() {
 
 void cTSWinProcPanelChemistry::UpdateLayout() {
     LayoutThumbnails();
+}
+
+void cTSWinProcPanelChemistry::LayoutThumbnails() {
+    if (mPanelWindow)
+        mPanelWindow->Win105();
+}
+
+void cTSWinProcPanelChemistry::SetShown(bool shown) {
+    if (mPanelWindow) {
+        if (shown)
+            mPanelWindow->Win84(true);
+        else
+            mPanelWindow->Win85();
+    }
+    if (shown)
+        RefreshPanel();
+}
+
+void cTSWinProcPanelChemistry::UnidentifiedPanel10(bool look) {
+    if (mPanelWindow) {
+        UpdateThumbnailButton(mPanelWindow, 0xa1, look, false);
+        UpdateThumbnailButton(mPanelWindow, 0xa2, !look, false);
+        UpdateThumbnailButton(mPanelWindow, 0xb1, look, false);
+        UpdateThumbnailButton(mPanelWindow, 0xb2, !look, false);
+    }
 }

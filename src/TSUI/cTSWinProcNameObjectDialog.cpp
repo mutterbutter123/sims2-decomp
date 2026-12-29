@@ -135,6 +135,7 @@ public:
     virtual void Win86();
     virtual void Win87();
     virtual bool IsEnabled();  // guess
+    virtual cIGZString* Win89();  // guess
 };
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
@@ -171,6 +172,7 @@ public:
 
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);
 void ReleaseManageExtra(cIGZUnknown* window, int result);
+bool DefaultTextFilter(const cRZString& text);  // guess
 
 class cIGZUIScript : public cIGZUnknown {  // guess
 public:
@@ -484,7 +486,18 @@ public:
 };
 
 class cITSWinProcNameObjectDialog : public cIGZUnknown {};  // guess
-class cITSObjectDialog : public cIGZUnknown {};             // guess
+class cITSObjectDialog : public cIGZUnknown {
+public:
+    virtual void Dialog03();  // guess
+    virtual void Dialog04();  // guess
+    virtual void SetTarget(cITSObjectSelector* target);  // guess
+    virtual void Dialog06();  // guess
+    virtual void Dialog07();  // guess
+    virtual void Dialog08();  // guess
+    virtual void Accept();  // guess
+    virtual void Dialog10();  // guess
+    virtual const cRZString& GetName();  // guess
+};
 
 class cTSWinProcNameObjectDialog : public cRZWinProc4,
                                    public cITSWinProcNameObjectDialog,
@@ -503,6 +516,9 @@ public:
     virtual bool OnOk();                                                      // guess
     virtual bool OnCancel();                                                  // guess
     virtual void EnableOkButton(bool enable);                                 // guess
+    virtual void SetTarget(cITSObjectSelector* target);                       // guess
+    virtual void Accept();                                                    // guess
+    virtual const cRZString& GetName();                                       // guess
 
     bool ValidateTextEdit(cIGZWinTextEdit* edit);                                    // guess
     void ProceedOkButton(cIGZWinTextEdit* edit, cITSObjectSelector* selector);       // guess
@@ -524,7 +540,8 @@ public:
     uint32 mTimeout;                            // guess
     uint32 mStartTime;                          // guess
     uint32 mStatus;                             // guess
-    uint32 mUnknown94[2];                       // guess
+    cITSObjectSelector* mTarget;                // guess
+    uint32 mUnknown98;                          // guess
 };
 
 cTSWinProcNameObjectDialog::cTSWinProcNameObjectDialog() {}  // guess
@@ -659,4 +676,28 @@ bool cTSWinProcNameObjectDialog::OnCancel() {
         return true;
     }
     return false;
+}
+
+bool cTSWinProcNameObjectDialog::ValidateTextEdit(cIGZWinTextEdit* edit) {
+    if (edit) {
+        cRZString text(*edit->AsIGZWin()->Win89());
+        text.Trim();
+        return DefaultTextFilter(text);
+    }
+    return true;
+}
+
+void cTSWinProcNameObjectDialog::SetTarget(cITSObjectSelector* target) {
+    mStatus = 0;
+    mTarget = target;
+}
+
+void cTSWinProcNameObjectDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+const cRZString& cTSWinProcNameObjectDialog::GetName() {
+    static cRZString name;
+    return name;
 }
