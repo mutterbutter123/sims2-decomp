@@ -1,5 +1,6 @@
 // cRZSerializableStream: a memory buffer that is both an output and an input stream.
 #include <string.h>
+#include <new>
 
 #include "IGZUnknown.h"
 
@@ -96,6 +97,43 @@ cRZSerializableStream::cRZSerializableStream() {}
 
 cRZSerializableStream::~cRZSerializableStream() {
     Shutdown();
+}
+
+bool cRZSerializableStream::grow_to_hold(uint32 size) {
+    if (mAllocated < size) {
+        uint8* oldData = mpData;
+        uint8* newData = static_cast<uint8*>(operator new[](size));
+        if (!newData) return false;
+        mpData = newData;
+        memset(newData, 0, size);
+        if (oldData) {
+            memmove(mpData, oldData, mSize);
+            operator delete[](oldData);
+        }
+        mAllocated = size;
+    }
+    return true;
+}
+
+bool cRZSerializableStream::grow_to_hold_additional(uint32 size) {
+    if (mAllocated - mSize <= size) {
+        uint8* oldData = mpData;
+        // The game doesn't check this either: size + 0x80 + mAllocated could wrap.
+        // The only caller is SetVoid, whose size comes from the serialization code
+        // writing bounded in-memory data (strings and fixed-size records); file input
+        // goes through Read/grow_to_hold instead, so an overflowing request can't
+        // reach here.
+        uint8* newData = static_cast<uint8*>(operator new[](size + 0x80 + mAllocated));
+        if (!newData) return false;
+        mpData = newData;
+        memset(newData, 0, mAllocated + 0x80 + size);
+        if (oldData) {
+            memmove(mpData, oldData, mSize);
+            operator delete[](oldData);
+        }
+        mAllocated += size + 0x80;
+    }
+    return true;
 }
 
 // Not matching yet
