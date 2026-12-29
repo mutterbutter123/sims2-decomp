@@ -24,7 +24,7 @@ public:
     virtual void Bar05();
     virtual void Bar06();
     virtual void Bar07();
-    virtual void SetValue(long value);      // 0x20  guess
+    virtual void SetValue(long value, long a, long b);  // 0x20  guess
     virtual void Bar09();
     virtual void Bar10();
     virtual void SetVisible(bool visible);  // 0x2c  guess
@@ -32,7 +32,7 @@ public:
     virtual void Bar13();
     virtual void Bar14();
     virtual void Bar15();
-    virtual long GetValue(long a, long b);  // 0x40  guess
+    virtual long GetValue();  // 0x40  guess
 };
 
 // guess: the person interface.  Only the vtable slots the game actually calls
@@ -63,7 +63,7 @@ void cSkillBars::Reset() {
     for (int i = 0; i < 10; i++) {
         cIGZWinBar* bar = mBars[i];
         if (bar) {
-            bar->SetValue(bar->GetValue(0, 0));
+            bar->SetValue(bar->GetValue(), 0, 0);
             bar->SetVisible(true);
         }
     }
@@ -76,16 +76,16 @@ void cSkillBars::Clear() {
 }
 
 void cSkillBars::SetPerson(cITSPerson* person) {
-    if (person == 0) {
-        Reset();
-        return;
-    }
-    for (int i = 0; i < 10; i++) {
-        cIGZWinBar* bar = mBars[i];
-        if (bar) {
-            short value = (short)person->GetMotive(i + 9, 1);
-            bar->SetValue(value);
-            bar->SetVisible(true);
+    if (person != 0) {
+        for (unsigned skill = 9; skill <= 18; skill++) {
+            cIGZWinBar* bar = mBars[skill - 9];
+            if (bar) {
+                short value = (short)person->GetMotive(skill, 1);
+                bar->SetValue(value, 0, 0);
+                bar->SetVisible(true);
+            }
         }
+    } else {
+        Reset();
     }
 }

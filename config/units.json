@@ -21605,7 +21605,8 @@
   "functions": {
    "??4?$cRZAutoRefCount@VcIGZWinBar@@@@QAEAAV0@PAVcIGZWinBar@@@Z": "a0142080",
    "?Clear@cSkillBars@@QAEXXZ": "a07c371c",
-   "?Reset@cSkillBars@@QAEXXZ": "a07c36e5"
+   "?Reset@cSkillBars@@QAEXXZ": "a07c36e5",
+   "?SetPerson@cSkillBars@@QAEXPAVcITSPerson@@@Z": "a07c3789"
   },
   "locals": {},
   "profile": "cpp_size"
