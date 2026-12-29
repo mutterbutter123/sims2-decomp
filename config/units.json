@@ -13345,6 +13345,16 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSCommonPoolWaterDtor.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSCommonPoolWater@@UAE@XZ": "a0cbb8f0"
+  },
+  "locals": {
+   "__ehhandler$??1cTSCommonPoolWater@@UAE@XZ": "a0d18b00"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSCommonSystem.cpp": {
   "category": "game",
   "functions": {

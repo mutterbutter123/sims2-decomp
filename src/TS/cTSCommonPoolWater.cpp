@@ -182,6 +182,10 @@ inline int CeilToInt(float value) {  // guess
 // guess: stub, needed so that the vtables and ??_G are emitted
 cTSCommonPoolWater::cTSCommonPoolWater() {}
 
+// The destructor is defined in cTSCommonPoolWaterDtor.cpp: the game's
+// deleting destructor (??_G) calls it instead of inlining it, which only
+// happens when the body is not visible here.
+
 bool cTSCommonPoolWater::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     switch (id) {
