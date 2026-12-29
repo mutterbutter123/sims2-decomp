@@ -4121,6 +4121,7 @@
    "?SetAlphaBlending@cGZWinBMP@@UAEX_NM@Z": "a0937870",
    "?SetBMP@cGZWinBMP@@UAEXPAVcIGZBuffer@@@Z": "a0937898",
    "?SetImageArea@cGZWinBMP@@UAEXAAUcRZRect@@@Z": "a09378e6",
+   "?SetSourceBufferAreaFromWindowArea@cGZWinBMP@@QAEXABUcRZRect@@@Z": "a0937942",
    "?SetWinBMPFlag@cGZWinBMP@@UAEXJ_N@Z": "a09379c0"
   },
   "locals": {},
