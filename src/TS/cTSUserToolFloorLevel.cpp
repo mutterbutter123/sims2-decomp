@@ -252,6 +252,14 @@ void cTSUserToolFloorLevel::UnidentifiedSlot60() {
     }
 }
 
+void cTSUserToolFloorLevel::HideEffects() {
+    if (mCursor) {
+        mCursor->SetPaused(true);
+        mCursor->SetHidden(true);
+    }
+    StopCursor();
+}
+
 void cTSUserToolFloorLevel::ShowEffects() {
     if (mCursor) {
         mCursor->SetPaused(false);
