@@ -136,6 +136,9 @@ public:
 
 class cRZStopwatch {
 public:
+    cRZStopwatch(uint32 units);
+    ~cRZStopwatch();
+    void SomeInit(uint32 units);  // guess
     bool IsRunning() const;  // guess
     void Stop();
     void Restart();
@@ -248,6 +251,7 @@ void AlignWindow(cIGZWin* window, cIGZWin* other, uint32 flags);     // guess
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -300,11 +304,12 @@ public:
 
 class cTSWinProcPopup : public cRZWinProc4, public cITSWinProcPopup {
 public:
+    cTSWinProcPopup();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool DoWinProcMessage(cIGZWin* window, cGZMessage& message);
-    virtual ~cTSWinProcPopup();
+    virtual ~cTSWinProcPopup() throw();
     virtual bool Init(cIGZWin* window, cGZMessage& message);
     virtual bool Shutdown(cIGZWin* window, cGZMessage& message);
     virtual bool onTick(cIGZWin* window);
@@ -336,7 +341,8 @@ public:
     int mLeaderInset;         // guess
     int mLeaderOverlap;       // guess
     int mLeaderHeight;        // guess
-    char pad28[8];
+    int mMinX;                // guess
+    int mMaxX;                // guess
     uint32 mHoverAnchor;      // guess
     bool mHoverAsAnchor;      // guess
     cRZStopwatch mStopwatch;  // guess
@@ -355,6 +361,13 @@ public:
     char pad8c[4];
 };
 
+cTSWinProcPopup::cTSWinProcPopup()
+    : mAnchorX(0), mAnchorY(0), mAnchor(0), mMinX(INT_MIN), mMaxX(INT_MAX),
+      mHoverAnchor(0), mHoverAsAnchor(false), mStopwatch(4), mLeaderID(2), mLeaderTopID(1),
+      mHideOnLeave(true), mLeaderBelow(true), mLeaderExtra(0) {
+    mStopwatch.SomeInit(4);
+}
+
 bool cTSWinProcPopup::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id != 0xacc9d81c) return cRZWinProc4::QueryInterface(id, out);
@@ -368,7 +381,8 @@ bool cTSWinProcPopup::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     return cRZWinProc4::DoWinProcMessage(window, message);
 }
 
-cTSWinProcPopup::~cTSWinProcPopup() {}
+// The original destructor calls the shared exception prologue.
+cTSWinProcPopup::~cTSWinProcPopup() throw() {}
 
 bool cTSWinProcPopup::Shutdown(cIGZWin* window, cGZMessage& message) {
     if (mWindow) MessageServer()->RemoveNotification(mWindow, 0xddefa33);

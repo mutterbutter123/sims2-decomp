@@ -1,4 +1,5 @@
 // cTSWinProcPanelRewards: the rewards sub-panel of the control panel.
+#include <set>
 #include "cRZAutoRefCount.h"
 
 struct cGZMessage {  // guess
@@ -146,6 +147,7 @@ public:
 
 class cTSWinProcUCPSubPanel : public cRZWinProc4, public cITSWinProcUCPSubPanel {  // guess
 public:
+    virtual ~cTSWinProcUCPSubPanel();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -164,6 +166,7 @@ public:
 class cTSSimulator;
 class cTerrainMessageRegistration {
 public:
+    ~cTerrainMessageRegistration();
     void Attach(cIGZMessageTarget2* target, int flags);
     void RemoveAll(cIGZMessageTarget2* target, int flags);
     uint32 mData[2];
@@ -173,7 +176,7 @@ class cUIDragHelper {  // guess
 public:
     virtual void Attach(int flags, cIGZWin* window);  // guess
     virtual void Detach(int flags, cIGZWin* window);  // guess
-    uint32 mData[2];
+    std::set<uint32> mIds;  // guess
 };
 
 class cITSRewardSubPanel : public cIGZUnknown {  // guess
@@ -181,7 +184,7 @@ public:
     virtual void Child03();
     virtual void SetExpanded(bool expanded);  // guess
     virtual void Child05();
-    virtual void Child06();
+    virtual void SelectItem(int index);  // guess
     virtual bool IsChecked();  // guess
     virtual bool IsActive();  // guess
 };
@@ -308,12 +311,14 @@ public:
     virtual void Sim46();
     virtual void Sim47();
     virtual void SetRewardsEnabled(bool enabled);  // guess
+    virtual void PlaceReward(uint32 id, bool inventory);  // guess
 };
 cTSSimulatorMode* GetSimulatorMode();
 
 class cITSCatalogOwner;
 bool CheckOwnerTree(cITSCatalogOwner* owner);                                     // guess
 void UpdateThumbnailButton(cIGZWin* window, uint32 id, bool value, uint32 extra);  // guess
+bool SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);  // guess
 bool CheckWindowChild(cIGZWin* window, uint32 id);                                // guess
 
 class cITSWinProcPanelRewards : public cIGZUnknown {  // guess
@@ -364,6 +369,8 @@ public:
 };
 
 cTSWinProcPanelRewards::cTSWinProcPanelRewards() {}  // guess
+
+cTSWinProcPanelRewards::~cTSWinProcPanelRewards() {}
 
 bool cTSWinProcPanelRewards::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -543,4 +550,18 @@ void cTSWinProcPanelRewards::UpdateButtons(bool expanded, bool force) {
 
 void cTSWinProcPanelRewards::RefreshButtons() {
     if (GetWin()) Rewards().UpdateButtons(mExpanded, true);
+}
+
+void cTSWinProcPanelRewards::SelectTab(long id, bool clearSelection) {
+    if (IsReady()) {
+        SetButtonEnabled(GetWin(), 0x70000000, id == 0);
+        if (GetSimulatorMode()) {
+            GetSimulatorMode()->PlaceReward(id, mMode == 3);
+        }
+        if (id || !clearSelection) return;
+    }
+
+    if (mObjectPanel) mObjectPanel->SelectItem(-1);
+    if (mCareerPanel) mCareerPanel->SelectItem(-1);
+    if (mRewardsPanel) mRewardsPanel->SelectItem(-1);
 }

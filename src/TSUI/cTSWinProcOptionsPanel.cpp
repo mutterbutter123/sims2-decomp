@@ -220,6 +220,7 @@ public:
 
 class cTSWinProcUCPSubPanel : public cRZWinProc4, public cITSWinProcUCPSubPanel {  // guess
 public:
+    virtual ~cTSWinProcUCPSubPanel();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -309,7 +310,7 @@ class cTSWinProcOptionsPanel : public cTSWinProcUCPSubPanel,
                                public cIGZMessageTarget2 {
 public:
     cTSWinProcOptionsPanel();
-    virtual ~cTSWinProcOptionsPanel();
+    virtual ~cTSWinProcOptionsPanel() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -324,13 +325,26 @@ public:
     uint32 mCurrentPanel;                        // guess
     uint32 mUnknown20[2];                        // guess
     cRZAutoRefCount<cITSWinProcOptionsSubPanel> mSubPanel;  // guess
-    uint32 mUnknown2C[5];                        // guess
+    cRZAutoRefCount<cIGZWin> mWindowA000;          // guess
+    cRZAutoRefCount<cIGZWin> mWindowA100;          // guess
+    cRZAutoRefCount<cIGZWin> mWindowA200;          // guess
+    cRZAutoRefCount<cIGZWin> mWindowA240;          // guess
+    cRZAutoRefCount<cIGZWin> mWindowA250;          // guess
     cTSMessageRegistration mRegistration;        // guess
 };
 
 cTSWinProcOptionsPanel::cTSWinProcOptionsPanel() {}  // guess
 
-cTSWinProcOptionsPanel::~cTSWinProcOptionsPanel() {}  // guess
+cTSWinProcOptionsPanel::~cTSWinProcOptionsPanel() throw() {}
+
+void cTSWinProcOptionsPanel::EnableTransitionButtons(bool enable) {
+    if (!GetWin()) return;
+
+    cIGZWin* quitButton = GetWin()->GetChildByID(0xa220);
+    if (quitButton) quitButton->SetFlag(2, enable);
+    cIGZWin* saveButton = GetWin()->GetChildByID(0xa210);
+    if (saveButton) saveButton->SetFlag(2, enable);
+}
 
 bool cTSWinProcOptionsPanel::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
