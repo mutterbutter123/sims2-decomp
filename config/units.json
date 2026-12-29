@@ -20081,6 +20081,7 @@
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??_GcTSUserToolPlopNeighborhoodObject@@UAEPAXI@Z": "a06b19ee",
    "?ClampVertex@cTSNHoodUserToolBase@@UAEXAAH0@Z": "a0799b62",
+   "?DeleteNewObject@cTSUserToolPlopNeighborhoodObject@@QAEXXZ": "a06b25da",
    "?ExpandCellRect@cTSNHoodUserToolBase@@UAEXAAUcCellRect@@H@Z": "a0799caf",
    "?GetID@cTSUserToolPlopNeighborhoodObject@@UAEIXZ": "a06b1aca",
    "?GetLotAt@cTSNHoodUserToolBase@@UAE_NABUcRZ2DPointFloat32@@AAJ@Z": "a079a553",

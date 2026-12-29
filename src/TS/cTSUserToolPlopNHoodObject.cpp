@@ -331,7 +331,7 @@ public:
     virtual void NHood14();
     virtual void NHood15();
     virtual void NHood16();
-    virtual void NHood17();
+    virtual void SetCursorMode(int mode);  // guess
     virtual void NHood18();
     virtual void NHood19();
     virtual void NHood20();
@@ -440,6 +440,15 @@ public:
     virtual int GetSizeY();  // guess
 };
 
+class cITSLotManager : public cIGZUnknown {  // guess
+public:
+    virtual void Lot03();
+    virtual void Lot04();
+    virtual void Lot05();
+    virtual void Lot06();
+    virtual void RemoveOccupant(cIGZUnknown* occupant);  // guess
+};
+
 class cITSNeighborhoodSystem {  // guess
 public:
     virtual void System00();
@@ -454,7 +463,7 @@ public:
     virtual void System09();
     virtual void System10();
     virtual cIGZUnknown* GetOccupantManager();  // guess
-    virtual cIGZUnknown* GetLotManager();       // guess
+    virtual cITSLotManager* GetLotManager();    // guess
 };
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
@@ -627,12 +636,25 @@ public:
     uint32 mUnknowncc[2];
     cRefHolder<cITSNeighborhoodTerrainSystem> mTerrain;  // guess
     cRefHolder<cIGZUnknown> mOccupantManager;            // guess
-    cRefHolder<cIGZUnknown> mLotManager;                 // guess
+    cRefHolder<cITSLotManager> mLotManager;              // guess
     tProductPtr<cITSProductTerrainPaint> mProduct;       // guess
     cRefHolder<cIGZUnknown> mOccupant;                   // guess
     cRefHolder<cIGZUnknown> mMode;                       // guess
     cRefHolder<cITSPlacementPreview> mPreview;           // guess
 };
+
+void cTSUserToolPlopNeighborhoodObject::DeleteNewObject() {
+    if (mOccupant) {
+        if (mLotManager) mLotManager->RemoveOccupant(mOccupant);
+        mOccupant = 0;
+    }
+    mProduct = 0;
+    mHasOccupant = false;
+    mIsExisting = false;
+    SetHighlight(0);
+    mUnknowna9 = false;
+    if (mNeighborhood) mNeighborhood->SetCursorMode(1);
+}
 
 // Not matching yet
 bool cTSUserToolPlopNeighborhoodObject::DoMessage(cIGZMessage2* message) {
