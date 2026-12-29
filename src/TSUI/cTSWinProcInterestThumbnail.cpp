@@ -17,7 +17,11 @@ class cRZWinProc4;
 template <class T>
 class cWinPtr {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
+    // Non-trivial constructor: the AddRef branch makes the enclosing
+    // constructor need an EH frame, like the game's __EH_prolog usage.
+    cWinPtr(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -360,6 +364,7 @@ class cIGZWinProc : public cIGZUnknown {};  // guess
 
 class cRZWinProc4 : public cIGZWinProc {  // guess
 public:
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -423,8 +428,8 @@ public:
     cRZAutoRefCount<cIGZWin> mWindow;             // guess
     cRZAutoRefCount<cITSWinProcStepFillBar> mBar;  // guess
     cWinPtr<cIGZWin> mText;                       // guess
-    cRZAutoRefCount<cITSNeighbor> mNeighbor;      // guess
-    uint32 mInterestID;                           // guess
+    cWinPtr<cITSNeighbor> mNeighbor;              // guess
+    uint32 mInterestID = 0;                       // guess
 };
 
 cTSWinProcInterestThumbnail::cTSWinProcInterestThumbnail() {}  // guess
