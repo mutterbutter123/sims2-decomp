@@ -3828,6 +3828,7 @@
    "?Release@cGZSpeexCodec@@UAEIXZ": "a0b16f22",
    "?SetDataIsValid@cGZSpeexCodec@@UAE_N_N@Z": "a0b16f3f",
    "?Write@cGZSpeexCodec@@UAE_NPAVcIGZOStream@@PAFI@Z": "a0b16f80",
+   "?WriteHeader@cGZSpeexCodec@@QAE_NPAVcIGZOStream@@@Z": "a0b17080",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy@?$vector@DV?$allocator@D@std@@@std@@AAEXXZ": "a01a9422",
    "?_Tidy@?$vector@FV?$allocator@F@std@@@std@@AAEXXZ": "a06e9dd1",
