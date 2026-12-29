@@ -48,8 +48,9 @@ public:
     cIGZMessageServer2* operator->() const { return static_cast<cIGZMessageServer2*>(mPtr); }
 };
 
-// guess: stands in for the constructor, so the vtables are emitted here
-cGZWinIMEComposition::cGZWinIMEComposition() {}
+cGZWinIMEComposition::cGZWinIMEComposition() : cGZWinTextEdit(0x11ff), mCompositionFlags(0), mCompositionColors(), mRenderer(), mRendererService(), mLanguage(0) {
+    memset(&mBackgroundColor, 0xff, sizeof(mBackgroundColor) + sizeof(mTextColor) + sizeof(mSelectedTextColor) + sizeof(mConvertedColor));
+}
 
 bool cGZWinIMEComposition::QueryInterface(uint32 id, void** out) {
     if (id == 0x2ac44a90) {
