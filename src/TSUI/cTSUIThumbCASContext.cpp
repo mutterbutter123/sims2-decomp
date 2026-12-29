@@ -18,7 +18,7 @@ public:
     virtual void Context13();
     virtual void Context14();
     virtual void Context15();
-    virtual void Context16();
+    virtual void SetHairTone(void* tone);
     virtual void Context17();
     virtual void Context18();
     virtual void Context19();
@@ -26,19 +26,19 @@ public:
     virtual void Context21();
     virtual void Context22();
     virtual void Context23();
-    virtual void Context24();
+    virtual void SetPetBodyOption(void* family);
     virtual void Context25();
-    virtual void Context26();
+    virtual void SetOverlayFamily(void* family);
     virtual void Context27();
-    virtual void Context28();
+    virtual void SetSkin(void* key);
     virtual void Context29();
     virtual void Context30();
     virtual void Context31();
     virtual void Context32();
     virtual void Context33();
-    virtual void Context34();
+    virtual void SetThumbnailId(unsigned long long id);
     virtual void Context35();
-    virtual void Context36();
+    virtual void SetCacheKey(void* key);
     virtual void Context37();
     virtual void Context38();
     virtual void Context39();
@@ -52,12 +52,51 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual ~cTSUIThumbnailFactoryCASContext();
+    virtual void SetHairTone(void* tone);
+    virtual void SetPetBodyOption(void* family);
+    virtual void SetOverlayFamily(void* family);
+    virtual void SetSkin(void* key);
+    virtual void SetThumbnailId(unsigned long long id);
+    virtual void SetCacheKey(void* key);
 
-    char mUnknown04[0x60];  // guess
-    uint32 mRefCount;       // guess
+    struct CASBlock16 { uint32 mData[4]; };  // guess
+    char mUnknown04[0x1c];        // guess
+    CASBlock16 mHairTone;         // 0x20  guess
+    CASBlock16 mOverlayFamily;    // 0x30  guess
+    CASBlock16 mPetBodyOption;    // 0x40  guess
+    CASBlock16 mSkin;             // 0x50  guess
+    char mUnknown60[4];           // 0x60  guess
+    uint32 mRefCount;             // 0x64  guess
+    char mUnknown68[4];           // 0x68  guess
+    CASBlock16 mCacheKey;         // 0x6c  guess
 };
 
 cTSUIThumbnailFactoryCASContext::cTSUIThumbnailFactoryCASContext() {}  // guess
+
+void cTSUIThumbnailFactoryCASContext::SetHairTone(void* tone) {
+    mHairTone = *reinterpret_cast<const CASBlock16*>(tone);
+}
+
+void cTSUIThumbnailFactoryCASContext::SetPetBodyOption(void* family) {
+    mPetBodyOption = *reinterpret_cast<const CASBlock16*>(family);
+}
+
+void cTSUIThumbnailFactoryCASContext::SetOverlayFamily(void* family) {
+    mOverlayFamily = *reinterpret_cast<const CASBlock16*>(family);
+}
+
+void cTSUIThumbnailFactoryCASContext::SetSkin(void* key) {
+    mSkin = *reinterpret_cast<const CASBlock16*>(key);
+}
+
+void cTSUIThumbnailFactoryCASContext::SetCacheKey(void* key) {
+    mCacheKey = *reinterpret_cast<const CASBlock16*>(key);
+}
+
+void cTSUIThumbnailFactoryCASContext::SetThumbnailId(unsigned long long id) {
+    *reinterpret_cast<uint32*>(reinterpret_cast<char*>(this) + 0x74) = static_cast<uint32>(id);
+    *reinterpret_cast<uint32*>(reinterpret_cast<char*>(this) + 0x78) = static_cast<uint32>(id >> 32);
+}
 
 bool cTSUIThumbnailFactoryCASContext::QueryInterface(uint32 id, void** out) {
     switch (id) {

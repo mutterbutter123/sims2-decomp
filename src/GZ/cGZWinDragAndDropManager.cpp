@@ -165,17 +165,17 @@ public:
     virtual void Win148();
     virtual void Win149();
     virtual void Win150();
-    virtual void Win151();
+    virtual bool OnKeyDown(long key, long flags);
     virtual void Win152();
     virtual void Win153();
     virtual void Win154();
     virtual void Win155();
     virtual void Win156();
-    virtual void Win157();
-    virtual void Win158();
+    virtual bool OnMouseUp(long param1, long param2, long param3);
+    virtual bool OnMouseUpR(long param1, long param2, long param3);
     virtual void Win159();
     virtual void Win160();
-    virtual void Win161();
+    virtual bool OnCaptureChanged(cIGZWin* oldWindow, cIGZWin* newWindow);
     virtual void Win162();
     virtual void Win163();
     virtual void Win164();
@@ -323,6 +323,10 @@ public:
     virtual bool AddDropSourceProxy(cIGZWin* window, bool add);
     virtual bool AddDropSourceProxy(uint32 id, cIGZWin* parent, bool add);
     virtual bool DoMessage(cIGZWin* window, cGZMessage& message);
+    virtual bool OnMouseUp(long param1, long param2, long param3);
+    virtual bool OnMouseUpR(long param1, long param2, long param3);
+    virtual bool OnCaptureChanged(cIGZWin* oldWindow, cIGZWin* newWindow);
+    virtual bool OnKeyDown(long key, long flags);
 
     void DispatchToWindows(cIGZWin* source, cIGZWin* target, cGZMessage& message);  // guess
     void SendMessageAE(cIGZWin* source, cIGZWin* target, uint32 type, void* data, uint32 data2, uint32 data3);
@@ -428,6 +432,34 @@ bool cGZWinDragAndDropManager::CancelDrag() {
 
 bool cGZWinDragAndDropManager::IsDragging() {
     return mpDragData && mpDragData->mType;
+}
+
+bool cGZWinDragAndDropManager::OnMouseUp(long, long, long) {
+    if (IsDragging() && mpDragData->mFlags == 0xac0c7f4a) {
+        if (!mpDragData->mbPending) CancelDrag(); else Drop();
+    }
+    return true;
+}
+
+bool cGZWinDragAndDropManager::OnMouseUpR(long, long, long) {
+    if (IsDragging() && mpDragData->mFlags == 0xc0c7f51) {
+        if (!mpDragData->mbPending) CancelDrag(); else Drop();
+    }
+    return true;
+}
+
+bool cGZWinDragAndDropManager::OnCaptureChanged(cIGZWin* oldWindow, cIGZWin* newWindow) {
+    if (newWindow != static_cast<cIGZWin*>(this)) {
+        if (IsDragging()) Drop();
+    }
+    return true;
+}
+
+bool cGZWinDragAndDropManager::OnKeyDown(long key, long flags) {
+    if (key == 0x1b) {
+        if (IsDragging()) Drop();
+    }
+    return true;
 }
 
 void cGZWinDragAndDropManager::SetDragData(cDragData* data) {
