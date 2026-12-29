@@ -5090,6 +5090,8 @@
    "?SetSizeCachedColumns@cGZWinGrid@@UAE_NJJJ@Z": "a0948143",
    "?SetSizeCachedRows@cGZWinGrid@@UAE_NJJJ@Z": "a0948a86",
    "?SetSoundID@cGZWinGrid@@UAE_NJ@Z": "a0948602",
+   "?ShiftColumns@cGZWinGrid@@QAE_NJJJ@Z": "a0946477",
+   "?ShiftRows@cGZWinGrid@@QAE_NJJJ@Z": "a09464fd",
    "?UpdateScrollBars@cGZWinGrid@@QAE_N_N0@Z": "a0946c4c",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHVcRZString@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBHVcRZString@@@std@@PAX@2@U?$_Tree_id@PAU?$_Tree_node@U?$pair@$$CBHVcRZString@@@std@@PAX@std@@@2@QAU32@@Z": "a0143f5f",
@@ -24790,6 +24792,7 @@
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Reallocate_for@V<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@IV<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@Z": "a0141a25",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??1cTSWinProcFindRoommateDialog@@UAE@XZ": "a071eab6",
    "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z": "a014205a",
    "??_GcTSWinProcFindRoommateDialog@@UAEPAXI@Z": "a071eb74",
    "?AsITSObjectDialog@cTSWinProcFindRoommateDialog@@UAEPAVcITSObjectDialog@@XZ": "a01490a0",
@@ -24805,6 +24808,7 @@
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy@?$vector@IV?$allocator@I@std@@@std@@AAEXXZ": "a01441c5",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?_Xlen_string@std@@YAXXZ": "a01411c0",
    "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402",
@@ -24813,6 +24817,7 @@
    "?onDetach@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fc85"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcFindRoommateDialog@@UAE@XZ": "a0d2b4f0",
    "__ehhandler$?UpdateJob@cTSWinProcFindRoommateDialog@@QAEXXZ": "a0d5d0de",
    "__ehhandler$?UpdateName@cTSWinProcFindRoommateDialog@@QAEXXZ": "a0d1967d"
   },
@@ -28663,6 +28668,7 @@
  "src/TSUI/cTSWinProcStepFillBar.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcStepFillBar@@QAE@XZ": "a0623f89",
    "??_GcTSWinProcStepFillBar@@UAEPAXI@Z": "a06240de",
    "?DoWinProcMessage@cTSWinProcStepFillBar@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0624391",
    "?Init@cTSWinProcStepFillBar@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a062539d",
@@ -28682,6 +28688,7 @@
    "?onTick@cTSWinProcStepFillBar@@UAE_NPAVcIGZWin@@@Z": "a06257b2"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcStepFillBar@@QAE@XZ": "a0d51851",
    "__ehhandler$?Init@cTSWinProcStepFillBar@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d1ff9d"
   },
   "profile": "cpp_size"
