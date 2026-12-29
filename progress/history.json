@@ -463,5 +463,98 @@
    }
   ],
   "date": "2026-12-28"
+ },
+ {
+  "total": {
+   "functions": 63993,
+   "bytes": 12186414
+  },
+  "matched": {
+   "functions": 15429,
+   "bytes": 1290454
+  },
+  "game": {
+   "functions": 15003,
+   "bytes": 1203609
+  },
+  "library": {
+   "functions": 426,
+   "bytes": 86845
+  },
+  "bands": [
+   {
+    "from": 0,
+    "to": 16,
+    "total": {
+     "functions": 16365,
+     "bytes": 153642
+    },
+    "matched": {
+     "functions": 3065,
+     "bytes": 28984
+    }
+   },
+   {
+    "from": 17,
+    "to": 64,
+    "total": {
+     "functions": 16303,
+     "bytes": 621302
+    },
+    "matched": {
+     "functions": 6423,
+     "bytes": 243469
+    }
+   },
+   {
+    "from": 65,
+    "to": 256,
+    "total": {
+     "functions": 19468,
+     "bytes": 2618986
+    },
+    "matched": {
+     "functions": 4971,
+     "bytes": 623495
+    }
+   },
+   {
+    "from": 257,
+    "to": 1024,
+    "total": {
+     "functions": 9967,
+     "bytes": 4693773
+    },
+    "matched": {
+     "functions": 958,
+     "bytes": 372863
+    }
+   },
+   {
+    "from": 1025,
+    "to": 4096,
+    "total": {
+     "functions": 1732,
+     "bytes": 3040734
+    },
+    "matched": {
+     "functions": 11,
+     "bytes": 15943
+    }
+   },
+   {
+    "from": 4097,
+    "to": 1073741824,
+    "total": {
+     "functions": 158,
+     "bytes": 1057977
+    },
+    "matched": {
+     "functions": 1,
+     "bytes": 5700
+    }
+   }
+  ],
+  "date": "2026-12-29"
  }
 ]
