@@ -183,6 +183,8 @@ public:
     virtual bool FindFrame(sMp3FrameInfo* info);        // guess
     virtual void ClearDataIsValidSet();                 // guess
 
+    cHitMp3DecoderDataSource();  // guess
+
     uint32 mRefCount;                                        // 0x04    guess
     sMp3FrameInfo mFrame;                                    // 0x08    guess
     cRZFile mFile;                                           // 0x20    guess
@@ -209,10 +211,11 @@ public:
     cRZString mPath;                                         // 0x1130  guess
 };
 
-// Not matching yet
-cHitMp3DecoderDataSource::~cHitMp3DecoderDataSource() {
-    Close();
-}
+// guess: stands in for the constructor, so the vtable and the deleting
+// destructor ??_GcHitMp3DecoderDataSource@@UAEPAXI@Z are emitted here.
+// The destructor itself is defined in cHitMp3DecoderDataSource_dtor.cpp: the
+// game's deleting destructor calls it out of line rather than inlining it.
+cHitMp3DecoderDataSource::cHitMp3DecoderDataSource() {}
 
 bool cHitMp3DecoderDataSource::QueryInterface(uint32 id, void** out) {
     switch (id) {
