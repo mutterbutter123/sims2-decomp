@@ -51,8 +51,30 @@ public:
     virtual void Sound08(); virtual void Sound09(); virtual void Sound10(); virtual void Sound11();
     virtual void Sound12(); virtual void Sound13(); virtual void Sound14(); virtual void Sound15();
     virtual void RemoveHandler(cIGZSndEventHandler* handler);
+    virtual void Sound17(); virtual void Sound18(); virtual void Sound19(); virtual void Sound1a();
+    virtual void Sound1b(); virtual void Sound1c(); virtual void Sound1d(); virtual void Sound1e();
+    virtual void Sound1f(); virtual void Sound20(); virtual void Sound21(); virtual void Sound22();
+    virtual void Sound23();
+    virtual void Pause(uint32 id, uint32 mode, uint32 fade);  // guess
 };
 cTSSound* GetSound();  // guess
+
+// The music instance drives the sound manager directly for the pause/resume state.
+class cITSSoundManager {  // guess
+public:
+    virtual void Manager00(); virtual void Manager04(); virtual void Manager08();
+    virtual void Manager0c(); virtual void Manager10(); virtual void Manager14();
+    virtual void Manager18(); virtual void Manager1c(); virtual void Manager20();
+    virtual void Manager24(); virtual void Manager28(); virtual void Manager2c();
+    virtual void Manager30(); virtual void Manager34(); virtual void Manager38();
+    virtual void Manager3c(); virtual void Manager40(); virtual void Manager44();
+    virtual void Manager48(); virtual void Manager4c(); virtual void Manager50();
+    virtual void Manager54(); virtual void Manager58(); virtual void Manager5c();
+    virtual void Manager60(); virtual void Manager64(); virtual void Manager68();
+    virtual void Manager6c(); virtual void Manager70(); virtual void Manager74();
+    virtual void Pause(uint32 id, uint32 mode, float fade);  // guess
+};
+cITSSoundManager* GetSoundManager();  // guess
 
 class cVariantRef {  // guess
 public:
@@ -75,6 +97,7 @@ public:
     bool IsPlaying();
     void Restart();
     void Stop(bool fade);
+    void Play();  // guess
 
     uint32 mUnknown0c;       // 0x0c  guess
     bool mbPlaying;          // 0x10  guess
@@ -129,6 +152,17 @@ void cTSAudioMusicPlayingInstance::Update(long delta) {
     cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioMusicPlayingInstance.cpp", 0x196)
         .Printf(gAudioMusicLogCategory, 5, "Current time exceeded allotted time. Restarting.\n");
     Restart();
+}
+
+void cTSAudioMusicPlayingInstance::Restart() {
+    Stop(false);
+    mDuration = 0;
+    mElapsed = 0;
+    mRestarted = true;
+    Play();
+    if (mPaused) GetSoundManager()->Pause(mInstanceId, 1, 0.0f);
+    cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioMusicPlayingInstance.cpp", 0x17c)
+        .Printf(gAudioMusicLogCategory, 5, "%08x : Music sound for %s restarted.\n", this, mName.c_str());
 }
 
 bool cTSAudioMusicPlayingInstance::Shutdown() {
