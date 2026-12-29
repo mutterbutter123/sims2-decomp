@@ -10,7 +10,13 @@ struct cRZRect {  // guess
     long mTop;
     long mRight;
     long mBottom;
+
+    bool IsEmpty() const;                 // guess
+    bool Contains(long x, long y) const;  // guess
+    void Merge(const cRZRect& area);      // guess
 };
+
+class cHTMLLayout;  // guess
 
 class cHTMLDrawContext {  // guess
 public:
@@ -61,6 +67,13 @@ struct cHTMLTextPiece {  // guess
 class cHTMLElement {  // guess
 public:
     virtual ~cHTMLElement() {}
+    virtual void Element01();  // guess
+    virtual void Element02();  // guess
+    virtual void Layout(cHTMLLayout* layout);  // guess
+    virtual void Element04();  // guess
+    virtual void Element05();  // guess
+    virtual bool IsClickable();  // guess
+    virtual int HitTest(void* hit, long x, long y);  // guess
 
     uint32 mUnknown04;    // guess
     bool mbUnknown08;     // guess
@@ -77,21 +90,30 @@ public:
     virtual int SkipWhiteSpaces();                                                     // guess
 };
 
+class cHTMLLayout {  // guess
+public:
+    void Append(cHTMLInlineElement* element);  // guess
+};
+
 class cHTMLTextSegment : public cHTMLElement, public cHTMLInlineElement {
 public:
     cHTMLTextSegment();
     virtual ~cHTMLTextSegment();
+    virtual void Layout(cHTMLLayout* layout);
+    virtual int HitTest(void* hit, long x, long y);
     virtual void GetHeight(long& ascent, long& height);
     virtual bool CalculateWidthThatFitsInLine(long available, long& used, bool force);
     virtual bool RenderOneLine(cHTMLDrawContext& context);
     virtual int SkipWhiteSpaces();
 
     void ExpandDrawRect(const cRZRect& area);  // guess
+    void SetLinkColor(uint32 color);           // guess
 
     cRZString mText;                     // guess
     cHTMLFont* mpFont;                   // guess
     uint32 mUnknown44;                   // guess
     bool mbPreformatted;                 // guess
+    bool mbIsLink;                       // guess
     long mUnknown4C;                     // guess
     long mPosition;                      // guess
     long mFitCount;                      // guess
@@ -101,6 +123,52 @@ public:
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cHTMLTextSegment::cHTMLTextSegment() {}
+
+cHTMLTextSegment::~cHTMLTextSegment() {
+    if (mpFont) {
+        mpFont->Release();
+        mpFont = 0;
+    }
+}
+
+void cHTMLTextSegment::Layout(cHTMLLayout* layout) {
+    mPieces.clear();
+    mPosition = 0;
+    mbUnknown08 = false;
+    mbDrawn = false;
+    layout->Append(this);
+}
+
+int cHTMLTextSegment::HitTest(void* hit, long x, long y) {
+    if (mScreenArea.Contains(x, y)) {
+        for (std::vector<cHTMLTextPiece>::iterator it = mPieces.begin(); it != mPieces.end(); ++it) {
+            if (it->mArea.Contains(x, y)) {
+                if (IsClickable()) {
+                    *(cHTMLElement**)hit = this;
+                    return 2;
+                }
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+void cHTMLTextSegment::ExpandDrawRect(const cRZRect& area) {
+    if (area.IsEmpty())
+        return;
+    if (mbUnknown08) {
+        mScreenArea.Merge(area);
+    } else {
+        mScreenArea = area;
+        mbUnknown08 = true;
+    }
+}
+
+void cHTMLTextSegment::SetLinkColor(uint32 color) {
+    if (mbIsLink)
+        mUnknown44 = color;
+}
 
 void cHTMLTextSegment::GetHeight(long& ascent, long& height) {
     height = (std::max)(mpFont->GetAscent(), mpFont->GetLineHeight(0, 0));

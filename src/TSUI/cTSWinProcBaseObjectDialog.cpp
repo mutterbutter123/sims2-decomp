@@ -1,5 +1,6 @@
 // cTSWinProcBaseObjectDialog: the base of the dialogs that an object's script can open.
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 struct cGZMessage {  // guess
     uint32 mType;   // guess
@@ -8,8 +9,86 @@ struct cGZMessage {  // guess
     uint32 mData3;  // guess
 };
 
+enum eSimError {  // guess
+    kSimError10 = 10
+};
+
 class cIGZWin;
 class cRZWinProc4;
+
+class cIGZSimObject : public cIGZUnknown {  // guess
+public:
+    virtual void S03();
+    virtual void S04();
+    virtual void S05();
+    virtual void S06();
+    virtual void S07();
+    virtual void S08();
+    virtual void S09();
+    virtual void S10();
+    virtual void S11();
+    virtual void S12();
+    virtual void S13();
+    virtual void S14();
+    virtual void S15();
+    virtual void S16();
+    virtual void S17();
+    virtual void S18();
+    virtual void S19();
+    virtual void S20();
+    virtual void S21();
+    virtual void S22();
+    virtual void S23();
+    virtual void S24();
+    virtual void S25();
+    virtual void S26();
+    virtual void S27();
+    virtual void S28();
+    virtual uint32 S29(uint32 value);
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void M03();
+    virtual void M04();
+    virtual void M05();
+    virtual void M06();
+    virtual void M07();
+    virtual void M08();
+    virtual void M09();
+    virtual void M10();
+    virtual void M11();
+    virtual void M12();
+    virtual void M13();
+    virtual void M14();
+    virtual void M15();
+    virtual void M16();
+    virtual void M17();
+    virtual void M18();
+    virtual void M19();
+    virtual void M20();
+    virtual void M21();
+    virtual void M22();
+    virtual void M23();
+    virtual void M24();
+    virtual void M25();
+    virtual cIGZSimObject* M26();
+};
+cIGZSimManager* GetSimManager();
+
+class cIGZObjectArg : public cIGZUnknown {  // guess
+public:
+    virtual void A03();
+    virtual void A04();
+    virtual void A05();
+    virtual void A06();
+    virtual void A07();
+    virtual void A08();
+    virtual void A09();
+    virtual void A10();
+    virtual void A11();
+    virtual short A12();
+};
 
 // Owning pointer whose out-parameter accessor drops the old reference.
 template <class T>
@@ -170,12 +249,12 @@ public:
     virtual void Dialog03();
     virtual void Dialog04();
     virtual void Dialog05();
-    virtual void Dialog06();
+    virtual void Bind(void* a, void* b);  // guess
     virtual void Dialog07();
     virtual void Dialog08();
-    virtual void Dialog09();
+    virtual void Accept();  // guess
     virtual void Dialog10();
-    virtual void Dialog11();
+    virtual cRZString* GetName();  // guess
     virtual cITSObject* GetTheObject();  // guess
 };
 
@@ -189,14 +268,39 @@ public:
     virtual bool OnOk();      // guess
     virtual bool OnCancel();  // guess
     virtual bool Show();      // guess
+    virtual void Bind(void* a, void* b);  // guess
+    virtual void Accept();  // guess
+    virtual cRZString* GetName();  // guess
 
-    uint32 mUnknown10;  // guess
+    bool mUnknown10;    // guess
     uint32 mStatus;     // guess
     uint32 mUnknown18;  // guess
     uint32 mUnknown1c;  // guess
 };
 
 cTSWinProcBaseObjectDialog::~cTSWinProcBaseObjectDialog() {}
+
+void cTSWinProcBaseObjectDialog::Bind(void* a, void* b) {
+    if (!mUnknown18) throw (eSimError)10;
+    mStatus = 0;
+    if (!a) return;
+    cIGZSimManager* sim = GetSimManager();
+    if (!sim) return;
+    cIGZSimObject* obj = sim->M26();
+    if (!obj) return;
+    cIGZObjectArg* arg = static_cast<cIGZObjectArg*>(a);
+    mUnknown1c = obj->S29(arg->A12());
+}
+
+void cTSWinProcBaseObjectDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+cRZString* cTSWinProcBaseObjectDialog::GetName() {
+    static cRZString name;
+    return &name;
+}
 
 bool cTSWinProcBaseObjectDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

@@ -157,6 +157,29 @@ public:
     virtual void Add(const cGZPersistResourceKey& key);  // guess
     virtual void ITSCartProc_25();
     virtual void Clear();  // guess
+    virtual void ITSCartProc_27();  // guess
+};
+
+class cITSObject : public cIGZUnknown {  // guess
+public:
+    virtual void ITSObject03();  // guess
+    virtual void ITSObject04();  // guess
+    virtual void ITSObject05();  // guess
+    virtual void ITSObject06();  // guess
+    virtual void ITSObject07();  // guess
+    virtual void ITSObject08();  // guess
+    virtual void ITSObject09();  // guess
+    virtual void ITSObject10();  // guess
+    virtual void ITSObject11();  // guess
+    virtual void ITSObject12();  // guess
+    virtual void ITSObject13();  // guess
+    virtual void ITSObject14();  // guess
+    virtual void ITSObject15();  // guess
+    virtual void ITSObject16();  // guess
+    virtual void ITSObject17();  // guess
+    virtual void ITSObject18();  // guess
+    virtual void ITSObject19();  // guess
+    virtual void SetCount(int a, int b);  // guess
 };
 
 class cIGZCatalogResource : public cIGZUnknown {  // guess
@@ -431,6 +454,14 @@ public:
 class cITSObjectDialog : public cIGZUnknown {
 public:
     virtual void Dialog03() = 0;
+    virtual void Dialog04() = 0;  // guess
+    virtual void Dialog05() = 0;  // guess
+    virtual void Dialog06() = 0;  // guess
+    virtual void Dialog07() = 0;  // guess
+    virtual void Dialog08() = 0;  // guess
+    virtual void Dialog09() = 0;  // guess
+    virtual void Dialog10() = 0;  // guess
+    virtual cRZString& GetName();  // guess
 };
 
 class cITSWinProcJewelryPurchaseDialog : public cIGZUnknown {
@@ -519,6 +550,19 @@ public:
     uint32 mSelection;  // guess
     uint32 mUnknownFC[2];  // guess
 };
+
+cRZString& cITSObjectDialog::GetName() {
+    static cRZString name;
+    return name;
+}
+
+void cTSWinProcJewelryPurchaseDialog::SaveCartForOwnableCommunityLot() {
+    if (mObject && mbCommunityLot && mCartProc) {
+        int count = mCartProc->GetCount();
+        mCartProc->ITSCartProc_27();
+        static_cast<cITSObject*>(mObject.mPtr)->SetCount(0, count);
+    }
+}
 
 cTSWinProcJewelryPurchaseDialog::cTSWinProcJewelryPurchaseDialog() {}  // guess
 
