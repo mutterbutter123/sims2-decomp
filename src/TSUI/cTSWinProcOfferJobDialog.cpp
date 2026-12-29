@@ -231,10 +231,11 @@ void GetFriendList(uint16 neighbor, tNeighborList& list, bool value);  // guess
 
 class cSkillBars {  // guess
 public:
+    virtual ~cSkillBars();  // guess
     void Init(cIGZWin* window, uint32 id, int count);  // guess
     void SetPerson(cITSPerson* person);                // guess
     void Clear();                                      // guess
-    uint32 mUnknown00[11];                             // guess
+    uint32 mUnknown00[10];                             // guess
 };
 
 class cITSWinProcNeighborList : public cIGZUnknown {  // guess
@@ -342,6 +343,8 @@ public:
 };
 
 cTSWinProcOfferJobDialog::cTSWinProcOfferJobDialog() {}  // guess
+
+cTSWinProcOfferJobDialog::~cTSWinProcOfferJobDialog() {}
 
 bool cTSWinProcOfferJobDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
