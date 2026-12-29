@@ -1,6 +1,7 @@
 #include <map>
 #include <string>
 #include <vector>
+#include <string.h>
 
 #include "cRZString.h"
 
@@ -362,3 +363,7 @@ uint32 cTSArchiveFile::GetInterfaceID() const {  // guess
 cTSArchiveFile* CreateArchiveFile() {  // guess
     return new cTSArchiveFile();
 }
+
+// cPackageInfo::IsInstalled is declared above but defined in src/TS/cPackageInfo.cpp: the game's
+// GetPackageFileInfo calls it as a separate function, and defining it in this TU would let the
+// compiler inline it here instead of emitting the call.
