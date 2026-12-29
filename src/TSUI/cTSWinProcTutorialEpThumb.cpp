@@ -15,7 +15,17 @@ struct cGZMessage {  // guess
 template <class T>
 class cWinPtr {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
+    // Not matching yet: the game has no separate ??0?$cWinPtr instantiation;
+    // the members are zero-initialized inline in the recorded
+    // ??0cTSWinProcTutorialEpisodeThumbnail@@QAE@XZ (a07dad06) match.
+    // Target evidence for the AddRef path: the shared operator= a0142080
+    // (??4?$cWinPtr@VcITSTutorialEpisodeInfo@@@@QAEAAV0@PAVcITSTutorialEpisodeInfo@@@Z)
+    // calls AddRef (vtable+4) on the incoming pointer and Release (vtable+8)
+    // on the old one, and the destructor a07dad84 releases each member via
+    // vtable+8, confirming the pointer-owning AddRef/Release semantics.
+    cWinPtr(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -191,6 +201,9 @@ class cITSTutorialEpisodeInfo : public cIGZUnknown {};  // guess
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
+    // Defined in src/GZ/cRZWinProc4.cpp; the game's derived constructors call
+    // it out of line, so it is only declared here.
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -237,14 +250,14 @@ public:
 
     bool mbSelected;                                    // guess
     uint32 mIndex;                                      // guess
-    cRZAutoRefCount<cIGZWin> mWindow;                   // guess
+    cWinPtr<cIGZWin> mWindow;                           // guess
     cWinPtr<cIGZWinBMP> mBitmap;                        // guess
     cWinPtr<cIGZBuffer> mMask;                          // guess
     cWinPtr<cIGZWinButton> mButton;                     // guess
-    cRZAutoRefCount<cITSTutorialEpisodeInfo> mInfo;     // guess
+    cWinPtr<cITSTutorialEpisodeInfo> mInfo;             // guess
 };
 
-cTSWinProcTutorialEpisodeThumbnail::cTSWinProcTutorialEpisodeThumbnail() {}  // guess
+cTSWinProcTutorialEpisodeThumbnail::cTSWinProcTutorialEpisodeThumbnail() {}
 
 cTSWinProcTutorialEpisodeThumbnail::~cTSWinProcTutorialEpisodeThumbnail() {}
 
