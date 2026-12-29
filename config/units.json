@@ -6527,6 +6527,7 @@
    "?AppendAttribute@cGZXmlWriter@@UAE_NPBD0@Z": "a09c540f",
    "?BeginElement@cGZXmlWriter@@UAE_NPBD@Z": "a09c548c",
    "?BeginProcessingInstruction@cGZXmlWriter@@UAE_NPBD@Z": "a09c54eb",
+   "?CloseCurrentElement@cGZXmlWriter@@QAE_NXZ": "a09c553c",
    "?EndElement@cGZXmlWriter@@UAE_NPBD@Z": "a09c557f",
    "?Release@cGZXmlWriter@@UAEIXZ": "a09c56b1",
    "?WriteCDATA@cGZXmlWriter@@UAE_NPBD@Z": "a09c56ee",
@@ -21719,12 +21720,16 @@
  "src/TSUI/cTSKissingCodeThumbnail.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSKissingPointsCodeThumbnail@@QAE@XZ": "a07d9792",
    "??_GcTSKissingPointsCodeThumbnail@@UAEPAXI@Z": "a07d9937",
    "?QueryInterface@cTSKissingPointsCodeThumbnail@@UAE_NIPAPAX@Z": "a07d9a39",
+   "?SetReward@cTSKissingPointsCodeThumbnail@@QAEXJPAVcIGZWin@@@Z": "a07d9ce9",
    "?onAttach@cTSKissingPointsCodeThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d9d8b",
    "?onCommand@cTSKissingPointsCodeThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d9e50"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??0cTSKissingPointsCodeThumbnail@@QAE@XZ": "a0d6bb6a"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSKissingEnterCodeDialog.cpp": {
@@ -21910,6 +21915,18 @@
   },
   "locals": {},
   "profile": "cpp_size_noeh"
+ },
+ "src/TSUI/cTSSeasonDial_ctor.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSSeasonDial@@QAE@XZ": "a07d4516",
+   "??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a01cbd45"
+  },
+  "locals": {
+   "__ehhandler$??0cTSSeasonDial@@QAE@XZ": "a0d6b4d1",
+   "__ehhandler$??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a0d18a50"
+  },
+  "profile": "cpp_size"
  },
  "src/TSUI/cTSShoppingCart.cpp": {
   "category": "game",
@@ -28400,6 +28417,7 @@
    "?Release@cTSWinProcSimEditorDialog@@WDCA@AEIXZ": "a07c745b",
    "?Release@cTSWinProcSimEditorDialog@@WDCM@AEIXZ": "a07c7466",
    "?SaveEditedSim@cTSWinProcSimEditorDialog@@UAEXXZ": "a07c7471",
+   "?Select@cCASTabs@@QAEXH@Z": "a07c3c47",
    "?SelectWindow@cCASTabs@@QAEXI@Z": "a07c3c99",
    "?SetNeighborID@cTSWinProcSimEditorDialog@@UAEXJ_N@Z": "a07c7527",
    "?SetOutfitPage@cTSWinProcSimEditorDialog@@QAEXI@Z": "a07c7166",
