@@ -6,7 +6,41 @@
 
 // guess: class, member and most method names here are inferred from behaviour and from the Mac version.
 
-class cIEdithLanguage : public cIGZUnknown {};  // guess
+class cIEdithLanguage : public cIGZUnknown {  // guess
+public:
+    virtual void Method03();
+    virtual void Method04();
+    virtual void Method05();
+    virtual void Method06(void* behavior, uint32 a, uint32 b, void* c);
+};
+
+class cITSBehaviorPrimitive : public cIGZUnknown {  // guess
+public:
+    virtual void Method03();
+    virtual void Method04();
+    virtual void Method05();
+    virtual void Method06();
+    virtual void Method07();
+    virtual void Method08();
+    virtual void Method09();
+    virtual void Method10();
+    virtual void Method11();
+    virtual void Method12();
+    virtual void Method13();
+    virtual void Method14();
+    virtual void Method15();
+    virtual void Method16();
+    virtual void Method17();
+    virtual void Method18();
+    virtual void Method19();
+    virtual void Method20();
+    virtual void Method21();
+    virtual void Method22();
+    virtual void Method23();
+    virtual void Method24();
+    virtual void Method25();
+    virtual void Method26(long a, long b);
+};
 
 class cITSObjectFileRef : public cIGZUnknown {  // guess
 public:
@@ -19,6 +53,9 @@ public:
     virtual void File09();
     virtual void File10();
     virtual uint32 GetGroup();  // guess
+    virtual void File11();
+    virtual void File12();
+    virtual void File14(cIGZString* name);  // guess
 };
 
 class cITSBehaviorNode : public cIGZUnknown {  // guess
@@ -116,15 +153,15 @@ public:
     virtual void Behavior14() = 0;
     virtual void Behavior15() = 0;
     virtual void Behavior16() = 0;
-    virtual cITSBehaviorTree* FindBehaviorTree(short id) = 0;  // guess
+    virtual cITSObjectFileRef* GetSourceForId(short id) = 0;  // guess
     virtual void Behavior18() = 0;
-    virtual void Behavior19() = 0;
-    virtual void Behavior20() = 0;
-    virtual void Behavior21() = 0;
+    virtual bool GetGlobalSourceName(cIGZString* name) = 0;    // guess
+    virtual bool GetSemiGlobalSourceName(cIGZString* name) = 0;  // guess
+    virtual bool GetPrivateSourceName(cIGZString* name) = 0;   // guess
+    virtual bool GetSourceName(short id, cIGZString* name) = 0;  // guess
+    virtual cITSBehaviorTree* FindBehaviorTree(short id) = 0;  // guess
     virtual void GetTreeName(short id, cIGZString& name) = 0;  // guess
     virtual cITSBehaviorTree* GetBehaviorTree(short id) = 0;   // guess
-    virtual void Behavior24() = 0;
-    virtual void Behavior25() = 0;
     virtual void Behavior26() = 0;
     virtual void Behavior27() = 0;
     virtual void Behavior28() = 0;
@@ -132,7 +169,7 @@ public:
     virtual void Behavior30() = 0;
     virtual void Behavior31() = 0;
     virtual void Behavior32() = 0;
-    virtual void Behavior33() = 0;
+    virtual void DescribePrimitive(uint32 a, uint32 b, void* c) = 0;  // guess
     virtual void Behavior34() = 0;
     virtual void Behavior35() = 0;
     virtual void Behavior36() = 0;
@@ -143,7 +180,7 @@ public:
     virtual void Behavior41() = 0;
     virtual void Behavior42() = 0;
     virtual void Behavior43() = 0;
-    virtual void Behavior44() = 0;
+    virtual unsigned short Behavior44(long id) = 0;  // guess
     virtual void Behavior45() = 0;
     virtual void Behavior46() = 0;
     virtual void Behavior47() = 0;
@@ -165,6 +202,12 @@ public:
     virtual void SetPrivateFile(uint32 group, cITSObjectFileRef* file);
     virtual uint32 GetGroupId(short id);
     virtual uint32 GetGroupIdByClass(short type);
+    virtual cITSObjectFileRef* GetSourceForId(short id);
+    virtual bool GetGlobalSourceName(cIGZString* name);
+    virtual bool GetSemiGlobalSourceName(cIGZString* name);
+    virtual bool GetPrivateSourceName(cIGZString* name);
+    virtual bool GetSourceName(short id, cIGZString* name);
+    virtual void DescribePrimitive(uint32 a, uint32 b, void* c);
     virtual ~cTSBehavior();
 
     static void RefreshFileBreakpoints(cTSBehavior* behavior, cITSObjectFileRef* file);  // guess
@@ -297,4 +340,45 @@ uint32 cTSBehavior::GetGroupIdByClass(short type) {
         break;
     }
     return GetGroupId(id);
+}
+
+cITSObjectFileRef* cTSBehavior::GetSourceForId(short id) {
+    if (static_cast<unsigned short>(id - 0x100) <= 0x2610) {
+        if (id <= 0xfff)
+            return mGlobalFile;
+        if (id <= 0x1fff)
+            return mPrivateFile;
+        return mSemiGlobalFile;
+    }
+    return 0;
+}
+
+bool cTSBehavior::GetSourceName(short id, cIGZString* name) {
+    cITSObjectFileRef* source = GetSourceForId(id);
+    if (!source)
+        return false;
+    if (!name)
+        return false;
+    source->File14(name);
+    return true;
+}
+
+bool cTSBehavior::GetGlobalSourceName(cIGZString* name) {
+    return GetSourceName(Behavior44(1), name);
+}
+
+bool cTSBehavior::GetSemiGlobalSourceName(cIGZString* name) {
+    return GetSourceName(Behavior44(3), name);
+}
+
+bool cTSBehavior::GetPrivateSourceName(cIGZString* name) {
+    return GetSourceName(Behavior44(2), name);
+}
+
+void cTSBehavior::DescribePrimitive(uint32 a, uint32 b, void* c) {
+    if (mLanguage) {
+        mLanguage->Method06(this, a, b, c);
+    } else {
+        static_cast<cITSBehaviorPrimitive*>(c)->Method26(0, -1);
+    }
 }

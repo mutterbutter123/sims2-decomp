@@ -97,6 +97,7 @@ public:
     virtual long GetFirstSelectableColumn();
     virtual long GetLastSelectableColumn();
     virtual cFreshCellPlayer* GetCellPlayer(long row, long column, long layer);  // guess
+    virtual void SetSeed(uint32 seed) = 0;  // guess
 };
 
 struct cFreshPlayerCellData {  // guess
@@ -165,6 +166,7 @@ public:
 class cHitRandom {  // guess
 public:
     int Next(int range);
+    void Seed(uint32 seed);  // guess
     char mData[0x1c];
 };
 
@@ -193,6 +195,18 @@ public:
     virtual bool SetZoom(long zoom) = 0;
     virtual void Fresh17() = 0; virtual void Fresh18() = 0; virtual void Fresh19() = 0; virtual void Fresh20() = 0;
     virtual bool SetManual(bool manual) = 0;
+    virtual void Fresh22() = 0;  // guess
+    virtual void Fresh23() = 0;  // guess
+    virtual void Fresh24() = 0;  // guess
+    virtual void Fresh25() = 0;  // guess
+    virtual void Fresh26() = 0;  // guess
+    virtual bool SetSeed(uint32 seed) = 0;  // guess
+    virtual void Fresh28() = 0;  // guess
+    virtual void Fresh29() = 0;  // guess
+    virtual bool SetGridLastColumn(uint32 column) = 0;  // guess
+    virtual void Fresh31() = 0;  // guess
+    virtual bool SetGridPointEnabled(uint32 column, uint32 row, bool enabled) = 0;  // guess
+    virtual bool SetGridPointPosition(uint32 column, uint32 row, long x, long y, long z) = 0;  // guess
 };
 
 class cFreshDimensionPlayer : public cIFreshDimensionPlayer, public cIFreshPlayer, public cIGZSndUpdateTarget {
@@ -219,6 +233,10 @@ public:
     virtual bool SetYPos(long position);
     virtual bool SetZoom(long zoom);
     virtual bool SetManual(bool manual);
+    virtual bool SetSeed(uint32 seed);  // guess
+    virtual bool SetGridLastColumn(uint32 column);  // guess
+    virtual bool SetGridPointEnabled(uint32 column, uint32 row, bool enabled);  // guess
+    virtual bool SetGridPointPosition(uint32 column, uint32 row, long x, long y, long z);  // guess
 
     virtual void Update(long unused);
 
@@ -575,6 +593,35 @@ bool cFreshDimensionPlayer::SetZoom(long zoom) {
 
 bool cFreshDimensionPlayer::SetManual(bool manual) {
     mbManual = manual;
+    return true;
+}
+
+bool cFreshDimensionPlayer::SetSeed(uint32 seed) {
+    for (ScoreMap::iterator it = mScores.begin(); it != mScores.end(); ++it) {
+        it->second->SetSeed(seed);
+        mRandom.Seed(seed);
+    }
+    UpdateCellPlayerMap();
+    return true;
+}
+
+bool cFreshDimensionPlayer::SetGridLastColumn(uint32 column) {
+    if (column >= 3) return false;
+    mRows = column;
+    return true;
+}
+
+bool cFreshDimensionPlayer::SetGridPointEnabled(uint32 column, uint32 row, bool enabled) {
+    if (column >= 3 || row >= 3) return false;
+    mCellGrid[column][row] = enabled;
+    return true;
+}
+
+bool cFreshDimensionPlayer::SetGridPointPosition(uint32 column, uint32 row, long x, long y, long z) {
+    if (column >= 3 || row >= 3) return false;
+    mPosX[column][row] = x;
+    mPosY[column][row] = y;
+    mPosZ[column][row] = z;
     return true;
 }
 
