@@ -314,6 +314,7 @@ public:
 
 class cRZWinProc4 : public cIGZWinProc {
 public:
+    cRZWinProc4();  // guess: defined out of line, so derived ctors call it
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -391,18 +392,28 @@ public:
     virtual void Play(int value);  // guess
 };
 
+// Owning pointer whose out-parameter accessor drops the old reference.
 template <class T>
-class cWindowPtr : public cRZAutoRefCount<T> {  // guess
+class cWinPtr {  // guess
 public:
-    using cRZAutoRefCount<T>::operator=;
+    cWinPtr(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
+    ~cWinPtr() {
+        if (mPtr) mPtr->Release();
+    }
+    cWinPtr& operator=(T* other);
     void** AsPPVoid() {
-        if (this->mPtr) {
-            T* old = this->mPtr;
-            this->mPtr = 0;
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
             old->Release();
         }
-        return reinterpret_cast<void**>(&this->mPtr);
+        return reinterpret_cast<void**>(&mPtr);
     }
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
+    T* mPtr;
 };
 
 class cITSWinProcNeighborsPhoneBookGridThumbnail : public cIGZUnknown {
@@ -424,11 +435,11 @@ public:
     virtual void PlayThumbnail(int value);  // guess
 
     int mUnknown0c;
-    cWindowPtr<cIGZWin> mButton;                // guess
-    cWindowPtr<cIGZWinThumbnailPicture> mPicture;    // guess
-    cWindowPtr<cIGZUnknown> mData;                   // guess
-    cWindowPtr<cIGZWinThumbnailSound> mSound;        // guess
-    cWindowPtr<cIGZUnknown> mWindow20;               // guess
+    cWinPtr<cIGZWin> mButton;                // guess
+    cWinPtr<cIGZWinThumbnailPicture> mPicture;    // guess
+    cWinPtr<cIGZUnknown> mData;                   // guess
+    cWinPtr<cIGZWinThumbnailSound> mSound;        // guess
+    cWinPtr<cIGZUnknown> mWindow20;               // guess
 };
 
 class cITSWinProcSetAspirationDialog : public cIGZUnknown {
@@ -624,8 +635,9 @@ bool cTSWinProcNeighborsPhoneBookGridThumbnail::Shutdown(int a, int b) {
     return true;
 }
 
-// guess: stands in for the constructor, so the vtable is emitted here
 cTSWinProcNeighborsPhoneBookGridThumbnail::cTSWinProcNeighborsPhoneBookGridThumbnail() {}
+
+cTSWinProcNeighborsPhoneBookGridThumbnail::~cTSWinProcNeighborsPhoneBookGridThumbnail() {}
 
 bool cTSWinProcNeighborsPhoneBookGridThumbnail::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
