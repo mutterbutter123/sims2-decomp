@@ -862,6 +862,7 @@ class cTSSimulator;
 class cTerrainMessageRegistration {
 public:
     void Attach(cTSSimulator* sim, int flags);
+    bool NeedsNotification(uint32 id);
     int mData[1];
 };
 class cTSSimulatorMode {  // guess
@@ -1378,6 +1379,10 @@ static inline void** ReleaseAndGet(cRZAutoRefCount<cMarkerNode>& p) {
         old->Release();
     }
     return (void**)&p.mPtr;
+}
+
+cTSUserToolElevator::cTSUserToolElevator() {
+    mRegistration.NeedsNotification(0x90abebd5);
 }
 
 bool cTSUserToolElevator::DoMessage(cIGZMessage2* message) {
