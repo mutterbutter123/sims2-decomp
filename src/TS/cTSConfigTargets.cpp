@@ -173,4 +173,6 @@ void cTSConfigTargets::RestoreRenderStrategy() {  // guess
     }
 }
 
-cTSConfigTargets::~cTSConfigTargets() {}
+// The destructor is defined in cTSConfigTargets_b.cpp so that the compiler emits
+// it out of line; defining it here would inline it into the scalar deleting
+// destructor ??_G (a0cd5980), which the game emits as a call to a0cd5870.
