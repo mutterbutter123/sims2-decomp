@@ -355,7 +355,9 @@ public:
     virtual void NextPage();                                           // guess 37
     virtual void Reset(bool refresh);                                  // guess 38
 
-    uint32 mGridData[60];  // guess
+    // The grid object is 0x174 bytes total (the game's operator new in onAttach
+    // allocates 0x174); the base subobjects take 0x10, so the data region is 0x164.
+    uint32 mGridData[89];  // guess
 };
 
 class cTSWinProcGrid2 : public cTSWinProcGrid {};  // guess
@@ -627,8 +629,6 @@ void cTSWinProcStackableInventoryPopup::SetCommunityLotMode(bool enable) {
     mbCommunityLotMode = enable;
 }
 
-// Rebuilds the grid from the stack's token list. The game copies the token vector
-// into a temporary and walks it with a raw pointer (element stride 4, read as 16 bits).
 // Rebuilds the grid from the stack's token list. The game copies the token list first,
 // then resets the grid, re-adds every token, and finally refreshes the grid.
 void cTSWinProcStackableInventoryPopup::PopulateGrid() {
