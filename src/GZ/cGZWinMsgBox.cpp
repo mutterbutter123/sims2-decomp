@@ -88,6 +88,7 @@ public:
     virtual bool Shutdown();
 
     bool IsVisible();
+    uint32 MakeColor(uint32 r, uint32 g, uint32 b);  // guess: the game's helper at this+0x84
     void SetDragOrigin(long x, long y);  // guess
     void BringToTop();
     void SendToBottom();
@@ -103,6 +104,7 @@ class cIGZWinDlg : public cIGZUnknown {  // guess
 
 class cGZWinDlg : public cGZWin, public cIGZWinDlg {  // guess
 public:
+    cGZWinDlg();  // guess: the game builds the base part out of line
     virtual bool QueryInterface(uint32 id, void** out);
 };
 
@@ -143,8 +145,17 @@ public:
     long mUnknown138;         // guess
 };
 
-// guess: stands in for the constructor, so the vtables are emitted here
-cGZWinMsgBox::cGZWinMsgBox() {}
+cGZWinMsgBox::cGZWinMsgBox() {
+    mStyle = 0;
+    mResult = 0;
+    mpButton0 = 0;
+    mpButton1 = 0;
+    mpButton2 = 0;
+    mpButton3 = 0;
+    mUnknown138 = 0;
+    // The game picks the default button colour through the window's graphic system.
+    mResult = MakeColor(0x7c, 0x90, 0xff);  // guess
+}
 
 bool cGZWinMsgBox::OnMouseDown(long x, long y, uint32 modifiers) {
     SetDragOrigin(x, y);
