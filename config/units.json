@@ -22968,6 +22968,9 @@
  "src/TSUI/cTSWinProcAdoptPetDialog.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Traits_equal@U?$char_traits@D@std@@@std@@YA_NQBDI0I@Z": "a0144daf",
+   "??1cTSWinProcAdoptPetDialog@@UAE@XZ": "a06fb11b",
    "??_GcTSWinProcAdoptPetDialog@@UAEPAXI@Z": "a06fb1e6",
    "?DoWinProcMessage@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06fb208",
    "?GetUIScriptID@cTSWinProcAdoptPetDialog@@UAEIXZ": "a06fb290",
@@ -22975,15 +22978,27 @@
    "?OnOk@cTSWinProcAdoptPetDialog@@UAE_NXZ": "a06fb405",
    "?OnSelChange@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb439",
    "?QueryInterface@cTSWinProcAdoptPetDialog@@UAE_NIPAPAX@Z": "a06fb4bb",
+   "?SavePetName@cTSWinProcAdoptPetDialog@@QAE_NXZ": "a06fb508",
+   "?SelectPet@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb71c",
    "?SetMode@cTSWinProcAdoptPetDialog@@QAEXW4eMode@1@@Z": "a06fb5df",
    "?SetTab@cTSWinProcAdoptPetDialog@@QAEXW4eTab@1@@Z": "a06fb5b3",
+   "?UpdateButtons@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb7a9",
    "?UpdateDialog@cTSWinProcAdoptPetDialog@@UAEXXZ": "a06fb462",
    "?UpdateGrid@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb398",
+   "?UpdateOkButton@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb659",
    "?UpdatePetInfo@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb6e3",
+   "?UpdateTabs@cTSWinProcAdoptPetDialog@@QAEXXZ": "a06fb296",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Equal@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE_NABV12@@Z": "a0145ca4",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onAttach@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fb8a1",
    "?onCommand@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fba9b"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcAdoptPetDialog@@UAE@XZ": "a0d1fb00",
+   "__ehhandler$?SavePetName@cTSWinProcAdoptPetDialog@@QAE_NXZ": "a0d1ce65",
+   "__ehhandler$?SelectPet@cTSWinProcAdoptPetDialog@@QAEXXZ": "a0d1ba9d",
+   "__ehhandler$?UpdateButtons@cTSWinProcAdoptPetDialog@@QAEXXZ": "a0d570e5",
    "__ehhandler$?onAttach@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5de62"
   },
   "profile": "cpp_size"
