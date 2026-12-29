@@ -23309,6 +23309,7 @@
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??1cTSWinProcBuildPanel@@UAE@XZ": "a06325cb",
    "??1cTSWinProcUCPSubPanel@@UAE@XZ": "a0671e9b",
    "??_GcTSWinProcBuildPanel@@UAEPAXI@Z": "a0632741",
    "?Configure@cTSWinProcBuildPanel@@UAEXXZ": "a063276b",
@@ -23328,6 +23329,7 @@
    "?onDetach@cTSWinProcBuildPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0637f4a"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcBuildPanel@@UAE@XZ": "a0d52763",
    "__ehhandler$??1cTSWinProcUCPSubPanel@@UAE@XZ": "a0d18b40",
    "__ehhandler$?DoWinProcMessage@cTSWinProcBuildPanel@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d527cd"
   },
