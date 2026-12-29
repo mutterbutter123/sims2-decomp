@@ -71,7 +71,6 @@ public:
 class cITSPropertySet : public cIGZUnknown {  // guess
 public:
     virtual void Property03(); virtual void Property04(); virtual void Property05();
-    virtual void Property06(); virtual void Property07();
     virtual void RemoveTarget(cIGZMessageTarget2* target);  // guess: vtable+0x18
 };
 
@@ -146,8 +145,15 @@ public:
     cRZAutoRefCount<cITSRenderStrategy> mStrategy30;  // guess
 };
 
-// guess: stands in for the constructor, so that the vtable and ??_G are emitted
-cTSConfigTargets::cTSConfigTargets() {}
+// The game initializes the members in declaration order — mFlag10, then the four
+// material-handle members to -1, then the material handle (out of line), then the
+// two strategy pointers — and clears mUnknown0C in the body, which is why the
+// game writes offset 0xC last (a0cd5770).
+cTSConfigTargets::cTSConfigTargets()
+    : mFlag10(0), mBloom14(-1), mVignette18(-1), mFilmGrain1C(-1), mLetterbox20(-1),
+      mViewer(0), mStrategy30(0) {
+    mUnknown0C = 0;  // guess: cleared in the body, after all members are built
+}
 
 bool cTSConfigTargets::QueryInterface(uint32 id, void** out) {
     if (id != 0x452294aa) return cRZUnknown::QueryInterface(id, out);
