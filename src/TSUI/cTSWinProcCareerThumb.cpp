@@ -101,12 +101,17 @@ public:
     virtual void SetCaption(const char* text);  // guess
 };
 void SendNotification(cIGZWin* window, uint32 code, uint32 a, uint32 b, uint32 c);
+void SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);  // guess
 
 // Owning pointer whose out-parameter accessor drops the old reference.
 template <class T>
 class cWinPtr {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
+    // Not matching yet: no separate game symbol exists; the cWinPtr members
+    // are zero-initialized inline in the recorded ??0cTSWinProcCareerRewardThumbnail@@QAE@XZ match.
+    cWinPtr(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -127,6 +132,8 @@ class cIGZWinProc : public cIGZUnknown {};  // guess
 
 class cRZWinProc4 : public cIGZWinProc {  // guess
 public:
+    // The constructor is defined out of line in the game (cRZWinProc4.cpp).
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -183,8 +190,18 @@ public:
     uint32 mThumbnailIndex;  // guess
 };
 
-// Stub: makes the compiler emit the vtable.
+// The empty body still initializes the six owning pointers and the two
+// vtables; the game's constructor calls __EH_prolog because the out-of-line
+// cRZWinProc4 constructor and the cWinPtr members can throw.
 cTSWinProcCareerRewardThumbnail::cTSWinProcCareerRewardThumbnail() {}  // guess
+
+// The empty body releases the six owning pointers in reverse order and calls
+// the out-of-line cRZWinProc4 destructor, like the game's destructor.
+cTSWinProcCareerRewardThumbnail::~cTSWinProcCareerRewardThumbnail() {}
+
+void cTSWinProcCareerRewardThumbnail::SetSelected(bool selected) {
+    if (mWindow) SetButtonEnabled(mWindow, 0xa003, selected);
+}
 
 bool cTSWinProcCareerRewardThumbnail::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
