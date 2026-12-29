@@ -167,15 +167,6 @@ public:
 
 cPackageInfo::cPackageInfo() : mUnknown10("0"), mSize(0) {}
 
-// The game checks whether the CRC is non-zero by comparing it against a zeroed cTSCrc128 with a
-// pointer-walking dword loop (two pointers advance while a byte counter counts 12 down to 0, and
-// the compiler fuses the counter step and the >= 0 test into an adjacent sub/jae pair). A memcmp
-// against a zeroed local reproduces that loop exactly.
-bool cPackageInfo::IsInstalled() const {
-    cTSCrc128 zero;
-    return memcmp(&mCrc, &zero, sizeof(cTSCrc128)) != 0;
-}
-
 cTSArchiveReader::cTSArchiveReader() : mRefCount(0), mFile(), mbHeaderParsed(false), mHeaderSize(0), mRequiredCodeVersion(0), mArchiveVersion(0) {}
 
 // Not matching yet
@@ -371,4 +362,14 @@ uint32 cTSArchiveFile::GetInterfaceID() const {  // guess
 
 cTSArchiveFile* CreateArchiveFile() {  // guess
     return new cTSArchiveFile();
+}
+
+// The game checks whether the CRC is non-zero by comparing it against a zeroed cTSCrc128 with a
+// pointer-walking dword loop (two pointers advance while a byte counter counts 12 down to 0, and
+// the compiler fuses the counter step and the >= 0 test into an adjacent sub/jae pair). A memcmp
+// against a zeroed local reproduces that loop exactly.
+// Defined at the end of the file so GetPackageFileInfo (above) emits a real call to it, like the game.
+bool cPackageInfo::IsInstalled() const {
+    cTSCrc128 zero;
+    return memcmp(&mCrc, &zero, sizeof(cTSCrc128)) != 0;
 }
