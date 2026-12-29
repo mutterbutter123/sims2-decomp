@@ -1,20 +1,6 @@
 // cScriptValue: a value passed to and from SimAntics scripts.
 
-class cScriptValue {  // guess
-public:
-    cScriptValue(const char* text);
-    int ToInt() const;
-    void SetType(int type);
-    void SetString(const char* text);
-    void Clear();  // guess
-
-    unsigned char mType;  // guess
-    union {       // guess
-        int mInt;
-        float mFloat;
-        const char* mString;
-    } mValue;
-};
+#include "cScriptValue.h"
 
 cScriptValue::cScriptValue(const char* text) {
     mType = 4;
@@ -41,6 +27,8 @@ int cScriptValue::ToInt() const {
 }
 
 void cScriptValue::SetType(int type) {
+    // Clear is defined in cScriptValueClear.cpp so the compiler cannot inline
+    // it into SetType; the game calls it out-of-line.
     Clear();
     mType = 1;
     mValue.mInt = type;
