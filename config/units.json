@@ -26102,6 +26102,7 @@
    "?OnButtonPressed@cTSWinProcMakePetDialog@@UAE_NI@Z": "a06fbcda",
    "?OnCancel@cTSWinProcMakePetDialog@@UAE_NXZ": "a06fbd70",
    "?OnChangeGender@cTSWinProcMakePetDialog@@QAEXH@Z": "a06fbdba",
+   "?OnChangeSpecies@cTSWinProcMakePetDialog@@QAEXH@Z": "a06fbe23",
    "?QueryInterface@cTSWinProcMakePetDialog@@UAE_NIPAPAX@Z": "a06fc021",
    "?onAttach@cTSWinProcMakePetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fc308",
    "?onDetach@cTSWinProcMakePetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fc3e2"
@@ -26110,6 +26111,7 @@
    "__ehhandler$??1cTSWinProcMakePetDialog@@UAE@XZ": "a0d18e90",
    "__ehhandler$?OnCancel@cTSWinProcMakePetDialog@@UAE_NXZ": "a0d4cf9f",
    "__ehhandler$?OnChangeGender@cTSWinProcMakePetDialog@@QAEXH@Z": "a0d4cf9f",
+   "__ehhandler$?OnChangeSpecies@cTSWinProcMakePetDialog@@QAEXH@Z": "a0d4cf9f",
    "__ehhandler$?onAttach@cTSWinProcMakePetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4bd6d"
   },
   "profile": "cpp_size"
