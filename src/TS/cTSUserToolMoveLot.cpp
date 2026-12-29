@@ -21,6 +21,35 @@ public:
 
 class cIGZVariant;
 
+struct cRZPoint {  // guess
+    int x, y;
+};
+
+// The lot being moved; only the vtable slots this file needs are declared.
+class cLotImposter : public cIGZUnknown {  // guess
+public:
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void GetPosition(int* x, int* y);  // vtable 0x28, guess
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual void Unknown19();
+    virtual void Unknown20();
+    virtual void Unknown21();
+    virtual long GetEdge();  // vtable 0x58, guess
+};
+
 class cIGZMessageTarget2 : public cIGZUnknown {
 public:
     virtual bool DoMessage(cIGZMessage2* message);
@@ -51,6 +80,9 @@ public:
     void CancelPlacement();                                  // guess
     void DeleteLotPreview();                                 // guess
     void CreateLotPreview(long lot, long rotation, int flags);  // guess
+    // The game has this on cTSUserToolPlaceLotFromInventory; it never uses
+    // `this`, so declaring it here produces the same code.  // guess
+    void SetPreviewLocation(long lot, const cRZPoint& position, int flags);
 };
 
 class cTSUserToolMoveLot : public cTSUserToolPlaceLotBase {
@@ -120,5 +152,15 @@ bool cTSUserToolMoveLot::KeyCommand(cIGZMessage2* message, bool handled) {
         return true;
     default:
         return false;
+    }
+}
+
+void cTSUserToolMoveLot::RestoreImposterToOriginalState() {
+    if (mLot) {
+        long rotation = static_cast<cLotImposter*>(mLot.mPtr)->GetEdge();
+        cRZPoint position;
+        static_cast<cLotImposter*>(mLot.mPtr)->GetPosition(&position.x, &position.y);
+        CreateLotPreview(mLotID, rotation, 1);
+        SetPreviewLocation(mLotID, position, 1);
     }
 }

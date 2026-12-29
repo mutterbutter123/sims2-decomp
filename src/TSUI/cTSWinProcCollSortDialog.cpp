@@ -323,7 +323,9 @@ public:
 };
 
 // Stub: makes the compiler emit the vtables.
-cTSWinProcCollectionsSortDialog::cTSWinProcCollectionsSortDialog() {}  // guess
+cTSWinProcCollectionsSortDialog::cTSWinProcCollectionsSortDialog() : mSelected() {}  // guess
+
+cTSWinProcCollectionsSortDialog::~cTSWinProcCollectionsSortDialog() {}
 
 bool cTSWinProcCollectionsSortDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
