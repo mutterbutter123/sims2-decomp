@@ -321,6 +321,10 @@ class cTSWinProcOptionsSubPanel : public cRZWinProc4,
                                   public cITSWinProcOptionsSubPanel,
                                   public cIGZMessageTarget2 {  // guess
 public:
+    // Declared but not defined here: the game compiles them out of line (in
+    // cTSWinProcOptionsSubPanel.cpp), and the gameplay ctor/dtor call them.
+    cTSWinProcOptionsSubPanel();                          // guess
+    virtual ~cTSWinProcOptionsSubPanel();                 // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);  // guess
