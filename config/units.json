@@ -28290,6 +28290,9 @@
  "src/TSUI/cTSWinProcSelectGrid.cpp": {
   "category": "game",
   "functions": {
+   "??$_Emplace_one_at_back@ABF@?$vector@FV?$allocator@F@std@@@std@@AAEAAFABF@Z": "a07005e5",
+   "??$__std_find_trivial@FF@std@@YAPAFQAF0F@Z": "a0288c80",
+   "?AddItem@cTSWinProcSelectGrid@@QAEXF_N@Z": "a07c812f",
    "?Restore@cTSWinProcSelectGrid@@QAEXH_N@Z": "a07c810a"
   },
   "locals": {},
