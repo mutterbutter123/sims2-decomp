@@ -1,23 +1,44 @@
-// scratch test
+// scratch experiments for UpdateGomezWater register/scheduling
 #include <cstdint>
 
 extern float gWaterTimeStep;  // guess
 
-class cTSCommonPoolWater {  // guess
+class cT {  // guess
 public:
-    void UpdateGomezWater(float seconds);
-    void UpdateGomezWaterSingleStep(float seconds);
-
-    void* mPad0;
-    void* mPad1;
-    char mPad2[0x40];
-    float mTime;
+    float mTime;  // guess at 0x48? we'll just use first member
+    void v_a(float seconds);
+    void v_b(float seconds);
+    void v_c(float seconds);
+    void v_d(float seconds);
+    void step(float s);
 };
 
-void cTSCommonPoolWater::UpdateGomezWater(float seconds) {
+// A: minimal add
+void cT::v_a(float seconds) {
     mTime = mTime + seconds;
-    while (mTime >= 0.0333333f) {
-        mTime = mTime - 0.0333333f;
-        UpdateGomezWaterSingleStep(1.0f / 30.0f);
+}
+
+// B: add + one comparison against the global
+void cT::v_b(float seconds) {
+    mTime = mTime + seconds;
+    if (mTime >= gWaterTimeStep) {
+        mTime = mTime - gWaterTimeStep;
+    }
+}
+
+// C: add + while loop against the global, no call
+void cT::v_c(float seconds) {
+    mTime = mTime + seconds;
+    while (mTime >= gWaterTimeStep) {
+        mTime = mTime - gWaterTimeStep;
+    }
+}
+
+// D: add + while loop with an external call inside
+void cT::v_d(float seconds) {
+    mTime = mTime + seconds;
+    while (mTime >= gWaterTimeStep) {
+        mTime = mTime - gWaterTimeStep;
+        step(1.0f / 30.0f);
     }
 }
