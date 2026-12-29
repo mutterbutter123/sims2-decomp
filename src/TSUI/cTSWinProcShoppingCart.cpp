@@ -689,6 +689,8 @@ public:
     virtual void CleanupObjectList();
     virtual void CommitChanges();
     virtual void Clear();  // guess
+    void Open();   // guess
+    void Close();  // guess
 
     uint32 GetThumbnailScriptID();                                                    // guess
     bool IsItemMarked(uint32 index);                                                  // guess
@@ -718,9 +720,13 @@ public:
 
     virtual void Undo();  // guess
     virtual void Redo();  // guess
-    virtual void Cart71();  // guess
-    virtual void Cart72();  // guess
-    virtual void RefreshSelection(short id, int flags);  // guess
+    virtual bool CanUndo();  // guess
+    virtual bool CanRedo();  // guess
+    virtual bool RefreshSelection(short id, int flags);  // guess
+    virtual void ResetItems();  // guess
+    virtual void Open();  // guess
+    virtual void Close();  // guess
+    virtual bool IsCartEmpty(short personId);  // guess
     virtual void CleanupObjectList();
 
     cITSObject* GetShoppingObject();  // guess
@@ -807,6 +813,36 @@ void cTSWinProcShoppingCart::CleanupObjectList() {
     Panel66();
     Panel67();
     RefreshSelection(GetSelection(), 0);
+}
+
+bool cTSWinProcShoppingCart::CanUndo() {
+    return mHistory.begin() != mHistory.end() && mUndoIndex != 0;
+}
+
+bool cTSWinProcShoppingCart::CanRedo() {
+    return mUndoIndex >= 0 && mUndoIndex < mHistory.size();
+}
+
+void cTSWinProcShoppingCart::ResetItems() {
+    mUndoIndex = -1;
+    mHistory.clear();
+    cTSWinProcInventory::CommitChanges();
+}
+
+void cTSWinProcShoppingCart::Open() {
+    cTSWinProcInventory::Open();
+    mHistory.clear();
+    mUndoIndex = -1;
+}
+
+void cTSWinProcShoppingCart::Close() {
+    cTSWinProcInventory::Close();
+    mHistory.clear();
+    mUndoIndex = -1;
+}
+
+bool cTSWinProcShoppingCart::IsCartEmpty(short personId) {
+    return !RefreshSelection(personId, 1);
 }
 
 cTSWinProcShoppingCart::~cTSWinProcShoppingCart() {}
