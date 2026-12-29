@@ -1,5 +1,6 @@
 // cTSWinProcBuildPanel: the control panel of build mode.
 #include <ctype.h>
+#include <set>
 #include <stdlib.h>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
@@ -373,9 +374,10 @@ public:
 
 class cManageRegistration {  // guess
 public:
+    ~cManageRegistration();
     void Attach(cIGZMessageTarget2* target, int flags);
     void Detach(cIGZMessageTarget2* target, int flags);
-    uint32 mUnknown00[2];  // guess
+    std::set<uint32> mMessageIds;  // guess
 };
 
 cTSSimulatorMode* GetSimulatorMode();
@@ -472,7 +474,7 @@ class cTSWinProcBuildPanel : public cTSWinProcUCPSubPanel,
                              public cIGZMessageTarget2 {
 public:
     cTSWinProcBuildPanel();
-    virtual ~cTSWinProcBuildPanel();
+    virtual ~cTSWinProcBuildPanel() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -494,14 +496,22 @@ public:
     void SelectCatalogItem(uint32 item);  // guess
     void SetSortMode(int mode);  // guess
 
-    cITSBuildCatalog* mCatalog;                   // guess
-    cManageRegistration mRegistration;             // 0x20  guess
-    uint32 mUnknown28[5];                          // guess
-    cRZAutoRefCount<cITSPanelView> mView;          // 0x3c  guess
-    cRZAutoRefCount<cITSPanelTool> mTool;          // 0x40  guess
-    cITSCatalogControl* mBack;                     // guess
-    cITSCatalogControl* mForward;                  // guess
-    uint32 mUnknown4c[5];                          // guess
+    cITSBuildCatalog* mCatalog;                        // guess
+    cManageRegistration mRegistration;                 // 0x20  guess
+    cRZAutoRefCount<cIGZWin> mMiddle;                  // guess
+    cRZAutoRefCount<cIGZWin> mEnd;                     // guess
+    cRZAutoRefCount<cIGZWin> mToolsStart;              // guess
+    cRZAutoRefCount<cIGZWin> mPlainStart;              // guess
+    cRZAutoRefCount<cIGZWin> mCollectionsStart;        // guess
+    cRZAutoRefCount<cITSPanelView> mView;              // 0x3c  guess
+    cRZAutoRefCount<cITSPanelTool> mTool;              // 0x40  guess
+    cRZAutoRefCount<cITSCatalogControl> mBack;         // guess
+    cRZAutoRefCount<cITSCatalogControl> mForward;      // guess
+    cRZAutoRefCount<cIGZWin> mBusinessEnd;             // guess
+    cRZAutoRefCount<cIGZWin> mBusinessMiddle;          // guess
+    cRZAutoRefCount<cIGZWin> mBusinessToolsStart;      // guess
+    cRZAutoRefCount<cIGZWin> mBusinessPlainStart;      // guess
+    cRZAutoRefCount<cIGZWin> mBusinessCollectionsStart;// guess
     cRZAutoRefCount<cITSBrushSlider> mBrush;       // 0x60  guess
     cRZAutoRefCount<cIGZWinTextEdit> mBrushEdit;   // 0x64  guess
     uint32 mSettings[16];                          // 0x68  guess
@@ -512,7 +522,8 @@ public:
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinProcBuildPanel::cTSWinProcBuildPanel() {}
 
-cTSWinProcBuildPanel::~cTSWinProcBuildPanel() {}  // guess
+// The original destructor uses the shared exception prologue.
+cTSWinProcBuildPanel::~cTSWinProcBuildPanel() throw() {}
 
 bool cTSWinProcBuildPanel::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
