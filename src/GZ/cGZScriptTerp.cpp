@@ -187,6 +187,7 @@ public:
     virtual ~cGZScriptTerp();
 
     bool ExecuteScript();
+    void CleanupBuffer();  // cleanup the buffer sub-object at offset 0x44
 
     uint32 mRefCount;                               // 0x04  guess
     cIGZScriptTarget* mScriptTarget;                // 0x08  guess
@@ -319,4 +320,56 @@ bool cGZScriptTerp::PopVocabulary() {
         return true;
     }
     return false;
+}
+
+void cGZScriptTerp::CleanupBuffer() {
+    // The buffer sub-object is at offset 0x44
+    // This function matches the game's function at a085a2a1
+    char* bufferObj = (char*)this + 0x44;
+    char** buffer = (char**)bufferObj;
+    void** allocatedObj = (void**)(bufferObj + 0x10);
+    
+    if (*allocatedObj) {
+        // Call vtable[4] (offset 0x10) on the allocated object with current pointer as arg
+        typedef void (*VTableFunc4)(void*, void*);
+        VTableFunc4 func4 = *(VTableFunc4*)((*(uint32**)*allocatedObj) + 0x10);
+        func4(*allocatedObj, *buffer);
+        
+        // Zero out the buffer pointers
+        buffer[0] = 0;  // current
+        buffer[1] = 0;  // end
+        buffer[2] = 0;  // capacity
+        
+        // Call vtable[2] (offset 0x8, Release) on the allocated object
+        typedef void (*VTableFunc2)(void*);
+        VTableFunc2 func2 = *(VTableFunc2*)((*(uint32**)*allocatedObj) + 0x8);
+        func2(*allocatedObj);
+        
+        // Zero the allocated object pointer
+        *allocatedObj = 0;
+    }
+}
+
+cGZScriptTerp::~cGZScriptTerp() {
+    // Release the current variant value at offset 0x40
+    cIGZVariant* currentValue = *(cIGZVariant**)((char*)this + 0x40);
+    if (currentValue) {
+        currentValue->Release();
+        *(cIGZVariant**)((char*)this + 0x40) = 0;
+    }
+    
+    // Clear the script target
+    SetScriptTarget(0);
+    
+    // Pop all vocabularies except the first
+    while (PopVocabulary()) {}
+    
+    // Release the last vocabulary (game doesn't check for empty)
+    mVocabularies.back()->Release();
+    mVocabularies.clear();
+    
+    // Cleanup the buffer sub-object at offset 0x44
+    CleanupBuffer();
+    
+    // Vector destructor is handled automatically
 }
