@@ -1249,6 +1249,7 @@ bool cTSUIBridge::GetPersonRelationInfo(cITSPerson* person, cIGZUnknownList* lis
     return false;
 }
 
+// The game reads the byte at offset 0x2c, which is mField2c in this layout.
 bool cTSRelationshipInfo::IsValue9Bit0Set() { return (mField2c & 1) != 0; }
 
 bool cTSRelationshipInfo::IsBestFriend() { return ((mField24 >> 5) & 1) != 0; }
