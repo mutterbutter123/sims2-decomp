@@ -21620,6 +21620,8 @@
   "category": "game",
   "functions": {
    "??0?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@QAE@QBD@Z": "a01bec0e",
+   "??1cTSWinProcOptionsPanelGameplay@@UAE@XZ": "a0650c1d",
+   "??4?$cRZAutoRefCount@VcIGZWin@@@@QAEAAV0@PAVcIGZWin@@@Z": "a0142080",
    "??_GcTSWinProcOptionsPanelGameplay@@UAEPAXI@Z": "a0650c6e",
    "?QueryInterface@cTSWinProcOptionsPanelGameplay@@UAE_NIPAPAX@Z": "a0650cd0",
    "?RefreshPanel@cTSWinProcOptionsPanelGameplay@@UAEXXZ": "a0650d25",
@@ -21628,6 +21630,7 @@
    "?onDetach@cTSWinProcOptionsPanelGameplay@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06514c0"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcOptionsPanelGameplay@@UAE@XZ": "a0d18d70",
    "__ehhandler$?RefreshPanel@cTSWinProcOptionsPanelGameplay@@UAEXXZ": "a0d1fdfd",
    "__ehhandler$?onAttach@cTSWinProcOptionsPanelGameplay@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5444d",
    "__ehhandler$?onBtnClickedID@cTSWinProcOptionsPanelGameplay@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d54476"
