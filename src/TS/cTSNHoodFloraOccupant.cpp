@@ -239,6 +239,7 @@ public:
     virtual void SetRotation(float rotation);
     virtual float GetOccupantHeight();
     virtual bool Read(cIGZIStream& stream, uint8 version);
+    virtual ~cTSNHoodFloraOccupant();
 
     float mRotation;                                   // guess
     cRefHolder<cITSProductNeighborhoodObject> mProp;  // guess
@@ -290,6 +291,9 @@ float cTSNHoodFloraOccupant::GetOccupantHeight() {
     }
     return height;
 }
+
+// Not matching yet
+cTSNHoodFloraOccupant::~cTSNHoodFloraOccupant() {}
 
 bool cTSNHoodFloraOccupant::Read(cIGZIStream& stream, uint8 version) {
     if (version < 6) {
