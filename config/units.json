@@ -386,6 +386,7 @@
  "src/GZ/cFreshScore.cpp": {
   "category": "game",
   "functions": {
+   "??1cFreshScore@@UAE@XZ": "a0b0e375",
    "??_GcFreshScore@@UAEPAXI@Z": "a0b0e3bc",
    "?GetCell@cFreshScore@@UAEPAXJJJ@Z": "a0b0e602",
    "?QueryInterface@cFreshScore@@UAE_NIPAPAX@Z": "a0b0f045"
