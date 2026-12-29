@@ -63,6 +63,8 @@ public:
 
 class cGZDrawContextRenderToHardware : public cIGZDrawContextEngine {
 public:
+    struct BatchVertex;
+
     cGZDrawContextRenderToHardware();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -92,6 +94,13 @@ public:
     virtual bool InitHardware();  // guess
     virtual void Hardware26();
     virtual void UpdateTransform();
+    virtual void Hardware28();
+    virtual void Hardware29();
+    virtual void Hardware30();
+    virtual void Hardware31();
+    virtual void Hardware32();
+    virtual void DrawBatchTriangles(const BatchVertex* vertices, uint32 count);  // guess
+    virtual void DrawBatchQuads(const BatchVertex* vertices, uint32 count);      // guess
 
     void Flush();                                // guess
     float GetScale(const cRZRect& area);         // guess
@@ -115,7 +124,8 @@ public:
     bool mbAntialiasing;                     // 0x4a  guess
     bool mbStateDirty;                       // 0x4b  guess
     bool mbClipDirty;                        // 0x4c  guess
-    char mUnknown4D[0x1b];                   // 0x4d
+    bool mbQuadBatch;                         // 0x4d  guess
+    char mUnknown4E[0x1a];                   // 0x4e
     cRZRect mTilingRect;                     // 0x68  guess
     uint32 mUnknown78;                       // 0x78  guess
     bool mbTiling;                           // 0x7c  guess
@@ -124,12 +134,35 @@ public:
     int mGradientDy[4];                      // 0xa0  guess
     bool mbGradient;                         // 0xb0  guess
     bool mbSuspended;                        // 0xb1  guess
-    char mUnknownB4[0x30];                   // 0xb4
+    struct BatchVertex {  // guess
+        float mX, mY, mZ;
+        uint32 mColor;
+        float mU, mV;
+    };
+    struct TextureTile {  // guess
+        int mIndex;
+        uint32 mPieceCount;
+        int mWidth, mHeight;
+    };
+    struct TextureTileRect {  // guess
+        cRZRect mSource;
+        cRZRect mTexels;
+    };
+    struct TexelRect {  // guess
+        float mLeft, mTop, mRight, mBottom;
+    };
+
+    std::vector<BatchVertex> mBatchVertices;      // 0xb4  guess
+    std::vector<TextureTile> mTiles;              // 0xc0  guess
+    std::vector<TextureTileRect> mTileRects;      // 0xcc  guess
+    std::vector<TexelRect> mTexelRects;        // 0xd8  guess
     unsigned long mColorTable[5];            // 0xe4  guess
 };
 
 // guess: stands in for the constructor, so the vtable is emitted here
 cGZDrawContextRenderToHardware::cGZDrawContextRenderToHardware() {}
+
+cGZDrawContextRenderToHardware::~cGZDrawContextRenderToHardware() {}
 
 bool cGZDrawContextRenderToHardware::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -273,4 +306,15 @@ int cGZDrawContextRenderToHardware::Draw(int op, const float* vertices, long cou
         return DrawTriangles(vertices, count);
     }
     return 1;
+}
+
+void cGZDrawContextRenderToHardware::Flush() {
+    if (mBatchVertices.empty()) return;
+
+    if (mbQuadBatch) {
+        DrawBatchQuads(mBatchVertices.data(), mBatchVertices.size());
+    } else {
+        DrawBatchTriangles(mBatchVertices.data(), mBatchVertices.size());
+    }
+    mBatchVertices.clear();
 }
