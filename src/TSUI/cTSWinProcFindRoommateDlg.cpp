@@ -362,8 +362,7 @@ void cTSWinProcFindRoommateDialog::ShowSim(uint32 id) {
 }
 
 bool cTSWinProcFindRoommateDialog::GetSelectedName(cIGZString* name) const {
-    if (mDescription == 0) return false;
-    return mDescription->GetName(name) ? true : false;
+    return mDescription && mDescription->GetName(name);
 }
 
 void cTSWinProcFindRoommateDialog::UpdateName() {
