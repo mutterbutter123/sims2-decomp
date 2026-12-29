@@ -11212,6 +11212,7 @@
   "category": "game",
   "functions": {
    "??_GcTSAlbumEntryLoader@@UAEPAXI@Z": "a07601ef",
+   "?AllocateElementBuffer@cTSAlbumEntryLoader@@QAE_NK@Z": "a076022d",
    "?HandleCharData@cTSAlbumEntryLoader@@UAE_NPBDI@Z": "a0760274",
    "?HandleStartElement@cTSAlbumEntryLoader@@UAE_NPBDPAPBDII@Z": "a07609ee"
   },
