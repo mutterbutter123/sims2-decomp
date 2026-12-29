@@ -19,6 +19,8 @@ template <class T>
 class cAutoPtr {  // guess
 public:
     cAutoPtr() : mPtr(0) {}
+    // Not matching yet: the game has no standalone ??1?AV?$cAutoPtr@@... symbol, so this
+    // destructor is only emitted inline inside ??1cTSUISimEditorLite@@UAE@XZ (a05eb234).
     ~cAutoPtr() {
         if (mPtr) mPtr->Release();
     }
