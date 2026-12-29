@@ -8781,6 +8781,7 @@
    "??8cRZRect@@QBE_NABU0@@Z": "a02144da",
    "?Contains@cRZRect@@QBE_NABUcRZPoint@@@Z": "a085c340",
    "?Contains@cRZRect@@QBE_NJJ@Z": "a05bbc56",
+   "?Merge@cRZRect@@QAEXABU1@@Z": "a0930140",
    "?PtInRect@cRZRect@@QBE_NJJ@Z": "a05c8b6d"
   },
   "locals": {},
