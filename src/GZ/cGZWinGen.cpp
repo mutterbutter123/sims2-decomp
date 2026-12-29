@@ -121,10 +121,10 @@ public:
     virtual void Win71();
     virtual void Win72();
     virtual void Win73();
-    virtual void Win74();
+    virtual void Win74(long& x, long& y);  // guess
     virtual void Win75();
     virtual void Win76();
-    virtual void Win77();
+    virtual bool ContainsScreenPoint(long x, long y);  // guess
     virtual void Win78();
     virtual void SetID(uint32 id);  // guess
     virtual void Win80();
@@ -198,13 +198,13 @@ public:
     virtual void Win148();
     virtual void Win149();
     virtual void Win150();
-    virtual void Win151();
-    virtual void Win152();
+    virtual bool OnKeyDown(uint32 key, uint32 modifiers);  // guess
+    virtual bool OnKeyUp(uint32 key, uint32 modifiers);  // guess
     virtual void Win153();
     virtual void Win154();
-    virtual void Win155();
+    virtual bool OnMouseDown(long x, long y, uint32 keys);  // guess
     virtual void Win156();
-    virtual void Win157();
+    virtual bool OnMouseUp(long x, long y, uint32 keys);  // guess
     virtual void Win158();
     virtual void Win159();
     virtual void Win160();
@@ -213,7 +213,7 @@ public:
     virtual void Win163();
     virtual void Win164();
     virtual bool Win165(uint32 id, uint32 value);  // guess
-    virtual void Win166();
+    virtual bool Win166(cIGZWin* target, uint32 type, long data1, long data2, long data3);  // guess
     virtual void Win167();
     virtual void PostMessageToWindow(cIGZWin* target, uint32 type, long data1, long data2, long data3);  // guess
     virtual void Win169();
@@ -433,6 +433,8 @@ public:
     bool IsVisible();
     bool DispatchChildMessage(cGZMessage& message);  // guess
     bool DefaultDoMessage(cGZMessage& message);      // guess
+    bool BringToTop();  // guess
+    void SendToBottom();  // guess
 
     cIGZWinField04* mUnknown04;  // guess
     char mUnknown08[8];
@@ -442,9 +444,13 @@ public:
     long mField38;  // guess
     char mUnknown3C[0x1c];  // guess
     cIGZWin* mUnknown58;  // guess
-    char mUnknown5C[0x28];  // guess
+    cIGZWin* mUnknown5C;  // guess
+    char mUnknown60[0x24];  // guess
     uint32 mField84;  // guess
-    char mUnknown88[0x70];  // guess
+    char mUnknown88[0x38];  // guess
+    long mDragX;  // guess
+    long mDragY;  // guess
+    char mUnknownC8[0x30];  // guess
 };
 
 class cGZWinFlatRect : public cGZWin, public cIGZWinFlatRect {  // guess
@@ -584,8 +590,14 @@ public:
     virtual void Win98(cIGZUnknown* data, uint32 value);
     virtual bool Win134(long a, long b);
     virtual bool Win165(uint32 id, uint32 value);
+    virtual bool ContainsScreenPoint(long x, long y);  // guess
+    virtual bool OnKeyDown(uint32 key, uint32 modifiers);  // guess
+    virtual bool OnKeyUp(uint32 key, uint32 modifiers);  // guess
+    virtual bool OnMouseDown(long x, long y, uint32 keys);  // guess
+    virtual bool OnMouseUp(long x, long y, uint32 keys);  // guess
 
     bool ApplyStyleFlag(uint32 flag);  // guess
+    long RegionAt(long x, long y);  // guess
     bool Win171(cIGZWinProc* proc);  // guess
     void create_title_bar();                                   // guess
     void destroy_title_bar();                                  // guess
@@ -1242,4 +1254,47 @@ bool cGZWinGen::ApplyStyleFlag(uint32 flag) {
     else
         PostMessageToWindow(mUnknown58, 1, reinterpret_cast<long>(AsIGZWin()), 0, 0);
     return true;
+}
+
+bool cGZWinGen::ContainsScreenPoint(long x, long y) {
+    Win74(x, y);
+    return Win134(x, y);
+}
+
+bool cGZWinGen::OnKeyDown(uint32 key, uint32 modifiers) {
+    if (mFlags & 4) {
+        if (key == 0x1b || (key == 0x73 && (modifiers & 4))) {
+            ApplyStyleFlag(0x42b7c353);
+            return true;
+        }
+    }
+    if (GetFlag(0x1000)) return false;
+    return Win166(mUnknown5C, 5, key, modifiers, 0);
+}
+
+bool cGZWinGen::OnKeyUp(uint32 key, uint32 modifiers) {
+    if (GetFlag(0x1000)) return false;
+    return Win166(mUnknown5C, 6, key, modifiers, 0);
+}
+
+bool cGZWinGen::OnMouseDown(long x, long y, uint32 keys) {
+    mUnknown100 = RegionAt(x, y);
+    if (mUnknown100) {
+        if (BringToTop()) {
+            mDragX = x;
+            mDragY = y;
+        } else {
+            mUnknown100 = 0;
+        }
+    }
+    return true;
+}
+
+bool cGZWinGen::OnMouseUp(long x, long y, uint32 keys) {
+    if (mUnknown100) {
+        mUnknown100 = 0;
+        SendToBottom();
+        return true;
+    }
+    return false;
 }

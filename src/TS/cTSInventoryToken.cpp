@@ -155,11 +155,11 @@ public:
     virtual void TokenUnknown16();
     virtual void TokenUnknown17();
     virtual void TokenUnknown18();
-    virtual void TokenUnknown19();
-    virtual void TokenUnknown20();
+    virtual bool PopProperty(short& value);      // guess
+    virtual void AddProperty(short value);       // guess
     virtual void TokenUnknown21();
     virtual void TokenUnknown22();
-    virtual void TokenUnknown23();
+    virtual bool RemoveProperty(short index);    // guess
     virtual void TokenUnknown24();
     virtual void TokenUnknown25();
     virtual void TokenUnknown26();
@@ -176,6 +176,9 @@ public:
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
     virtual uint32 GetGZCLSID();
+    virtual bool PopProperty(short& value);
+    virtual void AddProperty(short value);
+    virtual bool RemoveProperty(short index);
     virtual ~cTSInventoryToken();
 
     uint32 mRefCount;                // guess
@@ -240,4 +243,24 @@ bool cTSInventoryToken::Read(cIGZIStream& stream) {
 
 uint32 cTSInventoryToken::GetGZCLSID() {
     return 0x4aba86f3;
+}
+
+bool cTSInventoryToken::PopProperty(short& value) {
+    if (!mProperties.empty()) {
+        value = mProperties.back();
+        mProperties.pop_back();
+        return true;
+    }
+    return false;
+}
+
+void cTSInventoryToken::AddProperty(short value) {
+    mProperties.push_back(value);
+}
+
+bool cTSInventoryToken::RemoveProperty(short index) {
+    uint32 count = mProperties.size();
+    if (count == 0 || index < 0 || (uint32)index >= count) return false;
+    mProperties.erase(mProperties.begin() + index);
+    return false;  // The game doesn't return true here either.
 }
