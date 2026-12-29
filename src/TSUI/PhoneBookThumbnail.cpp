@@ -396,13 +396,16 @@ public:
 template <class T>
 class cWinPtr {  // guess
 public:
+    // Not matching yet
     cWinPtr(T* ptr = 0) : mPtr(ptr) {
         if (ptr) ptr->AddRef();
     }
+    // Not matching yet
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
     cWinPtr& operator=(T* other);
+    // Not matching yet
     void** AsPPVoid() {
         if (mPtr) {
             T* old = mPtr;
@@ -411,7 +414,9 @@ public:
         }
         return reinterpret_cast<void**>(&mPtr);
     }
+    // Not matching yet
     T* operator->() const { return mPtr; }
+    // Not matching yet
     operator T*() const { return mPtr; }
     T* mPtr;
 };
