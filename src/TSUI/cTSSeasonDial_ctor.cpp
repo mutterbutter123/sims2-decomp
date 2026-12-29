@@ -7,12 +7,13 @@
 // own file.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
-#include <vector>
 
 class cIGZWin : public cIGZUnknown {  // guess
 };
 
-// The reference counted base of the window procedures.
+// The reference counted base of the window procedures.  The ctor is only
+// declared here: the game calls the out-of-line base ctor, and defining it in
+// this translation unit would let the compiler inline (or drop) the call.
 class cRZWinProc4 : public cIGZUnknown {
 public:
     cRZWinProc4();
@@ -20,15 +21,17 @@ public:
     uint32 mRefCount;
 };
 
-// A windowed control that owns a list of child windows.  guess
+// A windowed control that is the base of the dial slices.  guess
 class cTSUIMultiButton {
 public:
     cTSUIMultiButton();
     virtual ~cTSUIMultiButton();
-    std::vector<cIGZWin*> mWindows;  // guess
+    uint32 mField04;  // guess
+    uint32 mField08;  // guess
+    uint32 mField0c;  // guess
 };
 
-// One slice of the dial.
+// One slice of the dial.  guess
 class cTSSeasonButtons : public cTSUIMultiButton {
 public:
     cTSSeasonButtons();
@@ -37,17 +40,28 @@ public:
 
 class cTSSeasonDial : public cRZWinProc4 {
 public:
-    cTSSeasonDial() throw();  // the game's constructor calls __EH_prolog
-    uint32 mField08;
-    cTSSeasonButtons mSlices[4];
-    uint32 mField4c;
-    unsigned char mField50;
-    cRZAutoRefCount<cIGZWin> mRefs[4];
+    cTSSeasonDial();
+    virtual ~cTSSeasonDial();
+
+    cRZAutoRefCount<cIGZWin> mWindow;   // guess
+    cTSSeasonButtons mSlices[4];        // guess
+    uint32 mField4c;                    // guess
+    unsigned char mField50;             // guess
+    cRZAutoRefCount<cIGZWin> mRefs[4];  // guess
 };
 
-cTSSeasonDial::cTSSeasonDial() throw() :
-    mField08(0),
+cRZWinProc4::~cRZWinProc4() {}
+
+cTSUIMultiButton::cTSUIMultiButton() {}
+cTSUIMultiButton::~cTSUIMultiButton() {}
+
+cTSSeasonButtons::cTSSeasonButtons() {}
+cTSSeasonButtons::~cTSSeasonButtons() {}
+
+cTSSeasonDial::cTSSeasonDial() :
     mField4c(0),
     mField50(0)
 {
 }
+
+cTSSeasonDial::~cTSSeasonDial() {}
