@@ -230,6 +230,15 @@ void cGZCOM::FreeUnusedLibraries() {
     mLock.Unlock();
 }
 
+void cGZCOM::FreeAllLibraries() {
+    mLock.Lock();
+    for (tLibrarySet::iterator it = mLibraries.begin(); it != mLibraries.end(); ++it) {
+        cGZCOMLibrary& library = const_cast<cGZCOMLibrary&>(*it);
+        if (library.IsLoaded()) library.Unload();
+    }
+    mLock.Unlock();
+}
+
 bool cGZCOM::CreateGuid(uint32* guid) {
     mLock.Lock();
     while (time(0) < mNextGuidTime)
