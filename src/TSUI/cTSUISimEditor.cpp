@@ -8,6 +8,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    bool IsOnTop();  // guess
 
     char mWinData[0x168 - 4];  // guess
 };
@@ -21,6 +22,19 @@ uint32 ConvertGender(uint32 gender);  // guess
 cSimAppearanceKey MakeAppearanceKey(uint32 age, uint32 gender, uint32 species);  // guess
 extern cSimAppearanceKey gAppearanceKey;  // guess
 
+class cOutfit;  // guess
+
+class SimEditorData {  // guess
+public:
+    cOutfit* OutfitFor(uint32 age, uint32 gender, uint32 flag);  // guess
+
+    unsigned char mPad00[0x244];  // guess
+    uint32 mField244;  // guess
+};
+
+class cGZCharCacheMap {  // guess
+};
+
 class cITSUISimEditor : public cIGZUnknown {  // guess
 public:
     virtual void UpdateModel(bool a, bool b) = 0;
@@ -30,7 +44,7 @@ public:
     virtual void Editor7();
     virtual void Editor8();
     virtual void Editor9();
-    virtual void Editor10();
+    virtual void Editor10(uint32 arg);  // guess
     virtual void Editor11();
     virtual void Editor12();
     virtual void Editor13();
@@ -48,18 +62,50 @@ public:
     virtual void Editor25();
     virtual uint32 GetGender();  // guess
     virtual void Editor27();
-    virtual void Editor28();
+    virtual void* Editor28();  // guess
     virtual void Editor29();
     virtual void Editor30();
     virtual void Editor31();
     virtual void Editor32();
     virtual const cSimAppearanceKey& GetAppearanceKey();  // guess
     virtual uint32 GetSpecies();  // guess
+    virtual void Editor35(cOutfit* outfit, uint32* out, uint32 arg5, uint32 arg6);  // guess
+#define UI_V(n) virtual void Editor##n();
+    UI_V(36) UI_V(37) UI_V(38) UI_V(39) UI_V(40) UI_V(41) UI_V(42) UI_V(43) UI_V(44) UI_V(45)
+    UI_V(46) UI_V(47) UI_V(48) UI_V(49) UI_V(50) UI_V(51) UI_V(52) UI_V(53) UI_V(54) UI_V(55)
+    UI_V(56) UI_V(57) UI_V(58) UI_V(59) UI_V(60) UI_V(61) UI_V(62) UI_V(63) UI_V(64) UI_V(65)
+    UI_V(66) UI_V(67) UI_V(68) UI_V(69) UI_V(70) UI_V(71) UI_V(72) UI_V(73) UI_V(74) UI_V(75)
+    UI_V(76) UI_V(77) UI_V(78)
+#undef UI_V
+    virtual SimEditorData* GetOutfitData(uint32 age, uint32 gender);  // guess
+    virtual SimEditorData* GetSimEditorData();  // guess
+    virtual void Editor81();
+    virtual void ApplyOverlay(uint32 p1, uint32 p2, uint32 p3, uint32 p4, uint32 p5, uint32 p6);  // guess
+#define UI82_V(n) virtual void Editor##n();
+    UI82_V(83) UI82_V(84) UI82_V(85) UI82_V(86) UI82_V(87) UI82_V(88) UI82_V(89)
+#undef UI82_V
+    virtual uint32 GetAgeAt(uint32 index);  // guess
 };
 
 class cTSUISimEditorBase : public cITSUISimEditor {  // guess
 public:
     virtual void UpdateModel(bool a, bool b);
+    virtual uint32 GetAgeAt(uint32 index);  // guess
+
+    cITSUISimEditor* mField4;  // guess: +0x04
+    unsigned char mPad08[0x138 - 8];  // guess
+    uint32 mField138;  // guess: +0x138
+    unsigned char mPad13c[0x17c - 0x13c];  // guess
+    cGZCharCacheMap mCache;  // guess: +0x17c
+    unsigned char mPad184[0x1d8 - 0x184];  // guess
+    unsigned char mField340;  // guess: +0x1d8
+    unsigned char mPad1d9[0x630 - 0x1d9];  // guess
+    unsigned char mField798;  // guess: +0x630
+    unsigned char mDragging;  // guess: +0x631
+    unsigned char mPad632[2];  // guess
+    float mRotateSpeed;  // guess: +0x634
+    int mLastX;  // guess: +0x638
+    int mLastY;  // guess: +0x63c
 };
 
 class cTSUIWinHandler : public cGZWinTextEdit {  // guess
@@ -75,6 +121,8 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual void UpdateModel(bool a, bool b);
+    virtual void ApplyOverlay(uint32 p1, uint32 p2, uint32 p3, uint32 p4, uint32 p5, uint32 p6);  // guess
+    virtual uint32 GetAgeAt(uint32 index);  // guess
 };
 
 class cWaitCursor {
@@ -103,4 +151,18 @@ void cTSUISimEditor::UpdateModel(bool a, bool b) {
 const cSimAppearanceKey& cTSUISimEditor::GetAppearanceKey() {
     gAppearanceKey = MakeAppearanceKey(ConvertAge(GetAge()), ConvertGender(GetGender()), GetSpecies());
     return gAppearanceKey;
+}
+
+void cTSUISimEditor::ApplyOverlay(uint32 p1, uint32 p2, uint32 p3, uint32 p4, uint32 p5, uint32 p6) {
+    SimEditorData* data = GetSimEditorData();
+    uint32 age = GetAge();
+    uint32 gender = GetGender();
+    cOutfit* outfit = data->OutfitFor(age, gender, 1);
+    Editor10(1);
+    mField4->Editor35(outfit, &p1, p5, p6);
+}
+
+uint32 cTSUISimEditor::GetAgeAt(uint32 index) {
+    if (mField138 == 1 && Editor28() == 0) return 7;
+    return cTSUISimEditorBase::GetAgeAt(index);
 }

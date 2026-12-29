@@ -2017,6 +2017,8 @@
    "?IsNumber@cGZLua5Thread@@UAE_NH@Z": "a0c78490",
    "?IsString@cGZLua5Thread@@UAE_NH@Z": "a0c784f0",
    "?IsTable@cGZLua5Thread@@UAE_NH@Z": "a0c78550",
+   "?IsUserData@cGZLua5Thread@@UAE_NH@Z": "a0c785b0",
+   "?IsValid@cGZLua5Thread@@UAE_NXZ": "a0c78610",
    "?LessThan@cGZLua5Thread@@UAE_NHH@Z": "a0c78660",
    "?Load@cGZLua5Thread@@UAEHP6APBDPAUlua_State@@PAXPAI@Z1PBD@Z": "a0c786c0",
    "?Open@cGZLua5@@UAE_NJ@Z": "a0c78b10",
@@ -2029,8 +2031,11 @@
    "?ResumeThread@cGZLua5@@UAE_NJJPAJ@Z": "a0c79430",
    "?SetErrorReporter@cGZLua5@@UAEXP6AXPAVcIGZLua5Thread@@JPBD@Z_N@Z": "a0c79520",
    "?SetGCThreshold@cGZLua5@@UAEXJ@Z": "a0c79590",
+   "?SetGlobal@cGZLua5Thread@@UAEXPAD@Z": "a0c795e0",
    "?ShutdownDebugger@cGZLua5@@UAE_NXZ": "a0c79810",
-   "?ToNumber@cGZLua5Thread@@UAENH@Z": "a0c79a70"
+   "?ToBoolean@cGZLua5Thread@@UAE_NH@Z": "a0c799c0",
+   "?ToNumber@cGZLua5Thread@@UAENH@Z": "a0c79a70",
+   "?UnboxUserTag@cGZLua5Thread@@UAEPAXH@Z": "a0c79ca0"
   },
   "locals": {},
   "profile": "cpp_noeh"
@@ -13529,10 +13534,14 @@
  "src/TS/cTSDataTables.cpp": {
   "category": "game",
   "functions": {
+   "??$_Find_last@J@?$_Hash@V?$_Umap_traits@JUcDataTable@@V?$_Uhash_compare@JUcTSGuidHash@@U?$equal_to@J@std@@@std@@V?$allocator@U?$pair@$$CBJUcDataTable@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@U?$pair@$$CBJUcDataTable@@@std@@PAX@std@@@1@ABJI@Z": "a015ac20",
    "?GetGZCLSID@cTSDataTables@@UAEIXZ": "a0b62ae0",
    "?GetName@cTSDataTables@@UAE_NAAVcIGZString@@@Z": "a0b62c30",
+   "?GetName@cTSDataTables@@UAE_NJAAVcIGZString@@@Z": "a0b63030",
+   "?HasTable@cTSDataTables@@UAE_NJ@Z": "a0b63120",
    "?QueryInterface@cTSDataTables@@UAE_NIPAPAX@Z": "a0b63200",
    "?Read@cTSDataTables@@UAE_NAAVcIGZIStream@@@Z": "a0b63280",
+   "?SetName@cTSDataTables@@UAE_NJABVcIGZString@@@Z": "a0b63a90",
    "?Write@cTSDataTables@@UAE_NAAVcIGZOStream@@@Z": "a0b63ba0"
   },
   "locals": {},
@@ -15108,13 +15117,16 @@
  "src/TS/cTSNHoodFloraOccupant.cpp": {
   "category": "game",
   "functions": {
+   "??_GcTSNHoodFloraOccupant@@UAEPAXI@Z": "a0558b70",
    "?GetModelName@cTSNHoodFloraOccupant@@UAE_NAAVcIGZString@@@Z": "a05597e0",
    "?QueryInterface@cTSNHoodFloraOccupant@@UAE_NIPAPAX@Z": "a0559d70",
    "?Read@cTSNHoodFloraOccupant@@UAE_NAAVcIGZIStream@@E@Z": "a0559f50",
    "?SetFloraProduct@cTSNHoodFloraOccupant@@UAEXPAVcITSProductNeighborhoodObject@@@Z": "a055a590",
    "?SetRotation@cTSNHoodFloraOccupant@@UAEXM@Z": "a055a770"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??_GcTSNHoodFloraOccupant@@UAEPAXI@Z": "a0d18e90"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSNHoodOccupant.cpp": {
@@ -15479,6 +15491,7 @@
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBJV?$cRefHolder@VcITSNeighbor@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJV?$cRefHolder@VcITSNeighbor@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBJV?$cRefHolder@VcITSNeighbor@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBJV?$cRefHolder@VcITSNeighbor@@@@@std@@PAX@1@@Z": "a01fc790",
    "??$_Uninitialized_move@PAV?$cRefHolder@VcITSNeighbor@@@@V?$allocator@V?$cRefHolder@VcITSNeighbor@@@@@std@@@std@@YAPAV?$cRefHolder@VcITSNeighbor@@@@QAV1@0PAV1@AAV?$allocator@V?$cRefHolder@VcITSNeighbor@@@@@0@@Z": "a014b8a0",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJV?$cRefHolder@VcITSNeighbor@@@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
+   "?CountNeighborsReporting35@cTSNeighborManager@@UAEHXZ": "a04bd1b0",
    "?GetGZCLSID@cTSNeighborManager@@UAEIXZ": "a04bc6f0",
    "?Init@cTSNeighborManager@@UAE_NXZ": "a04bd270",
    "?Load@cTSNeighborManager@@UAE_NI_N@Z": "a04bd290",
@@ -22547,6 +22560,8 @@
  "src/TSUI/cTSUISimEditor.cpp": {
   "category": "game",
   "functions": {
+   "?ApplyOverlay@cTSUISimEditor@@UAEXIIIIII@Z": "a05e77dc",
+   "?GetAgeAt@cTSUISimEditor@@UAEII@Z": "a05e0489",
    "?GetAppearanceKey@cTSUISimEditor@@UAEABUcSimAppearanceKey@@XZ": "a05e067d",
    "?QueryInterface@cTSUISimEditor@@UAE_NIPAPAX@Z": "a05e4e87",
    "?UpdateModel@cTSUISimEditor@@UAEX_N0@Z": "a05e9299"
