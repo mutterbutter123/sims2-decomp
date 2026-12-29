@@ -6527,6 +6527,7 @@
    "?AppendAttribute@cGZXmlWriter@@UAE_NPBD0@Z": "a09c540f",
    "?BeginElement@cGZXmlWriter@@UAE_NPBD@Z": "a09c548c",
    "?BeginProcessingInstruction@cGZXmlWriter@@UAE_NPBD@Z": "a09c54eb",
+   "?CloseCurrentElement@cGZXmlWriter@@QAE_NXZ": "a09c553c",
    "?EndElement@cGZXmlWriter@@UAE_NPBD@Z": "a09c557f",
    "?Release@cGZXmlWriter@@UAEIXZ": "a09c56b1",
    "?WriteCDATA@cGZXmlWriter@@UAE_NPBD@Z": "a09c56ee",

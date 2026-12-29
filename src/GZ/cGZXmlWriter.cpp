@@ -123,6 +123,27 @@ bool cGZXmlWriter::EndProcessingInstruction() {
     return false;
 }
 
+bool cGZXmlWriter::CloseCurrentElement() {
+    switch (mState) {
+    case kStateElementTag:
+        if (!Write(">", 1))
+            return false;
+        break;
+    case kStateProcessingInstruction:
+        if (!Write("?>", 2))
+            return false;
+        break;
+    case kStateCData:
+        if (!Write("]]>", 3))
+            return false;
+        break;
+    default:
+        break;
+    }
+    mState = kStateContent;
+    return true;
+}
+
 bool cGZXmlWriter::AppendAttribute(const char* name, const char* value) {
     if (mState != kStateElementTag && mState != kStateProcessingInstruction)
         return false;
