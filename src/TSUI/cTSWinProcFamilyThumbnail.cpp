@@ -15,7 +15,9 @@ struct cGZMessage {  // guess
 template <class T>
 class cWinPtr {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
+    cWinPtr(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -327,6 +329,7 @@ public:
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
+    cRZWinProc4();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -376,13 +379,13 @@ public:
 
     uint32 mFamilyID;                                      // guess
     bool mbSelected;                                       // guess
-    cRZAutoRefCount<cIGZWin> mWindow;                      // guess
-    cRZAutoRefCount<cITSThumbnailMaker> mThumbnailMaker;   // guess
+    cWinPtr<cIGZWin> mWindow;                      // guess
+    cWinPtr<cITSThumbnailMaker> mThumbnailMaker;   // guess
     cWinPtr<cIGZWinBMP> mBitmap;                           // guess
     cWinPtr<cIGZWinBMP> mMaskBitmap;                       // guess
     cWinPtr<cIGZBuffer> mMask;                             // guess
     cWinPtr<cIGZWinButton> mButton;                        // guess
-    cRZAutoRefCount<cITSFamilyManager> mFamilyManager;     // guess
+    cWinPtr<cITSFamilyManager> mFamilyManager;     // guess
 };
 
 cTSWinProcFamilyThumbnail::cTSWinProcFamilyThumbnail() {}  // guess
