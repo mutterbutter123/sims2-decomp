@@ -147,6 +147,8 @@ public:
 
 cTSUserToolHandler::cTSUserToolHandler() {}  // guess
 
+cTSUserToolHandler::~cTSUserToolHandler() {}  // guess
+
 bool cTSUserToolHandler::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 1:
