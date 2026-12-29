@@ -145,9 +145,9 @@ public:
     cRZAutoRefCount<cITSRenderStrategy> mStrategy30;  // guess
 };
 
-// The game initializes the members in declaration order — mFlag10, then the four
+// The game initializes the members in declaration order: mFlag10, then the four
 // material-handle members to -1, then the material handle (out of line), then the
-// two strategy pointers — and clears mUnknown0C in the body, which is why the
+// two strategy pointers, and clears mUnknown0C in the body, which is why the
 // game writes offset 0xC last (a0cd5770).
 cTSConfigTargets::cTSConfigTargets()
     : mFlag10(0), mBloom14(-1), mVignette18(-1), mFilmGrain1C(-1), mLetterbox20(-1),
@@ -172,13 +172,12 @@ void cTSConfigTargets::Invalidate() {
     if (mViewer) mViewer->Invalidate();  // guess: tail call through the render strategy manager
 }
 
-void cTSConfigTargets::RestoreRenderStrategy() {  // guess
-    if (mUnknown0C && mStrategy30) {
-        GetRenderStrategyManager()->SetStrategy(mStrategy30);
-        mStrategy30 = 0;
-    }
-}
+// RestoreRenderStrategy (a0cd71c0) is deliberately not defined here: the game's
+// fingerprint for it spans 101 bytes because the listed extent runs past its own
+// ret through int3 padding and into the following function at a0cd7200, so a
+// correct 55-byte body can never match that size. Defining it would only record
+// a size mismatch.
 
-// The destructor is defined in cTSConfigTargets_b.cpp so that the compiler emits
-// it out of line; defining it here would inline it into the scalar deleting
+// The destructor is defined in cTSConfigTargets_dtor.cpp so that the compiler
+// emits it out of line; defining it here would inline it into the scalar deleting
 // destructor ??_G (a0cd5980), which the game emits as a call to a0cd5870.
