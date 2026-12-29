@@ -28,11 +28,13 @@ class cTSSeasonDialSlice : public cTSSeasonDialSliceBase {  // guess
 public:
     cTSSeasonDialSlice();
     virtual ~cTSSeasonDialSlice();
+    void SetCurrent(bool current); // guess
 };
 
 class cTSSeasonDial : public cRZWinProc4 {
 public:
     cTSSeasonDial();
+    bool SetSeason(long season);
     uint32 mField08;
     cTSSeasonDialSlice mSlices[4];
     uint32 mField4c;
@@ -51,4 +53,14 @@ cTSSeasonDial::cTSSeasonDial() :
     mField4c(0),
     mField50(0)
 {
+}
+
+bool cTSSeasonDial::SetSeason(long season) {
+    if ((unsigned long)season <= 3) {
+        for (unsigned int i = 0; i < 4; i++) {
+            mSlices[i].SetCurrent(i == season);
+        }
+        return true;
+    }
+    return false;
 }
