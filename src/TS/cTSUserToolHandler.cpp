@@ -2,6 +2,7 @@
 #include <deque>
 #include <list>
 #include <map>
+#include <set>
 
 #include "IGZUnknown.h"
 
@@ -64,9 +65,10 @@ cITSResourceFactory* GetResourceFactory();
 
 class cTerrainMessageRegistration {  // guess
 public:
+    ~cTerrainMessageRegistration();  // guess: the game keeps this out of line
     void Attach(cIGZMessageTarget2* target, int flags);
     void RemoveAll(cIGZMessageTarget2* target, int flags);
-    uint32 mData[2];
+    std::set<unsigned int> mMessages;  // guess
 };
 
 uint32 GetMessageTime();  // guess
@@ -110,6 +112,13 @@ struct sQueuedMessage {  // guess
     cIGZMessage2* mpMessage;
 };
 
+struct sMouseEvent {  // guess
+    uint32 mType;
+    uint32 mButtons;
+    uint32 mX;
+    uint32 mY;
+};
+
 class cTSUserToolHandler : public cRZRefCount, public cITSUserToolHandler, public cIGZMessageTarget2 {
 public:
     typedef std::map<uint32, sToolBinding> tToolMap;
@@ -140,7 +149,7 @@ public:
     uint32 mUnknown30;
     int mButtonState;                          // guess
     bool mbInEvent;                            // guess
-    uint32 mUnknown3C[5];
+    std::deque<sMouseEvent> mMouseEvents;      // guess
     cTerrainMessageRegistration mRegistration;  // guess
     std::deque<sQueuedMessage> mMessages;       // guess
 };
