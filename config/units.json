@@ -887,6 +887,7 @@
  "src/GZ/cGZDBSDFRecord.cpp": {
   "category": "game",
   "functions": {
+   "??0cGZDBSDFRecord@@QAE@PAVcIGZUnknown@@@Z": "a099e450",
    "?AbortInternal@cGZDBSDFRecord@@UAE_NXZ": "a099ed10",
    "?AddRef@cGZDBSDFRecord@@UAEIXZ": "a099f2e0",
    "?AddRef@cGZDBSDFRecord@@W3AEIXZ": "a099f2e8",
