@@ -898,7 +898,17 @@ const char* GetZodiacSignName(int sign);  // guess
 
 class cTSRelationshipInfo : public cIGZUnknown {  // guess
 public:
-    cTSRelationshipInfo();
+    cTSRelationshipInfo()
+        : mField04(0)
+        , mField08(0)
+        , mField0c(0)
+        , mField10(0)
+        , mField24(0)
+        , mField28(0xffffffff)
+        , mField2c(0)
+        , mField30(0x01000000)
+        , mField34(0) {
+    }
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -919,7 +929,20 @@ public:
     bool UnidentifiedFlag12();  // guess
     bool IsInLove();  // guess
 
-    uint32 mData[13];
+    uint32 mField04;  // guess
+    uint32 mField08;  // guess
+    uint32 mField0c;  // guess
+    uint32 mField10;  // guess
+    uint32 mField14;  // guess
+    uint32 mField18;  // guess
+    uint32 mField1c;  // guess
+    uint32 mField20;  // guess
+    uint32 mField24;  // guess
+    uint32 mField28;  // guess
+    uint32 mField2c;  // guess
+    uint32 mField30;  // guess
+    uint16 mField34;  // guess
+    uint16 mPad36;    // guess
     cRZString mText1;  // guess
     cRZString mText2;  // guess
     cRZString mText3;  // guess
@@ -1226,42 +1249,36 @@ bool cTSUIBridge::GetPersonRelationInfo(cITSPerson* person, cIGZUnknownList* lis
     return false;
 }
 
-// Not matching yet
-cTSRelationshipInfo::cTSRelationshipInfo() {
-    for (int i = 0; i < 13; i++) mData[i] = 0;
-    mData[9] = 0xffffffff;
-    mData[10] = 0x01000000;
-}
+// The game reads the byte at offset 0x2c, which is mField2c in this layout.
+bool cTSRelationshipInfo::IsValue9Bit0Set() { return (mField2c & 1) != 0; }
 
-bool cTSRelationshipInfo::IsValue9Bit0Set() { return (mData[10] & 1) != 0; }
+bool cTSRelationshipInfo::IsBestFriend() { return ((mField24 >> 5) & 1) != 0; }
 
-bool cTSRelationshipInfo::IsBestFriend() { return ((mData[8] >> 5) & 1) != 0; }
+bool cTSRelationshipInfo::HasCrush() { return (mField24 & 1) != 0; }
 
-bool cTSRelationshipInfo::HasCrush() { return (mData[8] & 1) != 0; }
+bool cTSRelationshipInfo::IsEnemy() { return ((mField24 >> 7) & 1) != 0; }
 
-bool cTSRelationshipInfo::IsEnemy() { return ((mData[8] >> 7) & 1) != 0; }
+bool cTSRelationshipInfo::IsEngaged() { return ((mField24 >> 2) & 1) != 0; }
 
-bool cTSRelationshipInfo::IsEngaged() { return ((mData[8] >> 2) & 1) != 0; }
+bool cTSRelationshipInfo::IsFriend() { return ((mField24 >> 4) & 1) != 0; }
 
-bool cTSRelationshipInfo::IsFriend() { return ((mData[8] >> 4) & 1) != 0; }
+bool cTSRelationshipInfo::IsGoingSteady() { return ((mField24 >> 6) & 1) != 0; }
 
-bool cTSRelationshipInfo::IsGoingSteady() { return ((mData[8] >> 6) & 1) != 0; }
+bool cTSRelationshipInfo::IsUnknown() { return !((mField24 >> 15) & 1); }
 
-bool cTSRelationshipInfo::IsUnknown() { return !((mData[8] >> 15) & 1); }
+bool cTSRelationshipInfo::IsMarried() { return ((mField24 >> 3) & 1) != 0; }
 
-bool cTSRelationshipInfo::IsMarried() { return ((mData[8] >> 3) & 1) != 0; }
+bool cTSRelationshipInfo::UnidentifiedFlag10() { return ((mField24 >> 10) & 1) != 0; }
 
-bool cTSRelationshipInfo::UnidentifiedFlag10() { return ((mData[8] >> 10) & 1) != 0; }
+bool cTSRelationshipInfo::UnidentifiedFlag11() { return ((mField24 >> 11) & 1) != 0; }
 
-bool cTSRelationshipInfo::UnidentifiedFlag11() { return ((mData[8] >> 11) & 1) != 0; }
+bool cTSRelationshipInfo::UnidentifiedFlag9() { return ((mField24 >> 9) & 1) != 0; }
 
-bool cTSRelationshipInfo::UnidentifiedFlag9() { return ((mData[8] >> 9) & 1) != 0; }
+bool cTSRelationshipInfo::UnidentifiedFlag13() { return ((mField24 >> 13) & 1) != 0; }
 
-bool cTSRelationshipInfo::UnidentifiedFlag13() { return ((mData[8] >> 13) & 1) != 0; }
+bool cTSRelationshipInfo::UnidentifiedFlag12() { return ((mField24 >> 12) & 1) != 0; }
 
-bool cTSRelationshipInfo::UnidentifiedFlag12() { return ((mData[8] >> 12) & 1) != 0; }
-
-bool cTSRelationshipInfo::IsInLove() { return ((mData[8] >> 1) & 1) != 0; }
+bool cTSRelationshipInfo::IsInLove() { return ((mField24 >> 1) & 1) != 0; }
 
 // Not matching yet.
 bool cTSUIBridge::CreateRelationshipInfo(cITSNeighbor* from, cITSNeighbor* to, uint32 iid, void** out) {

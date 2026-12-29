@@ -19176,6 +19176,7 @@
   "category": "game",
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0cTSRelationshipInfo@@QAE@XZ": "a061675b",
    "??0cTSUIBridge@@QAE@XZ": "a0616633",
    "??1cTSUIBridge@@UAE@XZ": "a06167a9",
    "??_GcTSUIBridge@@UAEPAXI@Z": "a061681f",
