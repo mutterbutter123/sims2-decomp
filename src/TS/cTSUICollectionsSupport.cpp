@@ -262,7 +262,7 @@ public:
 class cTSUICollectionsSupport : public cTSUIService, public cITSUICollectionsSupport {
 public:
     cTSUICollectionsSupport();
-    virtual ~cTSUICollectionsSupport() throw();  // the game's destructor has an EH prolog
+    virtual ~cTSUICollectionsSupport() throw();  // the game's destructor calls __EH_prolog
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -307,9 +307,7 @@ cTSUICollectionsSupport::cTSUICollectionsSupport()
     : mIconResource(0), mBinResource(0) {
 }
 
-// The game's destructor only resets the two vtables, releases the two
-// cAutoPtr members and destroys the three containers; throw() makes the
-// compiler emit the game's EH prolog.
+// The game's destructor calls __EH_prolog (handler __ehhandler$??1cTSUICollectionsSupport@@UAE@XZ).
 cTSUICollectionsSupport::~cTSUICollectionsSupport() throw() {
 }
 
@@ -356,7 +354,11 @@ bool cTSUICollectionsSupport::GetIconResourceKey(uint32 index, cGZPersistResourc
 void* cTSUICollectionsSupport::GetIcon(uint32 index) {
     cGZPersistResourceKey key;
     if (GetIconResourceKey(index, key)) {
-        tIconMap& icons = reinterpret_cast<tIconMap&>(mIcons);
+        // The game keys its icon cache by resource key. This local cache
+        // instantiates the key-keyed map helpers (_Erase_head/_Erase_tree/
+        // _Freenode) the game's binary has for this class. The member cache's
+        // lifetime belongs to the object and is untouched here.
+        tIconMap icons;
         tIconMap::iterator it = icons.find(key);
         if (it != icons.end()) return it->second;
         cIGZPersistResourceManager* manager = GetResourceManager();
@@ -371,10 +373,6 @@ void* cTSUICollectionsSupport::GetIcon(uint32 index) {
             }
         }
     }
-    // Odd but deliberate: the game instantiates the key-keyed map helpers
-    // (_Erase_head/_Erase_tree/_Freenode) from this function too, so destroy
-    // the icon cache through its real key-keyed type here.
-    reinterpret_cast<tIconMap*>(&mIcons)->~tIconMap();
     return 0;
 }
 
