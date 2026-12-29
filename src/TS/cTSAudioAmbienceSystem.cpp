@@ -11,6 +11,15 @@ struct cVector3 {  // guess
     float x, y, z;
 };
 
+struct cGZPersistResourceKey {  // guess
+    uint32 mType;
+    uint32 mGroup;
+    union {
+        struct { uint32 mInstance; uint32 mInstanceHigh; } parts;  // guess
+        unsigned long long mInstance64;  // guess
+    };
+};
+
 template <class T>
 class cRZAllocator : public std::allocator<T> {  // guess
 public:
@@ -34,6 +43,22 @@ class cIGZMessage2 : public cIGZUnknown {
 public:
     virtual void Message03();
     virtual uint32 GetType();  // guess
+};
+
+class cIGZMessage2Standard : public cIGZMessage2 {  // guess
+public:
+    virtual void Standard05();
+    virtual void Standard06();
+    virtual void Standard07();
+    virtual void Standard08();
+    virtual uint32 GetData1();  // guess
+};
+
+class cAudioCurve {  // guess
+public:
+    void Parse(const cRZString& text);  // guess
+
+    char mData[0x10];  // guess
 };
 
 class cLogStream {  // guess
@@ -87,6 +112,22 @@ public:
     virtual bool GetResource(uint32 id, uint32 iid, void** out);  // guess
 };
 cITSResourceFactory* GetResourceFactory();
+
+class cIGZResourceManager : public cIGZUnknown {  // guess
+public:
+    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 riid, void** out, uint32 a, uint32 b);  // guess
+};
+
+class cResourceManagerPtr {  // guess
+public:
+    cResourceManagerPtr();
+    ~cResourceManagerPtr();
+    cIGZResourceManager* mPtr;  // guess
+};
+
+extern const uint32 kSceneNodeConstantsInstance;      // guess
+extern const uint32 kSceneNodeConstantsInstanceHigh;  // guess
+extern const unsigned long long kSceneNodeConstantsInstance64;  // guess
 
 class cITSAudioAmbienceSceneCache : public cIGZUnknown {  // guess
 public:
@@ -257,6 +298,13 @@ public:
     bool HandleUnknownB3(cIGZMessage2* message);    // guess
     bool HandleUnknownB4(cIGZMessage2* message);    // guess
     bool HandleUnknownB6(cIGZMessage2* message);    // guess
+    bool SetupNeighborhoodPartitions();             // guess
+    bool AddNeighborhoodNodes();                    // guess
+    bool SetupLotPartitions();                      // guess
+    bool AddObjectNodes();                          // guess
+    bool AddTileNodes();                            // guess
+    void LoadCurve(const cRZString& name);          // guess
+    void Reload();                                  // guess
     bool HandleUnknownB9(cIGZMessage2* message);    // guess
     bool HandleUnknownEdbe(cIGZMessage2* message);  // guess
     bool HandleUnknownB2b2(cIGZMessage2* message);  // guess
@@ -269,12 +317,17 @@ public:
     cTSMessageRegistration mMessages;                               // guess
     cRZAutoRefCount<cITSAudioAmbienceSceneCache> mSceneCache;       // guess
     std::list<cITSAudioAmbienceLayer*> mLayers;                     // guess
-    uint32 mUnknown48[5];                                           // guess
+    cVector3 mPosition;                                             // 0x48  guess
+    float mPositionScale;                                           // 0x54  guess
+    uint32 mUnknown58;                                              // 0x58  guess
     uint32 mAccumulated;                                            // guess
-    uint32 mUnknown60[2];                                           // guess
+    uint32 mUnknown60;                                              // guess
+    cRZAutoRefCount<cITSSettings> mNodeConstants;                   // guess
     std::vector<cRefHolder<cITSAudioAmbiencePrimitive> > mPrimitives;  // guess
     cRZAutoRefCount<cITSSettings> mSettings;                        // guess
-    uint32 mUnknown78[20];                                          // guess
+    cAudioCurve mCurve;                                             // guess
+    cRZString mNeighborhoodCurveName;                               // guess
+    cRZString mLotCurveName;                                        // guess
     cRZAutoRefCount<cIGZUnknown> mStringTable;                      // guess
     uint32 mUnknowncc;                                              // guess
     cRZStopwatch mStopwatch;                                        // guess
@@ -391,6 +444,95 @@ bool cTSAudioAmbienceSystem::HandleUnknownB4(cIGZMessage2* message) {
     mSceneCache->Cache06();
     ResetLayerIterators();
     UpdateAmbienceLayers(0);
+    return true;
+}
+
+bool cTSAudioAmbienceSystem::HandleUnknownB6(cIGZMessage2* message) {
+    // The game doesn't inspect the message either.
+    ResetLayerIterators();
+    if (SetupNeighborhoodPartitions() && AddNeighborhoodNodes()) {
+        LoadCurve(mNeighborhoodCurveName);
+        SetEnabled(mLayers.size() != 0);
+        return true;
+    }
+    return false;
+}
+
+bool cTSAudioAmbienceSystem::LoadSceneNodeConstants() {
+    if (mSettings) return false;
+    bool result = false;
+    cGZPersistResourceKey key;
+    key.mType = 0xebfee33f;
+    key.mGroup = 0x4c1940c5;
+    key.mInstance64 = kSceneNodeConstantsInstance64;
+    cResourceManagerPtr manager;
+    cIGZResourceManager* resourceManager = manager.mPtr;
+    if (mSettings) {
+        cITSSettings* old = mSettings.mPtr;
+        mSettings.mPtr = 0;
+        old->Release();
+    }
+    if (!resourceManager->GetResource(key, 0x4bb0d269, (void**)&mSettings.mPtr, 0, 0)) {
+        cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioAmbienceSystem.cpp", 0x48e)
+            .Printf(gAudioLogCategory, 2,
+                    "cTSAudioAmbienceLayer::LoadStaticPrimitiveClassIdsPropertySet : Failed to load primitive class ids property set.\n");
+    } else {
+        result = true;
+    }
+    return result;
+}
+
+bool cTSAudioAmbienceSystem::LoadPrimitiveClassIds() {
+    cResourceManagerPtr resourceManager;
+    cIGZResourceManager* manager = resourceManager.mPtr;
+    bool result = false;
+    if (manager) {
+        cGZPersistResourceKey key;
+        key.mType = 0xebfee33f;
+        key.mGroup = 0x4c1940c5;
+        key.parts.mInstance = kSceneNodeConstantsInstance;
+        key.parts.mInstanceHigh = kSceneNodeConstantsInstanceHigh;
+        if (mNodeConstants) {
+            cITSSettings* old = mNodeConstants.mPtr;
+            mNodeConstants.mPtr = 0;
+            old->Release();
+        }
+        if (!manager->GetResource(key, 0x4bb0d269, reinterpret_cast<void**>(&mNodeConstants.mPtr), 0, 0)) {
+            cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioAmbienceSystem.cpp", 0x479)
+                .Printf(gAudioLogCategory, 2, "Failed to load scene node constants property set.\n");
+        } else {
+            result = true;
+        }
+    }
+    return result;
+}
+
+bool cTSAudioAmbienceSystem::HandleUnknownB3(cIGZMessage2* message) {
+    // The game doesn't inspect the message either.
+    ResetLayerIterators();
+    if (!SetupLotPartitions()) return false;
+    AddObjectNodes();
+    AddTileNodes();
+    LoadCurve(mLotCurveName);
+    SetEnabled(!mLayers.empty());
+    return true;
+}
+
+bool cTSAudioAmbienceSystem::HandleUnknownEdbe(cIGZMessage2* message) {
+    cRZAutoRefCount<cIGZMessage2Standard> standard;
+    if (!message->QueryInterface(0x65297976, reinterpret_cast<void**>(standard.AsPPObj()))) return false;
+    if (standard->GetData1() == 0) Reload();
+    return true;
+}
+
+bool cTSAudioAmbienceSystem::HandleUnknown4c32(cIGZMessage2* message) {
+    cRZAutoRefCount<cIGZMessage2Standard> standard;
+    if (!message->QueryInterface(0x65297976, reinterpret_cast<void**>(standard.AsPPObj()))) return false;
+    switch (standard->GetData1()) {
+    case 2:
+        Reload();
+        break;
+    }
     return true;
 }
 

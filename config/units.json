@@ -1285,9 +1285,12 @@
  "src/GZ/cGZDrawContextRenderToHardware.cpp": {
   "category": "game",
   "functions": {
+   "??1?$vector@UBatchVertex@cGZDrawContextRenderToHardware@@V?$allocator@UBatchVertex@cGZDrawContextRenderToHardware@@@std@@@std@@QAE@XZ": "a0257a20",
+   "??1cGZDrawContextRenderToHardware@@UAE@XZ": "a08b8140",
    "??_GcGZDrawContextRenderToHardware@@UAEPAXI@Z": "a08baf80",
    "?AddRef@cGZDrawContextRenderToHardware@@UAEIXZ": "a08b8290",
    "?Draw@cGZDrawContextRenderToHardware@@UAEHHPBMJ@Z": "a08b8b70",
+   "?Flush@cGZDrawContextRenderToHardware@@QAEXXZ": "a08baa50",
    "?GetCanvasArea@cGZDrawContextRenderToHardware@@UAEXAAUcRZRect@@@Z": "a08b8380",
    "?Init@cGZDrawContextRenderToHardware@@UAE_NPAVcIGZUnknown@@@Z": "a08b82f0",
    "?QueryInterface@cGZDrawContextRenderToHardware@@UAE_NIPAPAX@Z": "a08b82c0",
@@ -11503,9 +11506,15 @@
    "?GetPrimitive@cTSAudioAmbienceSystem@@UAE_NIIPAPAX@Z": "a022477f",
    "?GetPrimitiveId@cTSAudioAmbienceSystem@@UAEIABVcRZString@@@Z": "a02248ac",
    "?GetRoomSize@cTSAudioAmbienceSystem@@UAEMI@Z": "a02249a2",
+   "?HandleUnknown4c32@cTSAudioAmbienceSystem@@QAE_NPAVcIGZMessage2@@@Z": "a0224a01",
+   "?HandleUnknownB3@cTSAudioAmbienceSystem@@QAE_NPAVcIGZMessage2@@@Z": "a0224b1e",
    "?HandleUnknownB4@cTSAudioAmbienceSystem@@QAE_NPAVcIGZMessage2@@@Z": "a0224af6",
+   "?HandleUnknownB6@cTSAudioAmbienceSystem@@QAE_NPAVcIGZMessage2@@@Z": "a0224aae",
    "?HandleUnknownB8d8@cTSAudioAmbienceSystem@@QAE_NPAVcIGZMessage2@@@Z": "a0224a68",
+   "?HandleUnknownEdbe@cTSAudioAmbienceSystem@@QAE_NPAVcIGZMessage2@@@Z": "a0224b65",
    "?Init@cTSAudioAmbienceSystem@@UAE_NXZ": "a0224bd4",
+   "?LoadPrimitiveClassIds@cTSAudioAmbienceSystem@@QAE_NXZ": "a022515a",
+   "?LoadSceneNodeConstants@cTSAudioAmbienceSystem@@QAE_NXZ": "a02250a2",
    "?OnTick@cTSAudioAmbienceSystem@@UAE_NI@Z": "a0225212",
    "?ResetLayerIterators@cTSAudioAmbienceSystem@@QAEXXZ": "a0225425",
    "?SetEnabled@cTSAudioAmbienceSystem@@QAEX_N@Z": "a0225457",
@@ -11528,7 +11537,11 @@
    "__ehhandler$??_G?$cRefHolder@VcITSAudioAmbiencePrimitive@@@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?GetPrimitive@cTSAudioAmbienceSystem@@UAE_NIIPAPAX@Z": "a0d2101d",
    "__ehhandler$?GetPrimitiveId@cTSAudioAmbienceSystem@@UAEIABVcRZString@@@Z": "a0d2104e",
-   "__ehhandler$?Init@cTSAudioAmbienceSystem@@UAE_NXZ": "a0d2106c"
+   "__ehhandler$?HandleUnknown4c32@cTSAudioAmbienceSystem@@QAE_NPAVcIGZMessage2@@@Z": "a0d1f6bd",
+   "__ehhandler$?HandleUnknownEdbe@cTSAudioAmbienceSystem@@QAE_NPAVcIGZMessage2@@@Z": "a0d1f6bd",
+   "__ehhandler$?Init@cTSAudioAmbienceSystem@@UAE_NXZ": "a0d2106c",
+   "__ehhandler$?LoadPrimitiveClassIds@cTSAudioAmbienceSystem@@QAE_NXZ": "a0d18bbd",
+   "__ehhandler$?LoadSceneNodeConstants@cTSAudioAmbienceSystem@@QAE_NXZ": "a0d18bbd"
   },
   "profile": "cpp_size"
  },
