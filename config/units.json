@@ -12273,13 +12273,16 @@
   "category": "game",
   "functions": {
    "?AddRef@cTSAudioSoundStitcherManager@@UAEIXZ": "a0233070",
+   "?DestroyAllStitchers@cTSAudioSoundStitcherManager@@QAEXXZ": "a0233098",
    "?DoEvent@cTSAudioSoundStitcherManager@@UAE_NPAVcIGZSndEventStd@@@Z": "a0233111",
    "?DoMessage@cTSAudioSoundStitcherManager@@UAE_NPAVcIGZMessage2@@@Z": "a02331be",
    "?Release@cTSAudioSoundStitcherManager@@UAEIXZ": "a0233700",
    "?Shutdown@cTSAudioSoundStitcherManager@@UAE_NXZ": "a0233728",
+   "?Stop@cTSAudioSoundStitcher@@QAE_NXZ": "a024321f",
    "?Update@cTSAudioSoundStitcherManager@@UAEXJ@Z": "a0233820"
   },
   "locals": {
+   "__ehhandler$?DestroyAllStitchers@cTSAudioSoundStitcherManager@@QAEXXZ": "a0d2028d",
    "__ehhandler$?DoEvent@cTSAudioSoundStitcherManager@@UAE_NPAVcIGZSndEventStd@@@Z": "a0d2101d",
    "__ehhandler$?DoMessage@cTSAudioSoundStitcherManager@@UAE_NPAVcIGZMessage2@@@Z": "a0d22028"
   },

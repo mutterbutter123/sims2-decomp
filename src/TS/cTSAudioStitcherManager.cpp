@@ -222,10 +222,19 @@ struct cTSMessageRegistration {  // guess
     uint32 mData[2];  // guess
 };
 
-class cTSAudioSoundStitcher {  // guess
+class cTSAudioSoundStitcher : public cRZUnknown {  // guess
 public:
-    void Update(long elapsed);  // guess
+    cRZAutoRefCount<cIGZUnknown> mSoundInstance;  // guess
+    bool Stop();                                  // guess
+    void Update(long elapsed);                    // guess
 };
+
+bool cTSAudioSoundStitcher::Stop() {
+    if (mSoundInstance) {
+        mSoundInstance = 0;
+    }
+    return true;
+}
 
 class cTSAudioSoundStitcherManager : public cITSAudioSoundStitcherManager,
                                      public cIGZSndEventHandler,
@@ -248,6 +257,7 @@ public:
     void _StopStitcher(uint32 id);
     void StopAllStitchers();
     void _StopAllStitchers();
+    void StopAllSounds();
     void DestroyAllStitchers();
 
     cRZAutoRefCount<cIGZSndSys> mSoundSystem;      // guess
@@ -323,6 +333,16 @@ bool cTSAudioSoundStitcherManager::DoMessage(cIGZMessage2* message) {
         break;
     }
     return false;
+}
+
+void cTSAudioSoundStitcherManager::DestroyAllStitchers() {
+    StopAllSounds();
+    std::list<cTSAudioSoundStitcher*>::iterator it = mStitchers.begin(), end = mStitchers.end();
+    while (it != end) {
+        cRZAutoRefCount<cTSAudioSoundStitcher> stitcher(*it);
+        stitcher->Stop();
+        it = mStitchers.erase(it);
+    }
 }
 
 uint32 cTSAudioSoundStitcherManager::AddRef() {
