@@ -171,6 +171,11 @@ public:
     virtual void View16();
     virtual void View17();
     virtual cISceneProjection* GetProjection();
+    virtual void View19(); virtual void View20(); virtual void View21();
+    virtual void View22(); virtual void View23(); virtual void View24();
+    virtual void View25(); virtual void View26(); virtual void View27();
+    virtual void View28();
+    virtual void View29(long a, long b, long c);
 };
 
 class cIScene : public cIGZUnknown {  // guess
@@ -206,6 +211,14 @@ public:
     virtual void Scene31();
     virtual void Scene32();
     virtual cISceneView* GetView();
+    virtual void Scene34(); virtual void Scene35(); virtual void Scene36();
+    virtual void Scene37(); virtual void Scene38(); virtual void Scene39();
+    virtual void Scene40(); virtual void Scene41(); virtual void Scene42();
+    virtual void Scene43(); virtual void Scene44(); virtual void Scene45();
+    virtual void Scene46(); virtual void Scene47(); virtual void Scene48();
+    virtual void Scene49(); virtual void Scene50(); virtual void Scene51();
+    virtual void Scene52();
+    virtual cISceneView* Scene53();  // guess
 };
 
 class cSceneCamera {  // guess
@@ -375,7 +388,7 @@ public:
     virtual void Win117();
     virtual void Win118();
     virtual void Win119();
-    virtual void Win120();
+    virtual void Win120(long a, long b, long c);
     virtual void Win121();
     virtual void Win122();
     virtual void Win123();
@@ -453,8 +466,8 @@ public:
     virtual cScenePoint ProjectPoint(const cSceneVector& point);
     virtual void Graph23();
     virtual void Graph24();
-    virtual void Graph25();
-    virtual void Graph26();
+    virtual long PickFloorOrTerrain(long a, long b, long c, long d, long e);  // guess
+    virtual long PickFloorAtLevel(long a, long b, long c, long d, long e);  // guess
     virtual void Graph27();
     virtual void Graph28();
     virtual void Graph29();
@@ -471,8 +484,8 @@ public:
     virtual void Graph40();
     virtual void Graph41();
     virtual void Graph42();
-    virtual void Graph43();
-    virtual void Graph44();
+    virtual void FloatCostAtScreenPos(long amount, long x, long y);  // guess
+    virtual void FloatCostAtWorldPos(long amount, const cSceneVector& point);  // guess
     virtual void RotateCamera(long amount);
     virtual void Graph46();
     virtual void Graph47();
@@ -492,6 +505,13 @@ public:
     virtual cScenePoint ProjectPoint(const cSceneVector& point);  // guess
     virtual void RotateCamera(long amount);  // guess
     virtual void GetCursorPosition(long& x, long& y);  // guess
+    virtual long PickFloorOrTerrain(long a, long b, long c, long d, long e);  // guess
+    virtual long PickFloorAtLevel(long a, long b, long c, long d, long e);  // guess
+    virtual void FloatCostAtScreenPos(long amount, long x, long y);  // guess
+    virtual void FloatCostAtWorldPos(long amount, const cSceneVector& point);  // guess
+    virtual void Win120(long a, long b, long c);
+    virtual ~cTSWinSceneGraph();
+    long PickFloor(long a, long b, long c, long d, long e, long f, long g, long h, long i, long j, long k);  // guess
 
     cIScene* mScene;           // guess
     char mUnknown108[0x70];   // guess
@@ -499,6 +519,7 @@ public:
     uint32 mUnknown17c[2];    // guess
     bool mCursorLocked;       // guess
     cScenePoint mCursor;      // guess
+    char mUnknown190[0x28];   // guess
 };
 
 bool cTSWinSceneGraph::QueryInterface(uint32 id, void** out) {
@@ -550,4 +571,42 @@ void cTSWinSceneGraph::GetCursorPosition(long& x, long& y) {
     if (!mCursorLocked) GetManager()->GetCursorPosition(this, mCursor.x, mCursor.y);
     x = mCursor.x;
     y = mCursor.y;
+}
+
+
+// Not matching yet
+cTSWinSceneGraph::~cTSWinSceneGraph() {
+    if (mScene)
+        mScene->Release();
+}
+
+// Not matching yet
+void cTSWinSceneGraph::FloatCostAtWorldPos(long amount, const cSceneVector& point) {
+    mCamera->SetCenter(ProjectPoint(point));
+    mCamera->Rotate(-amount, 0);
+    mCamera->Update();
+}
+
+void cTSWinSceneGraph::FloatCostAtScreenPos(long amount, long x, long y) {
+    cScenePoint center;
+    center.x = x;
+    center.y = y;
+    mCamera->SetCenter(center);
+    mCamera->Rotate(-amount, 0);
+    mCamera->Update();
+}
+
+long cTSWinSceneGraph::PickFloorOrTerrain(long a, long b, long c, long d, long e) {
+    return PickFloor(a, b, 1, 1, 1, 0, d, 0, e, c, 0);
+}
+
+// Not matching yet
+long cTSWinSceneGraph::PickFloorAtLevel(long a, long b, long c, long d, long e) {
+    return PickFloor(a, b, 1, 1, 0, 1, e, c, c == 0xffffffffu, d, 0);
+}
+
+void cTSWinSceneGraph::Win120(long a, long b, long c) {
+    cGZWin::Win120(a, b, c);
+    if (mScene)
+        return mScene->Scene53()->View29(a, b, c);
 }
