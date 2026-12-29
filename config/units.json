@@ -11174,6 +11174,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cScriptValueClear.cpp": {
+  "category": "game",
+  "functions": {
+   "?Clear@cScriptValue@@QAEXXZ": "a0b62740"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cSculptTool.cpp": {
   "category": "game",
   "functions": {
