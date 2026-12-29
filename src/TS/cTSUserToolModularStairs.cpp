@@ -572,6 +572,7 @@ public:
     void ShowGoodIcons();  // guess
     void ShowBadIcon();  // guess
     void PriceFlight(const cTSLocation& location, bool flag);  // guess
+    void PlaceIcon(cTileRef* tileRef, cStairsPreview* preview);  // guess
     cTSStairsTimer& Timer() { return mTimer; }
 
     bool mbHasLocation;  // guess
@@ -935,4 +936,9 @@ void cTSUserToolModularStairs::TryPlaceStairsAt(const cTSLocation& location, boo
         ShowBadIcon();
         HideCursorA();
     }
+}
+
+void cTSUserToolModularStairs::ShowBadIcon() {
+    PlaceIcon(&mTileRef, mUnknown7c);
+    mFlag8d = true;
 }
