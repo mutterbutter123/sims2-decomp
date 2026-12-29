@@ -126,7 +126,7 @@ public:
 
 class cITSUISimEditor : public cIGZUnknown {  // guess
 public:
-    virtual void Base03();
+    virtual void Base03(int a, int b);  // guess
     virtual void Base04();
     virtual void Base05();
     virtual void Base06();
@@ -146,8 +146,8 @@ public:
     virtual void Base20();
     virtual void Base21();
     virtual void Base22();
-    virtual void Base23();
-    virtual void Base24();
+    virtual void Base23(int gender);  // guess
+    virtual int Base24();             // guess
     virtual void Base25();
     virtual void Base26();
     virtual void SetBusy(int busy);  // guess
@@ -369,6 +369,7 @@ public:
     void OnChangeSpecies(int species);  // guess
     void OnChangeGender(int gender);    // guess
     void OnChangeAge(int age);          // guess
+    uint32 GetFirstPanelId();      // guess
 
     cWinPtr<cITSPetPreview> mPetPreview;  // guess
 };
@@ -429,6 +430,21 @@ void cTSWinProcMakePetDialog::OnActivateComp(uint32 id) {
     } else {
         UpdateControls(8);
     }
+}
+
+void cTSWinProcMakePetDialog::OnChangeGender(int gender) {
+    if (Base24() != gender) {
+        cWaitCursor wait;
+        Base23(gender);
+        Base03(1, 1);
+        InitControls();
+    } else {
+        UpdateControls(2);
+    }
+}
+
+uint32 cTSWinProcMakePetDialog::GetFirstPanelId() {
+    return 0xfeedca02;
 }
 
 bool cTSWinProcMakePetDialog::OnButtonPressed(uint32 id) {
