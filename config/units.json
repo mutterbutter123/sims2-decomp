@@ -543,6 +543,7 @@
    "?CreateGuids@cGZCOM@@UAE_NPAII@Z": "a01453ab",
    "?EnumerateLibraries@cGZCOM@@UAEIPAPAVcIGZCOMLibrary@@AAI@Z": "a014548b",
    "?EnumerateLibraries@cGZCOM@@UAEXP6A_NPAVcIGZCOMLibrary@@PAX@Z1@Z": "a01454e7",
+   "?FreeAllLibraries@cGZCOM@@QAEXXZ": "a0145556",
    "?FreeUnusedLibraries@cGZCOM@@UAEXXZ": "a01455a6",
    "?GetClassObject@cGZCOM@@UAE_NIIPAPAX@Z": "a0145702",
    "?QueryInterface@cGZCOM@@UAE_NIPAPAX@Z": "a0145b14",
