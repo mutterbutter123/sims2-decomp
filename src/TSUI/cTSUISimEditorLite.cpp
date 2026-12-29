@@ -119,7 +119,14 @@ public:
     uint32 mHairColor;                     // guess
     cRZAutoRefCount<cIGZWin> mWindow;      // guess
     uint32 mData31c;                       // guess
+    void* ProbeView();   // guess
+    void* ProbeSim();    // guess
+    void* ProbeWindow(); // guess
 };
+
+void* cTSUISimEditorLite::ProbeView() { return (void*)&mView; }   // guess
+void* cTSUISimEditorLite::ProbeSim() { return (void*)&mSim; }     // guess
+void* cTSUISimEditorLite::ProbeWindow() { return (void*)&mWindow; } // guess
 
 cTSUISimEditorLite::cTSUISimEditorLite() {}  // guess
 
