@@ -1651,6 +1651,7 @@
  "??0?$list@PAUGZWinTreeView_TreeNode@@V?$allocator@PAUGZWinTreeView_TreeNode@@@std@@@std@@QAE@XZ": "a0141d1c",
  "??0?$list@PAVcIGZMessageTarget@@V?$allocator@PAVcIGZMessageTarget@@@std@@@std@@QAE@XZ": "a0141d1c",
  "??0?$list@PAVcIGZWWWSystemURLHandler@@V?$allocator@PAVcIGZWWWSystemURLHandler@@@std@@@std@@QAE@XZ": "a0141d1c",
+ "??0?$list@PAVcITSAudioAmbienceSceneNode@@V?$allocator@PAVcITSAudioAmbienceSceneNode@@@std@@@std@@QAE@XZ": "a0141d1c",
  "??0?$list@U?$pair@$$CBIPAV?$list@V?$cRZAutoPtr@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoPtr@VcIGZMessageTarget2@@@@@std@@@std@@@std@@V?$allocator@U?$pair@$$CBIPAV?$list@V?$cRZAutoPtr@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoPtr@VcIGZMessageTarget2@@@@@std@@@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBIPAV?$list@V?$cRZAutoPtr@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoPtr@VcIGZMessageTarget2@@@@@std@@@std@@@std@@@1@@Z": "a0141cfd",
  "??0?$list@U?$pair@$$CBIV?$list@V?$cRZAutoPtr@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoPtr@VcIGZMessageTarget2@@@@@std@@@std@@@std@@V?$allocator@U?$pair@$$CBIV?$list@V?$cRZAutoPtr@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoPtr@VcIGZMessageTarget2@@@@@std@@@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBIV?$list@V?$cRZAutoPtr@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoPtr@VcIGZMessageTarget2@@@@@std@@@std@@@std@@@1@@Z": "a01aa5b3",
  "??0?$list@U?$pair@$$CBI_K@std@@V?$allocator@U?$pair@$$CBI_K@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBI_K@std@@@1@@Z": "a022b0fc",

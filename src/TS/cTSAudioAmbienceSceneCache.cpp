@@ -63,20 +63,24 @@ public:
     cITSAudioAmbienceScenePartition* FindPartitionContainingPosition(const Vector3& position);
     cITSAudioAmbienceScenePartition* FindPartitionContainingNode(cITSAudioAmbienceSceneNode* node);
 
-    long mRefCount;                                            // guess
-    uint32 mUnknown08[5];                                      // guess
-    std::vector<cITSAudioAmbienceScenePartition*> mPartitions;  // guess
-    std::list<cITSAudioAmbienceSceneNode*> mNodes;             // guess
-    float mBounds[6];                                          // guess
-    float mPartitionSize;                                      // guess
-    uint32 mCountX;                                            // guess
-    uint32 mCountY;                                            // guess
-    uint32 mCountZ;                                            // guess
-    uint32 mCount;                                             // guess
+    long mRefCount;                                            // 0x04  guess
+    Vector3 mPosition;                                        // 0x08  guess (not initialized by the game)
+    float mMinZ;                                              // 0x14  guess
+    float mMaxZ;                                              // 0x18  guess
+    std::vector<cITSAudioAmbienceScenePartition*> mPartitions;  // 0x1c  guess
+    std::list<cITSAudioAmbienceSceneNode*> mNodes;             // 0x28  guess
+    float mBounds[6];                                          // 0x30  guess (not initialized by the game)
+    float mPartitionSize;                                      // 0x48  guess
+    uint32 mCountX;                                            // 0x4c  guess
+    uint32 mCountY;                                            // 0x50  guess
+    uint32 mCountZ;                                            // 0x54  guess
+    uint32 mCount;                                             // 0x58  guess
 };
 
-// guess: stub, so that the vtable and ??_G are emitted
-cTSAudioAmbienceSceneCache::cTSAudioAmbienceSceneCache() {}
+cTSAudioAmbienceSceneCache::cTSAudioAmbienceSceneCache()
+    : mRefCount(0), mMinZ(0.0f), mMaxZ(0.0f), mPartitionSize(0.0f),
+      mCountX(0), mCountY(0), mCountZ(0), mCount(0) {
+}
 
 cTSAudioAmbienceSceneCache::~cTSAudioAmbienceSceneCache() {}
 
