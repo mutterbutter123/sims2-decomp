@@ -28605,18 +28605,33 @@
  "src/TSUI/cTSWinProcStackInvPopup.cpp": {
   "category": "game",
   "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct_n@ABQAHABQAH@?$vector@HV?$allocator@H@std@@@std@@AAEXIABQAH0@Z": "a066741a",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Uninitialized_copy@PAHPAHV?$allocator@H@std@@@std@@YAPAHPAH00AAV?$allocator@H@0@@Z": "a01a9839",
+   "??0?$vector@HV?$allocator@H@std@@@std@@QAE@ABV01@@Z": "a066767d",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
    "??_GcTSWinProcStackableInventoryPopup@@UAEPAXI@Z": "a0784f02",
    "?DoWinProcMessage@cTSWinProcStackableInventoryPopup@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0784f24",
    "?OnHide@cTSWinProcStackableInventoryPopup@@UAEXXZ": "a0784f49",
    "?OnShow@cTSWinProcStackableInventoryPopup@@UAEXXZ": "a0784f75",
+   "?PopulateGrid@cTSWinProcStackableInventoryPopup@@QAEXXZ": "a07851bd",
    "?QueryInterface@cTSWinProcStackableInventoryPopup@@UAE_NIPAPAX@Z": "a0785232",
    "?SetCommunityLotMode@cTSWinProcStackableInventoryPopup@@UAEX_N@Z": "a0785268",
    "?SetProduct@cTSWinProcStackableInventoryPopup@@UAEXPAVcTSInventory@@ABVcTSTokenGroup@@@Z": "a0785275",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Buy_nonzero@?$vector@HV?$allocator@H@std@@@std@@AAEXI@Z": "a066ec05",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy@?$vector@HV?$allocator@H@std@@@std@@AAEXXZ": "a01441c5",
+   "?_Xlength@?$vector@HV?$allocator@H@std@@@std@@CAXXZ": "a01443b0",
+   "?allocate@?$allocator@H@std@@QAEPAHI@Z": "a01443c6",
    "?onAttach@cTSWinProcStackableInventoryPopup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0785f22",
    "?onDetach@cTSWinProcStackableInventoryPopup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0785fdf"
   },
   "locals": {
    "__ehhandler$?OnShow@cTSWinProcStackableInventoryPopup@@UAEXXZ": "a0d66d81",
+   "__ehhandler$?PopulateGrid@cTSWinProcStackableInventoryPopup@@QAEXXZ": "a0d66d9a",
    "__ehhandler$?onAttach@cTSWinProcStackableInventoryPopup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5e2ad"
   },
   "profile": "cpp_size"
