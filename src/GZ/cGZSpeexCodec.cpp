@@ -7,7 +7,16 @@
 void* RZMemset(void* data, unsigned char value, uint32 size);  // guess
 
 class cIGZIStream : public cIGZUnknown {};
-class cIGZOStream : public cIGZUnknown {};
+class cIGZOStream : public cIGZUnknown {
+public:
+    virtual void Flush();                        // guess: slot 3
+    virtual bool SetSint8(char value);           // guess: slot 4
+    virtual bool SetUint8(unsigned char value);  // guess: slot 5
+    virtual bool SetSint16(short value);         // guess: slot 6
+    virtual unsigned char SetUint16(uint16 value); // guess: slot 7; game normalizes this bool return
+    virtual bool SetSint32(long value);          // guess: slot 8
+    virtual bool SetUint32(unsigned long value); // guess: slot 9
+};
 
 class cIGZStreamedRecord : public cIGZUnknown {  // guess
 public:
@@ -391,4 +400,16 @@ bool cGZSpeexCodec::SetDataIsValid(bool valid) {
     mbDataIsValid = valid;
     mbDataChecked = true;
     return true;
+}
+
+bool cGZSpeexCodec::WriteHeader(cIGZOStream* stream) {
+    if (!stream->SetUint32(0x31585053))  // "SPX1" magic
+        return false;
+    if (!stream->SetUint8(1))  // format version
+        return false;
+    if (!stream->SetUint32(mDataSize))
+        return false;
+    if (!stream->SetSint32(mMode->modeID))
+        return false;
+    return stream->SetUint16(mFrameSize);
 }

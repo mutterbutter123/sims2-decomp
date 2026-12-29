@@ -266,6 +266,10 @@ public:
 
 class cTSUserToolEyedropper : public cTSUserToolBuyBuild {
 public:
+    // The game's ~cTSUserToolRoofAngle calls ~cTSUserToolEyedropper directly, so the
+    // base must have a (user-declared) destructor; declaring it here keeps the compiler
+    // from inlining the implicit chain down to ~cTSUserToolBase.
+    virtual ~cTSUserToolEyedropper();
     virtual void CallHost19();
     virtual void OnButtonDown(const cRZPoint& point);
     virtual void OnButtonUp(const cRZPoint& point);
@@ -294,7 +298,7 @@ public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
     virtual uint32 GetID();
-    virtual ~cTSUserToolRoofAngle();
+    virtual ~cTSUserToolRoofAngle() throw();  // the game's destructor calls __EH_prolog
     virtual void CallHost19();
     virtual void OnButtonUp(const cRZPoint& point);
     virtual void Activate();
@@ -311,7 +315,17 @@ public:
     int mUnknownC0;                                // guess
 };
 
-cTSUserToolRoofAngle::cTSUserToolRoofAngle() {  // guess
+// Not matching yet
+cTSUserToolRoofAngle::cTSUserToolRoofAngle() {
+    mAngle = 0;
+    mRoofID = -1;
+    mRenderer = 0;
+    mUnknownC0 = -1;
+}
+
+// The game's destructor calls __EH_prolog.
+cTSUserToolRoofAngle::~cTSUserToolRoofAngle() throw() {
+    mRenderer = 0;
 }
 
 bool cTSUserToolRoofAngle::Init(cIGZVariant* args) {

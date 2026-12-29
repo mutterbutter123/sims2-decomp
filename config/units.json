@@ -3828,6 +3828,7 @@
    "?Release@cGZSpeexCodec@@UAEIXZ": "a0b16f22",
    "?SetDataIsValid@cGZSpeexCodec@@UAE_N_N@Z": "a0b16f3f",
    "?Write@cGZSpeexCodec@@UAE_NPAVcIGZOStream@@PAFI@Z": "a0b16f80",
+   "?WriteHeader@cGZSpeexCodec@@QAE_NPAVcIGZOStream@@@Z": "a0b17080",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy@?$vector@DV?$allocator@D@std@@@std@@AAEXXZ": "a01a9422",
    "?_Tidy@?$vector@FV?$allocator@F@std@@@std@@AAEXXZ": "a06e9dd1",
@@ -20081,6 +20082,7 @@
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??_GcTSUserToolPlopNeighborhoodObject@@UAEPAXI@Z": "a06b19ee",
    "?ClampVertex@cTSNHoodUserToolBase@@UAEXAAH0@Z": "a0799b62",
+   "?DeleteNewObject@cTSUserToolPlopNeighborhoodObject@@QAEXXZ": "a06b25da",
    "?ExpandCellRect@cTSNHoodUserToolBase@@UAEXAAUcCellRect@@H@Z": "a0799caf",
    "?GetID@cTSUserToolPlopNeighborhoodObject@@UAEIXZ": "a06b1aca",
    "?GetLotAt@cTSNHoodUserToolBase@@UAE_NABUcRZ2DPointFloat32@@AAJ@Z": "a079a553",
@@ -20120,6 +20122,7 @@
  "src/TS/cTSUserToolRoofAngle.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSUserToolRoofAngle@@UAE@XZ": "a06b537a",
    "??_GcTSUserToolRoofAngle@@UAEPAXI@Z": "a06b53c6",
    "?Activate@cTSUserToolRoofAngle@@UAEXXZ": "a06b53f0",
    "?CallHost19@cTSUserToolRoofAngle@@UAEXXZ": "a06b53e8",
@@ -20129,7 +20132,9 @@
    "?Shutdown@cTSUserToolRoofAngle@@UAE_NXZ": "a06b55ce",
    "?UpdateEll@cTSUserToolRoofAngle@@UAEXJJ@Z": "a06b55ed"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSUserToolRoofAngle@@UAE@XZ": "a0d18d70"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolStairsRailing.cpp": {
