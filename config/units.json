@@ -19594,6 +19594,7 @@
  "src/TS/cTSUserToolAwning.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSUserToolAwning@@UAE@XZ": "a069802b",
    "??_GcTSUserToolAwning@@UAEPAXI@Z": "a06980a6",
    "?Activate@cTSUserToolAwning@@UAEXXZ": "a06981b5",
    "?CallHost19@cTSUserToolAwning@@UAEXXZ": "a0698134",
@@ -19608,7 +19609,9 @@
    "?Shutdown@cTSUserToolAwning@@UAE_NXZ": "a0699721",
    "?StateChange@cTSUserToolAwning@@UAEXI@Z": "a06997b8"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSUserToolAwning@@UAE@XZ": "a0d2b4f0"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolBuyBuild.cpp": {
