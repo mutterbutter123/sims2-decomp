@@ -562,6 +562,91 @@ public:
     int mService[4];
 };
 
+class cTSUIPanel {  // guess
+public:
+    virtual void P00();
+    virtual void P01();
+    virtual void P02();
+    virtual void P03();
+    virtual void P04();
+    virtual void P05();
+    virtual void P06(int a, int b, int c, int d);
+    virtual void P07(int a, int b, int c);
+    virtual void P08(int a, int b);
+};
+
+class cIGZSimObject : public cIGZUnknown {  // guess
+public:
+    virtual void S03();
+    virtual void S04();
+    virtual void S05();
+    virtual void S06();
+    virtual void S07();
+    virtual void S08();
+    virtual void S09();
+    virtual void S10();
+    virtual void S11();
+    virtual void S12();
+    virtual void S13();
+    virtual void S14();
+    virtual void S15();
+    virtual void S16();
+    virtual void S17();
+    virtual void S18();
+    virtual void S19();
+    virtual void S20();
+    virtual void S21();
+    virtual void S22();
+    virtual void S23();
+    virtual void S24();
+    virtual void S25();
+    virtual void S26();
+    virtual void S27();
+    virtual void S28();
+    virtual void S29();
+    virtual void S30();
+    virtual void S31();
+    virtual void S32();
+    virtual void S33();
+    virtual void S34();
+    virtual void S35();
+    virtual void S36();
+    virtual void S37();
+    virtual void S38();
+    virtual uint32 S39();
+    virtual void S40();
+    virtual void S41();
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void M03();
+    virtual void M04();
+    virtual void M05();
+    virtual void M06();
+    virtual void M07();
+    virtual void M08();
+    virtual void M09();
+    virtual void M10();
+    virtual void M11();
+    virtual void M12();
+    virtual void M13();
+    virtual void M14();
+    virtual void M15();
+    virtual void M16();
+    virtual void M17();
+    virtual void M18();
+    virtual void M19();
+    virtual void M20();
+    virtual void M21();
+    virtual void M22();
+    virtual void M23();
+    virtual void M24();
+    virtual void M25();
+    virtual cIGZSimObject* M26();
+};
+cIGZSimManager* GetSimManager();
+
 class cITSMainToolbar : public cIGZUnknown {
 public:
     virtual void Toolbar03();
@@ -597,13 +682,13 @@ public:
     virtual void Toolbar33(bool value);  // guess
     virtual void Toolbar34();
     virtual void Toolbar35();
-    virtual void Toolbar36();
+    virtual cTSUIPanel* Toolbar36();  // guess
     virtual void Toolbar37();
-    virtual void Toolbar38();
-    virtual void Toolbar39();
+    virtual void Toolbar38(uint32 value);  // guess
+    virtual void FocusSelected();  // guess
     virtual void Toolbar40();
     virtual void Toolbar41();
-    virtual void Toolbar42();
+    virtual void SelectNextPerson();  // guess
     virtual void Toolbar43();
     virtual void Toolbar44();
     virtual void* Toolbar45();  // guess
@@ -621,7 +706,7 @@ public:
     virtual void Toolbar57();
     virtual void Toolbar58();
     virtual void Toolbar59(float value);  // guess
-    virtual void Toolbar60();
+    virtual bool UnidentifiedB0(float* out);  // guess
     virtual void Toolbar61();
     virtual void Toolbar62();
     virtual void Toolbar63(int value);  // guess
@@ -636,10 +721,16 @@ public:
     virtual void Toolbar72();
     virtual void Toolbar73();
     virtual void Toolbar74();
-    virtual void Toolbar75();
+    virtual void SelectTool(int a, int b);  // guess
     virtual void Toolbar76();
     virtual void OnUCPWindowChanged(cIGZWin* window) = 0;  // guess
     virtual void Toolbar78();  // guess
+    virtual void Toolbar79();  // guess
+    virtual void Toolbar80();  // guess
+    virtual void Toolbar81();  // guess
+    virtual void Toolbar82();  // guess
+    virtual void Toolbar83();  // guess
+    virtual void* GetAnimationRecorder();  // guess
 };
 
 // A counted reference held in the dialog list.
@@ -749,6 +840,11 @@ public:
     virtual void Toolbar63(int value);  // guess
     virtual void Toolbar68(int delta);  // guess
     virtual void Toolbar69();  // guess
+    virtual void FocusSelected();  // guess
+    virtual void SelectNextPerson();  // guess
+    virtual bool UnidentifiedB0(float* out);  // guess
+    virtual void SelectTool(int a, int b);  // guess
+    virtual void* GetAnimationRecorder();  // guess
     virtual void OnUCPWindowChanged(cIGZWin* window);  // guess
 
     void MarkClean() {  // guess
@@ -1086,6 +1182,47 @@ void cTSMainToolbar::Toolbar63(int value) {
 void cTSMainToolbar::Toolbar68(int delta) {
     int value = m6c + delta;
     if ((uint32)(value - 1) <= 6) m6c = value;
+}
+
+void cTSMainToolbar::SelectTool(int a, int b) {
+    cTSUIPanel* panel = Toolbar36();
+    if (!panel) return;
+    panel->P08(0, 0);
+    panel->P08(0x1000000, 0);
+    panel->P08(1, 0);
+    panel->P08(0x1000001, 0);
+    panel->P06(0, a, b, 0);
+    panel->P07(0, 1, 0);
+}
+
+void cTSMainToolbar::FocusSelected() {
+    cIGZSimManager* sim = GetSimManager();
+    if (!sim) return;
+    cIGZSimObject* obj = sim->M26();
+    if (!obj) return;
+    Toolbar38(obj->S39());
+}
+
+void cTSMainToolbar::SelectNextPerson() {
+    cIGZSimManager* sim = GetSimManager();
+    if (!sim) return;
+    if (!sim->M26()) return;
+    sim->M26()->S41();
+}
+
+bool cTSMainToolbar::UnidentifiedB0(float* out) {
+    float value = mFloatB0;
+    int bits = *reinterpret_cast<int*>(&value);
+    unsigned sign = static_cast<unsigned>(bits) >> 31;
+    int adjusted = (bits ^ static_cast<int>((0u - sign) >> 1)) + static_cast<int>(sign);
+    if ((((adjusted >> 26) ^ adjusted) & 0xffffffe0) == 0) return false;
+    if (out) *out = value;
+    return true;
+}
+
+void* cTSMainToolbar::GetAnimationRecorder() {
+    void* recorder = mPtrBC;
+    return recorder ? (char*)recorder + 0xf8 : 0;
 }
 
 void cTSMainToolbar::OnUCPWindowChanged(cIGZWin* window) {
