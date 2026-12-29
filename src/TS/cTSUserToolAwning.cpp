@@ -42,6 +42,7 @@ public:
 class cRendererHolder {  // guess
 public:
     cRendererHolder() : mPtr(0) {}
+    // Not matching yet
     ~cRendererHolder() {
         if (mPtr) mPtr->Release();
     }
