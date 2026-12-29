@@ -2061,7 +2061,7 @@ bool cGZWinGrid::SetCellBitmap(long column, long row, cIGZBuffer* buffer, long c
     if (IsCellWithinBounds(column, row)) {
         if (buffer) {
             buffer->AddRef();
-            AdjustCells(column, row, span, 1);
+            AdjustCells(column, row, 1, span);
             CellData* data = new CellData(0, 0, 0, 0, 0, 0);
             data->mExtraData = (void*)4;
             data->mUnknown04[0] = column;
