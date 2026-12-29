@@ -3,6 +3,7 @@
 #include <set>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 struct cGZMessage {  // guess
     uint32 m0;  // guess
@@ -138,6 +139,7 @@ public:
     virtual void Add(const cGZPersistResourceKey& key);  // guess
     virtual void ITSCartProc_25();
     virtual void Clear();  // guess
+    virtual void ITSCartProc_27();  // guess
 };
 
 class cIGZCatalogResource : public cIGZUnknown {  // guess
@@ -362,9 +364,40 @@ public:
     uint32 mRefCount;
 };
 
+class cITSObject : public cIGZUnknown {  // guess
+public:
+    virtual void ITSObject03();  // guess
+    virtual void ITSObject04();  // guess
+    virtual void ITSObject05();  // guess
+    virtual void ITSObject06();  // guess
+    virtual void ITSObject07();  // guess
+    virtual void ITSObject08();  // guess
+    virtual void ITSObject09();  // guess
+    virtual void ITSObject10();  // guess
+    virtual void ITSObject11();  // guess
+    virtual void ITSObject12();  // guess
+    virtual void ITSObject13();  // guess
+    virtual void ITSObject14();  // guess
+    virtual void ITSObject15();  // guess
+    virtual void ITSObject16();  // guess
+    virtual void ITSObject17();  // guess
+    virtual void ITSObject18();  // guess
+    virtual void ITSObject19();  // guess
+    virtual void SetCount(int a, int b);  // guess
+};
+
 class cITSObjectDialog : public cIGZUnknown {
 public:
-    virtual void Dialog03() = 0;
+    virtual void Dialog03() = 0;  // guess
+    virtual void Dialog04() = 0;  // guess
+    virtual void SetTarget(void* target) = 0;  // guess
+    virtual void Dialog06() = 0;  // guess
+    virtual void Dialog07() = 0;  // guess
+    virtual void Dialog08() = 0;  // guess
+    virtual void Accept() = 0;  // guess
+    virtual void Dialog10() = 0;  // guess
+    virtual void* GetName() = 0;  // guess
+    virtual void Dialog12() = 0;  // guess
 };
 
 class cITSWinProcClothingPurchaseDialog : public cIGZUnknown {
@@ -408,6 +441,10 @@ public:
     virtual bool GetIsInFamilyClothingBin(const cGZPersistResourceKey& key);
     virtual void Refresh(bool clear);
 
+    virtual void SetTarget(void* target);  // guess
+    virtual void Accept();  // guess
+    virtual void* GetName();  // guess
+
     cITSWinProcClothingPurchaseDialog& Interface() { return *this; }  // guess
     void SaveCartForOwnableCommunityLot();  // guess
     void SaveCartStandard();  // guess
@@ -441,12 +478,36 @@ public:
     int mMaxItems;  // guess
     uint32 mUnknownE8[8];  // guess
     uint32 mStatus;  // guess
-    uint32 mUnknown10C[2];  // guess
+    cITSObject* mObject;  // guess
+    uint32 mUnknown110;  // guess
 };
 
 cTSWinProcClothingPurchaseDialog::cTSWinProcClothingPurchaseDialog() {}  // guess
 
 cTSWinProcClothingPurchaseDialog::~cTSWinProcClothingPurchaseDialog() {}  // guess
+
+void cTSWinProcClothingPurchaseDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+void* cTSWinProcClothingPurchaseDialog::GetName() {
+    static cRZString name;
+    return &name;
+}
+
+void cTSWinProcClothingPurchaseDialog::SetTarget(void* target) {
+    mStatus = 0;
+    mObject = static_cast<cITSObject*>(target);
+}
+
+void cTSWinProcClothingPurchaseDialog::SaveCartForOwnableCommunityLot() {
+    if (mObject && mbCommunityLot && mCartProc) {
+        int count = mCartProc->GetCount();
+        mCartProc->ITSCartProc_27();
+        static_cast<cITSObject*>(mObject)->SetCount(0, count);
+    }
+}
 
 bool cTSWinProcClothingPurchaseDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
