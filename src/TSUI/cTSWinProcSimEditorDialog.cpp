@@ -400,6 +400,7 @@ public:
     cTSCASPage* GetSelectedPage();  // guess
     cTSCASPage* Find(uint32 id);  // guess
     void SelectWindow(uint32 id);  // guess
+    void Select(int index);  // guess
     int Add(cIGZUnknown* component);  // guess
 
     std::vector<cRZAutoRefCount<cIGZUnknown> > mPages;  // guess
@@ -559,6 +560,18 @@ void cCASTabs::SelectWindow(uint32 id) {
         } else {
             page->GetComponent()->Win85();
             if (page->IsSelected()) page->Page07();
+        }
+    }
+}
+
+void cCASTabs::Select(int index) {
+    for (int i = 0; i < GetCount(); i++) {
+        if (i == index) {
+            if (!static_cast<cTSCASPage*>(mPages[i].mPtr)->IsSelected())
+                static_cast<cTSCASPage*>(mPages[i].mPtr)->Page06();
+        } else {
+            if (static_cast<cTSCASPage*>(mPages[i].mPtr)->IsSelected())
+                static_cast<cTSCASPage*>(mPages[i].mPtr)->Page07();
         }
     }
 }
