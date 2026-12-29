@@ -1285,9 +1285,12 @@
  "src/GZ/cGZDrawContextRenderToHardware.cpp": {
   "category": "game",
   "functions": {
+   "??1?$vector@UBatchVertex@cGZDrawContextRenderToHardware@@V?$allocator@UBatchVertex@cGZDrawContextRenderToHardware@@@std@@@std@@QAE@XZ": "a0257a20",
+   "??1cGZDrawContextRenderToHardware@@UAE@XZ": "a08b8140",
    "??_GcGZDrawContextRenderToHardware@@UAEPAXI@Z": "a08baf80",
    "?AddRef@cGZDrawContextRenderToHardware@@UAEIXZ": "a08b8290",
    "?Draw@cGZDrawContextRenderToHardware@@UAEHHPBMJ@Z": "a08b8b70",
+   "?Flush@cGZDrawContextRenderToHardware@@QAEXXZ": "a08baa50",
    "?GetCanvasArea@cGZDrawContextRenderToHardware@@UAEXAAUcRZRect@@@Z": "a08b8380",
    "?Init@cGZDrawContextRenderToHardware@@UAE_NPAVcIGZUnknown@@@Z": "a08b82f0",
    "?QueryInterface@cGZDrawContextRenderToHardware@@UAE_NIPAPAX@Z": "a08b82c0",
