@@ -518,12 +518,10 @@ void cTSWinProcOptionsPanelGameplay::RefreshPanel() {
 
 void cTSWinProcOptionsPanelGameplay::ShowKissingPointsDialog() {
     cModeSourceRef modeSource;
-    cITSKissingPointsCodes* codes = 0;
-    if (modeSource.mPtr) {
-        cITSKissingCodesSource* source = modeSource.mPtr->GetKissingCodesSource();
-        if (source)
-            codes = source->GetKissingPointsCodes();
-    }
+    cITSKissingCodesSource* source = 0;
+    if (modeSource.mPtr)
+        source = modeSource.mPtr->GetKissingCodesSource();
+    cITSKissingPointsCodes* codes = source ? source->GetKissingPointsCodes() : 0;
     cRZAutoRefCount<cITSKissingPointsCodes> codesRef(codes);
     if (codesRef)
         codesRef->Codes03();
