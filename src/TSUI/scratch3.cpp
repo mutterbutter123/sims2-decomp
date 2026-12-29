@@ -1,1 +1,0 @@
-// scratch3.cpp - removed (probe file, no longer needed).

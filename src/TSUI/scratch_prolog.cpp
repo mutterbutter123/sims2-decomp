@@ -1,1 +1,0 @@
-// scratch_prolog.cpp - removed (probe file, no longer needed).
