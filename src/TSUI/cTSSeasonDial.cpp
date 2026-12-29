@@ -1,6 +1,7 @@
 // cTSSeasonDial: the live panel's dial of the four seasons.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include <vector>
 
 class cIGZWin : public cIGZUnknown {  // guess
 };
@@ -13,14 +14,20 @@ public:
     uint32 mRefCount;
 };
 
-// One slice of the dial. The game's slice is a 0x10 byte object with a
-// vtable and a small vector at offset 4; the exact members don't matter here,
-// only that it is non-trivial so the array is built with an iterator.
-class cTSSeasonDialSlice {  // guess
+// The base of the dial slices: a small windowed control that owns a list of
+// window references.  guess
+class cTSSeasonDialSliceBase {  // guess
+public:
+    cTSSeasonDialSliceBase();
+    virtual ~cTSSeasonDialSliceBase();
+    std::vector<cIGZWin*> mItems;  // guess
+};
+
+// One slice of the dial.
+class cTSSeasonDialSlice : public cTSSeasonDialSliceBase {  // guess
 public:
     cTSSeasonDialSlice();
     virtual ~cTSSeasonDialSlice();
-    cRZAutoRefCount<cIGZWin> mUnknown[3];
 };
 
 class cTSSeasonDial : public cRZWinProc4 {
@@ -32,6 +39,9 @@ public:
     unsigned char mField50;
     cRZAutoRefCount<cIGZWin> mRefs[4];
 };
+
+cTSSeasonDialSliceBase::cTSSeasonDialSliceBase() {}
+cTSSeasonDialSliceBase::~cTSSeasonDialSliceBase() {}
 
 cTSSeasonDialSlice::cTSSeasonDialSlice() {}
 cTSSeasonDialSlice::~cTSSeasonDialSlice() {}
