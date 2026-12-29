@@ -106,6 +106,8 @@ public:
 template <class T>
 class cWinPtr {  // guess
 public:
+    // Not matching yet: no separate game symbol exists; the constructor is
+    // inlined into the recorded ??0cTSKissingPointsCodeThumbnail@@QAE@XZ match.
     cWinPtr(T* ptr = 0) : mPtr(ptr) {
         if (ptr) ptr->AddRef();
     }
