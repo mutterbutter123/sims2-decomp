@@ -1,5 +1,6 @@
 // cTSUserToolFloorLevel: the build tool that changes the level of floor tiles.
 #include "IGZUnknown.h"
+#include "cTSUserTool.h"
 
 class cIGZMessage2;
 class cIGZVariant;
@@ -149,6 +150,8 @@ public:
     void SetCursorImage(uint32 image);  // guess
     void HideCursorA();  // guess
     void HideCursorB();  // guess
+    void StartCursor();  // guess: the game has it on cTSUserToolBase
+    void StopCursor();  // guess: the game has it on cTSUserToolBase
     cTSPlacementView* GetView();  // guess
 
     uint32 mBasePad[19];  // guess
@@ -171,7 +174,7 @@ public:
 
     bool mbFlag50;  // guess
     uint32 mUnknown54[7];  // guess
-    uint32 mUnknown70;  // guess
+    cRZAutoRefCount<cIGZEffect> mCursor;  // guess
     cTSTileLocation mTile1;  // guess
     cTSTileLocation mTile2;  // guess
     uint32 mUnknown8c;  // guess
@@ -190,7 +193,7 @@ bool cTSUserToolFloorLevel::Init(uint32 a1) {
         }
     }
     SetCursorImage(gFloorLevelCursorImage);
-    InitMember(gFloorLevelCursorState, &mUnknown70);
+    InitMember(gFloorLevelCursorState, &mCursor);
     HideEffects();
     return true;
 }
@@ -247,4 +250,12 @@ void cTSUserToolFloorLevel::UnidentifiedSlot60() {
     if (view->CheckTile(mTile2)) {
         RestoreTiles(mTile2, mTile2);
     }
+}
+
+void cTSUserToolFloorLevel::ShowEffects() {
+    if (mCursor) {
+        mCursor->SetPaused(false);
+        mCursor->SetHidden(false);
+    }
+    StartCursor();
 }
