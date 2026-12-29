@@ -5089,6 +5089,8 @@
    "?SetSizeCachedColumns@cGZWinGrid@@UAE_NJJJ@Z": "a0948143",
    "?SetSizeCachedRows@cGZWinGrid@@UAE_NJJJ@Z": "a0948a86",
    "?SetSoundID@cGZWinGrid@@UAE_NJ@Z": "a0948602",
+   "?ShiftColumns@cGZWinGrid@@QAE_NJJJ@Z": "a0946477",
+   "?ShiftRows@cGZWinGrid@@QAE_NJJJ@Z": "a09464fd",
    "?UpdateScrollBars@cGZWinGrid@@QAE_N_N0@Z": "a0946c4c",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHVcRZString@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBHVcRZString@@@std@@PAX@2@U?$_Tree_id@PAU?$_Tree_node@U?$pair@$$CBHVcRZString@@@std@@PAX@std@@@2@QAU32@@Z": "a0143f5f",

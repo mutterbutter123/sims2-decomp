@@ -988,11 +988,11 @@ public:
     long GetRowHeight(long row);         // guess
     void UpdateColumnWidth(long column, long count, long width);  // guess
     void UpdateRowHeight(long row, long count, long height);  // guess
-    void ShiftColumns(long first, long offset, long mode);    // guess
-    void ShiftRows(long first, long offset, long mode);       // guess
+    bool ShiftColumns(long column, long count, long mode);  // guess
+    bool ShiftRows(long row, long count, long mode);  // guess
     long GetCellHeight(long column, long row, CellData* data);  // guess
     bool FindCellByText(const char* text, long length, long column, long columnCount, long row, long rowCount, long* outColumn, long* outRow, bool matchLength);  // guess
-    void AdjustCells(long column, long row, long flags, long count);  // guess
+    bool AdjustCells(long column, long row, long count, long mode);  // guess
     void DrawCell(GridCellDrawInfo* info);  // guess
     bool TransferCell(long srcColumn, long srcRow, long dstColumn, long dstRow, bool copy);  // guess
     bool CopyCellData(long srcColumn, long srcRow, CellData* src, long dstColumn, long dstRow, CellData* dst);  // guess
@@ -1881,6 +1881,32 @@ bool cGZWinGrid::GetCellFormat(long column, long row, CellFormat& format) {
     return true;
 }
 
+bool cGZWinGrid::ShiftColumns(long column, long count, long mode) {
+    if (mode == 0) mode = 2;
+    if (mode != 1 && mode != 2 && mode != 4) return false;
+
+    cRZRect used;
+    if (GetCellUsedRange(used)) {
+        for (long row = used.mTop; row <= used.mBottom; ++row) {
+            if (mCells.GetRowCellCount(row)) AdjustCells(column, row, count, mode);
+        }
+    }
+    return true;
+}
+
+bool cGZWinGrid::ShiftRows(long row, long count, long mode) {
+    if (mode == 0) mode = 3;
+    if (mode != 1 && mode != 3 && mode != 5) return false;
+
+    cRZRect used;
+    if (GetCellUsedRange(used)) {
+        for (long column = used.mLeft; column <= used.mRight; ++column) {
+            if (mCells.GetColumnCellCount(column)) AdjustCells(column, row, count, mode);
+        }
+    }
+    return true;
+}
+
 bool cGZWinGrid::DeleteColumns(long first, long count, long mode) {
     if (mode == 0) mode = 2;
     if (mode != 2 && mode != 4 && mode != 1) mode = 1;
@@ -2035,7 +2061,7 @@ bool cGZWinGrid::SetCellBitmap(long column, long row, cIGZBuffer* buffer, long c
     if (IsCellWithinBounds(column, row)) {
         if (buffer) {
             buffer->AddRef();
-            AdjustCells(column, row, 1, span);
+            AdjustCells(column, row, span, 1);
             CellData* data = new CellData(0, 0, 0, 0, 0, 0);
             data->mExtraData = (void*)4;
             data->mUnknown04[0] = column;
