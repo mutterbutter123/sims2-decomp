@@ -12797,6 +12797,7 @@
    "?Behavior11@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$R4EEI@BA@PPPPPPPM@BA@AEXXZ": "a035a5d9",
    "?Camera00@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXXZ": "a0b48cb1",
    "?Camera01@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXXZ": "a035aad2",
+   "?Camera01@cTSCameraSmoothSims1Controller@@UAEXXZ": "a0b4bbe0",
    "?Camera02@cTSCameraGenericController@@$4PPPPPPPM@DPA@AEXXZ": "a035aa5e",
    "?Camera03@cTSCameraGenericController@@$4PPPPPPPM@DPA@AEXXZ": "a035aa6c",
    "?Camera05@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXXZ": "a0b4ac63",

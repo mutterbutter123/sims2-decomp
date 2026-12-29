@@ -1,4 +1,5 @@
 #include <math.h>
+#include <set>
 #include <string>
 #include <vector>
 #include "IGZUnknown.h"
@@ -498,6 +499,13 @@ public:
 };
 }
 
+class cTSMessageRegistration {  // guess
+public:
+    void Unregister(cIGZMessageTarget2* target, int flags);  // guess
+
+    std::set<uint32> mIds;  // guess
+};
+
 class cTSCameraGenericController
     : public virtual nGZEvent::cAbstractBehaviorTypeT<cGenericControllerV, nGZEvent::cRefSingleThreaded> {
 public:
@@ -533,7 +541,8 @@ public:
     virtual void SetOrientation(const cQuaternion& orientation);
     virtual void Controller02();  // guess
 
-    int mUnknown08[20];  // guess
+    int mUnknown08[18];  // guess
+    cTSMessageRegistration mMessageIds;  // 0x50  guess
 };
 
 struct tSavedCameraPosition {
@@ -596,6 +605,16 @@ class cIGZMessageTarget : public cIGZUnknown {
 public:
     virtual bool DoMessage(cGZMessage& message) = 0;
 };
+
+class cIGZMessageServer : public cIGZUnknown {  // guess
+public:
+    virtual void Server03();
+    virtual void Server04();
+    virtual void Server05();
+    virtual bool RemoveNotification(cIGZMessageTarget* target, uint32 id);  // guess
+};
+
+cIGZMessageServer* GetMessageTarget();  // guess
 
 class cTSCameraSmoothSims1Controller : public cTSCameraGenericController,
                                        public virtual cITSCameraSmoothSims1Controller,
@@ -1154,4 +1173,13 @@ const tSavedCameraPosition& cTSCameraSmoothSims1Controller::GetSavedCamera() {
 void cTSCameraSmoothSims1Controller::SetSavedCamera(const tSavedCameraPosition& saved) {
     mSaved[0] = saved;
     RestoreCameraPosition(0);
+}
+
+// Camera01 is the shutdown slot. Keep its existing guessed signature for the registered thunk.
+void cTSCameraSmoothSims1Controller::Camera01() {
+    // The game expects the message server to be present during shutdown.
+    GetMessageTarget()->RemoveNotification(static_cast<cIGZMessageTarget*>(this), 0x62ba7b42);
+    GetMessageTarget()->RemoveNotification(static_cast<cIGZMessageTarget*>(this), 0x62ba7b43);
+    mMessageIds.Unregister(static_cast<cIGZMessageTarget2*>(this), 0);
+    cTSCameraGenericController::Camera01();
 }
