@@ -242,6 +242,8 @@ cIGZMessageSink* GetGZMessageSink();
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* proc, cIGZUnknown** out, int flags);
 bool CollectTabbedWindows(cIGZWin* window, uint32 id, void* data);  // guess
 
+void ReleaseManageExtra(cIGZUnknown* dialog, int result);  // guess
+
 class cITSObjectDialog : public cIGZUnknown {  // guess
 public:
     virtual void Dialog03();
@@ -624,7 +626,9 @@ public:
     virtual void List05();
     virtual void List06();
     virtual int GetCount();  // guess
-    uint32 mUnknown04[17];   // guess
+    uint32 mUnknown04[15];   // guess
+    int mResult;             // guess: dialog result code stored at dialog offset 0x6c
+    uint32 mUnknown44;       // guess
 };
 
 class cTSObjectPreview : public cIGZUnknown {  // guess
@@ -650,6 +654,7 @@ public:
 
     bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);
     bool IsNameValid(cIGZWinTextEdit* edit);  // guess
+    void ConfirmChanges();  // guess
 
     short mUnknown0c;                              // guess
     bool mbChanged;                                // guess
@@ -753,6 +758,23 @@ bool cTSWinProcProductCustomizationLiteDialog::onAttach(cIGZWin* window, const c
 bool cTSWinProcProductCustomizationLiteDialog::onCommand(cIGZWin* window, const cGZMessage& message) {
     if (message.mData1 != 0x287259f6) return false;
     return onBtnClickedID(window, message);
+}
+
+bool cTSWinProcProductCustomizationLiteDialog::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
+    if (window) {
+        switch (message.mData2) {
+        case 0xa6002:
+            ConfirmChanges();
+            mObjects.mResult = 2;
+            ReleaseManageExtra(mWindow, mbChanged ? 1 : 0);
+            return true;
+        case 0xa6003:
+            mObjects.mResult = 4;
+            ReleaseManageExtra(mWindow, 0);
+            return true;
+        }
+    }
+    return false;
 }
 
 bool cTSWinProcProductCustomizationLiteDialog::DoModal() {
