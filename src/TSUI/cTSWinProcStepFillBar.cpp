@@ -141,6 +141,7 @@ public:
 
 class cRZStopwatch {
 public:
+    cRZStopwatch(uint32 units);
     void Stop();
     void Restart();
     bool IsRunning() const;
@@ -151,6 +152,7 @@ public:
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -272,7 +274,11 @@ public:
     uint32 mUnknown94;                  // guess
 };
 
-cTSWinProcStepFillBar::cTSWinProcStepFillBar() {}  // guess
+cTSWinProcStepFillBar::cTSWinProcStepFillBar()
+    : mOwner(0), mTarget(0), mAnimationTimer(4), mFlags(0), mButtonLeft(0), mButtonTop(0),
+      mDirection(1), mType(2), mValue(-1), mMinValue(0), mMaxValue(100), mMaxFillValue(100),
+      mMinFillValue(0), mNumSteps(100), mAnimationDuration(1000), mbValueChanged(false),
+      mbAllowUserChange(true), mbUnknown92(false), mbInitialized(false) {}
 
 bool cTSWinProcStepFillBar::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
