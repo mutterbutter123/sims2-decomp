@@ -1,0 +1,99 @@
+// scratch experiments 2 (callees only declared, never defined -> real calls)
+extern float gWaterTimeStep;  // guess
+
+class cT2 {  // guess
+public:
+    float mTime;
+    void w_a(float seconds);   // plain while, with member call
+    void w_b(float seconds);   // do-while + if, with member call
+    void w_c(float seconds);   // plain while, call is free function no-arg
+    void w_d(float seconds);   // local accumulator
+    void w_e(float seconds);   // while, compare written as g <= mTime
+    void w_f(float seconds);   // while, member call returning float
+    void w_g(float seconds);   // member call with no float arg
+    void w_h(float seconds);   // free function with float arg
+    void step(float s);        // declared, not defined
+    float stepF(float s);      // declared, not defined
+    void step0();              // declared, not defined
+};
+
+void freeStep0();              // declared, not defined
+float freeStepF0();            // declared, not defined
+void freeStep1(float s);       // declared, not defined
+
+// A: plain while with member call
+void cT2::w_a(float seconds) {
+    mTime += seconds;
+    while (mTime >= gWaterTimeStep) {
+        mTime -= gWaterTimeStep;
+        step(1.0f / 30.0f);
+    }
+}
+
+// B: do-while + if
+void cT2::w_b(float seconds) {
+    mTime += seconds;
+    if (mTime >= gWaterTimeStep) {
+        do {
+            mTime -= gWaterTimeStep;
+            step(1.0f / 30.0f);
+        } while (mTime >= gWaterTimeStep);
+    }
+}
+
+// C: while, call to no-arg free function (no float arg)
+void cT2::w_c(float seconds) {
+    mTime += seconds;
+    while (mTime >= gWaterTimeStep) {
+        mTime -= gWaterTimeStep;
+        freeStep0();
+    }
+}
+
+// D: local accumulator
+void cT2::w_d(float seconds) {
+    float t = mTime + seconds;
+    mTime = t;
+    while (t >= gWaterTimeStep) {
+        t -= gWaterTimeStep;
+        mTime = t;
+        step(1.0f / 30.0f);
+    }
+}
+
+// E: reversed comparison
+void cT2::w_e(float seconds) {
+    mTime += seconds;
+    while (gWaterTimeStep <= mTime) {
+        mTime -= gWaterTimeStep;
+        step(1.0f / 30.0f);
+    }
+}
+
+// F: member call returning float
+void cT2::w_f(float seconds) {
+    mTime += seconds;
+    while (mTime >= gWaterTimeStep) {
+        mTime -= gWaterTimeStep;
+        float x = stepF(1.0f / 30.0f);
+        mTime += x;
+    }
+}
+
+// G: member call with NO float arg
+void cT2::w_g(float seconds) {
+    mTime += seconds;
+    while (mTime >= gWaterTimeStep) {
+        mTime -= gWaterTimeStep;
+        step0();
+    }
+}
+
+// H: free function (cdecl) with a float arg
+void cT2::w_h(float seconds) {
+    mTime += seconds;
+    while (mTime >= gWaterTimeStep) {
+        mTime -= gWaterTimeStep;
+        freeStep1(1.0f / 30.0f);
+    }
+}
