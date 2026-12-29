@@ -7767,8 +7767,17 @@
   "category": "game",
   "functions": {
    "??_GcRZFTPClientLowLevel@@UAEPAXI@Z": "a0994c3e",
+   "?CloseControl@cRZFTPClientLowLevel@@QAE_NXZ": "a0998593",
+   "?CloseData@cRZFTPClientLowLevel@@QAE_NXZ": "a09985b4",
+   "?CloseListener@cRZFTPClientLowLevel@@QAE_NXZ": "a09985d5",
+   "?Disconnect@cRZFTPClientLowLevel@@QAEXXZ": "a0994d4d",
    "?FinalRelease@cRZFTPClientLowLevel@@UAEXXZ": "a099766b",
-   "?Release@cRZFTPClientLowLevel@@UAEIXZ": "a0997ea6"
+   "?Init@cRZFTPClientLowLevel@@QAE_NXZ": "a0997847",
+   "?NoteStartTime@cRZFTPClientLowLevel@@QAEXXZ": "a0998228",
+   "?Release@cRZFTPClientLowLevel@@UAEIXZ": "a0997ea6",
+   "?SetTarget@cRZFTPClientLowLevel@@QAEXPAVcIGZUnknown@@@Z": "a09981fc",
+   "?SetTimeout@cRZFTPClientLowLevel@@QAEXI@Z": "a0998336",
+   "?Shutdown@cRZFTPClientLowLevel@@QAE_NXZ": "a0998514"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
