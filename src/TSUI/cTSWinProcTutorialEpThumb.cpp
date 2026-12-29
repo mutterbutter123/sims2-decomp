@@ -15,8 +15,14 @@ struct cGZMessage {  // guess
 template <class T>
 class cWinPtr {  // guess
 public:
-    // The constructor's add-ref branch is what makes the game's constructor
-    // carry a __EH_prolog frame; default construction folds it to a zero store.
+    // Not matching yet: the game has no separate ??0?$cWinPtr instantiation;
+    // the members are zero-initialized inline in the recorded
+    // ??0cTSWinProcTutorialEpisodeThumbnail@@QAE@XZ (a07dad06) match.
+    // Target evidence for the AddRef path: the shared operator= a0142080
+    // (??4?$cWinPtr@VcITSTutorialEpisodeInfo@@@@QAEAAV0@PAVcITSTutorialEpisodeInfo@@@Z)
+    // calls AddRef (vtable+4) on the incoming pointer and Release (vtable+8)
+    // on the old one, and the destructor a07dad84 releases each member via
+    // vtable+8, confirming the pointer-owning AddRef/Release semantics.
     cWinPtr(T* ptr = 0) : mPtr(ptr) {
         if (ptr) ptr->AddRef();
     }
