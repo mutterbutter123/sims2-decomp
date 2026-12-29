@@ -21915,6 +21915,18 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TSUI/cTSSeasonDial_ctor.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSSeasonDial@@QAE@XZ": "a07d4516",
+   "??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a01cbd45"
+  },
+  "locals": {
+   "__ehhandler$??0cTSSeasonDial@@QAE@XZ": "a0d6b4d1",
+   "__ehhandler$??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a0d18a50"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSShoppingCart.cpp": {
   "category": "game",
   "functions": {
