@@ -79,6 +79,7 @@ public:
     uint32 mWidthValue;                     // guess
 };
 
+// Not matching yet
 cHTMLElement::cHTMLElement(uint32 kind)
     : mUnknown04(kind),
       mbUnknown08(false),
@@ -87,15 +88,18 @@ cHTMLElement::cHTMLElement(uint32 kind)
 {
 }
 
+// Not matching yet
 cHTMLContainerElement::cHTMLContainerElement(uint32 kind) : cHTMLElement(kind)
 {
 }
 
+// Not matching yet
 void cHTMLContainerElement::FinishLayout()
 {
     FinishChildren();
 }
 
+// Not matching yet
 void cHTMLContainerElement::FinishChildren()
 {
     for (auto it = mChildren.begin(), end = mChildren.end(); it != end; ++it) {
