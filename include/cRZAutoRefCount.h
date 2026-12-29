@@ -7,6 +7,9 @@ template <class T>
 class cRZAutoRefCount {
 public:
     cRZAutoRefCount() : mPtr(0) {}
+    cRZAutoRefCount(T* other) : mPtr(other) {
+        if (mPtr) mPtr->AddRef();
+    }
     ~cRZAutoRefCount() {
         if (mPtr) mPtr->Release();
     }
