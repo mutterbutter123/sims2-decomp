@@ -467,3 +467,36 @@ void cTSAudioEventPool::ReleasePoolBlock(void* ptr) {
         FreePoolPageB(page);
     }
 }
+
+class cIGZMutex {  // guess
+public:
+    virtual void Unknown00();
+    virtual void Lock();    // guess
+    virtual void Unlock();  // guess
+};
+
+class cRZMutex : public cIGZMutex {};
+
+class cRZAutoLock {  // guess
+public:
+    cRZAutoLock(cRZMutex& mutex) : mMutex(mutex) { mMutex.Lock(); }
+    virtual ~cRZAutoLock() { mMutex.Unlock(); }
+
+    cRZMutex& mMutex;
+};
+
+class cSoundInstancePool {  // guess
+public:
+    void* Alloc();
+};
+
+extern cRZMutex gAudioEventLock;  // guess
+extern cSoundInstancePool gAudioEventPool;  // guess
+
+void* cTSAudioEvent::operator new(size_t size) {
+    if (size == 0x34) {
+        cRZAutoLock lock(gAudioEventLock);
+        return gAudioEventPool.Alloc();
+    }
+    return ::operator new(size);
+}

@@ -11705,6 +11705,7 @@
  "src/TS/cTSAudioEvent_b.cpp": {
   "category": "game",
   "functions": {
+   "??2cTSAudioEvent@@SAPAXI@Z": "a0210087",
    "??_EcTSAudioEvent@@W7AEPAXI@Z": "a021019d",
    "?AddRef@cTSAudioEvent@@UAEIXZ": "a02101f2",
    "?AddRef@cTSAudioEvent@@W3AEIXZ": "a02101fc",
@@ -11762,6 +11763,7 @@
   },
   "locals": {
    "??_EcTSAudioEvent@@UAEPAXI@Z": "a02101c5",
+   "__ehhandler$??2cTSAudioEvent@@SAPAXI@Z": "a0d1b9ed",
    "__ehhandler$?GetExtra@cTSAudioEvent@@UAE_NIPAPAX@Z": "a0d1f814",
    "__ehhandler$?GetFloat32@cTSAudioEvent@@UAEMI@Z": "a0d1f82d",
    "__ehhandler$?GetSint32@cTSAudioEvent@@UAEJI@Z": "a0d1f82d",
