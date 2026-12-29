@@ -7785,6 +7785,19 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZFTPClient_dtor.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cRZFTPClient@@UAE@XZ": "a0994a69",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
+  },
+  "locals": {
+   "__ehhandler$??1cRZFTPClient@@UAE@XZ": "a0d18a50"
+  },
+  "profile": "cpp_size"
+ },
  "src/GZ/cRZFastCompression3.cpp": {
   "category": "game",
   "functions": {
@@ -21706,12 +21719,16 @@
  "src/TSUI/cTSKissingCodeThumbnail.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSKissingPointsCodeThumbnail@@QAE@XZ": "a07d9792",
    "??_GcTSKissingPointsCodeThumbnail@@UAEPAXI@Z": "a07d9937",
    "?QueryInterface@cTSKissingPointsCodeThumbnail@@UAE_NIPAPAX@Z": "a07d9a39",
+   "?SetReward@cTSKissingPointsCodeThumbnail@@QAEXJPAVcIGZWin@@@Z": "a07d9ce9",
    "?onAttach@cTSKissingPointsCodeThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d9d8b",
    "?onCommand@cTSKissingPointsCodeThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d9e50"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??0cTSKissingPointsCodeThumbnail@@QAE@XZ": "a0d6bb6a"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSKissingEnterCodeDialog.cpp": {
@@ -27717,6 +27734,7 @@
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onAttach@cTSWinProcProductCustomizationLiteDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071ac13",
+   "?onBtnClickedID@cTSWinProcProductCustomizationLiteDialog@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071ae31",
    "?onCommand@cTSWinProcProductCustomizationLiteDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071ae81"
   },
   "locals": {
