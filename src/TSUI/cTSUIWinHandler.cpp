@@ -1,5 +1,6 @@
 // cTSUIWinHandler: base window of the game panels; routes button and slider messages.
 #include <list>
+#include <unordered_map>
 #include "IGZUnknown.h"
 
 // guess: member and method names are inferred from behaviour and the Mac version.
@@ -114,6 +115,8 @@ struct cTSUIWinCallback {  // guess
 
 class cTSUIWinHandler : public cGZWin, public cITSUIWinHandler {
 public:
+    typedef void (cTSUIWinHandler::*tButtonCallback)(uint32 id);  // guess
+
     cTSUIWinHandler();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -126,12 +129,10 @@ public:
     bool HandleButtonClicked(uint32 id);                 // guess
     bool HandleSliderChanged(uint32 id, bool finished);  // guess
 
-    std::list<cTSUIWinCallback> mButtonCallbacks;        // guess
-    char mUnknown104[0x18];                 // guess
-    std::list<cTSUIWinCallback> mSliderCallbacks;        // guess
-    char mUnknown124[0x18];                 // guess
-    std::list<cTSUITabGroup*> mTabGroups;   // guess
-    cTSUIPropertyTable mProperties;         // guess
+    std::unordered_map<uint32, tButtonCallback> mButtonCallbacks;  // 0xfc, guess
+    std::unordered_map<uint32, tButtonCallback> mSliderCallbacks;  // 0x11c, guess
+    std::list<cTSUITabGroup*> mTabGroups;   // 0x13c, guess
+    cTSUIPropertyTable mProperties;         // 0x144, guess
 };
 
 cTSUIWinHandler::cTSUIWinHandler() {}  // guess
@@ -170,6 +171,16 @@ bool cTSUIWinHandler::DoMessage(cGZMessage& message) {
         }
     }
     return cIGZWin::DoMessage(message);
+}
+
+bool cTSUIWinHandler::HandleButtonClicked(uint32 id) {
+    std::unordered_map<uint32, tButtonCallback>::iterator it = mButtonCallbacks.find(id);
+    if (it == mButtonCallbacks.end()) return false;
+    tButtonCallback handler = it->second;  // guess
+    GetUIRoot()->GetSoundSystem()->GetSound(0xf)->Play(1);
+    (this->*handler)(id);
+    GetUIRoot()->GetSoundSystem()->GetSound(1)->Play(1);
+    return true;
 }
 
 bool cTSUIWinHandler::Init() {
