@@ -6220,6 +6220,7 @@
  "?ConfigureForSecretSocietyLot@cTSWinProcLotDescription@@QAEXPAVcITSLotCatalogEntry@@@Z": "a05d9aec",
  "?ConfigureForUnOccupiedLot@cTSWinProcLotDescription@@QAEXPAVcITSLotCatalogEntry@@@Z": "a05d9bea",
  "?ConfirmChanges@cTSWinProcProductCustomizationDialog@@QAEXXZ": "a06eb3a8",
+ "?ConfirmChanges@cTSWinProcProductCustomizationLiteDialog@@QAEXXZ": "a071a5c7",
  "?ConfirmClose@@YA_NPAVcIGZWin@@I@Z": "a0935174",
  "?Construct@cTSRoute@@QAEXPAX000_N11@Z": "a04e1cb0",
  "?Contains@cAmbienceBounds@@QAE_NABUcBoundsPoint@@@Z": "a019d340",
