@@ -4568,6 +4568,8 @@
  "??_7cTSWinProcTrackItem@@6BcRZWinProc4@@@": "a0dfc298",
  "??_7cTSWinProcTutorialEpisodeThumbnail@@6BcITSWinProcTutorialEpisodeThumbnail@@@": "a0e0352c",
  "??_7cTSWinProcTutorialEpisodeThumbnail@@6BcRZWinProc4@@@": "a0e034c4",
+ "??_7cTSWinProcTwoGridsDialogBase@@6BcITSObjectDialog@@@": "a0e01a84",
+ "??_7cTSWinProcTwoGridsDialogBase@@6BcTSWinProcBaseDialog@@@": "a0e019f8",
  "??_7cTSWinProcTwoListsBaseDialog@@6BcITSObjectDialog@@@": "a0e01464",
  "??_7cTSWinProcTwoListsBaseDialog@@6BcTSWinProcBaseDialog@@@": "a0e013e4",
  "??_7cTSWinProcUCPSubPanel@@6BcITSWinProcUCPSubPanel@@@": "a0de7a04",

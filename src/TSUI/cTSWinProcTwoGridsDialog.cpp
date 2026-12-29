@@ -110,6 +110,10 @@ public:
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinProcTwoGridsDialogBase::cTSWinProcTwoGridsDialogBase() {}
 
+// The game's destructor releases both grids (implicitly, via cRZAutoRefCount's
+// destructor) and then chains to the base class destructor.
+cTSWinProcTwoGridsDialogBase::~cTSWinProcTwoGridsDialogBase() {}
+
 bool cTSWinProcTwoGridsDialogBase::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (message.mType != 0xd1118d30) return cRZWinProc4::DoWinProcMessage(window, message);
     OnGridSelChanged(message.mData3);
