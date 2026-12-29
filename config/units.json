@@ -24686,6 +24686,8 @@
  "src/TSUI/cTSWinProcFamilyThumbnail.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcFamilyThumbnail@@QAE@XZ": "a05d6e70",
+   "??1cTSWinProcFamilyThumbnail@@UAE@XZ": "a05d7016",
    "??_GcTSWinProcFamilyThumbnail@@UAEPAXI@Z": "a05d71b2",
    "?QueryInterface@cTSWinProcFamilyThumbnail@@UAE_NIPAPAX@Z": "a05d7ba4",
    "?SetFamilyID@cTSWinProcFamilyThumbnail@@UAEXI@Z": "a05d8015",
@@ -24695,6 +24697,8 @@
    "?onDetach@cTSWinProcFamilyThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a05d8ed0"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcFamilyThumbnail@@QAE@XZ": "a0d4c4f1",
+   "__ehhandler$??1cTSWinProcFamilyThumbnail@@UAE@XZ": "a0d1c690",
    "__ehhandler$?SetFamilyID@cTSWinProcFamilyThumbnail@@UAEXI@Z": "a0d18c5d",
    "__ehhandler$?onAttach@cTSWinProcFamilyThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d228ad",
    "__ehhandler$?onCommand@cTSWinProcFamilyThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4a699"
