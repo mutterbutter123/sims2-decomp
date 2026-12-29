@@ -42,11 +42,11 @@ public:
     bool WriteEscapedString(const char* text);
 
     uint32 mRefCount;    // 0x04  guess
-    bool mbUnknown8;     // 0x08  guess
+    bool mIndent;        // 0x08  guess
     bool mbInline;       // 0x09  guess
     int mState;          // 0x0c  guess
     int mDepth;          // 0x10  guess
-    uint32 mUnknown14;   // 0x14  guess
+    uint32 mIndentSize;  // 0x14  guess
 };
 
 uint32 cGZXmlWriter::Release() {
@@ -146,6 +146,26 @@ bool cGZXmlWriter::WriteCDATA(const char* text) {
         mState = kStateCData;
     }
     return Write(text, strlen(text));
+}
+
+bool cGZXmlWriter::WriteIndent() {
+    if (!mIndent)
+        return true;
+    uint32 spaces = mIndentSize * (uint32)mDepth;
+    uint32 chunk = spaces < 0x41 ? spaces : 0x41;
+    bool ok = Write("\n                                                                ", chunk + 1);
+    while (true) {
+        if (!ok)
+            return false;
+        spaces -= chunk;
+        // The game doesn't guard against this either: when the indent is at least
+        // one full chunk, the first write asks for one byte more than the string
+        // holds and writes its NUL terminator.
+        if ((int)spaces <= 0)
+            return true;
+        chunk = spaces < 0x41 ? spaces : 0x41;
+        ok = Write("                                                                ", chunk);
+    }
 }
 
 bool cGZXmlWriter::WriteComment(const char* text) {
