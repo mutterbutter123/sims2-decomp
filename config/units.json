@@ -20071,6 +20071,7 @@
   "functions": {
    "?Init@cTSUserToolFloorLevel@@UAE_NI@Z": "a068e58e",
    "?OnDeactivateTool@cTSUserToolFloorLevel@@UAEXXZ": "a068e4d8",
+   "?ShowEffects@cTSUserToolFloorLevel@@QAEXXZ": "a068eb0a",
    "?UnidentifiedSlot55@cTSUserToolFloorLevel@@UAEXABUcTSLocation@@@Z": "a068e8dc",
    "?UnidentifiedSlot56@cTSUserToolFloorLevel@@UAEXABUcTSLocation@@@Z": "a068e714",
    "?UnidentifiedSlot60@cTSUserToolFloorLevel@@UAEXXZ": "a068e8ae"
