@@ -182,6 +182,10 @@ inline int CeilToInt(float value) {  // guess
 // guess: stub, needed so that the vtables and ??_G are emitted
 cTSCommonPoolWater::cTSCommonPoolWater() {}
 
+// The destructor is defined in cTSCommonPoolWaterDtor.cpp: the game's
+// deleting destructor (??_G) calls it instead of inlining it, which only
+// happens when the body is not visible here.
+
 bool cTSCommonPoolWater::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     switch (id) {
@@ -244,6 +248,16 @@ void cTSCommonPoolWater::SetSimulationParams(const cSimulationParams& params) {
 
 void cTSCommonPoolWater::Update(float seconds) {
     if (mbRunning && mbDirty) UpdateGomezWater(seconds);
+}
+
+// guess: the game keeps a fixed simulation time step in a global; 1/30 s matches its value.
+void cTSCommonPoolWater::UpdateGomezWater(float seconds) {
+    const float step = 1.0f / 30.0f;  // guess
+    mTime += seconds;
+    while (mTime >= step) {
+        mTime -= step;
+        UpdateGomezWaterSingleStep(step);
+    }
 }
 
 // Not matching yet
