@@ -2960,6 +2960,8 @@
    "??$_Emplace_reallocate@ABQAVcIGZScriptVocab@@@?$vector@PAVcIGZScriptVocab@@V?$allocator@PAVcIGZScriptVocab@@@std@@@std@@AAEPAPAVcIGZScriptVocab@@QAPAV2@ABQAV2@@Z": "a0141777",
    "??$_Uninitialized_move@PAPAVcIGZScriptVocab@@V?$allocator@PAVcIGZScriptVocab@@@std@@@std@@YAPAPAVcIGZScriptVocab@@QAPAV1@0PAPAV1@AAV?$allocator@PAVcIGZScriptVocab@@@0@@Z": "a0141ad1",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??1cGZScriptBuffer@@QAE@XZ": "a085a2a1",
+   "??1cGZScriptTerp@@UAE@XZ": "a085a2c7",
    "??_GcGZScriptTerp@@UAEPAXI@Z": "a085a336",
    "?AddToken@cGZScriptTerp@@UAE_NABVcIGZString@@K@Z": "a085a374",
    "?AddToken@cGZScriptTerp@@UAE_NABVcIGZString@@PAVcIGZVariant@@@Z": "a085a3a8",
@@ -2976,6 +2978,7 @@
    "?_Calculate_growth@?$vector@PAVcIGZScriptVocab@@V?$allocator@PAVcIGZScriptVocab@@@std@@@std@@ABEII@Z": "a014396a",
    "?_Change_array@?$vector@PAVcIGZScriptVocab@@V?$allocator@PAVcIGZScriptVocab@@@std@@@std@@AAEXQAPAVcIGZScriptVocab@@II@Z": "a01439be",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy@?$vector@PAVcIGZScriptVocab@@V?$allocator@PAVcIGZScriptVocab@@@std@@@std@@AAEXXZ": "a01441c5",
    "?_Xlength@?$vector@PAVcIGZScriptVocab@@V?$allocator@PAVcIGZScriptVocab@@@std@@@std@@CAXXZ": "a01443b0",
    "?allocate@?$allocator@PAVcIGZScriptVocab@@@std@@QAEPAPAVcIGZScriptVocab@@I@Z": "a01443c6",
    "?deallocate@?$allocator@PAVcIGZScriptVocab@@@std@@QAEXQAPAVcIGZScriptVocab@@I@Z": "a01444cd"

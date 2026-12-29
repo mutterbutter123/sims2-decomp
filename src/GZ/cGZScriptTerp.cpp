@@ -30,6 +30,34 @@ public:
     virtual bool Clear() = 0;
 };
 
+// guess: the small helper object embedded in the attribute buffer (vtable 0xa0da3c98)
+class cGZScriptBufferHelper : public cIGZUnknown {
+public:
+    virtual void HelperUnknown3() = 0;          // vtable offset 0xc
+    virtual void HelperMethod4(char* ptr) = 0;   // vtable offset 0x10
+};
+
+// guess: the attribute buffer sub-object embedded at offset 0x44 in cGZScriptTerp
+class cGZScriptBuffer {
+public:
+    cGZScriptBuffer() {
+        mBegin = 0;
+        mEnd = 0;
+        mCapacity = 0;
+        mUnknown0c = 0;
+        mHelper = 0;
+        mUnknown14 = 0;
+    }
+    ~cGZScriptBuffer();
+
+    char* mBegin;        // 0x00
+    char* mEnd;          // 0x04
+    char* mCapacity;     // 0x08
+    uint32 mUnknown0c;   // 0x0c
+    cGZScriptBufferHelper* mHelper;  // 0x10
+    uint32 mUnknown14;   // 0x14
+};
+
 class cIGZScriptTarget : public cIGZUnknown {
 };
 
@@ -187,7 +215,6 @@ public:
     virtual ~cGZScriptTerp();
 
     bool ExecuteScript();
-    void CleanupBuffer();  // cleanup the buffer sub-object at offset 0x44
 
     uint32 mRefCount;                               // 0x04  guess
     cIGZScriptTarget* mScriptTarget;                // 0x08  guess
@@ -197,7 +224,8 @@ public:
     cIGZVariant* mContext;                          // 0x20  guess
     uint32 mUnknown24;                              // 0x24  guess
     char* mScript;                                  // 0x28  guess
-    char mUnknown2c[0x30];                          // 0x2c  guess
+    char mUnknown2c[0x18];                          // 0x2c  guess (covers 0x2c-0x43)
+    cGZScriptBuffer mBuffer;                        // 0x44  guess
 };
 
 // guess: stands in for the constructor, so the vtable is emitted here
@@ -322,32 +350,15 @@ bool cGZScriptTerp::PopVocabulary() {
     return false;
 }
 
-void cGZScriptTerp::CleanupBuffer() {
-    // The buffer sub-object is at offset 0x44
-    // This function matches the game's function at a085a2a1
-    char* bufferObj = (char*)this + 0x44;
-    char** buffer = (char**)bufferObj;
-    void** allocatedObj = (void**)(bufferObj + 0x10);
-    
-    if (*allocatedObj) {
-        // Call vtable[4] (offset 0x10) on the allocated object with current pointer as arg
-        typedef void (*VTableFunc4)(void*, void*);
-        VTableFunc4 func4 = *(VTableFunc4*)((*(uint32**)*allocatedObj) + 0x10);
-        func4(*allocatedObj, *buffer);
-        
-        // Zero out the buffer pointers
-        buffer[0] = 0;  // current
-        buffer[1] = 0;  // end
-        buffer[2] = 0;  // capacity
-        
-        // Call vtable[2] (offset 0x8, Release) on the allocated object
-        typedef void (*VTableFunc2)(void*);
-        VTableFunc2 func2 = *(VTableFunc2*)((*(uint32**)*allocatedObj) + 0x8);
-        func2(*allocatedObj);
-        
-        // Zero the allocated object pointer
-        *allocatedObj = 0;
-    }
+cGZScriptBuffer::~cGZScriptBuffer() {
+    // Matches the game's function at a085a2a1
+    // Call HelperMethod4 on the helper with the begin pointer, then release the helper
+    mHelper->HelperMethod4(mBegin);
+    mCapacity = 0;
+    mEnd = 0;
+    mBegin = 0;
+    mHelper->Release();
+    mHelper = 0;
 }
 
 cGZScriptTerp::~cGZScriptTerp() {
@@ -368,8 +379,6 @@ cGZScriptTerp::~cGZScriptTerp() {
     mVocabularies.back()->Release();
     mVocabularies.clear();
     
-    // Cleanup the buffer sub-object at offset 0x44
-    CleanupBuffer();
-    
-    // Vector destructor is handled automatically
+    // The buffer at offset 0x44 and the vector at offset 0x14 are destroyed
+    // automatically as member objects (buffer first, then vector)
 }
