@@ -415,7 +415,7 @@ public:
 
 class cTSWinProcSnapshotBin : public cTSWinProcGrid, public cITSWinProcSnapshotBin, public cIGZMessageTarget2 {
 public:
-    virtual ~cTSWinProcSnapshotBin();
+    virtual ~cTSWinProcSnapshotBin() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -446,7 +446,7 @@ public:
     int mThumbnailHeight;                           // guess
     cRZAutoRefCount<nTSUI::cIAlbum> mAlbum;         // guess
     std::vector<cWinPtr<cIGZString>, cRZAllocator<cWinPtr<cIGZString> > > mSnapshots;  // guess
-    char pad188[0x20];
+    cRZString mSelectedFilename;  // guess
 };
 
 bool cTSWinProcSnapshotBin::QueryInterface(uint32 id, void** out) {
@@ -464,7 +464,7 @@ bool cTSWinProcSnapshotBin::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-cTSWinProcSnapshotBin::~cTSWinProcSnapshotBin() {}
+cTSWinProcSnapshotBin::~cTSWinProcSnapshotBin() throw() {}
 
 bool cTSWinProcSnapshotBin::Init(void* a, void* b) {
     mLayout[0] = 4;

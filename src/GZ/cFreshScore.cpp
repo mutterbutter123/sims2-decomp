@@ -7,6 +7,13 @@ public:
     virtual void* GetCell(long row, long column, long unknown) = 0;  // guess
 };
 
+class cFreshCell {  // guess
+public:
+    ~cFreshCell();
+
+    char mData[0x78];  // guess
+};
+
 class cFreshScore : public cIFreshScore {
 public:
     cFreshScore();
@@ -17,7 +24,7 @@ public:
     virtual ~cFreshScore();
 
     char mData[0x44];          // guess
-    void* mCells[64][64];  // guess
+    cFreshCell* mCells[64][64];  // guess
 };
 
 // guess: stands in for the constructor, so the vtable is emitted here
@@ -34,4 +41,16 @@ bool cFreshScore::QueryInterface(uint32 id, void** out) {
 
 void* cFreshScore::GetCell(long row, long column, long unknown) {
     return mCells[row][column];
+}
+
+cFreshScore::~cFreshScore() {
+    for (int row = 0; row < 64; row++) {
+        for (int column = 0; column < 64; column++) {
+            cFreshCell* cell = mCells[row][column];
+            if (cell != 0) {
+                delete cell;
+            }
+            mCells[row][column] = 0;
+        }
+    }
 }
