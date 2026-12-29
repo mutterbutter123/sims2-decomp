@@ -95,6 +95,15 @@ struct cDataTable {  // guess
     tDataMap mData;   // guess
 };
 
+uint32 HashKey(const long& key);  // guess
+
+struct cTSGuidHash {  // guess
+    // Not matching yet
+    size_t operator()(const long& key) const { return HashKey(key); }
+};
+
+typedef std::unordered_map<long, cDataTable, cTSGuidHash> tTableMap;  // guess
+
 class cTSDataTables : public cITSDataTables, public cIGZSerializable, public cRZUnknown {
 public:
     cTSDataTables();  // guess
@@ -102,6 +111,9 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool GetName(cIGZString& name);
+    virtual bool GetName(long id, cIGZString& name);  // guess
+    virtual bool SetName(long id, const cIGZString& name);  // guess
+    virtual bool HasTable(long id);  // guess
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
     virtual uint32 GetGZCLSID();
@@ -109,9 +121,9 @@ public:
     bool ReadTable(cIGZIStream& stream, tDataMap& data);          // guess
     bool WriteTable(cIGZOStream& stream, const tDataMap& data);  // guess
 
-    std::unordered_map<long, cDataTable> mTables;  // guess
-    char mUnknown30[0x10];                         // guess
-    bool mDirty;                                   // guess
+    tTableMap mTables;     // guess
+    char mUnknown30[0x10];  // guess
+    bool mDirty;            // guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
@@ -137,6 +149,29 @@ bool cTSDataTables::QueryInterface(uint32 id, void** out) {
 bool cTSDataTables::GetName(cIGZString& name) {
     name.FromChar("cTSDataTables");
     return true;
+}
+
+bool cTSDataTables::GetName(long id, cIGZString& name) {
+    tTableMap::iterator it = mTables.find(id);
+    if (it != mTables.end()) {
+        name = it->second.mName;
+        return true;
+    }
+    return false;
+}
+
+bool cTSDataTables::SetName(long id, const cIGZString& name) {
+    tTableMap::iterator it = mTables.find(id);
+    if (it != mTables.end()) {
+        it->second.mName = name;
+        mDirty = true;
+        return true;
+    }
+    return false;
+}
+
+bool cTSDataTables::HasTable(long id) {
+    return mTables.find(id) != mTables.end();
 }
 
 bool cTSDataTables::Write(cIGZOStream& stream) {

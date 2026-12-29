@@ -237,7 +237,7 @@ public:
     virtual void Neighbor32();
     virtual void Neighbor33();
     virtual void Neighbor34();
-    virtual void Neighbor35();
+    virtual bool Neighbor35();  // guess
     virtual void Neighbor36();
     virtual void Neighbor37(bool flag);
     virtual void Neighbor38();
@@ -480,6 +480,7 @@ public:
     virtual void Manager19(cITSNeighbor* neighbor);
     virtual void Manager30();
     virtual ~cTSNeighborManager();
+    virtual int CountNeighborsReporting35();  // guess
 
     void ReadNeighbors(uint32 instance);
     bool WriteNeighbors(bool flag);
@@ -696,4 +697,14 @@ void cTSNeighborManager::Manager30() {
         cITSNeighbor* neighbor = it->second;
         if (neighbor) index->Index39((uint16)neighbor->GetID());
     }
+}
+
+int cTSNeighborManager::CountNeighborsReporting35() {
+    int count = 0;
+    for (tNeighborMap::iterator it = mNeighbors.begin(); it != mNeighbors.end(); ++it) {
+        cITSNeighbor* neighbor = it->second;
+        if (neighbor && neighbor->Neighbor35())
+            count++;
+    }
+    return count;
 }
