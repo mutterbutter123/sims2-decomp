@@ -6529,6 +6529,7 @@
    "?WriteCDATA@cGZXmlWriter@@UAE_NPBD@Z": "a09c56ee",
    "?WriteCharData@cGZXmlWriter@@UAE_NPBD@Z": "a09c5739",
    "?WriteComment@cGZXmlWriter@@UAE_NPBD@Z": "a09c5761",
+   "?WriteIndent@cGZXmlWriter@@QAE_NXZ": "a09c58b3",
    "?WriteXmlHeader@cGZXmlWriter@@UAE_NXZ": "a09c5906"
   },
   "locals": {},
