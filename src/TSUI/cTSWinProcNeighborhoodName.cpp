@@ -441,9 +441,10 @@ public:
 
 class cTSMessageRegistration {  // guess
 public:
+    ~cTSMessageRegistration();  // guess
     void Register(cIGZMessageTarget2* target, int flags);    // guess
     void Unregister(cIGZMessageTarget2* target, int flags);  // guess
-    uint32 mData[5];                                         // guess
+    uint32 mData[2];                                         // guess
 };
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
@@ -483,7 +484,7 @@ class cITSWinProcNeighborhoodName : public cIGZUnknown {};  // guess
 class cTSWinProcNeighborhoodName : public cRZWinProc4, public cITSWinProcNeighborhoodName, public cIGZMessageTarget2 {
 public:
     cTSWinProcNeighborhoodName();
-    virtual ~cTSWinProcNeighborhoodName();
+    virtual ~cTSWinProcNeighborhoodName() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -498,15 +499,18 @@ public:
 
     typedef std::unordered_map<__int64, cWinPtr<cITSNeighborhoodMenu> > tMenuMap;  // guess
 
-    cWinPtr<cIGZWin> mWindow;               // guess
-    cTSMessageRegistration mRegistration;  // guess
-    tMenuMap mMenus;                        // guess
+    cWinPtr<cIGZWin> mWindow;               // 0x10, guess
+    cTSMessageRegistration mRegistration;   // 0x14, guess
+    uint32 mField1C;                         // 0x1c, guess
+    uint32 mField20;                         // 0x20, guess
+    uint32 mField24;                         // 0x24, guess
+    tMenuMap mMenus;                        // 0x28, guess
 };
 
 // Not matching yet
 cTSWinProcNeighborhoodName::cTSWinProcNeighborhoodName() {}  // guess
 
-cTSWinProcNeighborhoodName::~cTSWinProcNeighborhoodName() {}
+cTSWinProcNeighborhoodName::~cTSWinProcNeighborhoodName() throw() {}
 
 bool cTSWinProcNeighborhoodName::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
