@@ -14,10 +14,15 @@ class cIGZWin;
 class cRZWinProc4;
 
 // Owning pointer whose out-parameter accessor drops the old reference.
+// Same shape as cRZAutoRefCount: the default constructor is trivial and the
+// pointer constructor takes a reference like the shared header does.
 template <class T>
 class cWinPtr {  // guess
 public:
     cWinPtr() : mPtr(0) {}
+    cWinPtr(T* ptr) : mPtr(ptr) {
+        if (mPtr) mPtr->AddRef();
+    }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -360,6 +365,7 @@ class cIGZWinProc : public cIGZUnknown {};  // guess
 
 class cRZWinProc4 : public cIGZWinProc {  // guess
 public:
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -423,11 +429,14 @@ public:
     cRZAutoRefCount<cIGZWin> mWindow;             // guess
     cRZAutoRefCount<cITSWinProcStepFillBar> mBar;  // guess
     cWinPtr<cIGZWin> mText;                       // guess
-    cRZAutoRefCount<cITSNeighbor> mNeighbor;      // guess
-    uint32 mInterestID;                           // guess
+    cWinPtr<cITSNeighbor> mNeighbor;              // guess
+    uint32 mInterestID = 0;                       // guess
 };
 
-cTSWinProcInterestThumbnail::cTSWinProcInterestThumbnail() {}  // guess
+// The game's constructor zero-initializes the four owning pointers and the
+// interest id; the pointer constructors only AddRef a non-null window.
+cTSWinProcInterestThumbnail::cTSWinProcInterestThumbnail()
+    : mWindow(0), mBar(0), mText(0), mNeighbor(0), mInterestID(0) {}  // guess
 
 cTSWinProcInterestThumbnail::~cTSWinProcInterestThumbnail() {}
 
