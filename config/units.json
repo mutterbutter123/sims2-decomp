@@ -5091,6 +5091,8 @@
    "?SetSizeCachedColumns@cGZWinGrid@@UAE_NJJJ@Z": "a0948143",
    "?SetSizeCachedRows@cGZWinGrid@@UAE_NJJJ@Z": "a0948a86",
    "?SetSoundID@cGZWinGrid@@UAE_NJ@Z": "a0948602",
+   "?ShiftColumns@cGZWinGrid@@QAE_NJJJ@Z": "a0946477",
+   "?ShiftRows@cGZWinGrid@@QAE_NJJJ@Z": "a09464fd",
    "?UpdateScrollBars@cGZWinGrid@@QAE_N_N0@Z": "a0946c4c",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHVcRZString@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBHVcRZString@@@std@@PAX@2@U?$_Tree_id@PAU?$_Tree_node@U?$pair@$$CBHVcRZString@@@std@@PAX@std@@@2@QAU32@@Z": "a0143f5f",
@@ -24786,6 +24788,8 @@
  "src/TSUI/cTSWinProcFindRoommateDlg.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinProcFindRoommateDialog@@UAE@XZ": "a071eab6",
    "??_GcTSWinProcFindRoommateDialog@@UAEPAXI@Z": "a071eb74",
    "?AsITSObjectDialog@cTSWinProcFindRoommateDialog@@UAEPAVcITSObjectDialog@@XZ": "a01490a0",
    "?OnButton@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fbd9",
@@ -24795,11 +24799,16 @@
    "?ShowSim@cTSWinProcFindRoommateDialog@@QAEXI@Z": "a071f4f6",
    "?UpdateList@cTSWinProcFindRoommateDialog@@QAEXXZ": "a071f724",
    "?UpdateSkills@cTSWinProcFindRoommateDialog@@QAEXXZ": "a071f94d",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@IV?$allocator@I@std@@@std@@AAEXXZ": "a01441c5",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onAttach@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fb15",
    "?onCommand@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fc19",
    "?onDetach@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fc85"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinProcFindRoommateDialog@@UAE@XZ": "a0d2b4f0"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcFoodJudgingDlg.cpp": {
@@ -28647,6 +28656,7 @@
  "src/TSUI/cTSWinProcStepFillBar.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcStepFillBar@@QAE@XZ": "a0623f89",
    "??_GcTSWinProcStepFillBar@@UAEPAXI@Z": "a06240de",
    "?DoWinProcMessage@cTSWinProcStepFillBar@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0624391",
    "?Init@cTSWinProcStepFillBar@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a062539d",
@@ -28666,6 +28676,7 @@
    "?onTick@cTSWinProcStepFillBar@@UAE_NPAVcIGZWin@@@Z": "a06257b2"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcStepFillBar@@QAE@XZ": "a0d51851",
    "__ehhandler$?Init@cTSWinProcStepFillBar@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d1ff9d"
   },
   "profile": "cpp_size"
