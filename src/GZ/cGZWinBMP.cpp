@@ -273,6 +273,22 @@ void cGZWinBMP::SetImageArea(cRZRect& area) {
     }
 }
 
+void cGZWinBMP::SetSourceBufferAreaFromWindowArea(const cRZRect& area) {
+    long bottom = area.mBottom - area.mTop;
+    long right = area.mRight - area.mLeft;
+    cRZRect& imageArea = mImageArea;
+    imageArea.mLeft = 0;
+    imageArea.mTop = 0;
+    imageArea.mRight = right;
+    imageArea.mBottom = bottom;
+    if (mpBuffer) {
+        if (mImageArea.mRight > mpBuffer->GetWidth())
+            mImageArea.mRight = mpBuffer->GetWidth();
+        if (mImageArea.mBottom > mpBuffer->GetHeight())
+            mImageArea.mBottom = mpBuffer->GetHeight();
+    }
+}
+
 void cGZWinBMP::SetWinBMPFlag(long flag, bool value) {
     if (value)
         mFlags |= flag;
