@@ -148,8 +148,8 @@ public:
     virtual void Base22();
     virtual void Base23(int gender);  // guess
     virtual int Base24();             // guess
-    virtual void Base25();
-    virtual void Base26();
+    virtual void Base25(int species);  // guess
+    virtual int Base26();              // guess
     virtual void SetBusy(int busy);  // guess
     virtual void Base28();
     virtual void Base29();
@@ -440,6 +440,17 @@ void cTSWinProcMakePetDialog::OnChangeGender(int gender) {
         InitControls();
     } else {
         UpdateControls(2);
+    }
+}
+
+void cTSWinProcMakePetDialog::OnChangeSpecies(int species) {
+    if (Base26() != species) {
+        cWaitCursor wait;
+        Base25(species);
+        Base03(1, 1);
+        InitControls();
+    } else {
+        UpdateControls(4);
     }
 }
 
