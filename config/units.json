@@ -29399,6 +29399,7 @@
    "??0cUIParams@@QAE@XZ": "a0744927",
    "?FindValue@cUIParams@@QAEPBDPBD@Z": "a0744cd6",
    "?GetBool@cUIParams@@QAE_NPBD@Z": "a0744b68",
+   "?GetBool@cUIParams@@QAE_NPBDPA_N@Z": "a0744b39",
    "?GetFloat@cUIParams@@QAEMPBD@Z": "a0744c97",
    "?GetInt@cUIParams@@QAEHPBD_N@Z": "a0744e3c",
    "?GetLong@cUIParams@@QAEHPBD@Z": "a0744cbb",

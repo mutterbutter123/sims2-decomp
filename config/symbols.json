@@ -9941,6 +9941,7 @@
  "?_Xrange@?$vector@V?$cRZAutoRefCount@VcITSMeshOverlayEntry@nTSCASCore@@@@V?$allocator@V?$cRZAutoRefCount@VcITSMeshOverlayEntry@nTSCASCore@@@@@std@@@std@@CAXXZ": "a01ef450",
  "?_Xrange@?$vector@VcCollectionRef@@V?$allocator@VcCollectionRef@@@std@@@std@@CAXXZ": "a01ef450",
  "?_Xrange@?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@CAXXZ": "a01ef450",
+ "?__stricmp@@YAHPBD0@Z": "a0845799",
  "?allocate@?$allocator@H@std@@QAEPAHI@Z": "a01443c6",
  "?allocate@?$allocator@I@std@@QAEPAII@Z": "a01443c6",
  "?allocate@?$allocator@PAPAVcIGZCursor@@@std@@QAEPAPAPAVcIGZCursor@@I@Z": "a01443c6",
