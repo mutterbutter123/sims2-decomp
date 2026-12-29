@@ -120,6 +120,8 @@ void RegisterNotification(cIGZWin* window, uint32 id, void* data);  // guess
 void ReleaseManageExtra(cIGZUnknown* object, int extra);  // guess
 bool SetWindowVisible(cIGZWin* window, uint32 id, bool visible);  // guess
 
+void SetWindowCaption(cIGZWin* window, uint32 id, const cIGZString& caption);
+
 class cITSObjectDialog : public cIGZUnknown {};  // guess
 
 class cITSWinProcFindRoommateDialog : public cIGZUnknown {  // guess
@@ -148,6 +150,7 @@ public:
     void UpdateButtons();                                      // guess
     void UpdateList();                                         // guess
     void ShowSim(uint32 id);                                   // guess
+    bool GetSelectedName(cIGZString* name) const;  // guess
     void UpdateName();                                         // guess
     void UpdateJob();                                          // guess
     void UpdateInfo();                                         // guess
@@ -324,4 +327,10 @@ void cTSWinProcFindRoommateDialog::ShowSim(uint32 id) {
     UpdatePersonality();
     UpdateSkills();
     UpdateList();
+}
+
+void cTSWinProcFindRoommateDialog::UpdateName() {
+    cRZString name;
+    GetSelectedName(&name);
+    SetWindowCaption(mWindow, 0x1000, name);
 }
