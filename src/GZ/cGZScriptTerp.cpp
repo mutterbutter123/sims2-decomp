@@ -30,6 +30,34 @@ public:
     virtual bool Clear() = 0;
 };
 
+// guess: the small helper object embedded in the attribute buffer (vtable 0xa0da3c98)
+class cGZScriptBufferHelper : public cIGZUnknown {
+public:
+    virtual void HelperUnknown3() = 0;          // vtable offset 0xc
+    virtual void HelperMethod4(char* ptr) = 0;   // vtable offset 0x10
+};
+
+// guess: the attribute buffer sub-object embedded at offset 0x44 in cGZScriptTerp
+class cGZScriptBuffer {
+public:
+    cGZScriptBuffer() {
+        mBegin = 0;
+        mEnd = 0;
+        mCapacity = 0;
+        mUnknown0c = 0;
+        mHelper = 0;
+        mUnknown14 = 0;
+    }
+    ~cGZScriptBuffer();
+
+    char* mBegin;        // 0x00
+    char* mEnd;          // 0x04
+    char* mCapacity;     // 0x08
+    uint32 mUnknown0c;   // 0x0c
+    cGZScriptBufferHelper* mHelper;  // 0x10
+    uint32 mUnknown14;   // 0x14
+};
+
 class cIGZScriptTarget : public cIGZUnknown {
 };
 
@@ -196,7 +224,8 @@ public:
     cIGZVariant* mContext;                          // 0x20  guess
     uint32 mUnknown24;                              // 0x24  guess
     char* mScript;                                  // 0x28  guess
-    char mUnknown2c[0x30];                          // 0x2c  guess
+    char mUnknown2c[0x18];                          // 0x2c  guess (covers 0x2c-0x43)
+    cGZScriptBuffer mBuffer;                        // 0x44  guess
 };
 
 // guess: stands in for the constructor, so the vtable is emitted here
@@ -319,4 +348,37 @@ bool cGZScriptTerp::PopVocabulary() {
         return true;
     }
     return false;
+}
+
+cGZScriptBuffer::~cGZScriptBuffer() {
+    // Matches the game's function at a085a2a1
+    // Call HelperMethod4 on the helper with the begin pointer, then release the helper
+    mHelper->HelperMethod4(mBegin);
+    mCapacity = 0;
+    mEnd = 0;
+    mBegin = 0;
+    mHelper->Release();
+    mHelper = 0;
+}
+
+cGZScriptTerp::~cGZScriptTerp() {
+    // Release the current variant value at offset 0x40
+    cIGZVariant* currentValue = *(cIGZVariant**)((char*)this + 0x40);
+    if (currentValue) {
+        currentValue->Release();
+        *(cIGZVariant**)((char*)this + 0x40) = 0;
+    }
+    
+    // Clear the script target
+    SetScriptTarget(0);
+    
+    // Pop all vocabularies except the first
+    while (PopVocabulary()) {}
+    
+    // Release the last vocabulary (game doesn't check for empty)
+    mVocabularies.back()->Release();
+    mVocabularies.clear();
+    
+    // The buffer at offset 0x44 and the vector at offset 0x14 are destroyed
+    // automatically as member objects (buffer first, then vector)
 }
