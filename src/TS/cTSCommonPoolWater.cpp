@@ -250,6 +250,19 @@ void cTSCommonPoolWater::Update(float seconds) {
     if (mbRunning && mbDirty) UpdateGomezWater(seconds);
 }
 
+extern float gWaterTimeStep;  // guess
+
+void cTSCommonPoolWater::UpdateGomezWater(float seconds) {
+    mTime += seconds;
+    if (mTime >= gWaterTimeStep) {
+        do {
+            mTime = mTime - gWaterTimeStep;
+            // The game passes the literal 0.0333333f here even though the comparisons use the global.
+            UpdateGomezWaterSingleStep(1.0f / 30.0f);
+        } while (mTime >= gWaterTimeStep);
+    }
+}
+
 // Not matching yet
 void cTSCommonPoolWater::AddWaterBlob(int x, int y, float amount, int radius) {
     if (!mCurrent->mData.empty()) {
