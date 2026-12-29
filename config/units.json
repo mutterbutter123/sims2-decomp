@@ -22947,8 +22947,13 @@
  "src/TSUI/cTSWinAnimationRecorder.cpp": {
   "category": "game",
   "functions": {
+   "??_GcTSWinAnimationRecorder@@UAEPAXI@Z": "a07759bc",
    "?GetFilename@cTSWinAnimationRecorder@@UAEPBXXZ": "a0776028",
+   "?OnMouseDown@cTSWinAnimationRecorder@@UAE_NJJJ@Z": "a0775f38",
+   "?OnMouseUp@cTSWinAnimationRecorder@@UAE_NJJJ@Z": "a0775fa7",
+   "?OnTick@cTSWinAnimationRecorder@@UAE_NJ@Z": "a0775fc0",
    "?QueryInterface@cTSWinAnimationRecorder@@UAE_NIPAPAX@Z": "a07762b5",
+   "?Show@cTSWinAnimationRecorder@@UAE_NXZ": "a0776378",
    "?Shutdown@cTSWinAnimationRecorder@@UAE_NXZ": "a07763a2"
   },
   "locals": {},
@@ -29580,13 +29585,17 @@
  "src/TSUI/cTSWinSceneGraph.cpp": {
   "category": "game",
   "functions": {
+   "??_GcTSWinSceneGraph@@UAEPAXI@Z": "a05b84c6",
    "?AddRef@cTSWinSceneGraph@@UAEIXZ": "a05b84e8",
+   "?FloatCostAtScreenPos@cTSWinSceneGraph@@UAEXJJJ@Z": "a05bce4c",
    "?GetCursorPosition@cTSWinSceneGraph@@UAEXAAJ0@Z": "a05ba251",
    "?OnKeyDown@cTSWinSceneGraph@@UAE_NII@Z": "a05b99bb",
+   "?PickFloorOrTerrain@cTSWinSceneGraph@@UAEJJJJJJ@Z": "a05ba590",
    "?ProjectPoint@cTSWinSceneGraph@@UAE?AUcScenePoint@@ABUcSceneVector@@@Z": "a05bd6b6",
    "?QueryInterface@cTSWinSceneGraph@@UAE_NIPAPAX@Z": "a05bbc7a",
    "?Release@cTSWinSceneGraph@@UAEIXZ": "a05bbe91",
-   "?RotateCamera@cTSWinSceneGraph@@UAEXJ@Z": "a05bce92"
+   "?RotateCamera@cTSWinSceneGraph@@UAEXJ@Z": "a05bce92",
+   "?Win120@cTSWinSceneGraph@@UAEXJJJ@Z": "a05bc888"
   },
   "locals": {},
   "profile": "cpp_size"
