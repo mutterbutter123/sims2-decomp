@@ -2,6 +2,19 @@
 #include <string>
 #include "cRZAutoRefCount.h"
 
+// guess: the shared assignment operator for owning references (the game folds
+// every smart-pointer operator= into one function).
+template <class T>
+cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
+    if (other != mPtr) {
+        T* old = mPtr;
+        if (other) other->AddRef();
+        mPtr = other;
+        if (old) old->Release();
+    }
+    return *this;
+}
+
 template <class T>
 class cRZAllocator {  // guess
 public:
@@ -322,7 +335,7 @@ class cTSWinProcOptionsPanelGameplay : public cTSWinProcOptionsSubPanel,
                                        public cITSWinProcOptionsPanelGameplay {
 public:
     cTSWinProcOptionsPanelGameplay();
-    virtual ~cTSWinProcOptionsPanelGameplay();
+    virtual ~cTSWinProcOptionsPanelGameplay() throw();  // the game's destructor calls __EH_prolog3
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -335,11 +348,15 @@ public:
     void ShowKissingPointsDialog();  // guess
     void ShowOtherDialog();          // guess
 
-    cAutoPtr<cIGZWin> mDialogWindow;  // guess
+    cRZAutoRefCount<cIGZWin> mDialogWindow;  // guess
 };
 
 // Not matching yet (guess: stands in for the constructor, so the vtables are emitted here)
 cTSWinProcOptionsPanelGameplay::cTSWinProcOptionsPanelGameplay() {}
+
+// The owning reference above gives this a non-trivial member destructor, which
+// is what the game's EH prolog around the mDialogWindow release reflects.
+cTSWinProcOptionsPanelGameplay::~cTSWinProcOptionsPanelGameplay() throw() {}
 
 bool cTSWinProcOptionsPanelGameplay::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
