@@ -13363,6 +13363,19 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSConfigTargets_dtor.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSConfigTargets@@QAE@XZ": "a0cd5770",
+   "??1cTSConfigTargets@@UAE@XZ": "a0cd5870",
+   "?Invalidate@cTSConfigTargets@@QAEXXZ": "a0cd6b30"
+  },
+  "locals": {
+   "__ehhandler$??0cTSConfigTargets@@QAE@XZ": "a0d8b363",
+   "__ehhandler$??1cTSConfigTargets@@UAE@XZ": "a0d18b50"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSConfigurationManager.cpp": {
   "category": "game",
   "functions": {

@@ -131,10 +131,10 @@ public:
 
     void Invalidate();   // guess
     void RestoreRenderStrategy();  // guess
-    void StopWatching();  // guess
+    void UnregisterProperties();  // symbols.json records this at a0cd7510
 
     int mUnknown0C;  // guess
-    bool mFlag10;     // guess: cleared by StopWatching
+    bool mFlag10;     // guess: cleared by UnregisterProperties
     int mBloom14;       // guess: material handle, -1 when unused
     int mVignette18;    // guess: material handle, -1 when unused
     int mFilmGrain1C;   // guess: material handle, -1 when unused
@@ -155,6 +155,8 @@ cTSConfigTargets::cTSConfigTargets()
     mUnknown0C = 0;  // guess: cleared in the body, after all members are built
 }
 
+// RestoreRenderStrategy (a0cd71c0) is deliberately not defined here: the game's
+
 bool cTSConfigTargets::QueryInterface(uint32 id, void** out) {
     if (id != 0x452294aa) return cRZUnknown::QueryInterface(id, out);
     *out = static_cast<cIGZMessageTarget2*>(this);
@@ -164,12 +166,8 @@ bool cTSConfigTargets::QueryInterface(uint32 id, void** out) {
 
 bool cTSConfigTargets::Shutdown() {
     mViewer = 0;
-    StopWatching();
+    UnregisterProperties();
     return true;
-}
-
-void cTSConfigTargets::Invalidate() {
-    if (mViewer) mViewer->Invalidate();  // guess: tail call through the render strategy manager
 }
 
 // RestoreRenderStrategy (a0cd71c0) is deliberately not defined here: the game's

@@ -80,3 +80,18 @@ public:
 // cRZAutoRefCount pointers release inline, cMaterialHandle calls out of line)
 // and the cRZUnknown base destructor, matching the game's a0cd5870.
 cTSConfigTargets::~cTSConfigTargets() {}
+
+// The game initializes the members in declaration order: mFlag10, then the four
+// material-handle members to -1, then the material handle (out of line), then the
+// two strategy pointers, and clears mUnknown0C in the body, which is why the
+// game writes offset 0xC last (a0cd5770). The same definition lives in
+// cTSConfigTargets.cpp; both compile to the game's 141 bytes.
+cTSConfigTargets::cTSConfigTargets()
+    : mFlag10(0), mBloom14(-1), mVignette18(-1), mFilmGrain1C(-1), mLetterbox20(-1),
+      mViewer(0), mStrategy30(0) {
+    mUnknown0C = 0;  // guess: cleared in the body, after all members are built
+}
+
+void cTSConfigTargets::Invalidate() {
+    if (mViewer) mViewer->Invalidate();  // guess: tail call through the render strategy manager
+}
