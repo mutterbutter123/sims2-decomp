@@ -58,7 +58,8 @@ public:
 
 class cIGZCaptureClock : public cIGZUnknown {  // guess
 public:
-    virtual void Clock03(); virtual void Clock04(); virtual void Clock05();
+    virtual void Clock03(); virtual void Clock04();
+    virtual bool Clock05();  // guess: returns whether a frame was captured
     virtual void Clock06(); virtual void Clock07(); virtual void Clock08();
     virtual uint32 GetFrameCount();  // guess
     virtual void Clock10();
@@ -81,6 +82,8 @@ public:
     void Stop(bool abort);                                   // guess
     void CaptureAndUpdate();                                 // guess
     bool ShowInternal();                                     // guess
+    void ShowError();                                        // guess
+    void UpdateReadout();                                    // guess
 
     cRZAutoRefCount<cIGZUnknown> mUnknown100;  // guess
     cIGZUnknown* mUnknown104;                  // guess
@@ -208,4 +211,16 @@ bool cTSWinAnimationRecorder::Show() {
     Win28();
     cGZWin::Win84(1);
     return ShowInternal();
+}
+
+void cTSWinAnimationRecorder::CaptureAndUpdate() {
+    if (!mRecording) return;
+    if (!mUnknown258) return;
+    if (mFlag21a) return;
+    if (!static_cast<cIGZCaptureClock*>(mUnknown258.mPtr)->Clock05()) {
+        mFlag21a = true;
+        ShowError();
+        static_cast<cGZWin*>(this)->Shutdown();  // virtual call, as in the game
+    }
+    UpdateReadout();
 }
