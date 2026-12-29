@@ -2960,6 +2960,8 @@
    "??$_Emplace_reallocate@ABQAVcIGZScriptVocab@@@?$vector@PAVcIGZScriptVocab@@V?$allocator@PAVcIGZScriptVocab@@@std@@@std@@AAEPAPAVcIGZScriptVocab@@QAPAV2@ABQAV2@@Z": "a0141777",
    "??$_Uninitialized_move@PAPAVcIGZScriptVocab@@V?$allocator@PAVcIGZScriptVocab@@@std@@@std@@YAPAPAVcIGZScriptVocab@@QAPAV1@0PAPAV1@AAV?$allocator@PAVcIGZScriptVocab@@@0@@Z": "a0141ad1",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??1cGZScriptBuffer@@QAE@XZ": "a085a2a1",
+   "??1cGZScriptTerp@@UAE@XZ": "a085a2c7",
    "??_GcGZScriptTerp@@UAEPAXI@Z": "a085a336",
    "?AddToken@cGZScriptTerp@@UAE_NABVcIGZString@@K@Z": "a085a374",
    "?AddToken@cGZScriptTerp@@UAE_NABVcIGZString@@PAVcIGZVariant@@@Z": "a085a3a8",
@@ -2976,6 +2978,7 @@
    "?_Calculate_growth@?$vector@PAVcIGZScriptVocab@@V?$allocator@PAVcIGZScriptVocab@@@std@@@std@@ABEII@Z": "a014396a",
    "?_Change_array@?$vector@PAVcIGZScriptVocab@@V?$allocator@PAVcIGZScriptVocab@@@std@@@std@@AAEXQAPAVcIGZScriptVocab@@II@Z": "a01439be",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy@?$vector@PAVcIGZScriptVocab@@V?$allocator@PAVcIGZScriptVocab@@@std@@@std@@AAEXXZ": "a01441c5",
    "?_Xlength@?$vector@PAVcIGZScriptVocab@@V?$allocator@PAVcIGZScriptVocab@@@std@@@std@@CAXXZ": "a01443b0",
    "?allocate@?$allocator@PAVcIGZScriptVocab@@@std@@QAEPAPAVcIGZScriptVocab@@I@Z": "a01443c6",
    "?deallocate@?$allocator@PAVcIGZScriptVocab@@@std@@QAEXQAPAVcIGZScriptVocab@@I@Z": "a01444cd"
@@ -15185,6 +15188,7 @@
    "?QueryInterface@cTSNHoodTerrain@@WBA@AE_NIPAPAX@Z": "a04b060a",
    "?QueryInterface@cTSNHoodTerrain@@WM@AE_NIPAPAX@Z": "a04b0612",
    "?Save@cTSNHoodTerrain@@UAE_NXZ": "a04b1e40",
+   "?SendMessageA@cTSNHoodTerrain@@QAEXIHHH@Z": "a04b1ef0",
    "?SetKey@cTSNHoodTerrain@@UAE_NABUcResourceKey@@@Z": "a04b21d0",
    "?SetTerrainType@cTSNHoodTerrain@@UAE_NABVcIGZString@@@Z": "a04b24b0",
    "?SetTriangleHideStatus@cTSNHoodTerrain@@UAEXAAUtTriangle@@_N1@Z": "a04b25a0",
@@ -15202,6 +15206,7 @@
   "locals": {
    "__ehhandler$??_GcTSNHoodTerrain@@UAEPAXI@Z": "a0d18b40",
    "__ehhandler$?Save@cTSNHoodTerrain@@UAE_NXZ": "a0d1f0ad",
+   "__ehhandler$?SendMessageA@cTSNHoodTerrain@@QAEXIHHH@Z": "a0d24578",
    "__ehhandler$?Unknown41@cTSNHoodTerrain@@UAEXABUcTerrainRect@@M@Z": "a0d39178",
    "__ehhandler$?Unknown42@cTSNHoodTerrain@@UAEXABUcTerrainRect@@M@Z": "a0d39178",
    "__ehhandler$?Write@?$c2DArray@E@nTSWorld@@UAE_NAAVcIGZOStream@@@Z": "a0d1ba9d",
@@ -23294,6 +23299,7 @@
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??1cTSWinProcBuildPanel@@UAE@XZ": "a06325cb",
    "??1cTSWinProcUCPSubPanel@@UAE@XZ": "a0671e9b",
    "??_GcTSWinProcBuildPanel@@UAEPAXI@Z": "a0632741",
    "?Configure@cTSWinProcBuildPanel@@UAEXXZ": "a063276b",
@@ -23313,6 +23319,7 @@
    "?onDetach@cTSWinProcBuildPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0637f4a"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcBuildPanel@@UAE@XZ": "a0d52763",
    "__ehhandler$??1cTSWinProcUCPSubPanel@@UAE@XZ": "a0d18b40",
    "__ehhandler$?DoWinProcMessage@cTSWinProcBuildPanel@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d527cd"
   },
