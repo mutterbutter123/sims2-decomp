@@ -292,6 +292,8 @@ public:
 
 cTSWinProcSimlessLotValueUI::cTSWinProcSimlessLotValueUI() {}  // guess
 
+cTSWinProcSimlessLotValueUI::~cTSWinProcSimlessLotValueUI() {}  // guess
+
 bool cTSWinProcSimlessLotValueUI::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     switch (id) {
