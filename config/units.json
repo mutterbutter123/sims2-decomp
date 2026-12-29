@@ -28166,6 +28166,7 @@
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Reallocate_for@V<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@IV<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@Z": "a0141a25",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??1cTSWinProcRequiredText@@UAE@XZ": "a0626f0f",
    "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z": "a014205a",
    "??_GcTSWinProcRequiredText@@UAEPAXI@Z": "a0626f91",
    "?DoMessage@cTSWinProcRequiredText@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0626fb0",
@@ -28186,6 +28187,7 @@
    "?onDetach@cTSWinProcRequiredText@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06277e4"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcRequiredText@@UAE@XZ": "a0d18b50",
    "__ehhandler$?DoMessage@cTSWinProcRequiredText@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d51996",
    "__ehhandler$?onAttach@cTSWinProcRequiredText@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d28f1d"
   },
