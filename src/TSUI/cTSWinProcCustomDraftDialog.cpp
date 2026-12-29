@@ -6,9 +6,11 @@
 template <class T>
 class cRefHolder {  // guess
 public:
+    // Not matching yet
     cRefHolder(T* object = 0) : mPtr(object) {
         if (mPtr) mPtr->AddRef();
     }
+    // Not matching yet
     ~cRefHolder() {
         if (mPtr) mPtr->Release();
     }
@@ -17,6 +19,7 @@ public:
 
 class cTSImgFileFilter {  // guess
 public:
+    // Not matching yet
     cTSImgFileFilter(cIGZUnknown* filter) : mFilter(filter) {}  // guess
     virtual bool QueryInterface(uint32 id, void** out);  // guess
     virtual uint32 AddRef();  // guess
@@ -137,7 +140,9 @@ public:
 };
 
 struct cGZGimexPixelType {  // guess
+    // Not matching yet
     cGZGimexPixelType(long type) : mType(type), mBits(GetBits(type)) {}
+    // Not matching yet
     cGZGimexPixelType(const cGZGimexPixelType& other) : mType(other.mType), mBits(other.mBits) {}
     long GetBits(long type);  // guess
     long mType;
