@@ -115,7 +115,7 @@ struct cTSUIWinCallback {  // guess
 
 class cTSUIWinHandler : public cGZWin, public cITSUIWinHandler {
 public:
-    typedef void (cTSUIWinHandler::*tButtonCallback)(uint32 id);  // guess
+    typedef void (__thiscall *tButtonCallback)(cTSUIWinHandler*, uint32 id);  // guess
 
     cTSUIWinHandler();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -175,12 +175,14 @@ bool cTSUIWinHandler::DoMessage(cGZMessage& message) {
 
 bool cTSUIWinHandler::HandleButtonClicked(uint32 id) {
     std::unordered_map<uint32, tButtonCallback>::iterator it = mButtonCallbacks.find(id);
-    if (it == mButtonCallbacks.end()) return false;
-    tButtonCallback handler = it->second;  // guess
-    GetUIRoot()->GetSoundSystem()->GetSound(0xf)->Play(1);
-    (this->*handler)(id);
-    GetUIRoot()->GetSoundSystem()->GetSound(1)->Play(1);
-    return true;
+    if (it != mButtonCallbacks.end()) {
+        tButtonCallback handler = it->second;  // guess
+        GetUIRoot()->GetSoundSystem()->GetSound(0xf)->Play(1);
+        handler(this, id);
+        GetUIRoot()->GetSoundSystem()->GetSound(1)->Play(1);
+        return true;
+    }
+    return false;
 }
 
 bool cTSUIWinHandler::Init() {
