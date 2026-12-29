@@ -6822,6 +6822,7 @@
  "?GetSelectedIndex@cTSWinProcJudgingGrid@@QAEGXZ": "a07c8207",
  "?GetSelectedIndex@cTSWinProcSelectGrid@@QAEGXZ": "a07c8207",
  "?GetSelectedKey@cTSWinProcGrid@@QAEHXZ": "a0746fc6",
+ "?GetSelectedName@cTSWinProcFindRoommateDialog@@QBE_NPAVcIGZString@@@Z": "a071ed5e",
  "?GetSelectedNeighborID@@YAFH@Z": "a068d975",
  "?GetSelectedNeighborID@cTSWinProcPhoneBookNeighbors@@QAEGXZ": "a06e00b6",
  "?GetSelectedPage@cCASTabs@@QAEPAVcTSCASPage@@XZ": "a07c3dee",

@@ -112,6 +112,15 @@ void RegisterNotification(cIGZWin* window, uint32 id, void* data);  // guess
 void ReleaseManageExtra(cIGZUnknown* object, int extra);  // guess
 bool SetWindowVisible(cIGZWin* window, uint32 id, bool visible);  // guess
 
+void SetWindowCaption(cIGZWin* window, uint32 id, const cIGZString& caption);
+bool GetJobTitle(void* neighbor, void* title);  // guess
+
+class cTSResourceString : public cRZString {  // guess
+public:
+    cTSResourceString(uint32 set, uint32 index, uint32 group, uint32 type);  // guess
+    int mUnknown20[5];  // guess
+};
+
 class cITSObjectDialog : public cIGZUnknown {};  // guess
 
 class cITSWinProcFindRoommateDialog : public cIGZUnknown {  // guess
@@ -140,6 +149,7 @@ public:
     void UpdateButtons();                                      // guess
     void UpdateList();                                         // guess
     void ShowSim(uint32 id);                                   // guess
+    bool GetSelectedName(cIGZString* name) const;  // guess
     void UpdateName();                                         // guess
     void UpdateJob();                                          // guess
     void UpdateInfo();                                         // guess
@@ -316,4 +326,23 @@ void cTSWinProcFindRoommateDialog::ShowSim(uint32 id) {
     UpdatePersonality();
     UpdateSkills();
     UpdateList();
+}
+
+void cTSWinProcFindRoommateDialog::UpdateName() {
+    cRZString name;
+    GetSelectedName(&name);
+    SetWindowCaption(mWindow, 0x1000, name);
+}
+
+void cTSWinProcFindRoommateDialog::UpdateJob() {
+    cRZString title;
+    if (mDescription && !GetJobTitle(mDescription, &title)) {
+        title = cTSResourceString(0x88, 8, 0x7f96c284, 0x2026960b);
+    }
+
+    cRZString caption;
+    if (!title.empty()) {
+        caption.Sprintf(mNotification.ToChar(), title.ToChar());
+    }
+    SetWindowCaption(mWindow, 0x1002, caption);
 }
