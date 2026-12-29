@@ -100,8 +100,16 @@ public:
     uint32 mRefCount;                      // guess
 };
 
+template <class T>
+class cWinRef {  // guess
+public:
+    ~cWinRef();
+    T* mPtr;  // guess
+};
+
 class cTSWinProcSimList {  // guess
 public:
+    ~cTSWinProcSimList();
     void Clear();                  // guess
     void UpdateSkills(cITSSimDescription* description);  // guess
     void ClearSkills();            // guess
@@ -124,7 +132,7 @@ class cTSWinProcFindRoommateDialog : public cRZWinProc4,
                                      public cITSWinProcFindRoommateDialog {
 public:
     cTSWinProcFindRoommateDialog();
-    virtual ~cTSWinProcFindRoommateDialog();
+    virtual ~cTSWinProcFindRoommateDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -155,7 +163,7 @@ public:
     cRZAutoRefCount<cIGZWinListBox> mList;               // guess
     uint32 mUnknown1c[5];                                // guess
     cTSWinProcSimList mSimList;                          // guess
-    cRZAutoRefCount<cIGZUnknown> mColumns[5];            // guess
+    cWinRef<cIGZWin> mMeters[5];                        // guess
     cRZAutoRefCount<cIGZUnknown> mSimView;               // guess
     cRZString mNotification;                             // guess
     uint32 mUnknown94[2];                                // guess
@@ -165,8 +173,8 @@ public:
     uint32 mUnknownb0;                                   // guess
 };
 
-// Not matching yet
-cTSWinProcFindRoommateDialog::~cTSWinProcFindRoommateDialog() {}
+// The original destructor uses the shared exception prologue.
+cTSWinProcFindRoommateDialog::~cTSWinProcFindRoommateDialog() throw() {}
 
 bool cTSWinProcFindRoommateDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
