@@ -12300,12 +12300,14 @@
    "?Release@cTSAudioSoundStitcherManager@@UAEIXZ": "a0233700",
    "?Shutdown@cTSAudioSoundStitcherManager@@UAE_NXZ": "a0233728",
    "?Stop@cTSAudioSoundStitcher@@QAE_NXZ": "a024321f",
+   "?StopAllStitchers@cTSAudioSoundStitcherManager@@QAEXXZ": "a02338ca",
    "?Update@cTSAudioSoundStitcherManager@@UAEXJ@Z": "a0233820"
   },
   "locals": {
    "__ehhandler$?DestroyAllStitchers@cTSAudioSoundStitcherManager@@QAEXXZ": "a0d2028d",
    "__ehhandler$?DoEvent@cTSAudioSoundStitcherManager@@UAE_NPAVcIGZSndEventStd@@@Z": "a0d2101d",
-   "__ehhandler$?DoMessage@cTSAudioSoundStitcherManager@@UAE_NPAVcIGZMessage2@@@Z": "a0d22028"
+   "__ehhandler$?DoMessage@cTSAudioSoundStitcherManager@@UAE_NPAVcIGZMessage2@@@Z": "a0d22028",
+   "__ehhandler$?StopAllStitchers@cTSAudioSoundStitcherManager@@QAEXXZ": "a0d2028d"
   },
   "profile": "cpp_size"
  },
@@ -26054,10 +26056,12 @@
    "??_GcTSWinProcMakePetDialog@@UAEPAXI@Z": "a06fbbcf",
    "?Close@cTSWinProcMakePetDialog@@UAE_NXZ": "a06fbc7a",
    "?GetExitMessageID@cTSWinProcMakePetDialog@@UAEIXZ": "a06fbc6e",
+   "?GetFirstPanelId@cTSWinProcMakePetDialog@@QAEIXZ": "a06fbc68",
    "?GetUIScriptID@cTSWinProcMakePetDialog@@UAEIXZ": "a06fbc74",
    "?OnActivateComp@cTSWinProcMakePetDialog@@QAEXI@Z": "a06fbcad",
    "?OnButtonPressed@cTSWinProcMakePetDialog@@UAE_NI@Z": "a06fbcda",
    "?OnCancel@cTSWinProcMakePetDialog@@UAE_NXZ": "a06fbd70",
+   "?OnChangeGender@cTSWinProcMakePetDialog@@QAEXH@Z": "a06fbdba",
    "?QueryInterface@cTSWinProcMakePetDialog@@UAE_NIPAPAX@Z": "a06fc021",
    "?onAttach@cTSWinProcMakePetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fc308",
    "?onDetach@cTSWinProcMakePetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fc3e2"
@@ -26065,6 +26069,7 @@
   "locals": {
    "__ehhandler$??1cTSWinProcMakePetDialog@@UAE@XZ": "a0d18e90",
    "__ehhandler$?OnCancel@cTSWinProcMakePetDialog@@UAE_NXZ": "a0d4cf9f",
+   "__ehhandler$?OnChangeGender@cTSWinProcMakePetDialog@@QAEXH@Z": "a0d4cf9f",
    "__ehhandler$?onAttach@cTSWinProcMakePetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4bd6d"
   },
   "profile": "cpp_size"
@@ -28931,6 +28936,7 @@
    "?OnListBoxSelChanged@cTSWinProcTwoListsBaseDialog@@QAEXI_N@Z": "a07c6552",
    "?OnOk@cTSWinProcTwoListsBaseDialog@@UAE_NXZ": "a07c65b0",
    "?OnShow@cTSWinProcTwoListsBaseDialog@@UAEXXZ": "a07c662b",
+   "?UpdateButtons@cTSWinProcTwoListsBaseDialog@@QAEXXZ": "a07c66e1",
    "?_Throw_tree_length_error@std@@YAXXZ": "a0144162",
    "?_Xlength@?$vector@FV?$allocator@F@std@@@std@@CAXXZ": "a01443b0",
    "?onCommand@cTSWinProcTwoListsBaseDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c69b7",
