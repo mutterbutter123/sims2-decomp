@@ -106,7 +106,9 @@ public:
 template <class T>
 class cWinPtr {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
+    cWinPtr(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -164,18 +166,26 @@ public:
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
 
     void OnPersonalStringButtonPressed();
+    void SetReward(long reward, cIGZWin* win);  // guess
+    void Refresh();                             // guess
 
-    uint32 mUnknown14[2];              // guess
+    long mUnknown14;                   // guess
+    cRZAutoRefCount<cIGZWin> mReward;  // guess
     cRZAutoRefCount<cIGZWin> mButton;  // guess
     cRZAutoRefCount<cIGZWin> mCode;    // guess
     cRZString mString;                 // guess
     cWinPtr<cIGZUnknown> mImage;       // guess
 };
 
-// guess: stands in for the constructor, so the vtable is emitted here
-cTSKissingPointsCodeThumbnail::cTSKissingPointsCodeThumbnail() {}
+cTSKissingPointsCodeThumbnail::cTSKissingPointsCodeThumbnail() : mUnknown14(-1) {}
 
 cTSKissingPointsCodeThumbnail::~cTSKissingPointsCodeThumbnail() {}
+
+void cTSKissingPointsCodeThumbnail::SetReward(long reward, cIGZWin* win) {
+    mUnknown14 = reward;
+    mReward = win;
+    Refresh();
+}
 
 bool cTSKissingPointsCodeThumbnail::QueryInterface(uint32 id, void** out) {
     if (out && id == 0xd19bb1a7) {
