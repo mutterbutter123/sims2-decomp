@@ -27886,16 +27886,21 @@
  "src/TSUI/cTSWinProcRadioGroup.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Destroy_range@V?$allocator@V?$cRefHolder@VcIGZWinButton@@@@@std@@@std@@YAXPAV?$cRefHolder@VcIGZWinButton@@@@QAV1@AAV?$allocator@V?$cRefHolder@VcIGZWinButton@@@@@0@@Z": "a02226cc",
+   "??1cTSWinProcRadioGroup@@UAE@XZ": "a075e18a",
    "??_G?$cRefHolder@VcIGZWinButton@@@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcRadioGroup@@UAEPAXI@Z": "a075e236",
    "?OnButtonClicked@cTSWinProcRadioGroup@@UAEXI@Z": "a07cee30",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@V?$cRefHolder@VcIGZWinButton@@@@V?$allocator@V?$cRefHolder@VcIGZWinButton@@@@@std@@@std@@AAEXXZ": "a022586c",
    "?clear@?$vector@V?$cRefHolder@VcIGZWinButton@@@@V?$allocator@V?$cRefHolder@VcIGZWinButton@@@@@std@@@std@@QAEXXZ": "a0225aac",
    "?onAttach@cTSWinProcRadioGroup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07cef19",
    "?onCommand@cTSWinProcRadioGroup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07cef35",
    "?onDetach@cTSWinProcRadioGroup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07cef5e"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcRadioGroup@@UAE@XZ": "a0d18e90",
    "__ehhandler$??_G?$cRefHolder@VcIGZWinButton@@@@QAEPAXI@Z": "a0d18e90"
   },
   "profile": "cpp_size"
