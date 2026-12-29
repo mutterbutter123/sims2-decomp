@@ -315,7 +315,8 @@ public:
     int mUnknownC0;                                // guess
 };
 
-cTSUserToolRoofAngle::cTSUserToolRoofAngle() {  // guess
+// Not matching yet
+cTSUserToolRoofAngle::cTSUserToolRoofAngle() {
     mAngle = 0;
     mRoofID = -1;
     mRenderer = 0;
