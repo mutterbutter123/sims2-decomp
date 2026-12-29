@@ -12,7 +12,7 @@ public:
     virtual void D03();
     virtual void D04();
     virtual short GetSimID();  // guess
-    virtual void D06();        // guess
+    virtual uint16 D06();      // guess
     virtual void D07();        // guess
     virtual void D08();        // guess
     virtual void D09();        // guess
@@ -53,7 +53,47 @@ struct cGZMessage {  // guess
     uint32 mData3;  // guess
 };
 
-class cIGZWin : public cIGZUnknown {};  // guess
+#define WIN_V(n) virtual void Win##n();
+class cIGZWin : public cIGZUnknown {  // guess
+public:
+    WIN_V(3) WIN_V(4) WIN_V(5) WIN_V(6) WIN_V(7) WIN_V(8) WIN_V(9) WIN_V(10)
+    WIN_V(11) WIN_V(12) WIN_V(13) WIN_V(14) WIN_V(15) WIN_V(16) WIN_V(17) WIN_V(18)
+    virtual short Call4c(uint32 value);
+    virtual void Call50(uint32 value, uint16 id);
+    WIN_V(21) WIN_V(22) WIN_V(23) WIN_V(24) WIN_V(25) WIN_V(26) WIN_V(27) WIN_V(28)
+    WIN_V(29) WIN_V(30) WIN_V(31) WIN_V(32) WIN_V(33) WIN_V(34) WIN_V(35) WIN_V(36)
+    WIN_V(37) WIN_V(38) WIN_V(39) WIN_V(40) WIN_V(41) WIN_V(42) WIN_V(43) WIN_V(44)
+    WIN_V(45) WIN_V(46) WIN_V(47) WIN_V(48) WIN_V(49) WIN_V(50) WIN_V(51) WIN_V(52)
+    WIN_V(53) WIN_V(54) WIN_V(55) WIN_V(56) WIN_V(57) WIN_V(58) WIN_V(59) WIN_V(60)
+    WIN_V(61) WIN_V(62) WIN_V(63) WIN_V(64) WIN_V(65) WIN_V(66) WIN_V(67) WIN_V(68)
+    WIN_V(69) WIN_V(70) WIN_V(71) WIN_V(72) WIN_V(73) WIN_V(74) WIN_V(75) WIN_V(76)
+    WIN_V(77) WIN_V(78) WIN_V(79) WIN_V(80) WIN_V(81) WIN_V(82) WIN_V(83) WIN_V(84)
+    WIN_V(85) WIN_V(86) WIN_V(87) WIN_V(88) WIN_V(89) WIN_V(90) WIN_V(91) WIN_V(92)
+    WIN_V(93) WIN_V(94) WIN_V(95) WIN_V(96) WIN_V(97) WIN_V(98) WIN_V(99) WIN_V(100)
+    WIN_V(101) WIN_V(102) WIN_V(103) WIN_V(104) WIN_V(105) WIN_V(106) WIN_V(107) WIN_V(108)
+    WIN_V(109) WIN_V(110) WIN_V(111) WIN_V(112) WIN_V(113) WIN_V(114) WIN_V(115) WIN_V(116)
+    WIN_V(117) WIN_V(118) WIN_V(119) WIN_V(120) WIN_V(121) WIN_V(122) WIN_V(123) WIN_V(124)
+    WIN_V(125) WIN_V(126) WIN_V(127) WIN_V(128) WIN_V(129) WIN_V(130) WIN_V(131) WIN_V(132)
+    WIN_V(133) WIN_V(134) WIN_V(135) WIN_V(136) WIN_V(137) WIN_V(138) WIN_V(139) WIN_V(140)
+    WIN_V(141) WIN_V(142) WIN_V(143) WIN_V(144) WIN_V(145) WIN_V(146) WIN_V(147) WIN_V(148)
+    WIN_V(149) WIN_V(150) WIN_V(151) WIN_V(152) WIN_V(153) WIN_V(154) WIN_V(155) WIN_V(156)
+    WIN_V(157) WIN_V(158) WIN_V(159) WIN_V(160) WIN_V(161) WIN_V(162) WIN_V(163) WIN_V(164)
+    WIN_V(165) WIN_V(166) WIN_V(167) WIN_V(168) WIN_V(169) WIN_V(170) WIN_V(171) WIN_V(172)
+    WIN_V(173) WIN_V(174) WIN_V(175) WIN_V(176) WIN_V(177) WIN_V(178) WIN_V(179) WIN_V(180)
+    WIN_V(181) WIN_V(182) WIN_V(183) WIN_V(184) WIN_V(185) WIN_V(186) WIN_V(187) WIN_V(188)
+    WIN_V(189) WIN_V(190) WIN_V(191) WIN_V(192) WIN_V(193) WIN_V(194) WIN_V(195) WIN_V(196)
+    WIN_V(197) WIN_V(198) WIN_V(199) WIN_V(200) WIN_V(201) WIN_V(202) WIN_V(203) WIN_V(204)
+    WIN_V(205) WIN_V(206) WIN_V(207) WIN_V(208) WIN_V(209) WIN_V(210) WIN_V(211) WIN_V(212)
+    WIN_V(213) WIN_V(214) WIN_V(215) WIN_V(216) WIN_V(217) WIN_V(218) WIN_V(219) WIN_V(220)
+    WIN_V(221) WIN_V(222) WIN_V(223) WIN_V(224) WIN_V(225) WIN_V(226) WIN_V(227) WIN_V(228)
+    WIN_V(229) WIN_V(230) WIN_V(231) WIN_V(232) WIN_V(233) WIN_V(234) WIN_V(235) WIN_V(236)
+    WIN_V(237) WIN_V(238) WIN_V(239) WIN_V(240) WIN_V(241) WIN_V(242) WIN_V(243) WIN_V(244)
+    WIN_V(245) WIN_V(246) WIN_V(247) WIN_V(248) WIN_V(249) WIN_V(250) WIN_V(251) WIN_V(252)
+    WIN_V(253) WIN_V(254) WIN_V(255) WIN_V(256) WIN_V(257) WIN_V(258) WIN_V(259) WIN_V(260)
+    WIN_V(261) WIN_V(262) WIN_V(263) WIN_V(264)
+    virtual void Call424(uint32 value);
+};
+#undef WIN_V
 
 class cIGZWinListBox : public cIGZUnknown {  // guess
 public:
@@ -154,7 +194,18 @@ bool SetWindowVisible(cIGZWin* window, uint32 id, bool visible);  // guess
 
 void SetWindowCaption(cIGZWin* window, uint32 id, const cIGZString& caption);
 
-class cITSObjectDialog : public cIGZUnknown {};  // guess
+class cITSObjectDialog : public cIGZUnknown {  // guess
+public:
+    virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void SetTarget(cIGZWin* target);
+    virtual void Bind(void* a, void* b);
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Accept();
+    virtual void Dialog10();
+    virtual cRZString* GetName();
+};
 
 class cITSWinProcFindRoommateDialog : public cIGZUnknown {  // guess
 public:
@@ -175,6 +226,10 @@ public:
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool OnButton(cIGZWin* window, const cGZMessage& message);   // guess
     virtual cITSObjectDialog* AsITSObjectDialog();                       // guess
+    virtual void SetTarget(cIGZWin* target);                             // guess
+    virtual void Bind(void* a, void* b);                                 // guess
+    virtual void Accept();                                               // guess
+    virtual cRZString* GetName();                                        // guess
 
     void SetupColumn(cIGZWin* window, uint32 id, int column);  // guess
     bool CreateControls();                                     // guess
@@ -201,8 +256,9 @@ public:
     cWinRef<cIGZWin> mMeters[5];                        // guess
     cRZAutoRefCount<cIGZUnknown> mSimView;               // guess
     cRZString mNotification;                             // guess
-    uint32 mUnknown94[2];                                // guess
-    int mSelected;                                       // guess
+    uint32 mUnknown94;                                   // guess
+    cIGZWin* mTarget;                                    // guess
+    cIGZWin* mSelected;                                  // guess
     std::vector<uint32> mCandidates;                     // guess
     cRZAutoRefCount<cITSSimDescription> mDescription;    // guess
     uint32 mUnknownb0;                                   // guess
@@ -293,7 +349,7 @@ cITSObjectDialog* cTSWinProcFindRoommateDialog::AsITSObjectDialog() {
 bool cTSWinProcFindRoommateDialog::OnCancel() {
     if (!mWindow) return false;
     ReleaseManageExtra(mWindow, 0);
-    mUnknown94[0] = 4;
+    mUnknown94 = 4;
     return true;
 }
 
@@ -326,6 +382,31 @@ public:
     virtual cITSSimDescription* GetSimDescription(uint32 id, int flag);  // guess
 };
 
+class cIGZObjectArg : public cIGZUnknown {  // guess
+public:
+    virtual void A03();
+    virtual void A04();
+    virtual void A05();
+    virtual void A06();
+    virtual void A07();
+    virtual void A08();
+    virtual void A09();
+    virtual void A10();
+    virtual void A11();
+    virtual short A12();
+};
+
+#define OBJ_V(n) virtual void Obj##n();
+class cIGZSimObject : public cIGZUnknown {  // guess
+public:
+    OBJ_V(3) OBJ_V(4) OBJ_V(5) OBJ_V(6) OBJ_V(7) OBJ_V(8) OBJ_V(9) OBJ_V(10)
+    OBJ_V(11) OBJ_V(12) OBJ_V(13) OBJ_V(14) OBJ_V(15) OBJ_V(16) OBJ_V(17) OBJ_V(18)
+    OBJ_V(19) OBJ_V(20) OBJ_V(21) OBJ_V(22) OBJ_V(23) OBJ_V(24) OBJ_V(25) OBJ_V(26)
+    OBJ_V(27) OBJ_V(28)
+    virtual cIGZWin* S29(uint32 value);
+};
+#undef OBJ_V
+
 class cIGZSimManager : public cIGZUnknown {  // guess
 public:
     virtual void M00();
@@ -336,6 +417,22 @@ public:
     virtual void M05();
     virtual void M06();
     virtual cIGZSimManager2* GetSimManager2();  // guess
+    virtual void M07();
+    virtual void M08();
+    virtual void M09();
+    virtual void M10();
+    virtual void M11();
+    virtual void M12();
+    virtual void M13();
+    virtual void M14();
+    virtual void M15();
+    virtual void M16();
+    virtual void M17();
+    virtual void M18();
+    virtual void M19();
+    virtual void M20();
+    virtual void M21();
+    virtual cIGZSimObject* M26();  // guess
 };
 
 cIGZSimManager* GetSimManager();  // guess
@@ -369,4 +466,46 @@ void cTSWinProcFindRoommateDialog::UpdateName() {
     cRZString name;
     GetSelectedName(&name);
     SetWindowCaption(mWindow, 0x1000, name);
+}
+
+void cTSWinProcFindRoommateDialog::SetTarget(cIGZWin* target) {
+    mUnknown94 = 0;
+    mTarget = target;
+}
+
+void cTSWinProcFindRoommateDialog::Bind(void* a, void* b) {
+    if (!mTarget)
+        return;
+    mUnknown94 = 0;
+    cIGZSimManager* sim = GetSimManager();
+    cIGZSimObject* object = sim ? sim->M26() : 0;
+    if (!mTarget)
+        return;
+    if (!a)
+        return;
+    if (!object)
+        return;
+    cIGZObjectArg* arg = static_cast<cIGZObjectArg*>(a);
+    mSelected = object->S29(arg->A12());
+    mUnknownb0 = mTarget->Call4c(0);
+}
+
+void cTSWinProcFindRoommateDialog::Accept() {
+    OnCancel();
+    mUnknown94 = 5;
+}
+
+cRZString* cTSWinProcFindRoommateDialog::GetName() {
+    static cRZString name;
+    return &name;
+}
+
+bool cTSWinProcFindRoommateDialog::OnOk() {
+    if (mSelected)
+        mSelected->Call424(0);
+    if (mDescription)
+        mTarget->Call50(0, mDescription->D06());
+    ReleaseManageExtra(mWindow, 1);
+    mUnknown94 = 2;
+    return true;
 }

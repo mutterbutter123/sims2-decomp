@@ -568,9 +568,91 @@ public:
     uint32 mRefCount;
 };
 
+class cIGZSimObject : public cIGZUnknown {
+public:
+    virtual void S03();
+    virtual void S04();
+    virtual void S05();
+    virtual void S06();
+    virtual void S07();
+    virtual void S08();
+    virtual void S09();
+    virtual void S10();
+    virtual void S11();
+    virtual void S12();
+    virtual void S13();
+    virtual void S14();
+    virtual void S15();
+    virtual void S16();
+    virtual void S17();
+    virtual void S18();
+    virtual void S19();
+    virtual void S20();
+    virtual void S21();
+    virtual void S22();
+    virtual void S23();
+    virtual void S24();
+    virtual void S25();
+    virtual void S26();
+    virtual void S27();
+    virtual void S28();
+    virtual uint32 S29(uint32 value);  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {
+public:
+    virtual void M03();
+    virtual void M04();
+    virtual void M05();
+    virtual void M06();
+    virtual void M07();
+    virtual void M08();
+    virtual void M09();
+    virtual void M10();
+    virtual void M11();
+    virtual void M12();
+    virtual void M13();
+    virtual void M14();
+    virtual void M15();
+    virtual void M16();
+    virtual void M17();
+    virtual void M18();
+    virtual void M19();
+    virtual void M20();
+    virtual void M21();
+    virtual void M22();
+    virtual void M23();
+    virtual void M24();
+    virtual void M25();
+    virtual cIGZSimObject* M26();  // guess
+};
+cIGZSimManager* GetSimManager();
+
+class cIGZObjectArg : public cIGZUnknown {
+public:
+    virtual void A03();
+    virtual void A04();
+    virtual void A05();
+    virtual void A06();
+    virtual void A07();
+    virtual void A08();
+    virtual void A09();
+    virtual void A10();
+    virtual void A11();
+    virtual short A12();  // guess
+};
+
 class cITSObjectDialog : public cIGZUnknown {
 public:
-    virtual void Dialog03_() = 0;
+    virtual void Dialog03();  // guess
+    virtual void Dialog04();  // guess
+    virtual void Dialog05();  // guess
+    virtual void Bind(void* a, void* b);  // guess
+    virtual void Dialog07();  // guess
+    virtual void Dialog08();  // guess
+    virtual void Accept();  // guess
+    virtual void Dialog10();  // guess
+    virtual const cRZString& GetName();  // guess
 };
 
 class cIGZWinMessageFilter : public cIGZUnknown {
@@ -597,12 +679,15 @@ class cTSWinProcVacationBenefitsDialog : public cRZWinProc4,
                                          public cIGZWinMessageFilter,
                                          public cITSWinProcVacationBenefitsDialog {
 public:
+    virtual ~cTSWinProcVacationBenefitsDialog();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool Shutdown(void* a, void* b);
     virtual bool onCommand(cIGZWin* window, cGZMessage& message);
     virtual bool DoMessage(cIGZWin* window, cGZMessage& message);
+    virtual void Bind(void* a, void* b);
+    virtual const cRZString& GetName();
 
     virtual bool DoWinProcMessage(cIGZWin* window, cGZMessage& message);
     virtual bool Proc26();  // guess
@@ -650,6 +735,7 @@ public:
     cDialogPtr<cIListBox> mListBox;     // guess
     uint32 mUnknown8C[2];               // guess
     unsigned short* mpPoints;           // guess
+    uint32 mUnknown98[3];               // guess
 };
 
 bool cTSWinProcVacationBenefitsDialog::QueryInterface(uint32 id, void** out) {
@@ -946,4 +1032,25 @@ bool cTSWinProcVacationBenefitsDialog::DoMessage(cIGZWin* window, cGZMessage& me
 
 cITSObjectDialog* cTSWinProcVacationBenefitsDialog::AsITSObjectDialog() {
     return this;
+}
+
+// Not matching yet
+cTSWinProcVacationBenefitsDialog::~cTSWinProcVacationBenefitsDialog() {}
+
+void cTSWinProcVacationBenefitsDialog::Bind(void* a, void* b) {
+    mUnknown74[0] = 0;
+    if (!mUnknown74[1]) return;
+    if (!a) return;
+    cIGZSimManager* sim = GetSimManager();
+    if (!sim) return;
+    cIGZSimObject* obj = sim->M26();
+    if (!obj) return;
+    cIGZObjectArg* arg = static_cast<cIGZObjectArg*>(a);
+    mUnknown74[2] = obj->S29(arg->A12());
+    mUnknown14 = arg->A12();
+}
+
+const cRZString& cTSWinProcVacationBenefitsDialog::GetName() {
+    static cRZString name;
+    return name;
 }

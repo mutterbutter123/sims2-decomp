@@ -39,11 +39,29 @@ class cIGZBuffer : public cIGZUnknown {  // guess
 public:
     virtual bool Init(long width, long height, cGZGimexPixelType type);  // guess
     virtual bool Shutdown();                                             // guess
+    virtual void Buf05(); virtual void Buf06(); virtual void Buf07(); virtual void Buf08();
+    virtual void Buf09(); virtual void Buf10(); virtual void Buf11(); virtual void Buf12();
+    virtual void Buf13(); virtual void Buf14(); virtual void Buf15(); virtual void Buf16();
+    virtual void Buf17(); virtual void Buf18(); virtual void Buf19(); virtual void Buf20();
+    virtual void Buf21(); virtual void Buf22(); virtual void Buf23(); virtual void Buf24();
+    virtual void Buf25(); virtual void Buf26(); virtual void Buf27(); virtual void Buf28();
+    virtual void Buf29();
+    virtual uint32 ConvertColor(uint32 a, uint32 b, uint32 c);  // guess
 };
 
 class cIGZGraphicSystem : public cIGZUnknown {  // guess
 public:
     virtual bool CreateBuffer(cIGZBuffer** buffer);  // guess
+    virtual void Gfx04(); virtual void Gfx05(); virtual void Gfx06(); virtual void Gfx07();
+    virtual void Gfx08(); virtual void Gfx09(); virtual void Gfx10(); virtual void Gfx11();
+    virtual void Gfx12(); virtual void Gfx13(); virtual void Gfx14(); virtual void Gfx15();
+    virtual void Gfx16(); virtual void Gfx17(); virtual void Gfx18(); virtual void Gfx19();
+    virtual void Gfx20(); virtual void Gfx21(); virtual void Gfx22(); virtual void Gfx23();
+    virtual void Gfx24(); virtual void Gfx25(); virtual void Gfx26(); virtual void Gfx27();
+    virtual void Gfx28(); virtual void Gfx29(); virtual void Gfx30(); virtual void Gfx31();
+    virtual void Gfx32(); virtual void Gfx33(); virtual void Gfx34(); virtual void Gfx35();
+    virtual void Gfx36(); virtual void Gfx37(); virtual void Gfx38();
+    virtual void DrawTips(cIGZBuffer* buffer, void* a, void* b);  // guess
 };
 
 class cIGZFont : public cIGZUnknown {};
@@ -106,6 +124,7 @@ public:
 
 class cGZWin : public cIGZWin {
 public:
+    cGZWin();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -114,9 +133,12 @@ public:
 
     bool IsVisible();
 
-    char mUnknown04[0x5c];  // guess
+    char mUnknown04[0x30];  // guess
+    char mUnknown34[0x2c];  // guess
     cRZString mCaption;     // guess
-    char mUnknown80[0x78];  // guess
+    char mUnknown80[8];     // guess
+    cIGZGraphicSystem* mpGraphic;  // guess
+    char mUnknown8C[0x6c];  // guess
 };
 
 class cIGZWinToolTip : public cIGZUnknown {  // guess
@@ -141,6 +163,9 @@ public:
 
     virtual bool UpdateOffscreenBuffer();                       // guess
     virtual void TranslateColor(uint32& color, uint32 value);   // guess
+    virtual bool Draw();                                        // guess
+    virtual void ConvertColor(uint32* outColor, uint32 rgb);    // guess
+    virtual ~cGZWinToolTip();
 
     cIGZFont* mpFont;       // guess
     char mGutterX;          // guess
@@ -154,8 +179,41 @@ public:
     uint32 mTipFlags;       // guess
 };
 
-// guess: stands in for the constructor, so the vtables are emitted here
-cGZWinToolTip::cGZWinToolTip() {}
+cGZWinToolTip::cGZWinToolTip() {
+    mpFont = 0;
+    mGutterX = 0;
+    mGutterY = 0;
+    mpBuffer = 0;
+    mTipArea.mLeft = 0;
+    mTipArea.mTop = 0;
+    mTipArea.mRight = 0;
+    mTipArea.mBottom = 0;
+    mTextColor = 0;
+    mBackColor = 0;
+    mFrameColor = 0;
+    mTipFlags = 0;
+}
+
+// Not matching yet
+cGZWinToolTip::~cGZWinToolTip() {
+    if (mpBuffer) {
+        mpBuffer->Release();
+        mpBuffer = 0;
+    }
+    if (mpFont) {
+        mpFont->Release();
+        mpFont = 0;
+    }
+}
+
+bool cGZWinToolTip::Draw() {
+    mpGraphic->DrawTips(mpBuffer, &mUnknown108, &mUnknown34);
+    return true;
+}
+
+void cGZWinToolTip::ConvertColor(uint32* outColor, uint32 rgb) {
+    *outColor = mpBuffer->ConvertColor(rgb >> 16, rgb >> 8, rgb);
+}
 
 bool cGZWinToolTip::QueryInterface(uint32 id, void** out) {
     if (id == 0x22c010cf) {

@@ -56,16 +56,71 @@ def settings(old, new):
             for field in sorted((unit.keys() | new[path].keys()) - data) if unit.get(field) != new[path].get(field)]
 
 
-def check(base):
-    old, new = units_at(base), units_at("HEAD")
-    paths = git("diff", "--no-renames", "--diff-filter=AM", "--name-only", base, "HEAD", "--", "src")
+# Only unambiguous, zero-argument out-of-class definitions. Overloads,
+# templates, inline headers and conditional definitions stay with review.
+SPECIAL = re.compile(
+    r"(?m)^[ \t]*(?P<cls>[A-Za-z_]\w*)::(?P<name>~?(?P=cls))"
+    r"\s*\(\s*(?:void\s*)?\)\s*(?:throw\s*\(\s*\)\s*)?"
+    r"(?:=\s*default\s*;|(?::[^;{}]*)?\{)")
+
+
+def special_members(text):
+    code = TOKEN.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), text)
+    if re.search(r"\bnamespace\b|(?m:^[ \t]*#\s*if)", code):
+        return
+    for m in SPECIAL.finditer(code):
+        yield m["cls"] + "::" + m["name"], code.count("\n", 0, m.start()) + 1
+
+
+def duplicates(before, after):
+    """Report only newly introduced duplicates, including one unchanged sibling."""
+    prior = Counter(name for text in before.values() for name, _ in special_members(text))
+    locations = {}
+    for path, text in after.items():
+        for name, line in special_members(text):
+            locations.setdefault(name, []).append(f"{path}:{line}")
+    for name, sites in locations.items():
+        if len(sites) > max(1, prior[name]):
+            yield (f"{name}() defined more than once at {', '.join(sites)}. "
+                   "Keep one definition. A table-emission stub or '= default' also counts.")
+
+
+def split_warnings(path, text, old, new):
+    if path in old or not path.endswith(".cpp"):
+        return
+    if path not in new:
+        yield f"{path} has no registered unit. Remove unused placeholder files or explain the required code."
+        return
+    for (scope, name), line, *_ in definitions(text):
+        if not re.fullmatch(r"\w+::", scope):
+            continue
+        cls = scope[:-2]
+        for sibling, unit in old.items():
+            if sibling not in new or unit.get("profile") != new[path].get("profile"):
+                continue
+            if sibling.rsplit("/", 1)[-1] != cls + ".cpp":
+                continue
+            yield (f"{path}:{line} {scope}{name} shares the {unit['profile']} profile with {sibling}. "
+                   "Check the source boundary. Do not split a file just to prevent inlining. "
+                   "Use a shared declaration if separate files are justified.")
+            return
+
+
+def check(base, head="HEAD"):
+    old, new = units_at(base), units_at(head)
+    paths = git("diff", "--no-renames", "--diff-filter=AM", "--name-only", base, head, "--", "src")
     errors = settings(old, new) if addresses(new) - addresses(old) else []
+    previous_files, current_files = {}, {}
     for path in paths.decode().splitlines():
         if not path.endswith((".cpp", ".c")):
             continue
-        after = git("show", "HEAD:"+path).decode("utf8", "replace")
+        after = git("show", head+":"+path).decode("utf8", "replace")
         before = (git("show", base+":"+path).decode("utf8", "replace")
                   if git("ls-tree", base, "--", path) else "")
+        if path.endswith(".cpp"):
+            previous_files[path], current_files[path] = before, after
+            for warning in split_warnings(path, after, old, new):
+                print("Review:", warning)
         if after.count("__forceinline") > before.count("__forceinline"):
             print(f"Review: {path} adds __forceinline. The reviewer often holds this: remove it if the match survives.")
         previous = old.get(path, {}).get("functions", {})
@@ -76,5 +131,21 @@ def check(base):
                 print("Review:", msg)
             else:
                 errors.append(msg)
+    added = set()
+    for path, text in current_files.items():
+        prior = dict(special_members(previous_files[path]))
+        added.update(name for name, _ in special_members(text) if name not in prior)
+    if added:
+        # Each pattern is already present in an edited file. Read only candidate siblings.
+        patterns = [arg for name in sorted(added) for arg in ("-e", name)]
+        hits = git("grep", "-l", "-F", *patterns, head, "--", "src/*.cpp")
+        for hit in hits.decode().splitlines():
+            path = hit.split(":", 1)[1]
+            if path not in current_files:
+                previous_files[path] = current_files[path] = git("show", hit).decode("utf8", "replace")
+        deleted = git("diff", "--no-renames", "--diff-filter=D", "--name-only", base, head, "--", "src/*.cpp")
+        for path in deleted.decode().splitlines():
+            previous_files[path] = git("show", base+":"+path).decode("utf8", "replace")
+    errors.extend(duplicates(previous_files, current_files))
     if errors:
         raise SystemExit("\n".join(errors))
