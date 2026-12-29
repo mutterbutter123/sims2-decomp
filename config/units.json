@@ -8781,6 +8781,7 @@
    "??8cRZRect@@QBE_NABU0@@Z": "a02144da",
    "?Contains@cRZRect@@QBE_NABUcRZPoint@@@Z": "a085c340",
    "?Contains@cRZRect@@QBE_NJJ@Z": "a05bbc56",
+   "?Merge@cRZRect@@QAEXABU1@@Z": "a0930140",
    "?PtInRect@cRZRect@@QBE_NJJ@Z": "a05c8b6d"
   },
   "locals": {},
@@ -10831,6 +10832,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cPackageInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsInstalled@cPackageInfo@@QBE_NXZ": "a0ccb2b0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cParseError.cpp": {
   "category": "game",
   "functions": {
@@ -11212,6 +11221,7 @@
   "category": "game",
   "functions": {
    "??_GcTSAlbumEntryLoader@@UAEPAXI@Z": "a07601ef",
+   "?AllocateElementBuffer@cTSAlbumEntryLoader@@QAE_NK@Z": "a076022d",
    "?HandleCharData@cTSAlbumEntryLoader@@UAE_NPBDI@Z": "a0760274",
    "?HandleStartElement@cTSAlbumEntryLoader@@UAE_NPBDPAPBDII@Z": "a07609ee"
   },
@@ -22950,8 +22960,13 @@
  "src/TSUI/cTSWinAnimationRecorder.cpp": {
   "category": "game",
   "functions": {
+   "??_GcTSWinAnimationRecorder@@UAEPAXI@Z": "a07759bc",
    "?GetFilename@cTSWinAnimationRecorder@@UAEPBXXZ": "a0776028",
+   "?OnMouseDown@cTSWinAnimationRecorder@@UAE_NJJJ@Z": "a0775f38",
+   "?OnMouseUp@cTSWinAnimationRecorder@@UAE_NJJJ@Z": "a0775fa7",
+   "?OnTick@cTSWinAnimationRecorder@@UAE_NJ@Z": "a0775fc0",
    "?QueryInterface@cTSWinAnimationRecorder@@UAE_NIPAPAX@Z": "a07762b5",
+   "?Show@cTSWinAnimationRecorder@@UAE_NXZ": "a0776378",
    "?Shutdown@cTSWinAnimationRecorder@@UAE_NXZ": "a07763a2"
   },
   "locals": {},
@@ -28690,6 +28705,7 @@
  "src/TSUI/cTSWinProcSimlessLotValueUI.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcSimlessLotValueUI@@UAE@XZ": "a062d26b",
    "??_GcTSWinProcSimlessLotValueUI@@UAEPAXI@Z": "a062d2de",
    "?HideWindow@cTSWinProcSimlessLotValueUI@@UAEXXZ": "a062d365",
    "?Init@cTSWinProcSimlessLotValueUI@@UAE_NPAX0@Z": "a062de12",
@@ -28703,7 +28719,9 @@
    "?Shutdown@cTSWinProcSimlessLotValueUI@@UAE_NPAX0@Z": "a062df03",
    "?onBtnClicked@cTSWinProcSimlessLotValueUI@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a062de90"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinProcSimlessLotValueUI@@UAE@XZ": "a0d18b50"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcSims2IntroDialog.cpp": {
@@ -29232,6 +29250,7 @@
    "??_GcTSWinProcTwoGridsDialogBase@@UAEPAXI@Z": "a07c7e6b",
    "?DoWinProcMessage@cTSWinProcTwoGridsDialogBase@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07c7e8a",
    "?OnButtonPressed@cTSWinProcTwoGridsDialogBase@@UAE_NI@Z": "a07c7eaf",
+   "?OnGridSelChanged@cTSWinProcTwoGridsDialogBase@@QAEXI@Z": "a07c7edb",
    "?Refresh@cTSWinProcTwoGridsDialogBase@@QAEXXZ": "a07c7f99",
    "?SetGrids@cTSWinProcTwoGridsDialogBase@@QAEXPAVcTSWinProcGrid@@0@Z": "a07c7f31",
    "?UpdateButtons@cTSWinProcTwoGridsDialogBase@@UAEXXZ": "a07c7f50",
@@ -29582,13 +29601,17 @@
  "src/TSUI/cTSWinSceneGraph.cpp": {
   "category": "game",
   "functions": {
+   "??_GcTSWinSceneGraph@@UAEPAXI@Z": "a05b84c6",
    "?AddRef@cTSWinSceneGraph@@UAEIXZ": "a05b84e8",
+   "?FloatCostAtScreenPos@cTSWinSceneGraph@@UAEXJJJ@Z": "a05bce4c",
    "?GetCursorPosition@cTSWinSceneGraph@@UAEXAAJ0@Z": "a05ba251",
    "?OnKeyDown@cTSWinSceneGraph@@UAE_NII@Z": "a05b99bb",
+   "?PickFloorOrTerrain@cTSWinSceneGraph@@UAEJJJJJJ@Z": "a05ba590",
    "?ProjectPoint@cTSWinSceneGraph@@UAE?AUcScenePoint@@ABUcSceneVector@@@Z": "a05bd6b6",
    "?QueryInterface@cTSWinSceneGraph@@UAE_NIPAPAX@Z": "a05bbc7a",
    "?Release@cTSWinSceneGraph@@UAEIXZ": "a05bbe91",
-   "?RotateCamera@cTSWinSceneGraph@@UAEXJ@Z": "a05bce92"
+   "?RotateCamera@cTSWinSceneGraph@@UAEXJ@Z": "a05bce92",
+   "?Win120@cTSWinSceneGraph@@UAEXJJJ@Z": "a05bc888"
   },
   "locals": {},
   "profile": "cpp_size"
