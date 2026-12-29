@@ -20217,6 +20217,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolPlaceNewLot_b.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSUserToolPlaceNewLot@@UAE@XZ": "a06abf3f"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/TS/cTSUserToolPlopNHoodObject.cpp": {
   "category": "game",
   "functions": {
