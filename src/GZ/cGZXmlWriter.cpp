@@ -153,19 +153,17 @@ bool cGZXmlWriter::WriteIndent() {
         return true;
     uint32 spaces = mIndentSize * (uint32)mDepth;
     uint32 chunk = spaces < 0x41 ? spaces : 0x41;
-    bool ok = Write("\n                                                                ", chunk + 1);
-    while (true) {
-        if (!ok)
-            return false;
-        spaces -= chunk;
-        // The game doesn't guard against this either: when the indent is at least
-        // one full chunk, the first write asks for one byte more than the string
-        // holds and writes its NUL terminator.
-        if ((int)spaces <= 0)
-            return true;
+    // The game doesn't guard against this either: when the indent is at least one
+    // full chunk, the first write asks for one byte more than the string holds and
+    // writes its NUL terminator.
+    if (!Write("\n                                                                ", chunk + 1))
+        return false;
+    while ((int)(spaces -= chunk) > 0) {
         chunk = spaces < 0x41 ? spaces : 0x41;
-        ok = Write("                                                                ", chunk);
+        if (!Write("                                                                ", chunk))
+            return false;
     }
+    return true;
 }
 
 bool cGZXmlWriter::WriteComment(const char* text) {
