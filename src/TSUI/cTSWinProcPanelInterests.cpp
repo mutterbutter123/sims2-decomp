@@ -3,6 +3,8 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 
+class cIGZString;  // guess
+
 struct cGZMessage {  // guess
     uint32 mType;   // guess
     uint32 mData1;  // guess
@@ -78,7 +80,13 @@ public:
 
     void SetStyle(uint32 flag, bool value);  // guess
 
-    uint32 mUnknown10[9];  // guess
+    std::vector<cThumbnailItem> mItems;  // guess
+    uint32 mViewMode;       // guess
+    uint32 mPageNumber;     // guess
+    uint32 mItemsPerPage;   // guess
+    uint32 mPageStep;       // guess
+    uint32 mField2c;        // guess
+    uint32 mField30;        // guess
     uint32 mField34[3];    // guess
     uint32 mField40[5];    // guess
     char mUnknown54[0x10c];  // guess
@@ -101,10 +109,10 @@ public:
 
 class cITSWinProcInterestThumbnail : public cIGZUnknown {  // guess
 public:
-    virtual void SetInterestID(uint32 id);  // guess
-    virtual void Thumb04();
-    virtual void Thumb05();
-    virtual cIGZWin* GetWindow();  // guess
+    virtual void SetInterestID(uint32 id);                                // guess
+    virtual void SetText(const cIGZString& name, const cIGZString& tip);  // guess
+    virtual void Refresh();                                               // guess
+    virtual cIGZWin* GetWindow();                                         // guess
 };
 
 class cTSWinProcInterestThumbnail : public cRZWinProc4, public cITSWinProcInterestThumbnail {  // guess
@@ -196,6 +204,18 @@ bool cTSWinProcPanelInterests::Shutdown(cIGZWin* window, cGZMessage& message) {
     mInterests.clear();
     mSound = 0;
     return cTSWinProcGrid::Shutdown(window, message);
+}
+
+void cTSWinProcPanelInterests::UpdateLayout() {
+    // The game loops over mItemsPerPage entries rather than mItems.size().
+    for (uint32 i = 0; i < mItemsPerPage; i++) {
+        if (mItems[i].second) {
+            cRZAutoRefCount<cITSWinProcInterestThumbnail> thumbnail;
+            if (mItems[i].second->QueryInterface(0xcaa12a8, (void**)thumbnail.AsPPObj())) {
+                thumbnail->Refresh();
+            }
+        }
+    }
 }
 
 bool cTSWinProcPanelInterests::CreateThumbnail(cIGZWin* parent, cThumbnailItem& item) {
