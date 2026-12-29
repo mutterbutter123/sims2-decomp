@@ -539,17 +539,19 @@ cITSUICollectionsSupport* CreateTSUICollectionsSupport() {  // guess
     return static_cast<cITSUICollectionsSupport*>(new cTSUICollectionsSupport());
 }
 
-// Not matching yet
 int cTSUICollectionsSupport::FindObjectInCollection(cITSBinInfo* bin, const cGZPersistResourceKey& key) {
-    if (InitBinCache(bin, true)) {
-        std::map<cGZPersistResourceKey, tFragmentList>::iterator it = mFragments.find(bin->GetKey());
-        if (it != mFragments.end()) {
-            int n = (int)it->second.size();
-            for (int i = 0; i < n; i++) {
-                cITSSimFragment* fragment = it->second[i];
-                if (fragment && *reinterpret_cast<cGZPersistResourceKey*>(fragment->Fragment21()) == key) return i;
-            }
-        }
+    if (!InitBinCache(bin, true)) return -1;
+    std::map<cGZPersistResourceKey, tFragmentList>::iterator it;
+    it = mFragments.find(bin->GetKey());
+    if (it == mFragments.end()) return -1;
+    tFragmentList* fragments = &it->second;
+    int count = fragments->size();
+    int i = 0;
+    while (i < count) {
+        cITSSimFragment* fragment = (*fragments)[i];
+        // The game compares the fragment info block against the resource key.
+        if (fragment && *reinterpret_cast<const cGZPersistResourceKey*>(fragment->Fragment21()) == key) return i;
+        i++;
     }
     return -1;
 }

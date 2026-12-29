@@ -42,6 +42,7 @@ public:
 
 class cRZFile : public cIGZFile {
 public:
+    cRZFile();  // defined in cRZFile.cpp; declared here so members emit a call
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -157,6 +158,7 @@ class cGZPersistDBSerialRecord : public cIGZPersistDBSerialRecord,
                                  public cRZOStream,
                                  public cRZIStream {
 public:
+    cGZPersistDBSerialRecord(cIGZUnknown* unknown, bool noByteSwap);  // defined elsewhere
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -184,7 +186,7 @@ public:
 
 class cGZDBSDFRecord : public cIGZPersistDBSDFRecord, public cGZPersistDBSerialRecord {
 public:
-    cGZDBSDFRecord();
+    cGZDBSDFRecord(cIGZUnknown* unknown);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -222,8 +224,8 @@ cIGZPersistDBRecord* cGZDBSDFRecord::AsIGZPersistDBRecord() {
     return static_cast<cGZPersistDBRecord*>(this);
 }
 
-// guess: stands in for the constructor, so the vtables are emitted here
-cGZDBSDFRecord::cGZDBSDFRecord() {}
+cGZDBSDFRecord::cGZDBSDFRecord(cIGZUnknown* unknown)
+    : cGZPersistDBSerialRecord(unknown, true), mbOpen(false), mAccessFlags(0) {}
 
 cGZDBSDFRecord::~cGZDBSDFRecord() {
     if (mFile.IsOpen() || mBackupFile.IsOpen()) AbortInternal();

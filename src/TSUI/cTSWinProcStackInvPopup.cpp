@@ -1,4 +1,5 @@
 // cTSWinProcStackableInventoryPopup: the popup listing the items of an inventory stack.
+#include <vector>
 #include "cRZAutoRefCount.h"
 
 struct cGZMessage {  // guess
@@ -243,7 +244,9 @@ public:
 class cTSTokenGroup {  // guess
 public:
     cTSTokenGroup& operator=(const cTSTokenGroup& other);
-    uint32 mData[4];  // guess
+    std::vector<int>& GetTokens();  // guess: public accessor; non-member code (FillGrid/SelectItem) must go through it
+    uint32 mUnknown;  // 0x00  guess
+    std::vector<int> mTokens;  // 0x04  guess: the stack's item tokens
 };
 
 class cTSInventoryEntry : public cTSTokenGroup {  // guess
@@ -320,16 +323,52 @@ public:
     cITSObject* GetObject(uint16 id);
 };
 
-class cTSWinProcSelectGrid {  // guess
+// The grid window proc. Three polymorphic bases put the cITSWinProcGrid subobject
+// at offset 8 (its vtable is the one Refresh is called through).
+class cIGZMessageTarget : public cIGZUnknown {  // guess
 public:
-    cTSWinProcSelectGrid(bool flag);  // guess
+    virtual bool DoMessage(cGZMessage& message);  // guess
+};
+
+class cITSWinProcGrid : public cIGZUnknown {  // guess
+public:
+    virtual void Refresh();  // guess: secondary vtable slot 3
+};
+
+class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {  // guess
+public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual uint32 GetItemCount();                                     // guess 25
+    virtual void SetPage(uint32 page);                                 // guess 26
+    virtual bool SetThumbnailItem(void* item, uint32 index);          // guess 27
+    virtual bool CreateThumbnail(cIGZWin* parent, void* item);        // guess 28
+    virtual void DestroyThumbnail(void* item);                         // guess 29
+    virtual void SetThumbnailID(void* item, uint32 id);               // guess 30
+    virtual int FindItemIndex(uint32 id);                              // guess 31
+    virtual bool ContainsItem(uint32 id);                              // guess 32
+    virtual int GetContentWidth();                                     // guess 33
+    virtual void Grid34();                                             // guess 34
+    virtual void HideThumbnail(void* item);                            // guess 35
+    virtual void PreviousPage();                                       // guess 36
+    virtual void NextPage();                                           // guess 37
+    virtual void Reset(bool refresh);                                  // guess 38
+
+    // The grid object is 0x174 bytes total (the game's operator new in onAttach
+    // allocates 0x174); the base subobjects take 0x10, so the data region is 0x164.
+    uint32 mGridData[89];  // guess
+};
+
+class cTSWinProcGrid2 : public cTSWinProcGrid {};  // guess
+
+class cTSWinProcSelectGrid : public cTSWinProcGrid2 {  // guess
+public:
+    cTSWinProcSelectGrid(bool flag);  // guess
     void Attach(cIGZWin* window, uint32 id);              // guess
     void SelectIndex(int index, bool a, bool b, bool c);  // guess
     void SetInventory(cTSInventory* inventory);           // guess
-    uint32 mUnknown04[92];                                // guess
+    void AddItem(short token, bool refresh);               // guess
 };
 
 class cITSThumbnailAnimator : public virtual cIGZUnknown {  // guess
@@ -588,4 +627,16 @@ void cTSWinProcStackableInventoryPopup::SetProduct(cTSInventory* inventory, cons
 
 void cTSWinProcStackableInventoryPopup::SetCommunityLotMode(bool enable) {
     mbCommunityLotMode = enable;
+}
+
+// Rebuilds the grid from the stack's token list. The game copies the token list first,
+// then resets the grid, re-adds every token, and finally refreshes the grid.
+void cTSWinProcStackableInventoryPopup::PopulateGrid() {
+    std::vector<int> tokens = mGroup.GetTokens();
+    std::vector<int>::iterator it = tokens.begin();
+    mGrid->Reset(false);
+    for (; it != tokens.end(); ++it) {
+        mGrid->AddItem((unsigned short)*it, false);
+    }
+    mGrid->Refresh();
 }
