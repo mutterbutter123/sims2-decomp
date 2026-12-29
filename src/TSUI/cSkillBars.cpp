@@ -49,11 +49,32 @@ public:
     virtual int GetMotive(int motive, int b);  // 0x28  guess
 };
 
+// guess: the sim description interface.  Only the vtable slot the game
+// actually calls is named; the placeholders keep the slot numbering honest.
+class cITSSimDescription : public cIGZUnknown {  // guess
+public:
+    virtual void Description03();
+    virtual void Description04();
+    virtual void Description05();
+    virtual void Description06();
+    virtual void Description07();
+    virtual void Description08();
+    virtual void Description09();
+    virtual void Description10();
+    virtual void Description11();
+    virtual void Description12();
+    virtual void Description13();
+    virtual void Description14();
+    virtual void Description15();
+    virtual short GetSkillLevel(int skill);  // 0x40  guess
+};
+
 class cSkillBars {  // guess
 public:
     void Reset();  // guess
     void Clear();  // guess
     void SetPerson(cITSPerson* person);  // guess
+    void SetDescription(cITSSimDescription* description);  // guess
 
     uint32 mUnknown00;                              // guess
     cRZAutoRefCount<cIGZWinBar> mBars[10];          // guess
@@ -81,6 +102,21 @@ void cSkillBars::SetPerson(cITSPerson* person) {
             cIGZWinBar* bar = mBars[skill - 9];
             if (bar) {
                 short value = (short)person->GetMotive(skill, 1);
+                bar->SetValue(value, 0, 0);
+                bar->SetVisible(true);
+            }
+        }
+    } else {
+        Reset();
+    }
+}
+
+void cSkillBars::SetDescription(cITSSimDescription* description) {
+    if (description != 0) {
+        for (unsigned skill = 9; skill <= 18; skill++) {
+            cIGZWinBar* bar = mBars[skill - 9];
+            if (bar) {
+                short value = description->GetSkillLevel(skill);
                 bar->SetValue(value, 0, 0);
                 bar->SetVisible(true);
             }
