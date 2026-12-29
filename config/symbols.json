@@ -9868,6 +9868,7 @@
  "?_Tidy@?$vector@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@V?$allocator@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@@std@@@std@@AAEXXZ": "a022586c",
  "?_Tidy@?$vector@V?$cRZAutoRefCount@VcITSWant@@@@V?$cRZAllocator@V?$cRZAutoRefCount@VcITSWant@@@@@@@std@@AAEXXZ": "a01e6a40",
  "?_Tidy@?$vector@V?$cRefHolder@VcIGZUnknown@@@@V?$cRZAllocator@V?$cRefHolder@VcIGZUnknown@@@@@@@std@@AAEXXZ": "a01e6a40",
+ "?_Tidy@?$vector@V?$cRefHolder@VcIGZWinButton@@@@V?$allocator@V?$cRefHolder@VcIGZWinButton@@@@@std@@@std@@AAEXXZ": "a022586c",
  "?_Tidy@?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$allocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@std@@@std@@AAEXXZ": "a022586c",
  "?_Tidy@?$vector@V?$cRefHolder@VcITSNeighborhoodInfo@@@@V?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@std@@AAEXXZ": "a01e6a40",
  "?_Tidy@?$vector@V?$cRefHolder@VcITSNewNeighborhoodSpecification@@@@V?$allocator@V?$cRefHolder@VcITSNewNeighborhoodSpecification@@@@@std@@@std@@AAEXXZ": "a022589e",
