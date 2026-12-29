@@ -35,10 +35,25 @@ public:
     virtual long GetValue(long a, long b);  // 0x40  guess
 };
 
+// guess: the person interface.  Only the vtable slots the game actually calls
+// are named; the placeholders keep the slot numbering honest.
+class cITSPerson : public cIGZUnknown {  // guess
+public:
+    virtual void PersonUnknown03();
+    virtual void PersonUnknown04();
+    virtual void PersonUnknown05();
+    virtual void PersonUnknown06();
+    virtual void PersonUnknown07();
+    virtual void PersonUnknown08();
+    virtual void PersonUnknown09();
+    virtual int GetMotive(int motive, int b);  // 0x28  guess
+};
+
 class cSkillBars {  // guess
 public:
     void Reset();  // guess
     void Clear();  // guess
+    void SetPerson(cITSPerson* person);  // guess
 
     uint32 mUnknown00;                              // guess
     cRZAutoRefCount<cIGZWinBar> mBars[10];          // guess
@@ -57,5 +72,20 @@ void cSkillBars::Reset() {
 void cSkillBars::Clear() {
     for (int i = 0; i < 10; i++) {
         mBars[i] = 0;
+    }
+}
+
+void cSkillBars::SetPerson(cITSPerson* person) {
+    if (person == 0) {
+        Reset();
+        return;
+    }
+    for (int i = 0; i < 10; i++) {
+        cIGZWinBar* bar = mBars[i];
+        if (bar) {
+            short value = (short)person->GetMotive(i + 9, 1);
+            bar->SetValue(value);
+            bar->SetVisible(true);
+        }
     }
 }
