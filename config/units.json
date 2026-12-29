@@ -20037,6 +20037,7 @@
   "functions": {
    "?Init@cTSUserToolMoveLot@@UAE_NPAVcIGZVariant@@@Z": "a06adcfd",
    "?KeyCommand@cTSUserToolMoveLot@@UAE_NPAVcIGZMessage2@@_N@Z": "a06ade02",
+   "?RestoreImposterToOriginalState@cTSUserToolMoveLot@@QAEXXZ": "a06adf03",
    "?Shutdown@cTSUserToolMoveLot@@UAE_NXZ": "a06adff4"
   },
   "locals": {},
