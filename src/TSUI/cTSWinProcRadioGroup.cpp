@@ -79,7 +79,6 @@ public:
 class cTSWinProcRadioGroup : public cRZWinProc4 {
 public:
     cTSWinProcRadioGroup();
-    virtual ~cTSWinProcRadioGroup();
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);

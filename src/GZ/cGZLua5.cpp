@@ -16,6 +16,9 @@ void lua_close(lua_State* state);                   // guess
 int lua_equal(lua_State*, int, int);  // guess
 int lua_rawequal(lua_State*, int, int);
 int lua_lessthan(lua_State*, int, int);
+int lua_iscfunction(lua_State*, int);
+int lua_isnumber(lua_State*, int);
+int lua_isstring(lua_State*, int);
 double lua_tonumber(lua_State*, int);
 int lua_dobuffer(lua_State*, const char*, unsigned int, const char*);  // guess
 int lua_load(lua_State*, lua_Reader, void*, const char*);
@@ -107,17 +110,17 @@ public:
     virtual void LuaThread23();  // guess
     virtual void LuaThread24();  // guess
     virtual void LuaThread25();  // guess
-    virtual void LuaThread26();  // guess
-    virtual void LuaThread27();  // guess
-    virtual void LuaThread28();  // guess
+    virtual bool IsNumber(int index);
+    virtual bool IsString(int index);
+    virtual bool IsCFunction(int index);
     virtual bool IsFunction(int index);  // guess
     virtual bool IsTable(int index);  // guess
     virtual void LuaThread31();  // guess
     virtual bool IsLightUserData(int index);  // guess
     virtual bool IsBoolean(int index);  // guess
-    virtual void LuaThread34();  // guess
+    virtual bool IsNil(int index);
     virtual bool IsNone(int index);  // guess
-    virtual void LuaThread36();  // guess
+    virtual bool IsNoneOrNil(int index);
     virtual bool Equal(int left, int right);  // guess
     virtual bool RawEqual(int left, int right);  // guess
     virtual bool LessThan(int left, int right);  // guess
@@ -177,10 +180,15 @@ public:
     virtual uint32 Release();
     virtual long GetThreadStatus();  // guess
     virtual bool CheckStack(int size);  // guess
+    virtual bool IsNumber(int index);
+    virtual bool IsString(int index);
+    virtual bool IsCFunction(int index);
     virtual bool IsFunction(int index);  // guess
     virtual bool IsTable(int index);  // guess
     virtual bool IsLightUserData(int index);  // guess
+    virtual bool IsNil(int index);
     virtual bool IsNone(int index);  // guess
+    virtual bool IsNoneOrNil(int index);
     virtual bool IsBoolean(int index);  // guess
     virtual bool Equal(int left, int right);  // guess
     virtual bool RawEqual(int left, int right);  // guess
@@ -491,6 +499,21 @@ bool cGZLua5Thread::CheckStack(int size) {
     return lua_checkstack(mState, size) != 0;
 }
 
+bool cGZLua5Thread::IsNumber(int index) {
+    cGZLuaAutoLock lock;
+    return lua_isnumber(mState, index) != 0;
+}
+
+bool cGZLua5Thread::IsString(int index) {
+    cGZLuaAutoLock lock;
+    return lua_isstring(mState, index) != 0;
+}
+
+bool cGZLua5Thread::IsCFunction(int index) {
+    cGZLuaAutoLock lock;
+    return lua_iscfunction(mState, index) != 0;
+}
+
 bool cGZLua5Thread::IsFunction(int index) {
     cGZLuaAutoLock lock;
     return lua_type(mState, index) == 6;
@@ -506,9 +529,19 @@ bool cGZLua5Thread::IsLightUserData(int index) {
     return lua_type(mState, index) == 2;
 }
 
+bool cGZLua5Thread::IsNil(int index) {
+    cGZLuaAutoLock lock;
+    return lua_type(mState, index) == 0;
+}
+
 bool cGZLua5Thread::IsNone(int index) {
     cGZLuaAutoLock lock;
     return lua_type(mState, index) == -1;
+}
+
+bool cGZLua5Thread::IsNoneOrNil(int index) {
+    cGZLuaAutoLock lock;
+    return lua_type(mState, index) <= 0;
 }
 
 bool cGZLua5Thread::IsBoolean(int index) {
