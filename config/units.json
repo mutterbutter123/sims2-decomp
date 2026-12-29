@@ -19945,6 +19945,7 @@
    "?OnMovePoint@cTSUserToolModularStairs@@UAEXABUcRZPoint@@@Z": "a069aada",
    "?OnTimer@cTSUserToolModularStairs@@UAEXH@Z": "a069aab0",
    "?RevertChanges@cTSUserToolModularStairs@@QAEXXZ": "a069ad57",
+   "?ShowBadIcon@cTSUserToolModularStairs@@QAEXXZ": "a069af73",
    "?Shutdown@cTSUserToolModularStairs@@UAE_NXZ": "a069b0b2",
    "?StateChange@cTSUserToolModularStairs@@UAEXI@Z": "a069b11a",
    "?SubmitChanges@cTSUserToolModularStairs@@QAEXXZ": "a069b183",

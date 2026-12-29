@@ -7495,6 +7495,7 @@
  "?PlaceCursor@cTSUserToolTerrainSculpt@@QAEXABUcTSLocation@@@Z": "a068f01c",
  "?PlaceCursor@cTSUserToolWater@@QAEXABUcTSLocation@@@Z": "a06916af",
  "?PlaceGardenPlots@cTSUserToolGardenPlot@@QAEXABUcTSLocation@@@Z": "a06b49b9",
+ "?PlaceIcon@cTSUserToolModularStairs@@QAEXPAUcTileRef@@PAVcStairsPreview@@@Z": "a069adff",
  "?PlaceLotInternal@cTSUserToolPlaceLotFromInventory@@QAE_NABVcIGZString@@@Z": "a06ad1e1",
  "?PlacePart@cTSObject@@QAE_NHHHHHH@Z": "a0540560",
  "?PlaceStairs@@YA_NPAXPAUcTileRef@@_N2ABUcTSLocation@@PAVcStairsPreview@@4PAUcPlacementTile@@@Z": "a0795875",
