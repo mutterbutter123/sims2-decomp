@@ -23157,6 +23157,7 @@
    "?SetAlbumEntry@cTSWinProcAlbumShotsThumbnail@@UAEXPAVcIAlbumEntry@@@Z": "a07624d9",
    "?SetSelected@cTSWinProcAlbumShotsThumbnail@@UAEX_N@Z": "a07624f4",
    "?onAttach@cTSWinProcAlbumShotsThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a076278a",
+   "?onBtnClickedID@cTSWinProcAlbumShotsThumbnail@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a076292f",
    "?onCommand@cTSWinProcAlbumShotsThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0762aee",
    "?onDetach@cTSWinProcAlbumShotsThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0762b7d"
   },
