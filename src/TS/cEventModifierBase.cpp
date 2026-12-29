@@ -57,3 +57,5 @@ bool cEventModifierBase::Shutdown() {
     mUnknown10 = 0;
     return true;
 }
+
+cEventModifierBase::~cEventModifierBase() {}
