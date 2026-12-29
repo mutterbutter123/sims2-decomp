@@ -8791,7 +8791,9 @@
    "?SetVoid@cRZSerializableStream@@UAE_NPBXI@Z": "a09cbeed",
    "?Shutdown@cRZSerializableStream@@UAE_NXZ": "a09cbf2f",
    "?Shutdown@cRZSerializableStream@@WBA@AE_NXZ": "a09cbf61",
-   "?Write@cRZSerializableStream@@UAE_NAAVcIGZOStream@@@Z": "a09cbfab"
+   "?Write@cRZSerializableStream@@UAE_NAAVcIGZOStream@@@Z": "a09cbfab",
+   "?grow_to_hold@cRZSerializableStream@@QAE_NI@Z": "a09cbffd",
+   "?grow_to_hold_additional@cRZSerializableStream@@QAE_NI@Z": "a09cc050"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -14380,6 +14382,21 @@
    "?clear@?$_Tree@V?$_Tmap_traits@JPAVcITSSelectThumbnail@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a06cbec5"
   },
   "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSLoadNeighborhoodController.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSLoadNeighborhoodController@@QAE@XZ": "a0c46be5",
+   "??1cTSLoadNeighborhoodController@@UAE@XZ": "a0c46c58",
+   "?RemoveBonVoyageContent@cTSLoadNeighborhoodController@@QAEXXZ": "a0c483ae",
+   "?RemoveFreeTimeContent@cTSLoadNeighborhoodController@@QAEXXZ": "a0c483d2",
+   "?RemoveNightlifeContent@cTSLoadNeighborhoodController@@QAEXXZ": "a0c480e2"
+  },
+  "locals": {
+   "__ehhandler$??0cTSLoadNeighborhoodController@@QAE@XZ": "a0d87886",
+   "__ehhandler$??1cTSLoadNeighborhoodController@@UAE@XZ": "a0d21e80"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSLoaderReleases.cpp": {
@@ -25471,6 +25488,8 @@
  "src/TSUI/cTSWinProcInterestThumbnail.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcInterestThumbnail@@QAE@XZ": "a0661a53",
+   "??1cTSWinProcInterestThumbnail@@UAE@XZ": "a0661bfe",
    "??_GcTSWinProcInterestThumbnail@@UAEPAXI@Z": "a0661d2f",
    "?Refresh@cTSWinProcInterestThumbnail@@UAEXXZ": "a066204b",
    "?SetInterestID@cTSWinProcInterestThumbnail@@UAEXI@Z": "a06622ce",
@@ -25480,6 +25499,8 @@
    "?onDetach@cTSWinProcInterestThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0662780"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcInterestThumbnail@@QAE@XZ": "a0d55a0c",
+   "__ehhandler$??1cTSWinProcInterestThumbnail@@UAE@XZ": "a0d1fb00",
    "__ehhandler$?onAttach@cTSWinProcInterestThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d55b00"
   },
   "profile": "cpp_size"
@@ -26889,6 +26910,7 @@
    "??1cTSWinProcOfferJobDialog@@UAE@XZ": "a06f563c",
    "??_GcNeighborRef@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcOfferJobDialog@@UAEPAXI@Z": "a06f56af",
+   "?GetCandidateName@cTSWinProcOfferJobDialog@@QAE?AVcRZString@@XZ": "a06f5711",
    "?GetUIScriptID@cTSWinProcOfferJobDialog@@UAEIXZ": "a06f57f4",
    "?QueryInterface@cTSWinProcOfferJobDialog@@UAE_NIPAPAX@Z": "a06f57fa",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
@@ -26901,6 +26923,7 @@
   "locals": {
    "__ehhandler$??1cTSWinProcOfferJobDialog@@UAE@XZ": "a0d18b50",
    "__ehhandler$??_GcNeighborRef@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?GetCandidateName@cTSWinProcOfferJobDialog@@QAE?AVcRZString@@XZ": "a0d1e4ce",
    "__ehhandler$?onAttach@cTSWinProcOfferJobDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5d883"
   },
   "profile": "cpp_size"
@@ -29063,6 +29086,8 @@
  "src/TSUI/cTSWinProcTutorialEpThumb.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcTutorialEpisodeThumbnail@@QAE@XZ": "a07dad06",
+   "??1cTSWinProcTutorialEpisodeThumbnail@@UAE@XZ": "a07dad84",
    "??_GcTSWinProcTutorialEpisodeThumbnail@@UAEPAXI@Z": "a07dae43",
    "?SetEpisodeInfo@cTSWinProcTutorialEpisodeThumbnail@@UAEXPAVcITSTutorialEpisodeInfo@@@Z": "a07db381",
    "?SetSelected@cTSWinProcTutorialEpisodeThumbnail@@UAEX_N@Z": "a07db389",
@@ -29071,6 +29096,8 @@
    "?onDetach@cTSWinProcTutorialEpisodeThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07db6e7"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcTutorialEpisodeThumbnail@@QAE@XZ": "a0d6bd3b",
+   "__ehhandler$??1cTSWinProcTutorialEpisodeThumbnail@@UAE@XZ": "a0d20530",
    "__ehhandler$?onAttach@cTSWinProcTutorialEpisodeThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d1ff9d"
   },
   "profile": "cpp_size"
