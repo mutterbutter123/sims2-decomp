@@ -1,10 +1,29 @@
 // cTSNeighborDataImportExportContext: what a neighbor export or import carries.
+#include <algorithm>
+#include <list>
 #include <set>
 #include <unordered_map>
+#include <vector>
 
 #include "IGZUnknown.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
+
+class cITSTerrainPaintEntry {  // guess
+public:
+    void Release() const;
+};
+
+class cTSOverlayRef {  // guess
+public:
+    // Not matching yet
+    ~cTSOverlayRef() {
+        if (mObject) mObject->Release();
+    }
+    // Not matching yet
+    operator const cITSTerrainPaintEntry*() const { return mObject; }
+    const cITSTerrainPaintEntry* mObject;
+};
 
 struct cGZPersistResourceKey {
     uint32 mType;
@@ -59,16 +78,16 @@ public:
     virtual void Context15();  // guess
     virtual void Context16();  // guess
     virtual void Context17();  // guess
-    virtual void Context18();  // guess
-    virtual void Context19();  // guess
+    virtual void ClearObjects();
+    virtual void CopyObjects(std::vector<const cITSTerrainPaintEntry*>& objects);
     virtual void Context20();  // guess
     virtual void Context21();  // guess
-    virtual void Context22();  // guess
+    virtual void AddListedId(unsigned int id);
     virtual void Context23();  // guess
     virtual void AddFamilyId(long id);  // guess
     virtual void AddNeighborId(long id);  // guess
     virtual void Context26();  // guess
-    virtual void Context27();  // guess
+    virtual bool IsResolved(long id);
     virtual bool HasExportId(long id);  // guess
     virtual void Context29();  // guess
     virtual void Context30();  // guess
@@ -99,16 +118,20 @@ public:
     virtual bool Write(cIGZOStream& stream);
     virtual bool QueryContext(uint32 id, void** out);  // guess
     virtual void SetContext(cIGZUnknown* context);  // guess
+    virtual void ClearObjects();
+    virtual void CopyObjects(std::vector<const cITSTerrainPaintEntry*>& objects);
+    virtual void AddListedId(unsigned int id);
     virtual void AddFamilyId(long id);  // guess
     virtual void AddNeighborId(long id);  // guess
+    virtual bool IsResolved(long id);
     virtual bool HasExportId(long id);  // guess
     virtual bool RemapGUID(long original, long replacement);  // guess
     virtual ~cTSNeighborDataImportExportContext();
 
     uint32 mRefCount;                                  // guess
-    uint32 mUnknown0C[3];                              // guess
+    std::vector<unsigned int> mListedIds;              // guess
     cGZPersistResourceKey mKey;                        // guess
-    uint32 mUnknown28[2];                              // guess
+    std::list<cTSOverlayRef> mObjects;                 // guess
     std::set<long> mFamilyIds;                         // guess
     std::set<long> mNeighborIds;                       // guess
     std::unordered_map<long, long> mNeighborGUIDs;     // guess
@@ -158,6 +181,24 @@ uint32 cTSNeighborDataImportExportContext::Release() {
 bool cTSNeighborDataImportExportContext::SetKey(const cGZPersistResourceKey& key) {
     mKey = key;
     return true;
+}
+
+void cTSNeighborDataImportExportContext::ClearObjects() {
+    mObjects.clear();
+}
+
+void cTSNeighborDataImportExportContext::CopyObjects(std::vector<const cITSTerrainPaintEntry*>& objects) {
+    for (std::list<cTSOverlayRef>::iterator it = mObjects.begin(), end = mObjects.end(); it != end; ++it)
+        objects.push_back(*it);
+}
+
+void cTSNeighborDataImportExportContext::AddListedId(unsigned int id) {
+    if (std::find(mListedIds.begin(), mListedIds.end(), id) == mListedIds.end())
+        mListedIds.push_back(id);
+}
+
+bool cTSNeighborDataImportExportContext::IsResolved(long id) {
+    return mFamilyIds.find(id) != mFamilyIds.end();
 }
 
 void cTSNeighborDataImportExportContext::AddFamilyId(long id) {

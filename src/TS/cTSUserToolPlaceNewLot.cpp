@@ -6,13 +6,15 @@
 class cIGZString;
 typedef unsigned char uint8;
 
-struct cRZPoint {  // guess
+struct cLotPoint {  // guess
     int x, y;
 };
 
 struct cCellRect {  // guess
     int left, top, right, bottom;
 };
+
+bool __stdcall GetDraggedFrontEdge(const cLotPoint& start, const cLotPoint& point, long& edge);  // guess
 
 class cIGZMessage2 : public cIGZUnknown {
 public:
@@ -135,6 +137,30 @@ public:
     virtual bool DoMessage(cIGZMessage2* message);
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
+    virtual void Tool11();  // guess
+    virtual void Tool12();  // guess
+    virtual void Tool13();  // guess
+    virtual void Tool14();  // guess
+    virtual void Tool15();  // guess
+    virtual void Tool16();  // guess
+    virtual void Tool17();  // guess
+    virtual void Tool18();  // guess
+    virtual void Tool19();  // guess
+    virtual void GetLotPoint(const cLotPoint& point, long& x, long& y);  // guess
+    virtual bool IsLotPointValid(long x, long y);  // guess
+    virtual void Tool22();  // guess
+    virtual void Tool23();  // guess
+    virtual void Tool24();  // guess
+    virtual void Tool25();  // guess
+    virtual void Tool26();  // guess
+    virtual void Tool27();  // guess
+    virtual void Tool28();  // guess
+    virtual void OnLeftDown(const cLotPoint& point);  // guess
+    virtual void Tool30();  // guess
+    virtual void OnHoverMove(const cLotPoint& point);  // guess
+    virtual void OnDragMove(const cLotPoint& point);  // guess
+
+    void SetCursorID(int id);  // guess
 
     char mUnknown04[0x7c];
     uint8 mRoadEdges[4];  // 80, guess
@@ -143,6 +169,7 @@ public:
 
 class cTSUserToolPlaceLotBase : public cTSNHoodUserToolBase {  // guess: member names
 public:
+    virtual ~cTSUserToolPlaceLotBase();
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
 
@@ -150,6 +177,7 @@ public:
     void RegisterKeys(uint32 id, int a, int b, int c);                    // guess
     void CancelPlacement();                                               // guess
     void DeleteLotPreview();                                              // guess
+    void UpdateRotationCursor(long rotation);                             // guess
     bool IsRectClear(const cCellRect& rect, cIGZUnknown* lot, bool flag);  // guess
 };
 
@@ -191,9 +219,13 @@ extern const int kLotDepths[20];  // guess
 class cTSUserToolPlaceNewLot : public cTSUserToolPlaceLotBase, public cITSPlaceNewLot {
 public:
     cTSUserToolPlaceNewLot();  // guess
+    virtual ~cTSUserToolPlaceNewLot();
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
     virtual bool KeyCommand(cIGZMessage2* message, bool handled);
+    virtual void OnLeftDown(const cLotPoint& point);
+    virtual void OnHoverMove(const cLotPoint& point);
+    virtual void OnDragMove(const cLotPoint& point);
     virtual void SetLocation(long x, long y);
     virtual void SetRotation(long rotation);
     virtual bool IsOKToPlaceLot();
@@ -212,11 +244,16 @@ public:
     long mRotation;           // 100, guess
     cCellRect mNeighborRect;  // 104, guess
     cCellRect mLotRect;       // 114, guess
-    char mUnknown124[8];
+    cLotPoint mDragStart;     // 124, guess
     bool mbUnknown12c;        // guess
     bool mbPlacing;           // 12d, guess
     bool mbSpecialType;       // 12e, guess
 };
+
+// Not matching yet
+cTSUserToolPlaceNewLot::~cTSUserToolPlaceNewLot() {
+    Shutdown();
+}
 
 bool cTSUserToolPlaceNewLot::Init(cIGZVariant* args) {
     cTSUserToolPlaceLotBase::Init(args);
@@ -257,12 +294,29 @@ bool cTSUserToolPlaceNewLot::KeyCommand(cIGZMessage2* message, bool handled) {
             return true;
         case 0xacb3a629: {
             int step = static_cast<cIGZMessage2Standard*>(static_cast<cIGZUnknown*>(message))->GetData1() > 0 ? 1 : 3;
-            SetRotation((mRotation + step) % 4);
+            static_cast<cITSPlaceNewLot&>(*this).SetRotation((mRotation + step) % 4);
             return true;
         }
         }
     }
     return false;
+}
+
+void cTSUserToolPlaceNewLot::OnLeftDown(const cLotPoint& point) {
+    mDragStart = point;
+    mbUnknown12c = true;
+}
+
+void cTSUserToolPlaceNewLot::OnDragMove(const cLotPoint& point) {
+    if (mbUnknown12c) {
+        long edge;
+        if (GetDraggedFrontEdge(mDragStart, point, edge)) {
+            static_cast<cITSPlaceNewLot&>(*this).SetRotation(edge);
+            UpdateRotationCursor(edge);
+        }
+    } else {
+        SetCursorID(0x1a);
+    }
 }
 
 void cTSUserToolPlaceNewLot::SetLocation(long x, long y) {
