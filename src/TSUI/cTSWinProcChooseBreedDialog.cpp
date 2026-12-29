@@ -1,6 +1,8 @@
 // cTSWinProcChooseBreedDialog: the dialog for choosing the breed of a new pet.
 #include "cRZString.h"
 
+void GZFillDwords(void* dst, uint32 value, uint32 count);  // guess
+
 struct cGZMessage {  // guess
     uint32 mType;   // guess
     uint32 mData1;  // guess
@@ -364,10 +366,14 @@ public:
     void UpdateButtons();               // guess
     void OnChangeSpecies(int species);  // guess
 
-    uint32 mUnknown364[3];  // guess
+    int mPets[3];  // guess
 };
 
 cTSWinProcChooseBreedDialog::cTSWinProcChooseBreedDialog() {}  // guess
+
+cTSWinProcChooseBreedDialog::~cTSWinProcChooseBreedDialog() {
+    GZFillDwords(mPets, 0, 3);
+}
 
 bool cTSWinProcChooseBreedDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
