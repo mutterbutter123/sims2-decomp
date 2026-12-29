@@ -8788,7 +8788,9 @@
    "?SetVoid@cRZSerializableStream@@UAE_NPBXI@Z": "a09cbeed",
    "?Shutdown@cRZSerializableStream@@UAE_NXZ": "a09cbf2f",
    "?Shutdown@cRZSerializableStream@@WBA@AE_NXZ": "a09cbf61",
-   "?Write@cRZSerializableStream@@UAE_NAAVcIGZOStream@@@Z": "a09cbfab"
+   "?Write@cRZSerializableStream@@UAE_NAAVcIGZOStream@@@Z": "a09cbfab",
+   "?grow_to_hold@cRZSerializableStream@@QAE_NI@Z": "a09cbffd",
+   "?grow_to_hold_additional@cRZSerializableStream@@QAE_NI@Z": "a09cc050"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
