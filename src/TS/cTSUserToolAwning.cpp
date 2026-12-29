@@ -42,7 +42,9 @@ public:
 class cRendererHolder {  // guess
 public:
     cRendererHolder() : mPtr(0) {}
-    ~cRendererHolder();
+    ~cRendererHolder() {
+        if (mPtr) mPtr->Release();
+    }
     cRendererHolder& operator=(cITSStateRenderer* renderer);
     cITSStateRenderer* operator->() const { return mPtr; }
     operator cITSStateRenderer*() const { return mPtr; }
@@ -310,7 +312,7 @@ public:
     virtual bool Shutdown();
     virtual void StateChange(uint32 state);
     virtual uint32 GetID();
-    virtual ~cTSUserToolAwning();
+    virtual ~cTSUserToolAwning() throw();
     virtual void CallHost19();
     virtual void Activate();
     virtual void Deactivate();
@@ -341,6 +343,8 @@ public:
 };
 
 cTSUserToolAwning::cTSUserToolAwning() {}
+
+cTSUserToolAwning::~cTSUserToolAwning() throw() {}
 
 bool cTSUserToolAwning::Init(cIGZVariant* args) {
     cTSUserToolBuyBuild::Init(args);
