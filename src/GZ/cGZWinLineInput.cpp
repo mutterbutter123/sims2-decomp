@@ -171,7 +171,7 @@ public:
     virtual void Win61();
     virtual void SetSize(long width, long height);
     virtual void Win63();
-    virtual void Win64();
+    virtual void SetArea(long left, long top, long right, long bottom);
     virtual void Win65();
     virtual void Win66();
     virtual void Win67();
@@ -190,7 +190,7 @@ public:
     virtual void Win80();
     virtual void Win81();
     virtual void Win82();
-    virtual void Win83();
+    virtual void SetFlag(uint32 flag, bool value);
     virtual void Win84();
     virtual void HideWindow();
     virtual void Win86();
@@ -260,13 +260,13 @@ public:
     virtual void Win150();
     virtual void Win151();
     virtual void Win152();
-    virtual void Win153();
+    virtual bool OnFocusGained(cIGZWin* previous);  // guess
     virtual void Win154();
     virtual void Win155();
     virtual void Win156();
-    virtual void Win157();
+    virtual bool OnMouseUp(long x, long y, uint32 modifiers);
     virtual void Win158();
-    virtual void Win159();
+    virtual bool OnMouseMove(long x, long y, uint32 modifiers);
     virtual void Win160();
     virtual void Win161();
     virtual void Win162();
@@ -287,7 +287,11 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool Init();
     virtual bool Shutdown();
+    virtual void SetArea(long left, long top, long right, long bottom);
+    virtual void SetFlag(uint32 flag, bool value);
     bool IsVisible();
+    bool IsOnTop();
+    void SendToBottom();
     cIGZCursorSource* GetCursorSource();  // guess
 
     char mUnknown04[0x58];
@@ -298,7 +302,7 @@ public:
 // Adjacent overloads get their vtable slots in reverse declaration order.
 class cIGZWinLineInput : public cIGZUnknown {
 public:
-    virtual void Line3();
+    virtual cIGZWin* AsWin();  // guess
     virtual bool SetFont(cIGZFont* font) = 0;
     virtual bool SetOutlineColor(unsigned long color) = 0;  // guess
     virtual bool SetOutlineColor(long index, unsigned long color) = 0;
@@ -332,7 +336,7 @@ public:
     virtual bool GetGutters(signed char& left, signed char& top, signed char& right, signed char& bottom) = 0;
     virtual bool GetMinMaxInfo(cRZRect& info) = 0;
     virtual bool SetSoundID(long index, unsigned long id) = 0;  // guess
-    virtual bool PlaySoundByIndex(long index) = 0;              // guess
+    virtual bool PlaySound(long index) = 0;
 };
 
 class cGZWinLineInput : public cGZWin, public cIGZWinLineInput {
@@ -342,6 +346,11 @@ public:
     virtual uint32 Release();
     virtual bool Init();
     virtual bool Shutdown();
+    virtual void SetArea(long left, long top, long right, long bottom);
+    virtual void SetFlag(uint32 flag, bool value);
+    virtual bool OnFocusGained(cIGZWin* previous);  // guess
+    virtual bool OnMouseUp(long x, long y, uint32 modifiers);
+    virtual bool OnMouseMove(long x, long y, uint32 modifiers);
 
     virtual bool SetFont(cIGZFont* font);
     virtual bool SetOutlineColor(unsigned long color);
@@ -371,8 +380,9 @@ public:
     virtual bool GetGutters(signed char& left, signed char& top, signed char& right, signed char& bottom);
     virtual bool GetMinMaxInfo(cRZRect& info);
     virtual bool SetSoundID(long index, unsigned long id);  // guess
-    virtual bool PlaySoundByIndex(long index);              // guess
+    virtual bool PlaySound(long index);
 
+    uint32 HitTestCharIndex(long x);  // guess
     void delete_selection();      // guess
     void update_view_location();
 
@@ -690,8 +700,59 @@ bool cGZWinLineInput::SetSoundID(long index, unsigned long id) {
     return false;
 }
 
+bool cGZWinLineInput::OnFocusGained(cIGZWin* previous) {
+    if (mEditable) {
+        Invalidate();
+        return true;
+    }
+    return false;
+}
+
+void cGZWinLineInput::SetArea(long left, long top, long right, long bottom) {
+    long width = right - left;
+    long height = bottom - top;
+    cRZRect info;
+    GetMinMaxInfo(info);
+    if (width < info.mLeft)
+        width = info.mLeft;
+    if (height < info.mTop)
+        height = info.mTop;
+    cGZWin::SetArea(left, top, left + width, top + height);
+}
+
+void cGZWinLineInput::SetFlag(uint32 flag, bool value) {
+    if (flag == 2) {
+        if (value) {
+            if (mEditable)
+                SetCursor(GetCursorSource()->GetCursor(3), false);
+        } else {
+            AsWin()->SetCursor(0, true);
+        }
+    }
+    cGZWin::SetFlag(flag, value);
+}
+
+bool cGZWinLineInput::OnMouseUp(long x, long y, uint32 modifiers) {
+    if (IsOnTop()) {
+        SendToBottom();
+        mSelectionEnd = HitTestCharIndex(x);
+    }
+    return true;
+}
+
+bool cGZWinLineInput::OnMouseMove(long x, long y, uint32 modifiers) {
+    if (IsOnTop()) {
+        uint32 index = HitTestCharIndex(x);
+        if (mSelectionEnd != index) {
+            mSelectionEnd = index;
+            Invalidate();
+        }
+    }
+    return true;
+}
+
 // Not matching yet
-bool cGZWinLineInput::PlaySoundByIndex(long index) {
+bool cGZWinLineInput::PlaySound(long index) {
     if (mSoundIDs[index]) {
         cTSSound* sound = GetSound();
         if (sound) {

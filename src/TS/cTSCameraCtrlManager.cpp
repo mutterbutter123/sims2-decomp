@@ -1,6 +1,10 @@
 // cTSCameraControllerManager: owns the camera controllers and switches between them.
 #include "IGZUnknown.h"
+#include <algorithm>
+#include <string.h>
 #include <vector>
+
+extern char gTSStrba480[];  // guess
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -37,6 +41,7 @@ public:
     virtual void Post(uint32 id, int priority);
     virtual void Dispatch();
     virtual void Queue08(); virtual void Queue09();
+    virtual bool HasEvents();  // guess
 };
 
 class cCameraObserver {
@@ -47,6 +52,15 @@ public:
     virtual void AfterDispatch(cITSCameraControllerManager* manager);
 };
 
+class cCameraStateWriter : public cIGZUnknown {  // guess
+public:
+    virtual void Writer03(); virtual void Writer04();
+    virtual void SetFlag(int value);  // guess
+    virtual void Writer06(); virtual void Writer07(); virtual void Writer08(); virtual void Writer09();
+    virtual void Writer10(); virtual void Writer11(); virtual void Writer12(); virtual void Writer13();
+    virtual void SetName(const char* name);  // guess
+};
+
 class cCameraTarget : public cIGZUnknown {};
 class cCameraBehavior : public cIGZUnknown {};
 class cCameraController : public cIGZUnknown, public virtual cCameraBehavior {
@@ -54,6 +68,10 @@ public:
     virtual void Controller03(); virtual void Controller04(); virtual void Controller05();
     virtual void Controller06(); virtual void Controller07();
     virtual void SetTarget(cCameraTarget* target);
+    virtual void Update(uint32 delta, cCameraTarget* target);  // guess
+    virtual bool SaveState(cCameraStateWriter* writer);        // guess
+    virtual void Controller11();                               // guess
+    virtual const char* GetName();                             // guess
 };
 class cCameraInput : public cIGZUnknown {
 public:
@@ -77,25 +95,25 @@ public:
     virtual void Manager15();  // guess
     virtual void Manager16();  // guess
     virtual void OnEvent(cCameraEvent* event);  // guess
-    virtual void Manager18();  // guess
-    virtual void Manager19();  // guess
+    virtual void ActivateNext();
+    virtual void ActivatePrevious();
     virtual bool SelectByID(uint32 id);  // guess
     virtual void Select(int index);  // guess
     virtual void Manager22();  // guess
     virtual void Manager23();  // guess
     virtual void SetTarget(cCameraTarget* target);  // guess
-    virtual void Manager25();  // guess
+    virtual void Update(uint32 delta);
     virtual void Manager26();  // guess
     virtual void Manager27();  // guess
     virtual bool HandleInput(cCameraEvent* event);  // guess
     virtual void Manager29();  // guess
-    virtual void Manager30();  // guess
+    virtual bool SaveState(cCameraStateWriter* writer);
     virtual void Manager31();  // guess
     virtual void Manager32();  // guess
     virtual void Manager33();  // guess
-    virtual void Manager34();  // guess
-    virtual int FindController(uint32 id);  // guess
-    virtual void Manager36();  // guess
+    virtual int GetControllerCount();
+    virtual int FindController(const char* name);
+    virtual cCameraController* GetController(int index);
     virtual void Manager37();  // guess
     virtual void Manager38();  // guess
     virtual bool IsSuspended();  // guess
@@ -111,9 +129,15 @@ public:
     virtual uint32 Release();
     virtual ~cTSCameraControllerManager();
     virtual void OnEvent(cCameraEvent* event);  // guess
+    virtual void ActivateNext();
+    virtual void ActivatePrevious();
     virtual bool SelectByID(uint32 id);  // guess
     virtual void SetTarget(cCameraTarget* target);  // guess
+    virtual void Update(uint32 delta);
     virtual bool HandleInput(cCameraEvent* event);  // guess
+    virtual bool SaveState(cCameraStateWriter* writer);
+    virtual int FindController(const char* name);
+    virtual cCameraController* GetController(int index);
 
     uint32 mUnknown0C;
     std::vector<cCameraController*> mControllers;  // guess
@@ -156,7 +180,7 @@ void cTSCameraControllerManager::OnEvent(cCameraEvent* event) {
 }
 
 bool cTSCameraControllerManager::SelectByID(uint32 id) {
-    int index = FindController(id);
+    int index = FindController(reinterpret_cast<const char*>(id));
     if (index < 0) return false;
     Select(index);
     return true;
@@ -177,4 +201,59 @@ bool cTSCameraControllerManager::HandleInput(cCameraEvent* event) {
     if (!mControllers.empty() && mActiveIndex >= 0 && !IsSuspended())
         return mInput->Handle(event, mControllers[mActiveIndex]);
     return false;
+}
+
+void cTSCameraControllerManager::Update(uint32 delta) {
+    delta = std::min(delta, 100u);
+    if (mActiveIndex >= 0 && !IsSuspended())
+        mControllers[mActiveIndex]->Update(delta, mTarget);
+    if (mEvents && mEvents->HasEvents()) {
+        mObserver->BeforeDispatch();
+        mEvents->Dispatch();
+        mObserver->AfterDispatch(this);
+    }
+}
+
+void cTSCameraControllerManager::ActivateNext() {
+    int count = (int)mControllers.size();
+    if (count == 0) return;
+    if (mActiveIndex >= count - 1)
+        Select(0);
+    else
+        Select(mActiveIndex + 1);
+}
+
+void cTSCameraControllerManager::ActivatePrevious() {
+    int count = (int)mControllers.size();
+    if (count == 0) return;
+    if (mActiveIndex <= 0)
+        Select(count - 1);
+    else
+        Select(mActiveIndex - 1);
+}
+
+int cTSCameraControllerManager::FindController(const char* name) {
+    int count = GetControllerCount();
+    for (int i = 0; i < count; i++) {
+        cCameraController* controller = GetController(i);
+        if (controller && _stricmp(controller->GetName(), name) == 0)
+            return i;
+    }
+    return -1;
+}
+
+bool cTSCameraControllerManager::SaveState(cCameraStateWriter* writer) {
+    writer->SetFlag(1);
+    int index = FindController(gTSStrba480);
+    bool result = false;
+    if (index >= 0) {
+        writer->SetName(gTSStrba480);
+        result = GetController(index)->SaveState(writer);
+    }
+    return result;
+}
+
+cCameraController* cTSCameraControllerManager::GetController(int index) {
+    if ((uint32)index >= mControllers.size() || index < 0) return 0;
+    return mControllers[index];
 }

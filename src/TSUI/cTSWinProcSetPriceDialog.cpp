@@ -1,4 +1,5 @@
 // cTSWinProcSetPriceDialog: the dialog for setting the price of goods for sale.
+#include <algorithm>
 #include <stdlib.h>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
@@ -11,6 +12,16 @@ struct cGZMessage {  // guess
 };
 
 struct cRZRect;
+
+class cIGZSimManager;
+class cBindManager;
+class cBindTarget;
+struct cBindInfo;
+class cVariantRef {
+public:
+    cVariantRef& operator=(cIGZUnknown* other);
+    cIGZUnknown* mPtr;
+};
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -231,15 +242,60 @@ public:
     virtual void Edit45();
     virtual void Edit46();
     virtual void GetText(cIGZString& text);  // guess
+    virtual void Edit48();                   // guess
+    virtual void Edit49();                   // guess
+    virtual void SetText(const cRZString& text, bool select);  // guess
 };
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void M03(); virtual void M04(); virtual void M05(); virtual void M06(); virtual void M07();
+    virtual void M08(); virtual void M09(); virtual void M10(); virtual void M11(); virtual void M12();
+    virtual void M13(); virtual void M14(); virtual void M15(); virtual void M16(); virtual void M17();
+    virtual void M18(); virtual void M19(); virtual void M20(); virtual void M21(); virtual void M22();
+    virtual void M23(); virtual void M24(); virtual void M25();
+    virtual cBindManager* GetBindManager();  // guess
+};
+
+class cBindManager : public cIGZUnknown {  // guess
+public:
+    virtual void M03(); virtual void M04(); virtual void M05(); virtual void M06(); virtual void M07();
+    virtual void M08(); virtual void M09(); virtual void M10(); virtual void M11(); virtual void M12();
+    virtual void M13(); virtual void M14(); virtual void M15(); virtual void M16(); virtual void M17();
+    virtual void M18(); virtual void M19(); virtual void M20(); virtual void M21(); virtual void M22();
+    virtual void M23(); virtual void M24(); virtual void M25(); virtual void M26(); virtual void M27();
+    virtual void M28();
+    virtual cIGZUnknown* GetObject(int index);  // guess
+};
+
+class cBindTarget : public cIGZUnknown {  // guess
+public:
+    virtual void M03(); virtual void M04(); virtual void M05(); virtual void M06(); virtual void M07();
+    virtual void M08(); virtual void M09(); virtual void M10(); virtual void M11();
+    virtual short GetIndex();  // guess
+};
+
+struct cBindInfo {  // guess
+    char mUnknown00[0xb];  // guess
+    unsigned char mFlags;  // guess
+};
+
+cIGZSimManager* GetSimManager();  // guess
+cBindInfo* ParamIdentity(cBindInfo* info);  // guess
 
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);
 void ReleaseManageExtra(cIGZUnknown* window, int flags);                          // guess
 void UpdateThumbnailButton(cIGZWin* window, uint32 id, bool state, uint32 flags);  // guess
 bool IsPriceText(cRZString& text);                                                // guess
 
-class cITSObjectDialog : public cIGZUnknown {};              // guess
-class cITSWinProcSetPriceDialog : public cITSObjectDialog {};  // guess
+class cITSObjectDialog : public cIGZUnknown {  // guess
+public:
+    virtual const cRZString& GetName();  // guess
+};
+class cITSWinProcSetPriceDialog : public cITSObjectDialog {  // guess
+public:
+    virtual void Bind(cBindTarget* target, cBindInfo* info);  // guess
+};
 
 class cTSWinProcSetPriceDialog : public cRZWinProc4, public cITSWinProcSetPriceDialog {
 public:
@@ -258,6 +314,8 @@ public:
     virtual void OnCancel();                                                  // guess
     virtual void UpdateControls();                                            // guess
     virtual bool Show();                                                      // guess
+    virtual void Bind(cBindTarget* target, cBindInfo* info);                  // guess
+    virtual const cRZString& GetName();                                       // guess
 
     void EnableCustom(bool enable);              // guess
     void SetNewPrice(uint32 price);              // guess
@@ -267,17 +325,26 @@ public:
     void SetPriceLevelButton(int level);         // guess
     uint32 GetPriceLevel();                      // guess
     bool IsToolPaused();                         // guess
+    int GetPrice();                              // guess
+    void AdjustPrice(int delta);                 // guess
 
-    uint32 mUnknown0c;                            // guess
+    bool mBusy;                                   // guess
     cRZAutoRefCount<cIGZWin> mWindow;             // guess
-    cIGZWin* mPanel;                              // guess
-    uint32 mUnknown18;                            // guess
+    cIGZWin* mPage;                               // guess
+    void* mPriceText;                             // guess
     cIGZWinTextEdit* mPriceEdit;                  // guess
-    uint32 mPriceLevel;                           // guess
-    uint32 mLastPriceLevel;                       // guess
-    uint32 mUnknown28[11];                        // guess
-    uint32 mStatus;                               // guess
-    uint32 mUnknown58[3];                         // guess
+    uint32 mSelection;                            // guess
+    uint32 mLastLevel;                            // guess
+    float mMultipliers[7];                        // guess
+    int mBasePrice;                               // guess
+    int mPrice;                                   // guess
+    bool mAllowsCustomPrice;                      // guess
+    bool mStoresPrice;                            // guess
+    uint32 mPriceKind;                            // guess
+    uint32 mState;                                // guess
+    void* mTarget;                                // guess
+    cVariantRef mObject;                          // guess
+    uint32 mPictureKind;                          // guess
 };
 
 // Not matching yet
@@ -331,12 +398,12 @@ bool cTSWinProcSetPriceDialog::onBtnClickedID(cIGZWin* window, const cGZMessage&
         switch (message.mData2) {
         case 0xacb50208:
             OnOK();
-            mStatus = 2;
+            mState = 2;
             ReleaseManageExtra(mWindow, 1);
             return true;
         case 0xacb50200:
             OnCancel();
-            mStatus = 4;
+            mState = 4;
             ReleaseManageExtra(mWindow, 0);
             return true;
         case 0xaa052:
@@ -346,7 +413,7 @@ bool cTSWinProcSetPriceDialog::onBtnClickedID(cIGZWin* window, const cGZMessage&
             BtnPressed(1);
             return true;
         case 0xa000a:
-            mPriceLevel = GetPriceLevel() == 8 ? mLastPriceLevel : 8;
+            mSelection = GetPriceLevel() == 8 ? mLastLevel : 8;
             UpdateControls();
             return true;
         }
@@ -361,14 +428,14 @@ bool cTSWinProcSetPriceDialog::onBtnClickedID(cIGZWin* window, const cGZMessage&
 void cTSWinProcSetPriceDialog::UpdateControls() {
     uint32 level = GetPriceLevel();
     bool custom = level == 8;
-    UpdateThumbnailButton(mPanel, 0xd06255dd, level != 8, 0);
-    UpdateThumbnailButton(mPanel, 0xa0002, level != 8, 0);
-    UpdateThumbnailButton(mPanel, 0xaa000, custom, 0);
-    UpdateThumbnailButton(mPanel, 0xa3008, custom, 0);
+    UpdateThumbnailButton(mPage, 0xd06255dd, level != 8, 0);
+    UpdateThumbnailButton(mPage, 0xa0002, level != 8, 0);
+    UpdateThumbnailButton(mPage, 0xaa000, custom, 0);
+    UpdateThumbnailButton(mPage, 0xa3008, custom, 0);
     if (IsToolPaused()) ToggleButton(0xa000a, custom);
     for (uint32 i = 1; i <= 7; i++) {
-        UpdateThumbnailButton(mPanel, 0xa3000 + i, level == i, 0);
-        UpdateThumbnailButton(mPanel, 0xa2000 + i, level == i, 0);
+        UpdateThumbnailButton(mPage, 0xa3000 + i, level == i, 0);
+        UpdateThumbnailButton(mPage, 0xa2000 + i, level == i, 0);
         ToggleButton(0xa1000 + i, level != 8 && i <= level);
     }
 }
@@ -390,4 +457,27 @@ bool cTSWinProcSetPriceDialog::Show() {
         return false;
     }
     return true;
+}
+
+void cTSWinProcSetPriceDialog::AdjustPrice(int delta) {
+    cRZString text;
+    int price = GetPrice() + delta;
+    SetNewPrice(std::max(price, 0));
+    text.Sprintf("%d", GetPrice());
+    mPriceEdit->SetText(text, false);
+}
+
+void cTSWinProcSetPriceDialog::Bind(cBindTarget* target, cBindInfo* info) {
+    cIGZSimManager* sim = GetSimManager();
+    cBindManager* manager = sim ? sim->GetBindManager() : 0;
+    if (!mTarget) return;
+    if (!target || !manager) return;
+    mPictureKind = (ParamIdentity(info)->mFlags >> 1) & 7;
+    mObject = manager->GetObject(target->GetIndex());
+    InitData();
+}
+
+const cRZString& cTSWinProcSetPriceDialog::GetName() {
+    static cRZString name;
+    return name;
 }

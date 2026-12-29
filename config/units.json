@@ -2008,9 +2008,14 @@
    "?GetThreadStatus@cGZLua5Thread@@UAEJXZ": "a0c79860",
    "?InitDebugger@cGZLua5@@UAE_NPBD0@Z": "a0c77fb0",
    "?IsBoolean@cGZLua5Thread@@UAE_NH@Z": "a0c781f0",
+   "?IsCFunction@cGZLua5Thread@@UAE_NH@Z": "a0c78250",
    "?IsFunction@cGZLua5Thread@@UAE_NH@Z": "a0c782b0",
    "?IsLightUserData@cGZLua5Thread@@UAE_NH@Z": "a0c78310",
+   "?IsNil@cGZLua5Thread@@UAE_NH@Z": "a0c78370",
    "?IsNone@cGZLua5Thread@@UAE_NH@Z": "a0c783d0",
+   "?IsNoneOrNil@cGZLua5Thread@@UAE_NH@Z": "a0c78430",
+   "?IsNumber@cGZLua5Thread@@UAE_NH@Z": "a0c78490",
+   "?IsString@cGZLua5Thread@@UAE_NH@Z": "a0c784f0",
    "?IsTable@cGZLua5Thread@@UAE_NH@Z": "a0c78550",
    "?LessThan@cGZLua5Thread@@UAE_NHH@Z": "a0c78660",
    "?Load@cGZLua5Thread@@UAEHP6APBDPAUlua_State@@PAXPAI@Z1PBD@Z": "a0c786c0",
@@ -5400,10 +5405,15 @@
    "?GetSelection@cGZWinLineInput@@UAE_NAAK0@Z": "a095e812",
    "?GetText@cGZWinLineInput@@UAEIAAVcIGZString@@@Z": "a095e82c",
    "?Init@cGZWinLineInput@@UAE_NXZ": "a095e843",
+   "?OnFocusGained@cGZWinLineInput@@UAE_NPAVcIGZWin@@@Z": "a095e1e1",
+   "?OnMouseMove@cGZWinLineInput@@UAE_NJJI@Z": "a095e182",
+   "?OnMouseUp@cGZWinLineInput@@UAE_NJJI@Z": "a095e1b7",
    "?QueryInterface@cGZWinLineInput@@UAE_NIPAPAX@Z": "a095e9e7",
+   "?SetArea@cGZWinLineInput@@UAEXJJJJ@Z": "a095ea20",
    "?SetCursorLoc@cGZWinLineInput@@UAE_NK@Z": "a095ea9c",
    "?SetEditable@cGZWinLineInput@@UAE_N_N@Z": "a095eab5",
    "?SetFilled@cGZWinLineInput@@UAE_N_N@Z": "a095eafa",
+   "?SetFlag@cGZWinLineInput@@UAEXI_N@Z": "a095eb14",
    "?SetFont@cGZWinLineInput@@UAE_NPAVcIGZFont@@@Z": "a095eb79",
    "?SetFontColor@cGZWinLineInput@@UAE_NJK@Z": "a095ecb9",
    "?SetGutters@cGZWinLineInput@@UAE_NCCCC@Z": "a095ebfe",
@@ -12608,12 +12618,18 @@
  "src/TS/cTSCameraCtrlManager.cpp": {
   "category": "game",
   "functions": {
+   "?ActivateNext@cTSCameraControllerManager@@UAEXXZ": "a0cc3990",
+   "?ActivatePrevious@cTSCameraControllerManager@@UAEXXZ": "a0cc39c0",
+   "?FindController@cTSCameraControllerManager@@UAEHPBD@Z": "a0cc31f0",
+   "?GetController@cTSCameraControllerManager@@UAEPAVcCameraController@@H@Z": "a0cc2df0",
    "?HandleInput@cTSCameraControllerManager@@UAE_NPAVcCameraEvent@@@Z": "a0cc2eb0",
    "?OnEvent@cTSCameraControllerManager@@UAEXPAVcCameraEvent@@@Z": "a0cc3940",
    "?QueryInterface@cTSCameraControllerManager@@UAE_NIPAPAX@Z": "a0cc3510",
    "?Release@cTSCameraControllerManager@@UAEIXZ": "a0cc3680",
+   "?SaveState@cTSCameraControllerManager@@UAE_NPAVcCameraStateWriter@@@Z": "a0cc3800",
    "?SelectByID@cTSCameraControllerManager@@UAE_NI@Z": "a0cc3b50",
-   "?SetTarget@cTSCameraControllerManager@@UAEXPAVcCameraTarget@@@Z": "a0cc3c10"
+   "?SetTarget@cTSCameraControllerManager@@UAEXPAVcCameraTarget@@@Z": "a0cc3c10",
+   "?Update@cTSCameraControllerManager@@UAEXI@Z": "a0cc3da0"
   },
   "locals": {},
   "profile": "cpp"
@@ -22865,6 +22881,7 @@
    "?AddRef@cTSWinBtn@@UAEIXZ": "a06288ed",
    "?AddRef@cTSWinBtn@@W3AEIXZ": "a06288f5",
    "?AddRef@cTSWinBtn@@W7AEIXZ": "a06288fd",
+   "?IsBufferPixelTransparent@cTSWinBtn@@UAE_NHH@Z": "a06290a0",
    "?QueryInterface@cGZWinBtn@@W3AE_NIPAPAX@Z": "a062a725",
    "?QueryInterface@cTSWinBtn@@UAE_NIPAPAX@Z": "a0628ec4",
    "?QueryInterface@cTSWinBtn@@W3AE_NIPAPAX@Z": "a0628ee6",
@@ -28255,7 +28272,10 @@
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??_GcTSWinProcSetPriceDialog@@UAEPAXI@Z": "a06ededa",
+   "?AdjustPrice@cTSWinProcSetPriceDialog@@QAEXH@Z": "a06ee8fe",
+   "?Bind@cTSWinProcSetPriceDialog@@UAEXPAVcBindTarget@@PAUcBindInfo@@@Z": "a06ee812",
    "?DoWinProcMessage@cTSWinProcSetPriceDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06edf01",
+   "?GetName@cTSWinProcSetPriceDialog@@UAEABVcRZString@@XZ": "a06edffa",
    "?InitGUI@cTSWinProcSetPriceDialog@@UAEXXZ": "a06ee2d7",
    "?QueryInterface@cTSWinProcSetPriceDialog@@UAE_NIPAPAX@Z": "a06ee626",
    "?QueryInterface@cTSWinProcSetPriceDialog@@W7AE_NIPAPAX@Z": "a06ee66d",
@@ -28266,6 +28286,10 @@
    "?onDetach@cTSWinProcSetPriceDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06eef25"
   },
   "locals": {
+   "?$TSS0@?1??GetName@cTSWinProcSetPriceDialog@@UAEABVcRZString@@XZ@4HA": "a10ddac4",
+   "??__Fname@?1??GetName@cTSWinProcSetPriceDialog@@UAEABVcRZString@@XZ@YAXXZ": "a0d94ae5",
+   "?name@?1??GetName@cTSWinProcSetPriceDialog@@UAEABVcRZString@@XZ@4V3@A": "a10ddaa4",
+   "__ehhandler$?AdjustPrice@cTSWinProcSetPriceDialog@@QAEXH@Z": "a0d1967d",
    "__ehhandler$?DoWinProcMessage@cTSWinProcSetPriceDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d1967d"
   },
   "profile": "cpp_size"
