@@ -2,6 +2,7 @@
 #include <list>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 // guess: member and method names are inferred from behaviour and the Mac version.
 
@@ -108,12 +109,17 @@ public:
     virtual bool HasRegisteredTrigger(uint32 trigger);  // guess
     virtual bool HasRegisteredId(uint32 id);  // guess
 
-    char mUnknown0C[0x48];  // guess
-    std::vector<cRZAutoRefCount<cITSUICommand>> mCommands;  // guess
-    std::list<cRZAutoRefCount<cITSUICommand>> mRegisteredCommands;  // guess
+    char mUnknown0C[8];  // 0x0c - 0x13 (guess)
+    cRZString mPendingName;   // 0x14 (guess)
+    cRZString mPendingText;   // 0x34 (guess)
+    std::vector<cRZAutoRefCount<cITSUICommand>> mCommands;  // 0x54 (guess)
+    std::list<cRZAutoRefCount<cITSUICommand>> mRegisteredCommands;  // 0x60 (guess)
 };
 
 cTSUICommandTarget::cTSUICommandTarget() {}  // guess
+
+cTSUICommandTarget::~cTSUICommandTarget() {
+}
 
 bool cTSUICommandTarget::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
