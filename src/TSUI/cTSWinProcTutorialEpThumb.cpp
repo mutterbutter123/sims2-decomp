@@ -251,7 +251,7 @@ public:
     cWinPtr<cITSTutorialEpisodeInfo> mInfo;             // guess
 };
 
-cTSWinProcTutorialEpisodeThumbnail::cTSWinProcTutorialEpisodeThumbnail() throw() {}
+cTSWinProcTutorialEpisodeThumbnail::cTSWinProcTutorialEpisodeThumbnail() {}
 
 cTSWinProcTutorialEpisodeThumbnail::~cTSWinProcTutorialEpisodeThumbnail() {}
 
