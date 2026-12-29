@@ -10421,6 +10421,8 @@
  "?flash_callback@cGZWinBtn@@SAXPAX@Z": "a0936a35",
  "?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@XZ": "a01b7b24",
  "?gAppearanceKey@@3UcSimAppearanceKey@@A": "a10dc1d4",
+ "?gAudioEventLock@@3VcRZMutex@@A": "a10cc3f4",
+ "?gAudioEventPool@@3VcSoundInstancePool@@A": "a10cc3e8",
  "?gAudioLogCategory@@3IA": "a0ff5f10",
  "?gAudioMusicLogCategory@@3IA": "a0ff5f18",
  "?gBreakpoints@@3V?$vector@UcTSBreakpoint@@V?$allocator@UcTSBreakpoint@@@std@@@std@@A": "a10da9f4",
