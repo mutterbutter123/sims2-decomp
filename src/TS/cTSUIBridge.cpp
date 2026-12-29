@@ -896,39 +896,19 @@ cITSDialogSource* GetDialogSource();
 
 const char* GetZodiacSignName(int sign);  // guess
 
-class cTSRelationshipInfoBase : public cIGZUnknown {  // guess
+class cTSRelationshipInfo : public cIGZUnknown {  // guess
 public:
-    cTSRelationshipInfoBase() {
-        mField28 |= 0xffffffff;
-        mField04 = 0;
-        mField08 = 0;
-        mField0c = 0;
-        mField10 = 0;
-        mField24 = 0;
-        mField2c = 0;
-        mField30 = 0x01000000;
-        mField34 = 0;
+    cTSRelationshipInfo()
+        : mField04(0)
+        , mField08(0)
+        , mField0c(0)
+        , mField10(0)
+        , mField24(0)
+        , mField28(0xffffffff)
+        , mField2c(0)
+        , mField30(0x01000000)
+        , mField34(0) {
     }
-
-    uint32 mField04;  // guess
-    uint32 mField08;  // guess
-    uint32 mField0c;  // guess
-    uint32 mField10;  // guess
-    uint32 mField14;  // guess
-    uint32 mField18;  // guess
-    uint32 mField1c;  // guess
-    uint32 mField20;  // guess
-    uint32 mField24;  // guess
-    uint32 mField28;  // guess
-    uint32 mField2c;  // guess
-    uint32 mField30;  // guess
-    uint16 mField34;  // guess
-    uint16 mPad36;    // guess
-};
-
-class cTSRelationshipInfo : public cTSRelationshipInfoBase {  // guess
-public:
-    cTSRelationshipInfo();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -949,6 +929,20 @@ public:
     bool UnidentifiedFlag12();  // guess
     bool IsInLove();  // guess
 
+    uint32 mField04;  // guess
+    uint32 mField08;  // guess
+    uint32 mField0c;  // guess
+    uint32 mField10;  // guess
+    uint32 mField14;  // guess
+    uint32 mField18;  // guess
+    uint32 mField1c;  // guess
+    uint32 mField20;  // guess
+    uint32 mField24;  // guess
+    uint32 mField28;  // guess
+    uint32 mField2c;  // guess
+    uint32 mField30;  // guess
+    uint16 mField34;  // guess
+    uint16 mPad36;    // guess
     cRZString mText1;  // guess
     cRZString mText2;  // guess
     cRZString mText3;  // guess
@@ -1253,10 +1247,6 @@ bool cTSUIBridge::GetPersonRelationInfo(cITSPerson* person, cIGZUnknownList* lis
         }
     }
     return false;
-}
-
-// Not matching yet
-cTSRelationshipInfo::cTSRelationshipInfo() {
 }
 
 bool cTSRelationshipInfo::IsValue9Bit0Set() { return (mField2c & 1) != 0; }
