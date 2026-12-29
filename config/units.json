@@ -19922,21 +19922,29 @@
  "src/TS/cTSUserToolModularStairs.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSUserToolModularStairs@@UAE@XZ": "a0699e0d",
    "??_GcTSUserToolModularStairs@@UAEPAXI@Z": "a0699eed",
    "?Activate@cTSUserToolModularStairs@@UAEXXZ": "a069a269",
    "?Deactivate@cTSUserToolModularStairs@@UAEXXZ": "a0699f0f",
    "?GetID@cTSUserToolModularStairs@@UAEIXZ": "a069a3b3",
+   "?HidePlacementFeedback@cTSUserToolModularStairs@@QAEXXZ": "a069a3b9",
    "?KeyCommand@cTSUserToolModularStairs@@UAE_NPAVcIGZMessage2@@_N@Z": "a069a773",
+   "?ObjectGroupAtPoint@cTSUserToolModularStairs@@QAEHHH@Z": "a069b23c",
    "?OnButtonUp@cTSUserToolModularStairs@@UAEXABUcRZPoint@@@Z": "a069a889",
    "?OnClick@cTSUserToolModularStairs@@UAEXABUcTSLocation@@@Z": "a069ab77",
    "?OnDrag@cTSUserToolModularStairs@@UAEXABUcTSLocation@@@Z": "a069a942",
    "?OnMoveLocation@cTSUserToolModularStairs@@UAEXABUcTSLocation@@@Z": "a069a9c2",
    "?OnMovePoint@cTSUserToolModularStairs@@UAEXABUcRZPoint@@@Z": "a069aada",
    "?OnTimer@cTSUserToolModularStairs@@UAEXH@Z": "a069aab0",
+   "?RevertChanges@cTSUserToolModularStairs@@QAEXXZ": "a069ad57",
    "?Shutdown@cTSUserToolModularStairs@@UAE_NXZ": "a069b0b2",
-   "?StateChange@cTSUserToolModularStairs@@UAEXI@Z": "a069b11a"
+   "?StateChange@cTSUserToolModularStairs@@UAEXI@Z": "a069b11a",
+   "?SubmitChanges@cTSUserToolModularStairs@@QAEXXZ": "a069b183",
+   "?TryAutoPlaceStairs@cTSUserToolModularStairs@@QAEXXZ": "a069b293",
+   "?TryPlaceStairsAt@cTSUserToolModularStairs@@QAEXABUcTSLocation@@_NPAUcPlacementTile@@@Z": "a069b401"
   },
   "locals": {
+   "__ehhandler$??1cTSUserToolModularStairs@@UAE@XZ": "a0d58b71",
    "__ehhandler$?KeyCommand@cTSUserToolModularStairs@@UAE_NPAVcIGZMessage2@@_N@Z": "a0d4a699",
    "__ehhandler$?OnButtonUp@cTSUserToolModularStairs@@UAEXABUcRZPoint@@@Z": "a0d589ca"
   },
