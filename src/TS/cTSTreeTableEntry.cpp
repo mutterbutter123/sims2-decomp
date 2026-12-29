@@ -19,7 +19,7 @@ public:
 
 class cITSTreeTableEntry : public cIGZSerializable {
 public:
-    virtual void EntryUnknown06();
+    virtual bool ResetToDefaults(bool flag);  // guess
     virtual void EntryUnknown07();
     virtual void EntryUnknown08();
     virtual void EntryUnknown09();
@@ -66,11 +66,11 @@ public:
     virtual void EntryUnknown50();
     virtual void EntryUnknown51();
     virtual int GetItemCount(int group);  // guess
-    virtual void EntryUnknown53();
-    virtual void EntryUnknown54();
-    virtual void EntryUnknown55();
+    virtual void* GetMotiveAdDelta(int a, int b);  // guess
+    virtual void* GetMotiveAdMin(int a, int b);  // guess
+    virtual void* GetMotiveAdType(int a, int b);  // guess
     virtual void EntryUnknown56();
-    virtual void EntryUnknown57();
+    virtual void* EntryUnknown57(int a, int b, bool c, bool d);  // guess
     virtual void EntryUnknown58();
     virtual void EntryUnknown59();
     virtual void EntryUnknown60();
@@ -108,7 +108,7 @@ public:
     virtual void EntryUnknown92();
     virtual void EntryUnknown93();
     virtual void EntryUnknown94();
-    virtual void EntryUnknown95();
+    virtual void SetAffectsOwnership(bool enabled);  // guess
     virtual void EntryUnknown96();
     virtual void EntryUnknown97();
 };
@@ -125,16 +125,33 @@ public:
     virtual void SetFlag(uint32 mask, bool enabled);  // guess
     virtual int GetItemCount(int group);  // guess
     virtual bool MatchesKey(uint32 id, int value, uint32 index);  // guess
+    virtual bool ResetToDefaults(bool flag);  // guess
+    virtual void* GetMotiveAdDelta(int a, int b);  // guess
+    virtual void* GetMotiveAdMin(int a, int b);  // guess
+    virtual void* GetMotiveAdType(int a, int b);  // guess
+    virtual void SetAffectsOwnership(bool enabled);  // guess
     virtual ~cTSTreeTableEntry();
 
     bool Write(cIGZOStream& stream, bool full);
 
     uint32 mRefCount;   // guess
-    uint32 mUnknown08[2];
+    uint16 mCheckTreeId;   // guess
+    uint16 mActionTreeId;  // guess
+    short mUIDisplayType;  // guess
+    uint16 mPadType;       // guess
     std::vector<std::vector<TreeItem>> mGroups;
-    uint32 mUnknown1c[5];
+    uint32 mUnknown1c[3];
+    uint32 mAttenuation;
+    float mCustomAttenuation;
     uint32 mFlags;
-    uint32 mUnknown34[15];
+    uint32 mIndex;
+    uint32 mAutonomyThreshold;
+    uint32 mJoinIndex;
+    uint32 mFacialAnimType;
+    float mMemoryIterativeMultiplier;
+    uint32 mName[8];
+    uint32 mIconTableIndex;
+    uint32 mIconGuid;
     std::vector<TreeKey> mKeys;
 };
 
@@ -192,4 +209,37 @@ int cTSTreeTableEntry::GetItemCount(int group) {
 bool cTSTreeTableEntry::MatchesKey(uint32 id, int value, uint32 index) {
     if (index >= mKeys.size() || mKeys[index].id != id) return false;
     return mKeys[index].value == value;
+}
+
+bool cTSTreeTableEntry::ResetToDefaults(bool flag) {
+    mFlags = 0x50;
+    mCheckTreeId = 0;
+    mActionTreeId = 0;
+    mIconGuid = 0;
+    mAutonomyThreshold = 0x32;
+    mJoinIndex = 0xffffffff;
+    mMemoryIterativeMultiplier = 0.5f;
+    mIconTableIndex = 1;
+    mAttenuation = 3;
+    return true;
+}
+
+void* cTSTreeTableEntry::GetMotiveAdDelta(int a, int b) {
+    TreeItem* item = static_cast<TreeItem*>(EntryUnknown57(a, b, true, true));
+    return item ? (char*)item + 8 : 0;
+}
+
+void* cTSTreeTableEntry::GetMotiveAdMin(int a, int b) {
+    TreeItem* item = static_cast<TreeItem*>(EntryUnknown57(a, b, true, true));
+    return item ? (char*)item + 6 : 0;
+}
+
+void* cTSTreeTableEntry::GetMotiveAdType(int a, int b) {
+    TreeItem* item = static_cast<TreeItem*>(EntryUnknown57(a, b, true, true));
+    return item ? (char*)item + 4 : 0;
+}
+
+void cTSTreeTableEntry::SetAffectsOwnership(bool enabled) {
+    mFlags &= ~0x40000;
+    if (enabled) mFlags |= 0x40000;
 }

@@ -17,6 +17,15 @@ struct cQuaternion {  // guess
     float v[4];
 };
 
+struct tSavedCameraBookmark {  // guess
+    bool mbValid;
+    char mPadding03[3];
+    cVector3 mPosition;
+    cQuaternion mOrientation;
+    float mUnknown20;
+    char mPadding24[8];
+};
+
 float Dot(const cQuaternion& a, const cQuaternion& b);  // guess
 
 template <class T>
@@ -195,20 +204,21 @@ public:
 class cITSCameraSmoothFirstPersonController : public nGZEvent::cIAbstractBehaviorType {
 public:
     virtual void First15() = 0;  // guess
-    virtual void First16() = 0;  // guess
+    virtual void SaveBookmark(uint32 index) = 0;  // guess
     virtual void First17() = 0;  // guess
     virtual void First18() = 0;  // guess
     virtual void First19() = 0;  // guess
     virtual void First20() = 0;  // guess
     virtual void First21() = 0;  // guess
     virtual void First22() = 0;  // guess
-    virtual void First23() = 0;  // guess
+    virtual void SetMouseCapture(bool capture, bool blocked) = 0;  // guess
     virtual void First24() = 0;  // guess
     virtual void First25() = 0;  // guess
-    virtual void First26() = 0;  // guess
+    virtual cQuaternion GetLookOrientation() = 0;  // guess
     virtual void SetHeading(float heading) = 0;   // guess
     virtual void SetPitch(float pitch) = 0;       // guess
     virtual void UpdateMouseOrientation() = 0;    // guess
+    virtual void SetPlaced(bool placed) = 0;      // guess
 };
 
 struct cGZMessage {
@@ -244,27 +254,41 @@ public:
     virtual void Update(unsigned long time, nGZSceneGraph::cIViewerRefNode* viewer);
     virtual void FillDeviceMap(nGZEvent::cIInputDeviceMap* map);
     virtual bool DoMessage(cGZMessage& message);
+    virtual void SaveBookmark(uint32 index);
+    virtual void SetMouseCapture(bool capture, bool blocked);
+    virtual cQuaternion GetLookOrientation();
+    virtual void SetPitch(float pitch);
+    virtual void SetPlaced(bool placed);
 
-    uint32 mUnknown64[82];  // guess
+    tSavedCameraBookmark mBookmarks[7];  // 0x64, guess
+    uint32 mUnknown198[5];               // guess
     cSmoothedValue<cVector3> mPosition;        // 0x1ac, guess
     uint32 mUnknown1c8[4];                     // guess
     cSmoothedValue<cQuaternion> mOrientation;  // 0x1d8, guess
-    uint32 mUnknown1fc[27];                    // guess
+    uint32 mUnknown1fc[18];                    // guess
+    cQuaternion mLookOrientation;              // 0x244, guess
+    uint32 mUnknown254[5];                     // guess
     bool mbPositionChanged;                    // 0x268, guess
     bool mbOrientationChanged;                 // 0x269, guess
-    uint32 mUnknown26c[6];                     // guess
+    uint32 mUnknown26c[3];                     // guess
+    int mUnknown278;                           // 0x278, guess
+    uint32 mUnknown27c[2];                     // guess
     float mHeadingSensitivity;                 // 0x284, guess
     float mPitchSensitivity;                   // 0x288, guess
     int mLastMouseX;                           // 0x28c, guess
     int mLastMouseY;                           // 0x290, guess
     bool mbUnknown294[2];                      // guess
     bool mbMouseLookAt;                        // 0x296, guess
-    uint32 mUnknown298;                        // guess
+    bool mbUnknown297;                         // guess
+    bool mbUnknown298;                         // guess
+    char mUnknown299[3];                       // guess
     long mMotion[3];                           // 0x29c, guess
     float mHeading;                            // 0x2a8, guess
     float mUnknown2ac;                         // guess
     float mPitch;                              // 0x2b0, guess
-    uint32 mUnknown2b4[4];                     // guess
+    float mMaxPitch;                           // 0x2b4, guess
+    float mMinPitch;                           // 0x2b8, guess
+    uint32 mUnknown2bc[2];                     // guess
     bool mbUnknown2c4;                         // guess
     bool mbInModalDialog;                      // 0x2c5, guess
     bool mbMouseButton;                        // 0x2c6, guess
@@ -368,4 +392,34 @@ bool cTSCameraSmoothFirstPersonController::DoMessage(cGZMessage& message) {
             break;
     }
     return true;
+}
+
+void cTSCameraSmoothFirstPersonController::SaveBookmark(uint32 index) {
+    if (index > 6) return;
+    tSavedCameraBookmark& bookmark = mBookmarks[index];
+    bookmark.mbValid = true;
+    bookmark.mPosition = mPosition.Get();
+    bookmark.mOrientation = mOrientation.Get();
+    bookmark.mUnknown20 = static_cast<float>(mUnknown278);
+}
+
+void cTSCameraSmoothFirstPersonController::SetPitch(float pitch) {
+    mPitch = pitch;
+    if (mMinPitch != 0.0f && mPitch < mMinPitch) mPitch = mMinPitch;
+    if (mMaxPitch != 0.0f && mPitch > mMaxPitch) mPitch = mMaxPitch;
+}
+
+void cTSCameraSmoothFirstPersonController::SetMouseCapture(bool capture, bool blocked) {
+    mbUnknown2c4 = capture;
+    mbUnknown294[0] = blocked;
+    First24();
+}
+
+cQuaternion cTSCameraSmoothFirstPersonController::GetLookOrientation() {
+    return mLookOrientation;
+}
+
+void cTSCameraSmoothFirstPersonController::SetPlaced(bool placed) {
+    mbUnknown297 = placed;
+    mbUnknown298 = placed;
 }

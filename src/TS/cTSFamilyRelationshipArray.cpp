@@ -150,6 +150,26 @@ public:
     virtual bool SetKey(const cGZPersistResourceKey& key);
 };
 
+class cITSStateRegistryOwner : public cIGZUnknown {  // guess
+public:
+    virtual void Owner03();  // guess
+    virtual void Owner04();  // guess
+    virtual void Owner05();  // guess
+    virtual void Owner06();  // guess
+    virtual void Owner07();  // guess
+    virtual void Owner08();  // guess
+    virtual void Owner09();  // guess
+    virtual void Owner10();  // guess
+    virtual void Owner11();  // guess
+    virtual void Owner12();  // guess
+    virtual void Owner13();  // guess
+    virtual void Owner14();  // guess
+    virtual void Owner15();  // guess
+    virtual bool SaveState(cIGZPersistResource* resource, int flags);  // guess
+};
+
+cITSStateRegistryOwner* GetStateRegistry();  // guess
+
 class cTSFamilyRelationshipArray : public cITSFamilyRelationshipArray,
                                    public cITSDataContainer,
                                    public cIGZPersistResource,
@@ -168,6 +188,8 @@ public:
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
     virtual uint32 GetGZCLSID();
+    virtual bool Save();  // guess
+    virtual bool Clear();  // guess
 
     typedef std::map<uint16, cRefHolder<cITSFamilyRelationship> > tData;  // guess
 
@@ -295,3 +317,19 @@ bool cTSFamilyRelationshipArray::Read(cIGZIStream& stream) {
 }
 
 uint32 cTSFamilyRelationshipArray::GetGZCLSID() { return 0x8c870743; }
+
+bool cTSFamilyRelationshipArray::Save() {
+    bool result = false;
+    cITSStateRegistryOwner* owner = GetStateRegistry();
+    if (owner) {
+        result = owner->SaveState(static_cast<cIGZPersistResource*>(this), 0);
+    }
+    mDirty = false;
+    return result;
+}
+
+bool cTSFamilyRelationshipArray::Clear() {
+    mData.clear();
+    mDirty = false;
+    return true;
+}
