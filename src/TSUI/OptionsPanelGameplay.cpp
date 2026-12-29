@@ -525,6 +525,6 @@ void cTSWinProcOptionsPanelGameplay::ShowKissingPointsDialog() {
             codes = source->GetKissingPointsCodes();
     }
     cRZAutoRefCount<cITSKissingPointsCodes> codesRef(codes);
-    if (codesRef)
-        codesRef->Codes03();
+    if (codesRef.mPtr)
+        codesRef.mPtr->Codes03();
 }
