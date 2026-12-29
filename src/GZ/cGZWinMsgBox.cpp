@@ -88,6 +88,7 @@ public:
     virtual bool Shutdown();
 
     bool IsVisible();
+    cGZWin();  // guess: the game builds the window part out of line
     uint32 MakeColor(uint32 r, uint32 g, uint32 b);  // guess: the game's helper at this+0x84
     void SetDragOrigin(long x, long y);  // guess
     void BringToTop();
@@ -107,6 +108,10 @@ public:
     cGZWinDlg();  // guess: the game builds the base part out of line
     virtual bool QueryInterface(uint32 id, void** out);
 };
+
+// guess: the base part is built by its own constructor, as the game does
+cGZWinDlg::cGZWinDlg() {
+}
 
 class cIGZWinMsgBox : public cIGZUnknown {  // guess
 public:
