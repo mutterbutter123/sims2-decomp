@@ -118,6 +118,11 @@ bool cRZSerializableStream::grow_to_hold(uint32 size) {
 bool cRZSerializableStream::grow_to_hold_additional(uint32 size) {
     if (mAllocated - mSize <= size) {
         uint8* oldData = mpData;
+        // The game doesn't check this either: size + 0x80 + mAllocated could wrap.
+        // The only caller is SetVoid, whose size comes from the serialization code
+        // writing bounded in-memory data (strings and fixed-size records); file input
+        // goes through Read/grow_to_hold instead, so an overflowing request can't
+        // reach here.
         uint8* newData = static_cast<uint8*>(operator new[](size + 0x80 + mAllocated));
         if (!newData) return false;
         mpData = newData;
