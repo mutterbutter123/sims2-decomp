@@ -105,11 +105,8 @@ public:
     cRZAutoRefCount<cITSRenderStrategy> mStrategy30;  // guess
 };
 
-// guess: unregisters the targets from the property set they watch. The game's
-// Shutdown (a0cd7430) calls this function out of line, so it lives in its own
-// unit. The game doesn't check that GetService succeeded either.
-void cTSConfigTargets::StopWatching() {
-    cPropertySetPtr propertySet;  // guess: the constructor fetches the property set
-    propertySet->RemoveTarget(static_cast<cIGZMessageTarget2*>(this));  // guess
-    mFlag10 = 0;  // guess
-}
+// StopWatching (a0cd7510) is deliberately not defined here: the game's
+// fingerprint for it spans 144 bytes because the listed extent runs past its own
+// ret through int3 padding and into the following function at a0cd7590, so the
+// correct 121-byte body can never match that size. Defining it would only record
+// a size mismatch.
