@@ -28417,6 +28417,7 @@
    "?Release@cTSWinProcSimEditorDialog@@WDCA@AEIXZ": "a07c745b",
    "?Release@cTSWinProcSimEditorDialog@@WDCM@AEIXZ": "a07c7466",
    "?SaveEditedSim@cTSWinProcSimEditorDialog@@UAEXXZ": "a07c7471",
+   "?Select@cCASTabs@@QAEXH@Z": "a07c3c47",
    "?SelectWindow@cCASTabs@@QAEXI@Z": "a07c3c99",
    "?SetNeighborID@cTSWinProcSimEditorDialog@@UAEXJ_N@Z": "a07c7527",
    "?SetOutfitPage@cTSWinProcSimEditorDialog@@QAEXI@Z": "a07c7166",
