@@ -8842,6 +8842,7 @@
  "?StartCaretTimerBool@cGZWinTextEdit@@QAE_N_N@Z": "a0952420",
  "?StartComposition@cGZWinIMEProxy@@QAEXXZ": "a096ed48",
  "?StartCursor@cTSUserToolBase@@QAEXXZ": "a079ba55",
+ "?StartCursor@cTSUserToolFloorElevation@@QAEXXZ": "a079ba55",
  "?StartDragScrollTimer@cGZWinTextEdit@@QAEXXZ": "a0952476",
  "?StartNextMovie@cGZMadCowPlayer@@QAE_NXZ": "a0c5cfb0",
  "?StartNextMovie@cGZVideoDecoderDshow@@QAE_NXZ": "a0c5f920",
