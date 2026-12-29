@@ -186,6 +186,7 @@ public:
     virtual bool OnOk();                         // guess
     virtual bool OnCancel();                     // guess
     void SetButtonState(uint32 id, bool state);  // guess
+    bool EnableButton(uint32 id, bool enabled);  // guess
 
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
 };
@@ -540,7 +541,8 @@ public:
     virtual void List27(); virtual void List28(); virtual void List29(); virtual void List30();
     virtual void List31(); virtual void List32(); virtual void List33(); virtual void List34();
     virtual void List35(); virtual void List36(); virtual void List37(); virtual void List38();
-    virtual void List39(); virtual void List40(); virtual void List41(); virtual void List42();
+    virtual void List39(); virtual void List40(); virtual void List41();
+    virtual bool List42();  // guess
     virtual void List43(); virtual void List44();
     virtual void ClearSelection();  // guess
 };
@@ -691,4 +693,10 @@ void cTSWinProcTwoListsBaseDialog::OnListBoxSelChanged(uint32 id, bool selected)
         UpdateButtons();
         UpdateDisplay();
     }
+}
+
+void cTSWinProcTwoListsBaseDialog::UpdateButtons() {
+    EnableButton(0x2000, mLists[kList0].mListBox && !mLists[kList0].mListBox->List42());  // guess
+    EnableButton(0x1000, mLists[kList1].mListBox && !mLists[kList1].mListBox->List42());  // guess
+    EnableButton(0x11111111, mSelections[1].size() > 0);  // guess
 }
