@@ -14384,6 +14384,21 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSLoadNeighborhoodController.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSLoadNeighborhoodController@@QAE@XZ": "a0c46be5",
+   "??1cTSLoadNeighborhoodController@@UAE@XZ": "a0c46c58",
+   "?RemoveBonVoyageContent@cTSLoadNeighborhoodController@@QAEXXZ": "a0c483ae",
+   "?RemoveFreeTimeContent@cTSLoadNeighborhoodController@@QAEXXZ": "a0c483d2",
+   "?RemoveNightlifeContent@cTSLoadNeighborhoodController@@QAEXXZ": "a0c480e2"
+  },
+  "locals": {
+   "__ehhandler$??0cTSLoadNeighborhoodController@@QAE@XZ": "a0d87886",
+   "__ehhandler$??1cTSLoadNeighborhoodController@@UAE@XZ": "a0d21e80"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSLoaderReleases.cpp": {
   "category": "game",
   "functions": {
