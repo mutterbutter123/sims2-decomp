@@ -20069,6 +20069,7 @@
  "src/TS/cTSUserToolFloorLevel.cpp": {
   "category": "game",
   "functions": {
+   "?HideEffects@cTSUserToolFloorLevel@@QAEXXZ": "a068e56b",
    "?Init@cTSUserToolFloorLevel@@UAE_NI@Z": "a068e58e",
    "?OnDeactivateTool@cTSUserToolFloorLevel@@UAEXXZ": "a068e4d8",
    "?ShowEffects@cTSUserToolFloorLevel@@QAEXXZ": "a068eb0a",
