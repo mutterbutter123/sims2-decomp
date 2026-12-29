@@ -14,13 +14,14 @@ class cIGZWin;
 class cRZWinProc4;
 
 // Owning pointer whose out-parameter accessor drops the old reference.
+// Same shape as cRZAutoRefCount: the default constructor is trivial and the
+// pointer constructor takes a reference like the shared header does.
 template <class T>
 class cWinPtr {  // guess
 public:
-    // Non-trivial constructor: the AddRef branch makes the enclosing
-    // constructor need an EH frame, like the game's __EH_prolog usage.
-    cWinPtr(T* ptr = 0) : mPtr(ptr) {
-        if (ptr) ptr->AddRef();
+    cWinPtr() : mPtr(0) {}
+    cWinPtr(T* ptr) : mPtr(ptr) {
+        if (mPtr) mPtr->AddRef();
     }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
@@ -432,7 +433,10 @@ public:
     uint32 mInterestID = 0;                       // guess
 };
 
-cTSWinProcInterestThumbnail::cTSWinProcInterestThumbnail() {}  // guess
+// The game's constructor zero-initializes the four owning pointers and the
+// interest id; the pointer constructors only AddRef a non-null window.
+cTSWinProcInterestThumbnail::cTSWinProcInterestThumbnail()
+    : mWindow(0), mBar(0), mText(0), mNeighbor(0), mInterestID(0) {}  // guess
 
 cTSWinProcInterestThumbnail::~cTSWinProcInterestThumbnail() {}
 
