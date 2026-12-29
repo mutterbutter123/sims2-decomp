@@ -12300,12 +12300,14 @@
    "?Release@cTSAudioSoundStitcherManager@@UAEIXZ": "a0233700",
    "?Shutdown@cTSAudioSoundStitcherManager@@UAE_NXZ": "a0233728",
    "?Stop@cTSAudioSoundStitcher@@QAE_NXZ": "a024321f",
+   "?StopAllStitchers@cTSAudioSoundStitcherManager@@QAEXXZ": "a02338ca",
    "?Update@cTSAudioSoundStitcherManager@@UAEXJ@Z": "a0233820"
   },
   "locals": {
    "__ehhandler$?DestroyAllStitchers@cTSAudioSoundStitcherManager@@QAEXXZ": "a0d2028d",
    "__ehhandler$?DoEvent@cTSAudioSoundStitcherManager@@UAE_NPAVcIGZSndEventStd@@@Z": "a0d2101d",
-   "__ehhandler$?DoMessage@cTSAudioSoundStitcherManager@@UAE_NPAVcIGZMessage2@@@Z": "a0d22028"
+   "__ehhandler$?DoMessage@cTSAudioSoundStitcherManager@@UAE_NPAVcIGZMessage2@@@Z": "a0d22028",
+   "__ehhandler$?StopAllStitchers@cTSAudioSoundStitcherManager@@QAEXXZ": "a0d2028d"
   },
   "profile": "cpp_size"
  },
