@@ -24,7 +24,7 @@ public:
     virtual void Bar05();
     virtual void Bar06();
     virtual void Bar07();
-    virtual void SetValue(long value);      // 0x20  guess
+    virtual void SetValue(long value, long a, long b);  // 0x20  guess
     virtual void Bar09();
     virtual void Bar10();
     virtual void SetVisible(bool visible);  // 0x2c  guess
@@ -32,13 +32,49 @@ public:
     virtual void Bar13();
     virtual void Bar14();
     virtual void Bar15();
-    virtual long GetValue(long a, long b);  // 0x40  guess
+    virtual long GetValue();  // 0x40  guess
+};
+
+// guess: the person interface.  Only the vtable slots the game actually calls
+// are named; the placeholders keep the slot numbering honest.
+class cITSPerson : public cIGZUnknown {  // guess
+public:
+    virtual void PersonUnknown03();
+    virtual void PersonUnknown04();
+    virtual void PersonUnknown05();
+    virtual void PersonUnknown06();
+    virtual void PersonUnknown07();
+    virtual void PersonUnknown08();
+    virtual void PersonUnknown09();
+    virtual int GetMotive(int motive, int b);  // 0x28  guess
+};
+
+// guess: the sim description interface.  Only the vtable slot the game
+// actually calls is named; the placeholders keep the slot numbering honest.
+class cITSSimDescription : public cIGZUnknown {  // guess
+public:
+    virtual void Description03();
+    virtual void Description04();
+    virtual void Description05();
+    virtual void Description06();
+    virtual void Description07();
+    virtual void Description08();
+    virtual void Description09();
+    virtual void Description10();
+    virtual void Description11();
+    virtual void Description12();
+    virtual void Description13();
+    virtual void Description14();
+    virtual void Description15();
+    virtual short GetSkillLevel(int skill);  // 0x40  guess
 };
 
 class cSkillBars {  // guess
 public:
     void Reset();  // guess
     void Clear();  // guess
+    void SetPerson(cITSPerson* person);  // guess
+    void SetDescription(cITSSimDescription* description);  // guess
 
     uint32 mUnknown00;                              // guess
     cRZAutoRefCount<cIGZWinBar> mBars[10];          // guess
@@ -48,7 +84,7 @@ void cSkillBars::Reset() {
     for (int i = 0; i < 10; i++) {
         cIGZWinBar* bar = mBars[i];
         if (bar) {
-            bar->SetValue(bar->GetValue(0, 0));
+            bar->SetValue(bar->GetValue(), 0, 0);
             bar->SetVisible(true);
         }
     }
@@ -57,5 +93,35 @@ void cSkillBars::Reset() {
 void cSkillBars::Clear() {
     for (int i = 0; i < 10; i++) {
         mBars[i] = 0;
+    }
+}
+
+void cSkillBars::SetPerson(cITSPerson* person) {
+    if (person != 0) {
+        for (unsigned skill = 9; skill <= 18; skill++) {
+            cIGZWinBar* bar = mBars[skill - 9];
+            if (bar) {
+                short value = (short)person->GetMotive(skill, 1);
+                bar->SetValue(value, 0, 0);
+                bar->SetVisible(true);
+            }
+        }
+    } else {
+        Reset();
+    }
+}
+
+void cSkillBars::SetDescription(cITSSimDescription* description) {
+    if (description != 0) {
+        for (unsigned skill = 9; skill <= 18; skill++) {
+            cIGZWinBar* bar = mBars[skill - 9];
+            if (bar) {
+                short value = description->GetSkillLevel(skill);
+                bar->SetValue(value, 0, 0);
+                bar->SetVisible(true);
+            }
+        }
+    } else {
+        Reset();
     }
 }
