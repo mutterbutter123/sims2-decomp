@@ -7427,6 +7427,8 @@
  "?MeasureLayoutMargins@cTSWinProcGrid@@QAEXPAVcIGZWin@@II@Z": "a074689f",
  "?MeasureLine@cHTMLDrawContext@@QAE_NAAJ@Z": "a097d17e",
  "?Merge@cRZRect@@QAEXABU1@@Z": "a0930140",
+ "?MergeWith@cRZRect@@AAEXPBU1@@Z": "a093325a",
+ "?MergeWith@cRZRect@@QAEXPBU1@@Z": "a093325a",
  "?Method1000@cTSPerson@@QAEHH@Z": "a05197d0",
  "?Method101a@cTSPerson@@QAEFH@Z": "a051b170",
  "?Method127@cTSObject@@UAE_NXZ": "a053dc00",
