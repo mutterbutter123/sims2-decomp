@@ -430,6 +430,7 @@ cITSResourceFactory* GetResourceFactory();
 
 class cTerrainMessageRegistration {  // guess
 public:
+    ~cTerrainMessageRegistration();
     void Attach(cIGZMessageTarget2* target, int value);  // guess
     void RemoveAll(cIGZMessageTarget2* target, int value);  // guess
     int mUnknown[2];
@@ -441,7 +442,7 @@ class cTSUIThumbnailService : public cTSUIService,
                               public cITSDataContainer {
 public:
     cTSUIThumbnailService();
-    virtual ~cTSUIThumbnailService();
+    virtual ~cTSUIThumbnailService() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -518,7 +519,7 @@ public:
     tGroupMap mGroups;
     tGroupMap mSimGroups;
     std::map<uint32, cRZAutoRefCount<cIGZUnknown> > mUnknown40;  // guess
-    int mUnknown48;
+    cRZAutoRefCount<cIGZUnknown> mUnknown48;  // guess
     tStateMap mStateMap;
     uint32 mLotGroup;
     uint32 mUnknown70;
@@ -530,6 +531,8 @@ public:
 };
 
 cTSUIThumbnailService::cTSUIThumbnailService() {}
+
+cTSUIThumbnailService::~cTSUIThumbnailService() throw() {}
 
 bool cTSUIThumbnailService::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
