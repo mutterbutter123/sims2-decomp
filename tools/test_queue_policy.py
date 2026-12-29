@@ -5,7 +5,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import body_review
 import claim
@@ -73,6 +73,51 @@ class Queue(unittest.TestCase):
         self.assertEqual(decide(earlier, "x"), [(7, "claim")])
         issue["labels"] = [dict(name="claim")]
         self.assertEqual(decide(earlier), [])
+
+    def test_duplicate_special_members(self):
+        for stub, body in [
+            ("Widget::Widget() {}", "Widget::Widget()\n    : flag(1) {}"),
+            ("Widget::~Widget() = default;", "Widget::~Widget() { Stop(); }"),
+        ]:
+            old = {"original.cpp": stub}
+            new = dict(old, **{"other.cpp": body})
+            error, = body_review.duplicates(old, new)
+            self.assertIn("original.cpp:1", error)
+            self.assertIn("other.cpp:1", error)
+            self.assertFalse(list(body_review.duplicates(new, new)))
+            self.assertFalse(list(body_review.duplicates(old, {"other.cpp": body})))
+
+    def test_duplicate_in_unchanged_file(self):
+        def git(*args):
+            if args[0] == "diff":
+                return b"" if "--diff-filter=D" in args else b"src/New.cpp\n"
+            if args[0] == "grep":
+                return b"HEAD:src/New.cpp\nHEAD:src/Old.cpp\n"
+            if args[0] == "ls-tree":
+                return b""
+            return b"Widget::~Widget() = default;" if "Old.cpp" in args[1] else b"Widget::~Widget() {}"
+
+        units = {"src/New.cpp": {"functions": {"??1Widget@@": "a0000001"}, "profile": "cpp"}}
+        with patch.object(body_review, "git", git), patch.object(body_review, "units_at", return_value=units):
+            with self.assertRaisesRegex(SystemExit, "src/Old.cpp"):
+                body_review.check("base")
+
+    def test_special_member_exclusions(self):
+        old = {"widget.cpp": "Widget::Widget() {}"}
+        for text in ("Widget::Widget(int n) {}", "Widget::Widget();",
+                     "// Widget::Widget() {}", 'const char* s = "Widget::Widget() {}";',
+                     "namespace Other {\nWidget::Widget() {}\n}", "#if ENABLED\nWidget::Widget() {}\n#endif"):
+            self.assertFalse(list(body_review.duplicates(old, dict(old, other=text))))
+
+    def test_split_guidance(self):
+        old = {"src/Widget.cpp": {"profile": "cpp"}}
+        path = "src/WidgetClear.cpp"
+        code = "void Widget::Clear() {}"
+        def warnings(profile):
+            return list(body_review.split_warnings(path, code, old, {**old, path: {"profile": profile}}))
+        self.assertIn("prevent inlining", warnings("cpp")[0])
+        self.assertFalse(warnings("cpp_size"))
+        self.assertTrue(list(body_review.split_warnings(path, "", old, old)))
 
     def test_bodies(self):
         code = "int Example::Read() { return 1; }"
