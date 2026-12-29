@@ -24807,6 +24807,7 @@
    "??1cTSWinProcFindRoommateDialog@@UAE@XZ": "a071eab6",
    "??_GcTSWinProcFindRoommateDialog@@UAEPAXI@Z": "a071eb74",
    "?AsITSObjectDialog@cTSWinProcFindRoommateDialog@@UAEPAVcITSObjectDialog@@XZ": "a01490a0",
+   "?GetSelectedName@cTSWinProcFindRoommateDialog@@QBE_NPAVcIGZString@@@Z": "a071ed5e",
    "?OnButton@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fbd9",
    "?OnCancel@cTSWinProcFindRoommateDialog@@QAE_NXZ": "a071f407",
    "?OnShowInfo@cTSWinProcFindRoommateDialog@@QAE_NXZ": "a071f42e",
