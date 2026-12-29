@@ -8604,6 +8604,7 @@
  "?Stop@cTSPipRenderer@@QAEXXZ": "a0620643",
  "?Stop@cTSVisualEffect@@UAEXH@Z": "a0beacd0",
  "?Stop@cTSWinAnimationRecorder@@QAEX_N@Z": "a077674b",
+ "?StopAllSounds@cTSAudioSoundStitcher@@QAEXXZ": "a0243716",
  "?StopAllSounds@cTSAudioSoundStitcherManager@@QAEXXZ": "a0233784",
  "?StopAllStitchers@cTSAudioSoundStitcherManager@@QAEXXZ": "a02338ca",
  "?StopAnimations@cTSWinProcWantThumbnail@@QAEXXZ": "a0665553",

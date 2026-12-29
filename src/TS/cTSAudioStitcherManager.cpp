@@ -227,6 +227,7 @@ public:
     cRZAutoRefCount<cIGZUnknown> mSoundInstance;  // guess
     bool Stop();                                  // guess
     void Update(long elapsed);                    // guess
+    void StopAllSounds();                         // guess: a0243716, per-stitcher stop invoked by StopAllStitchers
 };
 
 bool cTSAudioSoundStitcher::Stop() {
@@ -342,6 +343,14 @@ void cTSAudioSoundStitcherManager::DestroyAllStitchers() {
         cRZAutoRefCount<cTSAudioSoundStitcher> stitcher(*it);
         stitcher->Stop();
         it = mStitchers.erase(it);
+    }
+}
+
+void cTSAudioSoundStitcherManager::StopAllStitchers() {
+    std::list<cTSAudioSoundStitcher*>::iterator it = mStitchers.begin(), end = mStitchers.end();
+    for (; it != end; ++it) {
+        cRZAutoRefCount<cTSAudioSoundStitcher> stitcher(*it);
+        stitcher->StopAllSounds();
     }
 }
 
