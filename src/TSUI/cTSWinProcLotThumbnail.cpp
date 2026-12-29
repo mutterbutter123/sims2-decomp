@@ -15,7 +15,9 @@ struct cGZMessage {  // guess
 template <class T>
 class cWinPtr {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
+    cWinPtr(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -218,6 +220,8 @@ void PlayCatalogSound(int window, int type, uint32 sound, int id, int data);
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
+    // The constructor is defined out of line in the game (cRZWinProc4.cpp).
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
