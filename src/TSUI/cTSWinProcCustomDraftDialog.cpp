@@ -3,9 +3,36 @@
 
 #include "cRZString.h"
 
+template <class T>
+class cRefHolder {  // guess
+public:
+    // Not matching yet
+    cRefHolder(T* object = 0) : mPtr(object) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    ~cRefHolder() {
+        if (mPtr) mPtr->Release();
+    }
+    T* mPtr;
+};
+
+class cTSImgFileFilter {  // guess
+public:
+    // Not matching yet
+    cTSImgFileFilter(cIGZUnknown* filter) : mFilter(filter) {}  // guess
+    virtual bool QueryInterface(uint32 id, void** out);  // guess
+    virtual uint32 AddRef();  // guess
+    virtual uint32 Release();  // guess
+    virtual bool Matches(cIGZUnknown* file);  // guess
+
+    cRefHolder<cIGZUnknown> mFilter;  // guess
+};
+
 class cDraftGrid : public cIGZUnknown {  // guess
 public:
     bool GetSelection(cRZString& name, bool& locked);  // guess
+    void SetDirectory(const cRZString& directory, bool append, cTSImgFileFilter* filter);  // guess
     uint32 mUnknown04[40];  // guess
     int mSelectionCount;  // guess
 };
@@ -15,6 +42,10 @@ struct cGZMessage {  // guess
     uint32 mData1;  // guess
     uint32 mData2;  // guess
     uint32 mData3;  // guess
+};
+
+struct cRZRect {  // guess
+    int left, top, right, bottom;
 };
 
 class cIGZWin;
@@ -84,10 +115,69 @@ public:
     virtual void Win40();
     virtual void Win41();
     virtual void Win42();
-    virtual void Win43();
+    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
     virtual void Win44();
     virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
+    virtual void Win46();
+    virtual void Win47();
+    virtual void Win48();
+    virtual long GetWidth();   // guess
+    virtual long GetHeight();  // guess
+    virtual void Win51(); virtual void Win52(); virtual void Win53(); virtual void Win54();
+    virtual void Win55(); virtual void Win56(); virtual void Win57(); virtual void Win58();
+    virtual void Win59(); virtual void Win60(); virtual void Win61(); virtual void Win62();
+    virtual void Win63(); virtual void Win64(); virtual void Win65(); virtual void Win66();
+    virtual void Win67(); virtual void Win68(); virtual void Win69(); virtual void Win70();
+    virtual void Win71(); virtual void Win72(); virtual void Win73(); virtual void Win74();
+    virtual void Win75(); virtual void Win76(); virtual void Win77(); virtual void Win78();
+    virtual void Win79(); virtual void Win80(); virtual void Win81(); virtual void Win82();
+    virtual void Win83(); virtual void Win84(bool value); virtual void Win85(); virtual void Win86();
+    virtual void Win87(); virtual void Win88(); virtual void Win89(); virtual void Win90();
+    virtual void Win91(); virtual void Win92(); virtual void Win93(); virtual void Win94();
+    virtual void Win95(); virtual void Win96(); virtual void Win97(); virtual void Win98();
+    virtual void Win99(); virtual void Win100(); virtual void Win101(); virtual void Win102();
+    virtual void Win103(); virtual void Win104(); virtual void Win105();
 };
+
+struct cGZGimexPixelType {  // guess
+    // Not matching yet
+    cGZGimexPixelType(long type) : mType(type), mBits(GetBits(type)) {}
+    // Not matching yet
+    cGZGimexPixelType(const cGZGimexPixelType& other) : mType(other.mType), mBits(other.mBits) {}
+    long GetBits(long type);  // guess
+    long mType;
+    long mBits;
+};
+
+class cIGZBuffer : public cIGZUnknown {  // guess
+public:
+    virtual bool Init(long width, long height, cGZGimexPixelType type);  // guess
+    virtual void Buffer04();
+    virtual void Buffer05();
+    virtual void Buffer06();
+    virtual void Buffer07();
+    virtual void Buffer08();
+    virtual void Buffer09();
+    virtual void Buffer10();
+    virtual void Buffer11();
+    virtual const cRZRect& GetArea();  // guess
+};
+
+class cIGZWinBMP : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* AsIGZWin();                   // guess
+    virtual void SetImage(cIGZBuffer* image);      // guess
+    virtual bool GetImage(uint32 iid, void** out); // guess
+};
+
+class cITSResourceFactory : public cIGZUnknown {  // guess
+public:
+    virtual bool GetClassObject(uint32 classID, uint32 iid, void** out);  // guess
+};
+
+cITSResourceFactory* GetResourceFactory();  // guess
+bool StretchBlit(void* destination, void* source, int* sourceRect,
+                 int* destinationRect, int* clip);  // guess
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
 
@@ -138,6 +228,83 @@ public:
 
 class cITSObjectDialog : public cIGZUnknown {};  // guess
 
+class cIGZPersistResourceFactory : public cIGZUnknown {};  // guess
+
+class cIGZPersistResourceManager : public cIGZUnknown {  // guess
+public:
+    virtual void ManagerUnknown03();  // guess
+    virtual void ManagerUnknown04();  // guess
+    virtual void ManagerUnknown05();  // guess
+    virtual void ManagerUnknown06();  // guess
+    virtual void ManagerUnknown07();  // guess
+    virtual void ManagerUnknown08();  // guess
+    virtual void ManagerUnknown09();  // guess
+    virtual void ManagerUnknown10();  // guess
+    virtual void ManagerUnknown11();  // guess
+    virtual void ManagerUnknown12();  // guess
+    virtual void ManagerUnknown13();  // guess
+    virtual void ManagerUnknown14();  // guess
+    virtual void ManagerUnknown15();  // guess
+    virtual void ManagerUnknown16();  // guess
+    virtual void ManagerUnknown17();  // guess
+    virtual void ManagerUnknown18();  // guess
+    virtual void ManagerUnknown19();  // guess
+    virtual void ManagerUnknown20();  // guess
+    virtual void ManagerUnknown21();  // guess
+    virtual bool FindFactoryByType(uint32 type, cIGZPersistResourceFactory** out);  // guess
+};
+
+class cResourceManagerPtr {  // guess
+public:
+    cResourceManagerPtr();
+    ~cResourceManagerPtr();
+    cIGZPersistResourceManager* mPtr;  // guess
+};
+
+void LoadResourceString(uint32 group, cIGZString& out, int id, int a, int language);
+
+class cITSObject : public cIGZUnknown {  // guess
+public:
+    virtual void Object03();
+    virtual void Object04();
+    virtual void Object05();
+    virtual void Object06();
+    virtual void Object07();
+    virtual void Object08();
+    virtual bool GetSceneObject(uint32 clsid, uint32 iid, void** out);  // guess
+};
+
+class cISGObject : public virtual cIGZUnknown {  // guess
+public:
+    virtual void SGObject_0(); virtual void SGObject_1(); virtual void SGObject_2(); virtual void SGObject_3();
+    virtual void SGObject_4(); virtual void SGObject_5(); virtual void SGObject_6(); virtual void SGObject_7();
+    virtual void SGObject_8(); virtual void SGObject_9(); virtual void SGObject_10(); virtual void SGObject_11();
+    virtual void SGObject_12(); virtual void SGObject_13(); virtual void SGObject_14(); virtual void SGObject_15();
+    virtual void SGObject_16(); virtual void SGObject_17(); virtual void SGObject_18(); virtual void SGObject_19();
+    virtual void SGObject_20(); virtual void SGObject_21(); virtual void SGObject_22(); virtual void SGObject_23();
+    virtual void SGObject_24(); virtual void SGObject_25(); virtual void SGObject_26(); virtual void SGObject_27();
+    virtual void SGObject_28(); virtual void SGObject_29(); virtual void SGObject_30(); virtual void SGObject_31();
+    virtual void SGObject_32(); virtual void SGObject_33(); virtual void SGObject_34(); virtual void SGObject_35();
+    virtual void SGObject_36(); virtual void SGObject_37(); virtual void SGObject_38(); virtual void SGObject_39();
+    virtual void SGObject_40(); virtual void SGObject_41(); virtual void SGObject_42(); virtual void SGObject_43();
+    virtual void SGObject_44(); virtual void SGObject_45(); virtual void SGObject_46(); virtual void SGObject_47();
+    virtual void SGObject_48(); virtual void SGObject_49(); virtual void SGObject_50(); virtual void SGObject_51();
+    virtual void SGObject_52(); virtual void SGObject_53(); virtual void SGObject_54(); virtual void SGObject_55();
+    virtual void SGObject_56(); virtual void SGObject_57(); virtual void SGObject_58(); virtual void SGObject_59();
+    virtual void SGObject_60(); virtual void SGObject_61(); virtual void SGObject_62(); virtual void SGObject_63();
+    virtual void SGObject_64(); virtual void SGObject_65(); virtual void SGObject_66(); virtual void SGObject_67();
+    virtual void SGObject_68(); virtual void SGObject_69(); virtual void SGObject_70(); virtual void SGObject_71();
+    virtual void SGObject_72(); virtual void SGObject_73(); virtual void SGObject_74(); virtual void SGObject_75();
+    virtual void SGObject_76(); virtual void SGObject_77(); virtual void SGObject_78(); virtual void SGObject_79();
+    virtual void SGObject_80(); virtual void SGObject_81(); virtual void SGObject_82(); virtual void SGObject_83();
+    virtual void SGObject_84(); virtual void SGObject_85(); virtual void SGObject_86(); virtual void SGObject_87();
+    virtual void SGObject_88(); virtual void SGObject_89(); virtual void SGObject_90(); virtual void SGObject_91();
+    virtual void SGObject_92(); virtual void SGObject_93(); virtual void SGObject_94(); virtual void SGObject_95();
+    virtual void SGObject_96(); virtual void SGObject_97(); virtual void SGObject_98(); virtual void SGObject_99();
+    virtual void SGObject_100(); virtual void SGObject_101(); virtual void SGObject_102(); virtual void SGObject_103();
+    virtual void SetMaterial(const char* material, const char* subset, bool flag);  // guess
+};
+
 class cTSWinProcBaseObjectDialog : public cTSWinProcBaseDialog, public cITSObjectDialog {
 public:
     virtual ~cTSWinProcBaseObjectDialog();
@@ -147,7 +314,8 @@ public:
     virtual bool OnOk();      // guess
     virtual bool OnCancel();  // guess
 
-    uint32 mUnknown10[4];  // guess
+    uint32 mUnknown10[3];  // guess
+    cITSObject* mUnknown1c;  // guess
 };
 
 class cITSWinProcCustomDraftDialog : public cIGZUnknown {};  // guess
@@ -173,7 +341,9 @@ public:
     void ReadDraft();  // guess
     bool ValidateDraft();  // guess
     bool PrepareDraft();  // guess
-    void CommitDraft();  // guess
+    bool CommitDraft();  // guess
+    void DrawPicture();  // guess
+    void HidePreview();  // guess
     void Apply();          // guess
     void InitTabs();       // guess
     void InitGrid();       // guess
@@ -184,26 +354,98 @@ public:
     void UpdatePrice();    // guess
     void UpdateButtons();  // guess
 
-    cWinPtr<cDraftGrid> mGrid;     // guess
-    cIGZUnknown* mUnknown28;        // guess
-    cWinPtr<cIGZUnknown> mPreview;  // guess
-    cWinPtr<cIGZUnknown> mList;     // guess
-    uint32 mUnknown34;  // guess
-    uint32 mSelectedTab;  // guess
-    uint32 mUnknown3c;              // guess
-    cRZString mString40;            // guess
-    uint32 mUnknown60[24];          // guess
-    cWinPtr<cIGZUnknown> mText;     // guess
+    cWinPtr<cDraftGrid> mGrid;        // guess
+    cWinPtr<cIGZUnknown> mUnknown28;  // guess
+    cWinPtr<cIGZUnknown> mPreview;    // guess
+    cWinPtr<cIGZUnknown> mList;       // guess
+    uint32 mUnknown34;                // guess
+    uint32 mSelectedTab;              // guess
+    uint32 mUnknown3c;                // guess
+    cRZString mString40;              // guess
+    cRZString mString60;              // guess
+    cRZString mString80;              // guess
+    cRZString mStringA0;              // guess
+    cWinPtr<cIGZUnknown> mText;       // guess
 };
 
 bool GetCurrentLotSegment(void** outSegment);  // guess
 
 namespace custom_painting {  // guess
+bool SaveMaterial(const cRZString& material, const cRZString& pictureName,
+                  cIGZUnknown* segment);  // guess
 bool SaveTexture(cIGZUnknown* painting, const cRZString& pictureName,
                  cIGZUnknown* segment);  // guess
 }
 
 cTSWinProcCustomDraftDialog::~cTSWinProcCustomDraftDialog() {}
+
+bool cTSWinProcCustomDraftDialog::PrepareDraft() {
+    cWinPtr<cIGZUnknown> segment;
+    GetCurrentLotSegment(segment.AsPPVoid());
+    return custom_painting::SaveMaterial(mString80, mString40, segment);
+}
+
+void cTSWinProcCustomDraftDialog::InitGrid() {
+    mDialog->GetChildAs(0xb000, 0xc12cea13, mPreview.AsPPVoid());
+    if (mPreview) {
+        cWinPtr<cIGZBuffer> image;
+        static_cast<cIGZWinBMP*>(mPreview.mPtr)->GetImage(0x20732180, image.AsPPVoid());
+        if (!image) {
+            GetResourceFactory()->GetClassObject(0xc470d325, 0x20732180, image.AsPPVoid());
+            long width = static_cast<cIGZWinBMP*>(mPreview.mPtr)->AsIGZWin()->GetWidth();
+            long height = static_cast<cIGZWinBMP*>(mPreview.mPtr)->AsIGZWin()->GetHeight();
+            image->Init(width, height, cGZGimexPixelType(9));
+            static_cast<cIGZWinBMP*>(mPreview.mPtr)->SetImage(image);
+        }
+    }
+}
+
+bool cTSWinProcCustomDraftDialog::CommitDraft() {
+    if (!mUnknown1c) return false;
+    cRZAutoRefCount<cISGObject> scene;
+    if (!mUnknown1c->GetSceneObject(0xfa1c39f7, 0xfa1c39ed, (void**)scene.AsPPObj()))
+        return false;
+    scene->SetMaterial(mString60.ToChar(), mStringA0.ToChar(), true);
+    return true;
+}
+
+void cTSWinProcCustomDraftDialog::UpdatePrice() {
+    DrawPicture();
+    if (mPreview) {
+        cWinPtr<cIGZBuffer> image;
+        static_cast<cIGZWinBMP*>(mPreview.mPtr)->GetImage(0x20732180, image.AsPPVoid());
+        if (image && mUnknown28) {
+            cRZRect sourceRect = static_cast<cIGZBuffer*>(mUnknown28.mPtr)->GetArea();
+            cRZRect destRect = image->GetArea();
+            StretchBlit(image.mPtr, mUnknown28.mPtr, reinterpret_cast<int*>(&sourceRect),
+                        reinterpret_cast<int*>(&destRect), 0);
+            static_cast<cIGZWinBMP*>(mPreview.mPtr)->AsIGZWin()->Win105();
+            static_cast<cIGZWinBMP*>(mPreview.mPtr)->AsIGZWin()->Win84(true);
+        } else {
+            HidePreview();
+        }
+    }
+}
+
+void cTSWinProcCustomDraftDialog::InitTabs() {
+    if (mList) return;
+    cResourceManagerPtr manager;
+    cRZAutoRefCount<cIGZPersistResourceFactory> factory;
+    if (manager.mPtr->FindFactoryByType(0x856ddbac, factory.AsPPObj())) {
+        factory->QueryInterface(0x2ffbb60, reinterpret_cast<void**>(mList.AsPPObj()));
+    }
+    if (!mList) {
+        GetResourceFactory()->GetClassObject(0xa2ffb5d3, 0x2ffbb60, mList.AsPPVoid());
+    }
+}
+
+void cTSWinProcCustomDraftDialog::UpdatePreview() {
+    if (!mGrid) return;
+    cRZString name;
+    LoadResourceString(0x10ede041, name, 1, 0, -1);
+    cTSImgFileFilter filter(mList);
+    mGrid->SetDirectory(name, false, &filter);
+}
 
 bool cTSWinProcCustomDraftDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
