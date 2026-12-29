@@ -14,7 +14,8 @@ struct cRZRect {  // guess
     bool Contains(const cRZPoint& point) const;
     void Merge(const cRZRect& rect);
 
-    void MergeWith(const cRZRect* rect);  // guess: the helper the game calls from Merge
+private:
+    void MergeWith(const cRZRect* rect);  // guess
 };
 
 void cRZRect::Merge(const cRZRect& rect)
@@ -26,6 +27,19 @@ void cRZRect::Merge(const cRZRect& rect)
     copy.mRight = rect.mRight;
     copy.mBottom = rect.mBottom;
     MergeWith(&copy);
+}
+
+void cRZRect::MergeWith(const cRZRect* rect)
+{
+    // The game's field order is left, right, top, bottom.
+    if (mLeft > rect->mLeft)
+        mLeft = rect->mLeft;
+    if (mRight < rect->mRight)
+        mRight = rect->mRight;
+    if (mTop > rect->mTop)
+        mTop = rect->mTop;
+    if (mBottom < rect->mBottom)
+        mBottom = rect->mBottom;
 }
 
 bool cRZRect::operator==(const cRZRect& other) const {
