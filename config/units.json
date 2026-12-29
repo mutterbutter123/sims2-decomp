@@ -28686,6 +28686,7 @@
  "src/TSUI/cTSWinProcSimlessLotValueUI.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcSimlessLotValueUI@@UAE@XZ": "a062d26b",
    "??_GcTSWinProcSimlessLotValueUI@@UAEPAXI@Z": "a062d2de",
    "?HideWindow@cTSWinProcSimlessLotValueUI@@UAEXXZ": "a062d365",
    "?Init@cTSWinProcSimlessLotValueUI@@UAE_NPAX0@Z": "a062de12",
@@ -28699,7 +28700,9 @@
    "?Shutdown@cTSWinProcSimlessLotValueUI@@UAE_NPAX0@Z": "a062df03",
    "?onBtnClicked@cTSWinProcSimlessLotValueUI@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a062de90"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinProcSimlessLotValueUI@@UAE@XZ": "a0d18b50"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcSims2IntroDialog.cpp": {
