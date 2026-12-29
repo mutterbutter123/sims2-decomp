@@ -393,6 +393,14 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cFreshScore_Ctor.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cFreshScore@@QAE@XZ": "a0b0e2d8"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/GZ/cGZAllocatorService.cpp": {
   "category": "game",
   "functions": {
