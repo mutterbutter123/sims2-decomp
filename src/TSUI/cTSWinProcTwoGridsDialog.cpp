@@ -84,6 +84,9 @@ public:
 
     uint32 mUnknown0c[38];  // guess
     int mItemTotal;         // guess
+
+    uint32 GetOwnerTag();     // guess
+    void ClearSelection();    // guess
 };
 
 class cTSWinProcTwoGridsDialogBase : public cTSWinProcBaseObjectDialog {
@@ -104,7 +107,7 @@ public:
 
     cRZAutoRefCount<cTSWinProcGrid> mGrid0;  // guess
     cRZAutoRefCount<cTSWinProcGrid> mGrid1;  // guess
-    uint32 mUnknown28;                       // guess
+    bool mGrid0Selected;                      // guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
@@ -141,6 +144,20 @@ bool cTSWinProcTwoGridsDialogBase::OnButtonPressed(uint32 id) {
 void cTSWinProcTwoGridsDialogBase::UpdateButtons() {
     EnableButton(0x2000, mGrid0 && mGrid0->mItemTotal);
     EnableButton(0x1000, mGrid1 && mGrid1->mItemTotal);
+}
+
+void cTSWinProcTwoGridsDialogBase::OnGridSelChanged(uint32 id) {
+    if (!mGrid0 || !mGrid1) return;
+    if (id == mGrid0->GetOwnerTag()) {
+        if (!mGrid0Selected) {
+            if (mGrid1) mGrid1->ClearSelection();
+            mGrid0Selected = true;
+        }
+    } else if (mGrid0Selected) {
+        if (mGrid0) mGrid0->ClearSelection();
+        mGrid0Selected = false;
+    }
+    UpdateButtons();
 }
 
 void cTSWinProcTwoGridsDialogBase::Refresh() {
