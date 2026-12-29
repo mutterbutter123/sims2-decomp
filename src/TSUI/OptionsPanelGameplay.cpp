@@ -318,6 +318,54 @@ public:
 
 class cITSWinProcOptionsPanelGameplay : public cIGZUnknown {};  // guess
 
+// The mode source service hands out the subsystem that owns the kissing
+// points codes; the exact interface names below are guesses, only the
+// vtable slot positions matter for the call sites.
+class cITSKissingPointsCodes : public cIGZUnknown {  // guess
+public:
+    virtual void Codes03();  // guess: the method ShowKissingPointsDialog calls
+};
+
+class cITSKissingCodesSource : public cIGZUnknown {  // guess
+public:
+    virtual void Source03();
+    virtual void Source04();
+    virtual void Source05();
+    virtual void Source06();
+    virtual void Source07();
+    virtual void Source08();
+    virtual void Source09();
+    virtual void Source10();
+    virtual void Source11();
+    virtual void Source12();
+    virtual void Source13();
+    virtual void Source14();
+    virtual void Source15();
+    virtual void Source16();
+    virtual void Source17();
+    virtual void Source18();
+    virtual void Source19();
+    virtual void Source20();
+    virtual void Source21();
+    virtual void Source22();
+    virtual cITSKissingPointsCodes* GetKissingPointsCodes();  // guess: vtable slot 0x5c
+};
+
+class cITSModeSource : public cIGZUnknown {  // guess
+public:
+    virtual void Mode03();
+    virtual void Mode04();
+    virtual cITSKissingCodesSource* GetKissingCodesSource();  // guess: vtable slot 0x14
+};
+
+class cModeSourceRef {  // guess
+public:
+    cModeSourceRef();
+    ~cModeSourceRef();
+    cITSModeSource* operator->() const { return mPtr; }
+    cITSModeSource* mPtr;
+};
+
 class cTSWinProcOptionsPanelGameplay : public cTSWinProcOptionsSubPanel,
                                        public cITSWinProcOptionsPanelGameplay {
 public:
@@ -445,4 +493,17 @@ void cTSWinProcOptionsPanelGameplay::RefreshPanel() {
         }
     }
     cTSWinProcOptionsSubPanel::RefreshPanel();
+}
+
+void cTSWinProcOptionsPanelGameplay::ShowKissingPointsDialog() {
+    cModeSourceRef modeSource;
+    cITSKissingPointsCodes* codes = 0;
+    if (modeSource.mPtr) {
+        cITSKissingCodesSource* source = modeSource.mPtr->GetKissingCodesSource();
+        if (source)
+            codes = source->GetKissingPointsCodes();
+    }
+    cRZAutoRefCount<cITSKissingPointsCodes> codesRef(codes);
+    if (codesRef)
+        codesRef->Codes03();
 }
