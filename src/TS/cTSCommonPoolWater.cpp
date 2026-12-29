@@ -250,16 +250,6 @@ void cTSCommonPoolWater::Update(float seconds) {
     if (mbRunning && mbDirty) UpdateGomezWater(seconds);
 }
 
-// guess: the game keeps a fixed simulation time step in a global; 1/30 s matches its value.
-void cTSCommonPoolWater::UpdateGomezWater(float seconds) {
-    const float step = 1.0f / 30.0f;  // guess
-    mTime += seconds;
-    while (mTime >= step) {
-        mTime -= step;
-        UpdateGomezWaterSingleStep(step);
-    }
-}
-
 // Not matching yet
 void cTSCommonPoolWater::AddWaterBlob(int x, int y, float amount, int radius) {
     if (!mCurrent->mData.empty()) {
