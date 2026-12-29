@@ -11655,13 +11655,17 @@
  "src/TS/cTSAudioDtors.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSAudioSoundStitcher@@UAE@XZ": "a02431ae",
    "??_GcTSAudioMusicDirectory@@UAEPAXI@Z": "a0237053",
    "??_GcTSAudioMusicManagerState@@UAEPAXI@Z": "a0239cf7",
    "??_GcTSAudioResourceFileNameToResKeyConverter@@UAEPAXI@Z": "a02339a7",
    "??_GcTSAudioResourceMemoryBuffer@@UAEPAXI@Z": "a023b4f1",
-   "??_GcTSAudioSoundStitcher@@UAEPAXI@Z": "a0243200"
+   "??_GcTSAudioSoundStitcher@@UAEPAXI@Z": "a0243200",
+   "?_Tidy@?$list@PAVcTSAudioSoundStitcherInstance@@V?$allocator@PAVcTSAudioSoundStitcherInstance@@@std@@@std@@AAEXXZ": "a0217d42"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSAudioSoundStitcher@@UAE@XZ": "a0d18e90"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSAudioEvent.cpp": {
