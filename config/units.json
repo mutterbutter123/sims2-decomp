@@ -10832,6 +10832,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cPackageInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsInstalled@cPackageInfo@@QBE_NXZ": "a0ccb2b0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cParseError.cpp": {
   "category": "game",
   "functions": {
