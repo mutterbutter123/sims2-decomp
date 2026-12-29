@@ -490,12 +490,63 @@ public:
     uint8 mData[0x28];
 };
 
+template <class T>
+class cRefHolder {  // guess
+public:
+    // Not matching yet
+    cRefHolder(T* ptr) : mPtr(ptr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    ~cRefHolder() {
+        if (mPtr) mPtr->Release();
+    }
+    // Not matching yet
+    T* operator->() const { return mPtr; }
+    // Not matching yet
+    operator T*() const { return mPtr; }
+
+private:
+    T* mPtr;
+};
+
+class cRZMessage2Standard : public cIGZUnknown {  // guess
+public:
+    static void* operator new(size_t size);
+    cRZMessage2Standard();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Message03();
+    virtual void Message04();
+    virtual void SetType(uint32 type);  // guess
+
+    virtual void Message06();
+    virtual void Message07();
+    virtual void Message08();
+    virtual void Message09();
+    virtual void Message10();
+    virtual void SetData1(uint32 value);  // guess
+    virtual void Message12();
+    virtual void Message13();
+    virtual void Message14();
+    virtual void Message15();
+    virtual void SetData2(uint32 value);  // guess
+    virtual void Message17();
+    virtual void Message18();
+    virtual void Message19();
+    virtual void Message20();
+    virtual void SetData3(uint32 value);  // guess
+
+    uint32 mUnknown04[10];  // guess
+};
+
 class cTSMessageServer {  // guess
 public:
     virtual void Unknown00();
     virtual void Unknown04();
     virtual void Unknown08();
-    virtual void Unknown0c();
+    virtual bool SendImmediate(cRZMessage2Standard* message);  // guess
     virtual void SendMessage(cTSWantMessage* message, int priority);  // guess
 };
 
@@ -1065,4 +1116,15 @@ bool cTSNHoodTerrain::DoMessage(cIGZMessage2* message) {
     default:
         return false;
     }
+}
+
+void cTSNHoodTerrain::SendMessageA(uint32 type, int x, int z, int which) {
+    cTSMessageServer* server = GetMessageServer();
+    cRefHolder<cRZMessage2Standard> message(new cRZMessage2Standard);
+    // The game uses the message without checking whether allocation succeeded.
+    message->SetType(type);
+    message->SetData1(x);
+    message->SetData2(z);
+    message->SetData3(which);
+    server->SendImmediate(message);
 }
