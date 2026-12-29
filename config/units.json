@@ -20304,6 +20304,7 @@
    "??$_Emplace_reallocate@ABQAVcITSUserToolUndoable@@@?$vector@PAVcITSUserToolUndoable@@V?$allocator@PAVcITSUserToolUndoable@@@std@@@std@@AAEPAPAVcITSUserToolUndoable@@QAPAV2@ABQAV2@@Z": "a021825a",
    "??$_Uninitialized_move@PAPAVcITSUserToolUndoable@@V?$allocator@PAVcITSUserToolUndoable@@@std@@@std@@YAPAPAVcITSUserToolUndoable@@QAPAV1@0PAPAV1@AAV?$allocator@PAVcITSUserToolUndoable@@@0@@Z": "a0141ad1",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??1cTSUserToolUndoManager@@UAE@XZ": "a0774712",
    "??_GcTSUserToolUndoManager@@UAEPAXI@Z": "a077475a",
    "?CanRedo@cTSUserToolUndoManager@@UAE_NXZ": "a0774779",
    "?CanUndo@cTSUserToolUndoManager@@UAE_NXZ": "a0774783",
@@ -20318,11 +20319,14 @@
    "?_Calculate_growth@?$vector@PAVcITSUserToolUndoable@@V?$allocator@PAVcITSUserToolUndoable@@@std@@@std@@ABEII@Z": "a014396a",
    "?_Change_array@?$vector@PAVcITSUserToolUndoable@@V?$allocator@PAVcITSUserToolUndoable@@@std@@@std@@AAEXQAPAVcITSUserToolUndoable@@II@Z": "a01439be",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy@?$vector@PAVcITSUserToolUndoable@@V?$allocator@PAVcITSUserToolUndoable@@@std@@@std@@AAEXXZ": "a01441c5",
    "?_Xlength@?$vector@PAVcITSUserToolUndoable@@V?$allocator@PAVcITSUserToolUndoable@@@std@@@std@@CAXXZ": "a01443b0",
    "?allocate@?$allocator@PAVcITSUserToolUndoable@@@std@@QAEPAPAVcITSUserToolUndoable@@I@Z": "a01443c6",
    "?erase@?$vector@PAVcITSUserToolUndoable@@V?$allocator@PAVcITSUserToolUndoable@@@std@@@std@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@PAVcITSUserToolUndoable@@@std@@@std@@@2@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@PAVcITSUserToolUndoable@@@std@@@std@@@2@0@Z": "a01bf8a8"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSUserToolUndoManager@@UAE@XZ": "a0d18a50"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolUndoable.cpp": {
