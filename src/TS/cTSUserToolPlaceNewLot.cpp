@@ -250,10 +250,8 @@ public:
     bool mbSpecialType;       // 12e, guess
 };
 
-// Not matching yet
-cTSUserToolPlaceNewLot::~cTSUserToolPlaceNewLot() {
-    Shutdown();
-}
+// The destructor is defined in src/TS/cTSUserToolPlaceNewLot_b.cpp so that the
+// Shutdown call is not inlined into it, as the game's code does.
 
 bool cTSUserToolPlaceNewLot::Init(cIGZVariant* args) {
     cTSUserToolPlaceLotBase::Init(args);

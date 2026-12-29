@@ -1,0 +1,36 @@
+// cTSUserToolPlaceNewLot destructor: kept in its own source file because the
+// game's destructor has no EH frame (it tail-calls the base class destructor
+// with a jmp and never calls __EH_prolog), so it must be compiled without
+// /EHsc (profile cpp_size_noeh), while the main class file uses cpp_size.
+// The game's destructor sets both vftables, calls Shutdown out-of-line and
+// tail-calls the base class destructor.
+#include "IGZUnknown.h"
+
+class cITSPlaceNewLot : public cIGZUnknown {  // guess
+public:
+    virtual void Lot03();        // guess
+    virtual void Lot04();        // guess
+    virtual void SetLocation(long x, long y);  // guess
+    virtual void SetRotation(long rotation);   // guess
+    virtual bool IsOKToPlaceLot();             // guess
+};
+
+class cTSUserToolPlaceLotBase : public cIGZUnknown {  // guess
+public:
+    virtual ~cTSUserToolPlaceLotBase();
+    virtual bool Shutdown();
+
+    char pad04[0xe4];  // the real class's members, offsets 0x04..0xe7
+};
+
+class cTSUserToolPlaceNewLot : public cTSUserToolPlaceLotBase, public cITSPlaceNewLot {
+public:
+    virtual ~cTSUserToolPlaceNewLot();
+    virtual bool Shutdown();
+
+    char padEC[0x44];  // guess: the real class's members start at 0xec
+};
+
+cTSUserToolPlaceNewLot::~cTSUserToolPlaceNewLot() {
+    Shutdown();
+}
