@@ -33,11 +33,11 @@ public:
     virtual void EntryUnknown17();
     virtual void EntryUnknown18();
     virtual void EntryUnknown19();
-    virtual void EntryUnknown20();
+    virtual void SetAllowSubQueue(bool enabled);  // guess
     virtual void EntryUnknown21();
-    virtual void EntryUnknown22();
+    virtual void SetAllowOnSelf(bool enabled);  // guess
     virtual void EntryUnknown23();
-    virtual void EntryUnknown24();
+    virtual void SetOverrideDisable(bool enabled);  // guess
     virtual void EntryUnknown25();
     virtual void EntryUnknown26();
     virtual void EntryUnknown27();
@@ -53,9 +53,9 @@ public:
     virtual void EntryUnknown37();
     virtual void EntryUnknown38();
     virtual void EntryUnknown39();
-    virtual void EntryUnknown40();
+    virtual void SetDebugOnly(bool enabled);  // guess
     virtual void EntryUnknown41();
-    virtual void EntryUnknown42();
+    virtual void SetAutoFirstSelect(bool enabled);  // guess
     virtual void EntryUnknown43();
     virtual void EntryUnknown44();
     virtual void EntryUnknown45();
@@ -130,6 +130,11 @@ public:
     virtual void* GetMotiveAdMin(int a, int b);  // guess
     virtual void* GetMotiveAdType(int a, int b);  // guess
     virtual void SetAffectsOwnership(bool enabled);  // guess
+    virtual void SetAllowSubQueue(bool enabled);  // guess
+    virtual void SetAllowOnSelf(bool enabled);  // guess
+    virtual void SetOverrideDisable(bool enabled);  // guess
+    virtual void SetDebugOnly(bool enabled);  // guess
+    virtual void SetAutoFirstSelect(bool enabled);  // guess
     virtual ~cTSTreeTableEntry();
 
     bool Write(cIGZOStream& stream, bool full);
@@ -242,4 +247,29 @@ void* cTSTreeTableEntry::GetMotiveAdType(int a, int b) {
 void cTSTreeTableEntry::SetAffectsOwnership(bool enabled) {
     mFlags &= ~0x40000;
     if (enabled) mFlags |= 0x40000;
+}
+
+void cTSTreeTableEntry::SetAllowSubQueue(bool enabled) {
+    mFlags &= ~0x4000;
+    if (enabled) mFlags |= 0x4000;
+}
+
+void cTSTreeTableEntry::SetAllowOnSelf(bool enabled) {
+    mFlags &= ~0x100000;
+    if (enabled) mFlags |= 0x100000;
+}
+
+void cTSTreeTableEntry::SetOverrideDisable(bool enabled) {
+    mFlags &= ~0x200000;
+    if (enabled) mFlags |= 0x200000;
+}
+
+void cTSTreeTableEntry::SetDebugOnly(bool enabled) {
+    mFlags &= ~0x80;
+    if (enabled) mFlags |= 0x80;
+}
+
+void cTSTreeTableEntry::SetAutoFirstSelect(bool enabled) {
+    mFlags &= ~0x100;
+    if (enabled) mFlags |= 0x100;
 }

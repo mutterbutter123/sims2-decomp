@@ -234,6 +234,19 @@ Large PRs remain manual merges. Protected project files still require maintainer
 
 ## Submission checklist
 
+Before splitting a class across source files, search for its existing definitions and registrations.
+The build checks individual object files, so two matching objects can still define the same member.
+Keep one definition of each constructor signature and destructor. An out-of-class `= default`
+counts. Remove a temporary table-emission constructor when adding its real definition.
+Share the class declaration and remove placeholder files that only include a header or contain unused helpers.
+
+Start in the existing source file. A different required compiler profile can justify a new file.
+If a method only matches when separated to stop inlining, keep investigating or leave it out.
+For a genuine source boundary, describe the evidence in the PR. Preflight flags same-profile
+splits for review and rejects newly duplicated unambiguous zero-argument special members.
+After a hold, check the current review comment and change the source before resubmitting.
+Merging main alone does not resolve a source finding.
+
 Most held pull requests miss one of these points. Maintainer rounds follow them too.
 
 1. **Branch:** new for this pull request, with current upstream main merged in.

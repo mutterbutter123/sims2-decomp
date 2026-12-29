@@ -219,6 +219,7 @@ public:
     virtual void SetPitch(float pitch) = 0;       // guess
     virtual void UpdateMouseOrientation() = 0;    // guess
     virtual void SetPlaced(bool placed) = 0;      // guess
+    virtual void SetVelocitySensitivity(float value) = 0;  // guess
 };
 
 struct cGZMessage {
@@ -259,6 +260,7 @@ public:
     virtual cQuaternion GetLookOrientation();
     virtual void SetPitch(float pitch);
     virtual void SetPlaced(bool placed);
+    virtual void SetVelocitySensitivity(float value);
 
     tSavedCameraBookmark mBookmarks[7];  // 0x64, guess
     uint32 mUnknown198[5];               // guess
@@ -288,7 +290,8 @@ public:
     float mPitch;                              // 0x2b0, guess
     float mMaxPitch;                           // 0x2b4, guess
     float mMinPitch;                           // 0x2b8, guess
-    uint32 mUnknown2bc[2];                     // guess
+    float mVelocitySensitivity;                // 0x2bc, guess
+    uint32 mUnknown2c0;                        // guess
     bool mbUnknown2c4;                         // guess
     bool mbInModalDialog;                      // 0x2c5, guess
     bool mbMouseButton;                        // 0x2c6, guess
@@ -407,6 +410,10 @@ void cTSCameraSmoothFirstPersonController::SetPitch(float pitch) {
     mPitch = pitch;
     if (mMinPitch != 0.0f && mPitch < mMinPitch) mPitch = mMinPitch;
     if (mMaxPitch != 0.0f && mPitch > mMaxPitch) mPitch = mMaxPitch;
+}
+
+void cTSCameraSmoothFirstPersonController::SetVelocitySensitivity(float value) {
+    if (value >= 0.0f && value <= 1.0f) mVelocitySensitivity = value;
 }
 
 void cTSCameraSmoothFirstPersonController::SetMouseCapture(bool capture, bool blocked) {
