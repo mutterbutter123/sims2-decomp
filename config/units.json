@@ -21721,12 +21721,16 @@
  "src/TSUI/cTSKissingCodeThumbnail.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSKissingPointsCodeThumbnail@@QAE@XZ": "a07d9792",
    "??_GcTSKissingPointsCodeThumbnail@@UAEPAXI@Z": "a07d9937",
    "?QueryInterface@cTSKissingPointsCodeThumbnail@@UAE_NIPAPAX@Z": "a07d9a39",
+   "?SetReward@cTSKissingPointsCodeThumbnail@@QAEXJPAVcIGZWin@@@Z": "a07d9ce9",
    "?onAttach@cTSKissingPointsCodeThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d9d8b",
    "?onCommand@cTSKissingPointsCodeThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d9e50"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??0cTSKissingPointsCodeThumbnail@@QAE@XZ": "a0d6bb6a"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSKissingEnterCodeDialog.cpp": {
