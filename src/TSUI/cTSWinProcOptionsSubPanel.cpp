@@ -98,6 +98,7 @@ public:
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
+    cRZWinProc4();  // guess: defined out of line, so the sub-panel ctor calls it
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -142,6 +143,7 @@ public:
 
 class cTSMessageRegistration {  // guess
 public:
+    cTSMessageRegistration();  // guess: defined out of line, so the sub-panel ctor calls it
     ~cTSMessageRegistration();
     void Register(cIGZMessageTarget2* target, int flags);    // guess
     void Unregister(cIGZMessageTarget2* target, int flags);  // guess
