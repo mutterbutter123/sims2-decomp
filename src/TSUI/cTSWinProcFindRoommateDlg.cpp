@@ -12,6 +12,38 @@ public:
     virtual void D03();
     virtual void D04();
     virtual short GetSimID();  // guess
+    virtual void D06();        // guess
+    virtual void D07();        // guess
+    virtual void D08();        // guess
+    virtual void D09();        // guess
+    virtual void D10();        // guess
+    virtual void D11();        // guess
+    virtual void D12();        // guess
+    virtual void D13();        // guess
+    virtual void D14();        // guess
+    virtual void D15();        // guess
+    virtual void D16();        // guess
+    virtual void D17();        // guess
+    virtual void D18();        // guess
+    virtual void D19();        // guess
+    virtual void D20();        // guess
+    virtual void D21();        // guess
+    virtual void D22();        // guess
+    virtual void D23();        // guess
+    virtual void D24();        // guess
+    virtual void D25();        // guess
+    virtual void D26();        // guess
+    virtual void D27();        // guess
+    virtual void D28();        // guess
+    virtual void D29();        // guess
+    virtual void D30();        // guess
+    virtual void D31();        // guess
+    virtual void D32();        // guess
+    virtual void D33();        // guess
+    virtual void D34();        // guess
+    virtual void D35();        // guess
+    virtual void D36();        // guess
+    virtual bool GetName(cIGZString* name);  // guess
 };
 
 struct cGZMessage {  // guess
@@ -327,6 +359,15 @@ void cTSWinProcFindRoommateDialog::ShowSim(uint32 id) {
     UpdatePersonality();
     UpdateSkills();
     UpdateList();
+}
+
+bool cTSWinProcFindRoommateDialog::GetSelectedName(cIGZString* name) const {
+    if (mDescription != 0) {
+        if (mDescription->GetName(name) != false) {
+            return true;
+        }
+    }
+    return false;
 }
 
 void cTSWinProcFindRoommateDialog::UpdateName() {
