@@ -29050,12 +29050,17 @@
  "src/TSUI/cTSWinProcTraitsCtrl.cpp": {
   "category": "game",
   "functions": {
+   "??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a01cbd45",
+   "??1cTSWinProcTraitsCtrl@@UAE@XZ": "a075e1d6",
    "??_GcTSWinProcTraitsCtrl@@UAEPAXI@Z": "a075e255",
    "?DoWinProcMessage@cTSWinProcTraitsCtrl@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a075e274",
    "?onAttach@cTSWinProcTraitsCtrl@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a075e467",
    "?onDetach@cTSWinProcTraitsCtrl@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a075e483"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a0d18a50",
+   "__ehhandler$??1cTSWinProcTraitsCtrl@@UAE@XZ": "a0d18e90"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcTryOnDialog.cpp": {
