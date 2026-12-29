@@ -22100,6 +22100,12 @@
  "src/TSUI/cTSUICommandTarget.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Destroy_range@V?$allocator@V?$cRZAutoRefCount@VcITSUICommand@@@@@std@@@std@@YAXPAV?$cRZAutoRefCount@VcITSUICommand@@@@QAV1@AAV?$allocator@V?$cRZAutoRefCount@VcITSUICommand@@@@@0@@Z": "a02226cc",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcITSUICommand@@@@PAX@std@@@std@@@?$_List_node@V?$cRZAutoRefCount@VcITSUICommand@@@@PAX@std@@SAXAAV?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcITSUICommand@@@@PAX@std@@@1@PAU01@@Z": "a0213db2",
+   "??$_Freenode@V?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcITSUICommand@@@@PAX@std@@@std@@@?$_List_node@V?$cRZAutoRefCount@VcITSUICommand@@@@PAX@std@@SAXAAV?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcITSUICommand@@@@PAX@std@@@1@PAU01@@Z": "a0213e55",
+   "??1cTSUICommandTarget@@UAE@XZ": "a073e08b",
+   "??_G?$cRZAutoRefCount@VcITSUICommand@@@@QAEPAXI@Z": "a021450d",
    "??_GcTSUICommandTarget@@UAEPAXI@Z": "a073e0d0",
    "?AttemptExecuteCommand@cTSUICommandTarget@@UAE_NPAVcITSUICommand@@@Z": "a073e0ef",
    "?DispatchById@cTSUICommandTarget@@UAE_NIJPAXI@Z": "a073e2f7",
@@ -22108,9 +22114,15 @@
    "?HasRegisteredId@cTSUICommandTarget@@UAE_NI@Z": "a073e417",
    "?HasRegisteredTrigger@cTSUICommandTarget@@UAE_NI@Z": "a073e3db",
    "?QueryInterface@cTSUICommandTarget@@UAE_NIPAPAX@Z": "a073e448",
-   "?QueryInterface@cTSUICommandTarget@@W7AE_NIPAPAX@Z": "a073e485"
+   "?QueryInterface@cTSUICommandTarget@@W7AE_NIPAPAX@Z": "a073e485",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$list@V?$cRZAutoRefCount@VcITSUICommand@@@@V?$allocator@V?$cRZAutoRefCount@VcITSUICommand@@@@@std@@@std@@AAEXXZ": "a0217d42",
+   "?_Tidy@?$vector@V?$cRZAutoRefCount@VcITSUICommand@@@@V?$allocator@V?$cRZAutoRefCount@VcITSUICommand@@@@@std@@@std@@AAEXXZ": "a022586c",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??_G?$cRZAutoRefCount@VcITSUICommand@@@@QAEPAXI@Z": "a0d18e90"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSUICommandTargetWindow.cpp": {
