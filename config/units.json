@@ -11473,6 +11473,8 @@
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Free_non_head@V?$allocator@U?$_List_node@PAVcITSAudioAmbienceSceneNode@@PAX@std@@@std@@@?$_List_node@PAVcITSAudioAmbienceSceneNode@@PAX@std@@SAXAAV?$allocator@U?$_List_node@PAVcITSAudioAmbienceSceneNode@@PAX@std@@@1@PAU01@@Z": "a01af7ef",
+   "??0?$list@PAVcITSAudioAmbienceSceneNode@@V?$allocator@PAVcITSAudioAmbienceSceneNode@@@std@@@std@@QAE@XZ": "a0141d1c",
+   "??0cTSAudioAmbienceSceneCache@@QAE@XZ": "a023e694",
    "??1cTSAudioAmbienceSceneCache@@UAE@XZ": "a023e6ea",
    "??_GcTSAudioAmbienceSceneCache@@UAEPAXI@Z": "a023e704",
    "?AddNode@cTSAudioAmbienceSceneCache@@UAEXPAVcITSAudioAmbienceSceneNode@@_N@Z": "a023e723",
@@ -11484,7 +11486,9 @@
    "?_Tidy@?$vector@PAVcITSAudioAmbienceScenePartition@@V?$allocator@PAVcITSAudioAmbienceScenePartition@@@std@@@std@@AAEXXZ": "a01441c5",
    "?clear@?$list@PAVcITSAudioAmbienceSceneNode@@V?$allocator@PAVcITSAudioAmbienceSceneNode@@@std@@@std@@QAEXXZ": "a0232e3b"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??0cTSAudioAmbienceSceneCache@@QAE@XZ": "a0d22d3b"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSAudioAmbienceSystem.cpp": {
