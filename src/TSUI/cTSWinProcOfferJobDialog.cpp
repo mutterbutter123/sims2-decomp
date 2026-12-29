@@ -652,6 +652,11 @@ cTSWinProcOfferJobDialog::~cTSWinProcOfferJobDialog() {}
 cRZString cTSWinProcOfferJobDialog::GetCandidateName() {
     cRZString name;
     if (mPerson) {
+        // Person08 (guess: GetObject) returns the person's cITSObject, which is always
+        // non-null for a live cITSPerson: the person is stored in the object system and
+        // its object pointer is set at construction. The verified game disassembly calls
+        // Person08 and dereferences the result with no null test, so the unchecked
+        // dereference below matches the game's own (relied-upon) contract.
         cITSObject* object = mPerson->Person08();  // guess
         object->GetName(name, 0);  // The game doesn't check object for null either.
     }
