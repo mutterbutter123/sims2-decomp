@@ -399,4 +399,16 @@ void cTSUserToolGardenPlot::OnDrag(const cTSLocation& location) {
     }
 }
 
+void cTSUserToolGardenPlot::EndOperation() {
+    if (mbDragging) {
+        RemoveUndoItem(mRenderer);
+    } else {
+        mRenderer->Shutdown();
+    }
+    cIClassFactory* factory = GetService();
+    factory->CreateInstance(0x2c167860, mRenderer.AsPPVoid());
+    mbUnknown71 = false;
+    UpdateCursor();
+}
+
 cTSUserToolGardenPlot::~cTSUserToolGardenPlot() throw() {}  // guess
