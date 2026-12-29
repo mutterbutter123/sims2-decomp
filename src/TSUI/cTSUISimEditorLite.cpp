@@ -19,7 +19,11 @@ template <class T>
 class cAutoPtr {  // guess
 public:
     cAutoPtr() : mPtr(0) {}
-    ~cAutoPtr();
+    // Not matching yet: the game has no standalone ??1?AV?$cAutoPtr@@... symbol, so this
+    // destructor is only emitted inline inside ??1cTSUISimEditorLite@@UAE@XZ (a05eb234).
+    ~cAutoPtr() {
+        if (mPtr) mPtr->Release();
+    }
     void** AsPPVoid() {
         if (mPtr) {
             T* old = mPtr;
@@ -101,6 +105,14 @@ public:
     char mBaseData[0x30 - 4];  // guess
 };
 
+// guess: the editor data block embedded at 0x38. Only the destructor matters
+// here; its definition lives in the game (??1SimEditorData@@QAE@XZ).
+class SimEditorData {  // guess
+public:
+    ~SimEditorData();  // guess
+    unsigned char mUnknown00[0x30];  // guess
+};
+
 class cTSUISimEditorLite : public cRZUnknown, public cTSUISimEditorBase {
 public:
     cTSUISimEditorLite();
@@ -112,7 +124,7 @@ public:
     virtual void SetCurrentSim(void* sim);
     virtual void SetHairColor(uint32 color);
 
-    char mData38[0x68 - 0x38];             // guess
+    SimEditorData mEditorData;            // guess: 0x38..0x68
     cITSSimView* mView;                    // guess
     char mData6c[0x310 - 0x6c];            // guess
     cAutoPtr<cITSSimDescription> mSim;     // guess
@@ -122,6 +134,8 @@ public:
 };
 
 cTSUISimEditorLite::cTSUISimEditorLite() {}  // guess
+
+cTSUISimEditorLite::~cTSUISimEditorLite() {}  // guess
 
 bool cTSUISimEditorLite::QueryInterface(uint32 id, void** out) {
     if (id != 0x4bb92320) return cRZUnknown::QueryInterface(id, out);
