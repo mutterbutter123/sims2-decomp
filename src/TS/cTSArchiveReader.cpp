@@ -364,12 +364,6 @@ cTSArchiveFile* CreateArchiveFile() {  // guess
     return new cTSArchiveFile();
 }
 
-// The game checks whether the CRC is non-zero by comparing it against a zeroed cTSCrc128 with a
-// pointer-walking dword loop (two pointers advance while a byte counter counts 12 down to 0, and
-// the compiler fuses the counter step and the >= 0 test into an adjacent sub/jae pair). A memcmp
-// against a zeroed local reproduces that loop exactly.
-// Defined at the end of the file so GetPackageFileInfo (above) emits a real call to it, like the game.
-bool cPackageInfo::IsInstalled() const {
-    cTSCrc128 zero;
-    return memcmp(&mCrc, &zero, sizeof(cTSCrc128)) != 0;
-}
+// cPackageInfo::IsInstalled is declared above but defined in src/TS/cPackageInfo.cpp: the game's
+// GetPackageFileInfo calls it as a separate function, and defining it in this TU would let the
+// compiler inline it here instead of emitting the call.
