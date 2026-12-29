@@ -5736,6 +5736,9 @@
  "src/GZ/cGZWinMsgBox.cpp": {
   "category": "game",
   "functions": {
+   "??0cGZWinDlg@@QAE@XZ": "a0952858",
+   "??0cGZWinMsgBox@@QAE@XZ": "a0952874",
+   "??0cRZString@@QAE@XZ": "a0144f5b",
    "?AsIGZWin@cGZWinMsgBox@@UAEPAVcIGZWin@@XZ": "a095296f",
    "?CreateDlg@cGZWinMsgBox@@UAE_NABVcIGZString@@I@Z": "a09529b5",
    "?CreateMessageDlg@cGZWinMsgBox@@UAE_NABVcIGZString@@0I@Z": "a0952976",
@@ -20057,6 +20060,7 @@
  "src/TS/cTSUserToolFloorLevel.cpp": {
   "category": "game",
   "functions": {
+   "?HideEffects@cTSUserToolFloorLevel@@QAEXXZ": "a068e56b",
    "?Init@cTSUserToolFloorLevel@@UAE_NI@Z": "a068e58e",
    "?OnDeactivateTool@cTSUserToolFloorLevel@@UAEXXZ": "a068e4d8",
    "?ShowEffects@cTSUserToolFloorLevel@@QAEXXZ": "a068eb0a",
