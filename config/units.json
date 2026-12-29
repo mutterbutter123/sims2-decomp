@@ -21911,6 +21911,7 @@
    "??_GcTSWinProcOptionsPanelGameplay@@UAEPAXI@Z": "a0650c6e",
    "?QueryInterface@cTSWinProcOptionsPanelGameplay@@UAE_NIPAPAX@Z": "a0650cd0",
    "?RefreshPanel@cTSWinProcOptionsPanelGameplay@@UAEXXZ": "a0650d25",
+   "?ShowKissingPointsDialog@cTSWinProcOptionsPanelGameplay@@QAEXXZ": "a0651162",
    "?onAttach@cTSWinProcOptionsPanelGameplay@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06511db",
    "?onBtnClickedID@cTSWinProcOptionsPanelGameplay@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0651388",
    "?onDetach@cTSWinProcOptionsPanelGameplay@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06514c0"
@@ -21918,6 +21919,7 @@
   "locals": {
    "__ehhandler$??1cTSWinProcOptionsPanelGameplay@@UAE@XZ": "a0d18d70",
    "__ehhandler$?RefreshPanel@cTSWinProcOptionsPanelGameplay@@UAEXXZ": "a0d1fdfd",
+   "__ehhandler$?ShowKissingPointsDialog@cTSWinProcOptionsPanelGameplay@@QAEXXZ": "a0d54414",
    "__ehhandler$?onAttach@cTSWinProcOptionsPanelGameplay@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5444d",
    "__ehhandler$?onBtnClickedID@cTSWinProcOptionsPanelGameplay@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d54476"
   },
