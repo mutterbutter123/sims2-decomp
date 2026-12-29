@@ -4127,6 +4127,8 @@
  "??_7cTSUICollectionsSupport@@6BcTSUIService@@@": "a0df3324",
  "??_7cTSUICollegeSupport@@6BcITSUICollegeSupport@@@": "a0df343c",
  "??_7cTSUICollegeSupport@@6BcTSUIService@@@": "a0df341c",
+ "??_7cTSUICommand@@6BcITSUICommand@@@": "a0df5908",
+ "??_7cTSUICommand@@6BcRZUnknown@@@": "a0df58ec",
  "??_7cTSUICommandManager@@6BcIGZMessageTarget2@@@": "a0df5a30",
  "??_7cTSUICommandManager@@6BcITSUICommandManager@@@": "a0df5a04",
  "??_7cTSUICommandManager@@6BcTSUIService@@@": "a0df59d8",
