@@ -5247,6 +5247,7 @@
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Resize@U_Value_init_tag@std@@@?$vector@EV?$allocator@E@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a01a89bc",
+   "??0cGZWinIMEComposition@@QAE@XZ": "a096ca20",
    "??0cRZString@@QAE@XZ": "a0144f5b",
    "?AddRef@cGZWinIMEComposition@@UAEIXZ": "a096cdb6",
    "?ClearCompositionFlag@cGZWinIMEComposition@@UAEXJ@Z": "a096ce71",
