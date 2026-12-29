@@ -146,7 +146,30 @@ public:
     uint32 mUnknown0C[4];  // guess
 };
 
-class cITSCommonSystem : public cIGZUnknown {};
+extern const char* gAppName;  // guess
+
+class cITSCommonSystem : public cIGZUnknown {
+public:
+    virtual void Common03();  // guess
+    virtual void Common04();  // guess
+    virtual void Common05();  // guess
+    virtual void Common06();  // guess
+    virtual void Common07();  // guess
+    virtual bool IsValidId(uint32 id);  // guess
+    virtual uint32 ReadAppDword(uint32 a, uint32 b, uint32 c);  // guess
+    virtual bool ReadAppString(uint32 a, uint32 b, uint32 c);  // guess
+    virtual bool ReadAppStringAny(uint32 a, uint32 b, uint32 c);  // guess
+    virtual bool WriteAppString(uint32 a, uint32 b, uint32 c);  // guess
+    virtual uint32 Common13(const char* name, uint32 a, uint32 b, uint32 c);  // guess
+    virtual bool Common14(const char* app, uint32 a, uint32 b, uint32 c);  // guess
+    virtual bool Common15(const char* app, uint32 a, uint32 b, uint32 c);  // guess
+    virtual bool Common16(const char* app, uint32 a, uint32 b, uint32 c);  // guess
+    virtual void Common17();  // guess
+    virtual void Common18();  // guess
+    virtual void Common19();  // guess
+    virtual void Common20();  // guess
+    virtual void Common21();  // guess
+};
 class cIGZMessageTarget2 : public cIGZUnknown {
 public:
     virtual bool DoMessage(cIGZMessage2* message) = 0;
@@ -162,6 +185,9 @@ public:
     virtual bool Shutdown();
     virtual bool OnTick(uint32 time);
     virtual bool DoMessage(cIGZMessage2* message);
+    virtual bool ReadAppString(uint32 a, uint32 b, uint32 c);  // guess
+    virtual bool ReadAppStringAny(uint32 a, uint32 b, uint32 c);  // guess
+    virtual bool WriteAppString(uint32 a, uint32 b, uint32 c);  // guess
 
     cRefPtr<cITSCameraControllerManager> mCameraControllerManager;  // guess
     cRefPtr<cITSSharedService> mEffectsManager;  // guess
@@ -203,6 +229,18 @@ bool cTSCommonSystem::OnTick(uint32 time) {
     mCheatRegistry->Register(cRZAllocString("floorCollisions"), &gFloorCollisions);
     mCheatRegistry->Register(cRZAllocString("wallCollisions"), &gWallCollisions);
     return true;
+}
+
+bool cTSCommonSystem::ReadAppString(uint32 a, uint32 b, uint32 c) {
+    return Common14(gAppName, a, b, c);
+}
+
+bool cTSCommonSystem::ReadAppStringAny(uint32 a, uint32 b, uint32 c) {
+    return Common15(gAppName, a, b, c);
+}
+
+bool cTSCommonSystem::WriteAppString(uint32 a, uint32 b, uint32 c) {
+    return Common16(gAppName, a, b, c);
 }
 
 bool cTSCommonSystem::DoMessage(cIGZMessage2* message) {
