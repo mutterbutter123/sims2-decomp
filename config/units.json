@@ -26906,6 +26906,7 @@
    "??1cTSWinProcOfferJobDialog@@UAE@XZ": "a06f563c",
    "??_GcNeighborRef@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcOfferJobDialog@@UAEPAXI@Z": "a06f56af",
+   "?GetCandidateName@cTSWinProcOfferJobDialog@@QAE?AVcRZString@@XZ": "a06f5711",
    "?GetUIScriptID@cTSWinProcOfferJobDialog@@UAEIXZ": "a06f57f4",
    "?QueryInterface@cTSWinProcOfferJobDialog@@UAE_NIPAPAX@Z": "a06f57fa",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
@@ -26918,6 +26919,7 @@
   "locals": {
    "__ehhandler$??1cTSWinProcOfferJobDialog@@UAE@XZ": "a0d18b50",
    "__ehhandler$??_GcNeighborRef@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?GetCandidateName@cTSWinProcOfferJobDialog@@QAE?AVcRZString@@XZ": "a0d1e4ce",
    "__ehhandler$?onAttach@cTSWinProcOfferJobDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5d883"
   },
   "profile": "cpp_size"
