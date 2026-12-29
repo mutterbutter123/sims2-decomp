@@ -20,9 +20,6 @@ public:
 
 class cITSWinProcGrid : public cIGZUnknown {  // guess
 public:
-    virtual void Grid00();
-    virtual void Grid01();
-    virtual void Grid02();
     virtual void Refresh() = 0;  // guess
 };
 
@@ -46,9 +43,9 @@ void cTSWinProcSelectGrid::Restore(int id, bool refresh) {
     AddItem(token, refresh);
 }
 
-// Not matching yet
 void cTSWinProcSelectGrid::AddItem(short id, bool refresh) {
-    if (std::find(mTokens.begin(), mTokens.end(), id) == mTokens.end())
+    std::vector<short>::iterator it = std::find(mTokens.begin(), mTokens.end(), id);
+    if (it == mTokens.end())
         mTokens.push_back(id);
     if (refresh) Refresh();
 }
