@@ -6527,6 +6527,7 @@
    "?AppendAttribute@cGZXmlWriter@@UAE_NPBD0@Z": "a09c540f",
    "?BeginElement@cGZXmlWriter@@UAE_NPBD@Z": "a09c548c",
    "?BeginProcessingInstruction@cGZXmlWriter@@UAE_NPBD@Z": "a09c54eb",
+   "?CloseCurrentElement@cGZXmlWriter@@QAE_NXZ": "a09c553c",
    "?EndElement@cGZXmlWriter@@UAE_NPBD@Z": "a09c557f",
    "?Release@cGZXmlWriter@@UAEIXZ": "a09c56b1",
    "?WriteCDATA@cGZXmlWriter@@UAE_NPBD@Z": "a09c56ee",
@@ -22382,13 +22383,16 @@
  "src/TSUI/cTSUISimEditorLite.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSUISimEditorLite@@UAE@XZ": "a05eb234",
    "??_GcTSUISimEditorLite@@UAEPAXI@Z": "a05eb2b0",
    "?QueryInterface@cTSUISimEditorLite@@UAE_NIPAPAX@Z": "a05eb60f",
    "?SetCurrentSim@cTSUISimEditorLite@@UAEXPAX@Z": "a05eb58b",
    "?SetHairColor@cTSUISimEditorLite@@UAEXI@Z": "a05eba0e",
    "?UpdateModel@cTSUISimEditorLite@@UAEX_N0@Z": "a05ebad9"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSUISimEditorLite@@UAE@XZ": "a0d18b50"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSUIStudentInfo.cpp": {
@@ -23150,6 +23154,7 @@
    "?SetAlbumEntry@cTSWinProcAlbumShotsThumbnail@@UAEXPAVcIAlbumEntry@@@Z": "a07624d9",
    "?SetSelected@cTSWinProcAlbumShotsThumbnail@@UAEX_N@Z": "a07624f4",
    "?onAttach@cTSWinProcAlbumShotsThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a076278a",
+   "?onBtnClickedID@cTSWinProcAlbumShotsThumbnail@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a076292f",
    "?onCommand@cTSWinProcAlbumShotsThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0762aee",
    "?onDetach@cTSWinProcAlbumShotsThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0762b7d"
   },
