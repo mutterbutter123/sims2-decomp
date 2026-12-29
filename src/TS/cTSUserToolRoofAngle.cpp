@@ -312,6 +312,14 @@ public:
 };
 
 cTSUserToolRoofAngle::cTSUserToolRoofAngle() {  // guess
+    mAngle = 0;
+    mRoofID = -1;
+    mRenderer = 0;
+    mUnknownC0 = -1;
+}
+
+cTSUserToolRoofAngle::~cTSUserToolRoofAngle() {
+    mRenderer = 0;
 }
 
 bool cTSUserToolRoofAngle::Init(cIGZVariant* args) {
