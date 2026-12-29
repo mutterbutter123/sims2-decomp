@@ -24087,6 +24087,7 @@
    "?CommitDraft@cTSWinProcCustomDraftDialog@@QAE_NXZ": "a06f86c8",
    "?DoWinProcMessage@cTSWinProcCustomDraftDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f959c",
    "?GetUIScriptID@cTSWinProcCustomDraftDialog@@UAEIXZ": "a06f9602",
+   "?HidePreview@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f879b",
    "?InitGrid@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f8dd4",
    "?InitTabs@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f8a59",
    "?OnListCommand@cTSWinProcCustomDraftDialog@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f9c4d",
