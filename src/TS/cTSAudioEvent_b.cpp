@@ -479,7 +479,9 @@ class cRZMutex : public cIGZMutex {};
 
 class cRZAutoLock {  // guess
 public:
+    // Not matching yet
     cRZAutoLock(cRZMutex& mutex) : mMutex(mutex) { mMutex.Lock(); }
+    // Not matching yet
     virtual ~cRZAutoLock() { mMutex.Unlock(); }
 
     cRZMutex& mMutex;
