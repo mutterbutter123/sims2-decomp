@@ -6642,6 +6642,7 @@
  "?GetMaxY@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@QAEJAAJ@Z": "a09455b8",
  "?GetMessageServer@@YAPAVcIGZMessageServer@@XZ": "a09c5a89",
  "?GetMessageServer@@YAPAVcTSMessageServer@@XZ": "a09c5a89",
+ "?GetMessageTarget@@YAPAVcIGZMessageServer@@XZ": "a09c5ab4",
  "?GetMessageTarget@@YAPAVcIGZMessageTarget2@@XZ": "a09c5ab4",
  "?GetMessageTarget@@YAPAVcIGZMessageTarget@@XZ": "a09c5ab4",
  "?GetMessageTime@@YAIXZ": "a076ccb8",

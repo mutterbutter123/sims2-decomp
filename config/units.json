@@ -12797,6 +12797,7 @@
    "?Behavior11@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$R4EEI@BA@PPPPPPPM@BA@AEXXZ": "a035a5d9",
    "?Camera00@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXXZ": "a0b48cb1",
    "?Camera01@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXXZ": "a035aad2",
+   "?Camera01@cTSCameraSmoothSims1Controller@@UAEXXZ": "a0b4bbe0",
    "?Camera02@cTSCameraGenericController@@$4PPPPPPPM@DPA@AEXXZ": "a035aa5e",
    "?Camera03@cTSCameraGenericController@@$4PPPPPPPM@DPA@AEXXZ": "a035aa6c",
    "?Camera05@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXXZ": "a0b4ac63",
@@ -24101,6 +24102,7 @@
    "?CommitDraft@cTSWinProcCustomDraftDialog@@QAE_NXZ": "a06f86c8",
    "?DoWinProcMessage@cTSWinProcCustomDraftDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f959c",
    "?GetUIScriptID@cTSWinProcCustomDraftDialog@@UAEIXZ": "a06f9602",
+   "?HidePreview@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f879b",
    "?InitGrid@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f8dd4",
    "?InitTabs@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f8a59",
    "?OnListCommand@cTSWinProcCustomDraftDialog@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f9c4d",
@@ -26995,10 +26997,12 @@
    "?DoWinProcMessage0@cTSWinProcPanelInterests@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0661e7e",
    "?Init@cTSWinProcPanelInterests@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06626f3",
    "?Shutdown@cTSWinProcPanelInterests@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06627b1",
+   "?UpdateLayout@cTSWinProcPanelInterests@@QAEXXZ": "a06620ce",
    "?clear@?$vector@UcInterestEntry@@V?$allocator@UcInterestEntry@@@std@@@std@@QAEXXZ": "a06624f1"
   },
   "locals": {
-   "__ehhandler$?CreateThumbnail@cTSWinProcPanelInterests@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d55a7d"
+   "__ehhandler$?CreateThumbnail@cTSWinProcPanelInterests@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d55a7d",
+   "__ehhandler$?UpdateLayout@cTSWinProcPanelInterests@@QAEXXZ": "a0d1fdfd"
   },
   "profile": "cpp_size"
  },

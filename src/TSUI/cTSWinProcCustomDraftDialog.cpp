@@ -427,6 +427,12 @@ void cTSWinProcCustomDraftDialog::UpdatePrice() {
     }
 }
 
+void cTSWinProcCustomDraftDialog::HidePreview() {
+    if (mPreview) {
+        static_cast<cIGZWinBMP*>(mPreview.mPtr)->AsIGZWin()->Win85();
+    }
+}
+
 void cTSWinProcCustomDraftDialog::InitTabs() {
     if (mList) return;
     cResourceManagerPtr manager;
