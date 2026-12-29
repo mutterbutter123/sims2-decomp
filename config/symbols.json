@@ -6849,6 +6849,7 @@
  "?GetOutfitGroup@@YAIXZ": "a054a380",
  "?GetOutfitPage@cTSWinProcSimEditorDialog@@QAEIXZ": "a07c732c",
  "?GetOutput@cGZGimexWriter@@QAEPAVcIGZFile@@XZ": "a087ba76",
+ "?GetOwnerTag@cTSWinProcGrid@@QAEIXZ": "a0746fa0",
  "?GetPage@cCASTabs@@QAEPAVcTSCASPage@@H@Z": "a07c3bb4",
  "?GetPanel@cTSWinProcSetPriceDialog@@QAEPAVcIGZWin@@XZ": "a0149d00",
  "?GetParentFolders@@YAXPBDPAY0BAE@DPAH@Z": "a01c3847",
