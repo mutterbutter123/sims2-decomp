@@ -69,6 +69,25 @@ public:
 // guess
 cTSAlbumEntryLoader::cTSAlbumEntryLoader() {}
 
+bool cTSAlbumEntryLoader::AllocateElementBuffer(unsigned long size) {
+    unsigned long oldCapacity = mElementCapacity;
+    char* oldBuffer = mElementBuffer;
+
+    char* newBuffer = new char[size];
+    mElementBuffer = newBuffer;
+    if (newBuffer != 0)
+        mElementCapacity = size;
+    else
+        mElementCapacity = 0;
+
+    if (oldCapacity != 0) {
+        memcpy(newBuffer, oldBuffer, oldCapacity);
+        delete[] oldBuffer;
+    }
+
+    return mElementBuffer != 0;
+}
+
 bool cTSAlbumEntryLoader::HandleStartElement(const char* name, const char** attributes, uint32 count,
                                              uint32 ids) {
     mElementLength = 0;
