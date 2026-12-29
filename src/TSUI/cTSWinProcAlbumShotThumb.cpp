@@ -13,7 +13,9 @@ struct cGZMessage {  // guess
 class cIGZWin : public cIGZUnknown {  // guess
 public:
     virtual void Win03(); virtual void Win04(); virtual void Win05(); virtual void Win06(); virtual void Win07();
-    virtual void Win08(); virtual void Win09(); virtual void Win10(); virtual void Win11(); virtual void Win12();
+    virtual void Win08(); virtual void Win09(); virtual void Win10();
+    virtual cIGZWin* GetParentWindow();  // guess
+    virtual void Win12();
     virtual void Win13(); virtual void Win14(); virtual void Win15(); virtual void Win16(); virtual void Win17();
     virtual void Win18(); virtual void Win19(); virtual void Win20(); virtual void Win21(); virtual void Win22();
     virtual void Win23(); virtual void Win24(); virtual void Win25(); virtual void Win26(); virtual void Win27();
@@ -70,6 +72,9 @@ public:
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
 
+// guess: free helper that builds a notification message and sends it to a window.
+void SendNotification(cIGZWin* window, uint32 type, uint32 data1, uint32 data2, uint32 data3);
+
 class cRZWinProc4 : public cIGZWinProc {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -93,7 +98,10 @@ public:
     virtual void Thumbnail03() = 0;                       // guess
     virtual void Thumbnail04() = 0;                       // guess
     virtual void SetSelected(bool selected) = 0;          // guess
-    virtual void Thumbnail06(); virtual void Thumbnail07(); virtual void Thumbnail08(); virtual void Thumbnail09(); virtual void Thumbnail10();
+    virtual void Thumbnail06(); virtual void Thumbnail07();
+    virtual uint32 Thumbnail08();  // guess
+    virtual void Thumbnail09();
+    virtual uint32 Thumbnail10();  // guess
     virtual void SetAlbumEntry(cIAlbumEntry* entry) = 0;  // guess
 };
 
@@ -165,6 +173,14 @@ bool cTSWinProcAlbumShotsThumbnail::onDetach(cIGZWin* window, const cGZMessage& 
 bool cTSWinProcAlbumShotsThumbnail::onCommand(cIGZWin* window, const cGZMessage& message) {
     if (message.mData1 != 0x287259f6) return false;
     return onBtnClickedID(window, message);
+}
+
+bool cTSWinProcAlbumShotsThumbnail::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
+    if (message.mData2 != 0x4c916d2b) return false;
+    if (mWindow) {
+        SendNotification(mWindow->GetParentWindow(), 3, 0x2debcbac, Thumbnail08(), Thumbnail10());
+    }
+    return true;
 }
 
 void cTSWinProcAlbumShotsThumbnail::SetSelected(bool selected) {
