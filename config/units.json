@@ -6331,8 +6331,12 @@
  "src/GZ/cGZWinToolTip.cpp": {
   "category": "game",
   "functions": {
+   "??0cGZWinToolTip@@QAE@XZ": "a0960b37",
+   "??_GcGZWinToolTip@@UAEPAXI@Z": "a0960bf8",
+   "?ConvertColor@cGZWinToolTip@@UAEXPAII@Z": "a09615d2",
    "?CopyTipInfo@cGZWinToolTip@@UAE_NABUtGZTipInfo@@@Z": "a0960c39",
    "?DoMessage@cGZWinToolTip@@UAE_NAAUcGZMessage@@@Z": "a0960cf6",
+   "?Draw@cGZWinToolTip@@UAE_NXZ": "a0960e3f",
    "?Init@cGZWinToolTip@@UAE_NXZ": "a0960e65",
    "?QueryInterface@cGZWinToolTip@@UAE_NIPAPAX@Z": "a0961028",
    "?SetFont@cGZWinToolTip@@UAE_NPAVcIGZFont@@DD@Z": "a096108a",
@@ -14956,6 +14960,33 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSMusicState.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Freenode@V?$allocator@U?$_List_node@V?$cAutoPtr@VcTSAudioMusicPlayingInstance@@@@PAX@std@@@std@@@?$_List_node@V?$cAutoPtr@VcTSAudioMusicPlayingInstance@@@@PAX@std@@SAXAAV?$allocator@U?$_List_node@V?$cAutoPtr@VcTSAudioMusicPlayingInstance@@@@PAX@std@@@1@PAU01@@Z": "a0213e55",
+   "??_G?$cAutoPtr@VcTSAudioMusicPlayingInstance@@@@QAEPAXI@Z": "a021450d",
+   "?FindTrack@cTSMusicState@@QAE_NIPAPAVcIGZUnknown@@@Z": "a023a166",
+   "?IsPlaying@cTSMusicState@@QAE_NXZ": "a023a1f1",
+   "?Pause@cTSMusicState@@QAEXM@Z": "a023a25e",
+   "?Resume@cTSMusicState@@QAEXM@Z": "a023a457",
+   "?Stop@cTSMusicState@@QAEXXZ": "a023a2f4",
+   "?StopTrack@cTSMusicState@@QAEXI@Z": "a023a394",
+   "?Update@cTSMusicState@@QAEXJ@Z": "a023a6a7",
+   "?_Unchecked_erase@?$list@V?$cAutoPtr@VcTSAudioMusicPlayingInstance@@@@V?$allocator@V?$cAutoPtr@VcTSAudioMusicPlayingInstance@@@@@std@@@std@@AAEPAU?$_List_node@V?$cAutoPtr@VcTSAudioMusicPlayingInstance@@@@PAX@2@QAU32@@Z": "a0217dab",
+   "?erase@?$list@V?$cAutoPtr@VcTSAudioMusicPlayingInstance@@@@V?$allocator@V?$cAutoPtr@VcTSAudioMusicPlayingInstance@@@@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@V?$cAutoPtr@VcTSAudioMusicPlayingInstance@@@@@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@V?$cAutoPtr@VcTSAudioMusicPlayingInstance@@@@@std@@@std@@@2@@Z": "a02223ee"
+  },
+  "locals": {
+   "__ehhandler$??_G?$cAutoPtr@VcTSAudioMusicPlayingInstance@@@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?FindTrack@cTSMusicState@@QAE_NIPAPAVcIGZUnknown@@@Z": "a0d1cbcd",
+   "__ehhandler$?IsPlaying@cTSMusicState@@QAE_NXZ": "a0d1cbcd",
+   "__ehhandler$?Pause@cTSMusicState@@QAEXM@Z": "a0d227f4",
+   "__ehhandler$?Resume@cTSMusicState@@QAEXM@Z": "a0d227f4",
+   "__ehhandler$?Stop@cTSMusicState@@QAEXXZ": "a0d20225",
+   "__ehhandler$?StopTrack@cTSMusicState@@QAEXI@Z": "a0d22815",
+   "__ehhandler$?Update@cTSMusicState@@QAEXJ@Z": "a0d227f4"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSNHoodConstants.cpp": {
   "category": "game",
   "functions": {
@@ -19762,6 +19793,17 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolBulldozeLot.cpp": {
+  "category": "game",
+  "functions": {
+   "?Shutdown@cTSUserToolBulldozeLot@@UAE_NXZ": "a068682e",
+   "?UnidentifiedSlot10@cTSUserToolBulldozeLot@@UAE_NPAVcIGZMessage2@@_N@Z": "a0686678"
+  },
+  "locals": {
+   "__ehhandler$?UnidentifiedSlot10@cTSUserToolBulldozeLot@@UAE_NPAVcIGZMessage2@@_N@Z": "a0d1b65a"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolBuyBuild.cpp": {
   "category": "game",
   "functions": {
@@ -19976,6 +20018,18 @@
    "__ehhandler$?Init@cTSUserToolFireplace@@UAE_NPAVcIGZVariant@@@Z": "a0d24b7d",
    "__ehhandler$?OnRelease@cTSUserToolFireplace@@UAEXABUcTSLocation@@@Z": "a0d58e41"
   },
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSUserToolFloorLevel.cpp": {
+  "category": "game",
+  "functions": {
+   "?Init@cTSUserToolFloorLevel@@UAE_NI@Z": "a068e58e",
+   "?OnDeactivateTool@cTSUserToolFloorLevel@@UAEXXZ": "a068e4d8",
+   "?UnidentifiedSlot55@cTSUserToolFloorLevel@@UAEXABUcTSLocation@@@Z": "a068e8dc",
+   "?UnidentifiedSlot56@cTSUserToolFloorLevel@@UAEXABUcTSLocation@@@Z": "a068e714",
+   "?UnidentifiedSlot60@cTSUserToolFloorLevel@@UAEXXZ": "a068e8ae"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolFloorPattern.cpp": {
@@ -20557,6 +20611,57 @@
    "__ehhandler$?DoMessage@cTSUserToolUndoableObject@@UAE_NPAVcIGZMessage2@@@Z": "a0d2005d",
    "__ehhandler$?LinkObject@cTSUserToolUndoableObject@@QAEXPAV1@@Z": "a0d1ff9d"
   },
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSUserToolUndoableObjectDesign.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Destroy_range@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAXPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@QAV1@AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a02226cc",
+   "??$_Emplace_back_with_unused_capacity@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEAAV?$cRefHolder@VcTSUserToolUndoableObject@@@@$$QAV2@@Z": "a0243a5b",
+   "??$_Emplace_reallocate@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@QAV2@$$QAV2@@Z": "a02226e7",
+   "??$_Uninitialized_copy@PAV?$cRefHolder@VcTSUserToolUndoableObject@@@@PAV1@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@PAV1@00AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a02228b4",
+   "??$_Uninitialized_move@PAV?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@QAV1@0PAV1@AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a02228b4",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??_G?$cRefHolder@VcTSUserToolUndoableObject@@@@QAEPAXI@Z": "a021450d",
+   "??_GcTSUserToolUndoableObjectDesign@@UAEPAXI@Z": "a06b707c",
+   "?ApplyDesign@cTSUserToolUndoableObjectDesign@@QAE_NPAVcTSUserToolUndoableObject@@@Z": "a06b709b",
+   "?HasNewDesign@cTSUserToolUndoableObjectDesign@@QAE_NXZ": "a06b7153",
+   "?RedoSelf@cTSUserToolUndoableObjectDesign@@UAEIXZ": "a06b71c2",
+   "?Shutdown@cTSUserToolUndoableObjectDesign@@UAE_NXZ": "a06b72f2",
+   "?UndoSelf@cTSUserToolUndoableObjectDesign@@UAEIXZ": "a06b7317",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@ABEII@Z": "a014396a",
+   "?_Change_array@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEXQAV?$cRefHolder@VcTSUserToolUndoableObject@@@@II@Z": "a0225811",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Xlength@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@CAXXZ": "a01443b0",
+   "?allocate@?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@QAEPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@I@Z": "a01443c6",
+   "?clear@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@QAEXXZ": "a0225aac",
+   "?deallocate@?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@QAEXQAV?$cRefHolder@VcTSUserToolUndoableObject@@@@I@Z": "a01444cd"
+  },
+  "locals": {
+   "__ehhandler$??$_Emplace_reallocate@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@QAV2@$$QAV2@@Z": "a0d20cc2",
+   "__ehhandler$??$_Uninitialized_copy@PAV?$cRefHolder@VcTSUserToolUndoableObject@@@@PAV1@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@PAV1@00AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a0d20cf6",
+   "__ehhandler$??$_Uninitialized_move@PAV?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@QAV1@0PAV1@AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a0d20cf6",
+   "__ehhandler$??_G?$cRefHolder@VcTSUserToolUndoableObject@@@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?ApplyDesign@cTSUserToolUndoableObjectDesign@@QAE_NPAVcTSUserToolUndoableObject@@@Z": "a0d18c5d"
+  },
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSUserToolUndoablePool.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSUserToolUndoablePool@@UAE@XZ": "a06bf292",
+   "??_GcTSUserToolUndoablePool@@UAEPAXI@Z": "a06bf2b2",
+   "?AddPool@cTSUserToolUndoablePool@@UAE_NPAX0HMMPAH@Z": "a06bf3db",
+   "?CommitSelf@cTSUserToolUndoablePool@@UAEJXZ": "a06bf311",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@UPool@cTSUserToolUndoablePool@@V?$allocator@UPool@cTSUserToolUndoablePool@@@std@@@std@@AAEXXZ": "a06bf584"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolUndoableSculpt.cpp": {
@@ -24100,22 +24205,29 @@
   "functions": {
    "??$_Find@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a06cfa87",
    "??_GcTSWinProcClothingPurchaseDialog@@UAEPAXI@Z": "a06cffc8",
+   "?Accept@cTSWinProcClothingPurchaseDialog@@UAEXXZ": "a06d0009",
    "?ApplyClothingChoice@cTSWinProcClothingPurchaseDialog@@UAE?AUcGZPersistResourceKey@@H@Z": "a06d05a8",
    "?DoWinProcMessage@cTSWinProcClothingPurchaseDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06d34f8",
    "?GetIsInCart@cTSWinProcClothingPurchaseDialog@@UAE_NABUcGZPersistResourceKey@@@Z": "a06d0a18",
    "?GetIsInFamilyClothingBin@cTSWinProcClothingPurchaseDialog@@UAE_NABUcGZPersistResourceKey@@@Z": "a06d0a23",
+   "?GetName@cTSWinProcClothingPurchaseDialog@@UAEPAXXZ": "a06d09be",
    "?GetTotalCost@cTSWinProcClothingPurchaseDialog@@UAEHXZ": "a06d0a4e",
    "?OnAddToCart@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a06d0ca1",
    "?OnCancel@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a06d0dda",
    "?OnOk@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a06d0e01",
    "?OnRemoveFromCart@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a06d0e3d",
    "?QueryInterface@cTSWinProcClothingPurchaseDialog@@UAE_NIPAPAX@Z": "a06d10b3",
+   "?SaveCartForOwnableCommunityLot@cTSWinProcClothingPurchaseDialog@@QAEXXZ": "a06d18c4",
+   "?SetTarget@cTSWinProcClothingPurchaseDialog@@UAEXPAX@Z": "a06d1cb2",
    "?Show@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a06d0aff",
    "?ShowGrid@cTSWinProcClothingPurchaseDialog@@UAE_NI@Z": "a06d263e",
    "?Shutdown@cTSWinProcClothingPurchaseDialog@@UAE_NPAX0@Z": "a06d3967",
    "?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a022ea36"
   },
   "locals": {
+   "?$TSS0@?1??GetName@cTSWinProcClothingPurchaseDialog@@UAEPAXXZ@4HA": "a10dd7fc",
+   "??__Fname@?1??GetName@cTSWinProcClothingPurchaseDialog@@UAEPAXXZ@YAXXZ": "a0d94a1d",
+   "?name@?1??GetName@cTSWinProcClothingPurchaseDialog@@UAEPAXXZ@4VcRZString@@A": "a10dd7dc",
    "__ehhandler$?ApplyClothingChoice@cTSWinProcClothingPurchaseDialog@@UAE?AUcGZPersistResourceKey@@H@Z": "a0d5b442",
    "__ehhandler$?OnAddToCart@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a0d5b484",
    "__ehhandler$?OnRemoveFromCart@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a0d5b49d",
@@ -28600,12 +28712,18 @@
    "??$_Resize@U_Value_init_tag@std@@@?$vector@HV?$allocator@H@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a06675cf",
    "??1cTSWinProcShoppingCart@@UAE@XZ": "a0668279",
    "??_GcTSWinProcShoppingCart@@UAEPAXI@Z": "a0668411",
+   "?CanRedo@cTSWinProcShoppingCart@@UAE_NXZ": "a0668a84",
+   "?CanUndo@cTSWinProcShoppingCart@@UAE_NXZ": "a0668aa7",
    "?CleanupObjectList@cTSWinProcShoppingCart@@UAEXXZ": "a066a5e7",
+   "?Close@cTSWinProcShoppingCart@@UAEXXZ": "a066ae93",
    "?CreateObjectFromInventoryItem@cTSWinProcShoppingCart@@UAEHPAVcITSPerson@@J@Z": "a0669325",
    "?GetInventory@cTSWinProcShoppingCart@@UAEPAVcTSInventory@@XZ": "a0669dfb",
    "?GetShoppingObject@cTSWinProcShoppingCart@@QAEPAVcITSObject@@XZ": "a066a23b",
+   "?IsCartEmpty@cTSWinProcShoppingCart@@UAE_NF@Z": "a066a2f7",
+   "?Open@cTSWinProcShoppingCart@@UAEXXZ": "a066af97",
    "?QueryInterface@cTSWinProcShoppingCart@@UAE_NIPAPAX@Z": "a066b7e5",
    "?Redo@cTSWinProcShoppingCart@@UAEXXZ": "a066a259",
+   "?ResetItems@cTSWinProcShoppingCart@@UAEXXZ": "a06690f3",
    "?Undo@cTSWinProcShoppingCart@@UAEXXZ": "a066a2a6",
    "?UpdateTrashcanButton@cTSWinProcShoppingCart@@UAEXXZ": "a066eb27",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
@@ -29854,6 +29972,25 @@
   },
   "profile": "cpp_size"
  },
+ "src/misc/AnyUint32.cpp": {
+  "category": "game",
+  "functions": {
+   "?Assign@AnyUint32@@UAE_NABVcIGZAny@@@Z": "a0177b90",
+   "?Clone@AnyUint32@@UBEPAVcIGZAny@@XZ": "a0177ab0",
+   "?Compare@AnyUint32@@UBEHABVcIGZAny@@@Z": "a0177b70"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/misc/NetworkFileCache.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetSize@NetworkFileCache@@UAEIPBVcRZString@@@Z": "a097bb25",
+   "?GetStoreTime@NetworkFileCache@@UAEHPBVcRZString@@@Z": "a097bff8"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/misc/UtilitiesE.cpp": {
   "category": "game",
   "functions": {
@@ -29861,6 +29998,17 @@
   },
   "locals": {},
   "profile": "cpp_noeh"
+ },
+ "src/misc/cWinListBoxRow.cpp": {
+  "category": "game",
+  "functions": {
+   "?OnKeyDown@cWinListBoxRow@@UAE_NII@Z": "a0b68ce0",
+   "?OnMouseDown@cWinListBoxRow@@UAE_NJJI@Z": "a0b68d00",
+   "?OnMouseDownR@cWinListBoxRow@@UAE_NJJI@Z": "a0b68d30",
+   "?OnMouseWheel@cWinListBoxRow@@UAE_NJJIJ@Z": "a0b68dd0"
+  },
+  "locals": {},
+  "profile": "cpp"
  },
  "src/rz/LockCriticalSection.cpp": {
   "category": "game",
