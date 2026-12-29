@@ -6620,6 +6620,14 @@
   },
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cHTMLContainerElement_expand.cpp": {
+  "category": "game",
+  "functions": {
+   "?ExpandDrawRect@cHTMLContainerElement@@QAEXAAVcHTMLDrawContext@@@Z": "a098a663"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/GZ/cHTMLDocument.cpp": {
   "category": "game",
   "functions": {
