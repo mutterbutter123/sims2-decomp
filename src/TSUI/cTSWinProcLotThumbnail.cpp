@@ -15,6 +15,8 @@ struct cGZMessage {  // guess
 template <class T>
 class cWinPtr {  // guess
 public:
+    // Not matching yet: no separate game symbol exists; the cWinPtr members
+    // are zero-initialized inline in the recorded ??0cTSWinProcLotThumbnail@@QAE@XZ match.
     cWinPtr(T* ptr = 0) : mPtr(ptr) {
         if (ptr) ptr->AddRef();
     }
