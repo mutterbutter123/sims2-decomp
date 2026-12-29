@@ -8403,6 +8403,7 @@
  "?SetPosition@cTSUserToolUndoableObject@@QAEXABUcTSLocation@@M@Z": "a06b61e9",
  "?SetPreloadState@cTSAudioResourceManager@@QAEXH@Z": "a022e6a0",
  "?SetPreviewAltitude@cTSUserToolPlaceLotFromInventory@@QAEXJ@Z": "a07abf3f",
+ "?SetPreviewLocation@cTSUserToolPlaceLotBase@@QAEXJABUcRZPoint@@H@Z": "a07abf3f",
  "?SetPreviewLocation@cTSUserToolPlaceLotFromInventory@@QAEXJABUcRZPoint@@H@Z": "a07abf3f",
  "?SetPreviewState@cTSUserToolCurvedPool@@QAEXH@Z": "a078ea2b",
  "?SetPreviewState@cTSUserToolDeckFoundation@@QAEXH@Z": "a078ea2b",
