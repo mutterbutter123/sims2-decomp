@@ -122,7 +122,8 @@ struct cTSLocation {  // guess
 
 class cTSUserToolObjectForSale : public cTSUserToolBuyBuild {  // guess
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
+    virtual void V00(); virtual void V01(); virtual cITSProductWall* BuildProduct(int x, int y, float* point, int a4);  // guess
+    virtual void V03();
     virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
     virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
     virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
@@ -143,6 +144,8 @@ public:
 
     void SetFocus(const cTSLocation& location);  // guess
     void UpdateTarget(int x, int y);             // guess
+    void Highlight();                            // guess
+    void Unhighlight();                          // guess
 
     bool mFlag50;              // guess
     char mPad51[3];
@@ -156,6 +159,25 @@ void cTSUserToolObjectForSale::OnEventDown(int* pos) {
     SetFocus(*(const cTSLocation*)pos);
     UpdateTarget(pos[0], pos[1]);
     if (mFlag50) SetCursorID(0x3b);
+}
+
+void cTSUserToolObjectForSale::UpdateTarget(int x, int y) {
+    float point[3];
+    cITSProductWall* target = BuildProduct(x, y, point, 0);
+    if (mThumbnail.mPtr != target) Unhighlight();
+    mThumbnail = target;
+    mFlag50 = mThumbnail.mPtr != 0;
+    Highlight();
+}
+
+// Not matching yet
+void cTSUserToolObjectForSale::Highlight() {
+    if (mFlag50) mFlag50 = mThumbnail.mPtr != 0;
+}
+
+// Not matching yet
+void cTSUserToolObjectForSale::Unhighlight() {
+    if (mFlag50) mFlag50 = mThumbnail.mPtr != 0;
 }
 
 void cTSUserToolObjectForSale::OnDeactivateTool() {
