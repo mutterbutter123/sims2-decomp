@@ -427,6 +427,8 @@ public:
 // Not matching yet (guess: stands in for the constructor, so the vtables are emitted here)
 cTSWinProcSewClothingGrid::cTSWinProcSewClothingGrid() {}
 
+cTSWinProcSewClothingGrid::~cTSWinProcSewClothingGrid() {}
+
 bool cTSWinProcSewClothingGrid::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     switch (id) {

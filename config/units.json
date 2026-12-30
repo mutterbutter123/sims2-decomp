@@ -9002,6 +9002,7 @@
    "??_GcRZSerializableStream@@UAEPAXI@Z": "a09cbd79",
    "?GetVoid@cRZSerializableStream@@UAE_NPAXI@Z": "a09cbda0",
    "?Init@cRZSerializableStream@@UAE_N_N@Z": "a09cbdee",
+   "?QueryInterface@cRZSerializableStream@@UAE_NIPAPAX@Z": "a09cbe22",
    "?QueryInterface@cRZSerializableStream@@WBA@AE_NIPAPAX@Z": "a09cbe75",
    "?QueryInterface@cRZSerializableStream@@WCA@AE_NIPAPAX@Z": "a09cbe7d",
    "?Read@cRZSerializableStream@@UAE_NAAVcIGZIStream@@@Z": "a09cbe85",
@@ -14010,6 +14011,19 @@
    "?Shutdown@cTSConfigTargets@@UAE_NXZ": "a0cd7430"
   },
   "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cTSConfigTargets_dtor.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSConfigTargets@@QAE@XZ": "a0cd5770",
+   "??1cTSConfigTargets@@UAE@XZ": "a0cd5870",
+   "?Invalidate@cTSConfigTargets@@QAEXXZ": "a0cd6b30"
+  },
+  "locals": {
+   "__ehhandler$??0cTSConfigTargets@@QAE@XZ": "a0d8b363",
+   "__ehhandler$??1cTSConfigTargets@@UAE@XZ": "a0d18b50"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSConfigurationManager.cpp": {
@@ -21260,6 +21274,8 @@
    "?CommitPreOperations@cTSUserToolUndoable@@QAEJXZ": "a078efb2",
    "?Cost@cTSUserToolUndoable@@UAEJXZ": "a078efdb",
    "?Init@cTSUserToolUndoable@@UAE_NXZ": "a078f080",
+   "?MakeChildrenFree@cTSUserToolUndoable@@QAEXXZ": "a078eeb1",
+   "?NoCharge@cTSUserToolUndoable@@UAE_NXZ": "a046a260",
    "?PostUndoMessage@cTSUserToolUndoable@@UAEXI@Z": "a078f558",
    "?QueryInterface@cTSUserToolUndoable@@UAE_NIPAPAX@Z": "a078f110",
    "?RedoAbsolutePostOperations@cTSUserToolUndoable@@QAEJXZ": "a078f1cc",
@@ -24672,6 +24688,7 @@
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?_Xlen_string@std@@YAXXZ": "a01411c0",
    "?onAttach@cTSWinProcAlbumBlogBinThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0765a4a",
+   "?onBtnClickedID@cTSWinProcAlbumBlogBinThumbnail@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0765b4c",
    "?onCommand@cTSWinProcAlbumBlogBinThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0765c8b",
    "?onDetach@cTSWinProcAlbumBlogBinThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0765d0b"
   },
@@ -26827,12 +26844,14 @@
  "src/TSUI/cTSWinProcInvThumbNew.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcInventoryThumbnailNew@@UAE@XZ": "a0668166",
    "??_GcTSWinProcInventoryThumbnailNew@@UAEPAXI@Z": "a06683d3",
    "?QueryInterface@cTSWinProcInventoryThumbnailNew@@UAE_NIPAPAX@Z": "a066b762",
    "?onAttach@cTSWinProcInventoryThumbnailNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066f19f",
    "?onDetach@cTSWinProcInventoryThumbnailNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066fe8d"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcInventoryThumbnailNew@@UAE@XZ": "a0d18b50",
    "__ehhandler$?onAttach@cTSWinProcInventoryThumbnailNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4bd6d"
   },
   "profile": "cpp_size"
@@ -28332,7 +28351,9 @@
  "src/TSUI/cTSWinProcOptionsPanelHouse.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcOptionsPanelHouse@@UAE@XZ": "a065152b",
    "??_GcTSWinProcOptionsPanelHouse@@UAEPAXI@Z": "a065157c",
+   "?Create@cTSWinProcOptionsPanelHouse@@SAPAVcITSWinProcOptionsPanelHouse@@XZ": "a065159b",
    "?QueryInterface@cTSWinProcOptionsPanelHouse@@UAE_NIPAPAX@Z": "a06515de",
    "?RefreshPanel@cTSWinProcOptionsPanelHouse@@UAEXXZ": "a0651633",
    "?RestoreDefaults@cTSWinProcOptionsPanelHouse@@UAEXXZ": "a0651693",
@@ -28341,6 +28362,8 @@
    "?onBtnClickedID@cTSWinProcOptionsPanelHouse@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06517b7"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcOptionsPanelHouse@@UAE@XZ": "a0d18d70",
+   "__ehhandler$?Create@cTSWinProcOptionsPanelHouse@@SAPAVcITSWinProcOptionsPanelHouse@@XZ": "a0d2220b",
    "__ehhandler$?ToggleButton@cTSWinProcOptionsPanelHouse@@UAEXI@Z": "a0d4dc60"
   },
   "profile": "cpp_size"
@@ -29742,8 +29765,12 @@
   "category": "game",
   "functions": {
    "??$?0ABUpiecewise_construct_t@std@@V?$tuple@ABUcGZPersistResourceKey@@@1@V?$tuple@$$V@1@@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@1@ABUpiecewise_construct_t@1@$$QAV?$tuple@ABUcGZPersistResourceKey@@@1@$$QAV?$tuple@$$V@1@@Z": "a06cf8fc",
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@@1@@Z": "a05dd420",
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@UcGZPersistResourceKey@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@UcGZPersistResourceKey@@PAX@std@@@1@@Z": "a06cfa67",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@1@@Z": "a05dd471",
    "??$_Find@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a06cfa87",
    "??$_Try_emplace@ABUcGZPersistResourceKey@@$$V@?$map@UcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@@4@@std@@AAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@_N@1@ABUcGZPersistResourceKey@@@Z": "a070f9a4",
+   "??1cTSWinProcSewClothingGrid@@UAE@XZ": "a070fd50",
    "??_GcTSWinProcSewClothingGrid@@UAEPAXI@Z": "a070fe40",
    "?CreateThumbnail@cTSWinProcSewClothingGrid@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a071056e",
    "?Init@cTSWinProcSewClothingGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07122c3",
@@ -29752,13 +29779,15 @@
    "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@2@U?$_Tree_id@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@@2@QAU32@@Z": "a0143f5f",
    "?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@2@@Z": "a014405e",
    "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@2@@Z": "a014411f",
-   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162",
+   "?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a022ea36"
   },
   "locals": {
    "?piecewise_construct@std@@3Upiecewise_construct_t@1@B": "a0df2281",
    "__ehhandler$??$?0ABUpiecewise_construct_t@std@@V?$tuple@ABUcGZPersistResourceKey@@@1@V?$tuple@$$V@1@@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@1@ABUpiecewise_construct_t@1@$$QAV?$tuple@ABUcGZPersistResourceKey@@@1@$$QAV?$tuple@$$V@1@@Z": "a0d4e5e8",
    "__ehhandler$?CreateThumbnail@cTSWinProcSewClothingGrid@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d5b02b",
-   "__ehhandler$?SetThumbnailItem@cTSWinProcSewClothingGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d"
+   "__ehhandler$?SetThumbnailItem@cTSWinProcSewClothingGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d",
+   "__ehhandler$?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a0d18a50"
   },
   "profile": "cpp_size"
  },
