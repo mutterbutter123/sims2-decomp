@@ -30,6 +30,7 @@ public:
     cTSSeasonButtons();
     virtual ~cTSSeasonButtons();
     bool SetOpen(bool open);  // guess
+    void Clear();             // guess
 };
 
 // The live panel's dial of the four seasons.
