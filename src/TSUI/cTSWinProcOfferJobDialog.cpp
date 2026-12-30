@@ -225,6 +225,18 @@ public:
     virtual void Person55();
     virtual void Person56();
     virtual short GetNeighborID();  // guess
+    virtual void Person58();
+    virtual void Person59();
+    virtual void Person60();
+    virtual void Person61();
+    virtual void Person62();
+    virtual void Person63();
+    virtual void Person64();
+    virtual void Person65();
+    virtual void Person66();
+    virtual void Person67();
+    virtual void Person68();
+    virtual const char* GetJobTitle();  // guess
 };
 
 class cITSObject : public cIGZUnknown {  // guess
@@ -563,7 +575,19 @@ public:
     uint32 mUnknown164[4];  // guess
 };
 
-class cITSObjectDialog : public cIGZUnknown {};  // guess
+class cITSObjectDialog : public cIGZUnknown {  // guess
+public:
+    virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void Dialog05();
+    virtual void SetObject(cITSObject* object, uint32 flags);  // guess
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Dialog09();
+    virtual void Dialog10();
+    virtual void Dialog11();
+    virtual cITSObject* GetTheObject();  // guess
+};
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
 
@@ -618,11 +642,21 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual void SetObject(cITSObject* object, uint32 flags);  // guess
 
-    uint32 mUnknown10[4];  // guess
+    uint32 mUnknown10;                   // guess
+    uint32 mUnknown14;                   // guess
+    uint32 mUnknown18;                   // guess
+    cITSObject* mObject;                 // guess (+0x1c)
 };
 
 class cITSWinProcOfferJobDialog : public cIGZUnknown {};  // guess
+
+class cTSResourceString : public cRZString {  // guess
+public:
+    cTSResourceString(uint32 set, uint32 index, uint32 group, uint32 type);  // guess
+    int mUnknown20[5];  // guess
+};
 
 class cTSWinProcOfferJobDialog : public cTSWinProcBaseObjectDialog, public cITSWinProcOfferJobDialog {
 public:
@@ -631,6 +665,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual void SetObject(cITSObject* object, uint32 flags);  // guess
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
@@ -661,6 +696,26 @@ cRZString cTSWinProcOfferJobDialog::GetCandidateName() {
         object->GetName(name, 0);  // The game doesn't check object for null either.
     }
     return name;
+}
+
+cRZString cTSWinProcOfferJobDialog::GetCurJobTitle() {
+    cRZString title;
+    if (mPerson) {
+        const char* job = mPerson->GetJobTitle();
+        if (job)
+            title.FromChar(job);
+        else
+            title = cTSResourceString(0x88, 8, 0x7f96c284, 0x2026960b);
+    }
+    return title;
+}
+
+void cTSWinProcOfferJobDialog::SetObject(cITSObject* object, uint32 flags) {
+    cTSWinProcBaseObjectDialog::SetObject(object, flags);
+    cITSObject* current = mObject;
+    if (current) {
+        current->QueryInterface(0x5a69d3d5, mPerson.AsPPVoid());
+    }
 }
 
 bool cTSWinProcOfferJobDialog::QueryInterface(uint32 id, void** out) {
