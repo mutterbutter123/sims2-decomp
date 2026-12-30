@@ -89,6 +89,7 @@ public:
 
     bool IsVisible();
     cGZWin();  // guess: the game builds the window part out of line
+    virtual ~cGZWin();  // guess: declared so the game's destructor chain is emitted
     uint32 MakeColor(uint32 r, uint32 g, uint32 b);  // guess: the game's helper at this+0x84
     void SetDragOrigin(long x, long y);  // guess
     void BringToTop();
@@ -278,6 +279,6 @@ bool cGZWinMsgBox::OnKeyDown(uint32 key, uint32 modifiers) {
     return true;
 }
 
-// Not matching yet
 cGZWinMsgBox::~cGZWinMsgBox() {
+    DestroyDlg();
 }
