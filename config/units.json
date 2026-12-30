@@ -19923,6 +19923,7 @@
  "src/TS/cTSUCPState.cpp": {
   "category": "game",
   "functions": {
+   "??$_Buyheadnode@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@SAPAU01@AAV?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@1@@Z": "a0213c20",
    "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIVcTSVariantRef@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@1@@Z": "a0213d61",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIVcTSVariantRef@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@1@@Z": "a0213d81",
    "??$_Find@I@?$_Tree@V?$_Tmap_traits@IVcTSVariantRef@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIVcTSVariantRef@@@std@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@1@ABI@Z": "a0144c35",
@@ -19930,6 +19931,7 @@
    "??$_Freenode@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@1@PAU01@@Z": "a0213e70",
    "??$_Lower_bound_duplicate@I@?$_Tree@V?$_Tmap_traits@IVcTSVariantRef@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIVcTSVariantRef@@@std@@@3@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@1@ABI@Z": "a0144d39",
    "??$_Try_emplace@ABI$$V@?$map@IVcTSVariantRef@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIVcTSVariantRef@@@std@@@3@@std@@AAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@_N@1@ABI@Z": "a0671a9d",
+   "??0cTSUCPState@@QAE@XZ": "a0671b29",
    "??1?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@std@@@std@@QAE@XZ": "a0214330",
    "??1cTSUCPState@@UAE@XZ": "a0671d64",
    "??_G?$pair@$$CBIVcTSVariantRef@@@std@@QAEPAXI@Z": "a021455d",
@@ -19951,6 +19953,7 @@
   },
   "locals": {
    "?piecewise_construct@std@@3Upiecewise_construct_t@1@B": "a0de7939",
+   "__ehhandler$??0cTSUCPState@@QAE@XZ": "a0d221ed",
    "__ehhandler$??_G?$pair@$$CBIVcTSVariantRef@@@std@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?GetStateValue@cTSUCPState@@QAEPAVcRZVariant@@I_N@Z": "a0d56ab3"
   },
