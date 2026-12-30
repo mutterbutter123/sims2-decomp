@@ -27986,7 +27986,8 @@
    "?onUserShutdown@cTSWinProcMain@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0614f15"
   },
   "locals": {
-   "__ehhandler$??1cTSWinProcMain@@UAE@XZ": "a0d20530"
+   "__ehhandler$??1cTSWinProcMain@@UAE@XZ": "a0d20530",
+   "__ehhandler$?onUserInit@cTSWinProcMain@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d18bbd"
   },
   "profile": "cpp_size"
  },
