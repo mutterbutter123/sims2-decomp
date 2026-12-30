@@ -21084,6 +21084,7 @@
   "functions": {
    "??1cTSUserToolObjectForSale@@UAE@XZ": "a06b33ce",
    "??_GcTSUserToolObjectForSale@@UAEPAXI@Z": "a06b33e7",
+   "?Highlight@cTSUserToolObjectForSale@@QAEXXZ": "a06b3e23",
    "?OnDeactivateTool@cTSUserToolObjectForSale@@UAEXXZ": "a06b34a7",
    "?OnEventDown@cTSUserToolObjectForSale@@UAEXPAH@Z": "a06b38c9",
    "?UpdateTarget@cTSUserToolObjectForSale@@QAEXHH@Z": "a06b3e8d"
