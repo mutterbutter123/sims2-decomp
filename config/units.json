@@ -5906,6 +5906,7 @@
  "src/GZ/cGZWinOutline.cpp": {
   "category": "game",
   "functions": {
+   "?ClearScanlines@cGZWinOutline@@QAEXXZ": "a095f69f",
    "?DoMessage@cGZWinOutline@@UAE_NAAUcGZMessage@@@Z": "a095f65d",
    "?GetColor@cGZWinOutline@@UAEXHAAE00@Z": "a095f9b6",
    "?GetDarkOutlineColor@cGZWinOutline@@UAEIXZ": "a095fa59",
