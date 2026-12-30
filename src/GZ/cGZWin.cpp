@@ -353,6 +353,7 @@ public:
     void ReleaseCapture();  // guess
     void SetCapture();  // guess
     uint32 GetBackgroundColor();  // guess
+    void GetWinColor(uint8& r, uint8& g, uint8& b);
 
 private:
     cIGZWinMgr* mWinMgr;  // guess
@@ -549,4 +550,14 @@ void cGZWin::SetCapture() {
 
 uint32 cGZWin::GetBackgroundColor() {
     return mFillColor.mValue | 0xff000000;
+}
+
+void cGZWin::GetWinColor(uint8& r, uint8& g, uint8& b) {
+    r = mFillColor.mBytes[2];
+    g = mFillColor.mBytes[1];
+    b = mFillColor.mBytes[0];
+}
+
+bool cGZWin::IsVisible() {
+    return GetFlag(0x4000);
 }
