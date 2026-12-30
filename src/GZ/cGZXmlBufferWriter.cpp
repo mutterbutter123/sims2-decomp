@@ -17,6 +17,7 @@ public:
 
 class cGZXmlWriter : public cIGZXmlWriter {
 public:
+    ~cGZXmlWriter();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -58,6 +59,8 @@ public:
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cGZXmlBufferWriter::cGZXmlBufferWriter() {}
+
+cGZXmlBufferWriter::~cGZXmlBufferWriter() {}
 
 bool cGZXmlBufferWriter::QueryInterface(uint32 id, void** out) {
     if (id == 0xed50b6ac) {

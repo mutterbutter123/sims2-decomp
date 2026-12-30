@@ -1,6 +1,7 @@
 // cTSUserToolMoveLot: the neighborhood tool that moves an existing lot.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 class cIGZMessage2 : public cIGZUnknown {
 public:
@@ -23,6 +24,12 @@ class cIGZVariant;
 
 struct cRZPoint {  // guess
     int x, y;
+};
+
+struct cTSLocation {  // guess
+    int x;
+    int y;
+    int level;
 };
 
 // The lot being moved; only the vtable slots this file needs are declared.
@@ -66,15 +73,55 @@ public:
     virtual bool KeyCommand(cIGZMessage2* message, bool handled);
 };
 
+class cTSToolOwner : public cIGZUnknown {  // guess: layout from sibling file
+public:
+    virtual void Owner03();
+    virtual void Owner04();
+    virtual void Owner05();
+    virtual void Owner06();
+    virtual void Owner07();
+    virtual void Owner08();
+    virtual void Owner09();
+    virtual void Owner10();
+    virtual void Owner11();
+    virtual void Owner12();
+    virtual void Owner13();
+    virtual void Owner14();
+    virtual void Owner15();
+    virtual void Owner16();
+    virtual void Owner17(long value);  // guess
+};
+
 class cTSNHoodUserToolBase : public cITSUserTool {
 public:
-    uint32 mUnknown04[0x39];  // guess
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual bool Method28(long x, long y, cRZPoint* point);  // guess
+
+    cTSToolOwner* mOwner;  // 4, guess
+    uint32 mUnknown08[0x38];  // guess
 };
 
 class cTSUserToolPlaceLotBase : public cTSNHoodUserToolBase {  // guess: member names
 public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
+    ~cTSUserToolPlaceLotBase();
 
     void SetHighlight(int highlight);                        // guess
     void CancelPlacement();                                  // guess
@@ -90,20 +137,26 @@ public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
     virtual bool KeyCommand(cIGZMessage2* message, bool handled);
+    virtual ~cTSUserToolMoveLot() throw();
+    virtual bool OnMouseEventInternal(uint32 flags, uint32 eventType, const cTSLocation& location);  // guess
 
     void RestoreImposterToOriginalState();
     void EvaluatePlacementValidity();
+    void OnLeftDown(const cTSLocation& location);  // guess
+    void OnMouseMove(const cTSLocation& location);  // guess
+    void OnLeftUp(const cTSLocation& location);    // guess
 
     bool mbInitialized;  // e8, guess
     bool mbImposterHidden;  // e9, guess
     bool mbDragging;     // ea, guess
     bool mbPlaceable;    // eb, guess
     bool mbMoved;        // ec, guess
-    uint32 mUnknownf0[8];  // guess
+    cRZString mString;   // f0, guess
     long mLotID;         // 110, guess
     cRZAutoRefCount<cIGZUnknown> mLot;  // 114, guess
     uint32 mUnknown118[2];  // guess
     long mRotation;      // 120, guess
+    cRZPoint mDragPoint; // 124, guess
 };
 
 bool cTSUserToolMoveLot::Init(cIGZVariant* args) {
@@ -162,5 +215,39 @@ void cTSUserToolMoveLot::RestoreImposterToOriginalState() {
         static_cast<cLotImposter*>(mLot.mPtr)->GetPosition(&position.x, &position.y);
         CreateLotPreview(mLotID, rotation, 1);
         SetPreviewLocation(mLotID, position, 1);
+    }
+}
+
+
+bool cTSUserToolMoveLot::OnMouseEventInternal(uint32 flags, uint32 eventType, const cTSLocation& location) {
+    switch (eventType) {
+    case 3:
+        OnMouseMove(location);
+        return true;
+    case 4:
+        OnLeftDown(location);
+        return true;
+    case 5:
+        OnLeftUp(location);
+        return true;
+    default:
+        return false;
+    }
+}
+
+cTSUserToolMoveLot::~cTSUserToolMoveLot() throw() {
+    Shutdown();
+}
+
+void cTSUserToolMoveLot::OnLeftDown(const cTSLocation& location) {
+    if (!mbImposterHidden) {
+        if (mbPlaceable)
+            mOwner->Owner17(0x1a);
+        return;
+    }
+    cRZPoint point;
+    if (Method28(location.x, location.y, &point)) {
+        mbDragging = true;
+        mDragPoint = point;
     }
 }

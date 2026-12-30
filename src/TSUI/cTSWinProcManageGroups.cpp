@@ -188,6 +188,10 @@ public:
 
 class cITSGroupDialog : public cIGZUnknown {  // guess
 public:
+    cITSGroupDialog();  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     virtual void GroupDialog_3();
     virtual void GroupDialog_4();
     virtual void GroupDialog_5();
@@ -212,6 +216,17 @@ public:
     virtual void GroupDialog_24();
     virtual void GroupDialog_25();
     virtual void Shutdown();  // guess
+    virtual void SetOwner(void* owner);  // guess
+    virtual bool SetName(const cRZString& name);  // guess
+
+    char mUnknown04[0x18];  // guess
+};
+
+class cTSResourceString : public cRZString {  // guess
+public:
+    cTSResourceString(uint32 a, uint32 b, uint32 c, uint32 d);  // guess
+
+    int mUnknown20[5];  // guess
 };
 
 class cTSUIGroupInfo : public cIGZUnknown {  // guess
@@ -390,6 +405,9 @@ public:
     virtual void Dialog07();
     virtual void Dialog08();
     virtual void Accept();  // guess
+    virtual void Dialog10();
+    virtual const cRZString& GetName();  // guess
+    virtual void Dialog12();
 };
 
 class cTSWinProcManageGroups : public cRZWinProc4, public cITSWinProcManageGroups,
@@ -411,6 +429,7 @@ public:
     virtual bool OnOk();  // guess
     virtual bool OnCancel();  // guess
     virtual void Accept();  // guess
+    virtual const cRZString& GetName();  // guess
     virtual void SaveGroupChanges();  // guess
     virtual void InitMembersListBox();  // guess
     virtual bool AddEntryToMemberListBox(uint32 id);  // guess
@@ -736,4 +755,20 @@ void cTSWinProcManageGroups::CancelGroupName() {
 void cTSWinProcManageGroups::Accept() {
     OnCancel();
     mStatus = 5;
+}
+
+const cRZString& cTSWinProcManageGroups::GetName() {
+    static cRZString sName("");
+    return sName;
+}
+
+bool cTSWinProcManageGroups::OnAddSim() {
+    if (mButton88) mButton88->SetToggled(false);
+    mUnknown90 = 1;
+    if (!mNameDialog) {
+        mNameDialog = new cITSGroupDialog();
+        mNameDialog->SetOwner(this);
+    }
+    cTSResourceString text(0xd5, 0xc, 0x7f96c284, 0x2026960b);
+    return mNameDialog->SetName(text);
 }

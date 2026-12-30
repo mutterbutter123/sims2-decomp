@@ -10,10 +10,12 @@ public:
 
 class cTSMessageRegistration {
 public:
+    cTSMessageRegistration();
+    void NeedsNotification(uint32 message);
     void Register(cIGZMessageTarget2* target, int priority);
     void Unregister(cIGZMessageTarget2* target, int priority);
 
-    uint32 mUnknown00[7];  // guess
+    uint32 mUnknown00[2];  // guess
 };
 
 class cTSSaveLotController : public cIGZMessageTarget2 {
@@ -29,26 +31,45 @@ public:
 
     uint32 mRefCount;  // guess
     cTSMessageRegistration mMessages;  // guess
-    cRZAutoRefCount<cIGZUnknown> mUnknown24[12];  // guess
-    uint32 mUnknown54;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown10;  // guess
+    uint32 mUnknown14;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown18;  // guess
+    uint32 mUnknown1c;  // guess
+    uint32 mUnknown20;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown24;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown28;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown2c;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown30;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown34;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown38;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown3c;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown40;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown44;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown48;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown4c;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown50;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown54;  // guess
 };
 
-// guess: stands in for the constructor, so that the vtable and ??_G are emitted
-cTSSaveLotController::cTSSaveLotController() {}
+cTSSaveLotController::cTSSaveLotController()
+    : mRefCount(0) {
+    mMessages.NeedsNotification(0xacfd5984);
+    mMessages.NeedsNotification(0x2cfd59ef);
+}
 
 bool cTSSaveLotController::Shutdown() {
     mMessages.Unregister(this, 0);
-    mUnknown24[0] = 0;
-    mUnknown24[1] = 0;
-    mUnknown24[2] = 0;
-    mUnknown24[3] = 0;
-    mUnknown24[4] = 0;
-    mUnknown24[5] = 0;
-    mUnknown24[6] = 0;
-    mUnknown24[7] = 0;
-    mUnknown24[8] = 0;
-    mUnknown24[9] = 0;
-    mUnknown24[10] = 0;
-    mUnknown24[11] = 0;
+    mUnknown24 = 0;
+    mUnknown28 = 0;
+    mUnknown2c = 0;
+    mUnknown30 = 0;
+    mUnknown34 = 0;
+    mUnknown38 = 0;
+    mUnknown3c = 0;
+    mUnknown40 = 0;
+    mUnknown44 = 0;
+    mUnknown48 = 0;
+    mUnknown4c = 0;
+    mUnknown50 = 0;
     return true;
 }

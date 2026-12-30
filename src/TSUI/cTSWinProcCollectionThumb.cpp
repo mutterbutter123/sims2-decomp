@@ -179,6 +179,8 @@ public:
 // Stub: makes the compiler emit the vtable.
 cTSWinProcCollectionThumbnail::cTSWinProcCollectionThumbnail() {}  // guess
 
+cTSWinProcCollectionThumbnail::~cTSWinProcCollectionThumbnail() {}
+
 bool cTSWinProcCollectionThumbnail::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id != 0xecacf578) return cTSWinProcGridThumbnail::QueryInterface(id, out);

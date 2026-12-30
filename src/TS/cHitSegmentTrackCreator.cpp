@@ -29,14 +29,16 @@ public:
     virtual bool AddSoundDef(uint32 id, uint32 a, uint32 b, uint32 c);
     virtual bool RegisterSndDefParser(cIGZUnknown* server);
 
-    uint32 mRefCount;              // guess
-    cIGZUnknown* mpFactory;        // guess
-    std::list<uint32> mSoundDefs;  // guess
-    uint32 mUnknown1c;             // guess
+    uint32 mRefCount;                              // guess
+    cRZAutoRefCount<cIGZUnknown> mpFactory;        // guess
+    std::list<uint32> mSoundDefs;                  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown1c;       // guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cHitSegmentTrackCreator::cHitSegmentTrackCreator() {}
+
+cHitSegmentTrackCreator::~cHitSegmentTrackCreator() {}
 
 bool cHitSegmentTrackCreator::AddSoundDef(uint32 id, uint32 a, uint32 b, uint32 c) {
     mSoundDefs.push_back(id);

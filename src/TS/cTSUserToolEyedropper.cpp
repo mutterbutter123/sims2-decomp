@@ -110,6 +110,7 @@ public:
 
 class cTSUserToolBuyBuild : public cTSUserToolOneButton {
 public:
+    virtual ~cTSUserToolBuyBuild();
     virtual bool Init(cIGZVariant* args);
     virtual void OnButtonDown(const cRZPoint& point);  // guess
     virtual void OnButtonUp(const cRZPoint& point);    // guess
@@ -198,6 +199,15 @@ public:
     V(115) V(116) V(117) V(118) V(119)
 #undef V
     virtual cITSObject* GetObject();  // guess
+};
+
+class cITSProductWall : public cITSThumbnailAnimator {  // guess
+};
+
+class cMaterialHandle {  // guess
+public:
+    ~cMaterialHandle();
+    uint32 mHandle;  // guess
 };
 
 bool IsElevatorObject(cITSObject* object);
@@ -306,11 +316,13 @@ public:
     uint32 mUnknown64[13];
     int mWallProduct;    // guess
     int mAwningProduct;  // guess
-    tProductPtr<cITSThumbnailAnimator> mAnimator;  // guess
-    uint32 mUnknownA4;
+    tProductPtr<cITSProductWall> mAnimator;  // guess
+    cMaterialHandle mMaterial;               // guess
 };
 
 cTSUserToolEyedropper::cTSUserToolEyedropper() {}  // guess
+
+cTSUserToolEyedropper::~cTSUserToolEyedropper() {}
 
 void cTSUserToolEyedropper::StateChange(uint32 state) {
     switch (static_cast<uint16>(state)) {

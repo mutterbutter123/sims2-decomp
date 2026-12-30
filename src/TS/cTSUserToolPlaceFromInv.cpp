@@ -207,6 +207,8 @@ public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
 
+    void SetCursorID(int cursor);  // guess
+
     char mUnknown04[0x74];
     cITSNeighborhood* mNeighborhood;  // guess
     uint32 mUnknown7c;  // guess
@@ -216,6 +218,7 @@ public:
 
 class cTSUserToolPlaceLotBase : public cTSNHoodUserToolBase {  // guess: member names
 public:
+    ~cTSUserToolPlaceLotBase();
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
 
@@ -290,6 +293,10 @@ public:
 template <class T>
 class cRefHolder {  // guess
 public:
+    // Not matching yet
+    ~cRefHolder() {
+        if (mPtr) mPtr->Release();
+    }
     cRefHolder& operator=(T* other);
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
@@ -300,6 +307,7 @@ public:
 class cTSUserToolPlaceLotFromInventory : public cTSUserToolPlaceLotBase, public cITSPlaceNewLot {
 public:
     cTSUserToolPlaceLotFromInventory();  // guess
+    virtual ~cTSUserToolPlaceLotFromInventory() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool Shutdown();
     virtual bool KeyCommand(cIGZMessage2* message, bool handled);
@@ -311,10 +319,13 @@ public:
     virtual void BeginDrag(const cLotPoint& point);  // guess
     virtual void MoveLot(const cLotPoint& point);  // guess
     virtual void RotateLot(const cLotPoint& point);  // guess
+    virtual void UnidentifiedSlot13();  // guess
 
     void RemoveTentativelyAddedLotFromNeighborhood();  // guess
     void SetCurrentFrontEdge(long edge);
     void UpdatePlacementValidity();
+    void UpdatePreviewScene(const cCellRect& rect, unsigned char valid, const uint8* edges, int flag,
+                            long edge);  // guess
     void GetLotRect(cCellRect& rect);
     bool PlaceLotInternal(const cIGZString& name);
     void SetPreviewLocation(long id, const cRZPoint& position, int flags);  // guess
@@ -323,17 +334,28 @@ public:
     bool mbInitialized;                          // ec, guess
     cRZPoint mLocation;                          // f0, guess
     int mWidth, mHeight;  // guess
-    uint32 mUnknown100[2];  // guess
+    uint32 mUnknown100;  // guess
+    bool mbPlacementValid;  // 104, guess
+    char mUnknown105[3];  // guess
     cLotPoint mDragStart;  // guess
     bool mbDragging;  // guess
     bool mbLocked;  // guess
-    char mUnknown112[6];  // guess
+    char mUnknown112[2];  // 112, guess
+    int mUnknown114;      // 114, guess
     bool mbPlacing;                              // 118, guess
     long mFrontEdge;                             // 11c, guess
     cRefHolder<cITSInventoryLot> mLot;           // 120, guess
     cRefHolder<cIGZUnknown> mInventory;          // 124, guess
     cRefHolder<cITSInventoryLot> mTentativeLot;                // 128, guess
 };
+
+// guess: stands in for the constructor, so the vtables are emitted here
+// Not matching yet
+cTSUserToolPlaceLotFromInventory::cTSUserToolPlaceLotFromInventory() {}
+
+cTSUserToolPlaceLotFromInventory::~cTSUserToolPlaceLotFromInventory() throw() {
+    Shutdown();
+}
 
 bool cTSUserToolPlaceLotFromInventory::QueryInterface(uint32 id, void** out) {
     if (id == 0x8c48790e) {
@@ -468,4 +490,29 @@ void cTSUserToolPlaceLotFromInventory::RemoveTentativelyAddedLotFromNeighborhood
         mNeighborhood->RemoveLot(id);
         mTentativeLot = 0;
     }
+}
+
+void cTSUserToolPlaceLotFromInventory::UnidentifiedSlot13() {
+    if (mbLocked) {
+        mUnknown114++;
+        if (mUnknown114 >= 4) {
+            mbLocked = false;
+            CancelPlacement();
+            DeleteLotPreview();
+            SetCursorID(1);
+        }
+    }
+}
+
+void cTSUserToolPlaceLotFromInventory::UpdatePlacementValidity() {
+    mbPlacementValid = static_cast<cITSPlaceNewLot&>(*this).IsOKToPlaceLot();
+    CancelPlacement();
+    long offset = (mFrontEdge - mLot->GetFrontEdge() + 4) % 4;
+    uint8 edges[4];
+    for (int i = 0; i < 4; i++) {
+        edges[(i + offset) % 4] = mLot->GetRoadEdge(i);
+    }
+    cCellRect rect;
+    GetLotRect(rect);
+    UpdatePreviewScene(rect, mbPlacementValid, edges, 1, mFrontEdge);
 }

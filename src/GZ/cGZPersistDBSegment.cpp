@@ -119,9 +119,9 @@ public:
     virtual uint32 DoGetRecordCount(cIGZPersistResourceKeyFilter* filter) = 0;
     virtual uint32 DoGetResourceKeyList(cIGZPersistResourceKeyList* list, cIGZPersistResourceKeyFilter* filter) = 0;
     virtual uint32 DoGetSegmentChangeID() = 0;
-    virtual bool DoGetRecordChangeID(const cGZPersistResourceKey& key, uint32& changeID) = 0;
+    virtual bool DoGetRecordChangeID(const cGZPersistResourceKey& key, uint32& changeID);
     virtual void DoAbortRecordPointer(cIGZPersistDBRecord** record) = 0;  // guess
-    virtual bool DoAbortRecord(cIGZPersistDBRecord* record) = 0;
+    virtual bool DoGetNamespace(cIGZPersistDBSegmentNamespace** nameSpace);
 
     long mRefCount;
     cRZCriticalSection mLock;
@@ -275,9 +275,26 @@ void cGZPersistDBSegment::AbortRecord(cIGZPersistDBRecord** record) {
 
 bool cGZPersistDBSegment::AbortRecord(cIGZPersistDBRecord* record) {
     mLock.Lock();
-    bool result = DoAbortRecord(record);
+    bool result = DoGetNamespace(reinterpret_cast<cIGZPersistDBSegmentNamespace**>(record));
     mLock.Unlock();
     return result;
+}
+
+bool cGZPersistDBSegment::DoGetRecordChangeID(const cGZPersistResourceKey& key, uint32& changeID) {
+    if (DoTestForRecord(key)) {
+        changeID = 0;
+        return true;
+    }
+    return false;
+}
+
+bool cGZPersistDBSegment::DoGetNamespace(cIGZPersistDBSegmentNamespace** nameSpace) {
+    if (mUnknown14.mPtr) {
+        *nameSpace = static_cast<cIGZPersistDBSegmentNamespace*>(mUnknown14.mPtr);
+        mUnknown14.mPtr->AddRef();
+        return true;
+    }
+    return false;
 }
 
 void cGZPersistDBSegment::FinalRelease() {

@@ -449,7 +449,7 @@ public:
     virtual void Sink00();
     virtual void Sink01();
     virtual void Sink02();
-    virtual void Sink03();
+    virtual cIGZWin* Sink03();  // guess
     virtual void Sink04();
     virtual void Sink05();
     virtual void Sink06();
@@ -469,6 +469,26 @@ public:
     virtual void Sink20();
     virtual void Sink21();
     virtual bool IsWindow(cIGZWin* window);  // guess
+    virtual void Sink23();
+    virtual void Sink24();
+    virtual void Sink25();
+    virtual void Sink26();
+    virtual void Sink27();
+    virtual void Sink28();
+    virtual void Sink29();
+    virtual void Sink30();
+    virtual void Sink31();
+    virtual void Sink32();
+    virtual void Sink33();
+    virtual void Sink34();
+    virtual void Sink35();
+    virtual void Sink36();
+    virtual void Sink37();
+    virtual void Sink38();
+    virtual void Sink39();
+    virtual void Sink40();
+    virtual void Sink41();
+    virtual int Sink42(cIGZWin* window);  // guess
 };
 cIGZMessageSink* GetGZMessageSink();
 void CloseDialog(cIGZWin* window);  // guess
@@ -647,6 +667,9 @@ public:
 };
 cIGZSimManager* GetSimManager();
 
+class cTSFollowTarget;  // guess
+class cStreamVersion;
+
 class cITSMainToolbar : public cIGZUnknown {
 public:
     virtual void Toolbar03();
@@ -671,7 +694,7 @@ public:
     virtual void Toolbar22();
     virtual int GetUCPState() = 0;  // guess
     virtual void Toolbar24();
-    virtual void Toolbar25();
+    virtual void Toolbar25(int mode, bool flag);  // guess
     virtual uint32 GetSpeed() = 0;  // guess
     virtual void Toolbar27();
     virtual uint32 GetPreviousSpeed() = 0;  // guess
@@ -686,8 +709,8 @@ public:
     virtual void Toolbar37();
     virtual void Toolbar38(uint32 value);  // guess
     virtual void FocusSelected();  // guess
-    virtual void Toolbar40();
-    virtual void Toolbar41();
+    virtual void FollowSelectedPerson(bool flag);  // guess
+    virtual void SetFollowedPerson(cTSFollowTarget* object, bool flag);  // guess
     virtual void SelectNextPerson();  // guess
     virtual void Toolbar43();
     virtual void Toolbar44();
@@ -695,7 +718,7 @@ public:
     virtual void Toolbar46();
     virtual void Toolbar47();
     virtual void Toolbar48(bool flag);  // guess
-    virtual void Toolbar49();
+    virtual void PlaceReward(uint32 id, bool flag);  // guess
     virtual void Toolbar50();
     virtual void Toolbar51();
     virtual void Toolbar52();
@@ -707,7 +730,7 @@ public:
     virtual void Toolbar58();
     virtual void Toolbar59(float value);  // guess
     virtual bool UnidentifiedB0(float* out);  // guess
-    virtual void Toolbar61();
+    virtual void SelectBuyTool(int a, cStreamVersion* stream);
     virtual void Toolbar62();
     virtual void Toolbar63(int value);  // guess
     virtual void Toolbar64();
@@ -724,10 +747,10 @@ public:
     virtual void SelectTool(int a, int b);  // guess
     virtual void Toolbar76();
     virtual void OnUCPWindowChanged(cIGZWin* window) = 0;  // guess
-    virtual void Toolbar78();  // guess
-    virtual void Toolbar79();  // guess
+    virtual void RegisterCameraTools();  // guess
+    virtual void UnregisterCameraTools();  // guess
     virtual void Toolbar80();  // guess
-    virtual void Toolbar81();  // guess
+    virtual int RunPaused(cIGZWin* window, bool flag, int result);  // guess
     virtual void Toolbar82();  // guess
     virtual void Toolbar83();  // guess
     virtual void* GetAnimationRecorder();  // guess
@@ -787,6 +810,11 @@ public:
     virtual void V01();
     virtual void V02();
     virtual bool V03(cIGZWin* window);  // guess
+    virtual void V04();
+    virtual void V05();
+    virtual void V06(uint32 a, uint32 b, uint32 c, uint32 d);  // guess
+    virtual void V07(uint32 a, uint32 b, uint32 c);  // guess
+    virtual void V08(uint32 a, uint32 b);  // guess
 };
 
 class cTSUIGroupInfo;
@@ -837,6 +865,7 @@ public:
     virtual void Toolbar48(bool flag);  // guess
     virtual bool Toolbar56();  // guess
     virtual void Toolbar59(float value);  // guess
+    virtual void SelectBuyTool(int a, cStreamVersion* stream);  // guess
     virtual void Toolbar63(int value);  // guess
     virtual void Toolbar68(int delta);  // guess
     virtual void Toolbar69();  // guess
@@ -846,6 +875,12 @@ public:
     virtual void SelectTool(int a, int b);  // guess
     virtual void* GetAnimationRecorder();  // guess
     virtual void OnUCPWindowChanged(cIGZWin* window);  // guess
+    virtual void FollowSelectedPerson(bool flag);  // guess
+    virtual void SetFollowedPerson(cTSFollowTarget* object, bool flag);  // guess
+    virtual void PlaceReward(uint32 id, bool flag);  // guess
+    virtual int RunPaused(cIGZWin* window, bool flag, int result);  // guess
+    virtual void RegisterCameraTools();  // guess
+    virtual void UnregisterCameraTools();  // guess
 
     void MarkClean() {  // guess
         mDirtyA = false;
@@ -886,9 +921,12 @@ public:
     bool m9e;                     // guess
     bool m9f;                     // guess
     bool ma0;                     // guess
-    char padA1[9];
+    char padA1[3];
+    uint32 mFollowedObject;       // guess
+    char padA5[2];
     bool mIgnoreFocus;            // guess
-    char padAB[5];
+    bool mRunningDialog;          // guess
+    char padAC[4];
     float mFloatB0;               // guess
     uint16 mWordB4;               // guess
     char padB6[6];
@@ -1226,7 +1264,7 @@ void* cTSMainToolbar::GetAnimationRecorder() {
 }
 
 void cTSMainToolbar::OnUCPWindowChanged(cIGZWin* window) {
-    if (mWinUser->V03(window)) Toolbar78();
+    if (mWinUser->V03(window)) RegisterCameraTools();
 }
 
 cTSMainToolbar::cTSMainToolbar() {}  // guess (emits class tables)
@@ -1240,10 +1278,14 @@ public:
     cRendererHolder& operator=(cITSStateRenderer* renderer);
 };
 
-class cStreamVersion {  // guess
+class cStreamVersion : public cIGZUnknown {  // guess
 public:
     cStreamVersion(uint32 version);
-    char pad[0x14];
+    virtual bool QueryInterface(uint32 id, void** out);  // guess
+    virtual uint32 AddRef();  // guess
+    virtual uint32 Release();  // guess
+    uint32 mVersion;  // guess
+    char pad[0x0c];
 };
 
 class cTSUI58Target {  // guess
@@ -1252,6 +1294,11 @@ public:
     void H(int id, cStreamVersion* stream);
     void I(int id, cStreamVersion* stream);
 };
+
+void cTSMainToolbar::SelectBuyTool(int a, cStreamVersion* stream) {
+    if (mMode == 3)
+        reinterpret_cast<cTSUI58Target*>(mPip)->H(a, stream);
+}
 
 class cTSUI70Target {  // guess
 public:
@@ -1969,7 +2016,7 @@ public:
 
 class cTSUIBigObj : public virtual cIGZUnknown {  // guess
 public:
-    virtual void B00();
+    virtual void B00(bool flag);  // guess
     virtual void B01();
     virtual void B02();
     virtual void B03();
@@ -2038,4 +2085,155 @@ void cTSSecondaryView::Do1BA2(int mode) {
         msg.type = mode;
         m5c->V03(&msg);
     }
+}
+
+class cTSFollowTarget {  // guess
+public:
+    virtual void F00();
+    virtual void F01();
+    virtual void F02();
+    virtual void F03();
+    virtual void F04();
+    virtual void F05();
+    virtual void F06();
+    virtual void F07();
+    virtual cTSFollowTarget* F08();  // guess
+    virtual void F09();
+    virtual void F10();
+    virtual void F11();
+    virtual void F12();
+    virtual void F13();
+    virtual void F14();
+    virtual void F15();
+    virtual void F16();
+    virtual void F17();
+    virtual void F18();
+    virtual void F19();
+    virtual void F20();
+    virtual void F21();
+    virtual void F22();
+    virtual void F23();
+    virtual void F24();
+    virtual void F25();
+    virtual void F26();
+    virtual void F27();
+    virtual uint32 F28();  // guess
+    virtual void F29();
+    virtual void F30();
+    virtual void F31();
+    virtual void F32();
+    virtual void F33();
+    virtual void F34();
+    virtual void F35();
+    virtual void F36();
+    virtual void F37();
+    virtual void F38();
+    virtual void F39();
+    virtual void F40();
+    virtual void F41();
+    virtual void F42();
+    virtual void F43();
+    virtual void F44();
+    virtual void F45();
+    virtual void F46();
+    virtual void F47();
+    virtual void F48();
+    virtual void F49();
+    virtual void F50();
+    virtual void F51();
+    virtual void F52();
+    virtual void F53();
+    virtual void F54();
+    virtual void F55();
+    virtual void F56();
+    virtual void F57();
+    virtual void F58();
+    virtual void F59();
+    virtual void F60();
+    virtual cTSFollowTarget* F61();  // guess
+};
+
+void cTSMainToolbar::FollowSelectedPerson(bool flag) {
+    if (flag)
+        FocusSelected();
+    cRZAutoRefCount<cTSUIBigObj> local = MakeTSRef(GetApplication()->A53()->V37(), 0xeaf75329, 0);
+    if (local)
+        local->B00(flag);
+}
+
+void cTSMainToolbar::SetFollowedPerson(cTSFollowTarget* object, bool flag) {
+    if (flag && object) {
+        Toolbar38(reinterpret_cast<uint32>(object));
+        mFollowedObject = object->F08()->F61()->F28();
+    } else {
+        mFollowedObject = 0;
+    }
+    cRZAutoRefCount<cTSUIBigObj> local = MakeTSRef(GetApplication()->A53()->V37(), 0xeaf75329, 0);
+    if (local)
+        local->B00(flag);
+}
+
+void cTSMainToolbar::PlaceReward(uint32 id, bool flag) {
+    if (mMode != 0xb) {
+        Toolbar25(0xb, true);
+        if (mMode != 0xb)
+            return;
+    }
+    cRZAutoRefCount<cStreamVersion> stream(new cStreamVersion(id));
+    if (stream) {
+        if (!flag)
+            mPip->Start(0x492def1c, reinterpret_cast<int>(static_cast<cStreamVersion*>(stream)));
+        else
+            mPip->Start(0x4f5e3d96, reinterpret_cast<int>(static_cast<cStreamVersion*>(stream)));
+    }
+}
+
+int cTSMainToolbar::RunPaused(cIGZWin* window, bool flag, int result) {
+    int value = -1;
+    if (!mRunningDialog) {
+        mRunningDialog = true;
+        if (flag) {
+            LockSim();
+            value = GetGZMessageSink()->Sink42(window);
+            UnlockSim();
+        } else {
+            if (GetGZMessageSink() && GetGZMessageSink()->Sink03()) {
+                GetGZMessageSink()->Sink03()->AddChild(window);
+                window->SetFlag(0x1000, true);
+            }
+            value = result;
+        }
+        mRunningDialog = false;
+    }
+    return value;
+}
+
+void cTSMainToolbar::RegisterCameraTools() {
+    if (!mWinUser)
+        return;
+    mWinUser->V06(0x3000001, 0x692ee271, 0, 0);
+    mWinUser->V06(0x80000002, 0x692ee7ee, 0, 0);
+    mWinUser->V07(0x80000002, 0x82000002, 0);
+    mWinUser->V07(0x80000002, 0x83000002, 0);
+    mWinUser->V06(0x80000004, 0x4bb0ef8e, 0, 0);
+    mWinUser->V07(0x80000004, 0x82000004, 0);
+    mWinUser->V07(0x80000004, 0x81000004, 0);
+    mWinUser->V07(0x80000004, 0x83000004, 0);
+    mWinUser->V07(0x80000004, 0x81000002, 0);
+    mWinUser->V06(0x6000000, 0xc94fe367, 0, 0);
+}
+
+void cTSMainToolbar::UnregisterCameraTools() {
+    if (!mWinUser)
+        return;
+    mWinUser->V08(0x3000001, 0x692ee271);
+    mWinUser->V08(0x80000002, 0x692ee7ee);
+    mWinUser->V08(0x82000002, 0x692ee7ee);
+    mWinUser->V08(0x83000002, 0x692ee7ee);
+    mWinUser->V08(0x80000004, 0x4bb0ef8e);
+    mWinUser->V08(0x82000004, 0x4bb0ef8e);
+    mWinUser->V08(0x81000004, 0x4bb0ef8e);
+    mWinUser->V08(0x83000004, 0x4bb0ef8e);
+    mWinUser->V08(0x81000002, 0x4bb0ef8e);
+    mWinUser->V08(0x6000000, 0xc94fe367);
 }

@@ -19,7 +19,7 @@ public:
     virtual void D10();        // guess
     virtual void D11();        // guess
     virtual void D12();        // guess
-    virtual void D13();        // guess
+    virtual uint16 GetData(int field);  // guess
     virtual void D14();        // guess
     virtual void D15();        // guess
     virtual void D16();        // guess
@@ -56,7 +56,9 @@ struct cGZMessage {  // guess
 #define WIN_V(n) virtual void Win##n();
 class cIGZWin : public cIGZUnknown {  // guess
 public:
-    WIN_V(3) WIN_V(4) WIN_V(5) WIN_V(6) WIN_V(7) WIN_V(8) WIN_V(9) WIN_V(10)
+    WIN_V(3) WIN_V(4) WIN_V(5) WIN_V(6) WIN_V(7)
+    virtual void SetMeter(int value, int a, int b);  // guess
+    WIN_V(9) WIN_V(10)
     WIN_V(11) WIN_V(12) WIN_V(13) WIN_V(14) WIN_V(15) WIN_V(16) WIN_V(17) WIN_V(18)
     virtual short Call4c(uint32 value);
     virtual void Call50(uint32 value, uint16 id);
@@ -436,6 +438,21 @@ public:
 };
 
 cIGZSimManager* GetSimManager();  // guess
+
+void cTSWinProcFindRoommateDialog::UpdatePersonality() {
+    if (!mDescription) return;
+    short value;
+    value = mDescription->GetData(5);
+    mMeters[0].mPtr->SetMeter(value, 1, 0);
+    value = mDescription->GetData(3);
+    mMeters[2].mPtr->SetMeter(value, 1, 0);
+    value = mDescription->GetData(6);
+    mMeters[3].mPtr->SetMeter(value, 1, 0);
+    value = mDescription->GetData(2);
+    mMeters[1].mPtr->SetMeter(value, 1, 0);
+    value = mDescription->GetData(7);
+    mMeters[4].mPtr->SetMeter(value, 1, 0);
+}
 
 void cTSWinProcFindRoommateDialog::UpdateSkills() {
     cITSSimDescription* description = mDescription;

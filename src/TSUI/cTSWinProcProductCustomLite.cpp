@@ -651,6 +651,7 @@ public:
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
     virtual bool DoModal();  // guess
+    virtual cRZString* GetName();  // guess
 
     bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);
     bool IsNameValid(cIGZWinTextEdit* edit);  // guess
@@ -673,6 +674,11 @@ public:
 cTSWinProcProductCustomizationLiteDialog::cTSWinProcProductCustomizationLiteDialog() {}
 
 cTSWinProcProductCustomizationLiteDialog::~cTSWinProcProductCustomizationLiteDialog() {}  // guess
+
+cRZString* cTSWinProcProductCustomizationLiteDialog::GetName() {
+    static cRZString name;
+    return &name;
+}
 
 bool cTSWinProcProductCustomizationLiteDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

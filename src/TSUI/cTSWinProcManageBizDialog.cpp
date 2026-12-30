@@ -9,7 +9,33 @@ struct cGZMessage {  // guess
 };
 
 class cIGZWin;
-class cITSObject;
+
+enum eSimError {  // guess
+    kSimError7c = 0x7c
+};
+
+struct XPrimParam;  // guess
+
+struct cBindInfo {  // guess
+    unsigned char mUnknown0e[0xe];
+    unsigned char mField0e;
+    unsigned char mField0f;
+};
+
+cBindInfo* ParamIdentity(XPrimParam* param);  // guess
+
+class cITSObject : public cIGZUnknown {  // guess
+public:
+    virtual void Object03(); virtual void Object04(); virtual void Object05(); virtual void Object06();
+    virtual void Object07(); virtual void Object08(); virtual void Object09(); virtual void Object10();
+    virtual void Object11(); virtual void Object12(); virtual void Object13(); virtual void Object14();
+    virtual void Object15(); virtual void Object16(); virtual void Object17(); virtual void Object18();
+    virtual void Object19(); virtual void Object20(); virtual void Object21(); virtual void Object22();
+    virtual void Object23(); virtual void Object24(); virtual void Object25(); virtual void Object26();
+    virtual unsigned char Object27();  // guess
+    virtual void Object28(); virtual void Object29(); virtual void Object30();
+    virtual short Object31(uint32 index);  // guess
+};
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -141,7 +167,7 @@ public:
     virtual void Dialog03();
     virtual void Dialog04();
     virtual void Dialog05();
-    virtual void Dialog06();
+    virtual void SetObject(cITSObject* object, uint32 flags);  // guess
     virtual void Dialog07();
     virtual void Dialog08();
     virtual void Dialog09();
@@ -161,6 +187,7 @@ public:
     virtual bool OnCancel();  // guess
     virtual bool Show();      // guess
     virtual void OnShow();    // guess
+    virtual void SetObject(cITSObject* object, uint32 flags);  // guess
 
     uint32 mUnknown10;  // guess
     uint32 mStatus;     // guess
@@ -180,6 +207,7 @@ public:
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);  // guess
     virtual uint32 GetUIScriptID();  // guess
     virtual void OnShow();           // guess
+    virtual void SetObject(cITSObject* object, uint32 flags);  // guess
 
     uint32 mValue;                   // guess
     cWinPtr<cITSBusiness> mBusiness;  // guess
@@ -204,6 +232,14 @@ uint32 cTSWinProcManageBusinessDialog::AddRef() {
 
 uint32 cTSWinProcManageBusinessDialog::Release() {
     return cTSWinProcBaseObjectDialog::Release();
+}
+
+void cTSWinProcManageBusinessDialog::SetObject(cITSObject* object, uint32 flags) {
+    cTSWinProcBaseObjectDialog::SetObject(object, flags);
+    cBindInfo* info = ParamIdentity(reinterpret_cast<XPrimParam*>(flags));
+    uint32 index = info->mField0f;
+    if (object->Object27() < index + 1) throw (eSimError)0x7c;
+    mValue = object->Object31(index);
 }
 
 bool cTSWinProcManageBusinessDialog::onCommand(cIGZWin* window, const cGZMessage& message) {

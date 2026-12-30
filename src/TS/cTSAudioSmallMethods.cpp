@@ -5,10 +5,19 @@
 
 // guess: member and method names here are inferred from behaviour.
 
+class cNeighborRefTarget : public cIGZUnknown {
+public:
+    virtual void Ref03();              // guess
+    virtual void Ref04();              // guess
+    virtual void Ref05();              // guess
+    virtual void Update(long delta);    // guess
+    virtual float GetValue();           // guess
+};
+
 class cNeighborRef {
 public:
     ~cNeighborRef();
-    uint32 mData[2];  // guess
+    cNeighborRefTarget* mPtr;  // guess
 };
 
 class cITSAudioAmbienceGlobalPrimitive : public cIGZUnknown {
@@ -19,9 +28,15 @@ public:
 
 class cTSAudioAmbiencePrimitiveAggregate : public cITSAudioAmbienceGlobalPrimitive {
 public:
+    virtual ~cTSAudioAmbiencePrimitiveAggregate();
     virtual bool Shutdown();
+    virtual void Update(long delta);   // guess
+    virtual float GetValue();          // guess
 
-    uint32 mUnknown04[4];             // guess
+    uint32 mUnknown04;                 // guess
+    float mValue;                      // guess
+    bool mValid;                       // guess
+    float mBaseValue;                  // guess
     std::vector<cNeighborRef> mRefs;  // guess
 };
 
@@ -66,9 +81,32 @@ public:
     virtual uint32 GetListBoxID();  // guess
 };
 
+// Not matching yet
+cTSAudioAmbiencePrimitiveAggregate::~cTSAudioAmbiencePrimitiveAggregate() {}
+
 bool cTSAudioAmbiencePrimitiveAggregate::Shutdown() {
     mRefs.clear();
     return true;
+}
+
+void cTSAudioAmbiencePrimitiveAggregate::Update(long delta) {
+    for (size_t i = 0; i < mRefs.size(); ++i)
+        mRefs[i].mPtr->Update(delta);
+}
+
+float cTSAudioAmbiencePrimitiveAggregate::GetValue() {
+    if (mValid)
+        return mValue;
+    if (mRefs.size() == 0)
+        return mBaseValue;
+    mValue = 1.0f;
+    float factor = 1.0f;
+    for (size_t i = 0; i < mRefs.size(); ++i) {
+        factor = mRefs[i].mPtr->GetValue();
+        mValue *= factor;
+    }
+    mValid = true;
+    return mValue;
 }
 
 void cTSAudioAmbienceSceneNode::SetPosition(const cVector3& position) {

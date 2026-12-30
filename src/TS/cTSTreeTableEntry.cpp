@@ -1,9 +1,12 @@
 // cTSTreeTableEntry: one interaction offered by an object.
 #include "IGZUnknown.h"
+#include "cRZString.h"
 #include <vector>
 
 struct TreeItem { uint32 data[3]; };  // guess
 struct TreeKey { uint32 id; short value; };  // guess
+void TrimMotiveAds(std::vector<std::vector<TreeItem>>* ads);  // guess
+void TrimTraitAds(void* ads);  // guess
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -24,13 +27,13 @@ public:
     virtual void EntryUnknown08();
     virtual void EntryUnknown09();
     virtual void EntryUnknown10();
-    virtual void EntryUnknown11();
-    virtual void EntryUnknown12();
+    virtual bool HasFlags(uint32 mask);  // guess
+    virtual void SetMaskedFlags(uint32 flags, uint32 mask);  // guess
     virtual void SetFlag(uint32 mask, bool enabled);  // guess
     virtual void EntryUnknown14();
-    virtual void EntryUnknown15();
+    virtual void SetCanJoin(bool enabled);  // guess
     virtual void EntryUnknown16();
-    virtual void EntryUnknown17();
+    virtual void SetRunImmediately(bool enabled);  // guess
     virtual void EntryUnknown18();
     virtual void EntryUnknown19();
     virtual void SetAllowSubQueue(bool enabled);  // guess
@@ -49,7 +52,7 @@ public:
     virtual void EntryUnknown33();
     virtual void SetParentalControl(bool enabled);  // guess
     virtual void EntryUnknown35();
-    virtual void EntryUnknown36();
+    virtual void SetFlag5(bool enabled);  // guess
     virtual void EntryUnknown37();
     virtual void EntryUnknown38();
     virtual void EntryUnknown39();
@@ -82,7 +85,7 @@ public:
     virtual void EntryUnknown66();
     virtual void EntryUnknown67();
     virtual void EntryUnknown68();
-    virtual void EntryUnknown69();
+    virtual void ClearAds();  // guess
     virtual void EntryUnknown70();
     virtual void EntryUnknown71();
     virtual void EntryUnknown72();
@@ -98,15 +101,15 @@ public:
     virtual void EntryUnknown82();
     virtual void EntryUnknown83();
     virtual void EntryUnknown84();
-    virtual void EntryUnknown85();
+    virtual void SetCustomAttenuation(float attenuation);  // guess
     virtual void EntryUnknown86();
     virtual void EntryUnknown87();
     virtual void EntryUnknown88();
-    virtual void EntryUnknown89();
+    virtual bool GetName(cIGZString& name);  // guess
     virtual void EntryUnknown90();
     virtual void EntryUnknown91();
     virtual void EntryUnknown92();
-    virtual void EntryUnknown93();
+    virtual void Trim();  // guess
     virtual void EntryUnknown94();
     virtual void SetAffectsOwnership(bool enabled);  // guess
     virtual void EntryUnknown96();
@@ -128,6 +131,12 @@ public:
     virtual void SetTypeSubQueue(bool enabled);  // guess
     virtual void SetFlag22(bool enabled);  // guess
     virtual void SetFlag(uint32 mask, bool enabled);  // guess
+    virtual void SetMaskedFlags(uint32 flags, uint32 mask);  // guess
+    virtual void SetCanJoin(bool enabled);  // guess
+    virtual void SetRunImmediately(bool enabled);  // guess
+    virtual void SetFlag5(bool enabled);  // guess
+    virtual void ClearAds();  // guess
+    virtual bool GetName(cIGZString& name);  // guess
     virtual int GetItemCount(int group);  // guess
     virtual bool MatchesKey(uint32 id, int value, uint32 index);  // guess
     virtual bool ResetToDefaults(bool flag);  // guess
@@ -140,6 +149,9 @@ public:
     virtual void SetOverrideDisable(bool enabled);  // guess
     virtual void SetDebugOnly(bool enabled);  // guess
     virtual void SetAutoFirstSelect(bool enabled);  // guess
+    virtual bool HasFlags(uint32 mask);  // guess
+    virtual void SetCustomAttenuation(float attenuation);  // guess
+    virtual void Trim();  // guess
     virtual ~cTSTreeTableEntry();
 
     bool Write(cIGZOStream& stream, bool full);
@@ -302,4 +314,50 @@ void cTSTreeTableEntry::SetTypeSubQueue(bool enabled) {
 void cTSTreeTableEntry::SetFlag22(bool enabled) {
     mFlags &= ~0x400000;
     if (enabled) mFlags |= 0x400000;
+}
+
+void cTSTreeTableEntry::SetMaskedFlags(uint32 flags, uint32 mask) {
+    mFlags = (mFlags & ~mask) | (flags & mask);
+}
+
+void cTSTreeTableEntry::SetCanJoin(bool enabled) {
+    mFlags &= ~2;
+    if (enabled) mFlags |= 2;
+}
+
+void cTSTreeTableEntry::SetRunImmediately(bool enabled) {
+    mFlags &= ~4;
+    if (enabled) mFlags |= 4;
+}
+
+void cTSTreeTableEntry::SetFlag5(bool enabled) {
+    mFlags &= ~0x20;
+    if (enabled) mFlags |= 0x20;
+}
+
+void cTSTreeTableEntry::ClearAds() {
+    EntryUnknown71();
+    EntryUnknown72();
+}
+
+bool cTSTreeTableEntry::GetName(cIGZString& name) {
+    name.Copy(*reinterpret_cast<cIGZString*>(mName));
+    return true;
+}
+
+// Not matching yet
+cTSTreeTableEntry::~cTSTreeTableEntry() {}
+
+bool cTSTreeTableEntry::HasFlags(uint32 mask) {
+    return (mFlags & mask) == mask;
+}
+
+void cTSTreeTableEntry::SetCustomAttenuation(float attenuation) {
+    mAttenuation = 0;
+    mCustomAttenuation = attenuation;
+}
+
+void cTSTreeTableEntry::Trim() {
+    TrimMotiveAds(&mGroups);
+    TrimTraitAds(&mUnknown1c);
 }

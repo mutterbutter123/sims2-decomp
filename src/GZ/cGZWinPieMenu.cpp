@@ -163,7 +163,7 @@ public:
     virtual void Win147();
     virtual void Win148();
     virtual void Win149();
-    virtual void Win150();
+    virtual bool OnKeyChar(char key);  // guess
     virtual bool OnKeyDown(uint32 key, uint32 modifiers);  // guess
     virtual void Win152();
     virtual void Win153();
@@ -184,6 +184,7 @@ public:
     virtual void Win168();
     virtual void Win169();
     virtual void Win170();
+    virtual ~cIGZWin();
 };
 
 class cIGZWinMgr : public cIGZUnknown {  // guess
@@ -257,6 +258,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool Init();
     virtual bool Shutdown();
+    virtual bool OnKeyChar(char key);  // guess
     bool IsVisible();
     void BringToTop();
 
@@ -351,7 +353,9 @@ public:
     virtual uint32 Release();
     virtual bool Init();
     virtual bool Shutdown();
+    virtual ~cGZWinPieMenu();
 
+    virtual bool OnKeyChar(char key);  // guess
     virtual bool OnKeyDown(uint32 key, uint32 modifiers);  // guess
     virtual bool OnMouseDown(long x, long y, uint32 modifiers);  // guess
     virtual bool OnMouseUp(long x, long y, uint32 modifiers);  // guess
@@ -427,6 +431,18 @@ bool cGZWinPieMenu::QueryInterface(uint32 id, void** out) {
     *out = static_cast<cIGZWinPieMenu*>(this);
     AddRef();
     return true;
+}
+
+cGZWinPieMenu::~cGZWinPieMenu() {
+    if (mOwnerDraw) {
+        mOwnerDraw->Release();
+        mOwnerDraw = 0;
+    }
+}
+
+bool cGZWinPieMenu::OnKeyChar(char key) {
+    if (mID) SendNotify(mID, 3, 0x1aad67d8, reinterpret_cast<cIGZWin*>(key), 0);
+    return cGZWin::OnKeyChar(key);
 }
 
 bool cGZWinPieMenu::OnKeyDown(uint32 key, uint32 modifiers) {

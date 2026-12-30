@@ -20,7 +20,7 @@ public:
     virtual cIGZPersistDBRecord* AsIGZPersistDBRecord();
     virtual void Serial04(); virtual void Serial05(); virtual void Serial06();
     virtual void Serial07(); virtual void Serial08(); virtual void Serial09(); virtual void Serial10();
-    virtual void Serial11(); virtual void Serial12(); virtual void Serial13(); virtual void Serial14();
+    virtual void Serial11(); virtual bool Serial12(void* data, uint32 size); virtual void Serial13(); virtual void Serial14();  // guess
     virtual void Serial15(); virtual void Serial16(); virtual void Serial17(); virtual void Serial18();
     virtual void Serial19(); virtual void Serial20(); virtual void Serial21(); virtual void Serial22();
     virtual void Serial23(); virtual void Serial24(); virtual void Serial25(); virtual void Serial26();
@@ -110,6 +110,28 @@ public:
 
 // Not matching yet (stands in for the constructor, so the vtable is emitted here)
 cGZSndSegmentDataSourceUTalk::cGZSndSegmentDataSourceUTalk() {}  // guess
+
+bool cGZSndSegmentDataSourceUTalk::OpenRecords() {
+    if (mpData) return true;
+    if (!mRecord) return false;
+    uint32 magic = 0;
+    if (mRecord->Serial12(&magic, 1) && magic == 0x304d5455) {  // guess
+        if (mRecord->Serial12(&mUnknown34, 1)) {
+            uint32 headerSize = 0;
+            mRecord->Serial12(&headerSize, 1);
+            if (headerSize == 0x14 &&
+                mRecord->GetFieldVoid(mUnknown0C, 0x14)) {
+                uint32 total = mRecord->GetSize();
+                if (total) {
+                    mDataSize = total - headerSize - 0xc;
+                    return true;
+                }
+            }
+        }
+    }
+    CloseRecords();
+    return false;
+}
 
 uint32 cGZSndSegmentDataSourceUTalk::Release() {
     if (mRefCount == 1) {

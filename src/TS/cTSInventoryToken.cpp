@@ -264,3 +264,8 @@ bool cTSInventoryToken::RemoveProperty(short index) {
     mProperties.erase(mProperties.begin() + index);
     return false;  // The game doesn't return true here either.
 }
+
+// Not matching yet
+cTSInventoryToken::~cTSInventoryToken() {
+    mProperties.clear();
+}

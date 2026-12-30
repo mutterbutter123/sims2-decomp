@@ -14,6 +14,10 @@ public:
 
 class cVariantRef {  // guess
 public:
+    // Not matching yet
+    ~cVariantRef() {
+        if (mPtr) mPtr->Release();
+    }
     cVariantRef& operator=(cIGZUnknown* other);
 
     cITSStateRenderer* mPtr;  // guess
@@ -61,6 +65,7 @@ public:
 class cTSUserToolBuyBuild : public cTSUserToolOneButton {
 public:
     virtual bool Init(cIGZVariant* args);
+    virtual ~cTSUserToolBuyBuild() throw();  // guess
 
     uint32 mUnknown30[8];  // guess
 };
@@ -79,17 +84,13 @@ cTSSimulatorMode* GetSimulatorMode();
 class cTSUserToolRoofPattern : public cTSUserToolBuyBuild {
 public:
     virtual bool Shutdown();
-    virtual ~cTSUserToolRoofPattern();
+    virtual ~cTSUserToolRoofPattern() throw();
 
     cVariantRef mRenderer;  // guess (+0x50)
     int mSavedMode;         // guess (+0x54)
 };
 
-// Not matching yet
-cTSUserToolRoofPattern::~cTSUserToolRoofPattern() {
-    if (mRenderer.mPtr) mRenderer.mPtr->Release();
-    mRenderer = 0;
-}
+cTSUserToolRoofPattern::~cTSUserToolRoofPattern() throw() {}
 
 bool cTSUserToolRoofPattern::Shutdown() {
     if (mRenderer.mPtr) {
