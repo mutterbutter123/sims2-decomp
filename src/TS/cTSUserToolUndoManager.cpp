@@ -26,6 +26,64 @@ public:
 };
 cITSResourceFactory* GetResourceFactory();  // guess
 
+class cTSWantMessage {  // guess
+public:
+    cTSWantMessage();
+    static void* operator new(size_t size);
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Want03();
+    virtual void Want04();
+    virtual void SetType(uint32 type);  // guess
+    virtual void Want06();
+    virtual void Want07();
+    virtual void Want08();
+    virtual void Want09();
+    virtual void Want10();
+    virtual void SetData1(long value);  // guess
+    virtual void Want12();
+    virtual void Want13();
+    virtual void Want14();
+    virtual void Want15();
+    virtual void SetData2(long value);  // guess
+    virtual void Want17();
+    virtual void Want18();
+    virtual void Want19();
+    virtual void Want20();
+    virtual void SetData3(long value);  // guess
+
+    char mData[0x28];  // guess
+};
+
+class cTSMessageServer {  // guess
+public:
+    virtual void Server00();
+    virtual void Server01();
+    virtual void Server02();
+    virtual void PostMessage(cTSWantMessage* message);  // guess
+};
+cTSMessageServer* GetMessageServer();
+
+// Owning pointer to a message.
+class cWantMessageRef {  // guess
+public:
+    // Not matching yet
+    cWantMessageRef(cTSWantMessage* message) : mPtr(message) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    ~cWantMessageRef() {
+        if (mPtr) mPtr->Release();
+    }
+    // Not matching yet
+    cTSWantMessage* operator->() const { return mPtr; }
+    // Not matching yet
+    operator cTSWantMessage*() const { return mPtr; }
+
+    cTSWantMessage* mPtr;
+};
+
 class cTSSound {  // guess
 public:
     virtual void Sound00(); virtual void Sound01(); virtual void Sound02(); virtual void Sound03();
@@ -68,7 +126,7 @@ public:
 
     void ReleaseUndoList();
     void ReleaseRedoList();
-    void NotifyUndoRedoStateChange(long type, long a, long b);  // guess
+    void NotifyUndoRedoStateChange(long type, long a, long b);
 
     uint32 mRefCount;  // guess
     std::vector<cITSUserToolUndoable*> mUndoList;  // guess
@@ -201,4 +259,14 @@ void cTSUserToolUndoManager::ReleaseRedoList() {
         }
     }
     mRedoList.erase(mRedoList.begin(), mRedoList.end());
+}
+
+void cTSUserToolUndoManager::NotifyUndoRedoStateChange(long type, long a, long b) {
+    cTSMessageServer* server = GetMessageServer();
+    cWantMessageRef message(new cTSWantMessage);
+    message->SetType(0x98);
+    message->SetData1(type);
+    message->SetData2(a);
+    message->SetData3(b);
+    server->PostMessage(message);
 }
