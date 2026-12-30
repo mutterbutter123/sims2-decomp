@@ -8994,6 +8994,7 @@
    "??_GcRZSerializableStream@@UAEPAXI@Z": "a09cbd79",
    "?GetVoid@cRZSerializableStream@@UAE_NPAXI@Z": "a09cbda0",
    "?Init@cRZSerializableStream@@UAE_N_N@Z": "a09cbdee",
+   "?QueryInterface@cRZSerializableStream@@UAE_NIPAPAX@Z": "a09cbe22",
    "?QueryInterface@cRZSerializableStream@@WBA@AE_NIPAPAX@Z": "a09cbe75",
    "?QueryInterface@cRZSerializableStream@@WCA@AE_NIPAPAX@Z": "a09cbe7d",
    "?Read@cRZSerializableStream@@UAE_NAAVcIGZIStream@@@Z": "a09cbe85",
