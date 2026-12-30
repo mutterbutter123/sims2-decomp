@@ -26032,9 +26032,11 @@
  "src/TSUI/cTSWinProcCustomPlaylistDlg.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??_GcTSWinProcCustomPlaylistDialog@@UAEPAXI@Z": "a077b3ed",
    "?DoMessage@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZMessage2@@@Z": "a077b60e",
    "?FetchPlaylists@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a077b845",
+   "?FillList@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a077b9b6",
    "?HideWindow@cTSWinProcCustomPlaylistDialog@@QAE_NXZ": "a077b8dc",
    "?OnAddTrack@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a077b677",
    "?OnButton@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a077bec7",
@@ -26043,12 +26045,15 @@
    "?Show@cTSWinProcCustomPlaylistDialog@@UAE_NPAPAVcIGZDialogWindow@@@Z": "a077b8f6",
    "?UpdateButtons@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a077b40c",
    "?UpdateList@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a077b422",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onAttach@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a077bc1a",
    "?onCommand@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a077bf47"
   },
   "locals": {
    "__ehhandler$?DoMessage@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZMessage2@@@Z": "a0d1f6bd",
    "__ehhandler$?FetchPlaylists@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a0d1bd7d",
+   "__ehhandler$?FillList@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a0d1ba9d",
    "__ehhandler$?OnAddTrack@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a0d66269",
    "__ehhandler$?Show@cTSWinProcCustomPlaylistDialog@@UAE_NPAPAVcIGZDialogWindow@@@Z": "a0d2077d",
    "__ehhandler$?UpdateList@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a0d66269",
