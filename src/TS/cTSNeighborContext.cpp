@@ -86,11 +86,11 @@ public:
     virtual void Context23();  // guess
     virtual void AddFamilyId(long id);  // guess
     virtual void AddNeighborId(long id);  // guess
-    virtual void Context26();  // guess
+    virtual void RemoveId(long id);  // guess
     virtual bool IsResolved(long id);
     virtual bool HasExportId(long id);  // guess
-    virtual void Context29();  // guess
-    virtual void Context30();  // guess
+    virtual void CopyResolved(std::vector<long>& ids);  // guess
+    virtual void CopyAll(std::vector<long>& ids);  // guess
     virtual void Context31();  // guess
     virtual void Context32();  // guess
     virtual void Context33();  // guess
@@ -123,8 +123,11 @@ public:
     virtual void AddListedId(unsigned int id);
     virtual void AddFamilyId(long id);  // guess
     virtual void AddNeighborId(long id);  // guess
+    virtual void RemoveId(long id);  // guess
     virtual bool IsResolved(long id);
     virtual bool HasExportId(long id);  // guess
+    virtual void CopyResolved(std::vector<long>& ids);  // guess
+    virtual void CopyAll(std::vector<long>& ids);  // guess
     virtual bool RemapGUID(long original, long replacement);  // guess
     virtual ~cTSNeighborDataImportExportContext();
 
@@ -199,6 +202,22 @@ void cTSNeighborDataImportExportContext::AddListedId(unsigned int id) {
 
 bool cTSNeighborDataImportExportContext::IsResolved(long id) {
     return mFamilyIds.find(id) != mFamilyIds.end();
+}
+
+void cTSNeighborDataImportExportContext::RemoveId(long id) {
+    mFamilyIds.erase(id);
+    mNeighborIds.erase(id);
+}
+
+void cTSNeighborDataImportExportContext::CopyResolved(std::vector<long>& ids) {
+    for (std::set<long>::const_iterator it = mFamilyIds.begin(), end = mFamilyIds.end(); it != end; ++it)
+        ids.push_back(*it);
+}
+
+void cTSNeighborDataImportExportContext::CopyAll(std::vector<long>& ids) {
+    CopyResolved(ids);
+    for (std::set<long>::const_iterator it = mNeighborIds.begin(), end = mNeighborIds.end(); it != end; ++it)
+        ids.push_back(*it);
 }
 
 void cTSNeighborDataImportExportContext::AddFamilyId(long id) {

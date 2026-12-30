@@ -204,8 +204,8 @@ public:
     virtual void Object_16();
     virtual void Object_17();
     virtual void Object_18();
-    virtual void Object_19();
-    virtual void Object_20();
+    virtual short Object_19(long arg);       // guess
+    virtual void Object_20(long a, long b);  // guess
     virtual void Object_21();
     virtual void Object_22();
     virtual void Object_23();
@@ -254,12 +254,54 @@ public:
 
 class cITSPerson : public cIGZUnknown {};  // guess
 
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void Sim3();
+    virtual void Sim4();
+    virtual void Sim5();
+    virtual void Sim6();
+    virtual void Sim7();
+    virtual void Sim8();
+    virtual void Sim9();
+    virtual void Sim10();
+    virtual void Sim11();
+    virtual void Sim12();
+    virtual void Sim13();
+    virtual void Sim14();
+    virtual void Sim15();
+    virtual void Sim16();
+    virtual void Sim17();
+    virtual void Sim18();
+    virtual void Sim19();
+    virtual void Sim20();
+    virtual void Sim21();
+    virtual void Sim22();
+    virtual void Sim23();
+    virtual void Sim24();
+    virtual void Sim25();
+    virtual void* Sim26();
+};
+
 cITSObject* GetPersonObject(cITSPerson* person);  // guess
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);
 void ReleaseManageExtra(cIGZUnknown* window, int value);  // guess
+cIGZSimManager* GetSimManager();              // guess
+cITSPerson* FindPersonOnLot(long personId);   // guess
 
 class cITSWinProcWitchSpellbook : public cIGZUnknown {};  // guess
-class cITSObjectDialog : public cIGZUnknown {};           // guess
+class cITSObjectDialog : public cIGZUnknown {             // guess
+public:
+    virtual void DialogSlot3();                         // guess
+    virtual void DialogSlot4();                         // guess
+    virtual void SetTarget(cITSObject* target);         // guess
+    virtual void Bind(cITSObject* person, long flags);  // guess
+    virtual void DialogSlot7();                         // guess
+    virtual void DialogSlot8();                         // guess
+    virtual void Accept();                              // guess
+    virtual void DialogSlot10();                        // guess
+    virtual cRZString* GetName();                       // guess
+    virtual void DialogSlot12();                        // guess
+};
 
 class cTSWinProcWitchSpellbook : public cRZWinProc4, public cITSWinProcWitchSpellbook, public cITSObjectDialog {
 public:
@@ -275,6 +317,10 @@ public:
     virtual bool OnCancel();                                                  // guess
     virtual bool Show();                                                      // guess
     virtual void SetupText();                                                 // guess
+    virtual void SetTarget(cITSObject* target);                               // guess
+    virtual void Bind(cITSObject* person, long flags);                        // guess
+    virtual void Accept();                                                    // guess
+    virtual cRZString* GetName();                                             // guess
 
     void ReleaseIcons(std::vector<cIGZWin*>& icons);        // guess
     void ReleaseSpells(std::vector<cIGZUnknown*>& spells);  // guess
@@ -318,7 +364,8 @@ public:
     cWinPtr<cITSPerson> mPerson;          // guess
     uint32 m158;                          // guess
     int mStatus;                          // guess
-    uint32 m160[2];                       // guess
+    cITSObject* mObject;                  // guess
+    uint32 m164;                          // guess
 };
 
 cTSWinProcWitchSpellbook::~cTSWinProcWitchSpellbook() {}  // guess
@@ -470,4 +517,29 @@ void cTSWinProcWitchSpellbook::SetupText() {
         GetPersonObject(mPerson)->GetName(name);
         mName->SetCaption(name);
     }
+}
+
+void cTSWinProcWitchSpellbook::SetTarget(cITSObject* target) {
+    mStatus = 0;
+    mObject = target;
+}
+
+void cTSWinProcWitchSpellbook::Bind(cITSObject* person, long flags) {
+    if (!mObject || !person) return;
+    cIGZSimManager* sim = GetSimManager();
+    if (!sim) return;
+    if (!sim->Sim26()) return;
+    mPerson = FindPersonOnLot(mObject->Object_19(0));
+    mObject->Object_20(0, 0);
+    mStatus = 0;
+}
+
+void cTSWinProcWitchSpellbook::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+cRZString* cTSWinProcWitchSpellbook::GetName() {
+    static cRZString name;
+    return &name;
 }
