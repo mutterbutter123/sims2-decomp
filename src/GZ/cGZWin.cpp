@@ -50,6 +50,38 @@ public:
 
 cIGZGraphicSystem* GetGraphicSystem();
 
+class cIGZColorConverter : public cIGZUnknown {  // guess
+public:
+    virtual void Convert03();
+    virtual void Convert04();
+    virtual void Convert05();
+    virtual void Convert06();
+    virtual void Convert07();
+    virtual void Convert08();
+    virtual void Convert09();
+    virtual void Convert10();
+    virtual void Convert11();
+    virtual void Convert12();
+    virtual void Convert13();
+    virtual void Convert14();
+    virtual void Convert15();
+    virtual void Convert16();
+    virtual void Convert17();
+    virtual void Convert18();
+    virtual void Convert19();
+    virtual void Convert20();
+    virtual void Convert21();
+    virtual void Convert22();
+    virtual void Convert23();
+    virtual void Convert24();
+    virtual void Convert25();
+    virtual void Convert26();
+    virtual void Convert27();
+    virtual void Convert28();
+    virtual void Convert29();
+    virtual uint32 MakeColor(int r, int g, int b);  // guess: vtable offset 0x78
+};
+
 class cIGZMessageTarget : public cIGZUnknown {
 public:
     virtual bool DoMessage(cGZMessage& message);  // guess
@@ -234,7 +266,7 @@ public:
 // Only the slots up to GZSetFocus (vtable offset 0x98) are needed here.  // guess
 class cIGZWinMgr : public cIGZUnknown {
 public:
-    virtual void Mgr03();
+    virtual cIGZWin* GetMainWindow();  // guess: vtable offset 0x0c
     virtual void Mgr04();
     virtual bool GetMainWinAs(uint32 id, void** out);
     virtual void Plot();
@@ -252,9 +284,9 @@ public:
     virtual bool AddWindowToValidList(cIGZWin* window);
     virtual bool RemoveWindowFromValidList(cIGZWin* window);
     virtual void CleanUpWindowReferences(cIGZWin* window);
-    virtual bool DestroyWindow(cIGZWin* window);
-    virtual bool IsWindowValid(cIGZWin* window);
-    virtual cIGZWin* GetWindowFromPoint(long x, long y);
+    virtual bool DestroyWindow();  // guess: vtable offset 0x54
+    virtual bool IsWindowValid();  // guess: vtable offset 0x58
+    virtual cIGZWin* WindowAtPoint();  // guess: vtable offset 0x5c
     virtual bool SetCurrentMouseWin(cIGZWin* window);
     virtual void Mgr25();
     virtual void Mgr26();
@@ -264,12 +296,27 @@ public:
     virtual bool GZSetCapture(cIGZWin* window);
     virtual bool GZReleaseCapture(cIGZWin* window);
     virtual long GZShowCursor(bool show);
-    virtual void Mgr33();
+    virtual cIGZWin* GetCursorManager();  // guess: vtable offset 0x84
     virtual void GetCursorScreenPosition(long& x, long& y);
     virtual void GetCursorRelativePosition(cIGZWin* window, long& x, long& y);
     virtual void Mgr36();
-    virtual void Mgr37();
+    virtual cIGZWin* GetFocus();  // guess: vtable offset 0x94
     virtual cIGZWin* GZSetFocus(cIGZWin* window);  // guess
+    virtual void Mgr38();  // guess: vtable offset 0x98
+    virtual void Mgr39();  // guess: vtable offset 0x9c
+    virtual void Mgr40();  // guess: vtable offset 0xa0
+    virtual void Mgr41();  // guess: vtable offset 0xa4
+    virtual void Mgr42();  // guess: vtable offset 0xa8
+    virtual void Mgr43();  // guess: vtable offset 0xac
+    virtual void Mgr44();  // guess: vtable offset 0xb0
+    virtual void Mgr45();  // guess: vtable offset 0xb4
+    virtual void Mgr46();  // guess: vtable offset 0xb8
+};
+
+class cGZWinChildList {  // guess
+public:
+    char mUnknown00[8];
+    uint32 mCount;  // guess: LockChildren increments this counter
 };
 
 class cGZWin : public cIGZWin {
@@ -293,14 +340,34 @@ public:
     bool IsChild(cIGZWin* window);  // guess
     bool SetFocusChild(cIGZWin* window);  // guess
     void SetDragOrigin(long x, long y);  // guess
+    uint32 MakeColor(uint32 r, uint32 g, uint32 b);
+    void LockChildren();
+    bool DestroyWindow();  // guess
+    cIGZWin* GetMainWindow();  // guess
+    cIGZWin* WindowAtPoint();  // guess
+    void SetNeedsRedraw();
+    bool IsWindowRegistered();  // guess
+    bool IsEnabled();  // guess
+    cIGZWin* GetCursorManager();  // guess
+    cIGZWin* GetFocus();  // guess
+    void ReleaseCapture();  // guess
+    void SetCapture();  // guess
+    uint32 GetBackgroundColor();  // guess
 
 private:
     cIGZWinMgr* mWinMgr;  // guess
     char mUnknown08[4];
     uint32 mRefCount;  // guess
-    char mUnknown10[0x4c];
+    char mUnknown10[0x44];
+    cGZWinChildList* mChildren;  // guess
+    char mUnknown58[4];
     cIGZWin* mUnknown5C;  // guess
-    char mUnknown60[0x40];
+    char mUnknown60[4];  // guess: the window's caption string pointer lives here
+    char mUnknown64[0x20];
+    cIGZColorConverter* mColorConverter;  // guess
+    char mUnknown88[4];
+    bool mbNeedsRedraw;  // guess
+    char mUnknown8D[0x13];
     std::list<cRZAutoRefCount<cIGZWinMessageFilter>> mMessageFilters;  // guess
     char mUnknownA8[8];
     bool mbDispatchingMessage;  // guess
@@ -423,4 +490,63 @@ bool cGZWin::Win153(cIGZWin* previous) {
         SetFocusChild(mUnknown5C);
     }
     return false;
+}
+
+uint32 cGZWin::MakeColor(uint32 r, uint32 g, uint32 b) {
+    if (mColorConverter) {
+        return mColorConverter->MakeColor(r, g, b);
+    }
+    cIGZGraphicSystem* graphicSystem = GetGraphicSystem();
+    if (graphicSystem) {
+        return graphicSystem->MakeColor(r, g, b);
+    }
+    return 0;
+}
+
+void cGZWin::LockChildren() {
+    mChildren->mCount++;
+}
+
+bool cGZWin::DestroyWindow() {
+    return mWinMgr->DestroyWindow();
+}
+
+cIGZWin* cGZWin::GetMainWindow() {
+    return mWinMgr->GetMainWindow();
+}
+
+cIGZWin* cGZWin::WindowAtPoint() {
+    return mWinMgr->WindowAtPoint();
+}
+
+void cGZWin::SetNeedsRedraw() {
+    mbNeedsRedraw = true;
+}
+
+bool cGZWin::IsWindowRegistered() {
+    return mWinMgr->IsWindowValid();
+}
+
+bool cGZWin::IsEnabled() {
+    return GetFlag(2);
+}
+
+cIGZWin* cGZWin::GetCursorManager() {
+    return mWinMgr->GetCursorManager();
+}
+
+cIGZWin* cGZWin::GetFocus() {
+    return mWinMgr->GetFocus();
+}
+
+void cGZWin::ReleaseCapture() {
+    mWinMgr->GZReleaseCapture(this);
+}
+
+void cGZWin::SetCapture() {
+    mWinMgr->GZSetCapture(this);
+}
+
+uint32 cGZWin::GetBackgroundColor() {
+    return mFillColor.mValue | 0xff000000;
 }
