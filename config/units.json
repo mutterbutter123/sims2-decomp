@@ -986,6 +986,15 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZDBSegmentDirectoryFiles_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?RefreshCallback@cGZDBSegmentDirectoryFiles@@SAXPAX@Z": "a09a2b90",
+   "?StartBackgroundThread@cGZDBSegmentDirectoryFiles@@QAEXXZ": "a09a2b30"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDBSegmentPackedFile.cpp": {
   "category": "game",
   "copies": {
@@ -5295,6 +5304,7 @@
  "src/GZ/cGZWinIMECandidateList.cpp": {
   "category": "game",
   "functions": {
+   "??0cGZWinIMECandidateList@@QAE@XZ": "a096c9c9",
    "?AddRef@cGZWinIMECandidateList@@UAEIXZ": "a096cd9b",
    "?ClearCandidateListFlag@cGZWinIMECandidateList@@UAEXJ@Z": "a096ce54",
    "?DoMessage@cGZWinIMECandidateList@@UAE_NAAUcGZMessage@@@Z": "a096ce97",
@@ -13964,6 +13974,16 @@
    "?SetLetterboxParam@cTSConfigurationChangeManager@@QAEXM@Z": "a0cd7390"
   },
   "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cTSConfigChangeManager_dtor.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSConfigurationChangeManager@@UAE@XZ": "a0cd58f0"
+  },
+  "locals": {
+   "__ehhandler$??1cTSConfigurationChangeManager@@UAE@XZ": "a0d18b50"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSConfigDeviceSettings.cpp": {
