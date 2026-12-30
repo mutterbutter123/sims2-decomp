@@ -53,6 +53,7 @@ class cTSNHoodUserToolBase : public cITSUserTool {
 public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
+    ~cTSNHoodUserToolBase();
 
     void SetCursorID(int cursor);  // guess
 
@@ -65,7 +66,7 @@ public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
     virtual bool KeyCommand(cIGZMessage2* message, bool handled);
-    virtual ~cTSUserToolNHoodEyedropper();
+    virtual ~cTSUserToolNHoodEyedropper() throw();
     virtual bool OnMouseEventInternal(uint32 flags, uint32 type, const cTSLocation& location);
 
     void OnMouseDown(const cTSLocation& location);  // guess
@@ -73,6 +74,7 @@ public:
     void OnMouseUp(const cTSLocation& location);    // guess
     void ClearHighlight();  // guess
     void AbortOperation();  // guess
+    void UpdateTarget(const cTSLocation& location);  // guess
 
     bool mbToolInitialized;                              // 78, guess
     bool mbMouseDown;                                    // 79, guess
@@ -131,4 +133,19 @@ bool cTSUserToolNHoodEyedropper::OnMouseEventInternal(uint32 flags, uint32 type,
     default:
         return false;
     }
+}
+
+cTSUserToolNHoodEyedropper::~cTSUserToolNHoodEyedropper() throw() {}
+
+void cTSUserToolNHoodEyedropper::OnMouseDown(const cTSLocation& location) {
+    mbHighlighted = true;
+    UpdateTarget(location);
+    if (mbMouseDown)
+        SetCursorID(0x38);
+}
+
+void cTSUserToolNHoodEyedropper::OnMouseMove(const cTSLocation& location) {
+    UpdateTarget(location);
+    if (!mbMouseDown || !mbHighlighted)
+        SetCursorID(0x38);
 }
