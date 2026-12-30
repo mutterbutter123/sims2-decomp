@@ -54,25 +54,33 @@ public:
 };
 
 struct GUIDPair {  // guess
-    uint32 mField0;  // guess
-    uint32 mField1;  // guess
-    uint32 mField2;  // guess
+    long mField0;  // guess
+    long mField4;  // guess
+    long mField8;  // guess
 };
 
 struct cHTMLTableColumn {  // guess
-    uint32 mField0;   // guess
-    uint32 mField4;   // guess
-    uint32 mField8;   // guess
-    uint32 mFieldC;   // guess
-    uint32 mField10;  // guess
-    uint32 mField14;  // guess
-    uint32 mField18;  // guess
-    uint32 mField1C;  // guess
+    long mField0;   // guess
+    long mField4;   // guess
+    long mField8;   // guess
+    long mFieldC;   // guess
+    long mField10;  // guess
+    long mField14;  // guess
+    long mField18;  // guess
+    long mField1C;  // guess
 };
 
 class cHTMLTABLE : public cHTMLContainerElement, public cHTMLImageRequester {
 public:
     virtual ~cHTMLTABLE();
+
+    // guess: names and signatures of the extra methods below are inferred from behaviour
+    uint32 GetCellInset();
+    void AddContentWidth(uint32 column, long width);
+    void AddGivenWidth(uint32 column, long width);
+    void RaiseMaximum(uint32 column, long width);
+    void RaiseMinimum(uint32 column, long width);
+    void AddRowHeight(uint32 row, long height);
 
     uint32 mBorder;             // guess
     long mWidthIsPercent;       // guess
@@ -99,4 +107,39 @@ public:
 cHTMLTABLE::~cHTMLTABLE() {
     if (mpImageSource)
         mpImageSource->ResourceHasBeenDownloaded(static_cast<cHTMLImageRequester*>(this));  // guess
+}
+
+uint32 cHTMLTABLE::GetCellInset() {  // guess
+    int inset = mBorder > 0;
+    uint32 padding = mCellPaddingValue;
+    return padding == 0 ? inset : padding + inset;
+}
+
+void cHTMLTABLE::AddContentWidth(uint32 column, long width) {  // guess
+    cHTMLTableColumn& col = mColumns[column];
+    col.mField10 = col.mField10 < width ? width : col.mField10;
+}
+
+void cHTMLTABLE::AddGivenWidth(uint32 column, long width) {  // guess
+    cHTMLTableColumn& col = mColumns[column];
+    col.mField8 = col.mField8 < width ? width : col.mField8;
+    col.mFieldC = width < col.mFieldC ? width : col.mFieldC;
+}
+
+void cHTMLTABLE::RaiseMaximum(uint32 column, long width) {  // guess
+    cHTMLTableColumn& col = mColumns[column];
+    long maximum = col.mField4 < width ? width : col.mField4;
+    col.mField4 = maximum >= col.mField0 ? maximum : col.mField0;
+}
+
+void cHTMLTABLE::RaiseMinimum(uint32 column, long width) {  // guess
+    cHTMLTableColumn& col = mColumns[column];
+    if (col.mField0 < width)
+        col.mField0 = width;
+    long minimum = col.mField0;
+    col.mField4 = col.mField4 >= minimum ? col.mField4 : minimum;
+}
+
+void cHTMLTABLE::AddRowHeight(uint32 row, long height) {  // guess
+    mRowPlaces[row].mField8 = mRowPlaces[row].mField8 < height ? height : mRowPlaces[row].mField8;
 }
