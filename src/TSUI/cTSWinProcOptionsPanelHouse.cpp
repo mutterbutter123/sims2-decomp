@@ -97,17 +97,26 @@ public:
 
 // Owning pointer whose out-parameter accessor drops the old reference.
 template <class T>
-class cWinRef : public cRZAutoRefCount<T> {  // guess
+class cWinPtr {  // guess
 public:
-    using cRZAutoRefCount<T>::operator=;
+    cWinPtr(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
+    ~cWinPtr() {
+        if (mPtr) mPtr->Release();
+    }
+    cWinPtr& operator=(T* other);
     void** AsPPVoid() {
-        if (this->mPtr) {
-            T* old = this->mPtr;
-            this->mPtr = 0;
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
             old->Release();
         }
-        return reinterpret_cast<void**>(&this->mPtr);
+        return reinterpret_cast<void**>(&mPtr);
     }
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
+    T* mPtr;
 };
 
 class cIGZWinToggle : public cIGZUnknown {  // guess
@@ -212,17 +221,19 @@ public:
     virtual void RestoreDefaults();                                           // guess
     static cITSWinProcOptionsPanelHouse* Create();                           // guess
 
-    cWinRef<cIGZWin> mPanel;  // guess
+    cWinPtr<cIGZWin> mPanel;  // guess
 };
 
 // The base constructor and the member initializers are emitted by the compiler.
-// Not matching yet
 cTSWinProcOptionsPanelHouse::cTSWinProcOptionsPanelHouse() {}  // guess
 
 cTSWinProcOptionsPanelHouse::~cTSWinProcOptionsPanelHouse() throw() {
     // The game doesn't check anything else here either.
 }
 
+// Modern MSVC inlines the constructor into this function, unlike the game's
+// compiler, so the bytes can't be reproduced without forbidden tricks.
+// Not matching yet
 cITSWinProcOptionsPanelHouse* cTSWinProcOptionsPanelHouse::Create() {
     return new cTSWinProcOptionsPanelHouse;
 }
@@ -273,11 +284,11 @@ bool cTSWinProcOptionsPanelHouse::onBtnClickedID(cIGZWin* window, const cGZMessa
 
 void cTSWinProcOptionsPanelHouse::ToggleButton(uint32 id) {
     if (mPanel) {
-        cWinRef<cIGZWinToggle> button;
+        cWinPtr<cIGZWinToggle> button;
         if (mPanel->GetChildRecursive(id, 0x8810, button.AsPPVoid())) {
             button->SetState(1, true);
         }
-        cWinRef<cIGZWinToggle> other;
+        cWinPtr<cIGZWinToggle> other;
         if (mPanel->GetChildRecursive(id + 1, 0x8810, other.AsPPVoid())) {
             other->SetState(1, false);
         } else if (mPanel->GetChildRecursive(id - 1, 0x8810, other.AsPPVoid())) {
