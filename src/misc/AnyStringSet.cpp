@@ -1,7 +1,14 @@
 // Typed string set value object.
-#include <list>
+#include <string>
+#include <unordered_map>
 
 #include "cRZString.h"
+
+unsigned int HashString(const char* text);  // guess
+
+struct cStringSetHash {  // guess
+    size_t operator()(const std::string& key) const { return HashString(key.c_str()); }
+};
 
 class cIGZAny {
 public:
@@ -10,7 +17,7 @@ public:
     virtual int Compare(const cIGZAny& other) const;
     virtual cIGZAny* Clone() const;
     virtual uint32 GetType() const;
-    virtual void Unused05();
+    virtual const char* GetTypeName() const;
 };
 
 template <class T>
@@ -20,18 +27,29 @@ public:
 
 class AnyStringSet : public cGZAny<AnyStringSet> {
 public:
-    AnyStringSet(const AnyStringSet& other);  // guess
+    AnyStringSet(const AnyStringSet& other);
     virtual bool Assign(const cIGZAny& other);
     virtual int Compare(const cIGZAny& other) const;
     virtual cIGZAny* Clone() const;
+    virtual uint32 GetType() const;
+    virtual const char* GetTypeName() const;
     virtual ~AnyStringSet();
 
-    bool Contains(const cRZString* value) const;  // guess
+    bool Contains(const cRZString* value) const;  // guess: defined in AnyStringSet_index.cpp
 
-    int mUnused04;  // guess
-    std::list<cRZString> mStrings;  // guess
-    unsigned char mUnused[0x14];  // guess
+    std::unordered_map<std::string, cRZString, cStringSetHash> mStrings;  // guess
 };
+
+AnyStringSet::AnyStringSet(const AnyStringSet& other) {
+    std::unordered_map<std::string, cRZString, cStringSetHash>::const_iterator it = other.mStrings.begin();
+    std::unordered_map<std::string, cRZString, cStringSetHash>::const_iterator end = other.mStrings.end();
+    if (it != end) {
+        do {
+            mStrings.insert(*it);
+            ++it;
+        } while (it != end);
+    }
+}
 
 // Not matching yet
 bool AnyStringSet::Assign(const cIGZAny& other) {
@@ -42,20 +60,32 @@ bool AnyStringSet::Assign(const cIGZAny& other) {
     return false;
 }
 
+// Not matching yet
 int AnyStringSet::Compare(const cIGZAny& other) const {
     const AnyStringSet* set = static_cast<const AnyStringSet*>(&other);
-    if (!set) return 0;
-    for (std::list<cRZString>::const_iterator it = mStrings.begin(); it != mStrings.end(); ++it) {
-        if (!set->Contains(&*it)) return 0;
+    for (std::unordered_map<std::string, cRZString, cStringSetHash>::const_iterator it = mStrings.begin();
+         it != mStrings.end(); ++it) {
+        if (!set->Contains(&it->second)) return 0;
     }
-    for (std::list<cRZString>::const_iterator it = set->mStrings.begin(); it != set->mStrings.end(); ++it) {
-        if (!Contains(&*it)) return 0;
+    for (std::unordered_map<std::string, cRZString, cStringSetHash>::const_iterator it = set->mStrings.begin();
+         it != set->mStrings.end(); ++it) {
+        if (!Contains(&it->second)) return 0;
     }
     return 1;
 }
 
 cIGZAny* AnyStringSet::Clone() const {
     return new AnyStringSet(*this);
+}
+
+// Not matching yet
+uint32 AnyStringSet::GetType() const {
+    return 0xad9a861e;
+}
+
+// Not matching yet
+const char* AnyStringSet::GetTypeName() const {
+    return "AnyStringSet";
 }
 
 // Not matching yet
