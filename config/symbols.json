@@ -4748,6 +4748,8 @@
  "??_7cTSWinProcGiveGiftCatalog@@6BcIGZMessageTarget@@@": "a0df1234",
  "??_7cTSWinProcGiveGiftCatalog@@6BcITSWinProcGrid@@@": "a0df1220",
  "??_7cTSWinProcGiveGiftCatalog@@6BcRZWinProc4@@@": "a0df1144",
+ "??_7cTSWinProcGiveGiftThumbnail@@6BcITSWinProcGiveGiftThumbnail@@@": "a0df1328",
+ "??_7cTSWinProcGiveGiftThumbnail@@6BcRZWinProc4@@@": "a0df12c0",
  "??_7cTSWinProcGiveUpPetForAdoptionDialog@@6B@": "a0df0458",
  "??_7cTSWinProcGiveUpPetForAdoptionDialog@@6BcITSObjectDialog@@@": "a0df0420",
  "??_7cTSWinProcGiveUpPetForAdoptionDialog@@6BcTSWinProcBaseDialog@@@": "a0df03a0",
