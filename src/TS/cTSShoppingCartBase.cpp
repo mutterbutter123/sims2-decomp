@@ -120,6 +120,14 @@ public:
     virtual void Family10();
     virtual void Family11();
     virtual bool IsInFamilyBin(const cGZPersistResourceKey& key);  // guess
+    virtual void Family12(); virtual void Family13(); virtual void Family14(); virtual void Family15();
+    virtual void Family16(); virtual void Family17(); virtual void Family18(); virtual void Family19();
+    virtual void Family20(); virtual void Family21(); virtual void Family22(); virtual void Family23();
+    virtual void Family24(); virtual void Family25(); virtual void Family26(); virtual void Family27();
+    virtual void Family28(); virtual void Family29(); virtual void Family30(); virtual void Family31();
+    virtual void Family32(); virtual void Family33(); virtual void Family34(); virtual void Family35();
+    virtual void Family36(); virtual void Family37(); virtual void Family38(); virtual void Family39();
+    virtual uint32 Family41();  // guess
 };
 
 class cITSFamilyManager : public cIGZUnknown {  // guess
@@ -233,6 +241,12 @@ public:
     virtual void Cart19() = 0;
     virtual bool RemoveFromCart(const cGZPersistResourceKey& key) = 0;
     virtual void GetContent(tKeyList& out) = 0;
+    virtual void Cart22() = 0;  // guess
+    virtual uint32 GetFamilyId() = 0;  // guess
+    virtual void AddKey(const cGZPersistResourceKey& key) = 0;  // guess
+    virtual void Cart25() = 0;  // guess
+    virtual void Cart26() = 0;  // guess
+    virtual void Cart27() = 0;  // guess
 };
 
 class cTSShoppingCartBase : public cRZUnknown, public cITSShoppingCart {
@@ -249,6 +263,8 @@ public:
     virtual bool CanBeAdded(const cGZPersistResourceKey& key);
     virtual long GetTotal();
     virtual void GetContent(tKeyList& out);
+    virtual uint32 GetFamilyId();  // guess
+    virtual void AddKey(const cGZPersistResourceKey& key);  // guess
 
     cTSFamilyPtr mFamily;                     // guess
     long mOwnerID;                            // guess
@@ -310,6 +326,15 @@ long cTSShoppingCartBase::GetTotal() {
 
 void cTSShoppingCartBase::GetContent(tKeyList& out) {
     out.assign(mContent.begin(), mContent.end());
+}
+
+uint32 cTSShoppingCartBase::GetFamilyId() {
+    return mFamily ? mFamily->Family41() : 0;
+}
+
+void cTSShoppingCartBase::AddKey(const cGZPersistResourceKey& key) {
+    if (CanBeAdded(key))
+        mContent.insert(key);
 }
 
 // Not matching yet
