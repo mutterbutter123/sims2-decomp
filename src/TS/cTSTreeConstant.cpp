@@ -166,6 +166,8 @@ public:
     virtual uint32 AddRef();
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
+    virtual bool GetRange(short* low, short* high);
+    virtual void SetRange(short low, short high);
 
     uint32 mRefCount;      // guess
     long mIndex;           // guess
@@ -232,4 +234,17 @@ bool cTSTreeConstant::Read(cIGZIStream& stream) {
         mMinimum = 100;
     }
     return !stream.GetError();
+}
+
+bool cTSTreeConstant::GetRange(short* low, short* high) {
+    if (!mType)
+        return false;
+    *low = mMinimum;
+    *high = mMaximum;
+    return true;
+}
+
+void cTSTreeConstant::SetRange(short low, short high) {
+    mMinimum = low;
+    mMaximum = high;
 }

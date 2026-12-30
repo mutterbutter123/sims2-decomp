@@ -207,6 +207,8 @@ public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
 
+    void SetCursorID(int cursor);  // guess
+
     char mUnknown04[0x74];
     cITSNeighborhood* mNeighborhood;  // guess
     uint32 mUnknown7c;  // guess
@@ -300,6 +302,7 @@ public:
 class cTSUserToolPlaceLotFromInventory : public cTSUserToolPlaceLotBase, public cITSPlaceNewLot {
 public:
     cTSUserToolPlaceLotFromInventory();  // guess
+    virtual ~cTSUserToolPlaceLotFromInventory();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool Shutdown();
     virtual bool KeyCommand(cIGZMessage2* message, bool handled);
@@ -311,6 +314,7 @@ public:
     virtual void BeginDrag(const cLotPoint& point);  // guess
     virtual void MoveLot(const cLotPoint& point);  // guess
     virtual void RotateLot(const cLotPoint& point);  // guess
+    virtual void UnidentifiedSlot13();  // guess
 
     void RemoveTentativelyAddedLotFromNeighborhood();  // guess
     void SetCurrentFrontEdge(long edge);
@@ -327,13 +331,18 @@ public:
     cLotPoint mDragStart;  // guess
     bool mbDragging;  // guess
     bool mbLocked;  // guess
-    char mUnknown112[6];  // guess
+    char mUnknown112[2];  // 112, guess
+    int mUnknown114;      // 114, guess
     bool mbPlacing;                              // 118, guess
     long mFrontEdge;                             // 11c, guess
     cRefHolder<cITSInventoryLot> mLot;           // 120, guess
     cRefHolder<cIGZUnknown> mInventory;          // 124, guess
     cRefHolder<cITSInventoryLot> mTentativeLot;                // 128, guess
 };
+
+// guess: stands in for the constructor, so the vtables are emitted here
+// Not matching yet
+cTSUserToolPlaceLotFromInventory::cTSUserToolPlaceLotFromInventory() {}
 
 bool cTSUserToolPlaceLotFromInventory::QueryInterface(uint32 id, void** out) {
     if (id == 0x8c48790e) {
@@ -467,5 +476,17 @@ void cTSUserToolPlaceLotFromInventory::RemoveTentativelyAddedLotFromNeighborhood
         long id = mTentativeLot->GetLotID();
         mNeighborhood->RemoveLot(id);
         mTentativeLot = 0;
+    }
+}
+
+void cTSUserToolPlaceLotFromInventory::UnidentifiedSlot13() {
+    if (mbLocked) {
+        mUnknown114++;
+        if (mUnknown114 >= 4) {
+            mbLocked = false;
+            CancelPlacement();
+            DeleteLotPreview();
+            SetCursorID(1);
+        }
     }
 }

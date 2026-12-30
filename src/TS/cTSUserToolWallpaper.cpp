@@ -473,6 +473,7 @@ public:
     virtual void OnMove(uint32 flags, const cRZPoint& point);
     virtual void ButtonUnknown44(uint32 flags);  // guess
     virtual void ButtonUnknown45(uint32 flags);  // guess
+    virtual void OnDeactivateTool();  // guess
     virtual void BuildUnknown50();  // guess
     void Refresh();  // guess
     void RefreshMode0(const cWallLocator& wall);  // guess
@@ -670,6 +671,13 @@ int cTSUserToolBase::Pick33(int a, int b, int c, int d, int e, int f, int g, int
 
 void cTSUserToolWallpaper::CallHost19() {
     mHost->Host19(true);
+}
+
+void cTSUserToolWallpaper::OnDeactivateTool() {
+    mHost->Host19(false);
+    if (mTool) mTool->Tool08();
+    HideCursorA();
+    HideCursorB();
 }
 
 void cTSUserToolOneButton::AddKey(uint32 key) {

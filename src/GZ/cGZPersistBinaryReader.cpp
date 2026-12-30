@@ -135,12 +135,14 @@ public:
 // guess: stands in for the constructor, so the vtable is emitted here
 cGZPersistBinaryReader::cGZPersistBinaryReader() {}
 
-// Not matching yet (out and id in the other registers)
 bool cGZPersistBinaryReader::QueryInterface(uint32 id, void** out) {
     if (!out)
         return false;
     switch (id) {
     case 1:
+        *out = static_cast<cIGZUnknown*>(this);
+        AddRef();
+        return true;
     case 0xfb0c4344:
         *out = this;
         AddRef();

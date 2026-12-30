@@ -10,6 +10,12 @@ public:
 
 class cIGZVariant;
 
+struct cTSLocation {  // guess
+    int x;
+    int y;
+    int level;
+};
+
 class cITSNeighborhoodSystem {  // guess
 public:
     virtual void System00();
@@ -55,10 +61,16 @@ public:
 
 class cTSUserToolNHoodEyedropper : public cTSNHoodUserToolBase {
 public:
+    cTSUserToolNHoodEyedropper();  // guess
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
     virtual bool KeyCommand(cIGZMessage2* message, bool handled);
+    virtual ~cTSUserToolNHoodEyedropper();
+    virtual bool OnMouseEventInternal(uint32 flags, uint32 type, const cTSLocation& location);
 
+    void OnMouseDown(const cTSLocation& location);  // guess
+    void OnMouseMove(const cTSLocation& location);  // guess
+    void OnMouseUp(const cTSLocation& location);    // guess
     void ClearHighlight();  // guess
     void AbortOperation();  // guess
 
@@ -69,6 +81,10 @@ public:
     cRZAutoRefCount<cIGZUnknown> mOccupant;              // 7c, guess
     cRZAutoRefCount<cIGZUnknown> mOccupantManagerRef;    // 80, guess
 };
+
+// guess: stands in for the constructor, so the vtables are emitted here
+// Not matching yet
+cTSUserToolNHoodEyedropper::cTSUserToolNHoodEyedropper() {}
 
 bool cTSUserToolNHoodEyedropper::Init(cIGZVariant* args) {
     cTSNHoodUserToolBase::Init(args);
@@ -99,4 +115,20 @@ bool cTSUserToolNHoodEyedropper::KeyCommand(cIGZMessage2* message, bool handled)
         return true;
     }
     return false;
+}
+
+bool cTSUserToolNHoodEyedropper::OnMouseEventInternal(uint32 flags, uint32 type, const cTSLocation& location) {
+    switch (type) {
+    case 3:
+        OnMouseMove(location);
+        return true;
+    case 4:
+        OnMouseDown(location);
+        return true;
+    case 5:
+        OnMouseUp(location);
+        return true;
+    default:
+        return false;
+    }
 }
