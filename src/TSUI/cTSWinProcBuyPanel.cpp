@@ -202,6 +202,7 @@ public:
 
 cTSSimulatorMode* GetSimulatorMode();
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
+bool SetWindowVisible(cIGZWin* window, uint32 id, bool visible);
 void SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);
 
 struct cGZMessage {  // guess
@@ -272,6 +273,17 @@ public:
 
 class cITSWinProcBuyPanel : public cIGZUnknown {};  // guess
 
+class cITSUndoManager : public cIGZUnknown {  // guess
+public:
+    virtual void Undo03();
+    virtual void Undo04();
+    virtual void Undo05();
+    virtual void Undo06();
+    virtual void Undo07();
+    virtual bool CanUndo();  // slot 8 (0x20)  guess
+    virtual bool CanRedo();  // slot 9 (0x24)  guess
+};
+
 class cTSWinProcBuyPanel : public cTSWinProcUCPSubPanel,
                            public cITSWinProcBuyPanel,
                            public cIGZMessageTarget2 {
@@ -296,7 +308,7 @@ public:
     bool onBtnToggledID(cIGZWin* window, const cGZMessage& message);              // guess
     void OnCatalogItemSelected(cIGZWin* window, const cGZMessage& message);       // guess
 
-    uint32 mUnknown1c;                           // guess
+    cITSUndoManager* mUndoManager;               // 0x1c  guess
     cManageRegistration mRegistration;           // 0x20  guess
     uint32 mUnknown28[6];                        // guess
     cRZAutoRefCount<cITSPanelView> mView;        // 0x40  guess
@@ -389,6 +401,15 @@ void cTSWinProcBuyPanel::Configure() {
     if (mbLocked) {
         mSettings[14] = 0xa000;
         EnableAvailableSorts();
+    }
+}
+
+void cTSWinProcBuyPanel::ResizeToFitCatalog() {
+    if (mUndoManager) {
+        if (GetWindow()) {
+            SetWindowVisible(GetWindow(), 0xcc607033, mUndoManager->CanUndo());
+            SetWindowVisible(GetWindow(), 0xcc607034, mUndoManager->CanRedo());
+        }
     }
 }
 

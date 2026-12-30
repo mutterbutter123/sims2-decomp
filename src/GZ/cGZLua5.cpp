@@ -54,6 +54,10 @@ void lua_pushnumber(lua_State* state, double value);
 void lua_pushstring(lua_State* state, const char* value);
 void lua_pushcclosure(lua_State* state, int (*function)(lua_State*), int upvalues);
 void lua_rawgeti(lua_State* state, int index, int reference);
+void lua_rawget(lua_State* state, int index);  // guess
+void lua_rawset(lua_State* state, int index);  // guess
+void lua_setfenv(lua_State* state, int index);  // guess
+void lua_setmetatable(lua_State* state, int index);  // guess
 void lua_call(lua_State* state, int arguments, int results);
 void lua_xmove(lua_State* from, lua_State* to, int count);
 void lua_pushlstring(lua_State*, const char*, unsigned int);
@@ -189,17 +193,17 @@ public:
     virtual void* NewUserData(uint32 size);  // guess
     virtual void NewTable();  // guess
     virtual void GetTable(int index);  // guess
-    virtual void LuaThread60();  // guess
+    virtual void RawGet(int index);  // guess
     virtual void RawGetI(int index, int reference);  // guess
     virtual void GetFEnv(int index);  // guess
     virtual int GetMetatable(int index);  // guess
-    virtual void LuaThread64();  // guess
-    virtual void LuaThread65();  // guess
+    virtual void PushRegistry();  // guess
+    virtual void PushGlobals();  // guess
     virtual void SetTable(int index);  // guess
-    virtual void LuaThread67();  // guess
+    virtual void RawSet(int index);  // guess
     virtual void RawSetI(int index, int reference);  // guess
-    virtual void LuaThread69();  // guess
-    virtual void LuaThread70();  // guess
+    virtual void SetFEnv(int index);  // guess
+    virtual void SetMetatable(int index);  // guess
     virtual void Call(int arguments, int results);  // guess
     virtual void LuaThread72();  // guess
     virtual int DoFile(char* fileName);  // guess
@@ -312,6 +316,12 @@ public:
     virtual void* ToUserData(int index);  // guess
     virtual int Type(int index);  // guess
     virtual char* TypeName(int type);  // guess
+    virtual void PushRegistry();  // guess
+    virtual void PushGlobals();  // guess
+    virtual void RawGet(int index);  // guess
+    virtual void RawSet(int index);  // guess
+    virtual void SetFEnv(int index);  // guess
+    virtual void SetMetatable(int index);  // guess
     uint32 mThreadId;   // 0x0c  guess
     lua_State* mState;  // 0x10  guess
     cRZAutoRefCount<cIGZUnknown> mpOwner;  // 0x14  guess
@@ -997,4 +1007,34 @@ int cGZLua5Thread::LoadString(char* text) {
 
 void cGZLua5Thread::Unref(int reference) {
     luaL_unref(mState, -10000, reference);
+}
+
+void cGZLua5Thread::RawGet(int index) {
+    cGZLuaAutoLock lock;
+    lua_rawget(mState, index);
+}
+
+void cGZLua5Thread::RawSet(int index) {
+    cGZLuaAutoLock lock;
+    lua_rawset(mState, index);
+}
+
+void cGZLua5Thread::SetFEnv(int index) {
+    cGZLuaAutoLock lock;
+    lua_setfenv(mState, index);
+}
+
+void cGZLua5Thread::SetMetatable(int index) {
+    cGZLuaAutoLock lock;
+    lua_setmetatable(mState, index);
+}
+
+void cGZLua5Thread::PushRegistry() {
+    cGZLuaAutoLock lock;
+    lua_pushvalue(mState, -10000);
+}
+
+void cGZLua5Thread::PushGlobals() {
+    cGZLuaAutoLock lock;
+    lua_pushvalue(mState, -10001);
 }
