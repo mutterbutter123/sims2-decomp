@@ -57,7 +57,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual void Source03();  // guess
-    virtual void Source04();  // guess
+    virtual bool SetFileName(const char* name);  // guess
     virtual bool GetFileName(cIGZString& name);  // guess
     virtual void Source06();  // guess
     virtual bool Close();  // guess
@@ -71,6 +71,7 @@ public:
     virtual void Source15();  // guess
     virtual void Source16();  // guess
     virtual ~cGZWave();
+    bool DispatchClose();  // guess: shared thunk that calls the virtual Close slot
     virtual void Source18();  // guess
     virtual void Source19();  // guess
     virtual void Source20();  // guess
@@ -153,8 +154,14 @@ bool cGZWave::Close() {
     return false;
 }
 
-// Not matching yet
-cGZWave::~cGZWave() {}
+cGZWave::~cGZWave() {
+    DispatchClose();
+}
+
+bool cGZWave::SetFileName(const char* name) {
+    mFileName.assign(name);
+    return true;
+}
 
 bool cGZWave::Lock(char** data, uint32* size) {
     char* buffer = new char[mDataSize];
