@@ -34,6 +34,9 @@ const char* lua_tostring(lua_State* state, int index);
 void lua_pushnumber(lua_State* state, double value);
 void lua_pushstring(lua_State* state, const char* value);
 void lua_pushcclosure(lua_State* state, int (*function)(lua_State*), int upvalues);
+void lua_rawgeti(lua_State* state, int index, int reference);
+void lua_call(lua_State* state, int arguments, int results);
+void lua_xmove(lua_State* from, lua_State* to, int count);
 void lua_settable(lua_State* state, int index);
 int lua_getgccount(lua_State* state);
 int lua_getgcthreshold(lua_State* state);
@@ -108,7 +111,7 @@ public:
     virtual void LuaThread18();  // guess
     virtual void LuaThread19();  // guess
     virtual void LuaThread20();  // guess
-    virtual void LuaThread21();  // guess
+    virtual void XMove(lua_State* to, int count);  // guess
     virtual bool CheckStack(int size);  // guess
     virtual void LuaThread23();  // guess
     virtual void LuaThread24();  // guess
@@ -141,7 +144,7 @@ public:
     virtual void PushNumber(double value);  // guess
     virtual void LuaThread52();  // guess
     virtual void LuaThread53();  // guess
-    virtual void LuaThread54();  // guess
+    virtual void PushCClosure(int (*function)(lua_State*), int upvalues);  // guess
     virtual void LuaThread55();  // guess
     virtual void LuaThread56();  // guess
     virtual void LuaThread57();  // guess
@@ -158,7 +161,7 @@ public:
     virtual void LuaThread68();  // guess
     virtual void LuaThread69();  // guess
     virtual void LuaThread70();  // guess
-    virtual void LuaThread71();  // guess
+    virtual void Call(int arguments, int results);  // guess
     virtual void LuaThread72();  // guess
     virtual void LuaThread73();  // guess
     virtual void LuaThread74();  // guess
@@ -176,7 +179,7 @@ public:
     virtual void SetGlobal(char* name);  // guess
     virtual void LuaThread87();  // guess
     virtual void LuaThread88();  // guess
-    virtual void LuaThread89();  // guess
+    virtual void GetRef(int reference);  // guess
     virtual void LuaThread90();  // guess
     virtual void LuaThread91();  // guess
     virtual void LuaThread92();  // guess
@@ -223,6 +226,10 @@ public:
     virtual void RegisterFunction(int (*function)(lua_State*), const char* name);  // guess
     virtual void SetGlobal(char* name);  // guess
     virtual void* UnboxUserTag(int index);  // guess
+    virtual void XMove(lua_State* to, int count);  // guess
+    virtual void PushCClosure(int (*function)(lua_State*), int upvalues);  // guess
+    virtual void Call(int arguments, int results);  // guess
+    virtual void GetRef(int reference);  // guess
     uint32 mThreadId;   // 0x0c  guess
     lua_State* mState;  // 0x10  guess
     cRZAutoRefCount<cIGZUnknown> mpOwner;  // 0x14  guess
@@ -650,4 +657,25 @@ bool cGZLua5Thread::IsValid() {
     cGZLuaAutoLock lock;
     return mState && reinterpret_cast<cIGZLua5Thread**>(mState)[-1] == this
         && mThreadId != -1;
+}
+
+void cGZLua5Thread::XMove(lua_State* to, int count) {
+    cGZLuaAutoLock lock;
+    lua_xmove(mState, to, count);
+}
+
+void cGZLua5Thread::PushCClosure(int (*function)(lua_State*), int upvalues) {
+    cGZLuaAutoLock lock;
+    lua_pushcclosure(mState, function, upvalues);
+}
+
+void cGZLua5Thread::Call(int arguments, int results) {
+    cGZLuaAutoLock lock;
+    lua_call(mState, arguments, results);
+}
+
+void cGZLua5Thread::GetRef(int reference) {
+    cGZLuaAutoLock lock;
+    const int registryIndex = -10000;
+    lua_rawgeti(mState, registryIndex, reference);
 }
