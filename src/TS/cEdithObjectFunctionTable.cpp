@@ -42,7 +42,7 @@ public:
     virtual uint32 Release();
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
-    virtual void Function05(); virtual void Function06(); virtual void Function07(); virtual void Function08();
+    virtual void Function05(); virtual uint32 Function06(); virtual void Function07(); virtual uint32 Function08();
     virtual void Function09(); virtual void Function10();
     virtual ~cEdithObjectFunction() {}
 
@@ -90,6 +90,9 @@ public:
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
     virtual uint32 GetGZCLSID();
+    virtual uint32 GetTreeId(int index);  // guess
+    virtual uint32 GetFalseTreeId(int index);  // guess
+    virtual uint32 GetCount();  // guess
 
     std::vector<cEdithObjectFunction> mFunctions;  // guess
 };
@@ -143,4 +146,18 @@ bool cEdithObjectFunctionTable::Read(cIGZIStream& stream) {
 
 uint32 cEdithObjectFunctionTable::GetGZCLSID() {
     return 0x4f424a66;
+}
+
+uint32 cEdithObjectFunctionTable::GetFalseTreeId(int index) {
+    if (index < 0 || (uint32)index >= mFunctions.size()) return 0;
+    return mFunctions[index].Function08();
+}
+
+uint32 cEdithObjectFunctionTable::GetTreeId(int index) {
+    if (index < 0 || (uint32)index >= mFunctions.size()) return 0;
+    return mFunctions[index].Function06();
+}
+
+uint32 cEdithObjectFunctionTable::GetCount() {
+    return mFunctions.size();
 }
