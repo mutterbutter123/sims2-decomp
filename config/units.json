@@ -30971,6 +30971,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/misc/AnyStringSet_index.cpp": {
+  "category": "game",
+  "functions": {
+   "?Contains@AnyStringSet@@QBE_NPBVcRZString@@@Z": "a0237c75"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/misc/AnyUint32.cpp": {
   "category": "game",
   "functions": {
