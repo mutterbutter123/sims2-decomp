@@ -118,8 +118,10 @@ public:
 
 cGZWinSlider::cGZWinSlider() {
     mFlags &= ~0x8000u;  // guess: clear the hidden/ghost flag the base set
-    mPercentage = 0.0f;
     mMinimum = 0;
+    // The game zeroes mPercentage with an AND against the zeroed ecx; listing it after the
+    // integer stores makes the compiler keep ecx live as the zero register and reuse it here.
+    mPercentage = 0.0f;  // guess
     mTrackStart = 0;
     mThumbPos = 0;
     mTrackEnd = 0;
