@@ -1,5 +1,6 @@
 // cTSUIStudentInfo: one college student as the UI lists them.
 #include "IGZUnknown.h"
+#include "cRZString.h"
 
 // guess: member and method names are inferred from behaviour and the Mac version.
 
@@ -24,10 +25,15 @@ public:
     virtual uint32 Release();
     virtual ~cTSUIStudentInfo();
 
-    char mUnknown0C[0x70];  // guess
+    cRZString mString0C;  // guess
+    cRZString mString2C;  // guess
+    cRZString mString4C;  // guess
+    uint32 mUnknown6C[4]; // guess
 };
 
 cTSUIStudentInfo::cTSUIStudentInfo() {}  // guess
+
+cTSUIStudentInfo::~cTSUIStudentInfo() {}
 
 bool cTSUIStudentInfo::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

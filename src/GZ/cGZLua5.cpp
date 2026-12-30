@@ -54,6 +54,10 @@ void lua_pushnumber(lua_State* state, double value);
 void lua_pushstring(lua_State* state, const char* value);
 void lua_pushcclosure(lua_State* state, int (*function)(lua_State*), int upvalues);
 void lua_rawgeti(lua_State* state, int index, int reference);
+void lua_rawget(lua_State* state, int index);  // guess
+void lua_rawset(lua_State* state, int index);  // guess
+void lua_setfenv(lua_State* state, int index);  // guess
+void lua_setmetatable(lua_State* state, int index);  // guess
 void lua_call(lua_State* state, int arguments, int results);
 void lua_xmove(lua_State* from, lua_State* to, int count);
 void lua_pushlstring(lua_State*, const char*, unsigned int);
@@ -68,6 +72,9 @@ void lua_pushboolean(lua_State* state, int value);
 void lua_concat(lua_State* state, int count);
 int luaL_ref(lua_State* state, int index);
 int luaL_error(lua_State* state, const char* message);
+void* lua_tothread(lua_State*, int);       // guess
+void* lua_touserdata(lua_State*, int);     // guess
+const char* lua_typename(lua_State*, int); // guess
 int lua_getgccount(lua_State* state);
 int lua_getgcthreshold(lua_State* state);
 void lua_setgcthreshold(lua_State* state, int threshold);
@@ -150,8 +157,8 @@ public:
     virtual void XMove(lua_State* to, int count);  // guess
     virtual bool CheckStack(int size);  // guess
     virtual int AbsoluteIndex(int index);  // guess
-    virtual int LuaThread24(int index);  // guess
-    virtual void LuaThread25();  // guess
+    virtual int Type(int index);  // guess
+    virtual char* TypeName(int type);  // guess
     virtual bool IsNumber(int index);
     virtual bool IsString(int index);
     virtual bool IsCFunction(int index);
@@ -170,12 +177,12 @@ public:
     virtual void LuaThread41();  // guess
     virtual double ToNumber(int index);  // guess
     virtual bool ToBoolean(int index);  // guess
-    virtual const char* LuaThread44(int index);  // guess
+    virtual char* ToString(int index);  // guess
     virtual uint32 StrLen(int index);  // guess
     virtual void* ToCFunction(int index);  // guess
-    virtual void* GetUserTag(int index);  // guess
-    virtual void LuaThread48();  // guess
-    virtual void LuaThread49();  // guess
+    virtual void* ToUserData(int index);  // guess
+    virtual void* ToThread(int index);  // guess
+    virtual void* ToPointer(int index);  // guess
     virtual void PushNil();  // guess
     virtual void PushNumber(double value);  // guess
     virtual void PushLString(char* text, unsigned int length);  // guess
@@ -186,17 +193,17 @@ public:
     virtual void* NewUserData(uint32 size);  // guess
     virtual void NewTable();  // guess
     virtual void GetTable(int index);  // guess
-    virtual void LuaThread60();  // guess
+    virtual void RawGet(int index);  // guess
     virtual void RawGetI(int index, int reference);  // guess
     virtual void GetFEnv(int index);  // guess
     virtual int GetMetatable(int index);  // guess
-    virtual void LuaThread64();  // guess
-    virtual void LuaThread65();  // guess
+    virtual void PushRegistry();  // guess
+    virtual void PushGlobals();  // guess
     virtual void SetTable(int index);  // guess
-    virtual void LuaThread67();  // guess
+    virtual void RawSet(int index);  // guess
     virtual void RawSetI(int index, int reference);  // guess
-    virtual void LuaThread69();  // guess
-    virtual void LuaThread70();  // guess
+    virtual void SetFEnv(int index);  // guess
+    virtual void SetMetatable(int index);  // guess
     virtual void Call(int arguments, int results);  // guess
     virtual void LuaThread72();  // guess
     virtual int DoFile(char* fileName);  // guess
@@ -303,6 +310,18 @@ public:
     virtual int LoadFile(char* fileName);  // guess
     virtual int LoadString(char* text);  // guess
     virtual void Unref(int reference);  // guess
+    virtual void* ToPointer(int index);  // guess
+    virtual char* ToString(int index);  // guess
+    virtual void* ToThread(int index);  // guess
+    virtual void* ToUserData(int index);  // guess
+    virtual int Type(int index);  // guess
+    virtual char* TypeName(int type);  // guess
+    virtual void PushRegistry();  // guess
+    virtual void PushGlobals();  // guess
+    virtual void RawGet(int index);  // guess
+    virtual void RawSet(int index);  // guess
+    virtual void SetFEnv(int index);  // guess
+    virtual void SetMetatable(int index);  // guess
     uint32 mThreadId;   // 0x0c  guess
     lua_State* mState;  // 0x10  guess
     cRZAutoRefCount<cIGZUnknown> mpOwner;  // 0x14  guess
@@ -748,7 +767,37 @@ void cGZLua5Thread::SetGlobal(char* name) {
 
 void* cGZLua5Thread::UnboxUserTag(int index) {
     cGZLuaAutoLock lock;
-    return *reinterpret_cast<void**>(GetUserTag(index));
+    return *reinterpret_cast<void**>(ToUserData(index));
+}
+
+void* cGZLua5Thread::ToPointer(int index) {
+    cGZLuaAutoLock lock;
+    return const_cast<void*>(lua_topointer(mState, index));
+}
+
+char* cGZLua5Thread::ToString(int index) {
+    cGZLuaAutoLock lock;
+    return const_cast<char*>(lua_tostring(mState, index));
+}
+
+void* cGZLua5Thread::ToThread(int index) {
+    cGZLuaAutoLock lock;
+    return lua_tothread(mState, index);
+}
+
+void* cGZLua5Thread::ToUserData(int index) {
+    cGZLuaAutoLock lock;
+    return lua_touserdata(mState, index);
+}
+
+int cGZLua5Thread::Type(int index) {
+    cGZLuaAutoLock lock;
+    return lua_type(mState, index);
+}
+
+char* cGZLua5Thread::TypeName(int type) {
+    cGZLuaAutoLock lock;
+    return const_cast<char*>(lua_typename(mState, type));
 }
 
 bool cGZLua5Thread::IsValid() {
@@ -929,8 +978,8 @@ void cGZLua5Thread::PushNil() {
 int cGZLua5Thread::LoadFile(char* fileName) {
     cGZLuaAutoLock lock;
     int status = luaL_loadfile(mState, fileName);
-    if (status && LuaThread24(-1) == 4) {
-        const char* description = LuaThread44(-1);
+    if (status && Type(-1) == 4) {
+        const char* description = ToString(-1);
         cIGZLua5* lua = LuaThread3();
         if (lua) {
             tLuaErrorReporter reporter = lua->GetErrorReporter();
@@ -944,8 +993,8 @@ int cGZLua5Thread::LoadFile(char* fileName) {
 int cGZLua5Thread::LoadString(char* text) {
     cGZLuaAutoLock lock;
     int status = luaL_loadbuffer(mState, text, strlen(text), text);
-    if (status && LuaThread24(-1) == 4) {
-        const char* description = LuaThread44(-1);
+    if (status && Type(-1) == 4) {
+        const char* description = ToString(-1);
         cIGZLua5* lua = LuaThread3();
         if (lua) {
             tLuaErrorReporter reporter = lua->GetErrorReporter();
@@ -958,4 +1007,34 @@ int cGZLua5Thread::LoadString(char* text) {
 
 void cGZLua5Thread::Unref(int reference) {
     luaL_unref(mState, -10000, reference);
+}
+
+void cGZLua5Thread::RawGet(int index) {
+    cGZLuaAutoLock lock;
+    lua_rawget(mState, index);
+}
+
+void cGZLua5Thread::RawSet(int index) {
+    cGZLuaAutoLock lock;
+    lua_rawset(mState, index);
+}
+
+void cGZLua5Thread::SetFEnv(int index) {
+    cGZLuaAutoLock lock;
+    lua_setfenv(mState, index);
+}
+
+void cGZLua5Thread::SetMetatable(int index) {
+    cGZLuaAutoLock lock;
+    lua_setmetatable(mState, index);
+}
+
+void cGZLua5Thread::PushRegistry() {
+    cGZLuaAutoLock lock;
+    lua_pushvalue(mState, -10000);
+}
+
+void cGZLua5Thread::PushGlobals() {
+    cGZLuaAutoLock lock;
+    lua_pushvalue(mState, -10001);
 }

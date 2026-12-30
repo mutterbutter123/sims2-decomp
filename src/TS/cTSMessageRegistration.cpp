@@ -23,6 +23,7 @@ public:
 class cTSMessageRegistration {
 public:
     bool Add(unsigned int id);
+    void Attach(cIGZMessageTarget2* target, int flags);
     std::set<unsigned int> mMessages;  // guess
 };
 
@@ -34,6 +35,16 @@ public:
 
 bool cTSMessageRegistration::Add(unsigned int id) {
     return mMessages.insert(id).second;
+}
+
+void cTSMessageRegistration::Attach(cIGZMessageTarget2* target, int flags) {
+    cIGZMessageServer2* server = reinterpret_cast<cIGZMessageServer2*>(flags);
+    if (!server) {
+        server = cMessageServerPtr().mPtr;
+    }
+    for (std::set<unsigned int>::iterator it = mMessages.begin(), end = mMessages.end(); it != end; ++it) {
+        server->AddNotification(target, *it);
+    }
 }
 
 void cManageRegistration::Detach(cIGZMessageTarget2* target, int flags) {

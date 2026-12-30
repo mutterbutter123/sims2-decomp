@@ -1,5 +1,12 @@
 // cTSWinProcNeighborhood: the window procedure of the neighborhood view.
+#include <string>
 #include "IGZUnknown.h"
+
+class cRZSettingKey : public std::string {  // guess
+public:
+    cRZSettingKey(const char* name);
+    ~cRZSettingKey();
+};
 
 struct cGZMessage {  // guess
     uint32 mType;
@@ -94,6 +101,40 @@ public:
     uint32 mRefCount;  // guess
 };
 
+class cVariantRef {  // guess
+public:
+    cVariantRef& operator=(cIGZUnknown* other);
+    cIGZUnknown* mPtr;
+};
+
+class cTSMessageRegistration {  // guess
+public:
+    void Unregister(cIGZMessageTarget2* target, int flags);  // guess
+    uint32 mData[2];  // guess
+};
+
+class cITSSettingsServer {  // guess
+public:
+    virtual void Settings00();
+    virtual void Settings01();
+    virtual void Settings02();
+    virtual void Settings03();
+    virtual void Settings04();
+    virtual void Watch(cIGZMessageTarget2* target, uint32 id, const cRZSettingKey& key);  // guess
+};
+
+class cServiceRef {
+public:
+    void Release();
+};
+
+class cCatalogServerRef : public cServiceRef {  // guess
+public:
+    cCatalogServerRef();
+    ~cCatalogServerRef();
+    cITSSettingsServer* mPtr;
+};
+
 class cTSWinProcNeighborhood : public cIGZWinProc, public cIGZMessageTarget2, public cRZRefCount {
 public:
     cTSWinProcNeighborhood();
@@ -102,6 +143,11 @@ public:
     virtual bool DoWinProcMessage(cIGZWin* window, cGZMessage& message);
     void UpdateUnknown1();                  // guess
     void UpdateUnknown2(cIGZWin* window);  // guess
+
+    char pad10[8];                         // guess
+    cVariantRef mVariable18;               // guess
+    cVariantRef mVariable1C;               // guess
+    cTSMessageRegistration mRegistration;  // guess
 };
 
 uint32 cTSWinProcNeighborhood::AddRef() {
@@ -134,4 +180,14 @@ bool cTSWinProcNeighborhood::DoWinProcMessage(cIGZWin* window, cGZMessage& messa
         return false;
     }
     return true;
+}
+
+void cTSWinProcNeighborhood::UpdateUnknown1() {
+    cIGZMessageTarget2* target = static_cast<cIGZMessageTarget2*>(this);
+    mRegistration.Unregister(target, 0);
+    mVariable18 = 0;
+    mVariable1C = 0;
+    cCatalogServerRef server;
+    cRZSettingKey key("neighborhoodWindowFillColor");
+    server.mPtr->Watch(target, 0xebd7920c, key);
 }
