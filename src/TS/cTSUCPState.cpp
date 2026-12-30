@@ -64,6 +64,8 @@ public:
 
 class cRZUnknown : public cIGZUnknown {
 public:
+    // guess: declared, not defined here, so the constructor stays an out-of-line call.
+    cRZUnknown();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
