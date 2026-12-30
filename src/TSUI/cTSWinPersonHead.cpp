@@ -21,15 +21,19 @@ public:
     virtual uint32 Release();
     virtual bool Init();
     virtual bool Shutdown();
+    virtual void SetArea(long left, long top, long right, long bottom);  // guess
 
     long mUnknown04[61];  // guess
 };
 
 class cITSViewer;
+class cITSShapeNode;
 
 class cITSWinSceneDBShape : public cIGZUnknown {
 public:
-    virtual void Shape03(); virtual void Shape04(); virtual void Shape05(); virtual void Shape06();  // guess
+    virtual void Shape03();
+    virtual bool SetShapeRefNode(cITSShapeNode* node, const void* bound);  // guess
+    virtual void Shape05(); virtual void Shape06();  // guess
     virtual void Shape07();  // guess
     virtual bool SetOrientation(const cQuaternion& rotation);  // guess
     virtual void Shape09();  // guess
@@ -60,6 +64,7 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
     virtual void IncrementUpAxisRotation(float angle);
+    virtual void SetArea(long left, long top, long right, long bottom);  // guess
     long mUnknownFC[11];  // guess
     cIGZUnknown* mAnimManager;  // guess
     long mUnknown12c[16];       // guess
@@ -168,6 +173,7 @@ public:
 
 class cITSSimPointer {  // guess
 public:
+    cITSSimPointer& operator=(cITSPerson* p);  // guess
     cITSPerson* operator->() const { return mPtr; }
     operator cITSPerson*() const { return mPtr; }
     void** AsPPVoid();  // guess
@@ -326,8 +332,9 @@ public:
     virtual void SetLookAtMode(bool enabled);
     virtual void SetBaseHeadRotation(const cQuaternion& rotation);
     virtual void SetOutfitData(cIGZUnknown* outfit, uint32 first, uint32 second);
+    virtual void SetArea(long left, long top, long right, long bottom);  // guess
 
-    void detach_person();                                              // guess
+    bool detach_person();                                              // guess
     bool SetSkeleton(cICompositionTreeNode* skeleton, float scale);    // guess
 
     long mUnknown170;                           // guess
@@ -363,6 +370,19 @@ bool cTSWinPersonHead::Shutdown() {
     detach_person();
     mUnknown178 = 0;
     return cTSWinSceneDBShape::Shutdown();
+}
+
+bool cTSWinPersonHead::detach_person() {
+    if (mSim) {
+        SetShapeRefNode(0, 0);
+        mSim = 0;
+    }
+    return true;
+}
+
+void cTSWinPersonHead::SetArea(long left, long top, long right, long bottom) {
+    cTSWinSceneDBShape::SetArea(left, top, right, bottom);
+    AutoSetCameraTranslated(mHeadFOV, 0.0f);
 }
 
 // Not matching yet
