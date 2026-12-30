@@ -67,6 +67,7 @@ public:
     virtual bool Shutdown();
 
     bool IsVisible();
+    void SetArea(long left, long top, long right, long bottom);  // guess: defined elsewhere (the game builds it at 0xa0932914)
 
     char mUnknown04[0x58];  // guess
     long mID;               // guess
@@ -132,6 +133,12 @@ cGZWinSlider::cGZWinSlider() {
     mMaximum = 32;
     SetArea(0, 0, 32, 96);
 }
+
+// Not matching yet: defining SetArea here makes the constructor inline it; the definition
+// lives in src/GZ/cGZWinSlider_b.cpp instead.
+// void cGZWinSlider::SetArea(long left, long top, long right, long bottom) {
+//     ...
+// }
 
 bool cGZWinSlider::QueryInterface(uint32 id, void** out) {
     if (id != 0x21325207)
