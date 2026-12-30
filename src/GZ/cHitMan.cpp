@@ -485,6 +485,7 @@ public:
     virtual bool Hit39(uint32 id, cIGZUnknown** out);         // guess
     virtual void Hit40(uint32 id, int value);                 // guess
     virtual int Hit41(uint32 id);                             // guess
+    virtual void UpdateView();  // guess
     virtual int Hit42();                                      // guess
     virtual void ClearDucking();
     virtual void Hit44(uint32 id, cIHitList* value);          // guess
@@ -988,22 +989,24 @@ bool cHitMan::Hit39(uint32 id, cIGZUnknown** out) {
     return false;
 }
 
-void cHitMan::Hit40(uint32 id, int value) {  // Not matching yet
+void cHitMan::Hit40(uint32 id, int value) {
     if (!mbInitialized)
         return;
-    std::map<uint32, int>::iterator it = mMap5C.find(id);
+    std::map<uint32, int>& ducking = mMap5C;
+    std::map<uint32, int>::iterator it = ducking.find(id);
     bool changed;
     if (value != 0) {
-        changed = it == mMap5C.end() || it->second != value;
-        mMap5C[id] = value;
+        changed = it != ducking.end() ? it->second != value : true;
+        ducking[id] = value;
         if (!changed)
             return;
     } else {
-        if (it == mMap5C.end())
+        if (it == ducking.end())
             return;
-        mMap5C.erase(it);
+        ducking.erase(it);
     }
-    Hit31(0x1b, Hit42());
+    int amount = Hit42();
+    Hit31(0x1b, amount);
     SetTrackCallback();
 }
 
@@ -1085,4 +1088,9 @@ bool cHitPropertySetTrackResource::Clone(uint32 riid, void** out) {
     cHitPropertySetTrackResource* object = new cHitPropertySetTrackResource(mKey);
     object->CopyFrom(static_cast<cHitPropertySetBase*>(this));
     return static_cast<cHitPropertySetBase*>(object)->QueryInterface(riid, out);
+}
+void cHitMan::UpdateView() {
+    mMap5C.erase(mMap5C.begin(), mMap5C.end());
+    Hit31(0x1b, 0);
+    SetTrackCallback();
 }
