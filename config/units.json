@@ -24487,6 +24487,7 @@
  "src/TSUI/cTSWinObjectDlgWrapper.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinObjectDialogWrapper@@UAE@XZ": "a05c4a27",
    "??_GcTSWinObjectDialogWrapper@@UAEPAXI@Z": "a05c4bd4",
    "?AddRef@cTSWinObjectDialogWrapper@@WBKI@AEIXZ": "a05c51b7",
    "?AddRef@cTSWinObjectDialogWrapper@@WPM@AEIXZ": "a05c51cd",
@@ -24503,7 +24504,9 @@
    "?Release@cTSWinObjectDialogWrapper@@WPM@AEIXZ": "a05c6aa7",
    "?SetOwner@cTSWinObjectDialogWrapper@@UAE_NPAVcITSObjectDialog@@@Z": "a0437fc0"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinObjectDialogWrapper@@UAE@XZ": "a0d18a50"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinPersonHead.cpp": {
