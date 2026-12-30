@@ -12275,6 +12275,7 @@
  "_lua_type": "a0c7edf0",
  "_lua_typename": "a0c7ee30",
  "_lua_xmove": "a0c7ee50",
+ "_lua_yield": "a0c7f950",
  "_luaopen_base": "a0c80df0",
  "_luaopen_debug": "a0c85ec0",
  "_luaopen_io": "a0c82f10",
