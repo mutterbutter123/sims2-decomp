@@ -122,7 +122,7 @@ struct cTSLocation {  // guess
 
 class cTSUserToolObjectForSale : public cTSUserToolBuyBuild {  // guess
 public:
-    virtual void V00(); virtual void V01(); virtual cITSProductWall* BuildProduct(int x, int y, cITSProductWall** product, int a4);  // guess
+    virtual void V00(); virtual void V01(); virtual cITSProductWall* BuildProduct(int x, int y, float* point, int a4);  // guess
     virtual void V03();
     virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
     virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
@@ -162,11 +162,8 @@ void cTSUserToolObjectForSale::OnEventDown(int* pos) {
 }
 
 void cTSUserToolObjectForSale::UpdateTarget(int x, int y) {
-    // The game reserves a 12-byte local area and only uses the first slot, so keep
-    // the same footprint. product is left uninitialized, like the game.
-    int productSpace[3];
-    cITSProductWall** product = (cITSProductWall**)&productSpace[0];
-    cITSProductWall* target = BuildProduct(x, y, product, 0);
+    float point[3];
+    cITSProductWall* target = BuildProduct(x, y, point, 0);
     if (mThumbnail.mPtr != target) Unhighlight();
     mThumbnail = target;
     mFlag50 = mThumbnail.mPtr != 0;
