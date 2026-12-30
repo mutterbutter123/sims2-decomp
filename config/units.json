@@ -27782,6 +27782,7 @@
   "category": "game",
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinProcNameSongDialog@@UAE@XZ": "a07160bf",
    "??_GcTSWinProcNameSongDialog@@UAEPAXI@Z": "a071612a",
    "?DoWinProcMessage@cTSWinProcNameSongDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0716149",
    "?GetUIScriptID@cTSWinProcNameSongDialog@@UAEIXZ": "a0716253",
@@ -27794,6 +27795,7 @@
    "?onDetach@cTSWinProcNameSongDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0716729"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcNameSongDialog@@UAE@XZ": "a0d18b50",
    "__ehhandler$?DoWinProcMessage@cTSWinProcNameSongDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d3081d",
    "__ehhandler$?IsNameValid@cTSWinProcNameSongDialog@@QAE_NPAVcIGZWinTextEdit@@@Z": "a0d1967d",
    "__ehhandler$?onAttach@cTSWinProcNameSongDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d1ff9d"
