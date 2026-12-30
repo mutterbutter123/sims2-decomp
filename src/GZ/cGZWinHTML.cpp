@@ -215,7 +215,7 @@ public:
     virtual void Win148();
     virtual void Win149();
     virtual void Win150();
-    virtual void Win151();
+    virtual void Win151(long, long);  // guess
     virtual void Win152();
     virtual void Win153();
     virtual void Win154();
@@ -224,7 +224,7 @@ public:
     virtual bool Win157(long x, long y, long modifiers);  // guess
     virtual void Win158();
     virtual bool Win159(long x, long y, long modifiers);  // guess
-    virtual void Win160();
+    virtual bool OnMouseWheel(long x, long y, uint32 keys, long delta);  // guess
     virtual void Win161();
     virtual void Win162();
     virtual void Win163();
@@ -244,6 +244,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     bool IsVisible();
+    bool IsOnTop();
 
     virtual void Extra169(cIGZWin* target, cGZMessage& message);  // guess
     virtual void Extra170();  // guess
@@ -512,6 +513,7 @@ public:
 
 class cGZWinHTML : public cGZWin, public cIGZWinHTML, public cIGZMessageTarget2 {
 public:
+    virtual ~cGZWinHTML();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -555,6 +557,7 @@ public:
     virtual bool Win155(long x, long y, long modifiers);  // guess
     virtual bool Win157(long x, long y, long modifiers);  // guess
     virtual bool Win159(long x, long y, long modifiers);  // guess
+    virtual bool OnMouseWheel(long x, long y, uint32 keys, long delta);  // guess
     virtual bool Win164(uint32 time);  // guess
     virtual bool Win165(long event, long id);  // guess
 
@@ -606,7 +609,11 @@ public:
     uint32 mJobID;                   // guess
     cRZString mProportionalTypeface;  // guess
     cRZString mFixedTypeface;        // guess
+    long mMarkedRect[4];             // guess
 };
+
+// Not matching yet
+cGZWinHTML::~cGZWinHTML() {}
 
 bool cGZWinHTML::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -1181,5 +1188,27 @@ bool cGZWinHTML::Win164(uint32 time) {
         mBlink = blink;
         Invalidate();
     }
+    return true;
+}
+
+bool cGZWinHTML::OnMouseWheel(long x, long y, uint32 keys, long delta) {
+    if (IsOnTop()) return true;
+    long flags = mFlags | 0x10;
+    if (delta > 0) {
+        long count = delta / 100;
+        if (count > 0) {
+            do {
+                Win151(0x26, 0);
+            } while (--count);
+        }
+    } else if (delta < 0) {
+        long count = delta / -100;
+        if (count > 0) {
+            do {
+                Win151(0x28, 0);
+            } while (--count);
+        }
+    }
+    mFlags = flags;
     return true;
 }
