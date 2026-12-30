@@ -10613,11 +10613,14 @@
  "src/TS/cHitSegmentChannelCreator.cpp": {
   "category": "game",
   "functions": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@IPAX@std@@@std@@@?$_List_node@IPAX@std@@SAXAAV?$allocator@U?$_List_node@IPAX@std@@@1@PAU01@@Z": "a01af7ef",
+   "??1cHitSegmentDataSourceChannelCreator@@UAE@XZ": "a0b29f2f",
    "??_GcHitSegmentDataSourceChannelCreator@@UAEPAXI@Z": "a0b2a00e",
    "?AddSoundDef@cHitSegmentDataSourceChannelCreator@@UAE_NIIII@Z": "a0b2a66c",
    "?CreateSoundChannel@cHitSegmentDataSourceChannelCreator@@UAE_NIIIIIPAPAX@Z": "a0b2a06b",
    "?RegisterSndDefParser@cHitSegmentDataSourceChannelCreator@@UAE_NPAVcIGZUnknown@@@Z": "a0b2a694",
-   "?Release@cHitSegmentDataSourceChannelCreator@@UAEIXZ": "a0213a7f"
+   "?Release@cHitSegmentDataSourceChannelCreator@@UAEIXZ": "a0213a7f",
+   "?_Tidy@?$list@IV?$allocator@I@std@@@std@@AAEXXZ": "a01b2cb6"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
