@@ -1,4 +1,5 @@
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -26,7 +27,11 @@ public:
     long mWidth;          // guess
 };
 
-class cHTMLImageSource;
+class cHTMLImageRequester;
+class cHTMLImageSource {  // guess
+public:
+    virtual void ResourceHasBeenDownloaded(cHTMLImageRequester* requester) = 0;  // guess
+};
 class cRZString;
 
 class cIGZBuffer : public cIGZUnknown {};  // guess
@@ -81,13 +86,19 @@ public:
     virtual bool SetBitmap(cIGZBuffer* buffer, const cRZString* url, void* data);
 
     cHTMLTableRow* mpRow;                      // guess
-    uint32 mUnknown30[6];                      // guess
+    uint32 mUnknown30[5];                      // guess
+    cRZAutoRefCount<cRZString> mpBackgroundURL;  // guess
     cRZAutoRefCount<cIGZBuffer> mpBackground;  // guess
     cHTMLImageSource* mpImageSource;           // guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cHTMLTD::cHTMLTD() {}
+
+cHTMLTD::~cHTMLTD() {
+    if (mpImageSource)
+        mpImageSource->ResourceHasBeenDownloaded(static_cast<cHTMLImageRequester*>(this));  // guess
+}
 
 void cHTMLTD::Layout(cHTMLDrawContext& context) {
     long padding = mpRow->mpTable->GetCellPadding();
