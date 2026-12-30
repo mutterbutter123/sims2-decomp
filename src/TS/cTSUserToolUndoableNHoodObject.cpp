@@ -1,5 +1,6 @@
 // cTSUserToolUndoableNHoodObject: the undoable step for neighborhood objects.
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
 
 class cIGZMessage2 : public cIGZUnknown {
 };
@@ -63,6 +64,27 @@ public:
     int mUnknown08[19];  // guess
 };
 
+class cITSProduct : public cIGZUnknown {  // guess
+};
+
+class cITSPreview : public cIGZUnknown {  // guess
+};
+
+class cITSNeighborhood : public cIGZUnknown {  // guess
+};
+
+// The recorded change: what happened, the product and object involved and the
+// positions on both sides of it.
+struct cTSUserToolUndoableNHoodObjectChange {  // guess
+    int mState;  // guess
+    cITSProduct* mProduct;  // guess
+    cITSPreview* mObject;  // guess
+    float mSource[4];  // guess
+    float mTarget[4];  // guess
+
+    ~cTSUserToolUndoableNHoodObjectChange();
+};
+
 class cTSUserToolUndoableNHoodObject : public cTSUserToolUndoable {
 public:
     virtual ~cTSUserToolUndoableNHoodObject();
@@ -70,15 +92,21 @@ public:
 
     void ReverseChange();  // guess
 
-    int mUnknown54[12];  // guess
+    cTSUserToolUndoableNHoodObjectChange mChange;  // guess
+    cRZAutoRefCount<cITSNeighborhood> mNeighborhood;  // guess
 };
+
+// Not matching yet
+cTSUserToolUndoableNHoodObjectChange::~cTSUserToolUndoableNHoodObjectChange() {
+    if (mObject) mObject->Release();
+    if (mProduct) mProduct->Release();
+}
 
 uint32 cTSUserToolUndoableNHoodObject::CommitSelf() {
     ReverseChange();
-    mUnknown54[0] = 0;
+    mChange.mState = 0;
     return 0;
 }
 
-// Not matching yet
 cTSUserToolUndoableNHoodObject::~cTSUserToolUndoableNHoodObject() {
 }
