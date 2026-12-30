@@ -1,5 +1,6 @@
 // cTSWinProcBadgePopup: the popup that describes a talent badge.
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
 
@@ -23,6 +24,8 @@ class cITSWinProcPopup : public cIGZUnknown {};  // guess
 
 class cTSWinProcPopup : public cRZWinProc4, public cITSWinProcPopup {
 public:
+    cTSWinProcPopup();  // guess
+    virtual ~cTSWinProcPopup();
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
 
     char mPopupData[0x90 - 0xc];  // guess
@@ -31,16 +34,19 @@ public:
 class cTSWinProcBadgePopup : public cTSWinProcPopup {
 public:
     cTSWinProcBadgePopup();  // guess
-    virtual ~cTSWinProcBadgePopup();
+    virtual ~cTSWinProcBadgePopup() throw();
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
 
-    cRZAutoRefCount<cIGZUnknown> mIcon;  // guess
-    cRZAutoRefCount<cIGZUnknown> mText;  // guess
-    char mUnknown98[0xd8 - 0x98];        // guess
+    cRZAutoRefCount<cIGZUnknown> mIcon;  // guess 0x90
+    cRZAutoRefCount<cIGZUnknown> mText;  // guess 0x94
+    cRZString mText1;                     // guess 0x98
+    cRZString mText2;                     // guess 0xb8
 };
 
-// guess: stands in for the constructor, so the vtables are emitted here
+// Not matching yet
 cTSWinProcBadgePopup::cTSWinProcBadgePopup() {}
+
+cTSWinProcBadgePopup::~cTSWinProcBadgePopup() throw() {}
 
 bool cTSWinProcBadgePopup::onDetach(cIGZWin* window, const cGZMessage& message) {
     mIcon = 0;
