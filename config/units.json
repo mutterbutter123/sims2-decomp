@@ -27575,6 +27575,7 @@
  "src/TSUI/cTSWinProcMemoryDescr.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcMemoryDescription@@UAE@XZ": "a07881dc",
    "??_GcTSWinProcMemoryDescription@@UAEPAXI@Z": "a0788333",
    "?GetWindowID@cTSWinProcMemoryDescription@@UAEIXZ": "a07884da",
    "?OnHide@cTSWinProcMemoryDescription@@UAEXXZ": "a0780674",
@@ -27582,7 +27583,9 @@
    "?onAttach@cTSWinProcMemoryDescription@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07892a2",
    "?onDetach@cTSWinProcMemoryDescription@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a078950a"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinProcMemoryDescription@@UAE@XZ": "a0d18b40"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcMemoryThumbnail.cpp": {
