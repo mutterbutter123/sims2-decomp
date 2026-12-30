@@ -232,7 +232,8 @@ cITSWinProcOptionsPanelHouse* cTSWinProcOptionsPanelHouse::Create() {
     return new cTSWinProcOptionsPanelHouse;
 }
 
-// The base constructor call and the member initializer are emitted by the compiler.
+// The base constructor call, the vtable stores and the member initializer are
+// emitted by the compiler.
 cTSWinProcOptionsPanelHouse::cTSWinProcOptionsPanelHouse() {}  // guess
 
 bool cTSWinProcOptionsPanelHouse::QueryInterface(uint32 id, void** out) {
