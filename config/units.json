@@ -6087,6 +6087,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinSlider_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetArea@cGZWinSlider@@QAEXJJJJ@Z": "a095801c"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinSpinner.cpp": {
   "category": "game",
   "functions": {
