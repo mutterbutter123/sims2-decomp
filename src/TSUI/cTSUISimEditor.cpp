@@ -82,14 +82,16 @@ public:
     virtual void Editor81();
     virtual void ApplyOverlay(uint32 p1, uint32 p2, uint32 p3, uint32 p4, uint32 p5, uint32 p6);  // guess
 #define UI82_V(n) virtual void Editor##n();
-    UI82_V(83) UI82_V(84) UI82_V(85) UI82_V(86) UI82_V(87) UI82_V(88) UI82_V(89)
+    UI82_V(83) UI82_V(84) UI82_V(85) UI82_V(86) UI82_V(87) UI82_V(88)
 #undef UI82_V
+    virtual uint32 GetAgeCount();  // guess
     virtual uint32 GetAgeAt(uint32 index);  // guess
 };
 
 class cTSUISimEditorBase : public cITSUISimEditor {  // guess
 public:
     virtual void UpdateModel(bool a, bool b);
+    virtual uint32 GetAgeCount();  // guess
     virtual uint32 GetAgeAt(uint32 index);  // guess
 
     cITSUISimEditor* mField4;  // guess: +0x04
@@ -122,6 +124,7 @@ public:
     virtual uint32 Release();
     virtual void UpdateModel(bool a, bool b);
     virtual void ApplyOverlay(uint32 p1, uint32 p2, uint32 p3, uint32 p4, uint32 p5, uint32 p6);  // guess
+    virtual uint32 GetAgeCount();  // guess
     virtual uint32 GetAgeAt(uint32 index);  // guess
 };
 
@@ -165,4 +168,9 @@ void cTSUISimEditor::ApplyOverlay(uint32 p1, uint32 p2, uint32 p3, uint32 p4, ui
 uint32 cTSUISimEditor::GetAgeAt(uint32 index) {
     if (mField138 == 1 && Editor28() == 0) return 7;
     return cTSUISimEditorBase::GetAgeAt(index);
+}
+
+uint32 cTSUISimEditor::GetAgeCount() {
+    if (mField138 == 1 && Editor28() == 0) return 1;
+    return cTSUISimEditorBase::GetAgeCount();
 }
