@@ -1993,6 +1993,7 @@
    "??_GcGZGimexWriter@@UAEPAXI@Z": "a087b533",
    "?BeginWrite@cGZGimexWriter@@UAE_NII@Z": "a087b73d",
    "?BeginWrite@cGZGimexWriter@@UAE_NPBDI@Z": "a087b83e",
+   "?DoBeginWrite@cGZGimexWriter@@QAE_NI@Z": "a087b8b6",
    "?EndWrite@cGZGimexWriter@@UAE_NXZ": "a087b947",
    "?FinalRelease@cGZGimexWriter@@UAEXXZ": "a087b9c6",
    "?PutFramePixels@cGZGimexWriter@@UAE_NPAUcGZGimexInfo@@PAXI@Z": "a087ba8c",
@@ -8928,6 +8929,8 @@
    "?QueryInterface@cRZNetStreamSSLSocket@@UAE_NIPAPAX@Z": "a0c65689",
    "?Receive@cRZNetStreamSSLSocket@@UAE_NPAXPAJ@Z": "a0c656bb",
    "?Release@cRZNetStreamSSLSocket@@UAEIXZ": "a0c65711",
+   "?RestoreClientSession@cRZNetStreamSSLSocket@@QAE_NXZ": "a0c6573c",
+   "?SaveClientSession@cRZNetStreamSSLSocket@@QAE_NXZ": "a0c657f2",
    "?Send@cRZNetStreamSSLSocket@@UAE_NPBXPAJH@Z": "a0c658dc",
    "?SetContext@cRZNetStreamSSLSocket@@UAE_NPAUSSL@@@Z": "a0c65876",
    "?SetPeerDNSName@cRZNetStreamSSLSocket@@UAEXABVcIGZString@@@Z": "a0c65882",
@@ -8942,7 +8945,9 @@
   },
   "locals": {
    "__ehhandler$?Accept@cRZNetStreamSSLSocket@@UAE_NPAJPAUcRZSocketAddress@@PA_N@Z": "a0d1967d",
-   "__ehhandler$?DoConnect@cRZNetStreamSSLSocket@@UAE_NPA_NK@Z": "a0d1967d"
+   "__ehhandler$?DoConnect@cRZNetStreamSSLSocket@@UAE_NPA_NK@Z": "a0d1967d",
+   "__ehhandler$?RestoreClientSession@cRZNetStreamSSLSocket@@QAE_NXZ": "a0d1967d",
+   "__ehhandler$?SaveClientSession@cRZNetStreamSSLSocket@@QAE_NXZ": "a0d1967d"
   },
   "profile": "cpp_size"
  },
@@ -19759,6 +19764,7 @@
    "??_GcTSUserToolUndoableFloorPattern@@UAEPAXI@Z": "a06b7545",
    "?CommitSelf@cTSUserToolUndoableFloorPattern@@UAEJXZ": "a06b7b5f",
    "?ResetSelf@cTSUserToolUndoableFloorPattern@@UAEJXZ": "a06b7d6b",
+   "?SwapStateWithWorld@cTSUserToolUndoableFloorPattern@@QAEXXZ": "a06b7e74",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy@?$vector@UcFloorTileChange@@V?$allocator@UcFloorTileChange@@@std@@@std@@AAEXXZ": "a06b7ef1"
   },
@@ -28018,11 +28024,16 @@
  "src/TSUI/cTSWinProcManageGroups.cpp": {
   "category": "game",
   "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Destroy_range@V?$allocator@UcNeighborRef@@@std@@@std@@YAXPAUcNeighborRef@@QAU1@AAV?$allocator@UcNeighborRef@@@0@@Z": "a02226cc",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSUIGroupInfoRef@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIVcTSUIGroupInfoRef@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSUIGroupInfoRef@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIVcTSUIGroupInfoRef@@@std@@PAX@1@@Z": "a0213d81",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBVcRZString@@UcNamedGroup@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@UcNamedGroup@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBVcRZString@@UcNamedGroup@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBVcRZString@@UcNamedGroup@@@std@@PAX@1@@Z": "a06e6431",
    "??$_Freenode@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSUIGroupInfoRef@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBIVcTSUIGroupInfoRef@@@std@@PAX@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSUIGroupInfoRef@@@std@@PAX@std@@@1@PAU01@@Z": "a0213e70",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
    "??_G?$pair@$$CBIVcTSUIGroupInfoRef@@@std@@QAEPAXI@Z": "a021455d",
    "??_GcNeighborRef@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcManageGroups@@UAEPAXI@Z": "a06e6ca4",
@@ -28031,8 +28042,10 @@
    "?DoWinProcMessage@cTSWinProcManageGroups@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06e7960",
    "?FillEligibleList@cTSWinProcManageGroups@@QAEXXZ": "a06e71f2",
    "?FillMembersList@cTSWinProcManageGroups@@QAEXXZ": "a06e73be",
+   "?GetName@cTSWinProcManageGroups@@UAEABVcRZString@@XZ": "a06e7ae5",
    "?GetNeighborGroupEntryByGUID@cTSWinProcManageGroups@@QAEPAVcTSUIGroupInfo@@I@Z": "a06e7c08",
    "?InitMembersListBox@cTSWinProcManageGroups@@UAEXXZ": "a06e7cec",
+   "?OnAddSim@cTSWinProcManageGroups@@QAE_NXZ": "a06e84fb",
    "?OnCancel@cTSWinProcManageGroups@@UAE_NXZ": "a06e84cb",
    "?OnOk@cTSWinProcManageGroups@@UAE_NXZ": "a06e8aa3",
    "?PostShow@cTSWinProcManageGroups@@QAEXXZ": "a06e7141",
@@ -28043,7 +28056,10 @@
    "?SelectDefaultMember@cTSWinProcManageGroups@@QAEX_N@Z": "a06e9d6f",
    "?UpdateMaxMembersCaption@cTSWinProcManageGroups@@UAEXXZ": "a06e9cce",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
    "?clear@?$_Tree@V?$_Tmap_traits@IVcTSUIGroupInfoRef@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIVcTSUIGroupInfoRef@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a0217ec1",
    "?clear@?$_Tree@V?$_Tmap_traits@VcRZString@@UcNamedGroup@@U?$less@VcRZString@@@std@@V?$allocator@U?$pair@$$CBVcRZString@@UcNamedGroup@@@std@@@4@$0A@@std@@@std@@QAEXXZ": "a06e9e2f",
    "?clear@?$vector@UcNeighborRef@@V?$allocator@UcNeighborRef@@@std@@@std@@QAEXXZ": "a0225aac",
@@ -28053,8 +28069,13 @@
    "?onTick@cTSWinProcManageGroups@@UAE_NPAVcIGZWin@@@Z": "a06ea855"
   },
   "locals": {
+   "?$TSS0@?1??GetName@cTSWinProcManageGroups@@UAEABVcRZString@@XZ@4HA": "a10dd9f4",
+   "??__FsName@?1??GetName@cTSWinProcManageGroups@@UAEABVcRZString@@XZ@YAXXZ": "a0d94aa9",
+   "?sName@?1??GetName@cTSWinProcManageGroups@@UAEABVcRZString@@XZ@4V3@A": "a10dd9d4",
    "__ehhandler$??_G?$pair@$$CBIVcTSUIGroupInfoRef@@@std@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$??_GcNeighborRef@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?GetName@cTSWinProcManageGroups@@UAEABVcRZString@@XZ": "a0d5cacc",
+   "__ehhandler$?OnAddSim@cTSWinProcManageGroups@@QAE_NXZ": "a0d5cb20",
    "__ehhandler$?UpdateMaxMembersCaption@cTSWinProcManageGroups@@UAEXXZ": "a0d1967d",
    "__ehhandler$?onCommand@cTSWinProcManageGroups@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d1fdfd"
   },
@@ -30893,10 +30914,17 @@
  "src/TSUI/cTSWinProcTryOnGrid.cpp": {
   "category": "game",
   "functions": {
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSClothingThumbnail@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSClothingThumbnail@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSClothingThumbnail@@@std@@PAX@std@@@1@@Z": "a05dd420",
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@UcGZPersistResourceKey@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@UcGZPersistResourceKey@@PAX@std@@@1@@Z": "a06cfa67",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSClothingThumbnail@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSClothingThumbnail@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSClothingThumbnail@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSClothingThumbnail@@@std@@PAX@1@@Z": "a05dd471",
+   "??1cTSWinProcClothingTryOnGrid@@UAE@XZ": "a06d3cf9",
    "??_GcTSWinProcClothingTryOnGrid@@UAEPAXI@Z": "a06d3de6",
-   "?QueryInterface@cTSWinProcClothingTryOnGrid@@UAE_NIPAPAX@Z": "a06d42cc"
+   "?QueryInterface@cTSWinProcClothingTryOnGrid@@UAE_NIPAPAX@Z": "a06d42cc",
+   "?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a022ea36"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a0d18a50"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcTryOnThumbnail.cpp": {
