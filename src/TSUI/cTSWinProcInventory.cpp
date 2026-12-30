@@ -56,7 +56,7 @@ public:
     virtual void Win08();
     virtual void Win09();
     virtual void Win10();
-    virtual void Win11();
+    virtual cIGZWin* GetParentWindow();  // guess
     virtual void Win12();
     virtual void Win13();
     virtual void Win14();
@@ -255,7 +255,8 @@ public:
     virtual void List01();
     virtual void List02();
     virtual void List03();
-    virtual void Clear();  // guess
+    virtual bool CheckWindow();  // guess: slot 4, queries the list window's parent; onDetach calls this
+    virtual void Clear();  // guess: slot 5, Open calls this
 };
 
 class cITSTrashHolder : public cIGZUnknown {  // guess
@@ -265,6 +266,7 @@ public:
 
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 cTSMessageServer* GetMessageServer();
+void SendNotification(cIGZWin* window, uint32 code, uint32 a, uint32 b, uint32 c);  // guess
 void SetWindowVisible(cIGZWin* window, uint32 id, bool visible);
 void SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* proc, cIGZUnknown** out, int flags);
@@ -299,6 +301,7 @@ public:
 class cITSWinProcGrid : public cIGZUnknown {  // guess
 public:
     virtual void UpdateGrid();  // guess
+    virtual void Grid04();      // guess
 };
 
 class cIGZMessageTarget : public cIGZUnknown {  // guess
@@ -392,22 +395,67 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
-    virtual int GetItemCount();
+    virtual void Panel04();  // guess
+    virtual void Panel05();  // guess
+    virtual void Panel06();  // guess
+    virtual void Panel07();  // guess
+    virtual void Panel08();  // guess
+    virtual void Panel09();  // guess
+    virtual void Panel10();  // guess
+    virtual void Panel11();  // guess
+    virtual void Panel12();  // guess
     virtual bool SetThumbnailItem(tThumbnailItem& item, uint32 index);
     virtual bool MakeThumbnail(int parent, tThumbnailItem& item);
+    virtual void Panel15();  // guess
+    virtual void Panel16();  // guess
+    virtual void Panel17();  // guess
+    virtual void Panel18();  // guess
+    virtual void Panel19();  // guess
+    virtual void Panel20();  // guess
+    virtual void Panel21();  // guess
+    virtual void Panel22();  // guess
+    virtual void Panel23();  // guess
+    virtual void Panel24();  // guess
+    virtual int GetItemCount();
+    virtual void Panel26();  // guess
+    virtual void PopulateCell();  // guess
+    virtual void Panel28();  // guess
+    virtual void Panel29();  // guess
+    virtual void Panel30();  // guess
+    virtual void Panel31();  // guess
+    virtual void Panel32();  // guess
+    virtual void Panel33();  // guess
+    virtual void Panel34();  // guess
     virtual void HideThumbnail(tThumbnailItem& item);
+    virtual void Panel36();  // guess
+    virtual void Panel37();  // guess
+    virtual void Panel38();  // guess
     virtual bool onThumbnailClicked(cIGZWin* window, const cGZMessage& message);
+    virtual void Panel40();  // guess
     virtual uint32 GetSourceCount();
+    virtual void Panel42();  // guess
+    virtual void Panel43();  // guess
+    virtual void Panel44();  // guess
+    virtual void Panel45();  // guess
     virtual cTSWinProcInventoryPanelThumbnail* CreateThumbnail();
     virtual void SetTrashMode(bool trash);
     virtual bool IsEmpty();
     virtual short GetSelection();
     virtual void SetSelection(short selection);
     virtual cITSObject* GetSelectedObject();
+    virtual void Panel52();  // guess
+    virtual void Panel53();  // guess
+    virtual void Panel54();  // guess
+    virtual void Panel55();  // guess
+    virtual void Panel56();  // guess
     virtual void UpdateTrashcanButton();
     virtual void SetOpen(bool open, short selection);
+    virtual void Panel59();  // guess
+    virtual void Panel60();  // guess
     virtual void CleanupObjectList();
+    virtual void Panel62();  // guess
     virtual void CommitChanges();
+    void Open();  // guess
     virtual void Clear();  // guess
 
     uint32 GetThumbnailScriptID();                                                    // guess
@@ -442,7 +490,7 @@ bool cTSWinProcInventory::onDetach(cIGZWin* window, const cGZMessage& message) {
     mObjects.clear();
     mItems.clear();
     if (mHolder) {
-        mHolder->GetList()->Clear();
+        mHolder->GetList()->CheckWindow();
         mHolder = 0;
     }
     mSource = 0;
@@ -568,6 +616,21 @@ void cTSWinProcInventory::SetOpen(bool open, short selection) {
             SetSelection(0);
         }
     }
+}
+
+void cTSWinProcInventory::Open() {
+    if (mGridWindow) {
+        if (mHolder) mHolder->GetList()->Clear();
+        CleanupObjectList();
+    }
+
+    UpdateGrid();
+
+    if (mGridWindow) {
+        if (IsEmpty()) SendNotification(mGridWindow->GetParentWindow(), 3, 0xef792723, 0, 0);
+    }
+
+    UpdateTrashcanButton();
 }
 
 void cTSWinProcInventory::CleanupObjectList() {
