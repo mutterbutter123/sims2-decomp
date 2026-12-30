@@ -1,5 +1,6 @@
 // cGZLegacyControl: a scripted control that wraps an ordinary window.
 #include "IGZUnknown.h"
+#include "cRZString.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -48,9 +49,19 @@ public:
     virtual bool GetArea(cRZRect& rect) = 0;  // guess
 };
 
+class cIGZWinProc : public cIGZUnknown {};  // guess
+
+namespace LegacyScript {
+bool WriteWindowScript(cIGZWin* window, cIGZString* script);  // guess
+}
+
 class cIGZLegacyControl : public cIGZUnknown {
 public:
     virtual cIGZWin* AsIGZWin();  // guess
+    virtual void Legacy04();
+    virtual void SetWindow(cIGZWin* window);  // guess
+    virtual void SetWinProc(cIGZWinProc* proc);  // guess
+    virtual bool GetScript(cIGZString** out);  // guess
 };
 
 class cGZLegacyControl : public cIGZScriptableControl,
@@ -72,12 +83,17 @@ public:
     virtual bool SetArea(cRZRect& rect);
     virtual bool GetArea(cRZRect& rect);
 
+    virtual void SetWindow(cIGZWin* window);  // guess
+    virtual void SetWinProc(cIGZWinProc* proc);  // guess
+    virtual bool GetScript(cIGZString** out);  // guess
+
     static cIGZScriptVocab* spLocalVocab;
 
     uint32 mRefCount;        // 0x0c  guess
     cIGZWin* mpWin;          // 0x10  guess
     cIGZWin* mpParentWin;    // 0x14  guess
-    uint32 mUnknown18[2];    // 0x18  guess
+    cIGZWinProc* mpWinProc;  // 0x18  guess
+    uint32 mUnknown1c;       // 0x1c  guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
@@ -152,6 +168,37 @@ bool cGZLegacyControl::GetArea(cRZRect& rect) {
     if (mpWin) {
         mpWin->GetArea(rect);
         return true;
+    }
+    return false;
+}
+
+void cGZLegacyControl::SetWindow(cIGZWin* window) {
+    if (window != mpWin) {
+        if (window) window->AddRef();
+        if (mpWin) mpWin->Release();
+        mpWin = window;
+    }
+}
+
+void cGZLegacyControl::SetWinProc(cIGZWinProc* proc) {
+    if (proc != mpWinProc) {
+        if (proc) proc->AddRef();
+        if (mpWinProc) mpWinProc->Release();
+        mpWinProc = proc;
+    }
+}
+
+bool cGZLegacyControl::GetScript(cIGZString** out) {
+    cIGZWin* window = AsIGZWin();
+    if (window) {
+        cIGZString* script = new cRZString;
+        // The game assumes allocation succeeded.
+        script->AddRef();
+        if (LegacyScript::WriteWindowScript(window, script)) {
+            *out = script;
+            return true;
+        }
+        script->Release();
     }
     return false;
 }
