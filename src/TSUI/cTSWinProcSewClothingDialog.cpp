@@ -3,6 +3,7 @@
 #include <set>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 struct cGZMessage {  // guess
     uint32 m0;  // guess
@@ -383,6 +384,14 @@ public:
 class cITSObjectDialog : public cIGZUnknown {
 public:
     virtual void Dialog03() = 0;
+    virtual void Dialog04();
+    virtual void SetTarget(void* target);  // guess
+    virtual void Dialog06();
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Accept();  // guess
+    virtual void Dialog10();
+    virtual const cRZString& GetName();  // guess
 };
 
 class cITSWinProcSewClothingDialog : public cIGZUnknown {  // guess
@@ -410,6 +419,9 @@ public:
     virtual bool Show();    // guess
     virtual bool OnOk();
     virtual bool OnCancel();
+    virtual void Accept();  // guess
+    virtual const cRZString& GetName();  // guess
+    virtual void SetTarget(void* target);  // guess
     virtual bool ApplyDefault();                                          // guess
     virtual bool ShowGrid(uint32 id);                                     // guess
     virtual void Proc32();                                                // guess
@@ -445,7 +457,8 @@ public:
     bool mbPreviewDirty;                            // guess
     uint32 mUnknownB4[7];                           // guess
     uint32 mStatus;                                 // guess
-    uint32 mUnknownD4[2];                           // guess
+    void* mTarget;
+    uint32 mUnknownD8;                           // guess
 };
 
 cTSWinProcSewClothingDialog::cTSWinProcSewClothingDialog() {}  // guess
@@ -684,4 +697,19 @@ void cTSWinProcSewClothingDialog::Refresh(bool clear) {
         SyncGrid(mCategory);
         Proc35();
     }
+}
+
+void cTSWinProcSewClothingDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+const cRZString& cTSWinProcSewClothingDialog::GetName() {
+    static cRZString name;
+    return name;
+}
+
+void cTSWinProcSewClothingDialog::SetTarget(void* target) {
+    mStatus = 0;
+    mTarget = target;
 }
