@@ -183,6 +183,8 @@ class cITSUICollegeMajorInfo : public cIGZUnknown {  // guess
 public:
     virtual bool Initialize(cITSObject* object) = 0;
     virtual void AddAffiliatedCareer(cITSObject* object) = 0;
+    virtual bool GetCourse(uint32 index, cIGZString* outName, cGZPersistResourceKey* outIconKey) = 0;  // guess
+    virtual bool GetSkill(uint32 index, uint32* outSkill) = 0;  // guess
 };
 
 class cTSUICollegeMajorInfo : public cRZUnknown, public cITSUICollegeMajorInfo {
@@ -194,6 +196,8 @@ public:
     virtual ~cTSUICollegeMajorInfo();
     virtual bool Initialize(cITSObject* object);
     virtual void AddAffiliatedCareer(cITSObject* object);
+    virtual bool GetCourse(uint32 index, cIGZString* outName, cGZPersistResourceKey* outIconKey);  // guess
+    virtual bool GetSkill(uint32 index, uint32* outSkill);  // guess
 
     int mID;                              // guess
     uint32 mGUID;                         // guess
@@ -204,6 +208,8 @@ public:
 };
 
 cTSUICollegeMajorInfo::cTSUICollegeMajorInfo() {}  // guess
+
+cTSUICollegeMajorInfo::~cTSUICollegeMajorInfo() {}
 
 bool cTSUICollegeMajorInfo::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -242,4 +248,21 @@ void cTSUICollegeMajorInfo::AddAffiliatedCareer(cITSObject* object) {
         }
         mCareers.push_back(career);
     }
+}
+
+bool cTSUICollegeMajorInfo::GetCourse(uint32 index, cIGZString* outName, cGZPersistResourceKey* outIconKey) {
+    if (index < mCareers.size()) {
+        *outName = mCareers[index].mName;
+        *outIconKey = mCareers[index].mKey;
+        return true;
+    }
+    return false;
+}
+
+bool cTSUICollegeMajorInfo::GetSkill(uint32 index, uint32* outSkill) {
+    if (index < mSkills.size()) {
+        *outSkill = mSkills[index];
+        return true;
+    }
+    return false;
 }
