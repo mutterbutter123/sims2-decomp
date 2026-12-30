@@ -26946,6 +26946,7 @@
  "src/TSUI/cTSWinProcGridThumbnail.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcGridThumbnail@@QAE@XZ": "a0601bcb",
    "??1cTSWinProcGridThumbnail@@UAE@XZ": "a0601da0",
    "??_GcTSWinProcGridThumbnail@@UAEPAXI@Z": "a0601ef9",
    "?QueryInterface@cTSWinProcGridThumbnail@@UAE_NIPAPAX@Z": "a075dc5b",
@@ -26954,6 +26955,7 @@
    "?onDetach@cTSWinProcGridThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075de32"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcGridThumbnail@@QAE@XZ": "a0d4ed27",
    "__ehhandler$??1cTSWinProcGridThumbnail@@UAE@XZ": "a0d18b00"
   },
   "profile": "cpp_size"
