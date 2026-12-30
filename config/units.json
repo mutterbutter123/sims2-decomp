@@ -585,9 +585,14 @@
  "src/GZ/cGZCOMLibrary.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cGZCOMLibrary@@UAE@XZ": "a01450b1",
    "??_GcGZCOMLibrary@@UAEPAXI@Z": "a0145133",
    "?QueryInterface@cGZCOMLibrary@@UAE_NIPAPAX@Z": "a0145b46",
-   "?Release@cGZCOMLibrary@@UAEIXZ": "a0145c14"
+   "?Release@cGZCOMLibrary@@UAEIXZ": "a0145c14",
+   "?Unload@cGZCOMLibrary@@QAE_NXZ": "a0145524",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -1537,16 +1542,23 @@
  "src/GZ/cGZFont.cpp": {
   "category": "game",
   "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
    "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Free_non_head@V?$allocator@U?$_List_node@PAEPAX@std@@@std@@@?$_List_node@PAEPAX@std@@SAXAAV?$allocator@U?$_List_node@PAEPAX@std@@@1@PAU01@@Z": "a01af7ef",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBIUCachedBitmapData@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBIUCachedBitmapData@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBIUCachedBitmapData@@@std@@PAX@std@@@1@PAU01@@Z": "a090a2b1",
    "??$_Resize@U_Value_init_tag@std@@@?$vector@EV?$allocator@E@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a01a89bc",
    "??$_Resize@U_Value_init_tag@std@@@?$vector@GV?$allocator@G@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a090a2f6",
    "??$_Traits_find@U?$char_traits@D@std@@@std@@YAIQBDII0I@Z": "a01ac756",
    "??$_Zero_range@PAG@std@@YAPAGQAG0@Z": "a0144dd4",
+   "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUCachedBitmapData@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUCachedBitmapData@@@std@@@std@@@std@@@0@0ABV10@@Z": "a0141b97",
+   "??$uninitialized_fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUCachedBitmapData@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUCachedBitmapData@@@std@@@std@@@std@@@0@0ABV10@@Z": "a0141c49",
+   "??0?$_Hash@V?$_Umap_traits@IUCachedBitmapData@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIUCachedBitmapData@@@std@@@3@$0A@@std@@@std@@IAE@ABV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@1@ABV?$allocator@U?$pair@$$CBIUCachedBitmapData@@@std@@@1@@Z": "a090a612",
    "??0?$list@PAEV?$allocator@PAE@std@@@std@@QAE@XZ": "a0141d1c",
+   "??0?$list@U?$pair@$$CBIUCachedBitmapData@@@std@@V?$allocator@U?$pair@$$CBIUCachedBitmapData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBIUCachedBitmapData@@@std@@@1@@Z": "a090a65c",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
    "??0cGZBufferFontRenderer@@QAE@XZ": "a090a7b5",
+   "??0cGZCharCache@@QAE@XZ": "a090a692",
    "??0cGZFont@@QAE@XZ": "a090a7db",
    "??0cRZString@@QAE@XZ": "a0144f5b",
    "??0exception@std@@QAE@ABV01@@Z": "a01412a7",
@@ -1618,6 +1630,7 @@
    "?Unknown57@cGZFont@@UAE_NI@Z": "a090eb7b",
    "?Unknown61@cGZFont@@UAEPAVcGZCharCache@@XZ": "a090cc25",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Assign_grow@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUCachedBitmapData@@@std@@@std@@@std@@@std@@@std@@@std@@QAEXIV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUCachedBitmapData@@@std@@@std@@@std@@@2@@Z": "a01438e4",
    "?_Calculate_growth@?$vector@EV?$allocator@E@std@@@std@@ABEII@Z": "a01a93c8",
    "?_Change_array@?$vector@EV?$allocator@E@std@@@std@@AAEXQAEII@Z": "a01a93ef",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
@@ -1626,7 +1639,10 @@
    "?_Tidy@?$vector@GV?$allocator@G@std@@@std@@AAEXXZ": "a06e9dd1",
    "?_Tidy@?$vector@KV?$allocator@K@std@@@std@@AAEXXZ": "a01441c5",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?allocate@?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUCachedBitmapData@@@std@@@std@@@std@@@std@@@std@@QAEPAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUCachedBitmapData@@@std@@@std@@@std@@@2@I@Z": "a01443c6",
+   "?clear@?$_Hash@V?$_Umap_traits@IUCachedBitmapData@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIUCachedBitmapData@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a090ed35",
    "?clear@?$list@PAEV?$allocator@PAE@std@@@std@@QAEXXZ": "a0232e3b",
+   "?clear@?$list@U?$pair@$$CBIUCachedBitmapData@@@std@@V?$allocator@U?$pair@$$CBIUCachedBitmapData@@@std@@@2@@std@@QAEXXZ": "a090ed7f",
    "?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIQBDI@Z": "a01adba0"
   },
   "locals": {
@@ -1941,10 +1957,12 @@
    "??_GcGZGimexReader@@UAEPAXI@Z": "a087b514",
    "?BeginRead@cGZGimexReader@@UAE_NIAAI@Z": "a087b552",
    "?BeginRead@cGZGimexReader@@UAE_NPBDAAI@Z": "a087b6ea",
+   "?DoBeginRead@cGZGimexReader@@QAE_NAAI@Z": "a087b890",
    "?EndRead@cGZGimexReader@@UAE_NXZ": "a087b8f7",
    "?FinalRelease@cGZGimexReader@@UAEXXZ": "a087b997",
    "?GetFrameInfo@cGZGimexReader@@UAEPAUcGZGimexInfo@@I@Z": "a087b9fa",
    "?GetFramePixels@cGZGimexReader@@UAE_NPAUcGZGimexInfo@@PAXI@Z": "a087ba2e",
+   "?GetInput@cGZGimexReader@@QAEPAVcIGZFile@@XZ": "a087ba76",
    "?GimexReadFrame@@YG_NPAUGimexStream@@PAUcGZGimexInfo@@PAXI@Z": "a087d946",
    "?QueryInterface@cGZGimexReader@@UAE_NIPAPAX@Z": "a087baea",
    "?Release@cGZGimexReader@@UAEIXZ": "a087bb46",
@@ -2012,12 +2030,16 @@
   "category": "game",
   "functions": {
    "??_GcGZLua5Thread@@UAEPAXI@Z": "a0c77400",
+   "?AbsoluteIndex@cGZLua5Thread@@UAEHH@Z": "a0c77440",
    "?AddRef@cGZLua5@@UAEIXZ": "a0c774a0",
    "?Call@cGZLua5Thread@@UAEXHH@Z": "a0c774e0",
    "?CheckStack@cGZLua5Thread@@UAE_NH@Z": "a0c77f50",
+   "?CloneTag@cGZLua5Thread@@UAEHH@Z": "a0c77640",
    "?CreateThread@cGZLua5@@UAEJPAPAVcIGZLua5Thread@@JI@Z": "a0c77800",
    "?DestroyThread@cGZLua5@@UAE_NJ@Z": "a0c778d0",
    "?DoBuffer@cGZLua5Thread@@UAEHPBDI0@Z": "a0c77920",
+   "?DoFile@cGZLua5Thread@@UAEHPAD@Z": "a0c77980",
+   "?DoString@cGZLua5Thread@@UAEHPAD@Z": "a0c779d0",
    "?Equal@cGZLua5Thread@@UAE_NHH@Z": "a0c77a20",
    "?GetFunctionInfo@cGZLua5Thread@@UAE_NHPAX@Z": "a0c77b20",
    "?GetGCCount@cGZLua5@@UAEJXZ": "a0c77ba0",
@@ -4727,6 +4749,8 @@
  "src/GZ/cGZWinFlatRect.cpp": {
   "category": "game",
   "functions": {
+   "??1cGZWinFlatRect@@UAE@XZ": "a093a436",
+   "??_GcGZWinFlatRect@@UAEPAXI@Z": "a093a456",
    "?AutoSize@cGZWinFlatRect@@UAE_NABUcRZRect@@@Z": "a093a478",
    "?GetOutlineColor@cGZWinFlatRect@@UAEXJAAE00@Z": "a093a6d2",
    "?GetOutlineColors@cGZWinFlatRect@@UAEXAAK000@Z": "a093a749",
@@ -5881,6 +5905,7 @@
   "category": "game",
   "functions": {
    "?DoMessage@cGZWinOutline@@UAE_NAAUcGZMessage@@@Z": "a095f65d",
+   "?GetColor@cGZWinOutline@@UAEXHAAE00@Z": "a095f9b6",
    "?GetDarkOutlineColor@cGZWinOutline@@UAEIXZ": "a095fa59",
    "?GetFillColor@cGZWinOutline@@UAEIXZ": "a095fa51",
    "?GetLightOutlineColor@cGZWinOutline@@UAEIXZ": "a095fa23",
@@ -5892,7 +5917,8 @@
    "?SetColor@cGZWinOutline@@UAEXHJJJ@Z": "a095fbdf",
    "?SetDarkOutlineColor@cGZWinOutline@@UAEXI@Z": "a095fca1",
    "?SetFillColor@cGZWinOutline@@UAEXI@Z": "a095fc91",
-   "?SetLightOutlineColor@cGZWinOutline@@UAEXI@Z": "a095fc53"
+   "?SetLightOutlineColor@cGZWinOutline@@UAEXI@Z": "a095fc53",
+   "?Win64@cGZWinOutline@@UAEXJJJJ@Z": "a095fbb3"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -6424,6 +6450,8 @@
    "?RemoveMessage@cGZWinTextTicker@@UAE_NI@Z": "a09608e4",
    "?SetFont@cGZWinTextTicker@@UAE_NPAVcIGZFont@@@Z": "a0960928",
    "?Shutdown@cGZWinTextTicker@@UAE_NXZ": "a096096d",
+   "?Win101@cGZWinTextTicker@@UAE_NXZ": "a09606fa",
+   "?Win155@cGZWinTextTicker@@UAE_NABUcGZMouseMessage@@II@Z": "a09606b9",
    "?_Unchecked_erase@?$list@PAUTickerMessage@@V?$allocator@PAUTickerMessage@@@std@@@std@@AAEPAU?$_List_node@PAUTickerMessage@@PAX@2@QAU32@@Z": "a01ce5a4",
    "?advanceMessage@cGZWinTextTicker@@UAEXXZ": "a0960769",
    "?erase@?$list@PAUTickerMessage@@V?$allocator@PAUTickerMessage@@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@PAUTickerMessage@@@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@PAUTickerMessage@@@std@@@std@@@2@@Z": "a01ce31e"
@@ -6830,10 +6858,13 @@
  "src/GZ/cHTMLIMG.cpp": {
   "category": "game",
   "functions": {
+   "??1cHTMLIMG@@UAE@XZ": "a0988b5b",
    "??_GcHTMLIMG@@UAEPAXI@Z": "a0988dd1",
    "?BeginImageDownload@cHTMLIMG@@UAEXPAVcHTMLImageSource@@@Z": "a0988f11",
    "?CalculateWidthThatFitsInLine@cHTMLIMG@@UAE_NJAAJ_N@Z": "a0989d97",
+   "?Draw@cHTMLIMG@@UAEXPAVcHTMLLayout@@@Z": "a098a081",
    "?GetHeight@cHTMLIMG@@UAEXAAJ0@Z": "a09891bb",
+   "?GetSize@cHTMLIMG@@UAEXAAJ0@Z": "a0989194",
    "?SetBitmap@cHTMLIMG@@UAE_NPAVcIGZBuffer@@PBVcRZString@@PAX@Z": "a098947d"
   },
   "locals": {},
@@ -7078,7 +7109,9 @@
  "src/GZ/cHitMan.cpp": {
   "category": "game",
   "copies": {
-   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBII@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBII@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBII@std@@PAX@std@@@1@PAU01@@Z": "a0218351"
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBII@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBII@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBII@std@@PAX@std@@@1@PAU01@@Z": "a0218351",
+   "?_Extract@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIH@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBIH@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIH@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a0143b4e",
+   "?clear@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@QAEXXZ": "a06cbec5"
   },
   "functions": {
    "??$?0ABQAVcHitQueueItem@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@PAVcHitQueueItem@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@PAVcHitQueueItem@@PAX@std@@@1@ABQAVcHitQueueItem@@@Z": "a01af754",
@@ -7099,6 +7132,7 @@
    "??$_Erase_head@V?$allocator@U?$_Tree_node@HPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@HPAX@std@@@1@@Z": "a05dd3e0",
    "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIHitList@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRZAutoRefCount@VcIHitList@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIHitList@@@@@std@@PAX@std@@@1@@Z": "a0213d61",
    "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cSndRef@VcIHitSem@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cSndRef@VcIHitSem@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cSndRef@VcIHitSem@@@@@std@@PAX@std@@@1@@Z": "a0937ae0",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIH@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIH@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIH@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIH@std@@PAX@1@@Z": "a05b4570",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIHitList@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRZAutoRefCount@VcIHitList@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIHitList@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIHitList@@@@@std@@PAX@1@@Z": "a0213d81",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cSndRef@VcIGZUnknown@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cSndRef@VcIGZUnknown@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cSndRef@VcIGZUnknown@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cSndRef@VcIGZUnknown@@@@@std@@PAX@1@@Z": "a0937b00",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cSndRef@VcIHitSem@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cSndRef@VcIHitSem@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cSndRef@VcIHitSem@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cSndRef@VcIHitSem@@@@@std@@PAX@1@@Z": "a0937b00",
@@ -7222,6 +7256,7 @@
    "?Hit37@cHitMan@@UAE_NII@Z": "a0b2d365",
    "?Hit38@cHitMan@@UAEXIPAVcIGZUnknown@@@Z": "a0b2e5c6",
    "?Hit39@cHitMan@@UAE_NIPAPAVcIGZUnknown@@@Z": "a0b2da5f",
+   "?Hit40@cHitMan@@UAEXIH@Z": "a0b2d5e3",
    "?Hit41@cHitMan@@UAEHI@Z": "a0b2d662",
    "?Hit42@cHitMan@@UAEHXZ": "a0b2d58f",
    "?Hit44@cHitMan@@UAEXIPAVcIHitList@@@Z": "a0b2d2f8",
@@ -7255,14 +7290,18 @@
    "?TrackDataEntryPoint@cHitMan@@UAEII@Z": "a0b2e6f2",
    "?UnregisterSegment@cHitMan@@UAE_NPAVcIHitDataSegment@@@Z": "a0b2e46e",
    "?Update@cHitMan@@UAE_NXZ": "a0b2e176",
+   "?UpdateView@cHitMan@@UAEXXZ": "a0b2d5c0",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Bump_erased@_Range_eraser@?$_Hash@V?$_Umap_traits@IIV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@QAEXXZ": "a02257f5",
    "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
    "?_Desired_grow_bucket_count@?$_Hash@V?$_Umap_traits@IIV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@IBEII@Z": "a0143ab3",
    "?_Equal@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE_NABV12@@Z": "a0145ca4",
+   "?_Erase_unchecked@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@AAEPAU?$_Tree_node@U?$pair@$$CBIH@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIH@std@@@std@@@std@@U_Iterator_base0@2@@2@0@Z": "a0949c7e",
+   "?_Erase_unchecked@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@AAEPAU?$_Tree_node@U?$pair@$$CBIH@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIH@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a0715240",
    "?_Erase_unchecked@?$_Tree@V?$_Tmap_traits@IPAV?$list@IV?$allocator@I@std@@@std@@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAV?$list@IV?$allocator@I@std@@@std@@@std@@@2@$0A@@std@@@std@@AAEPAU?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$allocator@I@std@@@std@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIPAV?$list@IV?$allocator@I@std@@@std@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a0715240",
    "?_Erase_unchecked@?$_Tree@V?$_Tmap_traits@IV?$cRZAutoRefCount@VcIHitList@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCount@VcIHitList@@@@@std@@@3@$0A@@std@@@std@@AAEPAU?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIHitList@@@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRZAutoRefCount@VcIHitList@@@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a072ca39",
    "?_Erase_unchecked@?$_Tree@V?$_Tmap_traits@IV?$cSndRef@VcIHitSem@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cSndRef@VcIHitSem@@@@@std@@@3@$0A@@std@@@std@@AAEPAU?$_Tree_node@U?$pair@$$CBIV?$cSndRef@VcIHitSem@@@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cSndRef@VcIHitSem@@@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a09395fa",
+   "?_Extract@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIH@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBIH@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIH@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a0143b4e",
    "?_Extract@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIPAV?$list@IV?$allocator@I@std@@@std@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$allocator@I@std@@@std@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIPAV?$list@IV?$allocator@I@std@@@std@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a0143b4e",
    "?_Extract@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRZAutoRefCount@VcIHitList@@@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIHitList@@@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRZAutoRefCount@VcIHitList@@@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a0143b4e",
    "?_Extract@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cSndRef@VcIHitSem@@@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBIV?$cSndRef@VcIHitSem@@@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cSndRef@VcIHitSem@@@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a0143b4e",
@@ -7328,6 +7367,7 @@
    "?begin@?$list@PAVcHitQueueItem@@V?$allocator@PAVcHitQueueItem@@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@PAVcHitQueueItem@@@std@@@std@@@2@XZ": "a0b07a60",
    "?begin@?$list@PAVcIGZUnknown@@V?$allocator@PAVcIGZUnknown@@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@PAVcIGZUnknown@@@std@@@std@@@2@XZ": "a0b07a60",
    "?begin@?$list@V?$cSndRef@VcIHitDataSegment@@@@V?$allocator@V?$cSndRef@VcIHitDataSegment@@@@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@V?$cSndRef@VcIHitDataSegment@@@@@std@@@std@@@2@XZ": "a0b07a60",
+   "?clear@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@QAEXXZ": "a06cbec5",
    "?clear@?$_Tree@V?$_Tmap_traits@IV?$cRZAutoRefCount@VcIHitList@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCount@VcIHitList@@@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a0217ec1",
    "?clear@?$_Tree@V?$_Tmap_traits@IV?$cSndRef@VcIGZUnknown@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cSndRef@VcIGZUnknown@@@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a09399d4",
    "?clear@?$_Tree@V?$_Tmap_traits@IV?$cSndRef@VcIHitSem@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cSndRef@VcIHitSem@@@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a09399d4",
@@ -8503,6 +8543,7 @@
  "src/GZ/cRZMessage2Standard.cpp": {
   "category": "game",
   "functions": {
+   "??0cRZMessage2Standard@@QAE@XZ": "a01c033d",
    "??0cRZString@@QAE@XZ": "a0144f5b",
    "??1cRZMessage2NetStandard@@UAE@XZ": "a01c036d",
    "??1cRZMessage2Standard@@UAE@XZ": "a01c0388",
@@ -14127,10 +14168,16 @@
  "src/TS/cTSCustomStationLoader.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSCustomStationLoader@@QAE@XZ": "a023a898",
    "?QueryInterface@cTSCustomStationLoader@@UAE_NIPAPAX@Z": "a023adf0",
-   "?Release@cTSCustomStationLoader@@UAEIXZ": "a023b049"
+   "?Release@cTSCustomStationLoader@@UAEIXZ": "a023b049",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@U?$pair@II@std@@V?$allocator@U?$pair@II@std@@@2@@std@@AAEXXZ": "a023b43d"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSCustomStationLoader@@QAE@XZ": "a0d18b50"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSDataImporterExporter.cpp": {
@@ -21000,7 +21047,8 @@
    "??1cTSUserToolObjectForSale@@UAE@XZ": "a06b33ce",
    "??_GcTSUserToolObjectForSale@@UAEPAXI@Z": "a06b33e7",
    "?OnDeactivateTool@cTSUserToolObjectForSale@@UAEXXZ": "a06b34a7",
-   "?OnEventDown@cTSUserToolObjectForSale@@UAEXPAH@Z": "a06b38c9"
+   "?OnEventDown@cTSUserToolObjectForSale@@UAEXPAH@Z": "a06b38c9",
+   "?UpdateTarget@cTSUserToolObjectForSale@@QAEXHH@Z": "a06b3e8d"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -23584,6 +23632,7 @@
   "functions": {
    "?ApplyOverlay@cTSUISimEditor@@UAEXIIIIII@Z": "a05e77dc",
    "?GetAgeAt@cTSUISimEditor@@UAEII@Z": "a05e0489",
+   "?GetAgeCount@cTSUISimEditor@@UAEIXZ": "a05e04b2",
    "?GetAppearanceKey@cTSUISimEditor@@UAEABUcSimAppearanceKey@@XZ": "a05e067d",
    "?QueryInterface@cTSUISimEditor@@UAE_NIPAPAX@Z": "a05e4e87",
    "?UpdateModel@cTSUISimEditor@@UAEX_N0@Z": "a05e9299"
@@ -23599,12 +23648,14 @@
    "??1cTSUISimEditorLite@@UAE@XZ": "a05eb234",
    "??_GcTSUISimEditorLite@@UAEPAXI@Z": "a05eb2b0",
    "?ApplyHair@cTSUISimEditorLite@@UAEXII@Z": "a05eb6a6",
+   "?ApplyOverlay@cTSUISimEditorLite@@UAEXIIIIII@Z": "a05eb862",
    "?CopySim@cTSUISimEditorLite@@UAEJJ@Z": "a05eb2d2",
    "?CreateSim@cTSUISimEditorLite@@UAEJII@Z": "a05eb2f1",
    "?NotifyComponentChange@cTSUISimEditorLite@@UAEXI@Z": "a05ebb25",
    "?QueryInterface@cTSUISimEditorLite@@UAE_NIPAPAX@Z": "a05eb60f",
    "?SetCurrentSim@cTSUISimEditorLite@@UAEXPAX@Z": "a05eb58b",
    "?SetHairColor@cTSUISimEditorLite@@UAEXI@Z": "a05eba0e",
+   "?SetSpecies@cTSUISimEditorLite@@UAEXI@Z": "a05eba1b",
    "?UpdateModel@cTSUISimEditorLite@@UAEX_N0@Z": "a05ebad9",
    "?WearsPart@cTSUISimEditorLite@@UAE_NABUcRZRect@@II@Z": "a05eb529"
   },
@@ -24892,6 +24943,7 @@
  "src/TSUI/cTSWinProcCameraCtrl.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcCameraCtrl@@UAE@XZ": "a07da04b",
    "??_GcTSWinProcCameraCtrl@@UAEPAXI@Z": "a07da09c",
    "?GetTranslationFactor@cTSWinProcCameraCtrl@@UAEM_N@Z": "a07da0bb",
    "?QueryInterface@cTSWinProcCameraCtrl@@UAE_NIPAPAX@Z": "a07da105",
@@ -24900,6 +24952,7 @@
    "?onDetach@cTSWinProcCameraCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07da2ea"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcCameraCtrl@@UAE@XZ": "a0d18e90",
    "__ehhandler$?onAttach@cTSWinProcCameraCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4c667"
   },
   "profile": "cpp_size"
@@ -26327,7 +26380,10 @@
   "functions": {
    "??1cTSWinProcGiveGift@@UAE@XZ": "a06fded3",
    "??_GcTSWinProcGiveGift@@UAEPAXI@Z": "a06fe06b",
+   "?Accept@cTSWinProcGiveGift@@UAEXXZ": "a06fe0cb",
+   "?Bind@cTSWinProcGiveGift@@UAEXPAVcBindTarget@@PAVcBindInfo@@@Z": "a06ff986",
    "?CloseWindow@cTSWinProcGiveGift@@UAE_NXZ": "a06f6feb",
+   "?GetName@cTSWinProcGiveGift@@UAEABVcRZString@@XZ": "a06fe936",
    "?OnCancel@cTSWinProcGiveGift@@UAE_NXZ": "a06ff0b1",
    "?QueryInterface@cTSWinProcGiveGift@@UAE_NIPAPAX@Z": "a06ff408",
    "?Show@cTSWinProcGiveGift@@UAE_NXZ": "a06fee34",
@@ -26336,6 +26392,9 @@
    "?onDetach@cTSWinProcGiveGift@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0700538"
   },
   "locals": {
+   "?$TSS0@?1??GetName@cTSWinProcGiveGift@@UAEABVcRZString@@XZ@4HA": "a10ddd70",
+   "??__Fname@?1??GetName@cTSWinProcGiveGift@@UAEABVcRZString@@XZ@YAXXZ": "a0d94b0d",
+   "?name@?1??GetName@cTSWinProcGiveGift@@UAEABVcRZString@@XZ@4V3@A": "a10ddd50",
    "__ehhandler$??1cTSWinProcGiveGift@@UAE@XZ": "a0d571f0",
    "__ehhandler$?Show@cTSWinProcGiveGift@@UAE_NXZ": "a0d54167",
    "__ehhandler$?onAttach@cTSWinProcGiveGift@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5e1f8"
@@ -26844,12 +26903,14 @@
  "src/TSUI/cTSWinProcInvThumbNew.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcInventoryThumbnailNew@@UAE@XZ": "a0668166",
    "??_GcTSWinProcInventoryThumbnailNew@@UAEPAXI@Z": "a06683d3",
    "?QueryInterface@cTSWinProcInventoryThumbnailNew@@UAE_NIPAPAX@Z": "a066b762",
    "?onAttach@cTSWinProcInventoryThumbnailNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066f19f",
    "?onDetach@cTSWinProcInventoryThumbnailNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066fe8d"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcInventoryThumbnailNew@@UAE@XZ": "a0d18b50",
    "__ehhandler$?onAttach@cTSWinProcInventoryThumbnailNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4bd6d"
   },
   "profile": "cpp_size"
@@ -26868,6 +26929,7 @@
    "?GetSourceCount@cTSWinProcInventory@@UAEIXZ": "a066ff36",
    "?HideThumbnail@cTSWinProcInventory@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a066a30e",
    "?IsEmpty@cTSWinProcInventory@@UAE_NXZ": "a066a36c",
+   "?Open@cTSWinProcInventory@@QAEXXZ": "a066aec2",
    "?QueryInterface@cTSWinProcInventory@@UAE_NIPAPAX@Z": "a066b63d",
    "?QueryInterface@cTSWinProcInventory@@W7AE_NIPAPAX@Z": "a066b66b",
    "?QueryInterface@cTSWinProcInventory@@WBGA@AE_NIPAPAX@Z": "a066b673",
@@ -27592,6 +27654,7 @@
    "??_G?$pair@$$CBIVcTSUIGroupInfoRef@@@std@@QAEPAXI@Z": "a021455d",
    "??_GcNeighborRef@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcManageGroups@@UAEPAXI@Z": "a06e6ca4",
+   "?Accept@cTSWinProcManageGroups@@UAEXXZ": "a06e6cc6",
    "?CancelGroupName@cTSWinProcManageGroups@@QAEXXZ": "a06e879a",
    "?DoWinProcMessage@cTSWinProcManageGroups@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06e7960",
    "?FillEligibleList@cTSWinProcManageGroups@@QAEXXZ": "a06e71f2",
@@ -29736,13 +29799,16 @@
    "??$_Find@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a06cfa87",
    "??$_Free_non_head@V?$allocator@U?$_List_node@UcGZPersistResourceKey@@PAX@std@@@std@@@?$_List_node@UcGZPersistResourceKey@@PAX@std@@SAXAAV?$allocator@U?$_List_node@UcGZPersistResourceKey@@PAX@std@@@1@PAU01@@Z": "a022acf0",
    "??_GcTSWinProcSewClothingDialog@@UAEPAXI@Z": "a070fe1e",
+   "?Accept@cTSWinProcSewClothingDialog@@UAEXXZ": "a070fe81",
    "?ApplyClothingChoice@cTSWinProcSewClothingDialog@@UAE?AUcGZPersistResourceKey@@H@Z": "a0710407",
    "?DoWinProcMessage@cTSWinProcSewClothingDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07122f3",
    "?GetIsInFamilyClothingBin@cTSWinProcSewClothingDialog@@UAE_NABUcGZPersistResourceKey@@@Z": "a0710885",
+   "?GetName@cTSWinProcSewClothingDialog@@UAEABVcRZString@@XZ": "a071082b",
    "?OnCancel@cTSWinProcSewClothingDialog@@UAE_NXZ": "a0710971",
    "?OnOk@cTSWinProcSewClothingDialog@@UAE_NXZ": "a0710998",
    "?QueryInterface@cTSWinProcSewClothingDialog@@UAE_NIPAPAX@Z": "a0710b2d",
    "?Refresh@cTSWinProcSewClothingDialog@@UAEX_N@Z": "a0710c29",
+   "?SetTarget@cTSWinProcSewClothingDialog@@UAEXPAX@Z": "a0711059",
    "?Show@cTSWinProcSewClothingDialog@@UAE_NXZ": "a07108a7",
    "?ShowGrid@cTSWinProcSewClothingDialog@@UAE_NI@Z": "a07118e5",
    "?Shutdown@cTSWinProcSewClothingDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a071265a",
@@ -29751,6 +29817,9 @@
    "?clear@?$list@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@std@@@std@@QAEXXZ": "a022eaa0"
   },
   "locals": {
+   "?$TSS0@?1??GetName@cTSWinProcSewClothingDialog@@UAEABVcRZString@@XZ@4HA": "a10ddf78",
+   "??__Fname@?1??GetName@cTSWinProcSewClothingDialog@@UAEABVcRZString@@XZ@YAXXZ": "a0d94b99",
+   "?name@?1??GetName@cTSWinProcSewClothingDialog@@UAEABVcRZString@@XZ@4V3@A": "a10ddf58",
    "__ehhandler$??$_Emplace@ABUcGZPersistResourceKey@@@?$list@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@std@@@std@@QAEPAU?$_List_node@UcGZPersistResourceKey@@PAX@1@QAU21@ABUcGZPersistResourceKey@@@Z": "a0d216ad",
    "__ehhandler$?ApplyClothingChoice@cTSWinProcSewClothingDialog@@UAE?AUcGZPersistResourceKey@@H@Z": "a0d5b442",
    "__ehhandler$?Refresh@cTSWinProcSewClothingDialog@@UAEX_N@Z": "a0d5b49d",
@@ -30794,8 +30863,10 @@
   "category": "game",
   "functions": {
    "??_GcTSWinProcViewPhotoAlbum@@UAEPAXI@Z": "a070b2ed",
+   "?Bind@cTSWinProcViewPhotoAlbum@@UAEXPAVcBindTarget@@PAVcBindInfo@@@Z": "a070b5a0",
    "?DoMessage@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZMessage2@@@Z": "a070b30c",
    "?DoWinProcMessage@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a070b393",
+   "?GetName@cTSWinProcViewPhotoAlbum@@UAEABVcRZString@@XZ": "a070b416",
    "?QueryInterface@cTSWinProcViewPhotoAlbum@@UAE_NIPAPAX@Z": "a070b53c",
    "?UpdateAlbumShotsBin@cTSWinProcViewPhotoAlbum@@QAEXXZ": "a070b772",
    "?onAttach@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070b9ce",
@@ -30804,6 +30875,9 @@
    "?onDetach@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070bb34"
   },
   "locals": {
+   "?$TSS0@?1??GetName@cTSWinProcViewPhotoAlbum@@UAEABVcRZString@@XZ@4HA": "a10ddea8",
+   "??__Fname@?1??GetName@cTSWinProcViewPhotoAlbum@@UAEABVcRZString@@XZ@YAXXZ": "a0d94b5d",
+   "?name@?1??GetName@cTSWinProcViewPhotoAlbum@@UAEABVcRZString@@XZ@4V3@A": "a10dde88",
    "__ehhandler$?DoMessage@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZMessage2@@@Z": "a0d20bad",
    "__ehhandler$?onAttach@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5ed15"
   },

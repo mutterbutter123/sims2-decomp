@@ -1,6 +1,7 @@
 #include <list>
 #include <vector>
 #include <cmath>
+#include <unordered_map>
 
 #include "IGZUnknown.h"
 #include "cRZString.h"
@@ -164,18 +165,7 @@ extern float gGammaTableScale;  // guess
 
 void operator delete(void* p, unsigned int size);
 
-struct sCharCacheIterator {  // guess
-    char* mNode;
-};
-
-struct cGZCharCacheMap {  // guess
-    void clear();  // guess
-    sCharCacheIterator Find(const uint32& key);  // guess
-    long mUnknown00;  // guess
-    void* mEnd;  // guess
-    uint32 mCount;  // guess
-    char mUnknown0C[0x14];
-};
+typedef std::unordered_map<uint32, CachedBitmapData> cGZCharCacheMap;  // guess
 
 class cGZCharCache {  // guess
 public:
@@ -191,6 +181,9 @@ public:
     long mUnknown14;  // guess
     cGZCharCacheMap mMap;  // guess
 };
+
+cGZCharCache::cGZCharCache()
+    : mpData(0), mUnknown04(0), mUnknown08(0), mUnknown0C(0), mUnknown10(0), mUnknown14(0) {}
 
 void cGZCharCache::Clear() {
     delete[] mpData;
@@ -410,10 +403,10 @@ cGZCharCache* cGZFont::Unknown61() {
 CachedBitmapData* cGZFont::GetCharData(uint32 ch) {
     cGZCharCache* cache = Unknown61();
     if (cache) {
-        sCharCacheIterator it = cache->mMap.Find(ch);
-        if (it.mNode == (char*)cache->mMap.mEnd)
+        cGZCharCacheMap::iterator it = cache->mMap.find(ch);
+        if (it == cache->mMap.end())
             return Unknown63(ch, cache);
-        return (CachedBitmapData*)(it.mNode + 0xc);
+        return &it->second;
     }
     return 0;
 }
@@ -737,7 +730,7 @@ void cGZFont::SetStyle(long style, bool enable) {
 }
 
 bool cGZFont::SetSize(unsigned long size) {
-    if (size && !mCache.mMap.mCount && !mMetricsCache.mMap.mCount) {
+    if (size && mCache.mMap.empty() && mMetricsCache.mMap.empty()) {
         mSize = size <= 0x800 ? size : 0x800;
         cGZFontData* data = mpFontData;
         if (data && data->mpScaler) {

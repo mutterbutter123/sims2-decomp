@@ -23,6 +23,8 @@ int lua_isuserdata(lua_State*, int);  // guess
 int lua_toboolean(lua_State*, int);   // guess
 void lua_insert(lua_State*, int);     // guess
 double lua_tonumber(lua_State*, int);
+int lua_dofile(lua_State*, const char*);
+int lua_dostring(lua_State*, const char*);
 int lua_dobuffer(lua_State*, const char*, unsigned int, const char*);  // guess
 int lua_load(lua_State*, lua_Reader, void*, const char*);
 int lua_checkstack(lua_State*, int);
@@ -110,7 +112,7 @@ public:
     virtual bool IsValid();  // guess
     virtual bool Destroy();  // guess
     virtual long GetThreadStatus();  // guess
-    virtual void LuaThread14();  // guess
+    virtual int GetTop();  // guess
     virtual void LuaThread15();  // guess
     virtual void LuaThread16();  // guess
     virtual void LuaThread17();  // guess
@@ -119,7 +121,7 @@ public:
     virtual void LuaThread20();  // guess
     virtual void XMove(lua_State* to, int count);  // guess
     virtual bool CheckStack(int size);  // guess
-    virtual void LuaThread23();  // guess
+    virtual int AbsoluteIndex(int index);  // guess
     virtual void LuaThread24();  // guess
     virtual void LuaThread25();  // guess
     virtual bool IsNumber(int index);
@@ -169,8 +171,8 @@ public:
     virtual void LuaThread70();  // guess
     virtual void Call(int arguments, int results);  // guess
     virtual void LuaThread72();  // guess
-    virtual void LuaThread73();  // guess
-    virtual void LuaThread74();  // guess
+    virtual int DoFile(char* fileName);  // guess
+    virtual int DoString(char* text);  // guess
     virtual int DoBuffer(const char* buffer, unsigned int size, const char* name);  // guess
     virtual int Load(lua_Reader reader, void* data, const char* name);  // guess
     virtual void LuaThread77();  // guess
@@ -190,10 +192,10 @@ public:
     virtual void LuaThread91();  // guess
     virtual void LuaThread92();  // guess
     virtual void LuaThread93();  // guess
-    virtual void LuaThread94();  // guess
+    virtual int GetTagType(int tag);  // guess
     virtual void LuaThread95();  // guess
-    virtual void LuaThread96();  // guess
-    virtual void LuaThread97();  // guess
+    virtual int CreateTag(int type);  // guess
+    virtual int CloneTag(int tag);  // guess
     virtual void PushUserTag(void* pointer, int tag);  // guess
     virtual void* UnboxUserTag(int index);  // guess
 };
@@ -240,6 +242,10 @@ public:
     virtual void PushUserTag(void* pointer, int tag);  // guess
     virtual void RawGetI(int index, int reference);  // guess
     virtual void RawSetI(int index, int reference);  // guess
+    virtual int AbsoluteIndex(int index);  // guess
+    virtual int CloneTag(int tag);  // guess
+    virtual int DoFile(char* fileName);  // guess
+    virtual int DoString(char* text);  // guess
     uint32 mThreadId;   // 0x0c  guess
     lua_State* mState;  // 0x10  guess
     cRZAutoRefCount<cIGZUnknown> mpOwner;  // 0x14  guess
@@ -708,4 +714,26 @@ void cGZLua5Thread::RawGetI(int index, int reference) {
 void cGZLua5Thread::RawSetI(int index, int reference) {
     cGZLuaAutoLock lock;
     lua_rawseti(mState, index, reference);
+}
+
+int cGZLua5Thread::AbsoluteIndex(int index) {
+    cGZLuaAutoLock lock;
+    if (static_cast<unsigned int>(index) + 9999 <= 9999)
+        index = index + 1 + GetTop();
+    return index;
+}
+
+int cGZLua5Thread::CloneTag(int tag) {
+    cGZLuaAutoLock lock;
+    return CreateTag(GetTagType(tag));
+}
+
+int cGZLua5Thread::DoFile(char* fileName) {
+    cGZLuaAutoLock lock;
+    return lua_dofile(mState, fileName);
+}
+
+int cGZLua5Thread::DoString(char* text) {
+    cGZLuaAutoLock lock;
+    return lua_dostring(mState, text);
 }

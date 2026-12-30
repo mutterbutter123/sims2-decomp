@@ -381,7 +381,16 @@ public:
     virtual bool Show() = 0;  // guess
 };
 
-class cITSObjectDialog : public cIGZUnknown {};  // guess
+class cITSObjectDialog : public cIGZUnknown {  // guess
+public:
+    virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void Dialog05();
+    virtual void Dialog06();
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Accept();  // guess
+};
 
 class cTSWinProcManageGroups : public cRZWinProc4, public cITSWinProcManageGroups,
                                public cITSObjectDialog {
@@ -401,6 +410,7 @@ public:
     virtual void ManageGroups_28();
     virtual bool OnOk();  // guess
     virtual bool OnCancel();  // guess
+    virtual void Accept();  // guess
     virtual void SaveGroupChanges();  // guess
     virtual void InitMembersListBox();  // guess
     virtual bool AddEntryToMemberListBox(uint32 id);  // guess
@@ -721,4 +731,9 @@ void cTSWinProcManageGroups::FillMembersList() {
 void cTSWinProcManageGroups::CancelGroupName() {
     mUnknown90 = 0;
     if (mButton88) mButton88->SetToggled(false);
+}
+
+void cTSWinProcManageGroups::Accept() {
+    OnCancel();
+    mStatus = 5;
 }
