@@ -250,6 +250,10 @@ void cTSCommonPoolWater::Update(float seconds) {
     if (mbRunning && mbDirty) UpdateGomezWater(seconds);
 }
 
+// The body of UpdateGomezWater is defined in cTSCommonPoolWaterUpdate.cpp: the game's
+// Update calls it instead of inlining it, which only happens when the body is not
+// visible here.
+
 // Not matching yet
 void cTSCommonPoolWater::AddWaterBlob(int x, int y, float amount, int radius) {
     if (!mCurrent->mData.empty()) {
