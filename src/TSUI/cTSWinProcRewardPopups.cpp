@@ -213,17 +213,27 @@ class cTSWinProcLTARewardPopup : public cTSWinProcPopup {
 public:
     cTSWinProcLTARewardPopup();
     virtual ~cTSWinProcLTARewardPopup();
+
+    // The game's scalar deleting destructor frees 0xd8 bytes for this class,
+    // so the class takes up that much space.
+    char mUnknown08[0x48];  // guess
 };
 
 class cTSWinProcVacationBenefitsPopup : public cTSWinProcPopup {
 public:
     cTSWinProcVacationBenefitsPopup();
     virtual ~cTSWinProcVacationBenefitsPopup();
+
+    // The game's scalar deleting destructor frees 0xd8 bytes for this class,
+    // so the class takes up that much space.
+    char mUnknown08[0x48];  // guess
 };
 
 // guess: the stand-in constructors of the other two popups only make the
 // compiler emit the class's tables.
+// Not matching yet
 cTSWinProcLTARewardPopup::cTSWinProcLTARewardPopup() {}
+// Not matching yet
 cTSWinProcVacationBenefitsPopup::cTSWinProcVacationBenefitsPopup() {}
 
 // The game's constructor calls the shared exception prologue. The members
