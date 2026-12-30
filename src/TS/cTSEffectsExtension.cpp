@@ -133,6 +133,7 @@ public:
 class cTSEffectsExtension : public cExtension, public cITSEffectsExtension {
 public:
     cTSEffectsExtension();
+    virtual ~cTSEffectsExtension();
     virtual cITSVisualEffect* AddEffect(uint32 type, const char* name, const char* node, uint32 id);  // guess, not written yet
     virtual bool FindEffect(const char* name, std::vector<short>& ids);
     virtual bool RemoveEffect(cITSVisualEffect* effect);
@@ -156,6 +157,7 @@ public:
     bool mHidden;
     uint32 mUnknown2c;  // guess
     cRZString mName;
+    char mUnknownTail[8];  // guess
 };
 
 bool cTSEffectsExtension::FindEffect(const char* name, std::vector<short>& ids) {
