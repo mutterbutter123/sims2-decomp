@@ -19405,6 +19405,8 @@
    "?ClassId@cTSUserToolUndoableFloorElevation@@SAIXZ": "a06b8803",
    "?CommitSelf@cTSUserToolUndoableFloorElevation@@UAEJXZ": "a06b87c1",
    "?ResetSelf@cTSUserToolUndoableFloorElevation@@UAEJXZ": "a06b8999",
+   "?ReverseElevation@cTSUserToolUndoableFloorElevation@@QAEXPAUcVertexElevationChange@@@Z": "a06b89b5",
+   "?ReverseWater@cTSUserToolUndoableFloorElevation@@QAEXPAUcVertexElevationChange@@@Z": "a06b8a02",
    "?SwapState@cTSUserToolUndoableFloorElevation@@QAEXXZ": "a06b8a5d",
    "?UndoSelf@cTSUserToolUndoableFloorElevation@@UAEJXZ": "a06b897e",
    "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcVertex@@UcVertexElevationChange@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBUcVertex@@UcVertexElevationChange@@@std@@PAX@2@PAU32@@Z": "a014409f",
@@ -27576,6 +27578,7 @@
  "src/TSUI/cTSWinProcMemoryDescr.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcMemoryDescription@@UAE@XZ": "a07881dc",
    "??_GcTSWinProcMemoryDescription@@UAEPAXI@Z": "a0788333",
    "?GetWindowID@cTSWinProcMemoryDescription@@UAEIXZ": "a07884da",
    "?OnHide@cTSWinProcMemoryDescription@@UAEXXZ": "a0780674",
@@ -27583,7 +27586,9 @@
    "?onAttach@cTSWinProcMemoryDescription@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07892a2",
    "?onDetach@cTSWinProcMemoryDescription@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a078950a"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinProcMemoryDescription@@UAE@XZ": "a0d18b40"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcMemoryThumbnail.cpp": {
