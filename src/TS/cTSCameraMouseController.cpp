@@ -1,6 +1,7 @@
 #include <cfloat>
 #include <cmath>
 #include <map>
+#include <vector>
 
 #include "IGZUnknown.h"
 
@@ -139,7 +140,11 @@ public:
 class cRefSingleThreaded {};
 }
 
-struct cTSCameraSpec;
+struct cTSCameraSpec {  // guess
+    char mUnknown00[0x30];  // guess
+    std::vector<float> mUnknown30;  // guess
+    std::vector<float> mUnknown3c;  // guess
+};
 
 class cITSCameraGenericController : public virtual nGZEvent::cIAbstractBehaviorType {
 public:
@@ -290,6 +295,12 @@ void cTSCameraMouseController::Reset() {
     mUnknown88 = 0.0001f;
     mUnknown8C = 0.01f;
     mUnknown84 = 5;
+}
+
+void cTSCameraMouseController::SetCameraSpec(const cTSCameraSpec& spec) {
+    cTSCameraGenericController::SetCameraSpec(spec);
+    if (!spec.mUnknown30.empty()) mUnknownD4 = spec.mUnknown30.front();
+    if (!spec.mUnknown3c.empty()) mUnknownD8 = spec.mUnknown3c.front();
 }
 
 // Not matching yet
