@@ -356,6 +356,19 @@ public:
     TraitList mTraits;  // guess
 };
 
+// Not matching yet
+cTSWinProcGrid::cTSWinProcGrid() {
+    for (int i = 0; i < 4; i++) mUnknown10[i] = 0;
+    mFirstVisible = 0;
+    for (int i = 0; i < 4; i++) mUnknown24[i] = 0;
+    mUnknown34 = 0;
+    mUnknown38 = 0;
+    mUnknown3c = 0;
+    for (int i = 0; i < 5; i++) mUnknown40[i] = 0;
+    mWindow = 0;
+    for (int i = 0; i < 66; i++) mUnknown58[i] = 0;
+}
+
 cTSWinProcSelectTurnOnOffDialog::cTSWinProcSelectTurnOnOffDialog() : mSelectedID(-1) {}
 
 cTSWinProcSelectTurnOnOffDialog::~cTSWinProcSelectTurnOnOffDialog() {}
