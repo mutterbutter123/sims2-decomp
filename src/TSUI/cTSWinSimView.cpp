@@ -29,11 +29,28 @@ struct cQuaternion {  // guess
 
 extern const cVector3 kZAxis;  // guess
 
+struct cRZRect {  // guess
+    long mLeft;    // guess
+    long mTop;     // guess
+    long mRight;   // guess
+    long mBottom;  // guess
+};
+
 class cIGZWin : public cIGZUnknown {
 public:
     virtual bool DoMessage(void* message);  // guess
     virtual bool Init();
     virtual bool Shutdown();
+    virtual void Win06(); virtual void Win07(); virtual void Win08(); virtual void Win09();
+    virtual void Win10(); virtual void Win11(); virtual void Win12(); virtual void Win13();
+    virtual void Win14(); virtual void Win15(); virtual void Win16(); virtual void Win17();
+    virtual void Win18(); virtual void Win19(); virtual void Win20(); virtual void Win21();
+    virtual void Win22(); virtual void Win23(); virtual void Win24(); virtual void Win25();
+    virtual void Win26(); virtual void Win27(); virtual void Win28(); virtual void Win29();
+    virtual void Win30(); virtual void Win31(); virtual void Win32(); virtual void Win33();
+    virtual void Win34(); virtual void Win35(); virtual void Win36(); virtual void Win37();
+    virtual void Win38(); virtual void Win39(); virtual void Win40(); virtual void Win41();
+    virtual void Win42(); virtual void Win43(); virtual void Win44();
 };
 
 class cGZWin : public cIGZWin {
@@ -43,6 +60,10 @@ public:
     virtual uint32 Release();
     virtual bool Init();
     virtual bool Shutdown();
+    virtual void SetAreaRect(const cRZRect& rect);  // guess
+    virtual bool Draw();                            // guess
+    virtual void SetArea(long left, long top, long right, long bottom);  // guess
+    virtual bool Win101();                                               // guess
 
     long mUnknown04[61];  // guess
 };
@@ -82,6 +103,8 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
     virtual void IncrementUpAxisRotation(float angle);
+    virtual void SetArea(long left, long top, long right, long bottom);  // guess
+    virtual bool Win101();                                               // guess
     long mUnknownFC[11];  // guess
     cIGZUnknown* mAnimManager;  // guess
     long mUnknown12c[16];       // guess
@@ -292,6 +315,8 @@ public:
     virtual void UpdateCursor();
     virtual bool SetCameraTranslationFactor(float factor);
     virtual bool SetCameraZoom(float factor, float offset, bool apply);
+    virtual void SetAreaRect(const cRZRect& rect);  // guess
+    virtual bool Draw();                            // guess
 
     cWinPtr<cITSPerson> mPerson;                // guess
     cRZAutoRefCount<cIGZUnknown> mCursorImage;  // guess
@@ -419,5 +444,18 @@ bool cTSWinSimView::SetCameraZoom(float factor, float offset, bool apply) {
     SetCameraTranslationFactor(factor);
     mZoomOffset = offset;
     if (apply) AutoSetCameraTranslated(factor, offset);
+    return true;
+}
+
+void cTSWinSimView::SetAreaRect(const cRZRect& rect) {
+    cTSWinSceneDBShape::SetArea(rect.mLeft, rect.mTop, rect.mRight, rect.mBottom);
+    AutoSetCameraTranslated(mTranslationFactor, mZoomOffset);
+}
+
+bool cTSWinSimView::Draw() {
+    reinterpret_cast<cIGZWin*>(mUnknown04[33])->Win43();
+    Shape29();
+    cTSWinSceneDBShape::Win101();
+    reinterpret_cast<cIGZWin*>(mUnknown04[33])->Win44();
     return true;
 }

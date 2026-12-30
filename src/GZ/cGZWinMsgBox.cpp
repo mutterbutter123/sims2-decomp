@@ -64,7 +64,7 @@ public:
     virtual void Win142(); virtual void Win143(); virtual void Win144(); virtual void Win145();
     virtual void Win146(); virtual void Win147(); virtual void Win148(); virtual void Win149();
     virtual void Win150();
-    virtual void Win151();
+    virtual bool OnKeyDown(uint32 key, uint32 modifiers);  // guess
     virtual void Win152(); virtual void Win153();
     virtual void Win154();
     virtual bool OnMouseDown(long x, long y, uint32 modifiers);  // guess
@@ -138,7 +138,9 @@ public:
     virtual bool OnMouseDown(long x, long y, uint32 modifiers);  // guess
     virtual bool OnMouseUp(long x, long y, uint32 modifiers);  // guess
     virtual bool OnMouseMove(long x, long y, uint32 modifiers);  // guess
+    virtual bool OnKeyDown(uint32 key, uint32 modifiers);  // guess
     virtual bool Win165(uint32 id, uint32 value);  // guess
+    virtual ~cGZWinMsgBox();
 
     cRZString mText;          // guess
     uint32 mStyle;            // guess
@@ -148,6 +150,7 @@ public:
     cIGZUnknown* mpButton2;   // guess
     cIGZUnknown* mpButton3;   // guess
     long mUnknown138;         // guess
+    uint32 mUnknown13c[2];  // guess
 };
 
 cGZWinMsgBox::cGZWinMsgBox() {
@@ -256,4 +259,25 @@ bool cGZWinMsgBox::DestroyDlg() {
 
 void cGZWinMsgBox::DoModalDlg(long a, long b, long c) {
     mResult = DoModal(a, b, c);
+}
+
+
+bool cGZWinMsgBox::OnKeyDown(uint32 key, uint32 modifiers) {
+    switch (key) {
+    case 0x0d:
+        Win165(0x287259f6, 0x5301814a);
+        break;
+    case 0x1b:
+        Win165(0x287259f6, 0x53018147);
+        break;
+    case 0x73:
+        if (modifiers & 4)
+            Win165(0x287259f6, 0x53018147);
+        break;
+    }
+    return true;
+}
+
+// Not matching yet
+cGZWinMsgBox::~cGZWinMsgBox() {
 }
