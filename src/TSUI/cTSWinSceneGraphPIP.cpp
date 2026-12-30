@@ -4,12 +4,27 @@
 // guess: member and method names are inferred from behaviour and from the Mac version.
 
 struct cGZMessage;
-class cISceneNode;
-class cTSWinSceneGraphPIP;
+class cIGZWin;
+class cGZWin;
+class cITSWinSceneGraphPIP;
 
 class cVariantRef {  // guess
 public:
+    cVariantRef() : mPtr(0) {}
+    ~cVariantRef() {  // the game's destructor releases the viewer here
+        if (mPtr) mPtr->Release();
+    }
     cVariantRef& operator=(cIGZUnknown* p);
+    cIGZUnknown* mPtr;
+};
+
+class cSceneRef {  // guess
+public:
+    cSceneRef() : mPtr(0) {}
+    ~cSceneRef() {  // the game's destructor releases the scene here
+        if (mPtr) mPtr->Release();
+    }
+    cSceneRef& operator=(cIGZUnknown* p);
     cIGZUnknown* mPtr;
 };
 
@@ -26,6 +41,29 @@ public:
     virtual void Viewer43(); virtual void Viewer44();
     virtual void Viewer45(cIGZUnknown* scene);
     virtual void Viewer46(cIGZUnknown* scene);
+    virtual void Viewer47(); virtual void Viewer48(); virtual void Viewer49(); virtual void Viewer50();
+    virtual void Viewer51(); virtual void Viewer52(); virtual void Viewer53(); virtual void Viewer54();
+    virtual void Viewer55(); virtual void Viewer56(); virtual void Viewer57(); virtual void Viewer58();
+    virtual void Viewer59(); virtual void Viewer60(); virtual void Viewer61(); virtual void Viewer62();
+    virtual void Viewer63(); virtual void Viewer64(); virtual void Viewer65(); virtual void Viewer66();
+    virtual void Viewer67(); virtual void Viewer68(); virtual void Viewer69(); virtual void Viewer70();
+    virtual void Viewer71(); virtual void Viewer72(); virtual void Viewer73(); virtual void Viewer74();
+    virtual void Viewer75(); virtual void Viewer76(); virtual void Viewer77(); virtual void Viewer78();
+    virtual void Viewer79(); virtual void Viewer80(); virtual void Viewer81(); virtual void Viewer82();
+    virtual void Viewer83(); virtual void Viewer84(); virtual void Viewer85(); virtual void Viewer86();
+    virtual void Viewer87(); virtual void Viewer88(); virtual void Viewer89(); virtual void Viewer90();
+    virtual void Viewer91(); virtual void Viewer92(); virtual void Viewer93(); virtual void Viewer94();
+    virtual void Viewer95(); virtual void Viewer96();
+    virtual void SetProjection(int type);  // guess
+    virtual void Viewer98(); virtual void Viewer99(); virtual void Viewer100();
+    virtual void Viewer101(); virtual void Viewer102(); virtual void Viewer103(); virtual void Viewer104();
+    virtual void Viewer105(); virtual void Viewer106(); virtual void Viewer107(); virtual void Viewer108();
+    virtual void Viewer109(); virtual void Viewer110(); virtual void Viewer111(); virtual void Viewer112();
+    virtual void Viewer113(); virtual void Viewer114(); virtual void Viewer115(); virtual void Viewer116();
+    virtual void Viewer117(); virtual void Viewer118(); virtual void Viewer119(); virtual void Viewer120();
+    virtual void Viewer121(); virtual void Viewer122(); virtual void Viewer123();
+    virtual void SetEnabled(bool enabled);  // guess
+    virtual void Viewer125(); virtual void Viewer126(); virtual void Viewer127();
 };
 
 class cIGZWin : public cIGZUnknown {  // guess
@@ -42,7 +80,6 @@ public:
     virtual uint32 Release();
     virtual bool Init();
     virtual bool Shutdown();
-    bool IsVisible();
 
     virtual void Win05(); virtual void Win06(); virtual void Win07(); virtual void Win08(); virtual void Win09();
     virtual void Win10(); virtual void Win11(); virtual void Win12(); virtual void Win13(); virtual void Win14();
@@ -65,41 +102,93 @@ public:
     virtual void Win95(); virtual void Win96(); virtual void Win97(); virtual void Win98(); virtual void Win99();
     virtual void Win100(); virtual void Win101(); virtual void Win102(); virtual void Win103(); virtual void Win104();
 
+    // guess: declared here so the derived destructor calls it; defined elsewhere.
+    virtual ~cGZWin();
+
+    bool IsVisible();
+
     long mUnknown04[61];  // guess
 };
 
 class cITSWinSceneGraphPIP : public cIGZUnknown {
 public:
     virtual void PIP03();
-    virtual void PIP04();
+    virtual float GetFieldOfView();  // guess
     virtual void PIP05();
     virtual void PIP06();
     virtual void SetFlags(uint32 flags, bool set);  // guess
     virtual void SetScene(cIGZUnknown* scene);       // guess
-    virtual void PIP09();
+    virtual void UpdateCamera();                     // guess
     virtual void SetCameraOffset(float x, float y);  // guess
-
-    cVariantRef mViewer;  // guess
-    cIGZUnknown* mScene;  // guess
-    uint32 mFlags;        // guess
-    uint32 mUnknown10;    // guess
-    float mOffsetX;       // guess
-    float mOffsetY;       // guess
 };
+
+class cITSResourceFactory : public cIGZUnknown {  // guess
+public:
+    virtual bool CreateInstance(uint32 classId, uint32 riid, void** out);  // guess
+};
+cITSResourceFactory* GetResourceFactory();  // guess
 
 class cTSWinSceneGraphPIP : public cGZWin, public cITSWinSceneGraphPIP {
 public:
     cTSWinSceneGraphPIP();  // guess
-    virtual ~cTSWinSceneGraphPIP();
+    // The game's destructor calls __EH_prolog.
+    virtual ~cTSWinSceneGraphPIP() throw();
+    static cITSWinSceneGraphPIP* Create();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool Init();
     virtual bool Shutdown();
+
+    // The interface base sits at offset 0xf8, so these members start at 0xfc,
+    // exactly where the game's code reads and writes them.
+    cVariantRef mViewer;             // guess
+    cSceneRef mScene;                // guess
+    uint32 mFlags;                   // guess
+    float mFieldOfView;              // guess
+    float mOffsetX;                  // guess
+    float mOffsetY;                  // guess
+
+    cITSWinSceneGraphPIP* AsInterface() { return this; }
+    cTSWinSceneGraphPIP* AsWin(cITSWinSceneGraphPIP* iface) {
+        return reinterpret_cast<cTSWinSceneGraphPIP*>(reinterpret_cast<char*>(iface) - 0xf8);
+    }
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
-cTSWinSceneGraphPIP::cTSWinSceneGraphPIP() {}
+cTSWinSceneGraphPIP::cTSWinSceneGraphPIP() {
+    mViewer.mPtr = 0;
+    mScene.mPtr = 0;
+    mFlags = 0;
+    mFieldOfView = 0.4f;
+    mOffsetX = 0.1f;
+    mOffsetY = 500.0f;
+
+    // The game creates a viewer-style object straight into the scene member
+    // and configures it. The game doesn't check the create result either.
+    if (mScene.mPtr) {
+        cIGZUnknown* old = mScene.mPtr;
+        mScene.mPtr = 0;
+        old->Release();
+    }
+    GetResourceFactory()->CreateInstance(0xdca76dbb, 0x5ca76db6, reinterpret_cast<void**>(&mScene.mPtr));
+    static_cast<cITSViewer*>(mScene.mPtr)->SetProjection(0xb);
+    static_cast<cITSViewer*>(mScene.mPtr)->SetEnabled(true);
+}
+
+// The vftable stores for both base subobjects and the call to the cGZWin
+// destructor are compiler-generated. The scene and viewer members are released
+// by their destructors, in reverse declaration order (scene first).
+cTSWinSceneGraphPIP::~cTSWinSceneGraphPIP() throw() {
+}
+
+cITSWinSceneGraphPIP* cTSWinSceneGraphPIP::Create() {
+    return new cTSWinSceneGraphPIP();
+}
+
+float cITSWinSceneGraphPIP::GetFieldOfView() {
+    return reinterpret_cast<cTSWinSceneGraphPIP*>(reinterpret_cast<char*>(this) - 0xf8)->mFieldOfView;
+}
 
 bool cTSWinSceneGraphPIP::QueryInterface(uint32 id, void** out) {
     if (id == 0x8980d835) {
@@ -116,31 +205,33 @@ bool cTSWinSceneGraphPIP::Init() {
 }
 
 bool cTSWinSceneGraphPIP::Shutdown() {
-    if (mScene && mViewer.mPtr) SetScene(0);
+    if (mScene.mPtr && mViewer.mPtr) SetScene(0);
     return cGZWin::Shutdown();
 }
 
 void cITSWinSceneGraphPIP::SetScene(cIGZUnknown* scene) {
-    if (mViewer.mPtr && mScene) {
-        static_cast<cITSViewer*>(mViewer.mPtr)->Viewer46(mScene);
-    }
-    mViewer = scene;
-    if (mViewer.mPtr && mScene) {
-        static_cast<cITSViewer*>(mViewer.mPtr)->Viewer45(mScene);
-    }
     cTSWinSceneGraphPIP* win = reinterpret_cast<cTSWinSceneGraphPIP*>(reinterpret_cast<char*>(this) - 0xf8);
+    if (win->mViewer.mPtr && win->mScene.mPtr) {
+        static_cast<cITSViewer*>(win->mViewer.mPtr)->Viewer46(win->mScene.mPtr);
+    }
+    win->mViewer = scene;
+    if (win->mViewer.mPtr && win->mScene.mPtr) {
+        static_cast<cITSViewer*>(win->mViewer.mPtr)->Viewer45(win->mScene.mPtr);
+    }
     win->Win104();
 }
 
 void cITSWinSceneGraphPIP::SetFlags(uint32 flags, bool set) {
+    cTSWinSceneGraphPIP* win = reinterpret_cast<cTSWinSceneGraphPIP*>(reinterpret_cast<char*>(this) - 0xf8);
     if (set) {
-        mFlags |= flags;
+        win->mFlags |= flags;
     } else {
-        mFlags &= ~flags;
+        win->mFlags &= ~flags;
     }
 }
 
 void cITSWinSceneGraphPIP::SetCameraOffset(float x, float y) {
-    mOffsetX = x;
-    mOffsetY = y;
+    cTSWinSceneGraphPIP* win = reinterpret_cast<cTSWinSceneGraphPIP*>(reinterpret_cast<char*>(this) - 0xf8);
+    win->mOffsetX = x;
+    win->mOffsetY = y;
 }
