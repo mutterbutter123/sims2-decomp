@@ -24900,6 +24900,7 @@
  "src/TSUI/cTSWinProcCameraCtrl.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcCameraCtrl@@UAE@XZ": "a07da04b",
    "??_GcTSWinProcCameraCtrl@@UAEPAXI@Z": "a07da09c",
    "?GetTranslationFactor@cTSWinProcCameraCtrl@@UAEM_N@Z": "a07da0bb",
    "?QueryInterface@cTSWinProcCameraCtrl@@UAE_NIPAPAX@Z": "a07da105",
@@ -24908,6 +24909,7 @@
    "?onDetach@cTSWinProcCameraCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07da2ea"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcCameraCtrl@@UAE@XZ": "a0d18e90",
    "__ehhandler$?onAttach@cTSWinProcCameraCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4c667"
   },
   "profile": "cpp_size"

@@ -113,6 +113,9 @@ public:
 // Stub: makes the compiler emit the vtable.
 cTSWinProcCameraCtrl::cTSWinProcCameraCtrl() {}  // guess
 
+cTSWinProcCameraCtrl::~cTSWinProcCameraCtrl() {
+}
+
 bool cTSWinProcCameraCtrl::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id != 0x10907051) return cRZWinProc4::QueryInterface(id, out);

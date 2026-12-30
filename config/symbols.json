@@ -4514,6 +4514,8 @@
  "??_7cTSWinProcBulldozeDialog@@6BcRZWinProc4@@@": "a0dff5ac",
  "??_7cTSWinProcBusinessRewardPopup@@6BcITSWinProcPopup@@@": "a0dfc688",
  "??_7cTSWinProcBusinessRewardPopup@@6BcRZWinProc4@@@": "a0dfc608",
+ "??_7cTSWinProcCameraCtrl@@6BcITSWinProcCameraCtrl@@@": "a0e031fc",
+ "??_7cTSWinProcCameraCtrl@@6BcRZWinProc4@@@": "a0e03184",
  "??_7cTSWinProcCareerRewardThumbnail@@6BcITSWinProcCareerRewardThumbnail@@@": "a0de6fc4",
  "??_7cTSWinProcCareerRewardThumbnail@@6BcRZWinProc4@@@": "a0de6f5c",
  "??_7cTSWinProcCatalog@@6BcIGZMessageTarget2@@@": "a0df7580",
