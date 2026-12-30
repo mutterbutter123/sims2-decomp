@@ -14,7 +14,7 @@ class cIGZWin : public cIGZUnknown {  // guess
 public:
     virtual void Win03();
     virtual void Win04();
-    virtual void Win05();
+    virtual uint32 Win05();  // guess
     virtual void Win06();
     virtual void Win07();
     virtual cIGZWin* GetChild(int index);  // guess
@@ -56,7 +56,7 @@ public:
     virtual void Win44();
     virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
     virtual void Win46();
-    virtual void Win47();
+    virtual void Win47(cRZString& text);  // guess
     virtual void Win48();
     virtual int GetWidth();  // guess
     virtual int GetHeight();  // guess
@@ -90,7 +90,7 @@ public:
     virtual void Win78();
     virtual void Win79();
     virtual void Win80();
-    virtual void Win81();
+    virtual void Win81(int, int);  // guess
     virtual void SetStyle(uint32 style);  // guess
     virtual void Win83();
 };
@@ -139,7 +139,7 @@ public:
     virtual void Mgr34();
     virtual void Mgr35();
     virtual void Mgr36();
-    virtual void Mgr37();
+    virtual uint32 Mgr37();  // guess
     virtual void SetFocus(cIGZWin* window);  // guess
     virtual void Mgr39();
     virtual void Mgr40();
@@ -176,7 +176,12 @@ public:
 };
 
 class cIGZBuffer : public cIGZUnknown {};  // guess
-class cITSNeighborhoodInfo : public cIGZUnknown {};  // guess
+class cITSNeighborhoodInfo : public cIGZUnknown {  // guess
+public:
+    virtual void Info03();  // guess
+    virtual void Info04();  // guess
+    virtual void SetText(const char* text);  // guess
+};
 
 struct cPreviewButton {  // guess
     uint32 mType;        // guess
@@ -398,6 +403,18 @@ int cTSWinProcNeighborhoodPreview::Show() {
     }
     mbShowing = false;
     return result;
+}
+
+void cTSWinProcNeighborhoodPreview::CancelPreview() {
+    if (!mTitle) return;
+    mTitle->Win81(0, 0);
+    cWinMgrRef winMgr;
+    if (winMgr->Mgr37() == mTitle->Win05())
+        winMgr->SetFocus(mWindow);
+    cRZString text;
+    mTitle->Win47(text);
+    if (text.Strlen())
+        mInfo->SetText(text.ToChar());
 }
 
 void cTSWinProcNeighborhoodPreview::SetNeighborhoodInfo(cITSNeighborhoodInfo* info) {
