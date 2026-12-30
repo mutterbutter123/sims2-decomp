@@ -6567,6 +6567,7 @@
  "?Clear@cCASComponents@@QAEXXZ": "a07c406c",
  "?Clear@cCASTabs@@QAEXXZ": "a07c3de9",
  "?Clear@cGZCharCache@@QAEXXZ": "a090b6ba",
+ "?Clear@cGZScanlineList@@QAEXXZ": "a095ff1f",
  "?Clear@cGZScriptVocab@@UAE_NXZ": "a085a482",
  "?Clear@cMapB80ClearHelper@@QAEXXZ": "a0bcc3f0",
  "?Clear@cMapBA0ClearHelper@@QAEXXZ": "a02a3f50",

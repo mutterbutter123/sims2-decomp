@@ -274,6 +274,13 @@ public:
     virtual bool GetShapePoly(cRZPoint* points);
 };
 
+// The outline keeps its built scanlines in this embedded container. Its member functions
+// live elsewhere in the game binary, so only the declaration appears here.
+class cGZScanlineList {  // guess
+public:
+    void Clear();  // guess
+};
+
 class cGZWinOutline : public cIGZWinOutline, public cGZWin {
 public:
     cGZWinOutline();
@@ -307,8 +314,9 @@ public:
     cRZColor mDarkColor;        // 0x104  guess
     long mPolyCount;            // 0x108  guess
     cRZPoint* mpPoints;         // 0x10c  guess
-    uint32 mUnknown110;         // guess
+    bool mScanlinesBuilt;       // 0x110  guess
     cRZRect mVertexBounds;      // 0x114  guess
+    cGZScanlineList mScanlines;  // 0x124  guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
@@ -462,6 +470,11 @@ bool cGZWinOutline::DoMessage(cGZMessage& message) {
         return mpParent->DoMessage(message);
     }
     return false;
+}
+
+void cGZWinOutline::ClearScanlines() {
+    mScanlines.Clear();
+    mScanlinesBuilt = false;
 }
 
 void cGZWinOutline::Win64(long left, long top, long right, long bottom) {
