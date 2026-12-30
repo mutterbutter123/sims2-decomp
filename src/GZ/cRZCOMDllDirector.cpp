@@ -50,6 +50,8 @@ public:
     virtual void Dll10();  // guess
     virtual void Dll11();  // guess
     virtual cIGZCOM* GetCOM();  // guess
+    virtual bool GetLibraryPath(cIGZString& path);  // guess
+    virtual ~cRZCOMDllDirector();
 
     uint32 mRefCount;                                        // guess
     uint32 mUnknown0C;                                       // guess
@@ -145,4 +147,13 @@ cGZCOM* GZCOM();  // guess
 
 cIGZCOM* GetCOM() {
     return GZCOM()->GetCOM();
+}
+
+bool cRZCOMDllDirector::GetLibraryPath(cIGZString& path) {
+    path.FromChar(mLibraryPath.data(), mLibraryPath.size());
+    return true;
+}
+
+// Not matching yet
+cRZCOMDllDirector::~cRZCOMDllDirector() {
 }
