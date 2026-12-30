@@ -11,6 +11,8 @@ struct cGZMessage {  // guess
 
 struct cRZRect;
 
+class cITSObject;
+
 class cIGZWin : public cIGZUnknown {  // guess
 public:
     virtual void Win03();
@@ -163,14 +165,33 @@ public:
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
 };
 
-class cITSObject;
+class cITSObject : public cIGZUnknown {  // guess
+public:
+    virtual void Object03();
+    virtual void Object04();
+    virtual void Object05();
+    virtual void Object06();
+    virtual void Object07();
+    virtual void Object08();
+    virtual void Object09();
+    virtual void Object10();
+    virtual void Object11();
+    virtual void Object12();
+    virtual void Object13();
+    virtual void Object14();
+    virtual void Object15();
+    virtual void Object16();
+    virtual void Object17();
+    virtual void Object18();
+    virtual short Object19(int index);  // guess
+};
 
 class cITSObjectDialog : public cIGZUnknown {  // guess
 public:
     virtual void Dialog03();
     virtual void Dialog04();
     virtual void Dialog05();
-    virtual void Dialog06();
+    virtual void SetObject(cITSObject* object, uint32 flags);  // guess
     virtual void Dialog07();
     virtual void Dialog08();
     virtual void Dialog09();
@@ -189,6 +210,7 @@ public:
     virtual bool OnOk();      // guess
     virtual bool OnCancel();  // guess
     virtual bool Show();      // guess
+    virtual void SetObject(cITSObject* object, uint32 flags);  // guess
 
     uint32 mUnknown10;  // guess
     uint32 mStatus;     // guess
@@ -220,6 +242,7 @@ public:
     virtual uint32 GetUIScriptID();  // guess
     virtual bool OnOk();             // guess
     virtual void OnShow();           // guess
+    virtual void SetObject(cITSObject* object, uint32 flags);  // guess
 
     bool SavePetOutfitToBreedBin(const cIGZString& name);                        // guess
     void ShowNotice(uint32 set, uint32 index, uint32 group, int a, int b, int c);  // guess
@@ -288,5 +311,14 @@ void cTSWinProcRegisterPetDialog::OnShow() {
         cRZString title;
         title.Sprintf(static_cast<cIGZString&>(mTitle).ToChar(), GetSpeciesName(GetSpecies())->ToChar());
         mTitleWin->SetCaption(title);
+    }
+}
+
+void cTSWinProcRegisterPetDialog::SetObject(cITSObject* object, uint32 flags) {
+    cTSWinProcBaseObjectDialog::SetObject(object, flags);
+    cITSObject* current = GetTheObject();
+    if (current) {
+        mUnknown4c[0] = current->Object19(0);
+        mUnknown4c[1] = current->Object19(1);
     }
 }
