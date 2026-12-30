@@ -22849,6 +22849,7 @@
    "?DoMessage@cTSWinProcNeighborhoodUCPSubPanelTools@@UAE_NPAVcIGZMessage2@@@Z": "a05d9f91",
    "?Init@cTSWinProcNeighborhoodUCPSubPanelTools@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a05db5cc",
    "?QueryInterface@cTSWinProcNeighborhoodUCPSubPanelTools@@UAE_NIPAPAX@Z": "a05da60d",
+   "?SelectTool@cTSWinProcNeighborhoodUCPSubPanelTools@@QAEXIPAVcIGZUnknown@@@Z": "a05daaac",
    "?Shutdown@cTSWinProcNeighborhoodUCPSubPanelTools@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a05dbd68",
    "?onBtnClickedID@cTSWinProcNeighborhoodUCPSubPanelTools@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a05dba7e",
    "?onCommand@cTSWinProcNeighborhoodUCPSubPanelTools@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a05dbc8c"
