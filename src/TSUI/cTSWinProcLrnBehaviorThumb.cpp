@@ -148,16 +148,19 @@ public:
     virtual void SetStyle(int style);      // guess
     virtual void SetMinimum(int minimum);  // guess
     virtual void SetMaximum(int maximum);  // guess
+    virtual void SetImage(uint32 image);   // guess: vtable slot +0x20
 };
 
 class cITSLearnedBehavior : public cIGZUnknown {  // guess
 public:
     virtual uint32 GetID();  // guess
+    virtual void BehaviorUnknown10();          // guess: vtable slot +0x10
+    virtual uint32 GetImage(uint32 a, uint32 b);  // guess: vtable slot +0x14
 };
 
 class cTSWinProcLearnedBehaviorThumbnail : public cTSWinProcGridThumbnail {
 public:
-    cTSWinProcLearnedBehaviorThumbnail();
+    cTSWinProcLearnedBehaviorThumbnail(bool describes);
     virtual ~cTSWinProcLearnedBehaviorThumbnail();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
@@ -166,16 +169,20 @@ public:
 
     void SetBehavior(cITSLearnedBehavior* behavior, bool refresh);
     void Refresh();  // guess
+    void ShowProgress();  // guess
 
     cWinPtr<cITSBehaviorBar> mBar;           // guess
     cWinPtr<cIGZBuffer> mBuffer;             // guess
-    uint32 mUnknown1C;                       // guess
+    bool mUnknown1C;                         // 0x1c  guess
     cWinPtr<cITSLearnedBehavior> mBehavior;  // guess
     cWinPtr<cIGZUnknown> mLevelButton;       // guess
 };
 
-// Not matching yet
-cTSWinProcLearnedBehaviorThumbnail::cTSWinProcLearnedBehaviorThumbnail() {}  // guess
+// Not matching yet: the game's constructor carries the old-MSVC call-based
+// __EH_prolog3, but MSVC 14.40 sees no potentially-throwing call after the
+// members start being built and elides the prolog entirely.
+cTSWinProcLearnedBehaviorThumbnail::cTSWinProcLearnedBehaviorThumbnail(bool describes)
+    : mUnknown1C(describes) {}
 
 cTSWinProcLearnedBehaviorThumbnail::~cTSWinProcLearnedBehaviorThumbnail() {}
 
@@ -226,5 +233,11 @@ void cTSWinProcLearnedBehaviorThumbnail::SetBehavior(cITSLearnedBehavior* behavi
     mBehavior = behavior;
     if (refresh) {
         Refresh();
+    }
+}
+
+void cTSWinProcLearnedBehaviorThumbnail::ShowProgress() {
+    if (mBehavior && mBar) {
+        mBar->SetImage(mBehavior->GetImage(1, 0));
     }
 }
