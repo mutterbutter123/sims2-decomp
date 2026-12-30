@@ -1,4 +1,7 @@
 // cWaveXA and cGZWave: sound data sources.
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+
 #include "IGZUnknown.h"
 #include "cRZString.h"
 
@@ -15,13 +18,13 @@ public:
     virtual uint32 Release();
     virtual void Source03();  // guess
     virtual void Source04();  // guess
-    virtual void Source05();  // guess
+    virtual bool GetFileName(cIGZString& name);  // guess
     virtual void Source06();  // guess
-    virtual void Source07();  // guess
+    virtual bool Close();  // guess
     virtual void Source08();  // guess
     virtual void Source09();  // guess
-    virtual void Source10();  // guess
-    virtual void Source11();  // guess
+    virtual uint32 Read(void* data, uint32 size);  // guess
+    virtual bool Rewind();  // guess
     virtual void Source12();  // guess
     virtual void Source13();  // guess
     virtual void Source14();  // guess
@@ -29,7 +32,23 @@ public:
     virtual void Source16();  // guess
     virtual ~cWaveXA();
 
+    virtual void Source18();  // guess
+    virtual void Source19();  // guess
+    virtual bool Lock(char** data, uint32* size);  // guess
+    virtual bool Unlock();  // guess
+    virtual bool IsOpen();  // guess
+
     uint32 mRefCount;  // guess
+    cRZString mFileName;  // guess
+    char* mBuffer;  // guess
+    char mDecodeBuffer[0xf00];  // guess
+    uint32 mDecodePosition;  // guess
+    HANDLE mHandle;  // guess
+    char mDecoderState[0x3c];  // guess
+    uint32 mDecodedSize;  // guess
+    char mStreamState[0x14];  // guess
+    uint32 mStatus;  // guess
+    uint32 mRemainingSize;  // guess
 };
 
 class cGZWave : public cIGZSndDataSource {
@@ -167,4 +186,53 @@ bool cGZWave::Rewind() {
         return false;
     }
     return true;
+}
+
+bool cWaveXA::GetFileName(cIGZString& name) {
+    cRZString temp(mFileName, 0, -1);
+    name.Copy(temp);
+    return true;
+}
+
+bool cWaveXA::Close() {
+    mStatus = 0;
+    if (mHandle) {
+        CloseHandle(mHandle);
+        mHandle = 0;
+        return true;
+    }
+    return false;
+}
+
+bool cWaveXA::Lock(char** data, uint32* size) {
+    const uint32 lockSize = 20;
+    char* buffer = new char[lockSize];
+    *data = buffer;
+    uint32 read = Read(buffer, lockSize);
+    if (size) *size = read;
+    return true;
+}
+
+bool cWaveXA::Unlock() {
+    if (mBuffer) {
+        delete[] mBuffer;
+        mBuffer = 0;
+    }
+    return true;
+}
+
+bool cWaveXA::Rewind() {
+    mDecodePosition = sizeof(mDecodeBuffer);
+    mRemainingSize = mDecodedSize;
+    const DWORD dataStart = 24;
+    if (SetFilePointer(mHandle, dataStart, 0, FILE_BEGIN) != dataStart) {
+        mStatus = 5;
+        return false;
+    }
+    return true;
+}
+
+// Not matching yet
+cWaveXA::~cWaveXA() {
+    Close();
 }
