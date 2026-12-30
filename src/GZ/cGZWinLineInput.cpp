@@ -262,7 +262,7 @@ public:
     virtual void Win152();
     virtual bool OnFocusGained(cIGZWin* previous);  // guess
     virtual void Win154();
-    virtual void Win155();
+    virtual bool OnMouseDown(long x, long y, uint32 modifiers);  // guess
     virtual void Win156();
     virtual bool OnMouseUp(long x, long y, uint32 modifiers);
     virtual void Win158();
@@ -273,7 +273,7 @@ public:
     virtual void Win163();
     virtual void Win164();
     virtual void Win165();
-    virtual void NotifyParent(uint32 id, uint32 type, uint32 message, cIGZWin* target, long data);  // guess
+    virtual bool NotifyParent(uint32 id, uint32 type, uint32 message, cIGZWin* target, long data);  // guess
     virtual void Win167();
     virtual void Win168();
     virtual void Win169();
@@ -291,10 +291,12 @@ public:
     virtual void SetFlag(uint32 flag, bool value);
     bool IsVisible();
     bool IsOnTop();
+    bool BringToTop();
     void SendToBottom();
     cIGZCursorSource* GetCursorSource();  // guess
 
-    char mUnknown04[0x58];
+    char mUnknown04[0x54];
+    cIGZUnknown* mUnknown58;  // guess
     uint32 mID;  // guess
     char mUnknown60[0x98];
 };
@@ -349,6 +351,7 @@ public:
     virtual void SetArea(long left, long top, long right, long bottom);
     virtual void SetFlag(uint32 flag, bool value);
     virtual bool OnFocusGained(cIGZWin* previous);  // guess
+    virtual bool OnMouseDown(long x, long y, uint32 modifiers);
     virtual bool OnMouseUp(long x, long y, uint32 modifiers);
     virtual bool OnMouseMove(long x, long y, uint32 modifiers);
 
@@ -730,6 +733,30 @@ void cGZWinLineInput::SetFlag(uint32 flag, bool value) {
         }
     }
     cGZWin::SetFlag(flag, value);
+}
+
+bool cGZWinLineInput::OnMouseDown(long x, long y, uint32 modifiers) {
+    if (!mEditable) {
+        bool result = true;
+        cIGZUnknown* target;
+        if (mUnknown58->QueryInterface(0x412ce496, (void**)&target)) {
+            result = NotifyParent(mID, 7, x, reinterpret_cast<cIGZWin*>(y), modifiers);
+            target->Release();
+        }
+        return result;
+    }
+    if (BringToTop()) {
+        if (modifiers & 1) {
+            mCursorLoc = HitTestCharIndex(x);
+        } else {
+            SetCursorLoc(HitTestCharIndex(x));
+            mSelectionStart = mCursorLoc;
+        }
+        mSelectionEnd = mCursorLoc;
+        update_view_location();
+        Invalidate();
+    }
+    return true;
 }
 
 bool cGZWinLineInput::OnMouseUp(long x, long y, uint32 modifiers) {
