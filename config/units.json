@@ -12287,6 +12287,7 @@
  "src/TS/cTSAudioEvent_b.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSAudioEvent@@QAE@XZ": "a020ff8d",
    "??2cTSAudioEvent@@SAPAXI@Z": "a0210087",
    "??_EcTSAudioEvent@@W7AEPAXI@Z": "a021019d",
    "?AddRef@cTSAudioEvent@@UAEIXZ": "a02101f2",
@@ -12345,6 +12346,7 @@
   },
   "locals": {
    "??_EcTSAudioEvent@@UAEPAXI@Z": "a02101c5",
+   "__ehhandler$??0cTSAudioEvent@@QAE@XZ": "a0d1f7dd",
    "__ehhandler$??2cTSAudioEvent@@SAPAXI@Z": "a0d1b9ed",
    "__ehhandler$?GetExtra@cTSAudioEvent@@UAE_NIPAPAX@Z": "a0d1f814",
    "__ehhandler$?GetFloat32@cTSAudioEvent@@UAEMI@Z": "a0d1f82d",
@@ -29332,12 +29334,18 @@
  "src/TSUI/cTSWinProcRewardPopups.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinProcBusinessRewardPopup@@UAE@XZ": "a077c7a1",
    "??_GcTSWinProcBusinessRewardPopup@@UAEPAXI@Z": "a077c924",
    "??_GcTSWinProcLTARewardPopup@@UAEPAXI@Z": "a0786343",
    "??_GcTSWinProcVacationBenefitsPopup@@UAEPAXI@Z": "a070cbb7",
-   "?GetWindowID@cTSWinProcBusinessRewardPopup@@UAEIXZ": "a070d571"
+   "?GetWindowID@cTSWinProcBusinessRewardPopup@@UAEIXZ": "a070d571",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinProcBusinessRewardPopup@@UAE@XZ": "a0d18b40"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcSatisfactionPopUp.cpp": {
@@ -29370,11 +29378,16 @@
  "src/TSUI/cTSWinProcSeasonProgress.cpp": {
   "category": "game",
   "functions": {
+   "??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a01cbd45",
+   "??1cTSWinProcSeasonProgressionCtrl@@UAE@XZ": "a07d458c",
    "??_GcTSWinProcSeasonProgressionCtrl@@UAEPAXI@Z": "a07d4619",
    "?onCommand@cTSWinProcSeasonProgressionCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d4e52",
    "?onDetach@cTSWinProcSeasonProgressionCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d4e6e"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a0d18a50",
+   "__ehhandler$??1cTSWinProcSeasonProgressionCtrl@@UAE@XZ": "a0d18e90"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcSeasonSequenceDlg.cpp": {
