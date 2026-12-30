@@ -481,7 +481,7 @@ public:
 
 class cIGZSndEa3d : public cIGZUnknown {  // guess
 public:
-    virtual void Commit3D() = 0;  // guess
+    virtual void UpdateForListener() = 0;  // guess
     virtual void Set20C(float x, float y, float z) = 0;  // guess
     virtual void Get20C(float* x, float* y, float* z) = 0;  // guess
     virtual void Set20CAll(float value) = 0;  // guess
@@ -513,7 +513,7 @@ public:
     virtual bool Set204(float value);
     virtual bool Set218(bool value);
     virtual uint8 Get218();
-    virtual void Commit3D();
+    virtual void UpdateForListener();
     virtual void Set20C(float x, float y, float z);
     virtual void Get20C(float* x, float* y, float* z);
     virtual void Set20CAll(float value);
@@ -1337,7 +1337,7 @@ void cGZSndEa3d::Update(long time) {
     cGZSndEa::Update(time);
     if (mUnknown219) {
         mUnknown219 = 0;
-        static_cast<cIGZSndEa3d&>(*this).Commit3D();
+        static_cast<cIGZSndEa3d&>(*this).UpdateForListener();
     }
 }
 
@@ -1461,11 +1461,9 @@ void cGZSndEa3d::GetMagnitude(float* out) {
     *out = (float)sqrt((double)(x * x + y * y + z * z));
 }
 
-// Not matching yet
-void cGZSndEa3d::Commit3D() {
+void cGZSndEa3d::UpdateForListener() {
     if (!IsPlaying()) return;
     _UpdateFields(&mField1B8);
-    if (mFlags.IsSet(3)) return;
-    Ea41(mUnknown144);
+    if (!mFlags.IsSet(3)) Ea41(mUnknown144);
     mUnknown219 = 0;
 }

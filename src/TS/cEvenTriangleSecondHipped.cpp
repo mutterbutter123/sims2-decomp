@@ -146,7 +146,10 @@ void cEvenTriangleSecondHipped::UpdateTextureMirrorForOneDiagonalVertex() {
     } else if (IsNormalPositiveX(mNormal)) {
         mbFlip = false;
     } else if (IsNormalPositiveY(mNormal)) {
-        mbFlip = mPeakCorner0.Test(1) ? true : false;
+        if (mPeakCorner0.Test(1))
+            mbFlip = true;
+        else
+            mbFlip = false;
     }
 }
 

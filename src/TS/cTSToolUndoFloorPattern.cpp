@@ -85,6 +85,8 @@ public:
 
     void ChangeTileImpl(const cFloorTile& tile, const cFloorPattern& pattern, uint16 rotation);   // guess
     void ErasePatternImpl(const cFloorTile& tile, const cFloorPattern& pattern, uint16 rotation);  // guess
+    void ExchangeFloor(cFloorTileChange* change);     // guess
+    void ExchangeCeiling(cFloorTileChange* change);   // guess
     void SwapStateWithWorld();
 
     bool mbPreview;  // guess
@@ -115,4 +117,14 @@ long cTSUserToolUndoableFloorPattern::ResetSelf() {
     SwapStateWithWorld();
     mChanges.clear();
     return 0;
+}
+
+void cTSUserToolUndoableFloorPattern::SwapStateWithWorld() {
+    int count = mChanges.size();
+    for (int i = 0; i < count; i++) {
+        if (mChanges[i].mbPlace)
+            ExchangeFloor(&mChanges[i]);
+        else
+            ExchangeCeiling(&mChanges[i]);
+    }
 }
