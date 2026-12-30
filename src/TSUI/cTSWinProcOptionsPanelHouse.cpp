@@ -224,19 +224,16 @@ public:
     cWinPtr<cIGZWin> mPanel;  // guess
 };
 
-// The base constructor and the member initializers are emitted by the compiler.
-cTSWinProcOptionsPanelHouse::cTSWinProcOptionsPanelHouse() {}  // guess
-
 cTSWinProcOptionsPanelHouse::~cTSWinProcOptionsPanelHouse() throw() {
     // The game doesn't check anything else here either.
 }
 
-// Modern MSVC inlines the constructor into this function, unlike the game's
-// compiler, so the bytes can't be reproduced without forbidden tricks.
-// Not matching yet
 cITSWinProcOptionsPanelHouse* cTSWinProcOptionsPanelHouse::Create() {
     return new cTSWinProcOptionsPanelHouse;
 }
+
+// The base constructor call and the member initializer are emitted by the compiler.
+cTSWinProcOptionsPanelHouse::cTSWinProcOptionsPanelHouse() {}  // guess
 
 bool cTSWinProcOptionsPanelHouse::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
