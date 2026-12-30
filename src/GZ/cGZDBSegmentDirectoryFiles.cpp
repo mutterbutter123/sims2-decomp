@@ -218,16 +218,42 @@ public:
     T* mPtr;
 };
 
+typedef void (*tRZTimerCallback)(void* data);  // guess
+
 class cGZChangeThread {  // guess
 public:
-    virtual void ThreadUnknown00();
+    virtual ~cGZChangeThread();
     virtual void ThreadUnknown01();
     virtual void ThreadUnknown02();
     virtual void ThreadUnknown03();
     virtual void ThreadUnknown04();
     virtual void ThreadUnknown05();
-    virtual void ThreadUnknown06();
-    virtual void Stop();  // guess
+    virtual bool StartOneShot(unsigned long period, cIGZUnknown* owner);
+    virtual bool Stop();  // guess
+    virtual bool IsRunning();  // guess
+    virtual bool SetCallbackFunction(tRZTimerCallback callback, void* data);  // guess
+
+    bool mbSharedTimer;            // 0x04  guess
+    tRZTimerCallback mpCallback;   // 0x08  guess
+    void* mpCallbackData;          // 0x0c  guess
+    unsigned long mResolution;     // 0x10  guess
+    unsigned long mPeriod;         // 0x14  guess
+    bool mbRunning;                // 0x18  guess
+    bool mbOneShot;                // 0x19  guess
+    uint32 mTimerId;               // 0x1c  guess
+    void* mpThread;                // 0x20  guess
+    cIGZUnknown* mpOwner;          // 0x24  guess
+};
+
+class cRZRandom {  // guess
+public:
+    uint32 RandomUint32Uniform();
+    uint32 RandomUint32Uniform(uint32 range);
+    long RandomSint32RangeUniform(long low, long high);
+
+    uint32 mState;     // +0, guess
+    uint32 mState2;    // +4, guess
+    uint32 mUnknown8;  // +8, guess
 };
 
 class cRZCriticalSection {  // guess
@@ -392,6 +418,7 @@ public:
     tFileMap::iterator FindKeyWithLegacySupport(const cGZPersistResourceKey& key);
     void InvalidateLegacySupportCache(const cGZPersistResourceKey& key);
     void StartBackgroundThread();
+    static void RefreshCallback(void* data);  // guess
 
     void TryAutoOpen() {
         if (!(mFlags & 3) && (mbAutoRead || mbAutoWrite)) {
@@ -422,6 +449,7 @@ public:
     bool mbFileChangeDetection;
     uint32 mChangeInterval;
     cGZChangeThread mThread;
+    cRZRandom mRandom;  // guess
 };
 
 bool cGZDBSegmentDirectoryFiles::QueryInterface(uint32 id, void** out) {
@@ -571,6 +599,22 @@ bool cGZDBSegmentDirectoryFiles::SetFileChangeDetection(bool enable, uint32 inte
     if (interval < 15)
         mChangeInterval = 15;
     return true;
+}
+
+// The timer calls this through the callback pointer; it tail-calls the owner's
+// vtable slot at offset 0x6c.
+void cGZDBSegmentDirectoryFiles::RefreshCallback(void* data) {
+    static_cast<cIGZPersistDBSegmentDirectoryFiles*>(data)->FilesUnknown27();
+}
+
+void cGZDBSegmentDirectoryFiles::StartBackgroundThread() {
+    if (mThread.IsRunning())
+        return;
+    uint32 interval = mChangeInterval;
+    // Jitter the first refresh by a random amount in [interval, 2 * interval).
+    long delay = mRandom.RandomSint32RangeUniform(interval, interval * 2);
+    mThread.SetCallbackFunction(RefreshCallback, this);
+    mThread.StartOneShot(delay * 1000, static_cast<cIGZPersistDBSegmentDirectoryFiles*>(this));
 }
 
 void cGZDBSegmentDirectoryFiles::SetUnknownFlagB0(bool value) {
