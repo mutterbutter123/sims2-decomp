@@ -1209,7 +1209,9 @@ void cITSWinProcGiveGiftCatalog::RemoveItem(cITSInventoryToken* token) {
 
 void cITSWinProcGiveGiftCatalog::SelectItem(uint32 index) {
     mSelected = index;
-    // The grid base of the complete object sits 0x160 bytes before this interface.
+    // This method takes the secondary cITSWinProcGiveGiftCatalog interface as this.
+    // Its selection is stored here, but the grid cells belong to the enclosing
+    // cTSWinProcGiveGiftCatalog, whose grid base starts 0x160 bytes earlier.
     cTSWinProcGiveGiftCatalog* owner =
         reinterpret_cast<cTSWinProcGiveGiftCatalog*>(reinterpret_cast<char*>(this) - 0x160);
     for (uint32 i = 0; i < owner->mItemsPerPage; i++) {
