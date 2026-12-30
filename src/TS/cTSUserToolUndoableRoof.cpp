@@ -1,5 +1,4 @@
 // cTSUserToolUndoableRoof: the undoable step that changes a lot's roof.
-#include <utility>
 #include <vector>
 
 #include "IGZUnknown.h"
@@ -62,6 +61,22 @@ public:
     char mUnknown08[0x4c];  // guess
 };
 
+// One recorded roof change: the object it touches, two locations, and the
+// extra numbers the lot vtable calls use. 44 bytes, trivially destructible.
+struct cRoofChange {  // guess
+    uint32 mObject;          // +0x00
+    float mX1;               // +0x04
+    float mY1;               // +0x08
+    int mLevel1;             // +0x0c
+    float mX2;               // +0x10
+    float mY2;               // +0x14
+    int mLevel2;             // +0x18
+    uint32 mNumber;          // +0x1c
+    float mSlope;            // +0x20
+    unsigned char mFlag;     // +0x24
+    uint32 mExtra;           // +0x28
+};
+
 class cTSUserToolUndoableRoof : public cTSUserToolUndoable {
 public:
     virtual ~cTSUserToolUndoableRoof();
@@ -70,10 +85,9 @@ public:
     void ReverseAll();  // guess
 
     uint32 mState;  // guess (+0x54)
-    std::vector<std::pair<uint32, uint32> > mChanges;  // guess (+0x58)
+    std::vector<cRoofChange> mChanges;  // guess (+0x58)
 };
 
-// Not matching yet
 cTSUserToolUndoableRoof::~cTSUserToolUndoableRoof() {}
 
 uint32 cTSUserToolUndoableRoof::CommitSelf() {
