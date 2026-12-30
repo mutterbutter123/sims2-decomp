@@ -7725,6 +7725,7 @@
  "?IsSelectedHired@cTSWinProcHireEmployeesDialog@@QAE_NXZ": "a06ecd91",
  "?IsSelectedKey@cTSWinProcGrid@@QAE_NH@Z": "a07470b8",
  "?IsSelectedRow@cTSWinListBox@@QAE_NHPAV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@std@@@Z": "a0b69720",
+ "?IsSellable@cTSUserToolObjectForSale@@SA_NPAVcITSProductData@@@Z": "a06b371e",
  "?IsSet@cFlagSet@@QAE_NI@Z": "a0b1557f",
  "?IsSizeUnknown@sFileEntry@@QBE_NXZ": "a07c4ca0",
  "?IsSpaceAt@@YA_NABVcRZString@@K@Z": "a0987f1b",
