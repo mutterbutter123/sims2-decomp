@@ -201,6 +201,7 @@ cGZWinBMP::cGZWinBMP() {
     mFlags = 0x12;
 }
 
+// Not matching yet: the game has no separate cGZWinBMP destructor symbol to compare against.
 cGZWinBMP::~cGZWinBMP() {
     Shutdown();
 }
