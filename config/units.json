@@ -6848,6 +6848,24 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cHTMLTABLE_dtor.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cHTMLTABLE@@UAE@XZ": "a0988c28",
+   "?AddContentWidth@cHTMLTABLE@@QAEXIJ@Z": "a0989cf8",
+   "?AddGivenWidth@cHTMLTABLE@@QAEXIJ@Z": "a0989ccc",
+   "?AddRowHeight@cHTMLTABLE@@QAEXIJ@Z": "a0989d68",
+   "?GetCellInset@cHTMLTABLE@@QAEIXZ": "a09890cb",
+   "?RaiseMaximum@cHTMLTABLE@@QAEXIJ@Z": "a0989d18",
+   "?RaiseMinimum@cHTMLTABLE@@QAEXIJ@Z": "a0989d3d",
+   "?_Tidy@?$vector@PAVcHTMLElement@@V?$allocator@PAVcHTMLElement@@@std@@@std@@AAEXXZ": "a01441c5",
+   "?_Tidy@?$vector@UGUIDPair@@V?$allocator@UGUIDPair@@@std@@@std@@AAEXXZ": "a079f848",
+   "?_Tidy@?$vector@UcHTMLTableColumn@@V?$allocator@UcHTMLTableColumn@@@std@@@std@@AAEXXZ": "a06bab4b"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cHTMLTD.cpp": {
   "category": "game",
   "functions": {
