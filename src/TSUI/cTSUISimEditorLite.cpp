@@ -452,18 +452,6 @@ void cTSUISimEditorLite::HoldOutfit(cITSSimView* view) {
     }
 }
 
-// Not matching yet
-void cTSUISimEditorLite::SetActiveCategory(uint32 category) {
-    if (mActiveCategory == category) return;
-    mActiveCategory = category;
-    mView->View69(category);
-    UpdateUI(0x200);
-    Editor80();
-    if (mView && mView->View115(mActiveCategory)) {
-        GetCursorManager()->Cursor22(Editor24(), Editor26(1), 0, 0, 0);
-        UpdateUI(1);
-    }
-}
 
 void cTSUISimEditorLite::RemoveSim(long simId) {
     cRZAutoRefCount<cITSPerson> person(LookupSimHandle(simId));
