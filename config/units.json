@@ -6689,10 +6689,13 @@
  "src/GZ/cGZXmlBufferWriter.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cGZXmlBufferWriter@@UAE@XZ": "a09c5218",
    "??_GcGZXmlBufferWriter@@UAEPAXI@Z": "a09c523f",
    "?GetBuffer@cGZXmlBufferWriter@@UAEPBDXZ": "a09c52bb",
    "?GetBufferLength@cGZXmlBufferWriter@@UAEIXZ": "a09c52c3",
-   "?QueryInterface@cGZXmlBufferWriter@@UAE_NIPAPAX@Z": "a09c533a"
+   "?QueryInterface@cGZXmlBufferWriter@@UAE_NIPAPAX@Z": "a09c533a",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
   "locals": {},
   "profile": "cpp_size_noeh_fp"

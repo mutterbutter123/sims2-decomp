@@ -3912,6 +3912,8 @@
  "??_7cGZWinToolTipMgr@@6B@": "a0e59084",
  "??_7cGZWinTreeView@@6BcGZWin@@@": "a0e55010",
  "??_7cGZWinTreeView@@6BcIGZWinTreeView@@@": "a0e54f1c",
+ "??_7cGZXmlBufferWriter@@6BcGZXmlWriter@@@": "a0e61614",
+ "??_7cGZXmlBufferWriter@@6BcIGZXmlBufferWriter@@@": "a0e61650",
  "??_7cGameTipFilter@@6B@": "a0de5d34",
  "??_7cHTMLAnchor@@6B@": "a0e5cd6c",
  "??_7cHTMLContainerElement@@6B@": "a0e5bfcc",
