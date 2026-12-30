@@ -1,17 +1,38 @@
 // cTSAudioAmbienceLayer: one layer of the ambient sound.
+#include <list>
+#include <vector>
+
 #include "IGZUnknown.h"
+#include "cRZString.h"
+#include "cRZAutoRefCount.h"
 
 // guess: member and method names here are inferred from behaviour and from the Mac version.
+
+struct cAmbiencePassPosition {  // guess
+    float x, y, z;
+};
+
+struct cAmbienceEventEntry {  // guess
+    uint32 event;
+    uint32 data[2];
+};
+
+class cTSAudioAmbiencePrimitiveAggregate {  // guess
+public:
+    ~cTSAudioAmbiencePrimitiveAggregate();
+    void Invalidate();  // guess
+    char mState[0x20];  // guess
+};
 
 class cITSAudioAmbienceLayer : public cIGZUnknown {
 public:
     virtual bool Init() = 0;      // guess
     virtual bool Shutdown() = 0;  // guess
     virtual void Layer05() = 0;
-    virtual void Layer06() = 0;
+    virtual void BeginPass(const cAmbiencePassPosition& position) = 0;  // guess
     virtual void Layer07() = 0;
-    virtual void Layer08() = 0;
-    virtual void Layer09() = 0;
+    virtual void StopAll();  // guess
+    virtual void SetActive(bool active) = 0;  // guess
 };
 
 class cIGZSndUpdateTarget : public cIGZUnknown {
@@ -54,13 +75,37 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool Init();
+    virtual void SetActive(bool active);  // guess
+    virtual void BeginPass(const cAmbiencePassPosition& position);  // guess
     virtual ~cTSAudioAmbienceLayer();
 
     bool ReadLayerDescription(const cGZPersistResourceKey& key);  // guess
 
     uint32 mRefCount;                  // guess
-    uint32 mUnknown10[9];
+    cRZString mDescription;  // guess
+    uint32 mUnknown30;  // guess
     cGZPersistResourceKey mSecondKey;  // guess
+    cRZAutoRefCount<cIGZUnknown> mSource;  // guess
+    std::vector<cRZAutoRefCount<cIGZUnknown> > mInputs;  // guess
+    std::vector<cRZAutoRefCount<cIGZUnknown> > mOutputs;  // guess
+    std::list<cAmbienceEventEntry> mEvents;  // guess
+    uint32 mEventCount;  // guess
+    cTSAudioAmbiencePrimitiveAggregate mPrimitive1;  // guess
+    cTSAudioAmbiencePrimitiveAggregate mPrimitive2;  // guess
+    cTSAudioAmbiencePrimitiveAggregate mPrimitive3;  // guess
+    cTSAudioAmbiencePrimitiveAggregate mPrimitive4;  // guess
+    cTSAudioAmbiencePrimitiveAggregate mPrimitive5;  // guess
+    cTSAudioAmbiencePrimitiveAggregate mPrimitive6;  // guess
+    cTSAudioAmbiencePrimitiveAggregate mPrimitive7;  // guess
+    uint32 mUnknown14c;  // guess
+    cRZString mLayerName;  // guess
+    char mUnknown170[8];  // guess
+    cRZString mLayerGroup;  // guess
+    char mUnknown198[0x124];  // guess
+    cAmbiencePassPosition mPosition;  // guess
+    char mUnknown2c8[8];  // guess
+    bool mActive;  // guess
+    char mUnknown2d1[7];  // guess
 };
 
 bool cTSAudioAmbienceLayer::QueryInterface(uint32 id, void** out) {
@@ -98,4 +143,25 @@ bool cTSAudioAmbienceLayer::Init() {
         return true;
     }
     return false;
+}
+
+// Not matching yet
+cTSAudioAmbienceLayer::~cTSAudioAmbienceLayer() {}
+
+void cTSAudioAmbienceLayer::SetActive(bool active) {
+    mActive = active;
+    if (!active) StopAll();
+}
+
+void cTSAudioAmbienceLayer::BeginPass(const cAmbiencePassPosition& position) {
+    mPosition = position;
+    mEvents.clear();
+    mEventCount = 0;
+    mPrimitive1.Invalidate();
+    mPrimitive2.Invalidate();
+    mPrimitive3.Invalidate();
+    mPrimitive4.Invalidate();
+    mPrimitive5.Invalidate();
+    mPrimitive6.Invalidate();
+    mPrimitive7.Invalidate();
 }
