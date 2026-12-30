@@ -23883,8 +23883,12 @@
  "src/TSUI/cTSUIStudentInfo.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSUIStudentInfo@@UAE@XZ": "a07bdde2",
    "??_GcTSUIStudentInfo@@UAEPAXI@Z": "a07bdf3a",
-   "?QueryInterface@cTSUIStudentInfo@@UAE_NIPAPAX@Z": "a07bed44"
+   "?QueryInterface@cTSUIStudentInfo@@UAE_NIPAPAX@Z": "a07bed44",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
   "locals": {},
   "profile": "cpp_size"
