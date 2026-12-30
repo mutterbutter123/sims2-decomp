@@ -469,4 +469,12 @@ bool cTSWinProcAlbumBlogBinThumbnail::onCommand(cIGZWin* window, const cGZMessag
     return onBtnClickedID(window, message);
 }
 
+bool cTSWinProcAlbumBlogBinThumbnail::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
+    if (message.mData2 != 0x4dee49b3) return false;
+    if (mWindow) {
+        SendNotification(mWindow->GetParentWindow(), 3, 0xedee4721, GetID(), EntryIndex());
+    }
+    return true;
+}
+
 cTSWinProcAlbumBlogBinThumbnail::~cTSWinProcAlbumBlogBinThumbnail() throw() {}  // guess
