@@ -8136,6 +8136,7 @@
  "?QueryInterface@cRZNetDatagramSocket@@UAE_NIPAPAX@Z": "a099ada2",
  "?QueryInterface@cRZNetSocket@@UAE_NIPAPAX@Z": "a099adcc",
  "?QueryInterface@cRZNetStreamSocket@@UAE_NIPAPAX@Z": "a099ae04",
+ "?QueryInterface@cRZOStream@@UAE_NIPAPAX@Z": "a01b5f6c",
  "?QueryInterface@cRZSerializableStream@@UAE_NIPAPAX@Z": "a09cbe22",
  "?QueryInterface@cRZString@@UAE_NIPAPAX@Z": "a01ad1c0",
  "?QueryInterface@cRZStringResource@@UAE_NIPAPAX@Z": "a09b63d0",

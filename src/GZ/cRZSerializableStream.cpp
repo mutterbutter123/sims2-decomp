@@ -136,17 +136,22 @@ bool cRZSerializableStream::grow_to_hold_additional(uint32 size) {
     return true;
 }
 
-// Not matching yet
 bool cRZSerializableStream::QueryInterface(uint32 id, void** out) {
+    // guess: the two ids share one body, as the game's single shared tail shows
     switch (id) {
     case 0x853d26de:
-    case 0xe4fda3d4:
         *out = static_cast<cIGZSerializableStream*>(this);
-        AddRef();
-        return true;
+        break;
+    case 0xe4fda3d4:
+        *out = static_cast<cIGZSerializable*>(this);
+        break;
+    default:
+        if (cRZOStream::QueryInterface(id, out))
+            return true;
+        return cRZIStream::QueryInterface(id, out);
     }
-    if (cRZOStream::QueryInterface(id, out)) return true;
-    return cRZIStream::QueryInterface(id, out);
+    AddRef();
+    return true;
 }
 
 bool cRZSerializableStream::SetVoid(const void* data, uint32 size) {
