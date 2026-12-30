@@ -13225,6 +13225,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSCameraAnimController_b.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSCameraAnimatedController@@UAE@XZ": "a0cc20e0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSCameraCtrlManager.cpp": {
   "category": "game",
   "functions": {
