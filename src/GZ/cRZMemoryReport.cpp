@@ -6,9 +6,18 @@
 
 class cRZMemoryHook;
 
+class cRZCriticalSection {  // guess
+public:
+    cRZCriticalSection();
+    virtual ~cRZCriticalSection();  // guess: the game's class is polymorphic
+
+    void* mUnknown04;
+};
+
 class cMemoryModule {  // guess
 public:
     cMemoryModule(long id, const char* name, bool a, bool b, long c, cRZMemoryHook* hook);
+    ~cMemoryModule();  // guess: the game's module destructor is a separate function
     void Alloc(long a, long b, long stamp);  // guess
     void Free(long a, long b);               // guess
 
@@ -63,11 +72,24 @@ public:
     virtual void Report08();
     virtual void GetStackDump(cIGZString& out, unsigned long a, unsigned long b, bool c);
 
-    char mUnknown04[0x20];  // guess
+    bool mUnknown04;                    // guess: +0x04
+    cRZCriticalSection mLock;           // guess: +0x08
+    bool mUnknown10;                    // guess: +0x10
+    std::vector<cRZString> mFilterNames;  // guess: +0x14
+    long mUnknown20;                    // guess: +0x20
 };
 
 // guess: stands in for the constructor, so the vtable and the deleting destructor are emitted here
 cRZMemoryReport::cRZMemoryReport() {}
+
+cRZMemoryReport::~cRZMemoryReport() {
+    // The game deletes the registered modules one by one and checks for null first.
+    for (std::vector<cMemoryModule*>::iterator it = gModules.begin(); it != gModules.end(); ++it) {
+        if (*it != 0)
+            delete *it;
+    }
+    // mFilterNames and mLock are destroyed here (implicitly, after the body).
+}
 
 void cRZMemoryReport::RegisterModule(const char* name, long& id, bool a, bool b, long c, cRZMemoryHook* hook) {
     if (gModules.capacity() < 30)
