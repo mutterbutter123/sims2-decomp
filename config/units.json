@@ -11614,11 +11614,29 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioAmbienceGlobalPrimitiveIsNotSpring.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAudioAmbienceGlobalPrimitiveIsNotSpring@@UAEPAXI@Z": "a0234e6f",
+   "?GetValue@cTSAudioAmbienceGlobalPrimitiveIsNotSpring@@UAEMXZ": "a0235f36"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioAmbienceGlobalPrimitiveIsNotSummer.cpp": {
   "category": "game",
   "functions": {
    "??_GcTSAudioAmbienceGlobalPrimitiveIsNotSummer@@UAEPAXI@Z": "a0234e94",
    "?GetValue@cTSAudioAmbienceGlobalPrimitiveIsNotSummer@@UAEMXZ": "a0235f5a"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSAudioAmbienceGlobalPrimitiveIsNotTropicalNHD.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAudioAmbienceGlobalPrimitiveIsNotTropicalNHD@@UAEPAXI@Z": "a0234eb9",
+   "?GetValue@cTSAudioAmbienceGlobalPrimitiveIsNotTropicalNHD@@UAEMXZ": "a0235f7f"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -11718,6 +11736,15 @@
   "functions": {
    "??_GcTSAudioAmbienceGlobalPrimitiveIsSummer@@UAEPAXI@Z": "a0235075",
    "?GetValue@cTSAudioAmbienceGlobalPrimitiveIsSummer@@UAEMXZ": "a02361ab"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSAudioAmbienceGlobalPrimitiveIsWinter.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAudioAmbienceGlobalPrimitiveIsWinter@@UAEPAXI@Z": "a02350bf",
+   "?GetValue@cTSAudioAmbienceGlobalPrimitiveIsWinter@@UAEMXZ": "a02361f2"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -11903,6 +11930,15 @@
   "category": "game",
   "functions": {
    "??_GcTSAudioAmbiencePartitionPrimitiveIsEmpty@@UAEPAXI@Z": "a023481d"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSAudioAmbiencePartitionPrimitiveIsFlora.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAudioAmbiencePartitionPrimitiveIsFlora@@UAEPAXI@Z": "a0234842",
+   "?Test@cTSAudioAmbiencePartitionPrimitiveIsFlora@@UAE_NPAVcITSAudioAmbienceScenePartition@@PBI@Z": "a0234bc4"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -21096,6 +21132,24 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolUndoableDeckFoundation.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolUndoableDeckFoundation@@UAEPAXI@Z": "a06bc791",
+   "?CommitSelf@cTSUserToolUndoableDeckFoundation@@UAEIXZ": "a06bc8eb"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSUserToolUndoableNHoodObject.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolUndoableNHoodObject@@UAEPAXI@Z": "a06bff56",
+   "?CommitSelf@cTSUserToolUndoableNHoodObject@@UAEIXZ": "a06c02f4"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolUndoableObject.cpp": {
   "category": "game",
   "functions": {
@@ -21207,6 +21261,15 @@
    "?CommitSelf@cTSUserToolUndoablePool@@UAEJXZ": "a06bf311",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy@?$vector@UPool@cTSUserToolUndoablePool@@V?$allocator@UPool@cTSUserToolUndoablePool@@@std@@@std@@AAEXXZ": "a06bf584"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSUserToolUndoableRoof.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolUndoableRoof@@UAEPAXI@Z": "a06bdee8",
+   "?CommitSelf@cTSUserToolUndoableRoof@@UAEIXZ": "a06be34f"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -23158,6 +23221,15 @@
   "locals": {
    "__ehhandler$?CreateAndRegisterHeadlineEffectTexture@cTSUIPaintingService@@UAEHJAAVcIGZString@@@Z": "a0d5a819"
   },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSUIPauseButtonHandler.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUIPauseButtonHandler@@UAEPAXI@Z": "a0774c8c",
+   "?OnCommand@cTSUIPauseButtonHandler@@UAE_NII@Z": "a0774ebf"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "src/TSUI/cTSUIPauseIndicator.cpp": {
@@ -30634,6 +30706,23 @@
   },
   "locals": {},
   "profile": "cpp"
+ },
+ "src/misc/AnyFloat32.cpp": {
+  "category": "game",
+  "functions": {
+   "?Compare@AnyFloat32@@UBEHABVcIGZAny@@@Z": "a01befac"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/misc/AnySint32.cpp": {
+  "category": "game",
+  "functions": {
+   "?Clone@AnySint32@@UBEPAVcIGZAny@@XZ": "a01bef56",
+   "?Compare@AnySint32@@UBEHABVcIGZAny@@@Z": "a01befcf"
+  },
+  "locals": {},
+  "profile": "cpp_size"
  },
  "src/misc/AnyString.cpp": {
   "category": "game",
