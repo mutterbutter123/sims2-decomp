@@ -5905,6 +5905,7 @@
   "category": "game",
   "functions": {
    "?DoMessage@cGZWinOutline@@UAE_NAAUcGZMessage@@@Z": "a095f65d",
+   "?GetColor@cGZWinOutline@@UAEXHAAE00@Z": "a095f9b6",
    "?GetDarkOutlineColor@cGZWinOutline@@UAEIXZ": "a095fa59",
    "?GetFillColor@cGZWinOutline@@UAEIXZ": "a095fa51",
    "?GetLightOutlineColor@cGZWinOutline@@UAEIXZ": "a095fa23",
@@ -5916,7 +5917,8 @@
    "?SetColor@cGZWinOutline@@UAEXHJJJ@Z": "a095fbdf",
    "?SetDarkOutlineColor@cGZWinOutline@@UAEXI@Z": "a095fca1",
    "?SetFillColor@cGZWinOutline@@UAEXI@Z": "a095fc91",
-   "?SetLightOutlineColor@cGZWinOutline@@UAEXI@Z": "a095fc53"
+   "?SetLightOutlineColor@cGZWinOutline@@UAEXI@Z": "a095fc53",
+   "?Win64@cGZWinOutline@@UAEXJJJJ@Z": "a095fbb3"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -27660,6 +27662,7 @@
    "??_G?$pair@$$CBIVcTSUIGroupInfoRef@@@std@@QAEPAXI@Z": "a021455d",
    "??_GcNeighborRef@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcManageGroups@@UAEPAXI@Z": "a06e6ca4",
+   "?Accept@cTSWinProcManageGroups@@UAEXXZ": "a06e6cc6",
    "?CancelGroupName@cTSWinProcManageGroups@@QAEXXZ": "a06e879a",
    "?DoWinProcMessage@cTSWinProcManageGroups@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06e7960",
    "?FillEligibleList@cTSWinProcManageGroups@@QAEXXZ": "a06e71f2",
