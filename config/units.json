@@ -6885,6 +6885,14 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cHTMLLayout_size.cpp": {
+  "category": "game",
+  "functions": {
+   "?ToWindow@cHTMLLayout@@QAEXABUcRZRect@@AAU2@@Z": "a097d26b"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cHTMLTABLE_dtor.cpp": {
   "category": "game",
   "functions": {
