@@ -28,7 +28,7 @@ public:
     virtual void Set09();
     virtual void Set10();
     virtual void Set11();
-    virtual void Set12();
+    virtual void Set12(const cGZPropertySetT& other);
     virtual ~cGZPropertySetT();
 
     char mData[0x14];  // guess
@@ -43,25 +43,51 @@ public:
     char mData[0x10];  // guess
 };
 
-class cIGZPersistResource : public cIGZUnknown {};
+struct cGZPersistResourceKey {  // guess
+    uint32 mType;
+    uint32 mGroup;
+    uint32 mInstance;
+    uint32 mInstanceHigh;
+};
+
+class cIGZPersistResource : public cIGZUnknown {
+public:
+    virtual void Resource03();
+    virtual void Resource04();
+    virtual void Resource05();
+    virtual void Resource06();
+    virtual void Resource07();
+    virtual void Resource08();
+    virtual void Resource09();
+    virtual void Resource10();
+    virtual void Resource11();
+};
 
 class cIHitResource : public cIGZPersistResource {  // guess
 public:
-    char mKey[0x10];  // guess
+    virtual bool Read(cIGZIStream& stream, unsigned long version, cIGZUnknown* unknown);   // guess
+    virtual bool Write(cIGZOStream& stream, unsigned long version, cIGZUnknown* unknown);  // guess
+    virtual bool Clone(uint32 id, void** out);                                             // guess
+
+    cGZPersistResourceKey mKey;  // guess
 };
 
 class cHitPropertySetResource : public cGZPropertySetT<cHitPropertyTraits>, public cIHitResource {
 public:
     cHitPropertySetResource();
+    cHitPropertySetResource(const cGZPersistResourceKey& key);  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual ~cHitPropertySetResource() {}
     virtual void Resource14();
-    virtual void Resource15();
-    virtual void Resource16();
+    virtual bool Resource15(cIGZIStream& stream, unsigned long version, cIGZUnknown* unknown);  // guess
+    virtual bool Resource16(cIGZIStream& stream, unsigned long version, cIGZUnknown* unknown);  // guess
     virtual bool Write_Binary(cIGZOStream& stream, unsigned long version, cIGZUnknown* unknown);  // guess
     virtual bool Write_XML(cIGZOStream& stream, unsigned long version, cIGZUnknown* unknown);     // guess
+    virtual bool Read(cIGZIStream& stream, unsigned long version, cIGZUnknown* unknown);   // guess
+    virtual bool Write(cIGZOStream& stream, unsigned long version, cIGZUnknown* unknown);  // guess
+    virtual bool Clone(uint32 id, void** out);                                             // guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
@@ -75,4 +101,28 @@ bool cHitPropertySetResource::Write_Binary(cIGZOStream& stream, unsigned long ve
 bool cHitPropertySetResource::Write_XML(cIGZOStream& stream, unsigned long version, cIGZUnknown* unknown) {
     cPropertySetStreamer streamer;
     return streamer.Write(stream, this, 1);
+}
+
+bool cHitPropertySetResource::Read(cIGZIStream& stream, unsigned long version, cIGZUnknown* unknown) {
+    if (mKey.mType != 0xebfee345) {
+        if (mKey.mType != 0xebfee349)
+            return false;
+        return Resource15(stream, version, unknown);
+    }
+    return Resource16(stream, version, unknown);
+}
+
+bool cHitPropertySetResource::Write(cIGZOStream& stream, unsigned long version, cIGZUnknown* unknown) {
+    if (mKey.mType != 0xebfee345) {
+        if (mKey.mType != 0xebfee349)
+            return false;
+        return Write_XML(stream, version, unknown);
+    }
+    return Write_Binary(stream, version, unknown);
+}
+
+bool cHitPropertySetResource::Clone(uint32 id, void** out) {
+    cHitPropertySetResource* copy = new cHitPropertySetResource(mKey);
+    copy->Set12(*static_cast<cGZPropertySetT<cHitPropertyTraits>*>(this));
+    return copy->QueryInterface(id, out);
 }

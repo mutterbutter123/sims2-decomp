@@ -455,11 +455,11 @@ class cITSObjectDialog : public cIGZUnknown {
 public:
     virtual void Dialog03() = 0;
     virtual void Dialog04() = 0;  // guess
-    virtual void Dialog05() = 0;  // guess
+    virtual void SetTarget(void* target) = 0;
     virtual void Dialog06() = 0;  // guess
     virtual void Dialog07() = 0;  // guess
     virtual void Dialog08() = 0;  // guess
-    virtual void Dialog09() = 0;  // guess
+    virtual void Accept() = 0;
     virtual void Dialog10() = 0;  // guess
     virtual cRZString& GetName();  // guess
 };
@@ -511,6 +511,9 @@ public:
     virtual int GetAge();
     virtual int GetGender();
     virtual std::set<long> GetValidBinIndices();
+
+    virtual void SetTarget(void* target);
+    virtual void Accept();
 
     void SaveCartForOwnableCommunityLot();  // guess
     void SaveCartStandard();  // guess
@@ -819,6 +822,16 @@ bool cTSWinProcJewelryPurchaseDialog::GetIsWorn(const cGZPersistResourceKey& key
         }
     }
     return false;
+}
+
+void cTSWinProcJewelryPurchaseDialog::SetTarget(void* target) {
+    mStatus = 0;
+    mObject.mPtr = static_cast<cIGZUnknown*>(target);
+}
+
+void cTSWinProcJewelryPurchaseDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
 }
 
 // Not matching yet

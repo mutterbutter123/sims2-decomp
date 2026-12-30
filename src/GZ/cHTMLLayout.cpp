@@ -1,3 +1,4 @@
+#include <list>
 #include <vector>
 
 #include "IGZUnknown.h"
@@ -31,6 +32,21 @@ public:
     long mUnknown38;   // guess
     long mUnknown3C;   // guess
     long mLeftMargin;  // guess
+};
+
+class cHTMLInlineElement {  // guess
+public:
+    virtual uint32 Entry00();  // guess
+};
+
+class cHTMLLayout : public cHTMLDrawContext {  // guess
+public:
+    void Append(cHTMLInlineElement* element);          // guess
+
+    char mUnknown44[8];                     // guess
+    std::list<cHTMLInlineElement*> mLines;  // guess
+    std::vector<void*> mLeftEdges;          // guess
+    std::vector<void*> mRightEdges;         // guess
 };
 
 class cHTMLElement {  // guess
@@ -234,4 +250,14 @@ bool cHTMLTABLE::SetBitmap(cIGZBuffer* buffer, const cRZString* url, void* data)
     mpBackground = buffer;
     mpImageSource = 0;
     return false;
+}
+
+void cHTMLLayout::Append(cHTMLInlineElement* element) {
+    if (mLines.size() != 0) {
+        uint32 kind = element->Entry00();
+        if (mLines.back()->Entry00() != kind)
+            RenderLines(true);
+    }
+    mLines.push_back(element);
+    RenderLines(false);
 }
