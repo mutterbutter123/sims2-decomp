@@ -460,6 +460,9 @@ public:
 
 cTSWinProcNameSongDialog::cTSWinProcNameSongDialog() {}  // guess
 
+// The members' own destructors release the windows they hold.
+cTSWinProcNameSongDialog::~cTSWinProcNameSongDialog() {}
+
 bool cTSWinProcNameSongDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     switch (id) {
