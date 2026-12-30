@@ -113,3 +113,12 @@ void cTSUserToolUndoableDeckFoundation::ReverseAll() {
         Reverse(&*mEntries.begin() + i);
     }
 }
+
+// Reverses one deck foundation change: the tile's stored value is replaced by
+// the object's answer to the query, and the old value is handed back through
+// a second virtual call.
+void cTSUserToolUndoableDeckFoundation::Reverse(cAwningTile* tile) {
+    int saved = tile->mUnknown10;
+    tile->mUnknown10 = mWorld->Virtual14(tile);
+    mWorld->Virtual29(&saved);
+}
