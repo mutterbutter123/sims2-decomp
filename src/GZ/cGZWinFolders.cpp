@@ -105,7 +105,7 @@ public:
     virtual void Win63();
     virtual void Win64(long left, long top, long right, long bottom);  // guess
     virtual void Win65();
-    virtual void Win66();
+    virtual void Win66(long left, long top);  // guess
     virtual void Win67();
     virtual void Win68();
     virtual void Win69();
@@ -140,7 +140,7 @@ public:
     virtual void Win98();
     virtual void Win99();
     virtual void Win100();
-    virtual void Win101();
+    virtual bool Win101();  // guess
     virtual void Win102();
     virtual void Win103();
     virtual void Win104();
@@ -238,6 +238,8 @@ public:
     virtual bool HasName(const cIGZString& name);        // guess
 };
 
+class cGZWinFolderTab : public cIGZWinFolderTab, public cGZWin {};  // guess
+
 // Adjacent overloads get their vtable slots in reverse declaration order.
 class cIGZWinFolders : public cIGZUnknown {
 public:
@@ -296,6 +298,8 @@ public:
     virtual void GetCount(unsigned long& count);
     virtual bool GetFolderByIndex(long index, cIGZString& name);
     virtual bool GetFolderByIndex(long index, cIGZString& name, unsigned long& id);
+
+    virtual bool Win101();  // guess
 
     cGZWin& Window() { return *this; }
 
@@ -506,4 +510,15 @@ bool cGZWinFolders::Shutdown() {
     }
     mFont = 0;
     return cGZWin::Shutdown();
+}
+
+bool cGZWinFolders::Win101() {
+    if (mbDirty) RecalcTabs();
+    int row = 0;
+    for (tTabList::reverse_iterator it = mTabs.rbegin(); it != mTabs.rend(); ++it, ++row) {
+        cGZWin& tab = *static_cast<cGZWinFolderTab*>(*it);
+        tab.Win66(0, (mOutlineHeight - 4) * row);
+        tab.Win101();
+    }
+    return true;
 }

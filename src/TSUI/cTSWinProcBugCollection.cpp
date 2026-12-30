@@ -1,3 +1,4 @@
+#include "cRZString.h"
 // cTSWinProcBugCollection: the window showing the collected bugs.
 #include "cRZAutoRefCount.h"
 
@@ -182,7 +183,18 @@ public:
 };
 
 class cITSWinProcBugCollection : public cIGZUnknown {};  // guess
-class cITSObjectDialog : public cIGZUnknown {};          // guess
+class cITSObjectDialog : public cIGZUnknown {  // guess
+public:
+    virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void Dialog05();
+    virtual void Dialog06();
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Accept();  // guess
+    virtual void Dialog10();
+    virtual const cRZString& GetName();  // guess
+};
 
 class cTSWinProcBugCollection : public cRZWinProc4, public cITSWinProcBugCollection, public cITSObjectDialog {
 public:
@@ -196,6 +208,9 @@ public:
     virtual bool OnOk();                                                      // guess
     virtual bool OnCancel();                                                  // guess
     virtual bool Show();                                                      // guess
+
+    virtual void Accept();  // guess
+    virtual const cRZString& GetName();  // guess
 
     cWinPtr<cIGZWin> mWindow;                 // guess
     cWinPtr<cIGZUnknown> mList;               // guess
@@ -336,4 +351,14 @@ bool cTSWinProcBugCollection::Show() {
         }
     }
     return mWindow != 0;
+}
+
+void cTSWinProcBugCollection::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+const cRZString& cTSWinProcBugCollection::GetName() {
+    static cRZString name;
+    return name;
 }

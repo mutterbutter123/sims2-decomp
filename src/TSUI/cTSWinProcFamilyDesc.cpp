@@ -312,6 +312,7 @@ public:
 class cTSWinProcFamilyDescription : public cTSWinProcPopup, public cITSWinProcFamilyDescription {
 public:
     cTSWinProcFamilyDescription();
+    virtual ~cTSWinProcFamilyDescription() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -334,6 +335,8 @@ public:
 };
 
 cTSWinProcFamilyDescription::cTSWinProcFamilyDescription() {}
+
+cTSWinProcFamilyDescription::~cTSWinProcFamilyDescription() throw() {}
 
 bool cTSWinProcFamilyDescription::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
