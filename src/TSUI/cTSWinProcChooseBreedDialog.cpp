@@ -170,7 +170,7 @@ public:
     virtual void Editor15();
     virtual void Editor16();
     virtual void Editor17();
-    virtual void Editor18();
+    virtual void NotifyComponentChange(uint32 what);  // guess
     virtual void Editor19();
     virtual void Editor20();
     virtual void Editor21();
@@ -344,6 +344,7 @@ public:
     virtual uint32 Release();
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);  // guess
+    virtual void NotifyComponentChange(uint32 what);  // guess
     void SetOutfitPage(uint32 id);                                      // guess
 
     uint32 mUnknown340[8];  // guess
@@ -362,6 +363,8 @@ public:
     virtual uint32 GetUIScriptID();           // guess
     virtual bool OnButtonPressed(uint32 id);  // guess
     virtual bool OnOk();                      // guess
+
+    virtual void NotifyComponentChange(uint32 what);  // guess
 
     void UpdateButtons();               // guess
     void OnChangeSpecies(int species);  // guess
@@ -422,4 +425,9 @@ bool cTSWinProcChooseBreedDialog::OnOk() {
     cITSObject* object = GetTheObject();
     object->SetValue(0, GetNeighborID());
     return cTSWinProcBaseObjectDialog::OnOk();
+}
+
+void cTSWinProcChooseBreedDialog::NotifyComponentChange(uint32 what) {
+    cTSWinProcSimEditorDialog::NotifyComponentChange(what);
+    UpdateButtons();
 }
