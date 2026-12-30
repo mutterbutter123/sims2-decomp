@@ -28351,7 +28351,9 @@
  "src/TSUI/cTSWinProcOptionsPanelHouse.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcOptionsPanelHouse@@UAE@XZ": "a065152b",
    "??_GcTSWinProcOptionsPanelHouse@@UAEPAXI@Z": "a065157c",
+   "?Create@cTSWinProcOptionsPanelHouse@@SAPAVcITSWinProcOptionsPanelHouse@@XZ": "a065159b",
    "?QueryInterface@cTSWinProcOptionsPanelHouse@@UAE_NIPAPAX@Z": "a06515de",
    "?RefreshPanel@cTSWinProcOptionsPanelHouse@@UAEXXZ": "a0651633",
    "?RestoreDefaults@cTSWinProcOptionsPanelHouse@@UAEXXZ": "a0651693",
@@ -28360,6 +28362,8 @@
    "?onBtnClickedID@cTSWinProcOptionsPanelHouse@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06517b7"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcOptionsPanelHouse@@UAE@XZ": "a0d18d70",
+   "__ehhandler$?Create@cTSWinProcOptionsPanelHouse@@SAPAVcITSWinProcOptionsPanelHouse@@XZ": "a0d2220b",
    "__ehhandler$?ToggleButton@cTSWinProcOptionsPanelHouse@@UAEXI@Z": "a0d4dc60"
   },
   "profile": "cpp_size"
