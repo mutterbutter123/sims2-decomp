@@ -292,7 +292,6 @@ public:
 class cTSWinProcTurnOnOffThumbnail : public cRZWinProc4 {
 public:
     cTSWinProcTurnOnOffThumbnail();
-    virtual ~cTSWinProcTurnOnOffThumbnail();
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
@@ -311,7 +310,7 @@ public:
 
 cTSWinProcTurnOnOffThumbnail::cTSWinProcTurnOnOffThumbnail() {}  // guess
 
-cTSWinProcTurnOnOffThumbnail::~cTSWinProcTurnOnOffThumbnail() {}
+
 
 bool cTSWinProcTurnOnOffThumbnail::onAttach(cIGZWin* window, const cGZMessage& message) {
     mWindow = window;
