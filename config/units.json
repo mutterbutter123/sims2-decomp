@@ -21302,6 +21302,7 @@
  "src/TS/cTSUserToolPlaceNewLot.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSUserToolPlaceNewLot@@UAE@XZ": "a06abf3f",
    "??_GcTSUserToolPlaceNewLot@@UAEPAXI@Z": "a06abf5f",
    "?Init@cTSUserToolPlaceNewLot@@UAE_NPAVcIGZVariant@@@Z": "a06abfdc",
    "?OnDragMove@cTSUserToolPlaceNewLot@@UAEXABUcLotPoint@@@Z": "a06ac1a1",
