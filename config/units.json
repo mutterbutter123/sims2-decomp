@@ -13520,6 +13520,7 @@
    "?SetCOI@cTSCameraMouseController@@UAEXABUcVector3@@@Z": "a0cc09c0",
    "?SetCOIOffset@cTSCameraMouseController@@UAEXABUcVector3@@@Z": "a0cc09a0",
    "?SetCameraSpec@cTSCameraMouseController@@$4PPPPPPPM@A@AEXABUcTSCameraSpec@@@Z": "a0cc09d6",
+   "?SetCameraSpec@cTSCameraMouseController@@UAEXABUcTSCameraSpec@@@Z": "a0cc09e0",
    "?SetDesiredObjectPosition@cTSCameraMouseController@@UAEXABUcVector3@@@Z": "a0cc0a20",
    "?SetObjectPosition@cTSCameraMouseController@@UAEXABUcVector3@@@Z": "a0cc0a90",
    "?SetStartPosition@cTSCameraMouseController@@UAEXABUcVector3@@0@Z": "a0cc0ae0",
