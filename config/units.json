@@ -26831,6 +26831,8 @@
   "category": "game",
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSInventoryList@@QAE@XZ": "a0667cfa",
+   "??1cTSWinProcInventoryNew@@UAE@XZ": "a0668074",
    "??_GcTSWinProcInventoryNew@@UAEPAXI@Z": "a0668370",
    "?CreateThumbnail@cTSWinProcInventoryNew@@UAEPAVcTSWinProcInventoryThumbnail@@XZ": "a0669591",
    "?GetItemCount@cTSWinProcInventoryNew@@UAEHXZ": "a0669e74",
@@ -26849,6 +26851,8 @@
    "?onThumbnailClicked@cTSWinProcInventoryNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066f5ca"
   },
   "locals": {
+   "__ehhandler$??1cTSInventoryList@@QAE@XZ": "a0d18e90",
+   "__ehhandler$??1cTSWinProcInventoryNew@@UAE@XZ": "a0d18b00",
    "__ehhandler$?CreateThumbnail@cTSWinProcInventoryNew@@UAEPAVcTSWinProcInventoryThumbnail@@XZ": "a0d50747",
    "__ehhandler$?GetSelectedValue@cTSWinProcInventoryNew@@UAEHXZ": "a0d1fdfd",
    "__ehhandler$?SetThumbnailItem@cTSWinProcInventoryNew@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@I@Z": "a0d56641",
