@@ -183,7 +183,7 @@ public:
     virtual void Win160();
     virtual void Win161();
     virtual void Win162();
-    virtual void Win163();
+    virtual bool Win163(cIGZWin* window);  // guess
     virtual void Win164();
     virtual void Win165();
     virtual void Win166(uint32 id, uint32 message, cIGZWin* sender, long data1, long data2);  // guess
@@ -202,6 +202,8 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
     bool IsVisible();
+    bool IsOnTop();
+    virtual ~cGZWin();
 
     char mUnknown04[0x58];
     uint32 mID;  // guess
@@ -218,11 +220,15 @@ public:
     virtual void Timer5();
     virtual void Timer6();
     virtual void Stop();  // guess
-    virtual void Timer8();
+    virtual bool IsRunning();  // guess
     virtual void SetCallback(void (*callback)(void*), void* data);  // guess
 };
 
-class cRZTimer : public cIGZTimer {};  // guess
+class cRZTimer : public cIGZTimer {  // guess
+public:
+    ~cRZTimer();
+    char mTimerState[0x24];  // guess
+};
 
 // Adjacent overloads get their vtable slots in reverse declaration order.
 class cIGZWinScrollbar2 : public cIGZUnknown {
@@ -255,6 +261,9 @@ public:
 class cGZWinScrollbar2 : public cGZWin, public cIGZWinScrollbar2 {
 public:
     cGZWinScrollbar2();
+    virtual ~cGZWinScrollbar2();
+    virtual void Win64(long left, long top, long right, long bottom);  // guess
+    virtual bool Win163(cIGZWin* window);  // guess
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -476,4 +485,27 @@ void cGZWinScrollbar2::TimerCallback(void* data) {
     cGZWinScrollbar2* bar = static_cast<cGZWinScrollbar2*>(data);
     bar->Timer().SetInterval(70);
     bar->PostMessageToWindow(bar, 0x8b443261, 0, 0, 0);
+}
+
+// Not matching yet
+cGZWinScrollbar2::~cGZWinScrollbar2() {}
+
+void cGZWinScrollbar2::Win64(long left, long top, long right, long bottom) {
+    if (mDirtyFlags & 1) CalcImageSizes();
+    if (mOrientation == 0) {
+        if (mMinimumSize.mHeight) bottom = top + mMinimumSize.mHeight;
+    } else {
+        if (mMinimumSize.mWidth) right = left + mMinimumSize.mWidth;
+    }
+    cIGZWin::Win64(left, top, right, bottom);
+    mDirtyFlags |= 2;
+}
+
+bool cGZWinScrollbar2::Win163(cIGZWin*) {
+    if (!IsOnTop() && mPressedPart) {
+        mPressedPart = 0;
+        Invalidate();
+    }
+    if (Timer().IsRunning()) Timer().Stop();
+    return false;
 }
