@@ -24211,6 +24211,9 @@
  },
  "src/TSUI/cTSUIThumbnailService.cpp": {
   "category": "game",
+  "copies": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@std@@PAX@std@@@1@PAU01@@Z": "a072544e"
+  },
   "functions": {
    "??$?0ABVcTSUIThumbCacheEntry@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@VcTSUIThumbCacheEntry@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@VcTSUIThumbCacheEntry@@PAX@std@@@1@ABVcTSUIThumbCacheEntry@@@Z": "a0725127",
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
@@ -24297,7 +24300,6 @@
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Deallocate_for_capacity@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAXAAV?$allocator@D@2@QADI@Z": "a0141443",
    "?_Tidy@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@std@@@std@@@std@@@std@@@std@@@std@@QAEXXZ": "a014416d",
-   "?_Tidy@?$list@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@std@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@std@@@2@@std@@AAEXXZ": "a0222096",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?_Unchecked_erase@?$list@VcTSUIThumbCacheEntry@@V?$allocator@VcTSUIThumbCacheEntry@@@std@@@std@@AAEPAU?$_List_node@VcTSUIThumbCacheEntry@@PAX@2@QAU32@@Z": "a072caf5",
    "?clear@?$_Tree@V?$_Tmap_traits@IV?$cRZAutoRefCount@VcIGZUnknown@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a0217ec1",
