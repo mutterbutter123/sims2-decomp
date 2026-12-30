@@ -479,6 +479,17 @@ bool cTSWinProcCustomPlaylistDialog::DoMessage(cIGZMessage2* message) {
     return false;
 }
 
+void cTSWinProcCustomPlaylistDialog::UpdateSelection() {
+    if (mListBox) {
+        int selection = mListBox->List43();
+        mAddButton->AsIGZWin()->SetFlag(2, selection != -1);
+        mCloseButton->AsIGZWin()->SetFlag(2, selection != -1);
+    } else {
+        mAddButton->AsIGZWin()->SetFlag(2, false);
+        mCloseButton->AsIGZWin()->SetFlag(2, false);
+    }
+}
+
 // The game's symbol for this routine is UpdateButtons, but it is the dialog's
 // close handler: it hides the window and releases the managed extra reference.
 void cTSWinProcCustomPlaylistDialog::UpdateButtons() {
