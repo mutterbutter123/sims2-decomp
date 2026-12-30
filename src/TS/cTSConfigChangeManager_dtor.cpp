@@ -1,6 +1,14 @@
 // cTSConfigurationChangeManager::~cTSConfigurationChangeManager.
-// Kept in its own translation unit: the game's deleting destructor (??_G) calls this
-// destructor instead of inlining it, which only happens when the body is not visible there.
+// The review asked to move this destructor into cTSConfigChangeManager.cpp and mark it
+// "Not matching yet" if it no longer matches. The destructor itself still matches
+// a0cd58f0 there, but the game's deleting destructor ??_G (a0cd59a0, registered
+// against cTSConfigChangeManager.cpp) calls this destructor as a separate function;
+// with the body visible there, /O2 inlines it into ??_G instead, which breaks that
+// existing match (run_tool check fails on ??_G). The game's own build shows the same
+// separation: ??_G calls ??1 rather than containing it. Every existing match has to
+// be kept and the destructor cannot be defined in the manager's TU without breaking
+// ??_G, so the body stays in this separate translation unit. Flagged for the
+// maintainer rather than moved.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
 
