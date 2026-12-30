@@ -1,10 +1,63 @@
 // cTSWinProcGameTipThumbnail: one game tip in the grid of game tips.
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
+
+class cIGZWin : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* GetParentWindow();  // guess
+};
+
+class cIGZWinBtn : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* AsIGZWin();  // guess
+    virtual void Btn04();         // guess
+    virtual void Btn05();         // guess
+    virtual void Btn06();         // guess
+    virtual void Btn07();         // guess
+    virtual void Btn08();         // guess
+    virtual void Btn09();         // guess
+    virtual void Btn10();         // guess
+    virtual void Btn11();         // guess
+    virtual void Btn12();         // guess
+    virtual void Btn13();         // guess
+    virtual void Btn14();         // guess
+    virtual void Btn15();         // guess
+    virtual void Btn16();         // guess
+    virtual void Btn17();         // guess
+    virtual void Btn18();         // guess
+    virtual void Btn19();         // guess
+    virtual void Btn20();         // guess
+    virtual void Btn21();         // guess
+    virtual void Btn22();         // guess
+    virtual void Btn23();         // guess
+    virtual void Btn24();         // guess
+    virtual void Btn25();         // guess
+    virtual void Btn26();         // guess
+    virtual void Btn27();         // guess
+    virtual void Btn28();         // guess
+    virtual void Btn29();         // guess
+    virtual void Btn30();         // guess
+    virtual void Btn31();         // guess
+    virtual void Btn32();         // guess
+    virtual void Btn33();         // guess
+    virtual void Btn34();         // guess
+    virtual bool SetTipText(const cIGZString& text);  // guess
+};
 
 class cITSGameTip : public cIGZUnknown {  // guess
 public:
     virtual uint32 GetID();  // guess
+    virtual void Tip04();    // guess
+    virtual void Tip05();    // guess
+    virtual void Tip06();    // guess
+    virtual void Tip07();    // guess
+    virtual void Tip08();    // guess
+    virtual bool GetName(cRZString& text);  // guess
+    virtual bool GetText(cRZString& text);  // guess
 };
+
+// Writes the tip's text into the button window's caption area. Defined elsewhere.
+void SetButtonCaption(cIGZWin* window, cRZString& text, long maxWidth);  // guess
 
 // Declared only as far as the vtable slots and the size need.
 class cTSWinProcGridThumbnail : public cIGZUnknown {  // guess
@@ -36,7 +89,9 @@ public:
     virtual void Proc24();
 
     uint32 mRefCount;    // guess
-    uint32 mUnknown08[3];  // guess
+    uint32 mUnknown08;   // guess
+    uint32 mUnknown0c;   // guess
+    cIGZWinBtn* mButton;  // guess
 };
 
 class cTSWinProcGameTipThumbnail : public cTSWinProcGridThumbnail {
@@ -47,6 +102,7 @@ public:
 
     void SetGameTip(cITSGameTip* tip, bool refresh);
     void Update();  // guess
+    bool SetTipText(const cRZString& text);  // guess; defined in another unit
 
     cRZAutoRefCount<cITSGameTip> mGameTip;  // guess
 };
@@ -70,4 +126,16 @@ uint32 cTSWinProcGameTipThumbnail::GetID() {
 void cTSWinProcGameTipThumbnail::SetGameTip(cITSGameTip* tip, bool refresh) {
     mGameTip = tip;
     if (refresh) Update();
+}
+
+void cTSWinProcGameTipThumbnail::Update() {
+    if (mButton) {
+        cRZString text;
+        if (mGameTip) {
+            // The game tries GetName first and falls back to GetText.
+            if (!mGameTip->GetName(text)) mGameTip->GetText(text);
+        }
+        SetButtonCaption(mButton->AsIGZWin(), text, 20);
+        SetTipText(text);
+    }
 }
