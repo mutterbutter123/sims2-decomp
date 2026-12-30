@@ -563,12 +563,12 @@
    "bytes": 12186414
   },
   "matched": {
-   "functions": 16047,
-   "bytes": 1331398
+   "functions": 16053,
+   "bytes": 1331685
   },
   "game": {
-   "functions": 15621,
-   "bytes": 1244553
+   "functions": 15627,
+   "bytes": 1244840
   },
   "library": {
    "functions": 426,
@@ -583,8 +583,8 @@
      "bytes": 153642
     },
     "matched": {
-     "functions": 3087,
-     "bytes": 29228
+     "functions": 3088,
+     "bytes": 29234
     }
    },
    {
@@ -595,8 +595,8 @@
      "bytes": 621302
     },
     "matched": {
-     "functions": 6769,
-     "bytes": 255927
+     "functions": 6772,
+     "bytes": 256068
     }
    },
    {
@@ -607,8 +607,8 @@
      "bytes": 2618986
     },
     "matched": {
-     "functions": 5214,
-     "bytes": 649484
+     "functions": 5216,
+     "bytes": 649624
     }
    },
    {
