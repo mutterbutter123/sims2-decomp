@@ -126,7 +126,9 @@ public:
     virtual bool DoMessage(cIGZMessage2* message);
     virtual bool SwapModel(cITSObject* object, short oldModel, short newModel, long cost);
 
-    void ApplySwaps();  // guess
+    short GetModel(cITSObject* object);  // guess
+    void SetModel(cITSObject* object, short model);  // guess
+    void ReverseAll();  // guess
 
     std::vector<cVariantRef> mSwaps;  // guess
 };
@@ -136,9 +138,19 @@ cTSUserToolUndoableObjectModelSwap::~cTSUserToolUndoableObjectModelSwap() {
 }
 
 uint32 cTSUserToolUndoableObjectModelSwap::CommitSelf() {
-    ApplySwaps();
+    ReverseAll();
     mSwaps.clear();
     return 0;
+}
+
+void cTSUserToolUndoableObjectModelSwap::ReverseAll() {
+    for (std::vector<cVariantRef>::iterator it = mSwaps.begin(); it != mSwaps.end(); ++it) {
+        cITSObject* object = it->mObject;
+        short oldModel = static_cast<short>(it->mOldModel);
+        short currentModel = GetModel(object);
+        SetModel(object, oldModel);
+        it->mOldModel = currentModel;
+    }
 }
 
 bool cTSUserToolUndoableObjectModelSwap::DoMessage(cIGZMessage2* message) {

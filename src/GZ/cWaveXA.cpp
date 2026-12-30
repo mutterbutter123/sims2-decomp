@@ -17,7 +17,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual void Source03();  // guess
-    virtual void Source04();  // guess
+    virtual bool SetFileName(const char* name);  // guess
     virtual bool GetFileName(cIGZString& name);  // guess
     virtual void Source06();  // guess
     virtual bool Close();  // guess
@@ -198,6 +198,11 @@ bool cGZWave::Rewind() {
 bool cWaveXA::GetFileName(cIGZString& name) {
     cRZString temp(mFileName, 0, -1);
     name.Copy(temp);
+    return true;
+}
+
+bool cWaveXA::SetFileName(const char* name) {
+    mFileName.assign(name);
     return true;
 }
 
