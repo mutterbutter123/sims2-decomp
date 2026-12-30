@@ -25078,6 +25078,7 @@
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?onBtnToggledID@cTSWinProcBuildPanel@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0637e4b",
    "?onCommand@cTSWinProcBuildPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0637ee7",
    "?onDetach@cTSWinProcBuildPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0637f4a"
   },
