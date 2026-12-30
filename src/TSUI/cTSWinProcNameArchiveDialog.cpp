@@ -79,7 +79,7 @@ public:
     virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
     virtual void Win46();
     virtual void Win47();
-    virtual void Win48();
+    virtual const char* GetInitialValue();  // guess
     virtual int GetWidth();  // guess
     virtual int GetHeight();  // guess
     virtual void Win51();
@@ -93,7 +93,7 @@ public:
     virtual void Win59();
     virtual void Win60();
     virtual void Win61();
-    virtual void SetSize(int width, int height);  // guess
+    virtual void ShowPrompt();  // guess
     virtual void Win63();
     virtual void Win64();
     virtual void Win65();
@@ -173,6 +173,7 @@ public:
     virtual ~cTSWinProcBaseUIDialog();
     virtual void UIDialog29();  // guess
     long Display(uint32 flags);  // guess
+    void Load();  // guess
 
     uint32 mUnknown0c;  // guess
     uint32 mUnknown10;  // guess
@@ -180,7 +181,7 @@ public:
 
 class cTSWinProcNameArchiveDialog : public cTSWinProcBaseUIDialog {
 public:
-    cTSWinProcNameArchiveDialog();
+    cTSWinProcNameArchiveDialog(bool loadWindow);  // guess
     virtual ~cTSWinProcNameArchiveDialog();
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
@@ -189,6 +190,10 @@ public:
     virtual void UpdateControls();     // guess
     virtual bool Show();               // guess
 
+    void SetKind(long kind, bool show);      // guess
+    bool GetName(cIGZString* out);           // guess
+    bool GetDescription(cIGZString* out);    // guess
+    void ShowPrompts();                      // guess
     bool CanAccept();  // guess
 
     long mMode;                        // guess
@@ -197,7 +202,15 @@ public:
     cWinPtr<cIGZWin> mTitle;           // guess
 };
 
-cTSWinProcNameArchiveDialog::cTSWinProcNameArchiveDialog() {}  // guess
+cTSWinProcNameArchiveDialog::cTSWinProcNameArchiveDialog(bool loadWindow) {  // guess
+    mMode = 0;
+    mNameEdit = 0;
+    mDescriptionEdit = 0;
+    mTitle = 0;
+    if (loadWindow) Load();
+}
+
+cTSWinProcNameArchiveDialog::~cTSWinProcNameArchiveDialog() {}
 
 bool cTSWinProcNameArchiveDialog::onAttach(cIGZWin* window, const cGZMessage& message) {
     if (!cTSWinProcBaseDialog::onAttach(window, message)) return false;
