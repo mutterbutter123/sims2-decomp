@@ -183,6 +183,8 @@ class cTSWinProcOptionsSubPanel : public cRZWinProc4,
                                   public cITSWinProcOptionsSubPanel,
                                   public cIGZMessageTarget2 {  // guess
 public:
+    cTSWinProcOptionsSubPanel();  // guess
+    virtual ~cTSWinProcOptionsSubPanel();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -199,7 +201,7 @@ class cITSWinProcOptionsPanelHouse : public cIGZUnknown {};  // guess
 class cTSWinProcOptionsPanelHouse : public cTSWinProcOptionsSubPanel, public cITSWinProcOptionsPanelHouse {
 public:
     cTSWinProcOptionsPanelHouse();
-    virtual ~cTSWinProcOptionsPanelHouse();
+    virtual ~cTSWinProcOptionsPanelHouse() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -208,11 +210,22 @@ public:
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
     virtual void ToggleButton(uint32 id);                                     // guess
     virtual void RestoreDefaults();                                           // guess
+    static cITSWinProcOptionsPanelHouse* Create();                           // guess
 
     cWinRef<cIGZWin> mPanel;  // guess
 };
 
+// The base constructor and the member initializers are emitted by the compiler.
+// Not matching yet
 cTSWinProcOptionsPanelHouse::cTSWinProcOptionsPanelHouse() {}  // guess
+
+cTSWinProcOptionsPanelHouse::~cTSWinProcOptionsPanelHouse() throw() {
+    // The game doesn't check anything else here either.
+}
+
+cITSWinProcOptionsPanelHouse* cTSWinProcOptionsPanelHouse::Create() {
+    return new cTSWinProcOptionsPanelHouse;
+}
 
 bool cTSWinProcOptionsPanelHouse::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
