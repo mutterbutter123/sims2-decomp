@@ -2,6 +2,7 @@
 #include <set>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 struct cGZMessage {  // guess
     uint32 m0;  // guess
@@ -382,6 +383,15 @@ public:
 class cITSObjectDialog : public cIGZUnknown {
 public:
     virtual void Dialog03() = 0;
+    virtual void Dialog04() = 0;
+    virtual void Dialog05() = 0;
+    virtual void Dialog06() = 0;
+    virtual void Dialog07() = 0;
+    virtual void Dialog08() = 0;
+    virtual void Accept() = 0;  // guess
+    virtual void Dialog10() = 0;
+    virtual cRZString* GetName() = 0;  // guess
+    virtual void Dialog12() = 0;
 };
 
 class cITSWinProcClothingTryOnDialog : public cIGZUnknown {  // guess
@@ -412,6 +422,8 @@ public:
     virtual void SyncGrids();                  // guess
 
     virtual bool GetIsInFamilyClothingBin(const cGZPersistResourceKey& key);
+    virtual void Accept();  // guess
+    virtual cRZString* GetName();  // guess
 
     cDialogPtr<cIGZWin> mWindow;                    // guess
     cDialogPtr<cITSClothingGrid> mGrid;             // guess
@@ -591,5 +603,15 @@ void cTSWinProcClothingTryOnDialog::SyncGrids() {
 bool cTSWinProcClothingTryOnDialog::GetIsInFamilyClothingBin(const cGZPersistResourceKey& key) {
     std::set<cGZPersistResourceKey>::iterator found = mFamilyKeys.find(key);
     return found != mFamilyKeys.end();
+}
+
+void cTSWinProcClothingTryOnDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+cRZString* cTSWinProcClothingTryOnDialog::GetName() {
+    static cRZString name;
+    return &name;
 }
 

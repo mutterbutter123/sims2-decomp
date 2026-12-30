@@ -265,7 +265,8 @@ bool cRZMessage2NetStandard::Read(cIGZIStream& stream) {
     return true;
 }
 
-cRZMessage2Standard::cRZMessage2Standard() : mRefCount(0), mFlags(0), mType(0) {}
+cRZMessage2Standard::cRZMessage2Standard()
+    : mRefCount(0), mFlags(0), mType(0), mData{0, 0, 0, 0} {}
 
 cRZMessage2Standard::~cRZMessage2Standard() {}
 
