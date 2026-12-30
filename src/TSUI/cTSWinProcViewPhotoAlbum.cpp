@@ -214,7 +214,95 @@ public:
     char mData[0x40];  // guess
 };
 
-class cITSObjectDialog : public cIGZUnknown {};          // guess
+class cBindInfo;
+
+class cBindTarget : public cIGZUnknown {  // guess
+public:
+    virtual void Target03();
+    virtual void Target04();
+    virtual void Target05();
+    virtual void Target06();
+    virtual void Target07();
+    virtual void Target08();
+    virtual void Target09();
+    virtual void Target10();
+    virtual void Target11();
+    virtual short GetIndex();  // guess
+};
+
+class cBindManager : public cIGZUnknown {  // guess
+public:
+    virtual void Lookup03();
+    virtual void Lookup04();
+    virtual void Lookup05();
+    virtual void Lookup06();
+    virtual void Lookup07();
+    virtual void Lookup08();
+    virtual void Lookup09();
+    virtual void Lookup10();
+    virtual void Lookup11();
+    virtual void Lookup12();
+    virtual void Lookup13();
+    virtual void Lookup14();
+    virtual void Lookup15();
+    virtual void Lookup16();
+    virtual void Lookup17();
+    virtual void Lookup18();
+    virtual void Lookup19();
+    virtual void Lookup20();
+    virtual void Lookup21();
+    virtual void Lookup22();
+    virtual void Lookup23();
+    virtual void Lookup24();
+    virtual void Lookup25();
+    virtual void Lookup26();
+    virtual void Lookup27();
+    virtual void Lookup28();
+    virtual cIGZUnknown* GetObject(int index);  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void Sim03();
+    virtual void Sim04();
+    virtual void Sim05();
+    virtual void Sim06();
+    virtual void Sim07();
+    virtual void Sim08();
+    virtual void Sim09();
+    virtual void Sim10();
+    virtual void Sim11();
+    virtual void Sim12();
+    virtual void Sim13();
+    virtual void Sim14();
+    virtual void Sim15();
+    virtual void Sim16();
+    virtual void Sim17();
+    virtual void Sim18();
+    virtual void Sim19();
+    virtual void Sim20();
+    virtual void Sim21();
+    virtual void Sim22();
+    virtual void Sim23();
+    virtual void Sim24();
+    virtual void Sim25();
+    virtual cBindManager* GetBindManager();  // guess
+};
+
+cIGZSimManager* GetSimManager();
+
+class cITSObjectDialog : public cIGZUnknown {  // guess
+public:
+    virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void Dialog05();
+    virtual void Bind(cBindTarget* target, cBindInfo* info);  // guess
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Dialog09();
+    virtual void Dialog10();
+    virtual const cRZString& GetName();  // guess
+};
 class cITSWinProcViewPhotoAlbum : public cIGZUnknown {};  // guess
 
 class cTSWinProcViewPhotoAlbum : public cRZWinProc4,
@@ -223,6 +311,8 @@ class cTSWinProcViewPhotoAlbum : public cRZWinProc4,
                                  public cITSWinProcViewPhotoAlbum {
 public:
     virtual ~cTSWinProcViewPhotoAlbum();
+    virtual void Bind(cBindTarget* target, cBindInfo* info);  // guess
+    virtual const cRZString& GetName();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -247,7 +337,8 @@ public:
     cRZAutoRefCount<cITSPreviewThumbnail> mThumbnail;    // guess
     uint32 m5c[4];                                       // guess
     int mStatus;                                         // guess
-    uint32 m70[2];                                       // guess
+    void* mTarget;  // guess
+    cIGZUnknown* mBoundObject;                                       // guess
 };
 
 cTSWinProcViewPhotoAlbum::~cTSWinProcViewPhotoAlbum() {}  // guess
@@ -347,4 +438,19 @@ bool cTSWinProcViewPhotoAlbum::DoMessage(cIGZMessage2* message) {
         return true;
     }
     return false;
+}
+
+const cRZString& cTSWinProcViewPhotoAlbum::GetName() {
+    static cRZString name;
+    return name;
+}
+
+void cTSWinProcViewPhotoAlbum::Bind(cBindTarget* target, cBindInfo*) {
+    mStatus = 0;
+    if (!mTarget || !target) return;
+    cIGZSimManager* sim = GetSimManager();
+    if (!sim) return;
+    cBindManager* manager = sim->GetBindManager();
+    if (!manager) return;
+    mBoundObject = manager->GetObject(target->GetIndex());
 }
