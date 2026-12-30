@@ -59,8 +59,8 @@ public:
     virtual void Win46();
     virtual void Win47();
     virtual void Win48();
-    virtual void Win49();
-    virtual void Win50();
+    virtual long Win49();  // guess
+    virtual long Win50();  // guess
     virtual void Win51();
     virtual void Win52();
     virtual void Win53();
@@ -111,7 +111,7 @@ public:
     virtual void Win98();
     virtual void Win99();
     virtual void Win100();
-    virtual void Win101();
+    virtual bool Draw();  // guess
     virtual void Win102();
     virtual void Win103();
     virtual void Win104();
@@ -220,7 +220,7 @@ public:
     // Not matching yet
     virtual ~cGZWinSlider() {}
     virtual bool QueryInterface(uint32 id, void** out);
-    virtual void CalculateAllMetrics();
+    virtual void UpdateTrack();  // guess
     virtual long GetPrevNextButtonWidth();
     virtual long GetPrevNextButtonHeight();
     virtual void SetThumbPosition(float pos);  // guess
@@ -228,7 +228,10 @@ public:
     uint32 mOrientation;    // 0x0fc  guess
     long mMinimumValue;     // 0x100  guess
     long mMaximumValue;     // 0x104  guess
-    char mUnknown108[0x10];  // guess
+    char mUnknown108[4];    // 0x108  guess
+    long mUnknown10C;       // 0x10c  guess
+    long mUnknown110;       // 0x110  guess
+    long mUnknown114;       // 0x114  guess
     long mTrackMargin;      // 0x118  guess
     char mUnknown11C[0x14];  // guess
     cIGZBuffer* mImage;     // 0x130  guess
@@ -259,6 +262,9 @@ public:
 class cRZStopwatch {  // guess
 public:
     cRZStopwatch(uint32 units);
+    ~cRZStopwatch();
+    uint32 GetElapsed() const;  // guess
+    void Restart();             // guess
     char mUnknown[0x18];
 };
 
@@ -266,6 +272,8 @@ class cGZWinScrollbar : public cGZWinSlider, public cIGZWinScrollbar {
 public:
     cGZWinScrollbar();
     virtual ~cGZWinScrollbar();
+    virtual bool Draw();  // guess
+    virtual void UpdateTrack();  // guess
     virtual bool Win157(long x, long y, long modifiers);  // guess
     virtual bool OnMouseMove(long x, long y, uint32 flags);  // guess
     virtual void PageUp();  // guess
@@ -273,12 +281,15 @@ public:
     virtual void LineUp();  // guess
     virtual void LineDown();  // guess
     virtual bool HitTestPart(long& part, long x, long y);  // guess
-    virtual void Scrollbar184();  // guess
-    virtual void Scrollbar185();  // guess
+    virtual long Scrollbar184();  // guess
+    virtual long Scrollbar185();  // guess
     virtual uint32 GetPagePosition();  // guess
     virtual long GetValueForPage(uint32 page);  // guess
     virtual uint32 GetLinePosition();  // guess
     virtual long GetValueForLine(uint32 line);  // guess
+
+    void DrawImage();   // guess
+    void DrawDefault(); // guess
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -316,8 +327,40 @@ cGZWinScrollbar::cGZWinScrollbar()
     mInside = true;
 }
 
-// Not matching yet
 cGZWinScrollbar::~cGZWinScrollbar() {}
+
+bool cGZWinScrollbar::Draw() {
+    if (IsOnTop() && mInside && mPressedPart >= 1 && mPressedPart <= 4) {
+        if (mStopwatch.GetElapsed() > 200) {
+            if (mPressedPart == 1)
+                PageUp();
+            else if (mPressedPart == 2)
+                PageDown();
+            else if (mPressedPart == 3)
+                LineUp();
+            else if (mPressedPart == 4)
+                LineDown();
+            mStopwatch.Restart();
+        }
+        Invalidate();
+    }
+    if (mImage)
+        DrawImage();
+    else
+        DrawDefault();
+    return true;
+}
+
+void cGZWinScrollbar::UpdateTrack() {
+    if (mOrientation == 1) {
+        mUnknown10C = Scrollbar184();
+        mUnknown114 = Win49() - Scrollbar184() - GetPrevNextButtonWidth();
+    } else {
+        mUnknown10C = Scrollbar185();
+        mUnknown114 = Win50() - Scrollbar185() - GetPrevNextButtonHeight();
+    }
+    Win174();
+}
 
 bool cGZWinScrollbar::Win157(long x, long y, long modifiers) {
     float position;
@@ -459,7 +502,7 @@ long cGZWinScrollbar::GetOrientation() {
 bool cGZWinScrollbar::SetLineCount(long count) {
     if (count == 0) return false;
     mLineSize = (mMaximumValue - mMinimumValue) / count;
-    CalculateAllMetrics();
+    UpdateTrack();
     return true;
 }
 
@@ -471,7 +514,7 @@ uint32 cGZWinScrollbar::GetLineCount() {
 bool cGZWinScrollbar::SetPageCount(long count) {
     if (count == 0) return false;
     mPageSize = (mMaximumValue - mMinimumValue) / count;
-    CalculateAllMetrics();
+    UpdateTrack();
     return true;
 }
 
@@ -483,7 +526,7 @@ uint32 cGZWinScrollbar::GetPageCount() {
 void cGZWinScrollbar::SetPageAndLineSize(long pageSize, long lineSize) {
     mPageSize = pageSize ? pageSize : mMaximumValue - mMinimumValue;
     mLineSize = lineSize ? lineSize : 1;
-    CalculateAllMetrics();
+    UpdateTrack();
 }
 
 void cGZWinScrollbar::GetPageAndLineSize(long& pageSize, long& lineSize) {
