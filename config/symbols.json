@@ -12073,6 +12073,7 @@
  "_lua_checkstack": "a0c7dca0",
  "_lua_concat": "a0c7dd00",
  "_lua_dobuffer": "a0c87270",
+ "_lua_dofile": "a0c872b0",
  "_lua_dostring": "a0c872d0",
  "_lua_dump": "a0c7dd70",
  "_lua_equal": "a0c7ddb0",
