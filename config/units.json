@@ -6040,6 +6040,8 @@
  "src/GZ/cGZWinScrollbar2.cpp": {
   "category": "game",
   "functions": {
+   "??1cGZWinScrollbar2@@UAE@XZ": "a0959799",
+   "??_GcGZWinScrollbar2@@UAEPAXI@Z": "a09597ec",
    "?DoMessage@cGZWinScrollbar2@@UAE_NAAUcGZMessage@@@Z": "a0959b69",
    "?GetMaximumValue@cGZWinScrollbar2@@UAE_NAAJ@Z": "a095ac9f",
    "?GetMinimumSize@cGZWinScrollbar2@@UAE_NAAUcRZSize@@@Z": "a095acad",
@@ -6058,7 +6060,9 @@
    "?SetValue@cGZWinScrollbar2@@UAE_NJ_N@Z": "a095b015",
    "?SetVisibleRange@cGZWinScrollbar2@@UAE_NJ_N@Z": "a095b089",
    "?Shutdown@cGZWinScrollbar2@@UAE_NXZ": "a095b0c3",
-   "?TimerCallback@cGZWinScrollbar2@@SAXPAX@Z": "a095b10e"
+   "?TimerCallback@cGZWinScrollbar2@@SAXPAX@Z": "a095b10e",
+   "?Win163@cGZWinScrollbar2@@UAE_NPAVcIGZWin@@@Z": "a0959d96",
+   "?Win64@cGZWinScrollbar2@@UAEXJJJJ@Z": "a095ae8d"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -25299,7 +25303,10 @@
    "??_GcTSWinProcCreatePhotoAlbum@@UAEPAXI@Z": "a0709436",
    "?AddSelectedEntryToAlbum@cTSWinProcCreatePhotoAlbum@@QAEXXZ": "a0709d0a",
    "?AsITSObjectDialog@cTSWinProcCreatePhotoAlbum@@UAEPAVcITSObjectDialog@@XZ": "a0709921",
+   "?Bind@cTSWinProcCreatePhotoAlbum@@UAEXPAVcBindTarget@@PAVcBindInfo@@@Z": "a070a584",
    "?Close@cTSWinProcCreatePhotoAlbum@@QAEXXZ": "a070992d",
+   "?GetName@cTSWinProcCreatePhotoAlbum@@UAEABVcRZString@@XZ": "a0709cb0",
+   "?Hide@cTSWinProcCreatePhotoAlbum@@QAE_NXZ": "a0709d84",
    "?PrepareAlbumEntry@cTSWinProcCreatePhotoAlbum@@QAEXXZ": "a07098f9",
    "?QueryInterface@cTSWinProcCreatePhotoAlbum@@UAE_NIPAPAX@Z": "a070a0aa",
    "?RemoveSelectedEntryFromAlbum@cTSWinProcCreatePhotoAlbum@@QAEXXZ": "a0709d61",
@@ -25318,6 +25325,9 @@
    "?onCommand@cTSWinProcCreatePhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070b0b6"
   },
   "locals": {
+   "?$TSS0@?1??GetName@cTSWinProcCreatePhotoAlbum@@UAEABVcRZString@@XZ@4HA": "a10dde74",
+   "??__Fname@?1??GetName@cTSWinProcCreatePhotoAlbum@@UAEABVcRZString@@XZ@YAXXZ": "a0d94b49",
+   "?name@?1??GetName@cTSWinProcCreatePhotoAlbum@@UAEABVcRZString@@XZ@4V3@A": "a10dde54",
    "__ehhandler$??0cTSWinProcCreatePhotoAlbum@@QAE@XZ": "a0d5e9e1",
    "__ehhandler$??1cTSWinProcCreatePhotoAlbum@@UAE@XZ": "a0d36090",
    "__ehhandler$?SavePainting@cTSWinProcCreatePhotoAlbum@@QAE_NXZ": "a0d36c1d",
@@ -29386,7 +29396,10 @@
   "functions": {
    "??1cTSWinProcSetMajorDialog@@UAE@XZ": "a06de0d0",
    "??_GcTSWinProcSetMajorDialog@@UAEPAXI@Z": "a06de166",
+   "?Accept@cTSWinProcSetMajorDialog@@UAEXXZ": "a06de185",
+   "?Bind@cTSWinProcSetMajorDialog@@UAEXPAVcBindTarget@@PAVcBindInfo@@@Z": "a06deeb0",
    "?DoWinProcMessage@cTSWinProcSetMajorDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06de199",
+   "?GetName@cTSWinProcSetMajorDialog@@UAEABVcRZString@@XZ": "a06de1f6",
    "?OnCancel@cTSWinProcSetMajorDialog@@UAE_NXZ": "a06de31c",
    "?OnOk@cTSWinProcSetMajorDialog@@UAE_NXZ": "a06de340",
    "?QueryInterface@cTSWinProcSetMajorDialog@@UAE_NIPAPAX@Z": "a06de896",
@@ -29395,6 +29408,9 @@
    "?onDetach@cTSWinProcSetMajorDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06df1cd"
   },
   "locals": {
+   "?$TSS0@?1??GetName@cTSWinProcSetMajorDialog@@UAEABVcRZString@@XZ@4HA": "a10dd94c",
+   "??__Fname@?1??GetName@cTSWinProcSetMajorDialog@@UAEABVcRZString@@XZ@YAXXZ": "a0d94a81",
+   "?name@?1??GetName@cTSWinProcSetMajorDialog@@UAEABVcRZString@@XZ@4V3@A": "a10dd92c",
    "__ehhandler$??1cTSWinProcSetMajorDialog@@UAE@XZ": "a0d1a1f0",
    "__ehhandler$?Show@cTSWinProcSetMajorDialog@@UAE_NXZ": "a0d54167"
   },
