@@ -1,6 +1,10 @@
 // cTSFamilyDataImportExportContext: the family id mapping used while importing or exporting families.
+#include <list>
 #include <unordered_map>
+#include <vector>
 #include "IGZUnknown.h"
+
+class cITSTerrainPaintEntry;  // guess
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -66,22 +70,22 @@ public:
     virtual void Context09();  // guess
     virtual void Context10();  // guess
     virtual void Context11();  // guess
-    virtual void Context12();  // guess
-    virtual void Context13();  // guess
+    virtual bool QueryHeld(uint32 id, void** out);  // guess
+    virtual void SetHeld(cIGZUnknown* held);  // guess
     virtual void Context14();  // guess
     virtual void Context15();  // guess
     virtual void Context16();  // guess
     virtual void Context17();  // guess
     virtual void Context18();  // guess
-    virtual void Context19();  // guess
+    virtual void CopyObjects(std::vector<const cITSTerrainPaintEntry*>& objects);  // guess
     virtual void Context20();  // guess
     virtual void Context21();  // guess
     virtual void Context22();  // guess
     virtual void Context23();  // guess
     virtual void Context24();  // guess
     virtual void Context25();  // guess
-    virtual void Context26();  // guess
-    virtual void Context27();  // guess
+    virtual void SetDestinationFrom(cIGZUnknown* source);  // guess
+    virtual bool QueryDestination(uint32 id, void** out);  // guess
 };
 
 class cITSFamilyDataImportExportContext : public cITSDataImportExportContext {};  // guess
@@ -105,10 +109,18 @@ public:
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
     virtual uint32 GetGZCLSID();
+    virtual bool QueryHeld(uint32 id, void** out);
+    virtual void SetHeld(cIGZUnknown* held);
+    virtual void CopyObjects(std::vector<const cITSTerrainPaintEntry*>& objects);
+    virtual void SetDestinationFrom(cIGZUnknown* source);
+    virtual bool QueryDestination(uint32 id, void** out);
 
     uint32 mRefCount;                               // guess
     std::unordered_map<long, long> mFamilyIdRemap;  // guess
     cGZPersistResourceKey mKey;                     // guess
+    std::list<const cITSTerrainPaintEntry*> mObjects;  // guess
+    cIGZUnknown* mHeld;                             // guess
+    cIGZUnknown* mDestination;                      // guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
@@ -174,4 +186,43 @@ bool cTSFamilyDataImportExportContext::Read(cIGZIStream& stream) {
         mFamilyIdRemap[id] = -1;
     }
     return !stream.GetError();
+}
+
+void cTSFamilyDataImportExportContext::SetHeld(cIGZUnknown* held) {
+    cIGZUnknown* old = mHeld;
+    if (held == old)
+        return;
+    if (held)
+        held->AddRef();
+    mHeld = held;
+    if (old)
+        old->Release();
+}
+
+void cTSFamilyDataImportExportContext::SetDestinationFrom(cIGZUnknown* source) {
+    if (!source)
+        return;
+    if (mDestination) {
+        cIGZUnknown* old = mDestination;
+        mDestination = 0;
+        old->Release();
+    }
+    source->QueryInterface(0x0db5c0c2, reinterpret_cast<void**>(&mDestination));
+}
+
+void cTSFamilyDataImportExportContext::CopyObjects(std::vector<const cITSTerrainPaintEntry*>& objects) {
+    for (const cITSTerrainPaintEntry* object : mObjects)
+        objects.push_back(object);
+}
+
+bool cTSFamilyDataImportExportContext::QueryHeld(uint32 id, void** out) {
+    if (mHeld)
+        return mHeld->QueryInterface(id, out);
+    return false;
+}
+
+bool cTSFamilyDataImportExportContext::QueryDestination(uint32 id, void** out) {
+    if (mDestination)
+        return mDestination->QueryInterface(id, out);
+    return false;
 }
