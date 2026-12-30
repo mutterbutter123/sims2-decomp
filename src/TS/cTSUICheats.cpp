@@ -257,7 +257,6 @@ public:
     virtual const char* GetName();
 };
 
-// Not matching yet
 void cUnlockCareerRewardsCheat::Execute(cICommandArguments* arguments) {
     if (GetNeighborhoodSystem()) {
         cITSFamilyManager* manager = GetNeighborhoodSystem()->GetFamilyManager();
@@ -265,7 +264,7 @@ void cUnlockCareerRewardsCheat::Execute(cICommandArguments* arguments) {
             int count = manager->GetCount();
             for (int i = 0; i < count; i++) {
                 cITSPersonInfo* person = manager->GetPerson(i);
-                if (!person || IsNpcPerson(person)) {
+                if (IsNpcPerson(person)) {
                     if (!IsPetPerson(person))
                         UnlockAllCareerRewards(person, true);
                 }
