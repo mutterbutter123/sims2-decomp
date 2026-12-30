@@ -25142,6 +25142,7 @@
    "??1cTSWinProcChooseBreedDialog@@UAE@XZ": "a06fc7bc",
    "??_GcTSWinProcChooseBreedDialog@@UAEPAXI@Z": "a06fc839",
    "?GetUIScriptID@cTSWinProcChooseBreedDialog@@UAEIXZ": "a06fc8ac",
+   "?NotifyComponentChange@cTSWinProcChooseBreedDialog@@UAEXI@Z": "a06fcbdd",
    "?OnOk@cTSWinProcChooseBreedDialog@@UAE_NXZ": "a06fc9dc",
    "?QueryInterface@cTSWinProcChooseBreedDialog@@UAE_NIPAPAX@Z": "a06fca18",
    "?QueryInterface@cTSWinProcSimEditorDialog@@W7AE_NIPAPAX@Z": "a07c742a",
