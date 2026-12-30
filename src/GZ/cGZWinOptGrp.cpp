@@ -841,6 +841,18 @@ bool cGZWinOptGrp::enumfunc_btncolors(cIGZWin* win, unsigned long id, void* obje
     return true;
 }
 
+// The option group's children hand back the window that carries the flags.  // guess
+class cIGZWinChildRef : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* GetFlagWin();  // slot 3 (0xc) // guess
+};
+
+bool cGZWinOptGrp::enumfunc_btnflag(cIGZWin* win, unsigned long id, void* object, void* data) {
+    cIGZWinChildRef* child = static_cast<cIGZWinChildRef*>(object);
+    child->GetFlagWin()->SetFlag(2, *static_cast<bool*>(data));
+    return true;
+}
+
 bool cGZWinOptGrp::OnCommand(uint32 command, uint32 value) {
     switch (command) {
     case 0x287259f6:
@@ -870,5 +882,6 @@ int cGZWinOptGrp::SetFlag(unsigned int flag, bool value) {
     return result;
 }
 
-// Not matching yet
-cGZWinOptGrp::~cGZWinOptGrp() {}
+cGZWinOptGrp::~cGZWinOptGrp() {
+    Shutdown();
+}
