@@ -193,7 +193,29 @@ public:
     virtual void SetMinFillValue(long value) = 0;  // guess
 };
 
-class cITSWinProcStepFillBar : public cITSWinProcFillBar {};  // guess
+class cITSWinProcStepFillBar : public cITSWinProcFillBar {  // guess
+public:
+    virtual void StepFillBar11();
+    virtual void StepFillBar12();
+    virtual void StepFillBar13();
+    virtual void StepFillBar14();
+    virtual void StepFillBar15();
+    virtual void StepFillBar16();
+    virtual void StepFillBar17();
+    virtual void StepFillBar18();
+    virtual void StepFillBar19();
+    virtual void StepFillBar20();
+    virtual void StepFillBar21();
+    virtual void StepFillBar22();
+    virtual void StepFillBar23();
+    virtual void StepFillBar24();
+    virtual void SetStep(long step);  // guess
+    virtual void StepFillBar26();
+    virtual void SetFlags(long flags);  // guess
+    virtual void StepFillBar28();
+    virtual void StepFillBar29();
+    virtual void StepFillBar30();
+};
 
 float Interpolate(float value, float inMin, float inMax, float outMin, float outMax);  // guess
 bool CreateDisabledImage(cIGZBuffer* image, uint32 iid, void** out);                  // guess
@@ -231,6 +253,8 @@ public:
     virtual void SetValue(long value, bool notify, bool animate);
     virtual void SetMaxFillValue(long value);
     virtual void SetMinFillValue(long value);
+    virtual void SetStep(long step);
+    virtual void SetFlags(long flags);
 
     cITSWinProcFillBar& FillBar() { return *this; }  // guess
     long ComputeValue(long x, long y);               // guess
@@ -525,4 +549,14 @@ void cTSWinProcStepFillBar::SendMsg(cIGZWin* target, uint32 type, uint32 data1, 
     message.data2 = reinterpret_cast<uint32>(data2);
     message.data3 = data3;
     SendMsg(target, message);
+}
+
+void cTSWinProcStepFillBar::SetStep(long step) {
+    mNumSteps = step;
+    if (step <= 0) mNumSteps = 1;
+}
+
+void cTSWinProcStepFillBar::SetFlags(long flags) {
+    mFlags = flags;
+    if (mButton) mButton->AsIGZWin()->SetFlag(1, mFlags & 1);
 }
