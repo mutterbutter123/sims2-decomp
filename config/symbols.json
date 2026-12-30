@@ -7772,6 +7772,7 @@
  "?InternalSetDocument@cGZWinHTML@@QAEEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVcRZString@@_N@Z": "a097a1c0",
  "?Interpolate@@YAMMMMMM@Z": "a0624359",
  "?Intersect@cRZRect@@QAEXABU1@0@Z": "a0373520",
+ "?Intersect@cRZRect@@QAE_NABU1@0@Z": "a0373520",
  "?Invalidate@cTSAudioAmbiencePrimitiveAggregate@@QAEXXZ": "a0243b6e",
  "?InvalidateKey@cTSUIThumbnailService@@QAE_NABUsResourceKey@@@Z": "a072b860",
  "?InvalidateLegacySupportCache@cGZDBSegmentDirectoryFiles@@QAEXABUcGZPersistResourceKey@@@Z": "a09a1df0",
