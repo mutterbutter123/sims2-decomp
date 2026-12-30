@@ -1,6 +1,8 @@
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -60,6 +62,7 @@ public:
 
 class cHTMLContainerElement : public cHTMLElement {  // guess
 public:
+    virtual ~cHTMLContainerElement();
     std::vector<cHTMLElement*> mChildren;  // guess
 };
 
@@ -73,17 +76,19 @@ public:
     virtual void Draw(cHTMLDrawContext& context);
     virtual void Accept(cHTMLVisitor* visitor);
 
-    void* mpHref;  // guess
-    void* mpName;  // guess
-    uint32 mUnknown30;  // guess
+    cRZAutoRefCount<cRZString> mpHref;  // guess
+    cRZAutoRefCount<cRZString> mpURL;   // guess
+    cRZAutoRefCount<cRZString> mpName;  // guess
 };
 
 // guess: stands in for the constructor, so the vtable and the deleting destructor are emitted here
 cHTMLAnchor::cHTMLAnchor() {}
 
 bool cHTMLAnchor::IsClickable() {
-    return mpHref || mpName;
+    return mpHref || mpURL;
 }
+
+cHTMLAnchor::~cHTMLAnchor() {}
 
 // Not matching yet
 void cHTMLAnchor::OnMouseDownL(cHTMLDrawContext& context) {
