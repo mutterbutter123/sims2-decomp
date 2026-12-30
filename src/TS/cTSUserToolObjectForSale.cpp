@@ -173,13 +173,13 @@ void cTSUserToolObjectForSale::UpdateTarget(int x, int y) {
     Highlight();
 }
 
+// Not matching yet
 void cTSUserToolObjectForSale::Highlight() {
-    // Not matching yet
     if (mFlag50) mFlag50 = mThumbnail.mPtr != 0;
 }
 
+// Not matching yet
 void cTSUserToolObjectForSale::Unhighlight() {
-    // Not matching yet
     if (mFlag50) mFlag50 = mThumbnail.mPtr != 0;
 }
 
