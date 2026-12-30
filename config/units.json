@@ -20736,6 +20736,7 @@
  "src/TS/cTSUserToolEyedropper.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSUserToolEyedropper@@UAE@XZ": "a06ae0eb",
    "??_GcTSUserToolEyedropper@@UAEPAXI@Z": "a06ae112",
    "?Activate@cTSUserToolEyedropper@@UAEXXZ": "a06ae3ed",
    "?CallHost19@cTSUserToolEyedropper@@UAEXXZ": "a06ae1d4",
