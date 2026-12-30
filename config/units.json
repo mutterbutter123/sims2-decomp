@@ -4176,6 +4176,7 @@
  "src/GZ/cGZWinBMP.cpp": {
   "category": "game",
   "functions": {
+   "??0cGZWinBMP@@QAE@XZ": "a093741a",
    "?GetAlphaBlending@cGZWinBMP@@UAEXAA_NAAM@Z": "a0937789",
    "?GetBMP@cGZWinBMP@@UAE_NIPAPAX@Z": "a093779e",
    "?Init@cGZWinBMP@@UAE_NXZ": "a09377bb",
