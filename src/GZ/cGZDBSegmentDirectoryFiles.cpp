@@ -601,21 +601,9 @@ bool cGZDBSegmentDirectoryFiles::SetFileChangeDetection(bool enable, uint32 inte
     return true;
 }
 
-// The timer calls this through the callback pointer; it tail-calls the owner's
-// vtable slot at offset 0x6c.
-void cGZDBSegmentDirectoryFiles::RefreshCallback(void* data) {
-    static_cast<cIGZPersistDBSegmentDirectoryFiles*>(data)->FilesUnknown27();
-}
-
-void cGZDBSegmentDirectoryFiles::StartBackgroundThread() {
-    if (mThread.IsRunning())
-        return;
-    uint32 interval = mChangeInterval;
-    // Jitter the first refresh by a random amount in [interval, 2 * interval).
-    long delay = mRandom.RandomSint32RangeUniform(interval, interval * 2);
-    mThread.SetCallbackFunction(RefreshCallback, this);
-    mThread.StartOneShot(delay * 1000, static_cast<cIGZPersistDBSegmentDirectoryFiles*>(this));
-}
+// StartBackgroundThread and RefreshCallback live in src/GZ/cGZDBSegmentDirectoryFiles_b.cpp:
+// defining them here makes SetFileChangeDetection inline StartBackgroundThread, which the
+// game does not do.
 
 void cGZDBSegmentDirectoryFiles::SetUnknownFlagB0(bool value) {
     mbUnknownB0 = value;

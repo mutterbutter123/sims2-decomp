@@ -986,6 +986,15 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZDBSegmentDirectoryFiles_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?RefreshCallback@cGZDBSegmentDirectoryFiles@@SAXPAX@Z": "a09a2b90",
+   "?StartBackgroundThread@cGZDBSegmentDirectoryFiles@@QAEXXZ": "a09a2b30"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDBSegmentPackedFile.cpp": {
   "category": "game",
   "copies": {
