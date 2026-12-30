@@ -26778,6 +26778,7 @@
    "?Initialize@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a07d2197",
    "?QueryInterface@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NIPAPAX@Z": "a07d2496",
    "?UpdateDescriptionString@cTSWinProcNeighborhoodImportNameAndDescr@@QAEXXZ": "a07d3156",
+   "?UpdateNameString@cTSWinProcNeighborhoodImportNameAndDescr@@QAEXXZ": "a07d317d",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onAttach@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d391a",
@@ -26786,7 +26787,8 @@
   "locals": {
    "__ehhandler$??1cTSWinProcNeighborhoodImportNameAndDescr@@UAE@XZ": "a0d2b4f0",
    "__ehhandler$?DoWinProcMessage@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d6b1ce",
-   "__ehhandler$?Initialize@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a0d2077d"
+   "__ehhandler$?Initialize@cTSWinProcNeighborhoodImportNameAndDescr@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a0d2077d",
+   "__ehhandler$?UpdateNameString@cTSWinProcNeighborhoodImportNameAndDescr@@QAEXXZ": "a0d1bd7d"
   },
   "profile": "cpp_size"
  },
