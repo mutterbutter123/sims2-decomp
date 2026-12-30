@@ -2,23 +2,35 @@
 #include "cRZString.h"
 #include <intrin.h>
 
-class cTSObjectSelection;
+class cTSObjectSelection : public cIGZUnknown {};  // guess
 
 class cTSAudioEventPool {  // guess
 public:
     void ReleasePoolBlock(void* ptr);
 };
 
-template <class T>
-class cRefHolder {  // guess
-public:
-    cRefHolder() : mPtr(0) {}
-    cRefHolder& operator=(T* other);  // guess
-    T* mPtr;
-};
-
 struct Vector3 {
     float x, y, z;
+};
+
+// Owning pointer to the event's selection object. The constructor and
+// destructor mirror the engine's reference-counted pointer helpers.
+template <class T>
+class cSelectionRef {  // guess
+public:
+    cSelectionRef(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
+    ~cSelectionRef() {
+        if (mPtr) mPtr->Release();
+    }
+    cSelectionRef& operator=(T* other) {
+        if (other) other->AddRef();
+        if (mPtr) mPtr->Release();
+        mPtr = other;
+        return *this;
+    }
+    T* mPtr;
 };
 
 class ITSProperty {
@@ -145,13 +157,11 @@ public:
     virtual void SetString(cIGZString* value);
     virtual bool UnknownE31();
     virtual void UnknownE32();
-    virtual cRefHolder<cTSObjectSelection>& UnknownE33(cTSObjectSelection* selection);
+    virtual cSelectionRef<cTSObjectSelection>& UnknownE33(cTSObjectSelection* selection);
     virtual bool GetHasExtra();  // guess
     virtual bool GetExtra(uint32 iid, void** out);
     virtual void SetExtra(cIGZUnknown* extra);
 };
-
-// Base at offset 8: the value store.
 template <class T, long A, long B>
 struct cKeyUint32TraitsT {};
 
@@ -203,7 +213,7 @@ public:
     virtual uint32 UnknownE24();
     virtual uint32 UnknownE25();
     virtual bool UnknownE31();
-    virtual cRefHolder<cTSObjectSelection>& UnknownE33(cTSObjectSelection* selection);
+    virtual cSelectionRef<cTSObjectSelection>& UnknownE33(cTSObjectSelection* selection);
 
     virtual float GetFloat32(uint32 key);
     virtual void SetFloat32(uint32 key, float value);
@@ -243,11 +253,16 @@ public:
     int mUnknown24;
     uint32 mUnknown28;
     uint32 mUnknown2c;
-    cRefHolder<cTSObjectSelection> mSelection;
+    cSelectionRef<cTSObjectSelection> mSelection;  // 0x30
 };
 
-// guess: stands in for the constructor, so that the vtables and their adjustor thunks are emitted.
-cTSAudioEvent::cTSAudioEvent() {}
+// The game's constructor calls __EH_prolog because the mSelection member's
+// constructor and destructor can throw.
+cTSAudioEvent::cTSAudioEvent() :
+    mRefCount(0),
+    mUnknown2c(0),
+    mUnknown28(0xdb53383b) {
+}
 
 uint32 cTSAudioEvent::AddRef() {
     return _InterlockedIncrement(&mRefCount);
@@ -427,7 +442,7 @@ bool cTSAudioEvent::UnknownE31() {
     return mSelection.mPtr != 0;
 }
 
-cRefHolder<cTSObjectSelection>& cTSAudioEvent::UnknownE33(cTSObjectSelection* selection) {
+cSelectionRef<cTSObjectSelection>& cTSAudioEvent::UnknownE33(cTSObjectSelection* selection) {
     return mSelection = selection;
 }
 
