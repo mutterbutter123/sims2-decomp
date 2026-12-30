@@ -20,6 +20,7 @@ public:
     const cRZString& Title();      // guess
     const cRZString& Extension();  // guess
     const cRZString& FileName();   // guess
+    const cRZString& GetDirectory();  // guess
 
     char mData[0xa0];  // guess
 };
@@ -61,8 +62,8 @@ public:
                                cIGZPersistDBSegmentDirectoryFiles* files);
     virtual bool IsFileNameValid();
     virtual ~cHitFileNameToResKeyConverter();
-    virtual bool FilenameEndsWithGuid(const cIGZString& name);
-    virtual bool FilenameStartsWithGuid(const cIGZString& name);
+    virtual bool EndsInId(const cIGZString& name);
+    virtual bool BeginsWithId(const cIGZString& name);
     virtual uint64 GuidFromFilename(const cIGZString& name);
 
     uint32 mRefCount;  // guess
@@ -108,10 +109,9 @@ bool cHitFileNameToResKeyConverter::FileNameToKey(const cIGZString& name, cGZPer
     return false;
 }
 
-// Not matching yet
-bool cHitFileNameToResKeyConverter::FilenameEndsWithGuid(const cIGZString& name) {
-    cRZPath path = cRZPath(cRZString(name));
-    cRZString title(path.FileName());
+bool cHitFileNameToResKeyConverter::EndsInId(const cIGZString& name) {
+    cRZPath path(name);
+    cRZString title(path.GetDirectory(), 0, -1);
     uint32 length = title.Strlen();
     if (length >= 8) {
         const char* text = title.c_str();
@@ -124,10 +124,9 @@ bool cHitFileNameToResKeyConverter::FilenameEndsWithGuid(const cIGZString& name)
     return false;
 }
 
-// Not matching yet
-bool cHitFileNameToResKeyConverter::FilenameStartsWithGuid(const cIGZString& name) {
-    cRZPath path = cRZPath(cRZString(name));
-    cRZString title(path.FileName());
+bool cHitFileNameToResKeyConverter::BeginsWithId(const cIGZString& name) {
+    cRZPath path(name);
+    cRZString title(path.GetDirectory(), 0, -1);
     if (title.Strlen() >= 8) {
         const char* text = title.c_str();
         for (int i = 0; i < 8; ++i) {
@@ -141,13 +140,13 @@ bool cHitFileNameToResKeyConverter::FilenameStartsWithGuid(const cIGZString& nam
 
 // Not matching yet
 uint64 cHitFileNameToResKeyConverter::GuidFromFilename(const cIGZString& name) {
-    if (FilenameEndsWithGuid(name)) {
+    if (EndsInId(name)) {
         cRZPath path = cRZPath(cRZString(name));
         cRZString title(path.FileName());
         title = title.Right(8);
         return HexStringToUint32(title.ToChar());
     }
-    if (FilenameStartsWithGuid(name)) {
+    if (BeginsWithId(name)) {
         cRZPath path = cRZPath(cRZString(name));
         cRZString title(path.FileName());
         title = title.Left(8);

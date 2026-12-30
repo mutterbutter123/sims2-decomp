@@ -104,7 +104,7 @@ public:
     virtual void Audio35();  // guess
     virtual void Audio36();  // guess
     virtual void Audio37();  // guess
-    virtual void Audio38();  // guess
+    virtual uint32 NewInstanceId();  // guess
     virtual void Audio39();  // guess
     virtual void Audio40();  // guess
     virtual void Audio41();  // guess
@@ -135,8 +135,8 @@ public:
     virtual void Audio66();  // guess
     virtual void Audio67();  // guess
     virtual float EvaluateCurve1B0(float x);  // guess
-    virtual void Audio69();  // guess
-    virtual void Audio70();  // guess
+    virtual float EvaluateCurve160(float x);  // guess
+    virtual float EvaluateCurve170(float x);  // guess
     virtual float EvaluateCurve180(float x);  // guess
     virtual float EvaluateCurve190(float x);  // guess
     virtual float EvaluateCurve1A0(float x);  // guess
@@ -251,9 +251,12 @@ public:
     virtual float GetMixerVolume();  // guess
     virtual uint32 GetCurrentSound();  // guess
     virtual float EvaluateCurve1B0(float x);  // guess
+    virtual float EvaluateCurve160(float x);  // guess
+    virtual float EvaluateCurve170(float x);  // guess
     virtual float EvaluateCurve180(float x);  // guess
     virtual float EvaluateCurve190(float x);  // guess
     virtual float EvaluateCurve1A0(float x);  // guess
+    virtual uint32 NewInstanceId();  // guess
     virtual ~cTSAudioSoundManager();
 
     void DispatchDelayedEvents();       // guess
@@ -269,7 +272,8 @@ public:
     float mGroupVolumes[9];  // guess
     bool mGroupEnabled[9];  // guess
     cTSVolumeFader mGroupFaders[9];  // guess
-    uint32 mUnknown160[8];
+    cTSResponseCurve mCurve160;      // guess
+    cTSResponseCurve mCurve170;      // guess
     cTSResponseCurve mCurve180;      // guess
     cTSResponseCurve mCurve190;      // guess
     cTSResponseCurve mCurve1a0;      // guess
@@ -387,19 +391,25 @@ uint32 cTSAudioSoundManager::GetCurrentSound() {
 }
 
 extern uint32 gAudioLogCategory;
+extern uint32 gAudioMusicLogCategory;
 extern uint32 gAudioGroup0, gAudioGroup1, gAudioGroup2;  // guess
-extern uint32 gAudioGroup3, gAudioGroup4, gAudioGroup5;  // guess
+extern uint32 gAudioGroup3, gAudioGroup5;  // guess
 extern uint32 gAudioGroup6, gAudioGroup7, gAudioGroup8;  // guess
+extern uint32 gAudioNextInstanceId;  // guess
 
-// Not matching yet
+uint32 cTSAudioSoundManager::NewInstanceId() {
+    if (gAudioNextInstanceId >= 0x20000000) gAudioNextInstanceId = 0x10000;
+    return ++gAudioNextInstanceId;
+}
+
 uint32 cTSAudioSoundManager::GetLogCategory(uint32 group) {
     switch (group) {
+    case 2: return gAudioGroup2;
+    case 4: return gAudioMusicLogCategory;
+    case 3: return gAudioGroup3;
+    case 5: return gAudioGroup5;
     case 0: return gAudioGroup0;
     case 1: return gAudioGroup1;
-    case 2: return gAudioGroup2;
-    case 3: return gAudioGroup3;
-    case 4: return gAudioGroup4;
-    case 5: return gAudioGroup5;
     case 6: return gAudioGroup6;
     case 7: return gAudioGroup7;
     case 8: return gAudioGroup8;
@@ -409,6 +419,14 @@ uint32 cTSAudioSoundManager::GetLogCategory(uint32 group) {
 
 // Not matching yet
 cTSAudioSoundManager::~cTSAudioSoundManager() {}
+
+float cTSAudioSoundManager::EvaluateCurve160(float x) {
+    return mCurve160.Evaluate(x);
+}
+
+float cTSAudioSoundManager::EvaluateCurve170(float x) {
+    return mCurve170.Evaluate(x);
+}
 
 float cTSAudioSoundManager::EvaluateCurve180(float x) {
     return mCurve180.Evaluate(x);
