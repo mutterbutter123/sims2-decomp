@@ -116,6 +116,7 @@ struct cTSUIWinCallback {  // guess
 class cTSUIWinHandler : public cGZWin, public cITSUIWinHandler {
 public:
     typedef void (__thiscall *tButtonCallback)(cTSUIWinHandler*, uint32 id);  // guess
+    typedef void (__thiscall *tSliderCallback)(cTSUIWinHandler*, uint32 id, bool finished);  // guess
 
     cTSUIWinHandler();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -125,12 +126,13 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
     virtual void SetPropertyValue(const char* key, const char* value);
+    virtual ~cTSUIWinHandler();
 
     bool HandleButtonClicked(uint32 id);                 // guess
-    bool HandleSliderChanged(uint32 id, bool finished);  // guess
+    bool HandleSlider(uint32 id, bool finished);         // guess
 
     std::unordered_map<uint32, tButtonCallback> mButtonCallbacks;  // 0xfc, guess
-    std::unordered_map<uint32, tButtonCallback> mSliderCallbacks;  // 0x11c, guess
+    std::unordered_map<uint32, tSliderCallback> mSliderCallbacks;  // 0x11c, guess
     std::list<cTSUITabGroup*> mTabGroups;   // 0x13c, guess
     cTSUIPropertyTable mProperties;         // 0x144, guess
 };
@@ -163,10 +165,10 @@ bool cTSUIWinHandler::DoMessage(cGZMessage& message) {
             break;
         }
         case 0x887113a3:
-            if (HandleSliderChanged(message.mData2, false)) return true;
+            if (HandleSlider(message.mData2, false)) return true;
             break;
         case 0x887113a4:
-            if (HandleSliderChanged(message.mData2, true)) return true;
+            if (HandleSlider(message.mData2, true)) return true;
             break;
         }
     }
@@ -180,6 +182,19 @@ bool cTSUIWinHandler::HandleButtonClicked(uint32 id) {
         GetUIRoot()->GetSoundSystem()->GetSound(0xf)->Play(1);
         handler(this, id);
         GetUIRoot()->GetSoundSystem()->GetSound(1)->Play(1);
+        return true;
+    }
+    return false;
+}
+
+// Not matching yet
+cTSUIWinHandler::~cTSUIWinHandler() {}
+
+bool cTSUIWinHandler::HandleSlider(uint32 id, bool finished) {
+    std::unordered_map<uint32, tSliderCallback>::iterator it = mSliderCallbacks.find(id);
+    if (it != mSliderCallbacks.end()) {
+        tSliderCallback handler = it->second;  // guess
+        handler(this, id, finished);
         return true;
     }
     return false;
