@@ -280,7 +280,7 @@ public:
 class cTSUICollectionsSupport : public cTSUIService, public cITSUICollectionsSupport {
 public:
     cTSUICollectionsSupport();
-    virtual ~cTSUICollectionsSupport() throw();
+    virtual ~cTSUICollectionsSupport();
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -325,7 +325,9 @@ cTSUICollectionsSupport::cTSUICollectionsSupport()
     : mIconResource(0), mBinResource(0) {
 }
 
-cTSUICollectionsSupport::~cTSUICollectionsSupport() throw() {
+// Not matching yet
+cTSUICollectionsSupport::~cTSUICollectionsSupport() {
+    reinterpret_cast<tIconMap*>(&mIcons)->~tIconMap();
 }
 
 bool cTSUICollectionsSupport::QueryInterface(uint32 id, void** out) {
