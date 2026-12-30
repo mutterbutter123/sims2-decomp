@@ -78,7 +78,8 @@ public:
     long mMaxPoints;                   // guess
 };
 
-cTSPiecewiseFunction::cTSPiecewiseFunction() {}
+cTSPiecewiseFunction::cTSPiecewiseFunction()
+    : mRefCount(0), mMaxPoints(-1) {}
 
 bool cTSPiecewiseFunction::QueryInterface(uint32 id, void** out) {
     switch (id) {
