@@ -83,15 +83,17 @@ public:
     virtual void Target11();
     virtual void Target12();
     virtual void Target13();
-    virtual cITSUICommand* FindCommandById(uint32 id);  // guess
+    virtual cITSUICommand* GetCommand(uint32 index);  // guess
     virtual cITSUICommand* FindCommandByTrigger(uint32 trigger);  // guess
     virtual void Target16();
     virtual bool DispatchCommand(cITSUICommand* command, uint32 options);  // guess
-    virtual void Target18();
+    virtual bool QueueCommandByName(uint32 trigger, uint32 options);  // guess
     virtual bool DispatchByTrigger(uint32 trigger, long data, void* context, uint32 options);  // guess
     virtual bool DispatchById(uint32 id, long data, void* context, uint32 options);  // guess
     virtual bool HasRegisteredTrigger(uint32 trigger);  // guess
     virtual bool HasRegisteredId(uint32 id);  // guess
+    virtual void Target23();
+    virtual void UpdatePendingCommands();  // guess
 };
 
 class cTSUICommandTarget : public cRZUnknown, public cITSUICommandTarget {
@@ -103,11 +105,14 @@ public:
     virtual ~cTSUICommandTarget();
     virtual bool AttemptExecuteCommand(cITSUICommand* command);
     virtual void ExecuteCommand(cITSUICommand* command);
+    virtual cITSUICommand* GetCommand(uint32 index);  // guess
     virtual cITSUICommand* FindCommandByTrigger(uint32 trigger);  // guess
+    virtual bool QueueCommandByName(uint32 trigger, uint32 options);  // guess
     virtual bool DispatchByTrigger(uint32 trigger, long data, void* context, uint32 options);  // guess
     virtual bool DispatchById(uint32 id, long data, void* context, uint32 options);  // guess
     virtual bool HasRegisteredTrigger(uint32 trigger);  // guess
     virtual bool HasRegisteredId(uint32 id);  // guess
+    virtual void UpdatePendingCommands();  // guess
 
     char mUnknown0C[8];  // 0x0c - 0x13 (guess)
     cRZString mPendingName;   // 0x14 (guess)
@@ -150,13 +155,32 @@ bool cTSUICommandTarget::DispatchByTrigger(uint32 trigger, long data, void* cont
 }
 
 bool cTSUICommandTarget::DispatchById(uint32 id, long data, void* context, uint32 options) {
-    cITSUICommand* command = static_cast<cITSUICommandTarget&>(*this).FindCommandById(id);
+    cITSUICommand* command = static_cast<cITSUICommandTarget&>(*this).GetCommand(id);
     if (command) {
         command->SetData(data);
         command->SetContext(context);
         return static_cast<cITSUICommandTarget&>(*this).DispatchCommand(command, options);
     }
     return false;
+}
+
+bool cTSUICommandTarget::QueueCommandByName(uint32 trigger, uint32 options) {
+    cITSUICommand* command = static_cast<cITSUICommandTarget&>(*this).FindCommandByTrigger(trigger);
+    if (command)
+        return static_cast<cITSUICommandTarget&>(*this).DispatchCommand(command, options);
+    return false;
+}
+
+cITSUICommand* cTSUICommandTarget::GetCommand(uint32 index) {
+    if (index < mCommands.size()) return mCommands[index];
+    return 0;
+}
+
+void cTSUICommandTarget::UpdatePendingCommands() {
+    if (mRegisteredCommands.empty()) return;
+    cRZAutoRefCount<cITSUICommand> command(mRegisteredCommands.front().mPtr);
+    if (AttemptExecuteCommand(command))
+        mRegisteredCommands.pop_front();
 }
 
 cITSUICommand* cTSUICommandTarget::FindCommandByTrigger(uint32 trigger) {

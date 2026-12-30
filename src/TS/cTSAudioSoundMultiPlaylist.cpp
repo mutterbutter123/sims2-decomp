@@ -33,7 +33,11 @@ public:
     virtual void Reset() = 0;                                // guess
 };
 
-class cITSAudioSoundMultiPlaylist : public cITSAudioSoundPlaylist {};
+class cITSAudioSoundMultiPlaylist : public cITSAudioSoundPlaylist {
+public:
+    virtual void AddPlaylist(cITSAudioSoundPlaylist* playlist) = 0;   // guess
+    virtual bool RemovePlaylist(cITSAudioSoundPlaylist* playlist) = 0;  // guess
+};
 
 class cTSAudioSoundMultiPlaylist : public cRZUnknown, public cITSAudioSoundMultiPlaylist {
 public:
@@ -54,6 +58,8 @@ public:
     virtual unsigned long long GetNext();
     virtual void Playlist13();
     virtual void Reset();
+    virtual void AddPlaylist(cITSAudioSoundPlaylist* playlist);
+    virtual bool RemovePlaylist(cITSAudioSoundPlaylist* playlist);
 
     uint32 mFlags;                                       // guess
     bool mInitialized;                                   // guess
@@ -129,4 +135,22 @@ unsigned long long cTSAudioSoundMultiPlaylist::GetNext() {
         }
     }
     return 0;
+}
+
+void cTSAudioSoundMultiPlaylist::Reset() {
+    std::list<cITSAudioSoundPlaylist*>::iterator end = mPlaylists.end();
+    for (std::list<cITSAudioSoundPlaylist*>::iterator it = mPlaylists.begin(); it != end; ++it)
+        (*it)->Reset();
+    mNext = mPlaylists.begin();
+}
+
+bool cTSAudioSoundMultiPlaylist::RemovePlaylist(cITSAudioSoundPlaylist* playlist) {
+    std::list<cITSAudioSoundPlaylist*>::iterator end = mPlaylists.end();
+    for (std::list<cITSAudioSoundPlaylist*>::iterator it = mPlaylists.begin(); it != end; ++it) {
+        if (playlist == *it) {
+            mPlaylists.erase(it);
+            return true;
+        }
+    }
+    return false;
 }
