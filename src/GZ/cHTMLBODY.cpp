@@ -26,10 +26,14 @@ public:
     long mWidth;          // guess
 };
 
+class cHTMLBODY;
 class cHTMLImageSource;
 class cRZString;
 
-class cIGZBuffer : public cIGZUnknown {};  // guess
+class cIGZBuffer : public cIGZUnknown {
+public:
+    virtual void ImageRequesterDone(cHTMLBODY* body);  // guess: the game calls vtable slot 2 on the background buffer
+};
 
 class cHTMLImageRequester {  // guess
 public:
