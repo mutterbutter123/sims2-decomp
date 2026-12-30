@@ -130,6 +130,7 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
     virtual void Win84(unsigned int value);  // guess
+    virtual ~cGZWin();  // guess: defined elsewhere; the derived destructor tail-calls it
 
     char mUnknown04[0x54];   // guess
     cIGZWinProc* mpWinProc;  // guess
@@ -195,12 +196,10 @@ public:
     bool mbShown;                          // guess
     bool mGrowsUp;                         // guess
     cGZRealtimeDebugDisplay* mpDisplay;    // guess
-    char mUnknown100[4];                   // guess
-    std::string mText;                     // guess
-    char mUnknown11C[4];                   // guess
-    int mGraphWidth;                       // guess
-    char mUnknown124[0x20];                // guess
-    std::list<cIGZWin*> mWindows;          // guess
+    cRZString mText;                       // guess: offset 0x100
+    int mGraphWidth;                       // guess: offset 0x120
+    cRZString mFontName;                   // guess: offset 0x124
+    std::list<cIGZWin*> mWindows;          // guess: offset 0x144
 };
 
 bool cGZWinDebugDisplay::DoMessage(cGZMessage& message) {
@@ -283,11 +282,14 @@ bool cGZWinDebugDisplay::Draw() {
     return true;
 }
 
-// Not matching yet
+// The compiler generates the whole body: the vftable store, the member destructions in
+// reverse declaration order (mWindows, mFontName, mText) and the tail call to the
+// cGZWin destructor, exactly like the game's code.
 cGZWinDebugDisplay::~cGZWinDebugDisplay() {
-    mWindows.clear();
 }
 
 void cGZWinDebugDisplay::Unidentified173(const cGZDebugTextEntry& entry) {
-    mText = entry.mText;
+    // The game assigns the std::string base directly; the plain assignment would pick the
+    // cRZString operator= instead and build a temporary.
+    mText.std::string::operator=(entry.mText);
 }
