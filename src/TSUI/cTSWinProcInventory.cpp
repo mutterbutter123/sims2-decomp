@@ -255,8 +255,8 @@ public:
     virtual void List01();
     virtual void List02();
     virtual void List03();
-    virtual void List04();      // guess
-    virtual void Clear();  // guess
+    virtual bool CheckWindow();  // guess: slot 4, queries the list window's parent; onDetach calls this
+    virtual void Clear();  // guess: slot 5, Open calls this
 };
 
 class cITSTrashHolder : public cIGZUnknown {  // guess
@@ -490,7 +490,7 @@ bool cTSWinProcInventory::onDetach(cIGZWin* window, const cGZMessage& message) {
     mObjects.clear();
     mItems.clear();
     if (mHolder) {
-        mHolder->GetList()->Clear();
+        mHolder->GetList()->CheckWindow();
         mHolder = 0;
     }
     mSource = 0;

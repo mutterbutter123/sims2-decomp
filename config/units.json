@@ -26064,6 +26064,7 @@
    "?GetSourceCount@cTSWinProcInventory@@UAEIXZ": "a066ff36",
    "?HideThumbnail@cTSWinProcInventory@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a066a30e",
    "?IsEmpty@cTSWinProcInventory@@UAE_NXZ": "a066a36c",
+   "?Open@cTSWinProcInventory@@QAEXXZ": "a066aec2",
    "?QueryInterface@cTSWinProcInventory@@UAE_NIPAPAX@Z": "a066b63d",
    "?QueryInterface@cTSWinProcInventory@@W7AE_NIPAPAX@Z": "a066b66b",
    "?QueryInterface@cTSWinProcInventory@@WBGA@AE_NIPAPAX@Z": "a066b673",
