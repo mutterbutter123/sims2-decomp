@@ -23981,6 +23981,7 @@
    "?Release@cTSUIThumbnailFactoryCASContext@@UAEIXZ": "a07399eb",
    "?SetCacheKey@cTSUIThumbnailFactoryCASContext@@UAEXPAX@Z": "a0739ab3",
    "?SetHairTone@cTSUIThumbnailFactoryCASContext@@UAEXPAX@Z": "a0739a90",
+   "?SetOutfit@cTSUIThumbnailFactoryCASContext@@UAEXPAX@Z": "a0739ac5",
    "?SetOverlayFamily@cTSUIThumbnailFactoryCASContext@@UAEXPAX@Z": "a0739b53",
    "?SetPetBodyOption@cTSUIThumbnailFactoryCASContext@@UAEXPAX@Z": "a0739a17",
    "?SetSkin@cTSUIThumbnailFactoryCASContext@@UAEXPAX@Z": "a0739b72",
