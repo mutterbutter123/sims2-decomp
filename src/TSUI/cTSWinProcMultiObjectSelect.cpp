@@ -3,6 +3,7 @@
 #include <map>
 #include <vector>
 #include "IGZUnknown.h"
+#include "cRZString.h"
 
 struct cGZMessage {  // guess
     uint32 mType;  // guess
@@ -581,7 +582,18 @@ struct cCompareNames {  // guess
 struct cObjectEntry;  // guess
 
 class cITSWinProcMultiObjectSelectDialog : public cIGZUnknown {};  // guess
-class cITSObjectDialog : public cIGZUnknown {};                    // guess
+class cITSObjectDialog : public cIGZUnknown {  // guess
+public:
+    virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void SetTarget(void* target);  // guess
+    virtual void Dialog06();
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Accept();  // guess
+    virtual void Dialog10();
+    virtual const cRZString& GetName();  // guess
+};
 
 class cTSWinProcMultiObjectSelectDialog : public cRZWinProc4,
                                           public cITSWinProcMultiObjectSelectDialog,
@@ -598,6 +610,9 @@ public:
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);
     virtual bool OnOk();
     virtual bool OnCancel();
+    virtual void Accept();  // guess
+    virtual const cRZString& GetName();  // guess
+    virtual void SetTarget(void* target);  // guess
     virtual void Dialog28();
     virtual void Dialog29();
     virtual bool Show();
@@ -640,7 +655,7 @@ public:
     uint16 mSelectorType;                   // guess
     uint32 mUnknown130[2];                  // guess
     uint32 mStatus;                         // guess
-    uint32 mUnknown13c;                     // guess
+    void* mTarget;                     // guess
     cITSObjectSystem* mObjectSystem;        // guess
     std::map<uint32, cObjectEntry*> mEntries;  // guess
 };
@@ -847,4 +862,19 @@ cObjectEntry* cTSWinProcMultiObjectSelectDialog::GetObjectEntryByGUID(uint32 gui
     std::map<uint32, cObjectEntry*>::iterator it = mEntries.find(guid);
     if (it != mEntries.end()) return it->second;
     return 0;
+}
+
+void cTSWinProcMultiObjectSelectDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+const cRZString& cTSWinProcMultiObjectSelectDialog::GetName() {
+    static cRZString name;
+    return name;
+}
+
+void cTSWinProcMultiObjectSelectDialog::SetTarget(void* target) {
+    mStatus = 0;
+    mTarget = target;
 }
