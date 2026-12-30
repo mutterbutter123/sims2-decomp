@@ -27348,9 +27348,12 @@
  "src/TSUI/cTSWinProcInventory.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinProcInventory@@UAE@XZ": "a0667fe3",
    "??_GcTSWinProcInventory@@UAEPAXI@Z": "a066834e",
    "?CleanupObjectList@cTSWinProcInventory@@UAEXXZ": "a066a3d7",
    "?Clear@cTSWinProcInventory@@UAEXXZ": "a0668d96",
+   "?ClearCells@cTSWinProcInventory@@QAEXXZ": "a0668ffa",
    "?Close@cTSWinProcInventory@@QAEXXZ": "a066ae33",
    "?CommitChanges@cTSWinProcInventory@@UAEXXZ": "a066908f",
    "?CreateThumbnail@cTSWinProcInventory@@UAEPAVcTSWinProcInventoryPanelThumbnail@@XZ": "a066955f",
@@ -27373,11 +27376,17 @@
    "?SetSelection@cTSWinProcInventory@@UAEXF@Z": "a066d714",
    "?SetTrashMode@cTSWinProcInventory@@UAEX_N@Z": "a066d090",
    "?UpdateTrashcanButton@cTSWinProcInventory@@UAEXXZ": "a066e941",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@V?$cRZAutoRefCount@VcITSInventoryToken@@@@V?$allocator@V?$cRZAutoRefCount@VcITSInventoryToken@@@@@std@@@std@@AAEXXZ": "a05db370",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?clear@?$vector@V?$cRZAutoRefCount@VcITSObject@@@@V?$allocator@V?$cRZAutoRefCount@VcITSObject@@@@@std@@@std@@QAEXXZ": "a060d98f",
    "?onDetach@cTSWinProcInventory@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066fdae",
    "?onThumbnailClicked@cTSWinProcInventory@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066f513"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcInventory@@UAE@XZ": "a0d18e90",
    "__ehhandler$?CleanupObjectList@cTSWinProcInventory@@UAEXXZ": "a0d56474",
+   "__ehhandler$?ClearCells@cTSWinProcInventory@@QAEXXZ": "a0d4e5ae",
    "__ehhandler$?CreateThumbnail@cTSWinProcInventory@@UAEPAVcTSWinProcInventoryPanelThumbnail@@XZ": "a0d50747",
    "__ehhandler$?GetSelectedObject@cTSWinProcInventory@@UAEPAVcITSObject@@XZ": "a0d1fe37",
    "__ehhandler$?HideThumbnail@cTSWinProcInventory@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d1ff9d",

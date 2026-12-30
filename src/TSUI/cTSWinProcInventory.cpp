@@ -231,7 +231,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     void SetIndex(uint32 index);                                               // guess
-    void SetItem(uint32 item, uint32 enabled, bool marked, cRZString& name);  // guess
+    void SetItem(cITSObject* item, uint32 enabled, bool marked, cRZString& name);  // guess
     void ClearItem();                                                          // guess
     uint32 mUnknown04;            // guess
     cIGZWin* mWindow;             // guess
@@ -343,7 +343,11 @@ public:
     void ClearSelection();  // guess
     void SetSelection(uint32 index, bool a, bool b, bool c);  // guess
 
-    char mUnknown10[0x54 - 0x10];   // guess
+    std::vector<tThumbnailItem> mItems;  // 0x10  guess
+    uint32 mViewMode;                    // 0x1c  guess
+    uint32 mPageNumber;                  // 0x20  guess
+    uint32 mItemsPerPage;                // 0x24  guess
+    char mUnknown28[0x54 - 0x28];        // guess
     cWinPtr<cIGZWin> mGridWindow;   // guess
     char mUnknown58[0xa4 - 0x58];   // guess
     int mItemTotal;                 // guess
@@ -364,6 +368,7 @@ public:
 
 class cTSWinProcInventoryPanelBase : public cTSWinProcGrid2, public cITSWinProcRewardsCatalog {
 public:
+    virtual ~cTSWinProcInventoryPanelBase();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -477,15 +482,17 @@ public:
     cITSTrashSource* mSource;                                  // 0x174  guess
     bool mbOpen;                                               // 0x178  guess
     short mSelection;                                          // 0x17a  guess
-    std::vector<cRZAutoRefCount<cIGZUnknown> > mThumbnails;    // 0x17c  guess
-    std::vector<tProductPtr<cTSInventoryPanelEntry> > mItems;         // 0x188  guess
-    std::vector<tProductPtr<cTSInventoryPanelEntry> > mObjects;       // 0x194  guess
-    std::vector<uint32> mValues;                               // 0x1a0  guess
+    std::vector<cRZAutoRefCount<cITSObject> > mThumbnails;    // 0x17c  guess
+    std::vector<cRZAutoRefCount<cITSInventoryToken> > mItems;         // 0x188  guess
+    std::vector<cRZAutoRefCount<cITSInventoryToken> > mObjects;       // 0x194  guess
+    std::vector<cRZAutoRefCount<cITSObject> > mValues;                // 0x1a0  guess
     cRZAutoRefCount<cITSTrashHolder> mHolder;                  // 0x1ac  guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinProcInventory::cTSWinProcInventory() {}
+
+cTSWinProcInventory::~cTSWinProcInventory() {}
 
 bool cTSWinProcInventory::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -523,7 +530,7 @@ bool cTSWinProcInventory::SetThumbnailItem(tThumbnailItem& item, uint32 index) {
             cRZString name;
             cRZString text;
             GetItemNameAndDescription(index, name, text);
-            uint32 value = mValues[index];
+            cITSObject* value = mValues[index];
             thumbnail->SetItem(value, !IsItemLocked(index), marked, name);
         } else {
             cRZString name;
@@ -650,6 +657,18 @@ void cTSWinProcInventory::Close() {
     CommitChanges();
     ClearCells();
     Panel55();
+}
+
+void cTSWinProcInventory::ClearCells() {
+    for (uint32 i = 0; i < mItemsPerPage; i++) {
+        if (cTSWinProcGrid::mItems[i].second) {
+            cRZAutoRefCount<cTSWinProcInventoryPanelThumbnail> thumbnail;
+            if (cTSWinProcGrid::mItems[i].second->QueryInterface(0xf5d0a35, (void**)thumbnail.AsPPObj())) {
+                cRZString name;
+                thumbnail->SetItem(0, 1, true, name);
+            }
+        }
+    }
 }
 
 void cTSWinProcInventory::SelectItem(int index) {
