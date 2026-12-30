@@ -61,6 +61,24 @@ long cHitSourceFile::OffsetForLine(long lineNumber) {
     return 0;
 }
 
+long cHitSourceFile::LineForOffset(long offset) {
+    bool lowerSeen = false;
+    bool upperSeen = false;
+    long off = offset;
+    std::list<Line>::iterator it = mLines.begin();
+    while (it != mLines.end()) {
+        lowerSeen |= it->offset <= off;
+        upperSeen |= it->offset >= off;
+        if (lowerSeen && upperSeen)
+            break;
+        ++it;
+    }
+    // The game checks the flags again after the loop too.
+    if (lowerSeen && upperSeen)
+        return it->number;
+    return 0;
+}
+
 long cHitSourceFile::GetLineNumber(uint8* address) {
     if (address >= mData && address < mData + mDataSize)
         return LineForOffset(address - mData);
