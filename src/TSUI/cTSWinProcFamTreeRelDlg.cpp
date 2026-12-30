@@ -138,6 +138,7 @@ void ReleaseManageExtra(cIGZUnknown* window, int result);
 // The relation filter check boxes.
 class cRelationFilter {  // guess
 public:
+    ~cRelationFilter();
     void* GetButtons() const;                              // guess
     uint32 GetMask() const;                                // guess
     void SetBit(uint32 bit, bool value, bool redraw);      // guess
@@ -169,6 +170,8 @@ public:
 };
 
 cTSWinProcFamilyTreeRelDialog::cTSWinProcFamilyTreeRelDialog() {}  // guess
+
+cTSWinProcFamilyTreeRelDialog::~cTSWinProcFamilyTreeRelDialog() {}
 
 bool cTSWinProcFamilyTreeRelDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     switch (message.mType) {
