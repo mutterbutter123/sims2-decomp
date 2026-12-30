@@ -67,6 +67,7 @@ public:
     virtual bool Shutdown();
 
     bool IsVisible();
+    void SetArea(long left, long top, long right, long bottom);  // guess: defined elsewhere (the game builds it at 0xa0932914)
 
     char mUnknown04[0x58];  // guess
     long mID;               // guess
@@ -131,6 +132,18 @@ cGZWinSlider::cGZWinSlider() {
     mOrientation = 2;  // guess: 2 = vertical
     mMaximum = 32;
     SetArea(0, 0, 32, 96);
+}
+
+void cGZWinSlider::SetArea(long left, long top, long right, long bottom) {
+    if (mpImage) {
+        if (mOrientation == 2)
+            cGZWin::SetArea(left, top, mImageRect[2] - mImageRect[0] + left, bottom);
+        else if (mOrientation == 1)
+            cGZWin::SetArea(left, top, right, mImageRect[3] - mImageRect[1] + top);
+    } else {
+        cGZWin::SetArea(left, top, right, bottom);
+    }
+    CalculateAllMetrics();  // guess: the game ends with a virtual call here
 }
 
 bool cGZWinSlider::QueryInterface(uint32 id, void** out) {
