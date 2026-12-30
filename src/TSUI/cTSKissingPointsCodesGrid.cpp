@@ -209,13 +209,22 @@ public:
     virtual void SetCustomFlag(bool value);               // guess
     virtual void SetViewMode(uint32 mode, bool remember);  // guess
 
+    void Attach(cIGZWin* window, uint32 flags);  // guess
+
     std::vector<cThumbnailItem> mItems;  // guess
     uint32 mGridData[14];                // guess
     cRZAutoRefCount<cIGZWin> mOwner;     // guess
     char mGridData58[0x160 - 0x58];      // guess
 };
 
-class cTSWinProcGrid2 : public cTSWinProcGrid {};
+class cTSWinProcGrid2 : public cTSWinProcGrid {
+public:
+    // Declared but not defined here: the game's cTSKissingPointsCodesGrid constructor calls the
+    // out-of-line cTSWinProcGrid2 constructor, so the call must stay external for the match.
+    // Defining it in this file lets MSVC inline it and breaks the recorded constructor's match
+    // (the game really has this intermediate class, so dropping it is not an option either).
+    cTSWinProcGrid2();  // guess
+};
 
 struct cKissingPointsCodeRef {  // guess
     ~cKissingPointsCodeRef() {
@@ -246,7 +255,7 @@ public:
 
 class cTSKissingPointsCodesGrid : public cTSWinProcGrid2 {
 public:
-    cTSKissingPointsCodesGrid();
+    cTSKissingPointsCodesGrid(cIGZWin* window);  // guess
     virtual ~cTSKissingPointsCodesGrid();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool Init(void* a, void* b);
@@ -260,7 +269,12 @@ public:
     std::vector<cKissingPointsCodeRef> mCodes;                       // guess
 };
 
-cTSKissingPointsCodesGrid::cTSKissingPointsCodesGrid() {}  // guess
+cTSKissingPointsCodesGrid::cTSKissingPointsCodesGrid(cIGZWin* window) {  // guess
+    if (window) Attach(window, 0);
+}
+
+cTSKissingPointsCodesGrid::~cTSKissingPointsCodesGrid() {
+}
 
 bool cTSKissingPointsCodesGrid::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

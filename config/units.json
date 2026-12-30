@@ -22830,6 +22830,8 @@
   "category": "game",
   "functions": {
    "??$_Destroy_range@V?$allocator@UcKissingPointsCodeRef@@@std@@@std@@YAXPAUcKissingPointsCodeRef@@QAU1@AAV?$allocator@UcKissingPointsCodeRef@@@0@@Z": "a02226cc",
+   "??0cTSKissingPointsCodesGrid@@QAE@PAVcIGZWin@@@Z": "a07d97d9",
+   "??1cTSKissingPointsCodesGrid@@UAE@XZ": "a07d98d1",
    "??_GcKissingPointsCodeRef@@QAEPAXI@Z": "a021450d",
    "??_GcTSKissingPointsCodesGrid@@UAEPAXI@Z": "a07d9956",
    "?CreateThumbnail@cTSKissingPointsCodesGrid@@UAEPAVcTSKissingPointsCodeThumbnail@@XZ": "a07d9978",
@@ -22841,6 +22843,8 @@
    "?clear@?$vector@UcKissingPointsCodeRef@@V?$allocator@UcKissingPointsCodeRef@@@std@@@std@@QAEXXZ": "a0225aac"
   },
   "locals": {
+   "__ehhandler$??0cTSKissingPointsCodesGrid@@QAE@PAVcIGZWin@@@Z": "a0d6bb9f",
+   "__ehhandler$??1cTSKissingPointsCodesGrid@@UAE@XZ": "a0d18e90",
    "__ehhandler$??_GcKissingPointsCodeRef@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?CreateThumbnail@cTSKissingPointsCodesGrid@@UAEPAVcTSKissingPointsCodeThumbnail@@XZ": "a0d221c5",
    "__ehhandler$?Refresh@cTSKissingPointsCodesGrid@@UAEXXZ": "a0d1fdfd",
