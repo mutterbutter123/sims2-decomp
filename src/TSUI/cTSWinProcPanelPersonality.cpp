@@ -170,7 +170,7 @@ public:
     virtual void SetVisible(bool visible);  // guess
     virtual void Panel08();
     virtual void Panel09();
-    virtual void Panel10();
+    virtual void Panel10(bool look);  // guess
     virtual void Panel11();
     virtual void Panel12();
     virtual void Panel13();
@@ -264,7 +264,10 @@ public:
     virtual void Animation02();
     virtual void Animation03();
     virtual void Stop();  // guess
+    virtual void Hide();  // guess
 };
+
+bool UpdateThumbnailButton(cIGZWin* window, uint32 id, bool value, bool other);  // guess
 
 class cITSAnimationOwner : public cIGZUnknown {  // guess
 public:
@@ -291,6 +294,7 @@ public:
     virtual bool Shutdown(cIGZWin* window, cGZMessage& message);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
     virtual void RefreshPanel();
+    virtual void Panel10(bool look);  // guess
     virtual bool DoMessage(cIGZMessage2* message);
 
     bool onSelectedPersonChanged();             // guess
@@ -401,6 +405,17 @@ bool cTSWinProcPanelPersonality::onCommand(cIGZWin* window, const cGZMessage& me
 
 void cTSWinProcPanelPersonality::RefreshPanel() {
     onSelectedPersonChanged();
+}
+
+void cTSWinProcPanelPersonality::RefreshBio() {
+    if (mFirstBar) mFirstBar->GetAnimation()->Hide();
+}
+
+void cTSWinProcPanelPersonality::Panel10(bool look) {
+    if (GetWin()) {
+        UpdateThumbnailButton(GetWin(), 0xa001, !look, false);
+        UpdateThumbnailButton(GetWin(), 0xa002, look, false);
+    }
 }
 
 bool cTSWinProcPanelPersonality::DoMessage(cIGZMessage2* message) {

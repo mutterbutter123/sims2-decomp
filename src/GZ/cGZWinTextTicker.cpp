@@ -1,7 +1,19 @@
 #include <list>
 #include "cRZString.h"
 
-struct cGZMessage;
+struct cGZMessage {  // guess
+    uint32 mType;
+    uint32 mData[3];
+};
+
+class cIGZMessageTarget : public cIGZUnknown {  // guess
+public:
+    virtual void Target03();
+    virtual bool Post(cGZMessage& message, uint32 flags);  // guess
+};
+cIGZMessageTarget* GetMessageTarget();
+
+struct cGZMouseMessage;  // guess
 
 struct cRZRect {  // guess
     long mLeft;
@@ -63,11 +75,27 @@ public:
     virtual bool Lock(uint32 flags);                                           // guess
     virtual bool Unlock(uint32 flags);                                         // guess
     virtual void Buffer08(); virtual void Buffer09(); virtual void Buffer10(); virtual void Buffer11();  // guess
-    virtual void Buffer12(); virtual void Buffer13(); virtual void Buffer14(); virtual void Buffer15();  // guess
+    virtual const cRZRect& GetArea(); virtual void Buffer13(); virtual void Buffer14(); virtual void Buffer15();  // guess
     virtual void Buffer16(); virtual void Buffer17();                                                    // guess
     virtual void Fill(uint32 color, const cRZRect* area);                                                // guess
     virtual void Buffer19(); virtual void Buffer20(); virtual void Buffer21(); virtual void Buffer22();  // guess
     virtual void SetFont(cIGZFont* font);                                                                // guess
+    virtual void Buffer24();
+    virtual void Buffer25();
+    virtual void Buffer26();
+    virtual void Buffer27();
+    virtual void Buffer28();
+    virtual void Buffer29();
+    virtual void Buffer30();
+    virtual void Buffer31();
+    virtual void Buffer32();
+    virtual void Buffer33();
+    virtual void Buffer34();
+    virtual void Buffer35();
+    virtual void Buffer36();
+    virtual void Buffer37();
+    virtual void Buffer38();
+    virtual bool DrawBuffer(cIGZBuffer* source, const cRZRect& sourceArea, const cRZRect& destArea);  // guess
 };
 
 class cIGZCursor;
@@ -82,6 +110,7 @@ public:
 class cRZStopwatch {
 public:
     void Restart();
+    uint32 GetElapsed() const;
 
     char mData[0x18];  // guess
 };
@@ -117,12 +146,52 @@ public:
     virtual void Win90(); virtual void Win91(); virtual void Win92(); virtual void Win93();  // guess
     virtual void Win94(); virtual void Win95(); virtual void Win96(); virtual void Win97();  // guess
     virtual void SetCursor(cIGZCursor* cursor, long flags);  // guess
-    virtual void Win99(); virtual void Win100(); virtual void Win101(); virtual void Win102();  // guess
+    virtual void Win99(); virtual void Win100(); virtual bool Win101(); virtual void Win102();  // guess
     virtual void Win103(); virtual void Win104(); virtual void Win105(); virtual void Win106();  // guess
     virtual void Win107(); virtual void Win108(); virtual void Win109(); virtual void Win110();  // guess
     virtual void Win111(); virtual void Win112(); virtual void Win113(); virtual void Win114();  // guess
     virtual void Win115();  // guess
     virtual uint32 GetFillColor();  // guess
+    virtual void Win117();
+    virtual void Win118();
+    virtual void Win119();
+    virtual void Win120();
+    virtual void Win121();
+    virtual void Win122();
+    virtual void Win123();
+    virtual void Win124();
+    virtual void Win125();
+    virtual void Win126();
+    virtual void Win127();
+    virtual void Win128();
+    virtual void Win129();
+    virtual void Win130();
+    virtual void Win131();
+    virtual void Win132();
+    virtual void Win133();
+    virtual void Win134();
+    virtual void Win135();
+    virtual void Win136();
+    virtual void Win137();
+    virtual void Win138();
+    virtual void Win139();
+    virtual void Win140();
+    virtual void Win141();
+    virtual void Win142();
+    virtual void Win143();
+    virtual void Win144();
+    virtual void Win145();
+    virtual void Win146();
+    virtual void Win147();
+    virtual void Win148();
+    virtual void Win149();
+    virtual void Win150();
+    virtual void Win151();
+    virtual void Win152();
+    virtual void Win153();
+    virtual void Win154();
+    virtual bool Win155(const cGZMouseMessage& message, uint32 button, uint32 flags);  // guess
+
 };
 
 class cGZWin : public cIGZWin {
@@ -138,7 +207,9 @@ public:
 
     char mUnknown04[0x30];  // guess
     cRZRect mArea;          // 0x34  guess
-    char mUnknown44[0xb4];  // guess
+    char mUnknown44[0x44];  // guess
+    cIGZBuffer* mpDisplayBuffer;  // guess
+    char mUnknown8c[0x6c];  // guess
 };
 
 struct TickerMessage {
@@ -157,7 +228,10 @@ struct TickerMessage {
     uint32 mUnknown20;     // guess
     uint32 mColor;         // 0x24  guess
     uint32 mBackColor;     // 0x28  guess
-    char mUnknown2C[0x20];  // guess
+    char mUnknown2C[8];  // guess
+    cGZMessage mClickMessage;  // guess
+    void (*mClickCallback)(uint32 id, void* data);  // guess
+    void* mpClickData;  // guess
 };
 
 class cIGZWinTextTicker : public cIGZUnknown {
@@ -194,6 +268,11 @@ public:
     virtual void advanceMessage();
     virtual void AddMessageInternal(TickerMessage* message);
 
+    virtual bool Win101();  // guess
+    virtual bool Win155(const cGZMouseMessage& message, uint32 button, uint32 flags);  // guess
+
+    void Scroll();  // guess
+    TickerMessage* MessageAt(const cGZMouseMessage& message);  // guess
     uint32 GetNextMessageID();  // guess
 
     uint32 mUnknownFC;                               // guess
@@ -211,6 +290,8 @@ public:
     uint32 mBackColor;                               // 0x140  guess
     std::list<TickerMessage*> mShown;                // 0x144  guess
     std::list<TickerMessage*> mQueue;                // 0x14c  guess
+    uint32 mScrollFrequency;  // guess
+    uint32 mTicksPerScroll;  // guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
@@ -339,4 +420,35 @@ bool cGZWinTextTicker::Shutdown() {
         mpBuffer = 0;
     }
     return cGZWin::Shutdown();
+}
+
+bool cGZWinTextTicker::Win101() {
+    if (mStopwatch.GetElapsed() > mTicksPerScroll) {
+        Scroll();
+        mStopwatch.Restart();
+    }
+    mpDisplayBuffer->DrawBuffer(mpBuffer, mpBuffer->GetArea(), mArea);
+    Win104();
+    return true;
+}
+
+TickerMessage* cGZWinTextTicker::MessageAt(const cGZMouseMessage& message) {
+    if (mShown.empty())
+        return 0;
+    for (std::list<TickerMessage*>::iterator it = mShown.begin(); it != mShown.end(); ++it) {
+        TickerMessage* msg = *it;
+        // The game compares the address of the message itself, not its coordinates.
+        if ((long)&message >= msg->mStart && (long)&message < msg->mEnd)
+            return msg;
+    }
+    return 0;
+}
+
+bool cGZWinTextTicker::Win155(const cGZMouseMessage& event, uint32, uint32) {
+    TickerMessage* message = MessageAt(event);
+    if (message) {
+        if (message->mClickCallback) message->mClickCallback(message->mID, message->mpClickData);
+        if (message->mClickMessage.mType) GetMessageTarget()->Post(message->mClickMessage, 0);
+    }
+    return true;
 }

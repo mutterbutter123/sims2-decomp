@@ -350,6 +350,17 @@ public:
     virtual void NHood33();
     virtual void NHood34();
     virtual cITSNHoodTerrain* GetTerrain();  // guess
+    virtual void NHood36();  // guess
+    virtual void NHood37();  // guess
+    virtual void NHood38();  // guess
+    virtual void NHood39();  // guess
+    virtual void NHood40();  // guess
+    virtual void NHood41();  // guess
+    virtual void NHood42();  // guess
+    virtual void NHood43();  // guess
+    virtual void NHood44();  // guess
+    virtual void NHood45();  // guess
+    virtual void NHood46(int value);  // guess
 };
 
 class cIGZMessageTarget {  // guess
@@ -591,7 +602,10 @@ public:
     uint32 mUnknown24[5];
     uint32 mRectMessage;  // guess
     cIGZUnknown* mLotManager3c;  // guess
-    uint32 mUnknown40[14];
+    char mUnknown40[0x11];
+    bool mHighlight;  // guess
+    char mUnknown52[2];
+    uint32 mUnknown54[9];
 };
 
 class cITSLot : public cIGZUnknown {  // guess
@@ -609,7 +623,7 @@ public:
 
     void RotateOccupant(bool clockwise);            // guess
     void ResetToolState();                          // guess
-    void SetHighlight(int highlight);               // guess
+    void SetHighlight(bool highlight);              // guess
     void RestorePreExistingObjectState();           // guess
     void SetCatalogProduct(uint32 product);
     void InstantiateObjectForCatalogProduct();
@@ -642,6 +656,16 @@ public:
     cRefHolder<cIGZUnknown> mMode;                       // guess
     cRefHolder<cITSPlacementPreview> mPreview;           // guess
 };
+
+void cTSUserToolPlopNeighborhoodObject::SetHighlight(bool highlight) {
+    if (mNeighborhood) {
+        if (highlight)
+            mNeighborhood->NHood46(0x6a9362f6);
+        else
+            mNeighborhood->NHood46(0);
+        mHighlight = highlight;
+    }
+}
 
 void cTSUserToolPlopNeighborhoodObject::DeleteNewObject() {
     if (mOccupant) {

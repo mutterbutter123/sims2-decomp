@@ -641,7 +641,112 @@ public:
 void AttachCollectionList(cIGZWin* window, uint32 id, cITSWinProcUCPSubPanel* list);
 
 class cITSWinProcGiveGift : public cIGZUnknown {};  // guess
-class cITSObjectDialog : public cIGZUnknown {};     // guess
+class cBindInfo;
+
+class cBindTarget : public cIGZUnknown {  // guess
+public:
+    virtual void Target03();
+    virtual void Target04();
+    virtual void Target05();
+    virtual void Target06();
+    virtual void Target07();
+    virtual void Target08();
+    virtual void Target09();
+    virtual void Target10();
+    virtual void Target11();
+    virtual short GetIndex();  // guess
+};
+
+class cBindManager : public cIGZUnknown {  // guess
+public:
+    virtual void Manager03();
+    virtual void Manager04();
+    virtual void Manager05();
+    virtual void Manager06();
+    virtual void Manager07();
+    virtual void Manager08();
+    virtual void Manager09();
+    virtual void Manager10();
+    virtual void Manager11();
+    virtual void Manager12();
+    virtual void Manager13();
+    virtual void Manager14();
+    virtual void Manager15();
+    virtual void Manager16();
+    virtual void Manager17();
+    virtual void Manager18();
+    virtual void Manager19();
+    virtual void Manager20();
+    virtual void Manager21();
+    virtual void Manager22();
+    virtual void Manager23();
+    virtual void Manager24();
+    virtual void Manager25();
+    virtual void Manager26();
+    virtual void Manager27();
+    virtual void Manager28();
+    virtual cIGZUnknown* GetObject(int index);  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void Sim03();
+    virtual void Sim04();
+    virtual void Sim05();
+    virtual void Sim06();
+    virtual void Sim07();
+    virtual void Sim08();
+    virtual void Sim09();
+    virtual void Sim10();
+    virtual void Sim11();
+    virtual void Sim12();
+    virtual void Sim13();
+    virtual void Sim14();
+    virtual void Sim15();
+    virtual void Sim16();
+    virtual void Sim17();
+    virtual void Sim18();
+    virtual void Sim19();
+    virtual void Sim20();
+    virtual void Sim21();
+    virtual void Sim22();
+    virtual void Sim23();
+    virtual void Sim24();
+    virtual void Sim25();
+    virtual cBindManager* GetBindManager();  // guess
+};
+
+class cGiftBindObject : public cIGZUnknown {  // guess
+public:
+    virtual void Object03();
+    virtual void Object04();
+    virtual void Object05();
+    virtual void Object06();
+    virtual void Object07();
+    virtual void Object08();
+    virtual void Object09();
+    virtual void Object10();
+    virtual void Object11();
+    virtual void Object12();
+    virtual void Object13();
+    virtual void Object14();
+    virtual short GetRelatedObjectId(int index);  // guess
+};
+
+cIGZSimManager* GetSimManager();
+
+class cITSObjectDialog : public cIGZUnknown {  // guess
+public:
+    virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void Dialog05();
+    virtual void Bind(cBindTarget* target, cBindInfo* info);  // guess
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Accept();  // guess
+    virtual void Dialog10();
+    virtual const cRZString& GetName();  // guess
+};
 
 class cTSWinProcGiveGift : public cRZWinProc4, public cITSWinProcGiveGift, public cITSObjectDialog {
 public:
@@ -659,6 +764,10 @@ public:
     virtual bool CloseWindow();                                               // guess
     virtual bool Show();                                                      // guess
 
+    virtual void Bind(cBindTarget* target, cBindInfo* info);  // guess
+    virtual void Accept();  // guess
+    virtual const cRZString& GetName();  // guess
+
     void InitTargetSim();  // guess
 
     cWinPtr<cIGZWin> mWindow;                       // guess
@@ -671,7 +780,8 @@ public:
     uint32 mUnknown2c;                              // guess
     uint32 mScriptID;                               // guess
     uint32 mStatus;                                 // guess
-    uint32 mUnknown38[2];                           // guess
+    uint32 mUnknown38;                              // guess
+    cGiftBindObject* mBoundObject;                 // guess
     cITSObject* mSource;                            // guess
     cITSObject* mTarget;                            // guess
 };
@@ -844,3 +954,27 @@ bool cTSWinProcGiveGift::Show() {
 }
 
 cTSWinProcGiveGift::~cTSWinProcGiveGift() throw() {}  // guess
+
+void cTSWinProcGiveGift::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+const cRZString& cTSWinProcGiveGift::GetName() {
+    static cRZString name;
+    return name;
+}
+
+void cTSWinProcGiveGift::Bind(cBindTarget* target, cBindInfo*) {
+    mStatus = 0;
+    if (!mUnknown38 || !target) return;
+    cIGZSimManager* sim = GetSimManager();
+    if (!sim) return;
+    cBindManager* manager = sim->GetBindManager();
+    if (!manager) return;
+    mBoundObject = static_cast<cGiftBindObject*>(manager->GetObject(target->GetIndex()));
+    if (mBoundObject) {
+        mSource = static_cast<cITSObject*>(manager->GetObject(mBoundObject->GetRelatedObjectId(0)));
+        mTarget = static_cast<cITSObject*>(manager->GetObject(mBoundObject->GetRelatedObjectId(1)));
+    }
+}

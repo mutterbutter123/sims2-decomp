@@ -129,7 +129,7 @@ public:
     virtual void Win61();
     virtual void SetSize(long width, long height);  // guess
     virtual void Win63();
-    virtual void Win64();
+    virtual void Win64(long left, long top, long right, long bottom);  // guess
     virtual void Win65();
     virtual void Win66();
     virtual void Win67();
@@ -274,6 +274,13 @@ public:
     virtual bool GetShapePoly(cRZPoint* points);
 };
 
+// The outline keeps its built scanlines in this embedded container. Its member functions
+// live elsewhere in the game binary, so only the declaration appears here.
+class cGZScanlineList {  // guess
+public:
+    void Clear();  // guess
+};
+
 class cGZWinOutline : public cIGZWinOutline, public cGZWin {
 public:
     cGZWinOutline();
@@ -297,6 +304,9 @@ public:
     virtual bool GetShapePoly(cRZPoint* points);
 
     void OrderPolyPoints();  // guess
+    virtual void Win64(long left, long top, long right, long bottom);  // guess
+
+    void ClearScanlines();  // guess
     void BuildScanlines();
 
     uint32 mFlags;              // 0x0fc  guess
@@ -304,8 +314,9 @@ public:
     cRZColor mDarkColor;        // 0x104  guess
     long mPolyCount;            // 0x108  guess
     cRZPoint* mpPoints;         // 0x10c  guess
-    uint32 mUnknown110;         // guess
+    bool mScanlinesBuilt;       // 0x110  guess
     cRZRect mVertexBounds;      // 0x114  guess
+    cGZScanlineList mScanlines;  // 0x124  guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
@@ -334,18 +345,17 @@ void cGZWinOutline::SetColor(int which, long r, long g, long b) {
     }
 }
 
-// Not matching yet
 void cGZWinOutline::GetColor(int which, uint8& r, uint8& g, uint8& b) {
     switch (which) {
-    case 2:
-        r = mDarkColor.mBytes[2];
-        g = mDarkColor.mBytes[1];
-        b = mDarkColor.mBytes[0];
-        return;
     case 1:
         r = mLightColor.mBytes[2];
         g = mLightColor.mBytes[1];
         b = mLightColor.mBytes[0];
+        return;
+    case 2:
+        r = mDarkColor.mBytes[2];
+        g = mDarkColor.mBytes[1];
+        b = mDarkColor.mBytes[0];
         return;
     case 0:
         cGZWin::GetWinColor(r, g, b);
@@ -460,4 +470,15 @@ bool cGZWinOutline::DoMessage(cGZMessage& message) {
         return mpParent->DoMessage(message);
     }
     return false;
+}
+
+void cGZWinOutline::ClearScanlines() {
+    mScanlines.Clear();
+    mScanlinesBuilt = false;
+}
+
+void cGZWinOutline::Win64(long left, long top, long right, long bottom) {
+    cIGZWin::Win64(left, top, right, bottom);
+    ClearScanlines();
+    BuildScanlines();
 }

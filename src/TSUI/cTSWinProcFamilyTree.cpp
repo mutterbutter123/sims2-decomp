@@ -13,6 +13,8 @@ struct cGZMessage {  // guess
 
 class cIGZWin;
 
+bool ReleaseManageExtra(cIGZUnknown* window, int result);  // guess
+
 struct cFamilyTreeEvent {  // guess
     uint32 mUnknown00[6];
     cIGZWin* mWindow;  // guess
@@ -268,11 +270,50 @@ public:
     virtual void SetDragFlag(bool drag, cIGZWin* window) = 0;  // guess
 };
 
+class cIGZFamilySim : public cIGZUnknown {  // guess
+public:
+    virtual void AddMember(uint16 id, uint32 value);  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void Sim03();
+    virtual void Sim04();
+    virtual void Sim05();
+    virtual void Sim06();
+    virtual void Sim07();
+    virtual void Sim08();
+    virtual void Sim09();
+    virtual void Sim10();
+    virtual void Sim11();
+    virtual void Sim12();
+    virtual void Sim13();
+    virtual void Sim14();
+    virtual void Sim15();
+    virtual void Sim16();
+    virtual void Sim17();
+    virtual void Sim18();
+    virtual void Sim19();
+    virtual void Sim20();
+    virtual void Sim21();
+    virtual void Sim22();
+    virtual void Sim23();
+    virtual void Sim24();
+    virtual void Sim25();
+    virtual void Sim26();
+    virtual void Sim27();
+    virtual void Sim28();
+    virtual cIGZFamilySim* GetFamilySim();  // guess
+};
+cIGZSimManager* GetSimManager();  // guess
+
 class cTSFamilyTreeSim {  // guess
 public:
     cTSFamilyTreeSim();
     ~cTSFamilyTreeSim();
-    uint32 mUnknown00[14];  // guess
+    uint16 mUnknown00;       // guess
+    uint16 mUnknown02;       // guess
+    uint32 mUnknown04[13];   // guess
 };
 
 class cTSWinProcFamilyTree : public cRZWinProc4, public cITSWinProcFamilyTree {
@@ -295,7 +336,7 @@ public:
     bool HandleButtonExit(cIGZWin* window, uint32 id);        // guess
     bool HandleButtonSave(cIGZWin* window, uint32 id);        // guess
     void AddButtonHandler(uint32 id, cButtonHandler handler);  // guess
-    void SendMsg(cIGZWin* window, uint32 a, uint32 b, uint32 c, uint32 d);  // guess
+    void SendMsg(cIGZWin* window, uint32 a, uint32 b, cITSWinProcFamilyTree* c, uint32 d);  // guess
 
     static void OnMessageA();  // guess
     static void OnMessageB();  // guess
@@ -397,7 +438,7 @@ bool cTSWinProcFamilyTree::onBtnClickedID(cIGZWin* window, const cGZMessage& mes
             return true;
         }
         if (SelectSim(id)) {
-            if (mOwner) SendMsg(mOwner, 3, 0x8c33a412, mCurrentSim, 0);
+            if (mOwner) SendMsg(mOwner, 3, 0x8c33a412, reinterpret_cast<cITSWinProcFamilyTree*>(mCurrentSim), 0);
             return true;
         }
     }
@@ -416,6 +457,17 @@ void cTSWinProcFamilyTree::Reset() {
 void cTSWinProcFamilyTree::SetDragFlag(bool drag, cIGZWin* window) {
     mDragFlag = drag;
     if (window) window->SetFlag(2, !drag);
+}
+
+bool cTSWinProcFamilyTree::HandleButtonExit(cIGZWin* window, uint32 id) {
+    if (mOwner) {
+        cIGZFamilySim* sim = GetSimManager()->GetFamilySim();
+        for (std::unordered_map<long, cTSFamilyTreeSim>::iterator it = mSims.begin(); it != mSims.end(); ++it) {
+            sim->AddMember(it->second.mUnknown00, it->second.mUnknown04[12]);
+        }
+        SendMsg(mOwner, 3, 0xcc33e021, this, 0);
+    }
+    return ReleaseManageExtra(mWindow, 1);
 }
 
 bool cTSWinProcFamilyTree::OnMessageC(uint32 id, cFamilyTreeMessage* message, cTSWinProcFamilyTree* tree) {

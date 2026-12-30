@@ -274,6 +274,16 @@ class cHitControlGroup;  // guess
 
 class cIHitControlGroup : public cIGZUnknown {  // guess
 public:
+    virtual void Snd03(); virtual void Snd04(); virtual void Snd05(); virtual void Snd06();
+    virtual void Snd07(); virtual void Snd08(); virtual void Snd09(); virtual void Snd10();
+    virtual void Snd11(); virtual void Snd12(); virtual void Snd13(); virtual void Snd14();
+    virtual void Snd15(); virtual void Snd16(); virtual void Snd17(); virtual void Snd18();
+    virtual void Snd19(); virtual void Snd20(); virtual void Snd21(); virtual void Snd22();
+    virtual void Snd23(); virtual void Snd24(); virtual void Snd25(); virtual void Snd26();
+    virtual void Snd27(); virtual void Snd28(); virtual void Snd29(); virtual void Snd30();
+    virtual void Snd31(); virtual void Snd32();
+    virtual bool SetName(const cIGZString& name);  // guess
+    virtual void Snd34(); virtual void Snd35(); virtual void Snd36();
 };
 
 class cHitControlGroup : public cIGZUnknown, public cIHitControlGroup {  // guess
@@ -296,6 +306,7 @@ public:
     virtual void HitControlGroup14();  // guess
     virtual void HitControlGroup15();  // guess
     virtual int HitControlGroup16(uint32 unknown);  // guess
+    virtual bool SetName(const cIGZString& name);  // guess
     char mUnknown08[4];
     long mRefCount;          // guess
     uint32 mUnknown10;       // guess
@@ -485,6 +496,7 @@ public:
     virtual bool Hit39(uint32 id, cIGZUnknown** out);         // guess
     virtual void Hit40(uint32 id, int value);                 // guess
     virtual int Hit41(uint32 id);                             // guess
+    virtual void UpdateView();  // guess
     virtual int Hit42();                                      // guess
     virtual void Hit44(uint32 id, cIHitList* value);          // guess
     virtual bool Hit45(uint32 id, uint32 riid, void** out);   // guess
@@ -921,6 +933,11 @@ int cHitControlGroup::HitControlGroup16(uint32 unknown) {
     return 1;
 }
 
+bool cHitControlGroup::SetName(const cIGZString& name) {
+    mName.Copy(name);
+    return true;
+}
+
 bool cHitMan::Init() {  // Not matching yet
     return true;
 }
@@ -987,22 +1004,24 @@ bool cHitMan::Hit39(uint32 id, cIGZUnknown** out) {
     return false;
 }
 
-void cHitMan::Hit40(uint32 id, int value) {  // Not matching yet
+void cHitMan::Hit40(uint32 id, int value) {
     if (!mbInitialized)
         return;
-    std::map<uint32, int>::iterator it = mMap5C.find(id);
+    std::map<uint32, int>& ducking = mMap5C;
+    std::map<uint32, int>::iterator it = ducking.find(id);
     bool changed;
     if (value != 0) {
-        changed = it == mMap5C.end() || it->second != value;
-        mMap5C[id] = value;
+        changed = it != ducking.end() ? it->second != value : true;
+        ducking[id] = value;
         if (!changed)
             return;
     } else {
-        if (it == mMap5C.end())
+        if (it == ducking.end())
             return;
-        mMap5C.erase(it);
+        ducking.erase(it);
     }
-    Hit31(0x1b, Hit42());
+    int amount = Hit42();
+    Hit31(0x1b, amount);
     SetTrackCallback();
 }
 
@@ -1078,4 +1097,9 @@ bool cHitPropertySetTrackResource::Clone(uint32 riid, void** out) {
     cHitPropertySetTrackResource* object = new cHitPropertySetTrackResource(mKey);
     object->CopyFrom(static_cast<cHitPropertySetBase*>(this));
     return static_cast<cHitPropertySetBase*>(object)->QueryInterface(riid, out);
+}
+void cHitMan::UpdateView() {
+    mMap5C.erase(mMap5C.begin(), mMap5C.end());
+    Hit31(0x1b, 0);
+    SetTrackCallback();
 }

@@ -179,6 +179,98 @@ bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, i
 bool IsButtonState(cIGZWin* window, uint32 id);
 void ReleaseManageExtra(cIGZUnknown* window, int result);
 
+class cITSObject;  // guess
+
+class cITSRewardTrack : public cIGZUnknown {  // guess
+public:
+    virtual void Track03();
+    virtual void Track04();
+    virtual void Track05();
+    virtual void Track06();
+    virtual void Track07();
+    virtual void Track08();
+    virtual void Track09();
+    virtual void Track10();
+    virtual uint16 GetRewardID(long reward);  // guess
+};
+
+class cITSDialogTextSource {  // guess
+public:
+    virtual void Text00();
+    virtual void Text01();
+    virtual void Text02();
+    virtual void Text03();
+    virtual void Text04();
+    virtual void Text05();
+    virtual void Text06();
+    virtual void Text07();
+    virtual void Text08();
+    virtual void Text09();
+    virtual void Text10();
+    virtual void Text11();
+    virtual void Text12();
+    virtual void Text13();
+    virtual void Text14();
+    virtual void Text15();
+    virtual void Text16();
+    virtual void Text17();
+    virtual void Text18();
+    virtual void Text19();
+    virtual void Text20();
+    virtual void Text21();
+    virtual void Text22();
+    virtual void Text23();
+    virtual void Text24();
+    virtual void Text25();
+    virtual void Text26();
+    virtual void Text27();
+    virtual void Text28();
+    virtual void Text29();
+    virtual void Text30();
+    virtual void Text31();
+    virtual void Text32();
+    virtual void Text33();
+    virtual void Text34();
+    virtual void Text35();
+    virtual void Text36();
+    virtual void Text37();
+    virtual void Text38();
+    virtual void Text39();
+    virtual void Text40();
+    virtual void Text41();
+    virtual void Text42();
+    virtual void Text43();
+    virtual void Text44();
+    virtual void Text45();
+    virtual void Text46();
+    virtual void Text47();
+    virtual void Text48();
+    virtual void Text49();
+    virtual void Text50();
+    virtual void Text51();
+    virtual void Text52();
+    virtual void Text53();
+    virtual void Text54();
+    virtual void Text55();
+    virtual void Text56();
+    virtual void Text57();
+    virtual void Text58();
+    virtual void Text59();
+    virtual void Text60();
+    virtual void Text61();
+    virtual bool GetText(cITSObject* object, uint32 iid, void** out, int id);  // guess
+};
+
+class cITSDialogSource {  // guess
+public:
+    virtual void Dialog00();
+    virtual void Dialog01();
+    virtual void Dialog02();
+    virtual void Dialog03();
+    virtual cITSDialogTextSource* GetTextSource();  // guess
+};
+cITSDialogSource* GetDialogSource();
+
 class cServiceRef {
 public:
     void Release();
@@ -344,22 +436,25 @@ public:
     cRZAutoRefCount<cTSWinRewardPopup> mPopup;           // guess
     uint32 mUnknown40[8];                                // guess
     long mBusiness;                                      // guess
-    uint32 mUnknown64[20];                               // guess
+    uint32 mUnknown64[19];                               // guess
+    cITSObject* mRewardObject;                           // guess
     cRZAutoRefCount<cIGZUnknown> mManager;               // guess
-    std::unordered_map<cIGZWin*, cRZAutoRefCount<cIGZUnknown> > mThumbnails;  // guess
-    uint32 mUnknownd8[8];                                // guess
+    std::unordered_map<long, cRZAutoRefCount<cITSRewardTrack> > mTracks;       // guess
+    std::unordered_map<cIGZWin*, cRZAutoRefCount<cIGZUnknown> > mThumbnails;   // guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinProcBusinessRewards::cTSWinProcBusinessRewards() {}
 
-cTSWinProcBusinessRewards::~cTSWinProcBusinessRewards() {}
+cTSWinProcBusinessRewards::~cTSWinProcBusinessRewards() {
+    mThumbnails.clear();
+}
 
 bool cTSWinProcBusinessRewards::onDetach(cIGZWin* window, const cGZMessage& message) {
     mDialog = 0;
     mRoot = 0;
     mManager = 0;
-    mThumbnails.clear();
+    mTracks.clear();
     if (mPopup) {
         mPopup->Shutdown();
         mPopup = 0;
@@ -422,6 +517,11 @@ uint32 cTSWinProcBusinessRewards::Show() {
     }
     mShowing = false;
     return 0;
+}
+
+void cTSWinProcBusinessRewards::GetRewardThumbnail(long track, long reward, uint32 iid, void** out) {
+    short id = mTracks[track]->GetRewardID(reward - 1);
+    GetDialogSource()->GetTextSource()->GetText(mRewardObject, iid, out, id);
 }
 
 bool cTSWinProcBusinessRewards::DoMessage(cIGZWin* window, cGZMessage& message) {

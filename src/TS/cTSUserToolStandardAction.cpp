@@ -203,6 +203,7 @@ public:
     virtual bool DoMessage(cIGZMessage2* message);
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
+    virtual ~cTSUserToolStandardAction();
     virtual bool Activate(bool active);
 
     void HideHoverTips();                                  // guess
@@ -218,6 +219,14 @@ public:
     bool mUnknown38;                          // guess
     bool mUnknown39;                          // guess
     bool mbModifier;                          // 3a, guess
+    char mPad3b;                              // guess
+    void* mXRayShape;                         // 3c, guess
+    void* mXRayNode;                          // 40, guess
+    void* mNamedObject;                       // 44, guess
+    int mNormalDrawMode;                      // 48, guess
+    int mLitObjectId;                         // 4c, guess
+    bool mTooltipShown;                       // 50, guess
+    char mPad51[3];                           // guess
 };
 
 int GetFloorVisibilityLevel() {
@@ -280,3 +289,6 @@ bool cTSUserToolStandardAction::Activate(bool active) {
     mbModifier = IsXRayCursorNeeded();
     return true;
 }
+
+// Not matching yet
+cTSUserToolStandardAction::~cTSUserToolStandardAction() {}

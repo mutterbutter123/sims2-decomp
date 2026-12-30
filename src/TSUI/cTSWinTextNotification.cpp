@@ -133,6 +133,7 @@ public:
     virtual bool Shutdown();
     virtual cITSWinNotification* AsITSWinNotification();
     virtual void GetText(cIGZString& text);
+    virtual ~cTSWinTextNotification();
 
     uint32 mUnknown150[16];                   // guess
     cRZAutoRefCount<cIGZUnknown> mObject;     // guess
@@ -184,4 +185,9 @@ cITSWinNotification* cTSWinTextNotification::AsITSWinNotification() {
 void cTSWinTextNotification::GetText(cIGZString& text) {
     if (mTitle) text = mTitle->AsIGZWin()->GetCaption();
     if (mText) text.Append(mText->AsIGZWin()->GetCaption());
+}
+
+
+// Not matching yet
+cTSWinTextNotification::~cTSWinTextNotification() {
 }

@@ -203,14 +203,15 @@ void cGZPersistDirectoryWatcher::SetMessageTarget(cIGZMessageTarget2* target) {
     mTarget = target;
 }
 
-// Not matching yet
 void cGZPersistDirectoryWatcher::SetDirectory(const cIGZString& directory, uint32 changeTypes, uint32 options) {
     mpData->mLock.Lock();
-    if (!mpData->mbRunning) {
-        mDirectory.Copy(directory);
-        mChangeTypes = changeTypes;
-        mOptions = options;
+    if (mpData->mbRunning) {
+        mpData->mLock.Unlock();
+        return;
     }
+    mDirectory.Copy(directory);
+    mChangeTypes = changeTypes;
+    mOptions = options;
     mpData->mLock.Unlock();
 }
 
