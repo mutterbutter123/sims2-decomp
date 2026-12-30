@@ -136,6 +136,8 @@ cTSProduct32BitGUIDParser::cTSProduct32BitGUIDParser() {}
 
 cTSProductStringIDParser::cTSProductStringIDParser() {}
 
+cTSProductStringIDParser::~cTSProductStringIDParser() {}
+
 cTSProductRoofParser::cTSProductRoofParser() {}
 
 cTSProductRoofPatternParser::cTSProductRoofPatternParser() {}
