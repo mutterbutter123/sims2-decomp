@@ -63,6 +63,31 @@ public:
     unsigned char mUnknown2A[0xE];       // guess
 };
 
+// guess: icon interface names inferred from the game's vtable calls.
+class cTSUserToolCameraIconParent;  // guess
+
+class cTSUserToolCameraIconOwner : public cIGZUnknown {  // guess
+public:
+#define V(n) virtual void Owner##n();
+    V(03) V(04) V(05) V(06) V(07) V(08) V(09) V(10)
+#undef V
+    virtual cTSUserToolCameraIconParent* GetParent();  // offset 0x2c
+};
+
+class cTSUserToolCameraIconParent : public cIGZUnknown {  // guess
+public:
+#define V(n) virtual void Parent##n();
+    V(03) V(04) V(05) V(06) V(07) V(08) V(09) V(10) V(11) V(12)
+    V(13) V(14) V(15) V(16) V(17) V(18) V(19) V(20)
+#undef V
+    virtual void RemoveIcon(cTSUserToolCameraIconOwner* owner);  // offset 0x54
+};
+
+class cTSUserToolCameraIcon : public cIGZUnknown {  // guess: the +0x38 member
+public:
+    virtual cTSUserToolCameraIconOwner* GetOwner();  // offset 0xc
+};
+
 class cTSUserToolCameraMiddleClick : public cTSUserToolCameraBase {
 public:
     cTSUserToolCameraMiddleClick();  // guess
@@ -76,7 +101,7 @@ public:
     void EndRotation();  // guess
     void RemoveIcon();   // guess
 
-    cRZAutoRefCount<cIGZUnknown> mIcon;  // guess: +0x38
+    cRZAutoRefCount<cTSUserToolCameraIcon> mIcon;  // guess: +0x38
     int mCount;                           // guess: +0x3c
 };
 
@@ -108,6 +133,17 @@ bool cTSUserToolCameraMiddleClick::Shutdown() {
 
 uint32 cTSUserToolCameraMiddleClick::GetID() {
     return 0x4bb0ef8e;
+}
+
+// The game clears the icon through the shared ref-counted assignment
+// helper, but only when the icon is non-null. The repeated queries mirror
+// the game's code, which re-queries instead of caching the pointers.
+void cTSUserToolCameraMiddleClick::RemoveIcon() {
+    if (mIcon) {
+        if (mIcon->GetOwner()->GetParent())
+            mIcon->GetOwner()->GetParent()->RemoveIcon(mIcon->GetOwner());
+        mIcon = 0;
+    }
 }
 
 // EndRotation is declared but not defined here: the game's SetActive calls it
