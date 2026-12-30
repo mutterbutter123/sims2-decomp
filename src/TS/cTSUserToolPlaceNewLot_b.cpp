@@ -3,7 +3,9 @@
 // with a jmp and never calls __EH_prolog), so it must be compiled without
 // /EHsc (profile cpp_size_noeh), while the main class file uses cpp_size.
 // The game's destructor sets both vftables, calls Shutdown out-of-line and
-// tail-calls the base class destructor.
+// tail-calls the base class destructor. This is the translation unit that
+// defines the class's key function (the destructor), so the compiler also
+// emits the vftable and the scalar deleting destructor ??_G here.
 #include "IGZUnknown.h"
 
 class cITSPlaceNewLot : public cIGZUnknown {  // guess

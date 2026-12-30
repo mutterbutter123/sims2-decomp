@@ -20412,7 +20412,8 @@
  "src/TS/cTSUserToolPlaceNewLot_b.cpp": {
   "category": "game",
   "functions": {
-   "??1cTSUserToolPlaceNewLot@@UAE@XZ": "a06abf3f"
+   "??1cTSUserToolPlaceNewLot@@UAE@XZ": "a06abf3f",
+   "??_GcTSUserToolPlaceNewLot@@UAEPAXI@Z": "a06abf5f"
   },
   "locals": {},
   "profile": "cpp_size_noeh"

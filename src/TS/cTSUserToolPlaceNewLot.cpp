@@ -252,9 +252,7 @@ public:
 
 // The destructor is defined in src/TS/cTSUserToolPlaceNewLot_b.cpp, which is
 // compiled without exception handling so it matches the game's frameless
-// destructor. This default definition only exists so the compiler emits the
-// scalar deleting destructor ??_G that this file registers.
-cTSUserToolPlaceNewLot::~cTSUserToolPlaceNewLot() = default;
+// destructor. That file also emits the scalar deleting destructor ??_G.
 
 bool cTSUserToolPlaceNewLot::Init(cIGZVariant* args) {
     cTSUserToolPlaceLotBase::Init(args);
