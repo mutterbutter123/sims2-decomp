@@ -351,6 +351,10 @@ void cTSWinProcCatalogThumbnail::Select(bool select) {
     }
 }
 
+void cTSWinProcCatalogThumbnail::onBtnMouseEnter() {
+    if (!mButton || !mButton->IsSelected()) SetHilited(true);
+}
+
 void cTSWinProcCatalogThumbnail::onBtnMouseExit() {
     if (!mButton || !mButton->IsSelected()) SetHilited(false);
 }

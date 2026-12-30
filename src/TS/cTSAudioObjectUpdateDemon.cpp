@@ -112,6 +112,7 @@ public:
     virtual uint32 AddRef();                             // guess
     virtual uint32 Release();                            // guess
     void Update();                                       // guess
+    void UpdateMonitor();                                // guess
     void DoRayCast();                                   // guess
 };
 
@@ -238,6 +239,13 @@ void cTSAudioTSObjectUpdateDemon::UpdatePlayingSounds() {
     for (std::list<cTSAudioTSObjectUpdateSound*>::iterator it = mPlayingSounds.begin(), end = mPlayingSounds.end();
          it != end; ++it) {
         (*it)->Update();
+    }
+}
+
+void cTSAudioTSObjectUpdateDemon::UpdateAllMonitors() {
+    for (std::list<cTSAudioTSObjectUpdateSound*>::iterator it = mSoundList.begin(), end = mSoundList.end();
+         it != end; ++it) {
+        (*it)->UpdateMonitor();
     }
 }
 
