@@ -21122,11 +21122,15 @@
  "src/TS/cTSUserToolUndoableAwning.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSUserToolUndoableAwning@@UAE@XZ": "a06bcce3",
    "??_GcTSUserToolUndoableAwning@@UAEPAXI@Z": "a06bcd0a",
    "?CommitSelf@cTSUserToolUndoableAwning@@UAEIXZ": "a06bce8f",
    "?Do@cTSUserToolUndoableAwning@@UAEJXZ": "a06bcdcd",
    "?ExchangeAwnings@cTSUserToolUndoableAwning@@QAEXXZ": "a06bcf75",
-   "?ExchangeSelf@cTSUserToolUndoableAwning@@QAEIXZ": "a06bce77"
+   "?ExchangeSelf@cTSUserToolUndoableAwning@@QAEIXZ": "a06bce77",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@UcAwningTile@@V?$allocator@UcAwningTile@@@std@@@std@@AAEXXZ": "a02220c8"
   },
   "locals": {},
   "profile": "cpp_size"
