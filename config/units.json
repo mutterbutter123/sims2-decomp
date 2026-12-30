@@ -986,6 +986,15 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZDBSegmentDirectoryFiles_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?RefreshCallback@cGZDBSegmentDirectoryFiles@@SAXPAX@Z": "a09a2b90",
+   "?StartBackgroundThread@cGZDBSegmentDirectoryFiles@@QAEXXZ": "a09a2b30"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDBSegmentPackedFile.cpp": {
   "category": "game",
   "copies": {
@@ -5296,6 +5305,7 @@
  "src/GZ/cGZWinIMECandidateList.cpp": {
   "category": "game",
   "functions": {
+   "??0cGZWinIMECandidateList@@QAE@XZ": "a096c9c9",
    "?AddRef@cGZWinIMECandidateList@@UAEIXZ": "a096cd9b",
    "?ClearCandidateListFlag@cGZWinIMECandidateList@@UAEXJ@Z": "a096ce54",
    "?DoMessage@cGZWinIMECandidateList@@UAE_NAAUcGZMessage@@@Z": "a096ce97",
@@ -13217,6 +13227,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSCameraAnimController_b.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSCameraAnimatedController@@UAE@XZ": "a0cc20e0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSCameraCtrlManager.cpp": {
   "category": "game",
   "functions": {
@@ -13957,6 +13975,16 @@
    "?SetLetterboxParam@cTSConfigurationChangeManager@@QAEXM@Z": "a0cd7390"
   },
   "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cTSConfigChangeManager_dtor.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSConfigurationChangeManager@@UAE@XZ": "a0cd58f0"
+  },
+  "locals": {
+   "__ehhandler$??1cTSConfigurationChangeManager@@UAE@XZ": "a0d18b50"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSConfigDeviceSettings.cpp": {
@@ -19883,6 +19911,7 @@
  "src/TS/cTSUCPState.cpp": {
   "category": "game",
   "functions": {
+   "??$_Buyheadnode@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@SAPAU01@AAV?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@1@@Z": "a0213c20",
    "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIVcTSVariantRef@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@1@@Z": "a0213d61",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIVcTSVariantRef@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@1@@Z": "a0213d81",
    "??$_Find@I@?$_Tree@V?$_Tmap_traits@IVcTSVariantRef@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIVcTSVariantRef@@@std@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@1@ABI@Z": "a0144c35",
@@ -19890,6 +19919,7 @@
    "??$_Freenode@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@1@PAU01@@Z": "a0213e70",
    "??$_Lower_bound_duplicate@I@?$_Tree@V?$_Tmap_traits@IVcTSVariantRef@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIVcTSVariantRef@@@std@@@3@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@1@ABI@Z": "a0144d39",
    "??$_Try_emplace@ABI$$V@?$map@IVcTSVariantRef@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIVcTSVariantRef@@@std@@@3@@std@@AAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@_N@1@ABI@Z": "a0671a9d",
+   "??0cTSUCPState@@QAE@XZ": "a0671b29",
    "??1?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcTSVariantRef@@@std@@PAX@std@@@std@@@std@@QAE@XZ": "a0214330",
    "??1cTSUCPState@@UAE@XZ": "a0671d64",
    "??_G?$pair@$$CBIVcTSVariantRef@@@std@@QAEPAXI@Z": "a021455d",
@@ -19911,6 +19941,7 @@
   },
   "locals": {
    "?piecewise_construct@std@@3Upiecewise_construct_t@1@B": "a0de7939",
+   "__ehhandler$??0cTSUCPState@@QAE@XZ": "a0d221ed",
    "__ehhandler$??_G?$pair@$$CBIVcTSVariantRef@@@std@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?GetStateValue@cTSUCPState@@QAEPAVcRZVariant@@I_N@Z": "a0d56ab3"
   },
@@ -31105,11 +31136,23 @@
  "src/misc/AnyStringSet.cpp": {
   "category": "game",
   "functions": {
+   "??$_Assign_cast@AAU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@V?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@?$list@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@@2@@std@@AAEXV?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@@std@@@std@@U_Iterator_base0@2@@1@V21@@Z": "a0236831",
+   "??0AnyStringSet@@QAE@ABV0@@Z": "a0236c35",
+   "??4?$_Hash@V?$_Umap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@V?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UcStringSetHash@@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@@2@$0A@@std@@@std@@QAEAAV01@ABV01@@Z": "a0236fc5",
    "??_GAnyStringSet@@UAEPAXI@Z": "a0237034",
+   "?Assign@AnyStringSet@@UAE_NABVcIGZAny@@@Z": "a0237679",
    "?Clone@AnyStringSet@@UBEPAVcIGZAny@@XZ": "a02375ea",
-   "?Compare@AnyStringSet@@UBEHABVcIGZAny@@@Z": "a0237621"
+   "?Compare@AnyStringSet@@UBEHABVcIGZAny@@@Z": "a0237621",
+   "?GetType@AnyStringSet@@UBEIXZ": "a0238790",
+   "?GetTypeName@AnyStringSet@@UBEPBDXZ": "a0238796",
+   "?_Desired_grow_bucket_count@?$_Hash@V?$_Umap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@V?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UcStringSetHash@@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@@2@$0A@@std@@@std@@IBEII@Z": "a0143ab3",
+   "?_Min_load_factor_buckets@?$_Hash@V?$_Umap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@V?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UcStringSetHash@@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@@2@$0A@@std@@@std@@IBEII@Z": "a01440b8",
+   "?_Unchecked_erase@?$list@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@@2@@std@@AAEPAU?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@PAX@2@PAU32@QAU32@@Z": "a0238c24"
   },
   "locals": {
+   "__ehhandler$??$_Assign_cast@AAU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@V?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@?$list@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@@2@@std@@AAEXV?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@@std@@@std@@U_Iterator_base0@2@@1@V21@@Z": "a0d22328",
+   "__ehhandler$??0AnyStringSet@@QAE@ABV0@@Z": "a0d2238f",
+   "__ehhandler$??4?$_Hash@V?$_Umap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@V?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UcStringSetHash@@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VcRZString@@@std@@@2@$0A@@std@@@std@@QAEAAV01@ABV01@@Z": "a0d22414",
    "__ehhandler$?Clone@AnyStringSet@@UBEPAVcIGZAny@@XZ": "a0d224bb"
   },
   "profile": "cpp_size"

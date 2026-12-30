@@ -525,6 +525,8 @@ class cIGZWinGen : public cIGZUnknown {};
 
 class cGZWinGen : public cGZWin, public cIGZWinGen {
 public:
+    cGZWinGen();  // guess
+
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -571,6 +573,6 @@ public:
     long mFlags;                                 // 0x148  guess
     uint32 mFontColors[6];                       // 0x14c  guess
     cRZAutoRefCount<cIGZWinRenderer> mRenderer;  // 0x164  guess
-    uint32 mUnknown168;                          // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown168;     // 0x168  guess
     cRZAutoRefCount<cIGZFont> mFont;             // 0x16c  guess
 };
