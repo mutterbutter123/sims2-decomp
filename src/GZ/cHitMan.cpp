@@ -428,7 +428,7 @@ public:
     virtual void Hit40(uint32 id, int value) = 0;                          // guess
     virtual int Hit41(uint32 id) = 0;                                      // guess
     virtual int Hit42() = 0;                                               // guess
-    virtual void ClearDucking() = 0;                                         // guess
+    virtual void UpdateView() = 0;                                         // guess
     virtual void Hit44(uint32 id, cIHitList* value) = 0;                   // guess
     virtual bool Hit45(uint32 id, uint32 riid, void** out) = 0;            // guess
     virtual void Hit46(uint32 id) = 0;                                     // guess
@@ -498,7 +498,6 @@ public:
     virtual int Hit41(uint32 id);                             // guess
     virtual void UpdateView();  // guess
     virtual int Hit42();                                      // guess
-    virtual void ClearDucking();
     virtual void Hit44(uint32 id, cIHitList* value);          // guess
     virtual bool Hit45(uint32 id, uint32 riid, void** out);   // guess
     virtual void Hit46(uint32 id);                            // guess
@@ -671,7 +670,7 @@ void cHitMan::SetTrackCallback() {
 }
 
 bool cHitMan::Update() {
-    ClearDucking();
+    UpdateView();
     return true;
 }
 
@@ -1023,12 +1022,6 @@ void cHitMan::Hit40(uint32 id, int value) {
     }
     int amount = Hit42();
     Hit31(0x1b, amount);
-    SetTrackCallback();
-}
-
-void cHitMan::ClearDucking() {
-    mMap5C.erase(mMap5C.begin(), mMap5C.end());
-    Hit31(0x1b, 0);
     SetTrackCallback();
 }
 

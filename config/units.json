@@ -7256,7 +7256,6 @@
    "?AddEntry@cHitDataSegment@@UAE_NII@Z": "a0b2d321",
    "?AddRef@cHitDataSegment@@UAEIXZ": "a08c7e50",
    "?AllocChannel@cHitMan@@UAE_NIPAPAVcIGZUnknown@@@Z": "a0b2d42c",
-   "?ClearDucking@cHitMan@@UAEXXZ": "a0b2d5c0",
    "?Clone@cHitPropertySetTrackResource@@UAE_NIPAPAX@Z": "a0b2d530",
    "?CreateTrackPlayer@cHitMan@@UAE_NIPAPAX@Z": "a0b2d56f",
    "?Dequeue@cHitMan@@UAE_NPAVcHitQueueItem@@@Z": "a0b2e42c",
