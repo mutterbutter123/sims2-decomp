@@ -6088,6 +6088,7 @@
  "src/GZ/cGZWinSpinner.cpp": {
   "category": "game",
   "functions": {
+   "??1cGZWinSpinner@@UAE@XZ": "a095c7d3",
    "??_GcGZWinSpinner@@UAEPAXI@Z": "a095c81c",
    "?ClearFontColor@cGZWinSpinner@@UAE_NJ@Z": "a095c83e",
    "?GetButtonImageArea@cGZWinSpinner@@UAE_NAAUcRZRect@@@Z": "a095cdde",
