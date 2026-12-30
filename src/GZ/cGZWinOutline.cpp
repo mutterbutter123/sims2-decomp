@@ -129,7 +129,7 @@ public:
     virtual void Win61();
     virtual void SetSize(long width, long height);  // guess
     virtual void Win63();
-    virtual void Win64();
+    virtual void Win64(long left, long top, long right, long bottom);  // guess
     virtual void Win65();
     virtual void Win66();
     virtual void Win67();
@@ -297,6 +297,9 @@ public:
     virtual bool GetShapePoly(cRZPoint* points);
 
     void OrderPolyPoints();  // guess
+    virtual void Win64(long left, long top, long right, long bottom);  // guess
+
+    void ClearScanlines();  // guess
     void BuildScanlines();
 
     uint32 mFlags;              // 0x0fc  guess
@@ -334,18 +337,17 @@ void cGZWinOutline::SetColor(int which, long r, long g, long b) {
     }
 }
 
-// Not matching yet
 void cGZWinOutline::GetColor(int which, uint8& r, uint8& g, uint8& b) {
     switch (which) {
-    case 2:
-        r = mDarkColor.mBytes[2];
-        g = mDarkColor.mBytes[1];
-        b = mDarkColor.mBytes[0];
-        return;
     case 1:
         r = mLightColor.mBytes[2];
         g = mLightColor.mBytes[1];
         b = mLightColor.mBytes[0];
+        return;
+    case 2:
+        r = mDarkColor.mBytes[2];
+        g = mDarkColor.mBytes[1];
+        b = mDarkColor.mBytes[0];
         return;
     case 0:
         cGZWin::GetWinColor(r, g, b);
@@ -460,4 +462,10 @@ bool cGZWinOutline::DoMessage(cGZMessage& message) {
         return mpParent->DoMessage(message);
     }
     return false;
+}
+
+void cGZWinOutline::Win64(long left, long top, long right, long bottom) {
+    cIGZWin::Win64(left, top, right, bottom);
+    ClearScanlines();
+    BuildScanlines();
 }
