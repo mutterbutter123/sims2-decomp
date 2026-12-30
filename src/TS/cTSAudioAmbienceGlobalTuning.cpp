@@ -1,5 +1,8 @@
 // cTSAudioAmbienceGlobalTuningPrimitive: a global primitive's value run through a response curve.
+#include <vector>
+
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 // guess: member and method names here are inferred from behaviour and from the Mac version.
 
@@ -21,18 +24,24 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cTSAudioAmbienceGlobalPrimitiveBase();
 
     uint32 mRefCount;  // guess
 };
 
+struct cCurvePoint {  // guess: 20 bytes, the element size the game's vector maths uses
+    float x, y;       // guess
+    float mUnknown;   // guess
+    float mUnknown8;  // guess
+    float mUnknownC;  // guess
+};
+
 class cTSResponseCurve {  // guess
 public:
-    cTSResponseCurve();
-    ~cTSResponseCurve();
-    float Evaluate(float x);  // guess
+    void Parse(const cRZString& text);  // guess
+    float Evaluate(float x);             // guess
 
-    uint32 mData[4];
+    std::vector<cCurvePoint> mPoints;  // guess
+    uint32 mCount;                      // guess
 };
 
 class cTSAudioAmbienceGlobalTuningPrimitive : public cTSAudioAmbienceGlobalPrimitiveBase {
@@ -44,14 +53,18 @@ public:
     virtual uint32 GetClassId();
     virtual void Tick(uint32 time);
     virtual float Value();
+    void LoadCurve(const cRZString& text);  // guess
+    void SetSource(cITSAudioAmbienceGlobalPrimitive* source);  // guess
 
     cTSResponseCurve mCurve;                                       // guess
     cRZAutoRefCount<cITSAudioAmbienceGlobalPrimitive> mPrimitive;  // guess
 };
 
-// Not matching yet
 // guess: stub, needed so that the vtable and ??_G are emitted
+// Not matching yet
 cTSAudioAmbienceGlobalTuningPrimitive::cTSAudioAmbienceGlobalTuningPrimitive() {}
+
+cTSAudioAmbienceGlobalTuningPrimitive::~cTSAudioAmbienceGlobalTuningPrimitive() {}
 
 bool cTSAudioAmbienceGlobalTuningPrimitive::Init() {
     if (mPrimitive) return mPrimitive->Init();
@@ -76,4 +89,15 @@ void cTSAudioAmbienceGlobalTuningPrimitive::Tick(uint32 time) {
 
 float cTSAudioAmbienceGlobalTuningPrimitive::Value() {
     return mCurve.Evaluate(mPrimitive->Value());
+}
+
+// Not matching yet
+void cTSAudioAmbienceGlobalTuningPrimitive::LoadCurve(const cRZString& text) {
+    mCurve.Parse(text);
+}
+
+// Not matching yet
+void cTSAudioAmbienceGlobalTuningPrimitive::SetSource(cITSAudioAmbienceGlobalPrimitive* source) {
+    mPrimitive = 0;
+    mPrimitive = source;
 }
