@@ -1,4 +1,5 @@
 // cTSWinProcMemoryDescription: the popup that describes one memory.
+
 #include "cRZAutoRefCount.h"
 
 struct cGZMessage {  // guess
@@ -15,7 +16,12 @@ class cITSMemoryInstance : public cIGZUnknown {};  // guess
 template <class T>
 class cWinPtr {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
+    // The constructor's AddRef call makes the owning-pointer members'
+    // construction potentially throwing, which is why the game's constructors
+    // and destructors of classes with these members carry __EH_prolog.
+    cWinPtr(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -93,6 +99,8 @@ class cIGZWinProc : public cIGZUnknown {};  // guess
 
 class cRZWinProc4 : public cIGZWinProc {  // guess
 public:
+    // The constructor is defined out of line in the game (cRZWinProc4.cpp).
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -148,7 +156,8 @@ class cITSWinProcMemoryDescription : public cIGZUnknown {};  // guess
 class cTSWinProcMemoryDescription : public cTSWinProcPopup, public cITSWinProcMemoryDescription {
 public:
     cTSWinProcMemoryDescription();
-    virtual ~cTSWinProcMemoryDescription();
+    // The game's destructor calls __EH_prolog.
+    virtual ~cTSWinProcMemoryDescription() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -157,14 +166,18 @@ public:
     virtual uint32 GetWindowID();  // guess
     virtual void OnHide();         // guess
 
-    uint32 mUnknown94;                            // guess
-    cRZAutoRefCount<cITSMemoryInstance> mMemory;  // guess
+    cWinPtr<cITSMemoryInstance> mUnknown94;  // guess
+    cWinPtr<cITSMemoryInstance> mMemory;     // guess
     int mHeight;                                  // guess
     int mTextTop;                                 // guess
     int mMargin;                                  // guess
 };
 
+// Not matching yet
 cTSWinProcMemoryDescription::cTSWinProcMemoryDescription() {}  // guess
+
+// The game's destructor calls __EH_prolog (non-trivial members).
+cTSWinProcMemoryDescription::~cTSWinProcMemoryDescription() throw() {}
 
 bool cTSWinProcMemoryDescription::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
