@@ -134,6 +134,8 @@ public:
 
 class cGZWin : public cIGZWin {
 public:
+    cGZWin();  // guess: defined elsewhere; the game's cGZWinBMP ctor calls it
+    ~cGZWin();  // guess: defined elsewhere; the game's cGZWinBMP dtor tail-calls it
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -163,6 +165,9 @@ public:
 class cGZWinBMP : public cGZWin, public cIGZWinBMP {
 public:
     cGZWinBMP();
+    ~cGZWinBMP();
+
+    virtual bool Shutdown();  // guess: defined in cGZWinGen.cpp
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -185,8 +190,21 @@ public:
     long mFlags;           // 0x118  guess
 };
 
-// guess: stands in for the constructor, so the vtables are emitted here
-cGZWinBMP::cGZWinBMP() {}
+cGZWinBMP::cGZWinBMP() {
+    mpBuffer = 0;
+    mbAlphaBlend = false;
+    mImageArea.mLeft = 0;
+    mImageArea.mTop = 0;
+    mImageArea.mRight = 0;
+    mImageArea.mBottom = 0;
+    mAlpha = 0.5f;
+    mFlags = 0x12;
+}
+
+// Not matching yet: the game has no separate cGZWinBMP destructor symbol to compare against.
+cGZWinBMP::~cGZWinBMP() {
+    Shutdown();
+}
 
 bool cGZWinBMP::QueryInterface(uint32 id, void** out) {
     if (id != 0xc12cea13)
@@ -200,21 +218,20 @@ bool cGZWinBMP::QueryInterface(uint32 id, void** out) {
 bool cGZWinBMP::DoMessage(cGZMessage& message) {
     if (DispatchChildMessage(message))
         return true;
-    if (message.mType != 0x1c && message.mType != 5 && message.mType != 6) {
-        if (message.mType == 7 || message.mType == 0xd || message.mType == 0xa)
-            cIGZWin::DoMessage(message);
-        if (!GetWinBMPFlag(1))
-            return false;
-        if (mpParent) {
-            if (message.mType >= 7 && message.mType <= 0xe) {
-                message.mData1 += GetL();
-                message.mData2 += GetT();
-            }
-            return mpParent->DoMessage(message);
-        }
+    if (message.mType == 0x1c || message.mType == 5 || message.mType == 6)
+        return cIGZWin::DoMessage(message);
+    if (message.mType == 7 || message.mType == 0xd || message.mType == 0xa)
+        cIGZWin::DoMessage(message);
+    if (!GetWinBMPFlag(1))
         return false;
+    if (!mpParent)
+        return false;
+    // The game uses an unsigned range check: (mType - 7) <= 7 means mType in [7, 14].
+    if ((uint32)(message.mType - 7) <= 7) {
+        message.mData1 += GetL();
+        message.mData2 += GetT();
     }
-    return cIGZWin::DoMessage(message);
+    return mpParent->DoMessage(message);
 }
 
 bool cGZWinBMP::Init() {
