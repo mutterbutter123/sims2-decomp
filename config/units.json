@@ -21747,11 +21747,14 @@
   "category": "game",
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0cTSUserToolUndoableDeckFoundation@@QAE@XZ": "a06bc6dc",
    "??1cTSUserToolUndoableDeckFoundation@@UAE@XZ": "a06bc745",
    "??_GcTSUserToolUndoableDeckFoundation@@UAEPAXI@Z": "a06bc791",
    "?CommitSelf@cTSUserToolUndoableDeckFoundation@@UAEIXZ": "a06bc8eb",
    "?Do@cTSUserToolUndoableDeckFoundation@@UAEIXZ": "a06bc7b0",
+   "?Reverse@cTSUserToolUndoableDeckFoundation@@QAEXPAUcAwningTile@@@Z": "a06bca4d",
    "?ReverseAll@cTSUserToolUndoableDeckFoundation@@QAEXXZ": "a06bca1a",
+   "?UndoSelf@cTSUserToolUndoableDeckFoundation@@UAEJXZ": "a06bc8e3",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy@?$vector@UcAwningTile@@V?$allocator@UcAwningTile@@@std@@@std@@AAEXXZ": "a02220c8"
   },
