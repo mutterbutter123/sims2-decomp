@@ -89,6 +89,16 @@ uint32 cGZSndInstanceCache::Release() {
     return --mRefCount;
 }
 
+cGZSndInstanceCache::~cGZSndInstanceCache() {
+    while (mObjects.size() != 0) {
+        std::map<uint32, cSndInstanceList*>::iterator it = mObjects.begin();
+        if (it != mObjects.end()) {
+            delete it->second;
+            mObjects.erase(it);
+        }
+    }
+}
+
 // Not matching yet
 bool cGZSndInstanceCache::AddObject(uint32 object) {
     if (!HasObject(object)) {
