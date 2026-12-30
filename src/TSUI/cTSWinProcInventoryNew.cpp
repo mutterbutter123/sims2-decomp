@@ -690,7 +690,10 @@ public:
     char mUnknownA8[0x160 - 0xa8];  // guess
 };
 
-class cTSWinProcGrid2 : public cTSWinProcGrid {};  // guess
+class cTSWinProcGrid2 : public cTSWinProcGrid {  // guess
+public:
+    virtual ~cTSWinProcGrid2();  // guess
+};
 
 class cITSWinProcRewardsCatalog : public cIGZUnknown {  // guess
 public:
@@ -699,7 +702,6 @@ public:
 
 class cTSWinProcInventoryPanelBase : public cTSWinProcGrid2, public cITSWinProcRewardsCatalog {
 public:
-    virtual ~cTSWinProcInventoryPanelBase();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -751,13 +753,11 @@ public:
     cRZAutoRefCount<cIGZUnknown> mUnknown194;  // guess
 };
 
-// guess: the panel base destructor is out-of-line in the game; define it here so the
-// derived destructor does not have to reset the base vtables itself.
-cTSWinProcInventoryPanelBase::~cTSWinProcInventoryPanelBase() {}
+// guess: stands in for the constructor, so the vtables are emitted here
+cTSWinProcInventoryNew::cTSWinProcInventoryNew() {}
 
-// Stub: makes the compiler emit the vtables.
-cTSWinProcInventoryNew::cTSWinProcInventoryNew() {}  // guess
-
+// The game's destructor doesn't reset the vtable pointers; it just tears the
+// members down and chains to the base destructor.
 cTSWinProcInventoryNew::~cTSWinProcInventoryNew() {}
 
 bool cTSWinProcInventoryNew::QueryInterface(uint32 id, void** out) {
