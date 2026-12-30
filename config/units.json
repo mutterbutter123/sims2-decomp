@@ -6448,6 +6448,8 @@
    "?RemoveMessage@cGZWinTextTicker@@UAE_NI@Z": "a09608e4",
    "?SetFont@cGZWinTextTicker@@UAE_NPAVcIGZFont@@@Z": "a0960928",
    "?Shutdown@cGZWinTextTicker@@UAE_NXZ": "a096096d",
+   "?Win101@cGZWinTextTicker@@UAE_NXZ": "a09606fa",
+   "?Win155@cGZWinTextTicker@@UAE_NABUcGZMouseMessage@@II@Z": "a09606b9",
    "?_Unchecked_erase@?$list@PAUTickerMessage@@V?$allocator@PAUTickerMessage@@@std@@@std@@AAEPAU?$_List_node@PAUTickerMessage@@PAX@2@QAU32@@Z": "a01ce5a4",
    "?advanceMessage@cGZWinTextTicker@@UAEXXZ": "a0960769",
    "?erase@?$list@PAUTickerMessage@@V?$allocator@PAUTickerMessage@@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@PAUTickerMessage@@@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@PAUTickerMessage@@@std@@@std@@@2@@Z": "a01ce31e"
@@ -23629,6 +23631,7 @@
   "functions": {
    "?ApplyOverlay@cTSUISimEditor@@UAEXIIIIII@Z": "a05e77dc",
    "?GetAgeAt@cTSUISimEditor@@UAEII@Z": "a05e0489",
+   "?GetAgeCount@cTSUISimEditor@@UAEIXZ": "a05e04b2",
    "?GetAppearanceKey@cTSUISimEditor@@UAEABUcSimAppearanceKey@@XZ": "a05e067d",
    "?QueryInterface@cTSUISimEditor@@UAE_NIPAPAX@Z": "a05e4e87",
    "?UpdateModel@cTSUISimEditor@@UAEX_N0@Z": "a05e9299"
