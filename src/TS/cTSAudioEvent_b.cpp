@@ -16,15 +16,16 @@ struct Vector3 {
 // Owning pointer to the event's selection object. The constructor and
 // destructor mirror the engine's reference-counted pointer helpers.
 template <class T>
-class cSelectionRef {  // guess
+class cRefHolder {  // guess
 public:
-    cSelectionRef(T* ptr = 0) : mPtr(ptr) {
+    cRefHolder(T* ptr = 0) : mPtr(ptr) {
         if (ptr) ptr->AddRef();
     }
-    ~cSelectionRef() {
+    ~cRefHolder() {
         if (mPtr) mPtr->Release();
     }
-    cSelectionRef& operator=(T* other) {
+    // Not matching yet
+    cRefHolder& operator=(T* other) {
         if (other) other->AddRef();
         if (mPtr) mPtr->Release();
         mPtr = other;
@@ -157,7 +158,7 @@ public:
     virtual void SetString(cIGZString* value);
     virtual bool UnknownE31();
     virtual void UnknownE32();
-    virtual cSelectionRef<cTSObjectSelection>& UnknownE33(cTSObjectSelection* selection);
+    virtual cRefHolder<cTSObjectSelection>& UnknownE33(cTSObjectSelection* selection);
     virtual bool GetHasExtra();  // guess
     virtual bool GetExtra(uint32 iid, void** out);
     virtual void SetExtra(cIGZUnknown* extra);
@@ -213,7 +214,7 @@ public:
     virtual uint32 UnknownE24();
     virtual uint32 UnknownE25();
     virtual bool UnknownE31();
-    virtual cSelectionRef<cTSObjectSelection>& UnknownE33(cTSObjectSelection* selection);
+    virtual cRefHolder<cTSObjectSelection>& UnknownE33(cTSObjectSelection* selection);
 
     virtual float GetFloat32(uint32 key);
     virtual void SetFloat32(uint32 key, float value);
@@ -253,7 +254,7 @@ public:
     int mUnknown24;
     uint32 mUnknown28;
     uint32 mUnknown2c;
-    cSelectionRef<cTSObjectSelection> mSelection;  // 0x30
+    cRefHolder<cTSObjectSelection> mSelection;  // 0x30
 };
 
 // The game's constructor calls __EH_prolog because the mSelection member's
@@ -442,7 +443,7 @@ bool cTSAudioEvent::UnknownE31() {
     return mSelection.mPtr != 0;
 }
 
-cSelectionRef<cTSObjectSelection>& cTSAudioEvent::UnknownE33(cTSObjectSelection* selection) {
+cRefHolder<cTSObjectSelection>& cTSAudioEvent::UnknownE33(cTSObjectSelection* selection) {
     return mSelection = selection;
 }
 
