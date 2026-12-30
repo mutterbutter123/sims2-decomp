@@ -204,11 +204,12 @@ public:
     virtual bool OnOk();
     virtual bool Show();
 
-    cITSTradeableRewardInfo* mRewardInfo;  // guess
+    cRZAutoRefCount<cITSTradeableRewardInfo> mRewardInfo;  // guess
 };
 
-// guess: stands in for the constructor, so the vtables are emitted here
 cTSKissingPointsPersonalStringDialog::cTSKissingPointsPersonalStringDialog() {}
+
+cTSKissingPointsPersonalStringDialog::~cTSKissingPointsPersonalStringDialog() {}
 
 bool cTSKissingPointsPersonalStringDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

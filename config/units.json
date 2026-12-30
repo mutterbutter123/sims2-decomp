@@ -23017,6 +23017,7 @@
   "category": "game",
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSKissingPointsPersonalStringDialog@@UAE@XZ": "a07dc966",
    "??_GcTSKissingPointsPersonalStringDialog@@UAEPAXI@Z": "a07dc9b7",
    "?GetUIScriptID@cTSKissingPointsPersonalStringDialog@@UAEIXZ": "a07dc9d6",
    "?OnOk@cTSKissingPointsPersonalStringDialog@@UAE_NXZ": "a07dc9dc",
@@ -23025,6 +23026,7 @@
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
   "locals": {
+   "__ehhandler$??1cTSKissingPointsPersonalStringDialog@@UAE@XZ": "a0d18e90",
    "__ehhandler$?OnOk@cTSKissingPointsPersonalStringDialog@@UAE_NXZ": "a0d6beaa"
   },
   "profile": "cpp_size"
