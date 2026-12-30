@@ -756,7 +756,7 @@ public:
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinProcInventoryNew::cTSWinProcInventoryNew() {}
 
-// guess: PanelBase's destructor; the game's ~PanelBase erases the tree at 0x168 then chains to ~cTSWinProcGrid.
+// Not matching yet: the game's ~PanelBase erases the tree at 0x168 then chains to ~cTSWinProcGrid.
 cTSWinProcInventoryPanelBase::~cTSWinProcInventoryPanelBase() {}
 
 // The game's destructor doesn't reset the vtable pointers; it just tears the
