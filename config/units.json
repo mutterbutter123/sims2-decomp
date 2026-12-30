@@ -23729,6 +23729,7 @@
  "src/TSUI/cTSUIThumbnailFactorySimHead.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSUIThumbnailFactorySimHead@@UAE@XZ": "a072cc49",
    "??_GcTSUIThumbnailFactorySimHead@@UAEPAXI@Z": "a072ccb1",
    "?CreateInstance@cTSUIThumbnailFactorySimHead@@UAE_NAAVcIGZPersistDBRecord@@IPAPAXIPAVcIGZUnknown@@@Z": "a072cce8",
    "?CreateNewThumbnail@cTSUIThumbnailFactorySimHead@@UAE_NKPAVcIGZUnknown@@_KKPAPAX@Z": "a072cd64",
@@ -23737,7 +23738,9 @@
    "?ReleaseScene@cTSUIThumbnailFactorySimHead@@UAEX_K@Z": "a072cfd7",
    "?Shutdown@cTSUIThumbnailFactorySimHead@@UAE_NXZ": "a072ddd1"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSUIThumbnailFactorySimHead@@UAE@XZ": "a0d18b40"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSUIThumbnailService.cpp": {
