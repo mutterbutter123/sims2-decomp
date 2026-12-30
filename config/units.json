@@ -1993,6 +1993,7 @@
    "??_GcGZGimexWriter@@UAEPAXI@Z": "a087b533",
    "?BeginWrite@cGZGimexWriter@@UAE_NII@Z": "a087b73d",
    "?BeginWrite@cGZGimexWriter@@UAE_NPBDI@Z": "a087b83e",
+   "?DoBeginWrite@cGZGimexWriter@@QAE_NI@Z": "a087b8b6",
    "?EndWrite@cGZGimexWriter@@UAE_NXZ": "a087b947",
    "?FinalRelease@cGZGimexWriter@@UAEXXZ": "a087b9c6",
    "?PutFramePixels@cGZGimexWriter@@UAE_NPAUcGZGimexInfo@@PAXI@Z": "a087ba8c",

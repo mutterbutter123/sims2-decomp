@@ -7579,6 +7579,7 @@
  "?GimexGetType@@YGHXZ": "a087d919",
  "?GimexIdentify@@YGHPAVcIGZFile@@@Z": "a087d92c",
  "?GimexOpen@@YGHPAPAUGimexStream@@PAVcIGZFile@@HH@Z": "a087d939",
+ "?GimexOpenWrite@@YG_NPAPAUGimexStream@@PAVcIGZFile@@HH@Z": "a087d9a0",
  "?GimexReadFrame@@YG_NPAUGimexStream@@PAUcGZGimexInfo@@PAXI@Z": "a087d946",
  "?GimexSetType@@YGXH@Z": "a087d96b",
  "?GimexWriteFrame@@YG_NPAUGimexStream@@PAUcGZGimexInfo@@PAXI@Z": "a087d9ad",
