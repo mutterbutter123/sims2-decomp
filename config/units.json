@@ -26830,12 +26830,14 @@
  "src/TSUI/cTSWinProcInvThumbNew.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcInventoryThumbnailNew@@UAE@XZ": "a0668166",
    "??_GcTSWinProcInventoryThumbnailNew@@UAEPAXI@Z": "a06683d3",
    "?QueryInterface@cTSWinProcInventoryThumbnailNew@@UAE_NIPAPAX@Z": "a066b762",
    "?onAttach@cTSWinProcInventoryThumbnailNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066f19f",
    "?onDetach@cTSWinProcInventoryThumbnailNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066fe8d"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcInventoryThumbnailNew@@UAE@XZ": "a0d18b50",
    "__ehhandler$?onAttach@cTSWinProcInventoryThumbnailNew@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d4bd6d"
   },
   "profile": "cpp_size"
