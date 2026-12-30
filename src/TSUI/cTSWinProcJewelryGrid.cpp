@@ -409,8 +409,8 @@ public:
 class cITSWinProcJewelryGrid : public cIGZUnknown {  // guess
 public:
     virtual void GetJewelryList(cKeyList& keys, uint32 ageMask, uint32 genderMask);  // guess
-    virtual void AddToJewelryList(const cGZPersistResourceKey& key);                 // guess
-    virtual void RemoveFromJewelryList(const cGZPersistResourceKey& key);            // guess
+    virtual void AddItem(const cGZPersistResourceKey& key);                           // guess
+    virtual void RemoveItem(const cGZPersistResourceKey& key);                        // guess
     virtual void GetSelected(cKeyList& keys);                                        // guess
     virtual void SetSelected(const cKeyList& keys);                                  // guess
     virtual void Jewelry08();
@@ -444,8 +444,8 @@ public:
     virtual bool IsWornOnSim(const cGZPersistResourceKey& key);  // guess
 
     virtual void GetJewelryList(cKeyList& keys, uint32 ageMask, uint32 genderMask);
-    virtual void AddToJewelryList(const cGZPersistResourceKey& key);
-    virtual void RemoveFromJewelryList(const cGZPersistResourceKey& key);
+    virtual void AddItem(const cGZPersistResourceKey& key);
+    virtual void RemoveItem(const cGZPersistResourceKey& key);
     virtual void GetSelected(cKeyList& keys);
     virtual void SetSelected(const cKeyList& keys);
     virtual void SetAllowMultipleSelect(bool allow);
@@ -465,6 +465,8 @@ public:
 };
 
 cTSWinProcJewelryGrid::cTSWinProcJewelryGrid() {}  // guess
+
+cTSWinProcJewelryGrid::~cTSWinProcJewelryGrid() {}
 
 bool cTSWinProcJewelryGrid::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -618,16 +620,16 @@ void cTSWinProcJewelryGrid::GetJewelryList(cKeyList& keys, uint32 ageMask, uint3
     }
 }
 
-// Not matching yet
-void cTSWinProcJewelryGrid::AddToJewelryList(const cGZPersistResourceKey& key) {
-    if (std::find(mJewelryList.begin(), mJewelryList.end(), key) == mJewelryList.end()) {
+void cTSWinProcJewelryGrid::AddItem(const cGZPersistResourceKey& key) {
+    if (std::find(mJewelryList.begin()._Unwrapped(), mJewelryList.end()._Unwrapped(), key) ==
+        mJewelryList.end()._Unwrapped()) {
         mJewelryList.push_back(key);
     }
 }
 
-// Not matching yet
-void cTSWinProcJewelryGrid::RemoveFromJewelryList(const cGZPersistResourceKey& key) {
-    cKeyList::iterator it = std::find(mJewelryList.begin(), mJewelryList.end(), key);
+void cTSWinProcJewelryGrid::RemoveItem(const cGZPersistResourceKey& key) {
+    cKeyList::iterator it = mJewelryList.begin();
+    it._Seek_to(std::find(mJewelryList.begin()._Unwrapped(), mJewelryList.end()._Unwrapped(), key));
     if (it != mJewelryList.end()) {
         mJewelryList.erase(it);
     }

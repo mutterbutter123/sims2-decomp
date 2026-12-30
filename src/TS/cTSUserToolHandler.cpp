@@ -139,6 +139,8 @@ public:
     void RemoveToolsInDeleteQueue();  // guess
     void UpdateActiveTool();         // guess
     void RefreshActiveTool();        // guess
+    void DispatchQueuedMessage(uint32 time, cIGZMessage2* message);  // guess
+    void DispatchMouseEvent(uint32 buttons, uint32 type, uint32* position);  // guess
 
     tToolMap mTools;                           // guess
     std::list<cITSUserTool*> mDeleteQueue;     // guess
@@ -274,4 +276,21 @@ bool cTSUserToolHandler::DoMessage(cIGZMessage2* message) {
     queued.mpMessage = message;
     mMessages.push_back(queued);
     return true;
+}
+
+void cTSUserToolHandler::FlushMouseEvents() {
+    while (!mMouseEvents.empty()) {
+        sMouseEvent event = mMouseEvents.front();
+        mMouseEvents.pop_front();
+        DispatchMouseEvent(event.mButtons, event.mType, &event.mX);
+    }
+}
+
+void cTSUserToolHandler::RemoveToolsInDeleteQueue() {
+    while (!mMessages.empty()) {
+        sQueuedMessage queued = mMessages.front();
+        mMessages.pop_front();
+        DispatchQueuedMessage(queued.mTime, queued.mpMessage);
+        queued.mpMessage->Release();
+    }
 }
