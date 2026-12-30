@@ -6782,6 +6782,7 @@
  "?Find@cKeywordTable@@QAEHPBD@Z": "a0af6df0",
  "?Find@cKeywordTable@@QAEHUcToken@@@Z": "a0af6e60",
  "?Find@cRZString@@UBEIPBDI_N@Z": "a01aceeb",
+ "?Find@cStringSetIndex@@QBEXPAPBVcRZString@@PBV2@@Z": "a0236b0b",
  "?Find@cTSMapLike@@QAEHPAXH@Z": "a047efc0",
  "?FindBusinessInfo@@YAPAVcITSBusinessInfo@@I@Z": "a054a860",
  "?FindButton@cTSWinProcRadioGroup@@QAEHI@Z": "a07cec68",
