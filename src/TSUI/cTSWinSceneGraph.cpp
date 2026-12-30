@@ -228,6 +228,11 @@ public:
     void Update();
 };
 
+class cTSSceneDimensionsIndicator {  // guess
+public:
+    void ShowLength(float length);  // guess
+};
+
 class cIGZWinManager : public cIGZUnknown {  // guess
 public:
     virtual void Manager03();
@@ -473,7 +478,7 @@ public:
     virtual long PickFence(long a, long b, long c);  // guess
     virtual long PickAwning(long a, long b, long c);  // guess
     virtual void Graph31();
-    virtual void Graph32();
+    virtual long PickSurfaceOrWall(long a, long b, long c);  // guess
     virtual void Graph33();
     virtual void Graph34();
     virtual void Graph35();
@@ -481,7 +486,7 @@ public:
     virtual void Graph37();
     virtual void Graph38();
     virtual void Graph39();
-    virtual void Graph40();
+    virtual void ShowLengthDimensions(float length);  // guess
     virtual void Graph41();
     virtual void Graph42();
     virtual void FloatCostAtScreenPos(long amount, long x, long y);  // guess
@@ -510,6 +515,8 @@ public:
     virtual long PickWall(long a, long b, long c, long d);  // guess
     virtual long PickFence(long a, long b, long c);  // guess
     virtual long PickAwning(long a, long b, long c);  // guess
+    virtual long PickSurfaceOrWall(long a, long b, long c);  // guess
+    virtual void ShowLengthDimensions(float length);  // guess
     virtual void FloatCostAtScreenPos(long amount, long x, long y);  // guess
     virtual void FloatCostAtWorldPos(long amount, const cSceneVector& point);  // guess
     virtual void Win120(long a, long b, long c);
@@ -518,11 +525,13 @@ public:
     long PickWallHelper(long a, long b, long c, long d, long e, long f);  // guess
     long PickFenceHelper(long a, long b, long c, long d);  // guess
     long PickAwningHelper(long a, long b, long c, long d);  // guess
+    long PickSurfaceOrWallHelper(long a, long b, long c, long d);  // guess
 
     cIScene* mScene;           // guess
     char mUnknown108[0x70];   // guess
     cSceneCamera* mCamera;    // guess
-    uint32 mUnknown17c[2];    // guess
+    cTSSceneDimensionsIndicator* mDimensionsIndicator;  // guess
+    uint32 mUnknown180;       // guess
     bool mCursorLocked;       // guess
     cScenePoint mCursor;      // guess
     char mUnknown190[0x28];   // guess
@@ -579,6 +588,14 @@ void cTSWinSceneGraph::GetCursorPosition(long& x, long& y) {
     y = mCursor.y;
 }
 
+
+long cTSWinSceneGraph::PickSurfaceOrWall(long a, long b, long c) {
+    return PickSurfaceOrWallHelper(a, b, 0, c);
+}
+
+void cTSWinSceneGraph::ShowLengthDimensions(float length) {
+    mDimensionsIndicator->ShowLength(length);
+}
 
 // Not matching yet
 cTSWinSceneGraph::~cTSWinSceneGraph() {

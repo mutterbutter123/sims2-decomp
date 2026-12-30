@@ -16,13 +16,15 @@ struct cRZRect {  // guess
     void MoveTo(long cursorX, long cursorY) { Offset(cursorX - mLeft, cursorY - mTop); }  // guess
 };
 
+class cIGZWinTree;
+
 class cIGZWinMgr : public cIGZUnknown {  // guess
 public:
     virtual void Mgr3();  // guess
     virtual void Mgr4();  // guess
-    virtual void Mgr5();  // guess
+    virtual void Mgr5(const cRZRect& area);  // guess
     virtual void Mgr6();  // guess
-    virtual void Mgr7();  // guess
+    virtual void Mgr7(long id, void* window, long value);  // guess
     virtual void Mgr8();  // guess
     virtual void Mgr9();  // guess
     virtual void Mgr10();  // guess
@@ -50,6 +52,11 @@ public:
     virtual void Mgr32();  // guess
     virtual void Mgr33();  // guess
     virtual void GetCursorPosition(long& cursorX, long& cursorY);  // guess
+    virtual void Mgr35();  // guess
+    virtual void Mgr36();  // guess
+    virtual void Mgr37();  // guess
+    virtual void Mgr38();  // guess
+    virtual void Mgr39(cIGZWinTree* tree, const cRZRect& treeArea, const cRZRect& area);  // guess
 };
 
 class cIGZWinParent : public cIGZUnknown {  // guess
@@ -205,17 +212,136 @@ public:
     virtual void Win61();  // guess
     virtual void Win62();  // guess
     virtual void SetArea(const cRZRect& area);  // guess
+    virtual void Win64();  // guess
+    virtual void Win65();  // guess
+    virtual void Win66();  // guess
+    virtual void Win67();  // guess
+    virtual void Win68();  // guess
+    virtual void Win69();  // guess
+    virtual void Win70();  // guess
+    virtual void Win71();  // guess
+    virtual void Win72();  // guess
+    virtual void Win73();  // guess
+    virtual void Win74();  // guess
+    virtual void Win75();  // guess
+    virtual void Win76();  // guess
+    virtual void Win77();  // guess
+    virtual void Win78();  // guess
+    virtual void Win79();  // guess
+    virtual void Win80();  // guess
+    virtual void Win81();  // guess
+    virtual void Win82();  // guess
+    virtual void Win83();  // guess
+    virtual void Win84();  // guess
+    virtual void Win85();  // guess
+    virtual void Win86();  // guess
+    virtual void Win87();  // guess
+    virtual void Win88();  // guess
+    virtual void Win89();  // guess
+    virtual void Win90();  // guess
+    virtual void Win91();  // guess
+    virtual void Win92();  // guess
+    virtual void Win93();  // guess
+    virtual void Win94();  // guess
+    virtual void Win95();  // guess
+    virtual void Win96();  // guess
+    virtual void Win97();  // guess
+    virtual void Win98();  // guess
+    virtual void Win99();  // guess
+    virtual void Win100();  // guess
+    virtual bool Draw();  // guess
+    virtual void Win102();  // guess
+    virtual void Win103();  // guess
+    virtual void Win104();  // guess
+    virtual void Win105();  // guess
+    virtual void Win106();  // guess
+    virtual void Win107();  // guess
+    virtual void Win108();  // guess
+    virtual void Win109();  // guess
+    virtual void Win110();  // guess
+    virtual void Win111();  // guess
+    virtual void Win112();  // guess
+    virtual void Win113();  // guess
+    virtual void Win114();  // guess
+    virtual void Win115();  // guess
+    virtual void Win116();  // guess
+    virtual void Win117();  // guess
+    virtual void Win118();  // guess
+    virtual void Win119();  // guess
+    virtual void Win120();  // guess
+    virtual void Win121();  // guess
+    virtual void Win122();  // guess
+    virtual void Win123();  // guess
+    virtual void Win124();  // guess
+    virtual void Win125();  // guess
+    virtual void Win126();  // guess
+    virtual void Win127();  // guess
+    virtual void Win128();  // guess
+    virtual void Win129();  // guess
+    virtual void Win130();  // guess
+    virtual void Win131();  // guess
+    virtual void Win132();  // guess
+    virtual void Win133();  // guess
+    virtual void Win134();  // guess
+    virtual void Win135();  // guess
+    virtual void Win136();  // guess
+    virtual void Win137();  // guess
+    virtual void Win138();  // guess
+    virtual void Win139();  // guess
+    virtual void Win140();  // guess
+    virtual void Win141();  // guess
+    virtual void Win142();  // guess
+    virtual void Win143();  // guess
+    virtual void Win144();  // guess
+    virtual void Win145();  // guess
+    virtual void Win146();  // guess
+    virtual void Win147();  // guess
+    virtual void Win148();  // guess
+    virtual void Win149();  // guess
+    virtual void Win150();  // guess
+    virtual void Win151();  // guess
+    virtual void Win152();  // guess
+    virtual void Win153();  // guess
+    virtual void Win154();  // guess
+    virtual void Win155();  // guess
+    virtual void Win156();  // guess
+    virtual bool OnMouseUp(long x, long y, long z);  // guess
+    virtual void Win158();  // guess
+    virtual void Win159();  // guess
+    virtual void Win160();  // guess
+    virtual void Win161();  // guess
+    virtual void Win162();  // guess
+    virtual void Win163();  // guess
+    virtual void Win164();  // guess
+    virtual void Win165();  // guess
+    virtual void Win166();  // guess
+    virtual void Win167();  // guess
+    virtual void Win168();  // guess
+    virtual void Win169();  // guess
+    virtual ~cGZWin();
+    virtual void Win171();  // guess
+    virtual void Win172();  // guess
 
     void BringToTop();
     void SendToBottom();
 
-    char mWinData[0xf4];  // guess
+    cIGZWinMgr* mManager;  // guess
+    char mUnknown08[4];  // guess
+    uint32 mRefCount;  // guess
+    char mUnknown10[0x24];  // guess
+    cRZRect mArea;  // guess
+    char mUnknown44[0x44];  // guess
+    cIGZWinMgr* mDrawManager;  // guess
+    char mUnknown8C[0x6c];  // guess
 };
 
 class cGZWinTreeViewDrag : public cGZWin {
 public:
     virtual bool Init();
     virtual bool Shutdown();
+    virtual bool Draw();
+    virtual bool OnMouseUp(long x, long y, long z);
+    virtual ~cGZWinTreeViewDrag();
 
     char mUnknownF8[8];
     cIGZWinTree* mTree;  // guess
@@ -240,4 +366,19 @@ bool cGZWinTreeViewDrag::Init() {
 bool cGZWinTreeViewDrag::Shutdown() {
     SendToBottom();
     return cGZWin::Shutdown();
+}
+
+// Not matching yet
+bool cGZWinTreeViewDrag::Draw() {
+    const cRZRect& treeArea = mTree->GetArea();
+    cRZRect area = treeArea;
+    area.Offset(mArea.mLeft - treeArea.mLeft, mArea.mTop - treeArea.mTop);
+    mDrawManager->Mgr5(mArea);
+    mDrawManager->Mgr39(mTree, treeArea, area);
+    return true;
+}
+
+bool cGZWinTreeViewDrag::OnMouseUp(long x, long y, long z) {
+    mManager->Mgr7(0xf, this, 0);
+    return true;
 }
