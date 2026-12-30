@@ -4461,6 +4461,8 @@
  "??_7cTSUICommandTargetWindow@@6BcRZUnknown@@@": "a0df5bf4",
  "??_7cTSUIGroupInfo@@6B@": "a0deed5c",
  "??_7cTSUIGroupNeighborInfo@@6B@": "a0deecfc",
+ "??_7cTSUIMultiObjectSelectEntryObject@@6BcITSUIMultiObjectSelectEntryObject@@@": "a0deffa0",
+ "??_7cTSUIMultiObjectSelectEntryObject@@6BcRZUnknown@@@": "a0deff84",
  "??_7cTSUINotificationQueue@@6BcITSUINotificationQueue@@@": "a0dec9a8",
  "??_7cTSUINotificationQueue@@6BcTSUINotificationPresentationStrategy@@@": "a0dec968",
  "??_7cTSUINotificationService@@6BcIGZMessageTarget2@@@": "a0dec930",
