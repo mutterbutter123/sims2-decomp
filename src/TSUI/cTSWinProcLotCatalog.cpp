@@ -179,6 +179,7 @@ public:
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
 public:
+    virtual ~cTSWinProcGrid() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool DoWinProcMessage0(cIGZWin* window, cGZMessage& message);
     virtual uint32 AddRef();
@@ -256,6 +257,7 @@ public:
 
 class cTerrainMessageRegistration {  // guess
 public:
+    ~cTerrainMessageRegistration();
     bool NeedsNotification(uint32 id);  // guess
     void Attach(cIGZMessageTarget2* target, int flags);
     void RemoveAll(cIGZMessageTarget2* target, int flags);
@@ -608,7 +610,7 @@ class cTSWinProcLotCatalog : public cTSWinProcGrid,
                              public cITSWinProcLotCatalog,
                              public cIGZMessageTarget2 {
 public:
-    virtual ~cTSWinProcLotCatalog();
+    virtual ~cTSWinProcLotCatalog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -652,7 +654,27 @@ bool cTSWinProcLotCatalog::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-cTSWinProcLotCatalog::~cTSWinProcLotCatalog() {}
+cTSWinProcLotCatalog::~cTSWinProcLotCatalog() throw() {}
+
+void cTSWinProcLotCatalog::SetSelectedLotIndex(long index) {
+    mSelected = index;
+    bool valid = index >= 0 && (uint32)index < mLots.size();
+    if (mInfoWindow) SetWindowVisible(mInfoWindow, 0xc, valid && !mOccupiedOnly);
+    if (mPriceWindow) SetWindowVisible(mPriceWindow, 0xc, valid && !mOccupiedOnly);
+    RefreshThumbnailSelection();
+    mRequestPending = true;
+}
+
+void cTSWinProcLotCatalog::RefreshThumbnailSelection() {
+    for (uint32 i = 0; i < mItemsPerPage; i++) {
+        if (mItems[i].second) {
+            cRZAutoRefCount<cITSWinProcLotThumbnail> thumbnail;
+            if (mItems[i].second->QueryInterface(0xac8d4d7c, (void**)thumbnail.AsPPObj())) {
+                thumbnail->SetSelected(thumbnail->GetIndex() == mSelected);
+            }
+        }
+    }
+}
 
 bool cTSWinProcLotCatalog::Init(void* a, void* b) {
     static_cast<cIGZWin*>(a)->SetFlag(0x2000, true);
