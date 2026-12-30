@@ -45,6 +45,8 @@ public:
 
 cTSUIMultiObjectSelectEntryObject::cTSUIMultiObjectSelectEntryObject() {}  // guess
 
+cTSUIMultiObjectSelectEntryObject::~cTSUIMultiObjectSelectEntryObject() {}  // guess
+
 bool cTSUIMultiObjectSelectEntryObject::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id != 0x509bf559) return cRZUnknown::QueryInterface(id, out);

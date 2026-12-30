@@ -108,7 +108,7 @@ class cOddTriangleFirstHipped : public cOddTriangleFirstGable {
 public:
     cOddTriangleFirstHipped();
     virtual int UpdateDiagonalInfo();
-    virtual void UpdateTextureMirrorForOneDiagonalVertex();
+    virtual void ChooseOneHipTile();  // guess
     virtual void UpdateTextureMirrorForTwoDiagonalVertices();
 };
 
@@ -233,8 +233,7 @@ int cOddTriangleFirstHipped::UpdateDiagonalInfo() {
     return count;
 }
 
-// Not matching yet
-void cOddTriangleFirstHipped::UpdateTextureMirrorForOneDiagonalVertex() {
+void cOddTriangleFirstHipped::ChooseOneHipTile() {
     uint32 peaks = UpdatePeakInfo();
     if (peaks == 3) {
         mBaseTextureIndex = 4;
@@ -248,7 +247,10 @@ void cOddTriangleFirstHipped::UpdateTextureMirrorForOneDiagonalVertex() {
     } else if (IsNormalPositiveX(mNormal)) {
         mbFlip = !mPeakCorner0.Test(1);
     } else if (IsNormalPositiveY(mNormal)) {
-        mbFlip = mPeakCorner0.Test(1);
+        if (mPeakCorner0.Test(1))
+            mbFlip = true;
+        else
+            mbFlip = false;
     }
 }
 

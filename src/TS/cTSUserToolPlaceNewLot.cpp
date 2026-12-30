@@ -169,7 +169,7 @@ public:
 
 class cTSUserToolPlaceLotBase : public cTSNHoodUserToolBase {  // guess: member names
 public:
-    virtual ~cTSUserToolPlaceLotBase();
+    ~cTSUserToolPlaceLotBase();
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
 
@@ -219,7 +219,7 @@ extern const int kLotDepths[20];  // guess
 class cTSUserToolPlaceNewLot : public cTSUserToolPlaceLotBase, public cITSPlaceNewLot {
 public:
     cTSUserToolPlaceNewLot();  // guess
-    virtual ~cTSUserToolPlaceNewLot();
+    virtual ~cTSUserToolPlaceNewLot() throw();
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
     virtual bool KeyCommand(cIGZMessage2* message, bool handled);
@@ -250,8 +250,7 @@ public:
     bool mbSpecialType;       // 12e, guess
 };
 
-// Not matching yet
-cTSUserToolPlaceNewLot::~cTSUserToolPlaceNewLot() {
+cTSUserToolPlaceNewLot::~cTSUserToolPlaceNewLot() throw() {
     Shutdown();
 }
 
