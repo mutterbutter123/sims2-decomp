@@ -1,5 +1,6 @@
 // cTSWinSceneGraphPIP: a picture-in-picture window onto a scene graph.
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
 
@@ -7,26 +8,7 @@ struct cGZMessage;
 class cIGZWin;
 class cGZWin;
 class cITSWinSceneGraphPIP;
-
-class cVariantRef {  // guess
-public:
-    cVariantRef() : mPtr(0) {}
-    ~cVariantRef() {  // the game's destructor releases the viewer here
-        if (mPtr) mPtr->Release();
-    }
-    cVariantRef& operator=(cIGZUnknown* p);
-    cIGZUnknown* mPtr;
-};
-
-class cSceneRef {  // guess
-public:
-    cSceneRef() : mPtr(0) {}
-    ~cSceneRef() {  // the game's destructor releases the scene here
-        if (mPtr) mPtr->Release();
-    }
-    cSceneRef& operator=(cIGZUnknown* p);
-    cIGZUnknown* mPtr;
-};
+class cTSWinSceneGraphPIP;
 
 class cITSViewer : public cIGZUnknown {  // guess
 public:
@@ -75,6 +57,7 @@ public:
 
 class cGZWin : public cIGZWin {
 public:
+    cGZWin();  // guess: defined elsewhere; the game's derived ctors call it
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -120,6 +103,10 @@ public:
     virtual void SetScene(cIGZUnknown* scene);       // guess
     virtual void UpdateCamera();                     // guess
     virtual void SetCameraOffset(float x, float y);  // guess
+
+    // The data members live in the most-derived object; this gives the
+    // interface methods access to them.
+    cTSWinSceneGraphPIP* self();
 };
 
 class cITSResourceFactory : public cIGZUnknown {  // guess
@@ -140,19 +127,14 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
 
-    // The interface base sits at offset 0xf8, so these members start at 0xfc,
-    // exactly where the game's code reads and writes them.
-    cVariantRef mViewer;             // guess
-    cSceneRef mScene;                // guess
+    // The members live in the most-derived object so the complete-object
+    // destructor inlines their release, like the game's code.
+    cRZAutoRefCount<cIGZUnknown> mViewer;   // guess
+    cRZAutoRefCount<cIGZUnknown> mScene;    // guess
     uint32 mFlags;                   // guess
     float mFieldOfView;              // guess
     float mOffsetX;                  // guess
     float mOffsetY;                  // guess
-
-    cITSWinSceneGraphPIP* AsInterface() { return this; }
-    cTSWinSceneGraphPIP* AsWin(cITSWinSceneGraphPIP* iface) {
-        return reinterpret_cast<cTSWinSceneGraphPIP*>(reinterpret_cast<char*>(iface) - 0xf8);
-    }
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
@@ -186,8 +168,15 @@ cITSWinSceneGraphPIP* cTSWinSceneGraphPIP::Create() {
     return new cTSWinSceneGraphPIP();
 }
 
+// The interface is an empty marker; the data members live in the most-derived
+// object so the complete-object destructor inlines their release. The helpers
+// below give the interface methods access to those members.
+cTSWinSceneGraphPIP* cITSWinSceneGraphPIP::self() {
+    return reinterpret_cast<cTSWinSceneGraphPIP*>(reinterpret_cast<char*>(this) - 0xf8);
+}
+
 float cITSWinSceneGraphPIP::GetFieldOfView() {
-    return reinterpret_cast<cTSWinSceneGraphPIP*>(reinterpret_cast<char*>(this) - 0xf8)->mFieldOfView;
+    return self()->mFieldOfView;
 }
 
 bool cTSWinSceneGraphPIP::QueryInterface(uint32 id, void** out) {
@@ -210,28 +199,33 @@ bool cTSWinSceneGraphPIP::Shutdown() {
 }
 
 void cITSWinSceneGraphPIP::SetScene(cIGZUnknown* scene) {
-    cTSWinSceneGraphPIP* win = reinterpret_cast<cTSWinSceneGraphPIP*>(reinterpret_cast<char*>(this) - 0xf8);
-    if (win->mViewer.mPtr && win->mScene.mPtr) {
-        static_cast<cITSViewer*>(win->mViewer.mPtr)->Viewer46(win->mScene.mPtr);
+    // The members live in the most-derived object; through the empty interface
+    // pointer they are addressed at the small disp offsets the game uses.
+    cRZAutoRefCount<cIGZUnknown>& viewer = *reinterpret_cast<cRZAutoRefCount<cIGZUnknown>*>(reinterpret_cast<char*>(this) + 4);
+    cRZAutoRefCount<cIGZUnknown>& scene_ref = *reinterpret_cast<cRZAutoRefCount<cIGZUnknown>*>(reinterpret_cast<char*>(this) + 8);
+    if (viewer.mPtr && scene_ref.mPtr) {
+        static_cast<cITSViewer*>(viewer.mPtr)->Viewer46(scene_ref.mPtr);
     }
-    win->mViewer = scene;
-    if (win->mViewer.mPtr && win->mScene.mPtr) {
-        static_cast<cITSViewer*>(win->mViewer.mPtr)->Viewer45(win->mScene.mPtr);
+    viewer = scene;
+    if (viewer.mPtr && scene_ref.mPtr) {
+        static_cast<cITSViewer*>(viewer.mPtr)->Viewer45(scene_ref.mPtr);
     }
-    win->Win104();
+    // Win104 belongs to the cGZWin base; the game downcasts the interface
+    // pointer back to the window object only for this last call.
+    reinterpret_cast<cTSWinSceneGraphPIP*>(reinterpret_cast<char*>(this) - 0xf8)->Win104();
 }
 
 void cITSWinSceneGraphPIP::SetFlags(uint32 flags, bool set) {
-    cTSWinSceneGraphPIP* win = reinterpret_cast<cTSWinSceneGraphPIP*>(reinterpret_cast<char*>(this) - 0xf8);
+    cTSWinSceneGraphPIP* self = this->self();
     if (set) {
-        win->mFlags |= flags;
+        self->mFlags |= flags;
     } else {
-        win->mFlags &= ~flags;
+        self->mFlags &= ~flags;
     }
 }
 
 void cITSWinSceneGraphPIP::SetCameraOffset(float x, float y) {
-    cTSWinSceneGraphPIP* win = reinterpret_cast<cTSWinSceneGraphPIP*>(reinterpret_cast<char*>(this) - 0xf8);
-    win->mOffsetX = x;
-    win->mOffsetY = y;
+    cTSWinSceneGraphPIP* self = this->self();
+    self->mOffsetX = x;
+    self->mOffsetY = y;
 }
