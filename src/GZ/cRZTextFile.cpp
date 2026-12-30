@@ -52,11 +52,13 @@ class cRZTextFile : public cRZFile {
 public:
     cRZTextFile();
     virtual bool Open(long accessMode, long creationMode, long shareMode);
-    virtual ~cRZTextFile();
 
     long mCharSize;            // guess
     bool mbUnicode;            // guess
-    char mUnknownA1[0x53];     // guess
+    char mUnknownA1[3];        // guess: padding
+    std::string mLine;         // guess
+    std::wstring mWideLine;    // guess
+    cRZString mPath;           // guess
 };
 
 // guess: stands in for the constructor, so the deleting destructor is emitted here
