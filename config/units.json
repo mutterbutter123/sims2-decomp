@@ -6444,6 +6444,7 @@
    "?AddMessageInternal@cGZWinTextTicker@@UAEXPAUTickerMessage@@@Z": "a0960244",
    "?ClearQueue@cGZWinTextTicker@@UAE_NXZ": "a09602f2",
    "?Init@cGZWinTextTicker@@UAE_NXZ": "a096079b",
+   "?MessageAt@cGZWinTextTicker@@QAEPAUTickerMessage@@ABUcGZMouseMessage@@@Z": "a0960682",
    "?QueryInterface@cGZWinTextTicker@@UAE_NIPAPAX@Z": "a09608b2",
    "?RemoveMessage@cGZWinTextTicker@@UAE_NI@Z": "a09608e4",
    "?SetFont@cGZWinTextTicker@@UAE_NPAVcIGZFont@@@Z": "a0960928",
