@@ -6056,6 +6056,7 @@
  "src/GZ/cGZWinSlider.cpp": {
   "category": "game",
   "functions": {
+   "??0cGZWinSlider@@QAE@XZ": "a0957b0e",
    "?GetValue@cGZWinSlider@@UAEJXZ": "a0957fa3",
    "?Init@cGZWinSlider@@UAE_NXZ": "a0957fc5",
    "?QueryInterface@cGZWinSlider@@UAE_NIPAPAX@Z": "a0957fe3",
