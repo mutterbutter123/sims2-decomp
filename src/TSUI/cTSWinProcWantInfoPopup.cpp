@@ -1,5 +1,6 @@
 // cTSWinProcWantInfoPopup: the popup that describes a want or fear.
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
 
 struct cGZMessage {  // guess
     uint32 mType;   // guess
@@ -215,8 +216,8 @@ public:
 
 class cTSWinProcWantInfoPopup : public cTSWinProcPopup, public cITSWinProcWantInfoPopup {
 public:
-    cTSWinProcWantInfoPopup();
-    virtual ~cTSWinProcWantInfoPopup();
+    cTSWinProcWantInfoPopup(uint32 scriptInstance);
+    virtual ~cTSWinProcWantInfoPopup() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -230,20 +231,30 @@ public:
     virtual void SetUseRedBg(bool value);
     virtual void SetAnchorAtBottom(bool value);
 
-    uint32 mScriptID;          // guess
-    int mStubWidth;            // guess
-    int mStubHeight;           // guess
-    int mBottomMargin;         // guess
-    int mNameMargin;           // guess
-    int mDescriptionMargin;    // guess
-    int mScoreOffset;          // guess
-    bool mbUseRedBg;           // guess
-    bool mbAnchorAtBottom;     // guess
-    cWinPtr<cITSWantInstance> mWant;  // guess
-    uint32 mUnknownB8[2];      // guess
+    uint32 mScriptID;          // guess 0x94
+    int mStubWidth;            // guess 0x98
+    int mStubHeight;           // guess 0x9c
+    int mBottomMargin;         // guess 0xa0
+    int mNameMargin;           // guess 0xa4
+    int mDescriptionMargin;    // guess 0xa8
+    int mScoreOffset;          // guess 0xac
+    bool mbUseRedBg;           // guess 0xb0
+    bool mbAnchorAtBottom;     // guess 0xb1
+    cRZAutoRefCount<cITSWantInstance> mWant;  // guess 0xb4
+    cRZAutoRefCount<cIGZWin> mPictureMask;    // guess 0xb8
+    cRZAutoRefCount<cIGZWin> mIconMask;       // guess 0xbc
 };
 
-cTSWinProcWantInfoPopup::cTSWinProcWantInfoPopup() {}  // guess
+cTSWinProcWantInfoPopup::cTSWinProcWantInfoPopup(uint32 scriptInstance) {  // guess
+    mScriptID = scriptInstance;
+    mbUseRedBg = true;
+}
+
+// The original destructor calls the shared exception prologue; the throw()
+// specification makes the compiler emit that prolog. Members with destructors
+// are destroyed in reverse declaration order: mIconMask (0xbc), mPictureMask
+// (0xb8), mWant (0xb4), then the base class.
+cTSWinProcWantInfoPopup::~cTSWinProcWantInfoPopup() throw() {}
 
 bool cTSWinProcWantInfoPopup::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
