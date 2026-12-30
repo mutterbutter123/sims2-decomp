@@ -113,6 +113,5 @@ uint32 cTSUserToolUndoableAwning::ExchangeSelf() {  // guess
     return 0;
 }
 
-// Not matching yet
 cTSUserToolUndoableAwning::~cTSUserToolUndoableAwning() {
 }
