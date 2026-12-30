@@ -6084,6 +6084,7 @@
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??_GcGZWinRTDGraphEntry@@UAEPAXI@Z": "a09341c2",
    "?Init@cGZWinRTDGraphEntry@@UAE_NXZ": "a0934aab",
    "?Shutdown@cGZWinRTDGraphEntry@@UAE_NXZ": "a093507b",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
