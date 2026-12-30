@@ -124,6 +124,24 @@ struct cClassEntry {  // guess
     cGZCOMLibrary* mpLibrary;
 };
 
+class GuidDate {  // guess
+public:
+    GuidDate(int first, int second, int year);
+    GuidDate();
+    virtual void Unused();
+
+    uint32 mSerial;  // guess
+};
+
+class GuidClock {  // guess
+public:
+    GuidClock();
+    uint32 GetHours();    // guess
+    uint32 GetMinutes();  // guess
+
+    uint32 mSeconds;  // guess
+};
+
 class cGZCOM : public cIGZCOM, public cRZThreadSafeObject, public cRZSystemService {
 public:
     typedef std::map<uint32, cClassEntry> tClassMap;
@@ -151,6 +169,8 @@ public:
     void FreeAllLibraries();
     static uint32 GetGuidTime();  // guess
 
+    // Layout helpers for GetGuidTime, named from their behaviour.  // guess
+
     bool mbInitialized;                     // 0x2c  guess
     uint32 mUnknown30;                      // 0x30  guess
     tClassMap mClasses;                     // 0x34  guess
@@ -161,6 +181,17 @@ public:
     cHitRandom mRandom;                     // 0x50  guess
     long mNextGuidTime;                     // 0x68  guess
 };
+
+uint32 cGZCOM::GetGuidTime() {
+    GuidDate epoch(2, 2, 1997);
+    GuidDate now;
+    GuidClock clock;
+    uint32 days = now.mSerial - epoch.mSerial;
+    uint32 minutes = (days * 24 + clock.GetHours()) * 60;
+    uint32 total = clock.GetMinutes();
+    total += minutes;
+    return total * 60 + clock.mSeconds % 60;
+}
 
 bool cGZCOM::QueryInterface(uint32 id, void** out) {
     switch (id) {
