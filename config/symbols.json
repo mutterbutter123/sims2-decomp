@@ -4404,6 +4404,8 @@
  "??_7cTSUserToolUndoableNHoodObject@@6BcITSUserToolUndoable@@@": "a0dec5cc",
  "??_7cTSUserToolUndoableObject@@6BcIGZMessageTarget2@@@": "a0debbbc",
  "??_7cTSUserToolUndoableObject@@6BcITSUserToolUndoable@@@": "a0debb54",
+ "??_7cTSUserToolUndoableObjectDesign@@6BcIGZMessageTarget2@@@": "a0debc58",
+ "??_7cTSUserToolUndoableObjectDesign@@6BcITSUserToolUndoable@@@": "a0debbe4",
  "??_7cTSUserToolUndoableObjectModelSwap@@6BcIGZMessageTarget2@@@": "a0dec5a8",
  "??_7cTSUserToolUndoableObjectModelSwap@@6BcITSUserToolUndoable@@@": "a0dec53c",
  "??_7cTSUserToolUndoablePool@@6BcIGZMessageTarget2@@@": "a0dec474",
