@@ -8835,6 +8835,7 @@
    "??0cRZString@@QAE@ABV0@II@Z": "a0141eb3",
    "??0cRZString@@QAE@XZ": "a0144f5b",
    "??1cRZPath@@QAE@XZ": "a01c0eb2",
+   "?ComposePath@cRZPath@@ABEXI@Z": "a01c898e",
    "?FileName@cRZPath@@QAE?AVcRZString@@XZ": "a01c8804",
    "?GetFolder@cRZPath@@QAEABVcRZString@@XZ": "a01c8674",
    "?GetFullPath@cRZPath@@AAE?AVcRZString@@XZ": "a01c882a",
@@ -8849,7 +8850,8 @@
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?_Xlen_string@std@@YAXXZ": "a01411c0",
-   "?_Xran@?$_String_val@U?$_Simple_types@D@std@@@std@@SAXXZ": "a01443bb"
+   "?_Xran@?$_String_val@U?$_Simple_types@D@std@@@std@@SAXXZ": "a01443bb",
+   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@@Z": "a01af51d"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
