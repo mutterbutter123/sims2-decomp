@@ -203,6 +203,7 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
     virtual void Win119(uint32 value);
+    virtual ~cGZWin();
     bool IsVisible();
 
     char mUnknown04[0x54];
@@ -562,5 +563,6 @@ void cGZWinText::Win119(uint32 value) {
     Invalidate();
 }
 
-// Not matching yet
-cGZWinText::~cGZWinText() {}
+cGZWinText::~cGZWinText() {
+    Shutdown();
+}
