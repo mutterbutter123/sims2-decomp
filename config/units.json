@@ -24309,6 +24309,7 @@
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??0cTSWinProcChemistryThumbnail@@QAE@XZ": "a07895b3",
+   "??1cTSWinProcChemistryThumbnail@@UAE@XZ": "a078966d",
    "??_GcTSWinProcChemistryThumbnail@@UAEPAXI@Z": "a078973f",
    "?QueryInterface@cTSWinProcChemistryThumbnail@@UAE_NIPAPAX@Z": "a06dca26",
    "?SetChemistry@cTSWinProcChemistryThumbnail@@UAEXPBUcTurnOnOffInfo@@@Z": "a0789a85",
@@ -24320,6 +24321,7 @@
   },
   "locals": {
    "__ehhandler$??0cTSWinProcChemistryThumbnail@@QAE@XZ": "a0d55a0c",
+   "__ehhandler$??1cTSWinProcChemistryThumbnail@@UAE@XZ": "a0d1fb00",
    "__ehhandler$?SetChemistry@cTSWinProcChemistryThumbnail@@UAEXPBUcTurnOnOffInfo@@@Z": "a0d5be59",
    "__ehhandler$?onAttach@cTSWinProcChemistryThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d3f395"
   },
