@@ -266,7 +266,7 @@ public:
 // Only the slots up to GZSetFocus (vtable offset 0x98) are needed here.  // guess
 class cIGZWinMgr : public cIGZUnknown {
 public:
-    virtual void Mgr03();
+    virtual cIGZWin* GetMainWindow();  // guess: vtable offset 0x0c
     virtual void Mgr04();
     virtual bool GetMainWinAs(uint32 id, void** out);
     virtual void Plot();
@@ -284,9 +284,9 @@ public:
     virtual bool AddWindowToValidList(cIGZWin* window);
     virtual bool RemoveWindowFromValidList(cIGZWin* window);
     virtual void CleanUpWindowReferences(cIGZWin* window);
-    virtual bool DestroyWindow(cIGZWin* window);
-    virtual bool IsWindowValid(cIGZWin* window);
-    virtual cIGZWin* GetWindowFromPoint(long x, long y);
+    virtual bool DestroyWindow();  // guess: vtable offset 0x54
+    virtual bool IsWindowValid();  // guess: vtable offset 0x58
+    virtual cIGZWin* WindowAtPoint();  // guess: vtable offset 0x5c
     virtual bool SetCurrentMouseWin(cIGZWin* window);
     virtual void Mgr25();
     virtual void Mgr26();
@@ -296,11 +296,11 @@ public:
     virtual bool GZSetCapture(cIGZWin* window);
     virtual bool GZReleaseCapture(cIGZWin* window);
     virtual long GZShowCursor(bool show);
-    virtual void Mgr33();
+    virtual cIGZWin* GetCursorManager();  // guess: vtable offset 0x84
     virtual void GetCursorScreenPosition(long& x, long& y);
     virtual void GetCursorRelativePosition(cIGZWin* window, long& x, long& y);
     virtual void Mgr36();
-    virtual void Mgr37();
+    virtual cIGZWin* GetFocus();  // guess: vtable offset 0x94
     virtual cIGZWin* GZSetFocus(cIGZWin* window);  // guess
     virtual void Mgr38();  // guess: vtable offset 0x98
     virtual void Mgr39();  // guess: vtable offset 0x9c
@@ -311,6 +311,12 @@ public:
     virtual void Mgr44();  // guess: vtable offset 0xb0
     virtual void Mgr45();  // guess: vtable offset 0xb4
     virtual void Mgr46();  // guess: vtable offset 0xb8
+};
+
+class cGZWinChildList {  // guess
+public:
+    char mUnknown00[8];
+    uint32 mCount;  // guess: LockChildren increments this counter
 };
 
 class cGZWin : public cIGZWin {
@@ -342,6 +348,8 @@ public:
     void SetNeedsRedraw();
     bool IsWindowRegistered();  // guess
     bool IsEnabled();  // guess
+    cIGZWin* GetCursorManager();  // guess
+    cIGZWin* GetFocus();  // guess
     void ReleaseCapture();  // guess
     void SetCapture();  // guess
     uint32 GetBackgroundColor();  // guess
@@ -354,7 +362,7 @@ private:
     cGZWinChildList* mChildren;  // guess
     char mUnknown58[4];
     cIGZWin* mUnknown5C;  // guess
-    cIGZString* mCaption;  // guess
+    char mUnknown60[4];  // guess: the window's caption string pointer lives here
     char mUnknown64[0x20];
     cIGZColorConverter* mColorConverter;  // guess
     char mUnknown88[4];
@@ -493,4 +501,52 @@ uint32 cGZWin::MakeColor(uint32 r, uint32 g, uint32 b) {
         return graphicSystem->MakeColor(r, g, b);
     }
     return 0;
+}
+
+void cGZWin::LockChildren() {
+    mChildren->mCount++;
+}
+
+bool cGZWin::DestroyWindow() {
+    return mWinMgr->DestroyWindow();
+}
+
+cIGZWin* cGZWin::GetMainWindow() {
+    return mWinMgr->GetMainWindow();
+}
+
+cIGZWin* cGZWin::WindowAtPoint() {
+    return mWinMgr->WindowAtPoint();
+}
+
+void cGZWin::SetNeedsRedraw() {
+    mbNeedsRedraw = true;
+}
+
+bool cGZWin::IsWindowRegistered() {
+    return mWinMgr->IsWindowValid();
+}
+
+bool cGZWin::IsEnabled() {
+    return GetFlag(2);
+}
+
+cIGZWin* cGZWin::GetCursorManager() {
+    return mWinMgr->GetCursorManager();
+}
+
+cIGZWin* cGZWin::GetFocus() {
+    return mWinMgr->GetFocus();
+}
+
+void cGZWin::ReleaseCapture() {
+    mWinMgr->GZReleaseCapture(this);
+}
+
+void cGZWin::SetCapture() {
+    mWinMgr->GZSetCapture(this);
+}
+
+uint32 cGZWin::GetBackgroundColor() {
+    return mFillColor.mValue | 0xff000000;
 }
