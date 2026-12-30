@@ -2,7 +2,7 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
-namespace {  // guess: file-local filter type
+namespace PaintingDetail {  // guess: file-local filter type
 
 template <class T>
 class cRefHolder {  // guess
@@ -31,6 +31,7 @@ public:
 };
 
 }
+using PaintingDetail::cTSImgFileFilter;
 
 class cDraftGrid : public cIGZUnknown {  // guess
 public:

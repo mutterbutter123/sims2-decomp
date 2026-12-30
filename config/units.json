@@ -28945,7 +28945,6 @@
    "?onCommand@cTSWinProcCustomPaintingDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f9385"
   },
   "locals": {
-   "??_7cTSImgFileFilter@?A0x769a7167@@6B@": "a0df00e4",
    "__ehhandler$?ListPictures@cTSWinProcCustomPaintingDialog@@QAEXXZ": "a0d5dbcb"
   },
   "profile": "cpp_size"
