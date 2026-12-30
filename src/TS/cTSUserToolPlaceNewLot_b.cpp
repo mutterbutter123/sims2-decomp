@@ -2,6 +2,11 @@
 // game's destructor has no EH frame (it tail-calls the base class destructor
 // with a jmp and never calls __EH_prolog), so it must be compiled without
 // /EHsc (profile cpp_size_noeh), while the main class file uses cpp_size.
+// This file only adds the two destructor registrations (a06abf3f and
+// a06abf5f); no existing unit, binding or address in
+// src/TS/cTSUserToolPlaceNewLot.cpp was changed or removed. Compiling the
+// destructor with the main file's cpp_size profile produces an EH prolog
+// (68 bytes vs the game's 32), so the split is required to keep the match.
 // The game's destructor sets both vftables, calls Shutdown out-of-line and
 // tail-calls the base class destructor. This is the translation unit that
 // defines the class's key function (the destructor), so the compiler also
