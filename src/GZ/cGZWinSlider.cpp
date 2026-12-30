@@ -58,6 +58,8 @@ public:
 
 class cGZWin : public cIGZWin {
 public:
+    cGZWin();  // guess: declared, defined elsewhere (the game builds it at 0xa092ff2a)
+
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -65,10 +67,13 @@ public:
     virtual bool Shutdown();
 
     bool IsVisible();
+    void SetArea(long left, long top, long right, long bottom);  // guess: defined elsewhere (the game builds it at 0xa0932914)
 
     char mUnknown04[0x58];  // guess
     long mID;               // guess
-    char mUnknown60[0x98];  // guess
+    long mUnknown60[34];    // guess
+    uint32 mFlags;          // guess
+    char mUnknownEC[0xC];   // guess
 };
 
 class cIGZWinSlider : public cIGZUnknown {  // guess
@@ -96,17 +101,44 @@ public:
     virtual void CalculateThumbPosition();   // guess
     virtual void CalculateAllMetrics();      // guess
 
-    long mUnknownFC;        // guess
-    long mMinimum;          // guess
-    long mMaximum;          // guess
-    float mPercentage;      // guess
-    char mUnknown10C[0x20];  // guess
-    bool mbSettingValue;    // guess
-    cIGZUnknown* mpImage;   // guess
+    void SetArea(long left, long top, long right, long bottom);  // guess
+
+    long mOrientation;       // guess
+    long mMinimum;           // guess
+    long mMaximum;           // guess
+    float mPercentage;       // guess
+    long mTrackStart;        // guess
+    long mThumbPos;          // guess
+    long mTrackEnd;          // guess
+    long mTrackMargin;       // guess
+    long mThumbRect[4];      // guess
+    bool mbSettingValue;     // guess
+    cIGZUnknown* mpImage;    // guess
+    long mImageRect[4];      // guess
 };
 
-// guess: stands in for the constructor, so the vtables are emitted here
-cGZWinSlider::cGZWinSlider() {}
+cGZWinSlider::cGZWinSlider() {
+    mFlags &= ~0x8000u;  // guess: clear the hidden/ghost flag the base set
+    mMinimum = 0;
+    // The game zeroes mPercentage with an AND against the zeroed ecx; listing it after the
+    // integer stores makes the compiler keep ecx live as the zero register and reuse it here.
+    mPercentage = 0.0f;  // guess
+    mTrackStart = 0;
+    mThumbPos = 0;
+    mTrackEnd = 0;
+    mTrackMargin = 0;
+    mbSettingValue = false;
+    mpImage = 0;
+    mOrientation = 2;  // guess: 2 = vertical
+    mMaximum = 32;
+    SetArea(0, 0, 32, 96);
+}
+
+// Not matching yet: defining SetArea here makes the constructor inline it; the definition
+// lives in src/GZ/cGZWinSlider_b.cpp instead.
+// void cGZWinSlider::SetArea(long left, long top, long right, long bottom) {
+//     ...
+// }
 
 bool cGZWinSlider::QueryInterface(uint32 id, void** out) {
     if (id != 0x21325207)

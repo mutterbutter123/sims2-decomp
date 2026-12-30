@@ -43,6 +43,7 @@ private:
     bool SetPath(const cRZString& path);  // guess
     void ComposePath(uint32 parts) const;  // guess
     cRZString GetFullPath();  // guess
+    const cRZString& GetDrive() const;  // guess; normalized drive accessor
 
     cRZString mDrive;  // guess
     cRZString mDirectory;  // guess
@@ -85,6 +86,21 @@ cRZString cRZPath::GetFullPath() {
     ComposePath(15);
     return mPathBuffer;
 }
+
+// ComposePath concatenates the requested path parts into the mutable buffer. The game
+// declares it const, but the part getters are non-const, so it casts away constness.
+void cRZPath::ComposePath(uint32 parts) const {
+    cRZPath* self = const_cast<cRZPath*>(this);
+    mPathBuffer.clear();
+    unsigned char mask = (unsigned char)parts;
+    if (mask & 1) mPathBuffer.append(self->GetDrive());
+    if (mask & 2) mPathBuffer.append(self->Directory());
+    if (mask & 4) mPathBuffer.append(self->GetDirectory());
+    if (mask & 8) mPathBuffer.append(self->GetPathString());
+}
+
+// The game's drive getter (a01c87ba) normalizes the drive, so it is a real call here and
+// must not be inlined; leave it declared-only so the call survives.
 
 bool cRZPath::IsDirectory() {
     const cRZString& directory = Directory();

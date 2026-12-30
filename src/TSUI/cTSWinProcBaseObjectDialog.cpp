@@ -153,6 +153,10 @@ public:
     virtual cIGZWin* GetChildByID(uint32 id);  // guess
 };
 
+bool UpdateThumbnailButton(cIGZWin* window, uint32 id, bool a, bool b);  // guess
+bool SetButtonEnabled(cIGZWin* window, uint32 id, bool on);  // guess
+bool SetWindowVisible(cIGZWin* window, uint32 id, bool visible);  // guess
+
 class cIGZScriptableControlSet : public cIGZUnknown {  // guess
 public:
     virtual void lSet03();
@@ -217,6 +221,8 @@ public:
     virtual bool OnOk();                      // guess
     virtual bool OnCancel();                  // guess
     void SetButtonState(uint32 id, bool state);  // guess
+    bool SetChildButtonOn(uint32 id, bool on);  // guess
+    bool SetChildEnabled(uint32 id, bool enabled);  // guess
     cIGZWin* GetControl(uint32 id, bool value);  // guess
 
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
@@ -352,6 +358,24 @@ bool cTSWinProcBaseDialog::OnButtonPressed(uint32 id) {
 cIGZWin* cTSWinProcBaseDialog::GetControl(uint32 id, bool value) {
     if (!mDialog) return 0;
     return mDialog->GetChildByID(id);
+}
+
+bool cTSWinProcBaseDialog::SetChildButtonOn(uint32 id, bool on) {
+    if (mDialog) {
+        if (!SetButtonEnabled(mDialog, id, on))
+            return false;
+        return true;
+    }
+    return false;
+}
+
+bool cTSWinProcBaseDialog::SetChildEnabled(uint32 id, bool enabled) {
+    if (mDialog) {
+        if (!SetWindowVisible(mDialog, id, enabled))
+            return false;
+        return true;
+    }
+    return false;
 }
 
 bool cTSWinProcBaseObjectDialog::OnOk() {
