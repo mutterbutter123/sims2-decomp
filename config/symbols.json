@@ -7942,6 +7942,7 @@
  "?PtInRect@cRZRect@@QBE_NJJ@Z": "a05c8b6d",
  "?PushParent@cGZUIScriptService@@QAEXXZ": "a085b7f1",
  "?PushParent@cGZUIScriptService@@QAE_NXZ": "a085b7f1",
+ "?PushTaggedPointer@nGZLua5@@YAXPAUlua_State@@PAXH@Z": "a0c87d60",
  "?PutInsertionPositionInView@cGZWinTextEdit@@QAEXXZ": "a09524b1",
  "?QuaternionToEuler@@YA?AUcVector3@@ABUcQuaternion@@@Z": "a01a77c0",
  "?QueryInterface@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE_NIPAPAX@Z": "a0a3bde0",
