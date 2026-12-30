@@ -4431,6 +4431,8 @@
  "??_7cTSWinProcBadgeGrid@@6BcIGZMessageTarget@@@": "a0dfc844",
  "??_7cTSWinProcBadgeGrid@@6BcITSWinProcGrid@@@": "a0dfc830",
  "??_7cTSWinProcBadgeGrid@@6BcRZWinProc4@@@": "a0dfc774",
+ "??_7cTSWinProcBadgePopup@@6BcITSWinProcPopup@@@": "a0dfc8f8",
+ "??_7cTSWinProcBadgePopup@@6BcRZWinProc4@@@": "a0dfc878",
  "??_7cTSWinProcBaseObjectDialog@@6BcITSObjectDialog@@@": "a0e010b4",
  "??_7cTSWinProcBaseObjectDialog@@6BcTSWinProcBaseDialog@@@": "a0e01034",
  "??_7cTSWinProcBuildPanel@@6BcIGZMessageTarget2@@@": "a0de4e18",
