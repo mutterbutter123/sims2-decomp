@@ -63,14 +63,54 @@ public:
     int mUnknown08[19];  // guess
 };
 
+// The pair of values the world system keeps for a tile's awning.  // guess
+struct cAwningPair {  // guess
+    int mFirst;
+    int mSecond;
+};
+
 // One 20-byte awning tile entry in the undoable list.  // guess
 struct cAwningTile {
     int mField0;
     int mField4;
     int mField8;
-    int mFieldC;
-    int mField10;
+    cAwningPair mAwnings;  // +0xC guess
 };
+
+class cITSWorldSystem {  // guess
+public:
+    virtual void World00();  virtual void World01();  virtual void World02();
+    virtual void World03();  virtual void World04();  virtual void World05();
+    virtual void World06();  virtual void World07();  virtual void World08();
+    virtual void World09();  virtual void World10();  virtual void World11();
+    virtual void World12();  virtual void World13();  virtual void World14();
+    virtual void World15();  virtual void World16();  virtual void World17();
+    virtual void World18();  virtual void World19();  virtual void World20();
+    virtual void World21();  virtual void World22();  virtual void World23();
+    virtual void World24();  virtual void World25();  virtual void World26();
+    virtual void World27();  virtual void World28();  virtual void World29();
+    virtual void World30();
+    virtual void World31(cAwningPair* awnings, cAwningTile* tile);  // guess
+    virtual void World32();  virtual void World33();  virtual void World34();
+    virtual void World35();  virtual void World36();  virtual void World37();
+    virtual void World38();  virtual void World39();  virtual void World40();
+    virtual void World41();  virtual void World42();  virtual void World43();
+    virtual void World44();  virtual void World45();  virtual void World46();
+    virtual void World47();  virtual void World48();  virtual void World49();
+    virtual void World50();  virtual void World51();  virtual void World52();
+    virtual void World53();  virtual void World54();  virtual void World55();
+    virtual void World56();  virtual void World57();  virtual void World58();
+    virtual void World59();
+    virtual cAwningPair* World60(cAwningPair* awnings, cAwningTile* tile);  // guess
+    virtual void World61();  virtual void World62();  virtual void World63();
+    virtual void World64();  virtual void World65();  virtual void World66();
+    virtual void World67();  virtual void World68();  virtual void World69();
+    virtual void World70();  virtual void World71();  virtual void World72();
+    virtual void World73();  virtual void World74();  virtual void World75();
+    virtual void World76();  virtual void World77();  virtual void World78();
+    virtual void World79();
+};
+cITSWorldSystem* GetWorldSystem();  // guess
 
 class cTSUserToolUndoableAwning : public cTSUserToolUndoable {
 public:
@@ -105,6 +145,15 @@ void cTSUserToolUndoableAwning::ExchangeAwnings() {
     for (int i = 0; i < count; ++i) {
         ExchangeAwning(&*mTiles.begin() + i);
     }
+}
+
+void cTSUserToolUndoableAwning::ExchangeAwning(cAwningTile* tile) {
+    cAwningPair oldAwnings = tile->mAwnings;  // guess: the tile's awning values before the exchange
+    cITSWorldSystem* world = GetWorldSystem();
+    cAwningPair awnings;  // guess: filled by the world system
+    cAwningPair* result = world->World60(&awnings, tile);  // guess
+    tile->mAwnings = *result;
+    world->World31(&oldAwnings, tile);  // guess
 }
 
 uint32 cTSUserToolUndoableAwning::ExchangeSelf() {  // guess
