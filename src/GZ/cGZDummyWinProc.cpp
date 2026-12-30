@@ -42,17 +42,15 @@ uint32 cGZDummyWinProc::AddRef() {
     return ++mRefCount;
 }
 
-// Not matching yet
 uint32 cGZDummyWinProc::Release() {
     GetGZSystemThing()->Unlock();
-    uint32 count = mRefCount;
-    if (count != 0) {
-        mRefCount = --count;
-        if (count != 0)
-            return count;
+    if (mRefCount)
+        --mRefCount;
+    if (mRefCount == 0) {
+        delete this;
+        return 0;
     }
-    delete this;
-    return 0;
+    return mRefCount;
 }
 
 bool cGZDummyWinProc::DoWinMsg(cIGZWin* window, uint32 id, uint32 data1, uint32 data2, uint32 data3) {

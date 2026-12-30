@@ -11,10 +11,17 @@ struct cGZMessage {  // guess
     uint32 mData3;  // guess
 };
 
+struct cRZRect {  // guess
+    int mLeft;
+    int mTop;
+    int mRight;
+    int mBottom;
+};
+
 class cIGZWin : public cIGZUnknown {  // guess
 public:
     virtual void Win03(); virtual void Win04(); virtual void Win05(); virtual void Win06();  // guess
-    virtual void Win07(); virtual void Win08(); virtual void Win09(); virtual void Win10();  // guess
+    virtual void Win07(); virtual void Win08(); virtual void Win09(); virtual cIGZWin* Win10();  // guess
     virtual void Win11(); virtual void Win12(); virtual void Win13(); virtual void Win14();  // guess
     virtual void Win15(); virtual void Win16(); virtual void Win17(); virtual void Win18();  // guess
     virtual void Win19(); virtual void Win20(); virtual void Win21(); virtual void Win22();  // guess
@@ -26,9 +33,9 @@ public:
     virtual void Win40(); virtual void Win41(); virtual void Win42();  // guess
     virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
     virtual void Win44(); virtual void Win45(); virtual void Win46(); virtual void Win47();  // guess
-    virtual void Win48(); virtual void Win49(); virtual void Win50(); virtual void Win51();  // guess
+    virtual void Win48(); virtual void Win49(); virtual long Win50(); virtual void Win51();  // guess
     virtual void Win52(); virtual void Win53(); virtual void Win54(); virtual void Win55();  // guess
-    virtual void Win56(); virtual void Win57(); virtual void Win58(); virtual void Win59();  // guess
+    virtual void Win56(); virtual void Win57(); virtual void Win58(); virtual cRZRect* Win59();  // guess
     virtual void Win60(); virtual void Win61(); virtual void Win62(); virtual void Win63();  // guess
     virtual void Win64(); virtual void Win65(); virtual void Win66(); virtual void Win67();  // guess
     virtual void Win68(); virtual void Win69(); virtual void Win70(); virtual void Win71();  // guess
@@ -42,7 +49,7 @@ public:
 
 class cIGZWinText : public cIGZUnknown {  // guess
 public:
-    virtual void Text03(); virtual void Text04(); virtual void Text05(); virtual void Text06();  // guess
+    virtual cIGZWin* Text03(); virtual void Text04(); virtual void Text05(); virtual void Text06();  // guess
     virtual void Text07(); virtual void Text08(); virtual void Text09(); virtual void Text10();  // guess
     virtual void Text11(); virtual void Text12(); virtual void Text13(); virtual void Text14();  // guess
     virtual void Text15(); virtual void Text16(); virtual void Text17(); virtual void Text18();  // guess
@@ -114,6 +121,42 @@ public:
     virtual cITSNeighborhood* GetCurrentNeighborhood();  // guess
 };
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
+
+class cITSRenameValue : public cIGZUnknown {  // guess
+public:
+    virtual void Val03(); virtual void Val04(); virtual void Val05(); virtual void Val06();  // guess
+    virtual void Val07(); virtual void Val08(); virtual void Val09(); virtual void Val10();  // guess
+    virtual void Val11(); virtual void Val12(); virtual void Val13(); virtual void Val14();  // guess
+    virtual void Val15(); virtual void Val16(); virtual void Val17(); virtual void Val18();  // guess
+    virtual void Val19(); virtual void Val20(); virtual void Val21(); virtual void Val22();  // guess
+    virtual void Val23(); virtual void Val24(); virtual void Val25(); virtual void Val26();  // guess
+    virtual void Val27(); virtual void Val28(); virtual void Val29(); virtual void Val30();  // guess
+    virtual void Val31();  // guess
+    virtual int GetValue();  // guess
+};
+
+class cITSRenameInfo : public cIGZUnknown {  // guess
+public:
+    virtual void Info03(); virtual void Info04(); virtual void Info05(); virtual void Info06();  // guess
+    virtual void Info07(); virtual void Info08();  // guess
+    virtual cITSRenameValue* GetValueInfo();  // guess
+    virtual void Info10(); virtual void Info11(); virtual void Info12(); virtual void Info13();  // guess
+    virtual void Info14(); virtual void Info15(); virtual void Info16(); virtual void Info17();  // guess
+    virtual void Info18(); virtual void Info19(); virtual void Info20(); virtual void Info21();  // guess
+    virtual void Info22(); virtual void Info23(); virtual void Info24();  // guess
+    virtual bool CanChange();  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void Sim03(); virtual void Sim04(); virtual void Sim05(); virtual void Sim06();  // guess
+    virtual void Sim07(); virtual void Sim08(); virtual void Sim09(); virtual void Sim10();  // guess
+    virtual void Sim11(); virtual void Sim12(); virtual void Sim13(); virtual void Sim14();  // guess
+    virtual void Sim15(); virtual void Sim16(); virtual void Sim17(); virtual void Sim18();  // guess
+    virtual void Sim19(); virtual void Sim20(); virtual void Sim21(); virtual void Sim22();  // guess
+    virtual cITSRenameInfo* GetRenameInfo();  // guess
+};
+cIGZSimManager* GetSimManager();
 
 class cITSLot {  // guess
 public:
@@ -263,6 +306,9 @@ public:
     bool mbShown;                          // guess
     bool mbActive;                         // guess
     cTSMessageRegistration mRegistration;  // guess
+    int mUnknown34;                        // guess
+    int mUnknown38;                        // guess
+    int mUnknown3c;                        // guess
 };
 
 bool cTSUIPanelOptionsNeighborhoodName::QueryInterface(uint32 id, void** out) {
@@ -426,4 +472,27 @@ bool cTSUIPanelOptionsNeighborhoodName::DoMessage(cIGZMessage2* message) {
         }
     }
     return false;
+}
+
+bool cTSUIPanelOptionsNeighborhoodName::CanRename() {
+    cITSRenameInfo* info = GetSimManager()->GetRenameInfo();
+    bool enabled = info->CanChange();
+    int value = info->GetValueInfo()->GetValue();
+    return enabled && value != 4;
+}
+
+void cTSUIPanelOptionsNeighborhoodName::UpdateName() {
+    if (mViewPanel) {
+        cRZAutoRefCount<cIGZWinText> text;
+        if (mViewPanel->GetChildAs(3, 0x212cdc1f, (void**)text.AsPPObj())) {
+            mUnknown3c = text->Text03()->Win50();
+            cIGZWin* window = mViewPanel->Win10();
+            if (window) {
+                cIGZWin* textWindow = text->Text03();
+                cRZRect* first = window->Win59();
+                cRZRect* second = textWindow->Win59();
+                mUnknown38 = first->mRight - second->mLeft - 0x28;
+            }
+        }
+    }
 }

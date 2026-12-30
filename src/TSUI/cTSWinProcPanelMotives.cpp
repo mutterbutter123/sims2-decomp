@@ -73,8 +73,12 @@ public:
     virtual void Proc11();
     virtual void Proc12();
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);  // guess
+    virtual void Proc14();  // guess
+    virtual cIGZWin* Proc15();  // guess
     uint32 mRefCount;  // guess
 };
+
+bool UpdateThumbnailButton(cIGZWin* window, uint32 id, bool value, bool refresh);  // guess
 
 class cITSWinProcUCPSubPanel : public cIGZUnknown {  // guess
 public:
@@ -130,6 +134,7 @@ public:
     virtual void RefreshPanel();
 
     void RefreshMotives();  // guess
+    void UnidentifiedPanel10(bool expanded);  // guess
 
     std::vector<cRZAutoRefCount<cIGZWin> > mMotiveBars;  // guess
     cUIDragHelper mDragHelper;                           // guess
@@ -169,4 +174,10 @@ bool cTSWinProcPanelMotives::Shutdown(cIGZWin* window, cGZMessage& message) {
 
 void cTSWinProcPanelMotives::RefreshPanel() {
     RefreshMotives();
+}
+
+void cTSWinProcPanelMotives::UnidentifiedPanel10(bool expanded) {
+    if (!Proc15()) return;
+    UpdateThumbnailButton(Proc15(), 0xa001, expanded, false);
+    UpdateThumbnailButton(Proc15(), 0xa002, !expanded, false);
 }

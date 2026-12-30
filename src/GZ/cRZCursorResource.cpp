@@ -52,12 +52,10 @@ public:
 // guess: stands in for the constructor, so the vtables are emitted here
 cRZCursorResource::cRZCursorResource() {}
 
-// Not matching yet (two stores swapped in the deleting destructor)
 cRZCursorResource::~cRZCursorResource() {
-    if (mpCursor) {
+    if (mpCursor)
         mpCursor->Release();
-        mpCursor = 0;
-    }
+    mpCursor = 0;
 }
 
 bool cRZCursorResource::QueryInterface(uint32 id, void** out) {

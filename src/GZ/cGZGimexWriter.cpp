@@ -30,6 +30,7 @@ struct cGZGimexInfo {  // guess
 int __stdcall GimexFindType(const char* name, int mode);            // guess
 int __stdcall GimexGetType();                                       // guess
 void __stdcall GimexSetType(int type);                              // guess
+bool __stdcall GimexOpenWrite(GimexStream** stream, cIGZFile* file, int a, int b);  // guess
 bool __stdcall GimexWriteFrame(GimexStream* stream, cGZGimexInfo* info, void* pixels, uint32 pitch);  // guess
 bool __stdcall GimexCloseWrite(GimexStream* stream);                // guess
 
@@ -212,6 +213,14 @@ bool cGZGimexWriter::BeginWrite(uint32 destination, uint32 type) {
     bool result = DoBeginWrite(type);
     gGimexCriticalSection.Unlock();
     return result;
+}
+
+bool cGZGimexWriter::DoBeginWrite(uint32 type) {
+    gGimexCriticalSection.Lock();
+    GimexSetType(mType);
+    mbOpen = GimexOpenWrite(&mpStream, GetOutput(), 0, type);
+    gGimexCriticalSection.Unlock();
+    return mbOpen;
 }
 
 bool cGZGimexWriter::PutFramePixels(cGZGimexInfo* info, void* pixels, uint32 pitch) {

@@ -254,9 +254,9 @@ public:
     virtual void Mode67();
     virtual void Mode68();
     virtual void Mode69();
-    virtual void Mode70();
+    virtual void Mode70(bool value);  // guess
     virtual bool CanUndo();  // guess
-    virtual void Mode72();
+    virtual void Mode72(bool value);  // guess
     virtual bool CanRedo();  // guess
 };
 
@@ -693,5 +693,27 @@ void cTSWinProcBuildPanel::SetCollectionsSort() {
 
 bool cTSWinProcBuildPanel::OnCatalogItemSelected(cIGZWin* window, const cGZMessage& message) {
     if (message.mData2) SelectCatalogItem(message.mData2);
+    return true;
+}
+
+bool cTSWinProcBuildPanel::onBtnToggledID(cIGZWin* window, const cGZMessage& message) {
+    switch (message.mData2) {
+    case 0xa3: {
+        cTSSimulatorMode* mode = GetSimulatorMode();
+        if (!mode) break;
+        uint32 data = message.mData3;
+        mode->Mode70(data != 0);
+        if (data) SetButtonEnabled(GetWindow(), 0xaf, false);
+        break;
+    }
+    case 0xaf: {
+        cTSSimulatorMode* mode = GetSimulatorMode();
+        if (!mode) break;
+        uint32 data = message.mData3;
+        mode->Mode72(data != 0);
+        if (data) SetButtonEnabled(GetWindow(), 0xa3, false);
+        break;
+    }
+    }
     return true;
 }

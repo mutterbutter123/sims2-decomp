@@ -211,8 +211,8 @@ public:
     virtual void Panel08();
     virtual void Panel09();
     virtual void Panel10();
-    virtual void Panel11();
-    virtual void Panel12();
+    virtual bool UnidentifiedPanel11(uint32 id);
+    virtual void UnidentifiedPanel12(uint32 id);
     virtual void Panel13();
     virtual void Panel14();
     virtual cIGZWin* GetWin();  // guess
@@ -318,6 +318,8 @@ public:
     virtual void RefreshPanel();
     virtual void SetVisible(bool visible);
     virtual bool DoMessage(cIGZMessage2* message);
+    virtual bool UnidentifiedPanel11(uint32 id);
+    virtual void UnidentifiedPanel12(uint32 id);
 
     void SelectSubPanel(uint32 id);            // guess
     void EnableTransitionButtons(bool enable);  // guess
@@ -375,6 +377,28 @@ void cTSWinProcOptionsPanel::RefreshPanel() {
 void cTSWinProcOptionsPanel::SetVisible(bool visible) {
     if (!visible && mSubPanel) mSubPanel->SetVisible(false);
     cTSWinProcUCPSubPanel::SetVisible(visible);
+}
+
+bool cTSWinProcOptionsPanel::UnidentifiedPanel11(uint32 id) {
+    if (id == 0x11807e92) return true;
+    if (id == 0xadf14e2d) return true;
+    if (id == 0xadf15542) return true;
+    if (id == 0xcdf15544) return true;
+    if (id == 0xcdf15547) return true;
+    if (id == 0xcdf15549) return true;
+    return id == 0xedf1556a;
+}
+
+void cTSWinProcOptionsPanel::UnidentifiedPanel12(uint32 id) {
+    switch (id) {
+    case 0x11807e92: SelectSubPanel(7); break;
+    case 0xadf14e2d: SelectSubPanel(1); break;
+    case 0xadf15542: SelectSubPanel(2); break;
+    case 0xcdf15544: SelectSubPanel(3); break;
+    case 0xcdf15547: SelectSubPanel(5); break;
+    case 0xcdf15549: SelectSubPanel(6); break;
+    case 0xedf1556a: SelectSubPanel(0); break;
+    }
 }
 
 bool cTSWinProcOptionsPanel::DoMessage(cIGZMessage2* message) {

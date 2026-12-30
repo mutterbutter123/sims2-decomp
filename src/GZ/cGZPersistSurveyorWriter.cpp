@@ -49,6 +49,13 @@ template <class T>
 class cRefHolder {  // guess
 public:
     // Not matching yet
+    cRefHolder() : mPtr(0) {}
+    // Not matching yet
+    cRefHolder(T* ptr) : mPtr(ptr) {
+        if (mPtr)
+            mPtr->AddRef();
+    }
+    // Not matching yet
     ~cRefHolder() {
         if (mPtr)
             mPtr->Release();
@@ -87,7 +94,7 @@ public:
     virtual void Writer16(); virtual void Writer17(); virtual void Writer18(); virtual void Writer19();
     virtual void Writer20(); virtual void Writer21(); virtual void Writer22(); virtual void Writer23();
     virtual void Writer24(); virtual void WriteSerialized(cIGZPersistSerializable2* object); virtual void Writer26(); virtual void Writer27();
-    virtual void Writer28(); virtual void Writer29(); virtual void Writer30();
+    virtual void Writer28(); virtual cIGZOStream* GetCurrent(); virtual void Writer30();
     virtual void Clear();  // guess
     virtual void Writer32(); virtual void Writer33(); virtual void Writer34(); virtual uint32 GetObjectIndex(HoleRecord hole);
     virtual void Writer36(); virtual void Writer37(); virtual uint32 GetResourceIndex(HoleRecord hole);
@@ -107,8 +114,24 @@ public:
 class cIGZPersistResource2 : public cIGZUnknown {};  // guess: opaque
 class cIGZOStream : public cIGZUnknown {};           // guess: opaque
 
+class cRZStream : public cIGZOStream {  // guess
+public:
+    cRZStream();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    char mData[0xc];
+};
+
 // guess: stands in for the constructor, so the vtable is emitted here
 cGZPersistSurveyorWriter::cGZPersistSurveyorWriter() {}
+
+cIGZOStream* cGZPersistSurveyorWriter::GetCurrent() {
+    if (mStream.mPtr)
+        return mStream.mPtr;
+    static cRefHolder<cIGZOStream> stream(new cRZStream);
+    return stream.mPtr;
+}
 
 bool cGZPersistSurveyorWriter::QueryInterface(uint32 id, void** out) {
     if (!out)

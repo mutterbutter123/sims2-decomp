@@ -1,5 +1,6 @@
 // cTSUserToolCameraRightClick: camera tool driven by right-click input.
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
 
 // guess: class, member and method names are inferred from behaviour.
 class cIGZMessage2;
@@ -71,31 +72,23 @@ public:
 
 class cTSUserToolCameraBase : public cTSUserToolBase {
 public:
+    virtual ~cTSUserToolCameraBase() throw();  // guess
+
     uint32 mUnknown1C[4];  // guess
 };
 
 class cTSUserToolCameraRightClick : public cTSUserToolCameraBase {
 public:
     virtual bool Shutdown();
-    virtual ~cTSUserToolCameraRightClick();
+    virtual ~cTSUserToolCameraRightClick() throw();
 
     void* mUnknown2C;              // guess (+0x2c)
-    cIGZUnknown* mUnknown30;       // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown30;  // guess
     cIGZUnknown* mUnknown34;       // guess
     unsigned char mUnknown38[0x3fc];  // guess
 };
 
-// Not matching yet
-cTSUserToolCameraRightClick::~cTSUserToolCameraRightClick() {
-    if (mUnknown30) {
-        mUnknown30->Release();
-        mUnknown30 = 0;
-    }
-    if (mUnknown34) {
-        mUnknown34->Release();
-        mUnknown34 = 0;
-    }
-}
+cTSUserToolCameraRightClick::~cTSUserToolCameraRightClick() throw() {}
 
 bool cTSUserToolCameraRightClick::Shutdown() {
     if (mUnknown2C) {
