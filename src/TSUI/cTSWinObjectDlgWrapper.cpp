@@ -17,8 +17,10 @@ class cIGZWinMsgBox : public cIGZUnknown {};         // guess
 
 class cTSWinPictureDialog : public cGZWin, public cITSWinPictureDialog, public cIGZWinMsgBox {  // guess
 public:
+    virtual ~cTSWinPictureDialog();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool OnCommand(uint32 commandId, uint32 buttonId);  // guess
+    virtual bool Shutdown();  // guess
 
     uint32 mUnknown100[42];  // guess
 };
@@ -48,8 +50,10 @@ public:
 
 // Stub: makes the compiler emit the vtables.
 cTSWinObjectDialogWrapper::cTSWinObjectDialogWrapper() {}  // guess
-// Not matching yet
-cTSWinObjectDialogWrapper::~cTSWinObjectDialogWrapper() {}
+cTSWinObjectDialogWrapper::~cTSWinObjectDialogWrapper() {
+    Shutdown();
+    mOwner = 0;
+}
 
 bool cTSWinObjectDialogWrapper::OnCommand(uint32 commandId, uint32 buttonId) {
     if (commandId == 0x287259f6 && mOwner) mOwner->OwnerMethod03(buttonId);
