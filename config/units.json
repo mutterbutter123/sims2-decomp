@@ -14151,10 +14151,16 @@
  "src/TS/cTSCustomStationLoader.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSCustomStationLoader@@QAE@XZ": "a023a898",
    "?QueryInterface@cTSCustomStationLoader@@UAE_NIPAPAX@Z": "a023adf0",
-   "?Release@cTSCustomStationLoader@@UAEIXZ": "a023b049"
+   "?Release@cTSCustomStationLoader@@UAEIXZ": "a023b049",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@U?$pair@II@std@@V?$allocator@U?$pair@II@std@@@2@@std@@AAEXXZ": "a023b43d"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSCustomStationLoader@@QAE@XZ": "a0d18b50"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSDataImporterExporter.cpp": {
