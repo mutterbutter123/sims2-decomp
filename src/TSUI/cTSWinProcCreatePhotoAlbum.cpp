@@ -23,6 +23,70 @@ public:
     virtual void WinUnknown19();
     virtual void WinUnknown20();
     virtual bool DeleteChild(cIGZWin* child);  // guess
+    virtual void WinUnknown22();
+    virtual void WinUnknown23();
+    virtual void WinUnknown24();
+    virtual void WinUnknown25();
+    virtual void WinUnknown26();
+    virtual void WinUnknown27();
+    virtual void WinUnknown28();
+    virtual void WinUnknown29();
+    virtual void WinUnknown30();
+    virtual void WinUnknown31();
+    virtual void WinUnknown32();
+    virtual void WinUnknown33();
+    virtual void WinUnknown34();
+    virtual void WinUnknown35();
+    virtual void WinUnknown36();
+    virtual void WinUnknown37();
+    virtual void WinUnknown38();
+    virtual void WinUnknown39();
+    virtual void WinUnknown40();
+    virtual void WinUnknown41();
+    virtual void WinUnknown42();
+    virtual void WinUnknown43();
+    virtual void WinUnknown44();
+    virtual void WinUnknown45();
+    virtual void WinUnknown46();
+    virtual void WinUnknown47();
+    virtual void WinUnknown48();
+    virtual void WinUnknown49();
+    virtual void WinUnknown50();
+    virtual void WinUnknown51();
+    virtual void WinUnknown52();
+    virtual void WinUnknown53();
+    virtual void WinUnknown54();
+    virtual void WinUnknown55();
+    virtual void WinUnknown56();
+    virtual void WinUnknown57();
+    virtual void WinUnknown58();
+    virtual void WinUnknown59();
+    virtual void WinUnknown60();
+    virtual void WinUnknown61();
+    virtual void WinUnknown62();
+    virtual void WinUnknown63();
+    virtual void WinUnknown64();
+    virtual void WinUnknown65();
+    virtual void WinUnknown66();
+    virtual void WinUnknown67();
+    virtual void WinUnknown68();
+    virtual void WinUnknown69();
+    virtual void WinUnknown70();
+    virtual void WinUnknown71();
+    virtual void WinUnknown72();
+    virtual void WinUnknown73();
+    virtual void WinUnknown74();
+    virtual void WinUnknown75();
+    virtual void WinUnknown76();
+    virtual void WinUnknown77();
+    virtual void WinUnknown78();
+    virtual void WinUnknown79();
+    virtual void WinUnknown80();
+    virtual void WinUnknown81();
+    virtual void WinUnknown82();
+    virtual void WinUnknown83();
+    virtual void WinUnknown84();
+    virtual void HideWindow();  // guess
 };
 
 class cIGZWinTarget : public cIGZUnknown {  // guess
@@ -272,7 +336,95 @@ public:
     uint32 mRefCount;  // guess
 };
 
-class cITSObjectDialog : public cIGZUnknown {};  // guess
+class cBindInfo;
+
+class cBindTarget : public cIGZUnknown {  // guess
+public:
+    virtual void Target03();
+    virtual void Target04();
+    virtual void Target05();
+    virtual void Target06();
+    virtual void Target07();
+    virtual void Target08();
+    virtual void Target09();
+    virtual void Target10();
+    virtual void Target11();
+    virtual short GetIndex();  // guess
+};
+
+class cBindManager : public cIGZUnknown {  // guess
+public:
+    virtual void Lookup03();
+    virtual void Lookup04();
+    virtual void Lookup05();
+    virtual void Lookup06();
+    virtual void Lookup07();
+    virtual void Lookup08();
+    virtual void Lookup09();
+    virtual void Lookup10();
+    virtual void Lookup11();
+    virtual void Lookup12();
+    virtual void Lookup13();
+    virtual void Lookup14();
+    virtual void Lookup15();
+    virtual void Lookup16();
+    virtual void Lookup17();
+    virtual void Lookup18();
+    virtual void Lookup19();
+    virtual void Lookup20();
+    virtual void Lookup21();
+    virtual void Lookup22();
+    virtual void Lookup23();
+    virtual void Lookup24();
+    virtual void Lookup25();
+    virtual void Lookup26();
+    virtual void Lookup27();
+    virtual void Lookup28();
+    virtual cIGZUnknown* GetObject(int index);  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void Sim03();
+    virtual void Sim04();
+    virtual void Sim05();
+    virtual void Sim06();
+    virtual void Sim07();
+    virtual void Sim08();
+    virtual void Sim09();
+    virtual void Sim10();
+    virtual void Sim11();
+    virtual void Sim12();
+    virtual void Sim13();
+    virtual void Sim14();
+    virtual void Sim15();
+    virtual void Sim16();
+    virtual void Sim17();
+    virtual void Sim18();
+    virtual void Sim19();
+    virtual void Sim20();
+    virtual void Sim21();
+    virtual void Sim22();
+    virtual void Sim23();
+    virtual void Sim24();
+    virtual void Sim25();
+    virtual cBindManager* GetLookup();  // guess
+};
+
+cIGZSimManager* GetSimManager();
+
+class cITSObjectDialog : public cIGZUnknown {  // guess
+public:
+    virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void Dialog05();
+    virtual void Bind(cBindTarget* target, cBindInfo* info);  // guess
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Dialog09();
+    virtual void Dialog10();
+    virtual const cRZString& GetName();  // guess
+};
 
 class cITSWinProcCreatePhotoAlbum : public cIGZUnknown {  // guess
 public:
@@ -426,6 +578,8 @@ class cTSWinProcCreatePhotoAlbum : public cRZWinProc4,
 public:
     cTSWinProcCreatePhotoAlbum();
     virtual ~cTSWinProcCreatePhotoAlbum() throw();
+    virtual void Bind(cBindTarget* target, cBindInfo* info);  // guess
+    virtual const cRZString& GetName();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -686,4 +840,27 @@ void cTSWinProcCreatePhotoAlbum::PrepareAlbumEntry() {
     if (UpdateAlbumShotsBin() && UpdatePreviewThumbnail()) {
         SavePainting();
     }
+}
+
+const cRZString& cTSWinProcCreatePhotoAlbum::GetName() {
+    static cRZString name;
+    return name;
+}
+
+void cTSWinProcCreatePhotoAlbum::Bind(cBindTarget* target, cBindInfo*) {
+    mStatus = 0;
+    if (!mUnknown68 || !target) return;
+    cIGZSimManager* sim = GetSimManager();
+    if (!sim) return;
+    cBindManager* lookup = sim->GetLookup();
+    if (!lookup) return;
+    mUnknown6c = static_cast<cITSObject*>(lookup->GetObject(target->GetIndex()));
+}
+
+bool cTSWinProcCreatePhotoAlbum::Hide() {
+    if (mWindow) {
+        mWindow->HideWindow();
+        mOrganizeMode = false;
+    }
+    return true;
 }
