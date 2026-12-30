@@ -122,7 +122,7 @@ public:
     virtual void Audio53();  // guess
     virtual void Audio54();  // guess
     virtual void Audio55();  // guess
-    virtual void Audio56();  // guess
+    virtual bool VoiceServiceSlot11(long param);  // guess
     virtual void SetSpeakerMode(int mode);  // guess
     virtual void SetSpeakerModeName(const cIGZString& name);  // guess
     virtual void Audio59();  // guess
@@ -134,12 +134,12 @@ public:
     virtual void Audio65();  // guess
     virtual void Audio66();  // guess
     virtual void Audio67();  // guess
-    virtual void Audio68();  // guess
+    virtual float EvaluateCurve1B0(float x);  // guess
     virtual void Audio69();  // guess
     virtual void Audio70();  // guess
-    virtual void Audio71();  // guess
-    virtual void Audio72();  // guess
-    virtual void Audio73();  // guess
+    virtual float EvaluateCurve180(float x);  // guess
+    virtual float EvaluateCurve190(float x);  // guess
+    virtual float EvaluateCurve1A0(float x);  // guess
     virtual void Audio74();  // guess
     virtual float GetGroupVolume(uint32 group);  // guess
     virtual float GetMixerVolume();  // guess
@@ -215,6 +215,13 @@ struct cTSVolumeFader {  // guess
     uint32 mData[2];
 };
 
+class cTSResponseCurve {  // guess
+public:
+    float Evaluate(float x);  // guess
+
+    uint32 mData[4];
+};
+
 class cSimulatorEvent {  // guess
 public:
     cSimulatorEvent(const cIEventHeader& header) : mType(header.mType) {}
@@ -243,6 +250,11 @@ public:
     virtual float GetGroupVolume(uint32 group);  // guess
     virtual float GetMixerVolume();  // guess
     virtual uint32 GetCurrentSound();  // guess
+    virtual float EvaluateCurve1B0(float x);  // guess
+    virtual float EvaluateCurve180(float x);  // guess
+    virtual float EvaluateCurve190(float x);  // guess
+    virtual float EvaluateCurve1A0(float x);  // guess
+    virtual ~cTSAudioSoundManager();
 
     void DispatchDelayedEvents();       // guess
     void UpdateAllSounds(long elapsed);  // guess
@@ -257,11 +269,19 @@ public:
     float mGroupVolumes[9];  // guess
     bool mGroupEnabled[9];  // guess
     cTSVolumeFader mGroupFaders[9];  // guess
-    uint32 mUnknown160[102];
+    uint32 mUnknown160[8];
+    cTSResponseCurve mCurve180;      // guess
+    cTSResponseCurve mCurve190;      // guess
+    cTSResponseCurve mCurve1a0;      // guess
+    cTSResponseCurve mCurve1b0;      // guess
+    uint32 mUnknown1c0[71];
+    float mUnknown2dc;               // guess
+    uint32 mUnknown2e0[6];
     bool mbEnabled;                  // guess
     bool mbMuted;                    // guess
     uint32 mUnknown2fc[15];
     uint32 mCurrentSound;            // guess
+    uint32 mUnknown33c[28];
 };
 
 bool cTSAudioSoundManager::QueryInterface(uint32 id, void** out) {
@@ -385,6 +405,25 @@ uint32 cTSAudioSoundManager::GetLogCategory(uint32 group) {
     case 8: return gAudioGroup8;
     default: return gAudioLogCategory;
     }
+}
+
+// Not matching yet
+cTSAudioSoundManager::~cTSAudioSoundManager() {}
+
+float cTSAudioSoundManager::EvaluateCurve180(float x) {
+    return mCurve180.Evaluate(x);
+}
+
+float cTSAudioSoundManager::EvaluateCurve190(float x) {
+    return mCurve190.Evaluate(x);
+}
+
+float cTSAudioSoundManager::EvaluateCurve1A0(float x) {
+    return mCurve1a0.Evaluate(x);
+}
+
+float cTSAudioSoundManager::EvaluateCurve1B0(float x) {
+    return mCurve1b0.Evaluate(x) * mUnknown2dc;
 }
 
 void cTSAudioSoundManager::SetSpeakerModeName(const cIGZString& name) {

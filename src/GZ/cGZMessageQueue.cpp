@@ -7,6 +7,7 @@ public:
     virtual void Unknown00();
     virtual void Lock();  // guess
     virtual void Unlock();  // guess
+    ~cRZCriticalSection();  // guess
 
     void* mUnknown04;
 };
@@ -25,12 +26,13 @@ public:
     bool mbLocked;
 };
 
-class cRZEvent {  // guess
+class cRZWaitEvent {  // guess
 public:
     virtual void Unknown00();
     virtual void Signal();  // guess
     virtual void Unknown02();
     virtual void Wait(uint32 timeout);  // guess
+    ~cRZWaitEvent();  // guess
 
     void* mUnknown04;
 };
@@ -118,11 +120,13 @@ public:
 
     std::list<cGZMessage> mMessages;
     cRZCriticalSection mLock;
-    cRZEvent mEvent;
+    cRZWaitEvent mEvent;
     uint32 mRefCount;
 };
 
 cGZMessageQueue::cGZMessageQueue() : mRefCount(0) {}  // guess
+
+cGZMessageQueue::~cGZMessageQueue() {}
 
 bool cGZMessageQueue::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -172,8 +176,8 @@ bool cGZMessageQueue::RemoveFirstFound(unsigned long type) {
 // Not matching yet
 uint32 cGZMessageQueue::RemoveAllFound(const cGZMessage& message) {
     cRZCriticalSectionLock lock(mLock);
-    uint32 count = 0;
     std::list<cGZMessage>::iterator it = mMessages.begin();
+    uint32 count = 0;
     while (it != mMessages.end()) {
         std::list<cGZMessage>::iterator current = it;
         ++it;
@@ -285,7 +289,8 @@ uint32 cGZMessageQueue::GetFrontType() {
     cRZCriticalSectionLock lock(mLock);
     uint32 type = 0;
     if (!mMessages.empty()) {
-        type = mMessages.begin()->mType;
+        const cGZMessage& message = mMessages.front();
+        type = message.mType;
         mMessages.pop_front();
     }
     return type;
@@ -296,7 +301,8 @@ uint32 cGZMessageQueue::GetBackType() {
     cRZCriticalSectionLock lock(mLock);
     uint32 type = 0;
     if (!mMessages.empty()) {
-        type = (--mMessages.end())->mType;
+        const cGZMessage& message = mMessages.back();
+        type = message.mType;
         mMessages.pop_back();
     }
     return type;
