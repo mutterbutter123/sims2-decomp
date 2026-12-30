@@ -1,7 +1,31 @@
 // The engine's reference counted base classes.
+#include <list>
+
 #include "IGZUnknown.h"
 
 // guess: member names here are inferred from behaviour.
+
+class cRZMessageRef {  // guess
+public:
+    // Not matching yet
+    cRZMessageRef(cIGZUnknown* ptr) : mPtr(ptr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    cRZMessageRef(const cRZMessageRef& other) : mPtr(other.mPtr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    ~cRZMessageRef() {
+        if (mPtr) mPtr->Release();
+    }
+    // Not matching yet
+    cIGZUnknown* operator->() const { return mPtr; }
+    // Not matching yet
+    operator cIGZUnknown*() const { return mPtr; }
+
+    cIGZUnknown* mPtr;
+};
 
 extern "C" long _AtomicAdd(long* value, long amount);
 
@@ -35,13 +59,17 @@ public:
     uint32 mRefCount;  // guess
 };
 
+class cRZUnknownList;
+
 class cIGZUnknownList : public cIGZUnknown {
 public:
-    virtual void List03() = 0; virtual void List04() = 0; virtual void List05() = 0;
-    virtual void List06() = 0; virtual void List07() = 0; virtual void List08() = 0;
-    virtual void List09() = 0; virtual void List10() = 0; virtual void List11() = 0;
-    virtual void List12() = 0; virtual void List13() = 0; virtual void List14() = 0;
-    virtual void List15() = 0; virtual void List16() = 0; virtual void List17() = 0;
+    virtual void List03(); virtual bool GetItem(uint32 index, uint32 id, void** out);
+    virtual void List05(); virtual void List06(cRZUnknownList* other);
+    virtual void List07(); virtual void List08(); virtual bool PushBack(cIGZUnknown* item);
+    virtual bool GetFront(uint32 id, void** out); virtual bool GetBack(uint32 id, void** out);
+    virtual void List12(); virtual void List13(); virtual void List14();
+    virtual void Assign(cRZUnknownList* other); virtual void Clone(cRZUnknownList** out);
+    virtual void List17();
 };
 
 class cRZUnknownList : public cIGZUnknownList {
@@ -50,11 +78,16 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual bool GetItem(uint32 index, uint32 id, void** out);
+    virtual bool PushBack(cIGZUnknown* item);
+    virtual bool GetFront(uint32 id, void** out);
+    virtual bool GetBack(uint32 id, void** out);
+    virtual void Assign(cRZUnknownList* other);
+    virtual void Clone(cRZUnknownList** out);
     virtual ~cRZUnknownList();
 
-    uint32 mUnknown04;  // guess
-    uint32 mUnknown08;  // guess
-    uint32 mRefCount;   // guess
+    std::list<cRZMessageRef> mItems;  // guess
+    uint32 mRefCount;                 // guess
 };
 
 // guess: stand in for the constructors, so the deleting destructors are emitted here
@@ -114,4 +147,45 @@ uint32 cRZUnknownList::Release() {
         return --mRefCount;
     delete this;
     return 0;
+}
+
+bool cRZUnknownList::GetItem(uint32 index, uint32 id, void** out) {
+    if (index < mItems.size()) {
+        std::list<cRZMessageRef>::iterator it = mItems.begin();
+        for (uint32 i = 0; it != mItems.end(); ++i, ++it) {
+            if (i >= index)
+                break;
+        }
+        return (*it)->QueryInterface(id, out);
+    }
+    return false;
+}
+
+bool cRZUnknownList::PushBack(cIGZUnknown* item) {
+    mItems.push_back(cRZMessageRef(item));
+    return true;
+}
+
+bool cRZUnknownList::GetFront(uint32 id, void** out) {
+    if (!mItems.empty())
+        return mItems.front()->QueryInterface(id, out);
+    return false;
+}
+
+bool cRZUnknownList::GetBack(uint32 id, void** out) {
+    if (!mItems.empty())
+        return mItems.back()->QueryInterface(id, out);
+    return false;
+}
+
+void cRZUnknownList::Assign(cRZUnknownList* other) {
+    List14();
+    List06(other);
+}
+
+void cRZUnknownList::Clone(cRZUnknownList** out) {
+    cRZUnknownList* copy = new cRZUnknownList();
+    *out = copy;
+    static_cast<cIGZUnknown*>(copy)->AddRef();
+    (*out)->List06(this);
 }

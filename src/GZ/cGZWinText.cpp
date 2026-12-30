@@ -139,7 +139,7 @@ public:
     virtual void Win87();
     virtual void Win88();
     virtual void Win89();
-    virtual void Win90();
+    virtual void Win90(long value);
     virtual void Win91();
     virtual void Win92();
     virtual void Win93();
@@ -168,7 +168,7 @@ public:
     virtual void Win116();
     virtual void Win117();
     virtual void Win118();
-    virtual void Win119();
+    virtual void Win119(uint32 value);
     virtual void Win120();
     virtual void Win121();
     virtual void Win122();
@@ -202,6 +202,7 @@ public:
     virtual bool DoMessage(cGZMessage& message);
     virtual bool Init();
     virtual bool Shutdown();
+    virtual void Win119(uint32 value);
     bool IsVisible();
 
     char mUnknown04[0x54];
@@ -241,12 +242,15 @@ public:
 
 class cGZWinText : public cGZWin, public cIGZWinText {
 public:
+    virtual ~cGZWinText();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool DoMessage(cGZMessage& message);
     virtual bool Init();
     virtual bool Shutdown();
+    virtual void Win90(long value);
+    virtual void Win119(uint32 value);
 
     virtual bool FitWindowToText(bool unknown1, bool unknown2);
     virtual bool GetWinTextFlag(long flag);
@@ -546,3 +550,17 @@ void cGZWinText::GetOutlineUse(bool& use, uint32& color) {
     use = (mFlags >> 3) & 1;
     color = mOutlineColor;
 }
+
+void cGZWinText::Win90(long value) {
+    cIGZWin::Win90(value);
+    calc_text_pos();
+    Invalidate();
+}
+
+void cGZWinText::Win119(uint32 value) {
+    cGZWin::Win119(value);
+    Invalidate();
+}
+
+// Not matching yet
+cGZWinText::~cGZWinText() {}
