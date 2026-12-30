@@ -15496,6 +15496,7 @@
  "src/TS/cTSLotStats.cpp": {
   "category": "game",
   "functions": {
+   "??_GcTSLotStats@@UAEPAXI@Z": "a0499b20",
    "?QueryInterface@cTSLotStats@@UAE_NIPAPAX@Z": "a049a110",
    "?Release@cTSLotStats@@UAEIXZ": "a044cc60"
   },
