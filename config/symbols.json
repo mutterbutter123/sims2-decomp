@@ -6628,6 +6628,7 @@
  "?EulerToQuaternion@@YA?AUcQuaternion@@ABUcVector3@@@Z": "a01a72c0",
  "?Evaluate@cTSResponseCurve@@QAEMM@Z": "a0c0a6a1",
  "?EvaluatePlacementValidity@cTSUserToolMoveLot@@QAEXXZ": "a06adb89",
+ "?ExchangeAwning@cTSUserToolUndoableAwning@@QAEXPAUcAwningTile@@@Z": "a06bcfa8",
  "?ExchangeAwnings@cTSUserToolUndoableAwning@@QAEXXZ": "a06bcf75",
  "?ExchangePointer@@YAPAVcHTMLDocument@@PAPAV1@PAV1@@Z": "a01bdbbe",
  "?ExchangePointer@@YAPAVcRZString@@PAPAV1@PAV1@@Z": "a01bdbbe",
