@@ -15131,6 +15131,7 @@
  "src/TS/cTSInventoryToken.cpp": {
   "category": "game",
   "functions": {
+   "??_GcTSInventoryToken@@UAEPAXI@Z": "a04eb220",
    "?AddProperty@cTSInventoryToken@@UAEXF@Z": "a04eb430",
    "?GetGZCLSID@cTSInventoryToken@@UAEIXZ": "a04eb350",
    "?PopProperty@cTSInventoryToken@@UAE_NAAF@Z": "a04eb400",
