@@ -24688,6 +24688,7 @@
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?_Xlen_string@std@@YAXXZ": "a01411c0",
    "?onAttach@cTSWinProcAlbumBlogBinThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0765a4a",
+   "?onBtnClickedID@cTSWinProcAlbumBlogBinThumbnail@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0765b4c",
    "?onCommand@cTSWinProcAlbumBlogBinThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0765c8b",
    "?onDetach@cTSWinProcAlbumBlogBinThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0765d0b"
   },
