@@ -519,6 +519,7 @@
   "category": "game",
   "functions": {
    "??_GcGZBufferResourceFactory@@UAEPAXI@Z": "a09c1e40",
+   "?GetWriteFormat@cGZBufferResourceFactory@@UAEIXZ": "a09c2010",
    "?PopWriteVersion@cGZBufferResourceFactory@@UAE_NXZ": "a09c3800",
    "?PushWriteVersion@cGZBufferResourceFactory@@UAE_NI@Z": "a09c3820",
    "?QueryInterface@cGZBufferResourceFactory@@UAE_NIPAPAX@Z": "a09c3920",
