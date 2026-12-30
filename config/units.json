@@ -18541,6 +18541,7 @@
  "src/TS/cTSProductParserDtors.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSProductWallParser@@UAE@XZ": "a0c19c50",
    "??_GcTSProduct32BitGUIDParser@@UAEPAXI@Z": "a0c212c1",
    "??_GcTSProductAwningParser@@UAEPAXI@Z": "a0c1ca98",
    "??_GcTSProductDeckFoundationParser@@UAEPAXI@Z": "a0c1b1f0",

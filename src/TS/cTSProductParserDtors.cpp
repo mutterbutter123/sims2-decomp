@@ -5,33 +5,46 @@
 
 class cKeywordTable {  // guess: size
 public:
+    ~cKeywordTable();
     int Find(const char* name);
     uint32 mData[3];
+};
+
+class cRZServiceData {  // guess
+public:
+    bool Shutdown();
+    uint32 mUnknown[5];  // guess
 };
 
 namespace nGZCommandParser {
 class cState {
 public:
-    virtual void State00();
+    uint32 mUnknown;  // guess
 };
 class cParserIsState : public cState {};
 class cIBaseParser : public virtual cIGZUnknown {
 public:
     virtual void Parser00();
-    uint32 mUnknown[2];  // guess
 };
-class cBaseParser : public cParserIsState, public virtual cIBaseParser {
+class cBaseParser {
 public:
     cBaseParser();
     virtual ~cBaseParser();
 };
 }  // namespace nGZCommandParser
 
-class cTSProductParser : public nGZCommandParser::cBaseParser {
+class cTSProductParser : public nGZCommandParser::cBaseParser,
+                         public nGZCommandParser::cParserIsState,
+                         public virtual nGZCommandParser::cIBaseParser {
 public:
     cTSProductParser();
     virtual ~cTSProductParser();
-    uint32 mUnknown[113];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Parser00();
+    uint32 mUnknown[107];         // guess
+    cRZServiceData mServiceData;  // guess
 };
 
 class cTSProduct32BitGUIDParser : public cTSProductParser {
@@ -114,7 +127,8 @@ public:
 class cTSProductWallParser : public cTSProductPartitionParser {
 public:
     cTSProductWallParser();
-    virtual ~cTSProductWallParser();
+    // The game's destructor has no exception frame.
+    virtual ~cTSProductWallParser() throw();
     virtual int ParseWallEnum(const char* name);  // guess
     cKeywordTable mWallTable;  // guess
 };
@@ -157,6 +171,10 @@ cTSProductTerrainPaintParser::cTSProductTerrainPaintParser() {}
 cTSProductTerrainSculptBrushParser::cTSProductTerrainSculptBrushParser() {}
 
 cTSProductWallParser::cTSProductWallParser() {}
+
+cTSProductWallParser::~cTSProductWallParser() throw() {
+    mServiceData.Shutdown();
+}
 
 cTSProductFenceParser::cTSProductFenceParser() {}
 
