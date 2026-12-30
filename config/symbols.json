@@ -4999,6 +4999,8 @@
  "??_7cTSWinProcTrackItem@@6BcRZWinProc4@@@": "a0dfc298",
  "??_7cTSWinProcTraitsCtrl@@6B@": "a0df86f4",
  "??_7cTSWinProcTurnOnOffDialogThumbnail@@6B@": "a0df8490",
+ "??_7cTSWinProcTutorialDialog@@6BcITSWinProcTutorialDialog@@@": "a0e02204",
+ "??_7cTSWinProcTutorialDialog@@6BcRZWinProc4@@@": "a0e02198",
  "??_7cTSWinProcTutorialEpisodeThumbnail@@6BcITSWinProcTutorialEpisodeThumbnail@@@": "a0e0352c",
  "??_7cTSWinProcTutorialEpisodeThumbnail@@6BcRZWinProc4@@@": "a0e034c4",
  "??_7cTSWinProcTutorialProgressDialog@@6B@": "a0e01cbc",

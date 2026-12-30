@@ -30960,6 +30960,7 @@
  "src/TSUI/cTSWinProcTutorialDialog.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcTutorialDialog@@UAE@XZ": "a07ca112",
    "??_GcTSWinProcTutorialDialog@@UAEPAXI@Z": "a07ca17b",
    "?Initialize@cTSWinProcTutorialDialog@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a07ca19a",
    "?QueryInterface@cTSWinProcTutorialDialog@@UAE_NIPAPAX@Z": "a07ca25c",
@@ -30969,6 +30970,7 @@
    "?onDetach@cTSWinProcTutorialDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07caa46"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcTutorialDialog@@UAE@XZ": "a0d1a890",
    "__ehhandler$?Initialize@cTSWinProcTutorialDialog@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a0d2077d",
    "__ehhandler$?onAttach@cTSWinProcTutorialDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d6a924"
   },
