@@ -50,6 +50,38 @@ public:
 
 cIGZGraphicSystem* GetGraphicSystem();
 
+class cIGZColorConverter : public cIGZUnknown {  // guess
+public:
+    virtual void Convert03();
+    virtual void Convert04();
+    virtual void Convert05();
+    virtual void Convert06();
+    virtual void Convert07();
+    virtual void Convert08();
+    virtual void Convert09();
+    virtual void Convert10();
+    virtual void Convert11();
+    virtual void Convert12();
+    virtual void Convert13();
+    virtual void Convert14();
+    virtual void Convert15();
+    virtual void Convert16();
+    virtual void Convert17();
+    virtual void Convert18();
+    virtual void Convert19();
+    virtual void Convert20();
+    virtual void Convert21();
+    virtual void Convert22();
+    virtual void Convert23();
+    virtual void Convert24();
+    virtual void Convert25();
+    virtual void Convert26();
+    virtual void Convert27();
+    virtual void Convert28();
+    virtual void Convert29();
+    virtual uint32 MakeColor(int r, int g, int b);  // guess: vtable offset 0x78
+};
+
 class cIGZMessageTarget : public cIGZUnknown {
 public:
     virtual bool DoMessage(cGZMessage& message);  // guess
@@ -270,6 +302,15 @@ public:
     virtual void Mgr36();
     virtual void Mgr37();
     virtual cIGZWin* GZSetFocus(cIGZWin* window);  // guess
+    virtual void Mgr38();  // guess: vtable offset 0x98
+    virtual void Mgr39();  // guess: vtable offset 0x9c
+    virtual void Mgr40();  // guess: vtable offset 0xa0
+    virtual void Mgr41();  // guess: vtable offset 0xa4
+    virtual void Mgr42();  // guess: vtable offset 0xa8
+    virtual void Mgr43();  // guess: vtable offset 0xac
+    virtual void Mgr44();  // guess: vtable offset 0xb0
+    virtual void Mgr45();  // guess: vtable offset 0xb4
+    virtual void Mgr46();  // guess: vtable offset 0xb8
 };
 
 class cGZWin : public cIGZWin {
@@ -293,14 +334,32 @@ public:
     bool IsChild(cIGZWin* window);  // guess
     bool SetFocusChild(cIGZWin* window);  // guess
     void SetDragOrigin(long x, long y);  // guess
+    uint32 MakeColor(uint32 r, uint32 g, uint32 b);
+    void LockChildren();
+    bool DestroyWindow();  // guess
+    cIGZWin* GetMainWindow();  // guess
+    cIGZWin* WindowAtPoint();  // guess
+    void SetNeedsRedraw();
+    bool IsWindowRegistered();  // guess
+    bool IsEnabled();  // guess
+    void ReleaseCapture();  // guess
+    void SetCapture();  // guess
+    uint32 GetBackgroundColor();  // guess
 
 private:
     cIGZWinMgr* mWinMgr;  // guess
     char mUnknown08[4];
     uint32 mRefCount;  // guess
-    char mUnknown10[0x4c];
+    char mUnknown10[0x44];
+    cGZWinChildList* mChildren;  // guess
+    char mUnknown58[4];
     cIGZWin* mUnknown5C;  // guess
-    char mUnknown60[0x40];
+    cIGZString* mCaption;  // guess
+    char mUnknown64[0x20];
+    cIGZColorConverter* mColorConverter;  // guess
+    char mUnknown88[4];
+    bool mbNeedsRedraw;  // guess
+    char mUnknown8D[0x13];
     std::list<cRZAutoRefCount<cIGZWinMessageFilter>> mMessageFilters;  // guess
     char mUnknownA8[8];
     bool mbDispatchingMessage;  // guess
@@ -423,4 +482,15 @@ bool cGZWin::Win153(cIGZWin* previous) {
         SetFocusChild(mUnknown5C);
     }
     return false;
+}
+
+uint32 cGZWin::MakeColor(uint32 r, uint32 g, uint32 b) {
+    if (mColorConverter) {
+        return mColorConverter->MakeColor(r, g, b);
+    }
+    cIGZGraphicSystem* graphicSystem = GetGraphicSystem();
+    if (graphicSystem) {
+        return graphicSystem->MakeColor(r, g, b);
+    }
+    return 0;
 }
