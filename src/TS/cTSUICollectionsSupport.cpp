@@ -371,16 +371,15 @@ bool cTSUICollectionsSupport::GetIconResourceKey(uint32 index, cGZPersistResourc
 void* cTSUICollectionsSupport::GetIcon(uint32 index) {
     cGZPersistResourceKey key;
     if (GetIconResourceKey(index, key)) {
-        tIconMap icons;
-        tIconMap::iterator it = icons.find(key);
-        if (it != icons.end()) return it->second;
+        tIconMap::iterator it = reinterpret_cast<tIconMap&>(mIcons).find(key);
+        if (it != reinterpret_cast<tIconMap&>(mIcons).end()) return it->second;
         cIGZPersistResourceManager* manager = GetResourceManager();
         if (manager) {
             cAutoPtr<cITSResourceObject> resource;
             if (manager->GetResource(key, 0x6f1568e, (void**)resource.AsPPObj(), 0, 0)) {
                 cAutoPtr<cIGZUnknown> object;
                 if (resource->GetObject(0x20732180, (void**)object.AsPPObj())) {
-                    icons[key] = object;
+                    reinterpret_cast<tIconMap&>(mIcons)[key] = object;
                     return object;
                 }
             }
