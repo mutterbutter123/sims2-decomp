@@ -24928,7 +24928,6 @@
    "?onCommand@cTSWinProcBadgeGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a077f245"
   },
   "locals": {
-   "??1cTSWinProcGrid@?A0xca3328a3@@UAE@XZ": "a074668e",
    "__ehhandler$??0cTSWinProcBadgeGrid@@QAE@XZ": "a0d664d2",
    "__ehhandler$??1cTSWinProcBadgeGrid@@UAE@XZ": "a0d18e90",
    "__ehhandler$?CreateThumbnail@cTSWinProcBadgeGrid@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d66550",

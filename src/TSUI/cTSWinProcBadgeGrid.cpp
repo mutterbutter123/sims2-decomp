@@ -199,7 +199,7 @@ public:
     virtual bool DoMessage(cGZMessage& message);
 };
 
-namespace {
+namespace BadgeGridDetail {
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
 public:
     cTSWinProcGrid();
@@ -257,6 +257,7 @@ public:
     char pad78[0xe8];       // guess
 };
 }
+using BadgeGridDetail::cTSWinProcGrid;
 
 // Owning pointer constructed from an existing object.
 template <class T>
