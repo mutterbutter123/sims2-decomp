@@ -252,7 +252,10 @@ public:
 
 // The destructor is defined in src/TS/cTSUserToolPlaceNewLot_b.cpp, which is
 // compiled without exception handling so it matches the game's frameless
-// destructor. That file also emits the scalar deleting destructor ??_G.
+// destructor (32 bytes, no EH prolog). Because the destructor is the class's
+// key function, the compiler emits the vftables and the scalar deleting
+// destructor ??_G in that same translation unit, so the ??_G registration
+// (a06abf5f) moves with it; the address still matches.
 
 bool cTSUserToolPlaceNewLot::Init(cIGZVariant* args) {
     cTSUserToolPlaceLotBase::Init(args);
