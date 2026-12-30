@@ -1390,7 +1390,8 @@
   "functions": {
    "??_GcGZDummyWinProc@@UAEPAXI@Z": "a085d9e6",
    "?AddRef@cGZDummyWinProc@@UAEIXZ": "a085da25",
-   "?DoWinMsg@cGZDummyWinProc@@UAE_NPAVcIGZWin@@IIII@Z": "a0863b3e"
+   "?DoWinMsg@cGZDummyWinProc@@UAE_NPAVcIGZWin@@IIII@Z": "a0863b3e",
+   "?Release@cGZDummyWinProc@@UAEIXZ": "a086de9e"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
