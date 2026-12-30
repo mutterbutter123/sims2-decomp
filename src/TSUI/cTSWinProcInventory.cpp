@@ -340,6 +340,8 @@ public:
     virtual cTSWinProcInventoryPanelThumbnail* CreateThumbnail();  // guess
 
     int GetSelectedIndex();  // guess
+    void ClearSelection();  // guess
+    void SetSelection(uint32 index, bool a, bool b, bool c);  // guess
 
     char mUnknown10[0x54 - 0x10];   // guess
     cWinPtr<cIGZWin> mGridWindow;   // guess
@@ -353,6 +355,11 @@ class cTSWinProcGrid2 : public cTSWinProcGrid {};
 class cITSWinProcRewardsCatalog : public cIGZUnknown {  // guess
 public:
     virtual void CatalogUnknown03();  // guess
+    virtual void CatalogUnknown04();  // guess
+    virtual void CatalogUnknown05();  // guess
+    virtual void SelectItem(int index);  // guess
+    virtual void CatalogUnknown07();  // guess
+    virtual void CatalogUnknown08();  // guess
 };
 
 class cTSWinProcInventoryPanelBase : public cTSWinProcGrid2, public cITSWinProcRewardsCatalog {
@@ -455,8 +462,11 @@ public:
     virtual void CleanupObjectList();
     virtual void Panel62();  // guess
     virtual void CommitChanges();
+    virtual void SelectItem(int index);  // guess
     void Open();  // guess
+    void Close();  // guess
     virtual void Clear();  // guess
+    void ClearCells();  // guess
 
     uint32 GetThumbnailScriptID();                                                    // guess
     bool IsItemMarked(uint32 index);                                                  // guess
@@ -630,6 +640,23 @@ void cTSWinProcInventory::Open() {
         if (IsEmpty()) SendNotification(mGridWindow->GetParentWindow(), 3, 0xef792723, 0, 0);
     }
 
+    UpdateTrashcanButton();
+}
+
+void cTSWinProcInventory::Close() {
+    if (mHolder) {
+        mHolder->GetList()->Clear();
+    }
+    CommitChanges();
+    ClearCells();
+    Panel55();
+}
+
+void cTSWinProcInventory::SelectItem(int index) {
+    if (index < 0)
+        ClearSelection();
+    else
+        cTSWinProcGrid::SetSelection(index, true, false, true);
     UpdateTrashcanButton();
 }
 

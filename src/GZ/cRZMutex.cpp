@@ -2,10 +2,13 @@
 #include <windows.h>
 
 #include "IGZUnknown.h"
+#include "cRZString.h"
 
-struct cRZMutexData {  // guess
+class cGZFileFilter {  // guess
+public:
     HANDLE mHandle;    // guess
     uint32 mUnknown04;  // guess
+    cRZString mName;    // guess
 };
 
 class cIGZMutex {
@@ -27,7 +30,7 @@ public:
     virtual uint32 GetUnknown04();
     virtual ~cRZMutex();
 
-    cRZMutexData* mpData;  // 0x04  guess
+    cGZFileFilter* mpData;  // 0x04  guess
 };
 
 // guess: stands in for the constructor, so the vtable is emitted here
@@ -59,8 +62,8 @@ uint32 cRZMutex::GetUnknown04() {
     return mpData->mUnknown04;
 }
 
-// Not matching yet
 cRZMutex::~cRZMutex() {
-    CloseHandle(mpData->mHandle);
-    delete mpData;
+    cGZFileFilter* data = mpData;
+    CloseHandle(data->mHandle);
+    delete data;
 }
