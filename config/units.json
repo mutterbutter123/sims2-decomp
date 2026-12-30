@@ -30189,14 +30189,18 @@
   "category": "game",
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinProcSetPriceDialog@@UAE@XZ": "a06ede38",
    "??_GcTSWinProcSetPriceDialog@@UAEPAXI@Z": "a06ededa",
    "?AdjustPrice@cTSWinProcSetPriceDialog@@QAEXH@Z": "a06ee8fe",
    "?Bind@cTSWinProcSetPriceDialog@@UAEXPAVcBindTarget@@PAUcBindInfo@@@Z": "a06ee812",
    "?DoWinProcMessage@cTSWinProcSetPriceDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06edf01",
    "?GetName@cTSWinProcSetPriceDialog@@UAEABVcRZString@@XZ": "a06edffa",
    "?InitGUI@cTSWinProcSetPriceDialog@@UAEXXZ": "a06ee2d7",
+   "?OnButtonClick@cTSWinProcSetPriceDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06eee5a",
    "?QueryInterface@cTSWinProcSetPriceDialog@@UAE_NIPAPAX@Z": "a06ee626",
    "?QueryInterface@cTSWinProcSetPriceDialog@@W7AE_NIPAPAX@Z": "a06ee66d",
+   "?SetGUI@cTSWinProcSetPriceDialog@@QAEXI@Z": "a06ee681",
+   "?ToggleButton@cTSWinProcSetPriceDialog@@QAEXI_N@Z": "a06eeabb",
    "?UpdateControls@cTSWinProcSetPriceDialog@@UAEXXZ": "a06ee709",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
@@ -30207,8 +30211,10 @@
    "?$TSS0@?1??GetName@cTSWinProcSetPriceDialog@@UAEABVcRZString@@XZ@4HA": "a10ddac4",
    "??__Fname@?1??GetName@cTSWinProcSetPriceDialog@@UAEABVcRZString@@XZ@YAXXZ": "a0d94ae5",
    "?name@?1??GetName@cTSWinProcSetPriceDialog@@UAEABVcRZString@@XZ@4V3@A": "a10ddaa4",
+   "__ehhandler$??1cTSWinProcSetPriceDialog@@UAE@XZ": "a0d36090",
    "__ehhandler$?AdjustPrice@cTSWinProcSetPriceDialog@@QAEXH@Z": "a0d1967d",
-   "__ehhandler$?DoWinProcMessage@cTSWinProcSetPriceDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d1967d"
+   "__ehhandler$?DoWinProcMessage@cTSWinProcSetPriceDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d1967d",
+   "__ehhandler$?ToggleButton@cTSWinProcSetPriceDialog@@QAEXI_N@Z": "a0d1fdfd"
   },
   "profile": "cpp_size"
  },
