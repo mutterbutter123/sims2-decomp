@@ -593,7 +593,8 @@ class cTSInventoryList {  // guess
 public:
     cTSInventoryEntry* GetAt(uint32 index);  // guess
     int GetCount();                          // guess
-    uint32 mUnknown00[4];                    // guess
+    cRZAutoRefCount<cTSInventory> mOwner;     // guess
+    std::vector<cTSInventoryEntry> mEntries;  // guess
 };
 
 class cTSWinProcInventoryThumbnail : public cIGZUnknown {  // guess
@@ -743,11 +744,14 @@ public:
     char mUnknown171[0x17c - 0x171];          // guess
     cTSInventoryList mItems;                  // guess
     cRZAutoRefCount<cTSInventory> mInventory;  // guess
-    char mUnknown190[0x198 - 0x190];          // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown190;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown194;  // guess
 };
 
 // Stub: makes the compiler emit the vtables.
 cTSWinProcInventoryNew::cTSWinProcInventoryNew() {}  // guess
+
+cTSWinProcInventoryNew::~cTSWinProcInventoryNew() {}
 
 bool cTSWinProcInventoryNew::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
