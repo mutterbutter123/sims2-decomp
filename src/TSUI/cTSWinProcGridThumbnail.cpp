@@ -203,7 +203,6 @@ public:
 class cTSWinProcGridThumbnail : public cRZWinProc4 {  // guess
 public:
     cTSWinProcGridThumbnail();
-    virtual ~cTSWinProcGridThumbnail();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
