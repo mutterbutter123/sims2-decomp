@@ -604,6 +604,14 @@ public:
 class cITSObjectDialog : public cIGZUnknown {
 public:
     virtual void Dialog03() = 0;
+    virtual void Dialog04();
+    virtual void SetTarget(void* target);  // guess
+    virtual void Dialog06();
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Accept();  // guess
+    virtual void Dialog10();
+    virtual const cRZString& GetName();  // guess
 };
 
 class cITSWinProcGoOnVacationDialog : public cIGZUnknown {
@@ -617,6 +625,10 @@ class cTSWinProcGoOnVacationDialog : public cRZWinProc4,
 public:
     cTSWinProcGoOnVacationDialog();
     virtual ~cTSWinProcGoOnVacationDialog();
+    virtual void Accept();  // guess
+    virtual const cRZString& GetName();  // guess
+    virtual void SetTarget(void* target);  // guess
+
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -669,7 +681,7 @@ public:
     uint32 mUnknownA8[32];  // guess
     uint32 mCost;  // guess
     uint32 mStatus;  // guess
-    cDialogPtr<cITSResultList> mResult;  // guess
+    cITSResultList* mResult;  // guess
     cDialogPtr<cITSIntListOwner> mObject;  // guess
     cDialogPtr<cIListBox> mAvailableBox;  // guess
     cDialogPtr<cIListBox> mChosenBox;  // guess
@@ -782,12 +794,12 @@ bool cTSWinProcGoOnVacationDialog::OnOk() {
             for (uint32 i = 0; i < mChosen.size(); i++) {
                 if (mChosen[i]) ids->push_back(mChosen[i]->GetID());
             }
-            mResult.mPtr->SetValue(0, mDayBox->GetSelectedValue());
-            mResult.mPtr->SetValue(1, mDurationBox->GetSelectedValue());
+            mResult->SetValue(0, mDayBox->GetSelectedValue());
+            mResult->SetValue(1, mDurationBox->GetSelectedValue());
             uint32 whole = mCost / 10000;
             uint32 rest = mCost % 10000;
-            mResult.mPtr->SetValue(2, rest);
-            mResult.mPtr->SetValue(3, whole);
+            mResult->SetValue(2, rest);
+            mResult->SetValue(3, whole);
             ReleaseManageExtra(mWindow, 1);
             mStatus = 2;
             return true;
@@ -950,4 +962,19 @@ void cTSWinProcGoOnVacationDialog::SetupDaysOfWeek() {
         day = (day + 1) % 7;
     }
     mDayBox->SetSelection(0, true, true, false);
+}
+
+void cTSWinProcGoOnVacationDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+const cRZString& cTSWinProcGoOnVacationDialog::GetName() {
+    static cRZString name;
+    return name;
+}
+
+void cTSWinProcGoOnVacationDialog::SetTarget(void* target) {
+    mStatus = 0;
+    mResult = static_cast<cITSResultList*>(target);
 }
