@@ -228,6 +228,7 @@ public:
     virtual void Win111();  // guess
     virtual void Win112();  // guess
     virtual void SetWinFlag(bool value);  // guess
+    virtual ~cGZWin();
 
     char mWinData[0xf4];  // guess
 };
@@ -252,7 +253,6 @@ public:
     static uint32 sDefWidthText;
 };
 
-// Not matching yet
 cGZWinRTDEntry::~cGZWinRTDEntry() {
 }
 

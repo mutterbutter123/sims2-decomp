@@ -184,6 +184,7 @@ public:
     virtual void Win168();
     virtual void Win169();
     virtual void Win170();
+    virtual ~cIGZWin();
 };
 
 class cIGZWinMgr : public cIGZUnknown {  // guess
@@ -432,8 +433,12 @@ bool cGZWinPieMenu::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-// Not matching yet
-cGZWinPieMenu::~cGZWinPieMenu() {}
+cGZWinPieMenu::~cGZWinPieMenu() {
+    if (mOwnerDraw) {
+        mOwnerDraw->Release();
+        mOwnerDraw = 0;
+    }
+}
 
 bool cGZWinPieMenu::OnKeyChar(char key) {
     if (mID) SendNotify(mID, 3, 0x1aad67d8, reinterpret_cast<cIGZWin*>(key), 0);
