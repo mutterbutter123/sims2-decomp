@@ -13223,7 +13223,9 @@
   "functions": {
    "?GetGZCLSID@cTSBehaviorTree@@UAEIXZ": "a046a120",
    "?GetLocalsCount@cTSBehaviorTree@@UAEEXZ": "a046a7d0",
+   "?GetNode@cTSBehaviorTree@@UAEPAVcITSBehaviorNode@@I@Z": "a046a170",
    "?GetParameterCount@cTSBehaviorTree@@UAEEXZ": "a046bd30",
+   "?IsBranchTarget@cTSBehaviorTree@@UAE_NJ@Z": "a046c3f0",
    "?QueryInterface@cTSBehaviorTree@@UAE_NIPAPAX@Z": "a046d0e0",
    "?SetCacheableTemps@cTSBehaviorTree@@UAEXE@Z": "a046e0d0",
    "?SetLocalsCount@cTSBehaviorTree@@UAEXE@Z": "a046e150",
