@@ -12049,14 +12049,21 @@
  "src/TS/cTSAudioAmbienceGlobalTuning.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSAudioAmbienceGlobalTuningPrimitive@@UAE@XZ": "a0243c67",
    "??_GcTSAudioAmbienceGlobalTuningPrimitive@@UAEPAXI@Z": "a0243cb2",
    "?GetClassId@cTSAudioAmbienceGlobalTuningPrimitive@@UAEIXZ": "a0243cd1",
    "?Init@cTSAudioAmbienceGlobalTuningPrimitive@@UAE_NXZ": "a0243ce0",
+   "?LoadCurve@cTSAudioAmbienceGlobalTuningPrimitive@@QAEXABVcRZString@@@Z": "a0243d13",
    "?Shutdown@cTSAudioAmbienceGlobalTuningPrimitive@@UAE_NXZ": "a0243d1b",
    "?Tick@cTSAudioAmbienceGlobalTuningPrimitive@@UAEXI@Z": "a0243d3d",
-   "?Value@cTSAudioAmbienceGlobalTuningPrimitive@@UAEMXZ": "a0243d4c"
+   "?Value@cTSAudioAmbienceGlobalTuningPrimitive@@UAEMXZ": "a0243d4c",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@UcCurvePoint@@V?$allocator@UcCurvePoint@@@std@@@std@@AAEXXZ": "a02220c8"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSAudioAmbienceGlobalTuningPrimitive@@UAE@XZ": "a0d18e90"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSAudioAmbienceLayer.cpp": {
