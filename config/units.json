@@ -6681,6 +6681,7 @@
  "src/GZ/cGZWinTreeViewDrag.cpp": {
   "category": "game",
   "functions": {
+   "?OnMouseUp@cGZWinTreeViewDrag@@UAE_NJJJ@Z": "a093d3be",
    "?Shutdown@cGZWinTreeViewDrag@@UAE_NXZ": "a093f141"
   },
   "locals": {},
