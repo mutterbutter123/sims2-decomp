@@ -6,6 +6,7 @@ struct cGZMessage;
 class cRZStopwatch {
 public:
     void Restart();
+    ~cRZStopwatch();
 
     uint32 mUnits;  // guess
     unsigned __int64 mStart;  // guess
@@ -741,8 +742,8 @@ bool cGZWinSpinner::set_spinner_flag(long flag, bool value) {
     return true;
 }
 
-// Not matching yet
 cGZWinSpinner::~cGZWinSpinner() {
+    Shutdown();
 }
 
 bool cGZWinSpinner::OnKeyDown(long key, long modifiers) {
