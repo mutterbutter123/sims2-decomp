@@ -197,6 +197,7 @@ class cTSNeighborGeneticDataTable : public cITSNeighborGeneticDataTable,
                                     public cITSDataContainer,
                                     public cIGZPersistResource {
 public:
+    cTSNeighborGeneticDataTable();
     ~cTSNeighborGeneticDataTable() {}
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -223,6 +224,9 @@ public:
     bool mDirty;  // guess
     tData mData;  // guess
 };
+
+cTSNeighborGeneticDataTable::cTSNeighborGeneticDataTable()
+    : mRefCount(0), mKey(0, 0, 0, 0), mDirty(false) {}
 
 bool cTSNeighborGeneticDataTable::QueryInterface(uint32 id, void** out) {
     switch (id) {

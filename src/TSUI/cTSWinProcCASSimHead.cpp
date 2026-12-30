@@ -241,6 +241,7 @@ public:
 
 class cManageRegistration {  // guess
 public:
+    ~cManageRegistration();
     void Attach(cIGZMessageTarget2* target, int flags);
     void Detach(cIGZMessageTarget2* target, int flags);
     uint32 mUnknown00[2];  // guess
@@ -323,7 +324,6 @@ class cTSWinProcCASSimChooserHead : public cRZWinProc4,
                                     public cIGZMessageTarget2 {
 public:
     cTSWinProcCASSimChooserHead();
-    virtual ~cTSWinProcCASSimChooserHead();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -346,8 +346,6 @@ public:
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinProcCASSimChooserHead::cTSWinProcCASSimChooserHead() {}
-
-cTSWinProcCASSimChooserHead::~cTSWinProcCASSimChooserHead() {}  // guess
 
 bool cTSWinProcCASSimChooserHead::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
