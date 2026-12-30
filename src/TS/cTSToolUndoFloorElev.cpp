@@ -144,7 +144,7 @@ public:
     virtual void World007();
     virtual void World008();
     virtual void World009();
-    virtual void World010();
+    virtual void World010(long x, long z, float height);  // guess: SetWaterHeight
     virtual void World011();
     virtual void World012();
     virtual void World013();
@@ -162,7 +162,6 @@ public:
     virtual void World025();
     virtual void World026();
     virtual void World027();
-    virtual void World028(long x, long z, float height);  // guess: SetWaterHeight
     virtual void World029();
     virtual void World030();
     virtual void World031();
@@ -225,10 +224,10 @@ public:
     virtual void Controller032();
     virtual void Controller033();
     virtual void Controller034();
+    virtual cTSFloorWorld* GetFloorWorld();  // guess
     virtual void Controller035();
     virtual void Controller036();
     virtual void Controller037();
-    virtual cTSFloorWorld* GetFloorWorld();  // guess
 };
 cTSGameStateController* GetGameStateController();  // guess
 
@@ -309,21 +308,21 @@ long cTSUserToolUndoableFloorElevation::UndoSelf() {
     return 0;
 }
 
-// Not matching yet
 void cTSUserToolUndoableFloorElevation::ReverseElevation(cVertexElevationChange* change) {
     float oldElevation = change->mNewElevation;
+    float height = change->mElevation;
     cTSGameStateController* controller = GetGameStateController();
-    controller->Elevate(change->mElevation, change);
-    change->mNewElevation = change->mElevation;
+    controller->Elevate(height, change);
+    change->mNewElevation = height;
     change->mElevation = oldElevation;
 }
 
-// Not matching yet
 void cTSUserToolUndoableFloorElevation::ReverseWater(cVertexElevationChange* change) {
     float oldElevation = change->mNewElevation;
+    float height = change->mElevation;
     cTSGameStateController* controller = GetGameStateController();
     cTSFloorWorld* world = controller->GetFloorWorld();
-    world->World028(change->mUnknown0, change->mUnknown4, change->mElevation);  // guess: which fields
-    change->mNewElevation = change->mElevation;
+    world->World010(change->mUnknown0, change->mUnknown4, height);  // guess: SetWaterHeight
+    change->mNewElevation = height;
     change->mElevation = oldElevation;
 }
