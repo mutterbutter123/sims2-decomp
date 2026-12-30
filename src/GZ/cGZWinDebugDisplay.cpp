@@ -91,13 +91,28 @@ public:
     virtual void Win081();
     virtual void Win082();
     virtual void Win083();
-    virtual void ShowWindow(bool visible);  // guess
+    virtual void SetVisible(unsigned int value);  // guess
     virtual void HideWindow();              // guess
     virtual void Win086();
     virtual void Win087();
     virtual void Win088();
     virtual void Win089();
     virtual void SetCaption(const cIGZString& caption);  // guess
+    virtual void Win091();
+    virtual void Win092();
+    virtual void Win093();
+    virtual void Win094();
+    virtual void Win095();
+    virtual void Win096();
+    virtual void Win097();
+    virtual void Win098();
+    virtual void Win099();
+    virtual void Win100();
+    virtual bool Draw();  // guess
+    virtual void Win102();
+    virtual void Win103();
+    virtual void Win104();
+    virtual void Win105();
 };
 
 class cIGZWinProc : public cIGZUnknown {  // guess
@@ -114,6 +129,7 @@ public:
     }
     virtual bool Init();
     virtual bool Shutdown();
+    virtual void Win84(unsigned int value);  // guess
 
     char mUnknown04[0x54];   // guess
     cIGZWinProc* mpWinProc;  // guess
@@ -159,18 +175,31 @@ public:
 
 extern bool gbDebugDisplayShown;  // guess
 
+struct cGZDebugTextEntry {  // guess
+    uint32 mUnknown00;  // guess
+    std::string mText;  // guess
+};
+
 class cGZWinDebugDisplay : public cGZWin {
 public:
     virtual bool DoMessage(cGZMessage& message);
     virtual bool Init();
     virtual bool Shutdown();
-
+    virtual ~cGZWinDebugDisplay();
+    virtual void SetVisible(unsigned int value);
+    virtual bool Draw();
+    virtual bool OnKeyDown(uint32 key, cIGZWin* window);
+    virtual void Unidentified173(const cGZDebugTextEntry& entry);
     void UpdateText();  // guess
 
     bool mbShown;                          // guess
-    bool mbUnknownF9;                      // guess
+    bool mGrowsUp;                         // guess
     cGZRealtimeDebugDisplay* mpDisplay;    // guess
-    char mUnknown100[0x44];                // guess
+    char mUnknown100[4];                   // guess
+    std::string mText;                     // guess
+    char mUnknown11C[4];                   // guess
+    int mGraphWidth;                       // guess
+    char mUnknown124[0x20];                // guess
     std::list<cIGZWin*> mWindows;          // guess
 };
 
@@ -180,7 +209,7 @@ bool cGZWinDebugDisplay::DoMessage(cGZMessage& message) {
         if (mpDisplay->IsVisible()) {
             mbShown = true;
             gbDebugDisplayShown = true;
-            ShowWindow(true);
+            SetVisible(1);
             Invalidate();
         } else {
             mbShown = false;
@@ -192,7 +221,7 @@ bool cGZWinDebugDisplay::DoMessage(cGZMessage& message) {
     if (message.mType == 0x628ff806) {
         mbShown = true;
         gbDebugDisplayShown = true;
-        ShowWindow(true);
+        SetVisible(1);
         Invalidate();
         return true;
     }
@@ -238,4 +267,27 @@ bool cGZWinDebugDisplay::Shutdown() {
         mpDisplay = 0;
     }
     return cGZWin::Shutdown();
+}
+
+void cGZWinDebugDisplay::SetVisible(unsigned int value) {
+    UpdateText();
+    Invalidate();
+    cGZWin::Win84(value);
+}
+
+bool cGZWinDebugDisplay::Draw() {
+    if (mbShown) {
+        Invalidate();
+        Win105();
+    }
+    return true;
+}
+
+// Not matching yet
+cGZWinDebugDisplay::~cGZWinDebugDisplay() {
+    mWindows.clear();
+}
+
+void cGZWinDebugDisplay::Unidentified173(const cGZDebugTextEntry& entry) {
+    mText = entry.mText;
 }
