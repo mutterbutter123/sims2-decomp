@@ -104,6 +104,7 @@ class cIGZWinProc : public cIGZUnknown {};  // guess
 
 class cRZWinProc4 : public cIGZWinProc {  // guess
 public:
+    cRZWinProc4();                                       // guess: defined elsewhere in the game
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -138,7 +139,8 @@ void ReleaseManageExtra(cIGZUnknown* window, int result);
 // The relation filter check boxes.
 class cRelationFilter {  // guess
 public:
-    ~cRelationFilter();
+    cRelationFilter();                                    // guess: defined elsewhere in the game
+    ~cRelationFilter();                                   // guess: defined elsewhere in the game
     void* GetButtons() const;                              // guess
     uint32 GetMask() const;                                // guess
     void SetBit(uint32 bit, bool value, bool redraw);      // guess
@@ -169,7 +171,7 @@ public:
     uint32 mFlags;            // guess
 };
 
-cTSWinProcFamilyTreeRelDialog::cTSWinProcFamilyTreeRelDialog() {}  // guess
+cTSWinProcFamilyTreeRelDialog::cTSWinProcFamilyTreeRelDialog() : mFlags(0x2000) {}
 
 cTSWinProcFamilyTreeRelDialog::~cTSWinProcFamilyTreeRelDialog() {}
 
