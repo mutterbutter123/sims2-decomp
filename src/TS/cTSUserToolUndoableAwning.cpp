@@ -1,5 +1,6 @@
 // cTSUserToolUndoableAwning: the undoable step that adds or removes awnings.
 #include "IGZUnknown.h"
+#include <vector>
 
 class cIGZMessage2;
 
@@ -82,9 +83,7 @@ public:
     uint32 ExchangeSelf();  // guess
     void ExchangeAwning(cAwningTile* tile);  // guess
 
-    cAwningTile* mTilesBegin;  // guess
-    cAwningTile* mTilesEnd;  // guess
-    int mUnknown5c;  // guess
+    std::vector<cAwningTile> mTiles;  // 0x54 guess
 };
 
 long cTSUserToolUndoableAwning::Do() {
@@ -97,16 +96,14 @@ long cTSUserToolUndoableAwning::Do() {
 
 uint32 cTSUserToolUndoableAwning::CommitSelf() {
     ExchangeAwnings();
-    if (mTilesBegin != mTilesEnd) {
-        mTilesEnd = mTilesBegin;
-    }
+    mTiles.clear();
     return 0;
 }
 
 void cTSUserToolUndoableAwning::ExchangeAwnings() {
-    int count = ((char*)mTilesEnd - (char*)mTilesBegin) / 20;
+    int count = ((char*)&*mTiles.end() - (char*)&*mTiles.begin()) / 20;
     for (int i = 0; i < count; ++i) {
-        ExchangeAwning(mTilesBegin + i);
+        ExchangeAwning(&*mTiles.begin() + i);
     }
 }
 
@@ -116,6 +113,5 @@ uint32 cTSUserToolUndoableAwning::ExchangeSelf() {  // guess
     return 0;
 }
 
-// Not matching yet
 cTSUserToolUndoableAwning::~cTSUserToolUndoableAwning() {
 }
