@@ -1,5 +1,6 @@
 // cTSWinProcTutorialProgressDialog: the dialog that shows tutorial progress.
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 struct cGZMessage {  // guess
     uint32 mType;   // guess
@@ -8,7 +9,6 @@ struct cGZMessage {  // guess
     uint32 mData3;  // guess
 };
 
-class cIGZString;
 struct cRZRect;
 
 class cIGZWin : public cIGZUnknown {  // guess
@@ -201,11 +201,14 @@ public:
     uint32 mUnknown08;                         // guess
     cRZAutoRefCount<cIGZWin> mWindow;          // guess
     cRZAutoRefCount<cIGZWin> mDisplay;         // guess
-    uint32 mUnknown14[8];                      // guess
+    cRZString mCaption;                         // guess
 };
 
 // Not matching yet
 cTSWinProcTutorialProgressDialog::cTSWinProcTutorialProgressDialog() {}  // guess
+
+cTSWinProcTutorialProgressDialog::~cTSWinProcTutorialProgressDialog() {
+}
 
 bool cTSWinProcTutorialProgressDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (message.mType == 0x4b42dcc7) {
