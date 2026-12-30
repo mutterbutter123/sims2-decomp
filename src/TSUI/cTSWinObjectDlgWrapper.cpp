@@ -1,7 +1,10 @@
 // cTSWinObjectDialogWrapper: a picture dialog used in place of an object dialog.
 #include "IGZUnknown.h"
 
-class cITSObjectDialog;
+class cITSObjectDialog : public cIGZUnknown {  // guess
+public:
+    virtual void OwnerMethod03(uint32 value);  // guess
+};
 
 // The bases are declared only as far as their offsets need.
 class cGZWin : public cIGZUnknown {  // guess
@@ -15,6 +18,7 @@ class cIGZWinMsgBox : public cIGZUnknown {};         // guess
 class cTSWinPictureDialog : public cGZWin, public cITSWinPictureDialog, public cIGZWinMsgBox {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual bool OnCommand(uint32 commandId, uint32 buttonId);  // guess
 
     uint32 mUnknown100[42];  // guess
 };
@@ -30,18 +34,27 @@ public:
 class cTSWinObjectDialogWrapper : public cTSWinPictureDialog, public cITSWinObjectDialogWrapper {
 public:
     cTSWinObjectDialogWrapper();
+    virtual ~cTSWinObjectDialogWrapper();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual cITSWinPictureDialog* AsITSWinPictureDialog();
     virtual bool SetOwner(cITSObjectDialog* owner);
     virtual void ClearOwner();
+    virtual bool OnCommand(uint32 commandId, uint32 buttonId);  // guess
 
     cITSObjectDialog* mOwner;  // guess
 };
 
 // Stub: makes the compiler emit the vtables.
 cTSWinObjectDialogWrapper::cTSWinObjectDialogWrapper() {}  // guess
+// Not matching yet
+cTSWinObjectDialogWrapper::~cTSWinObjectDialogWrapper() {}
+
+bool cTSWinObjectDialogWrapper::OnCommand(uint32 commandId, uint32 buttonId) {
+    if (commandId == 0x287259f6 && mOwner) mOwner->OwnerMethod03(buttonId);
+    return cTSWinPictureDialog::OnCommand(commandId, buttonId);
+}
 
 bool cTSWinObjectDialogWrapper::QueryInterface(uint32 id, void** out) {
     if (id != 0x2797f007) return cTSWinPictureDialog::QueryInterface(id, out);
