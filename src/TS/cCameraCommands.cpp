@@ -230,13 +230,22 @@ public:
 class cDefCameraCommand : public cBlockCommandT<cTSCameraParserState> {
 public:
     virtual void Init(void* name, cICommandParser* parser);
+    virtual void EndBlock();
     virtual const char* GetName();
 };
+
 
 void cDefCameraCommand::Init(void* name, cICommandParser* parser) {
     cBlockCommand::Init(name, parser);
     mParser = static_cast<cTSCameraParserState*>(parser);
     AddCommand(new cCameraCommand);
+}
+
+void cDefCameraCommand::EndBlock() {
+    if (mParser->mCameras.back().mType == 0) {
+        mParser->mCameras.pop_back();
+        throw MakeParseError("Missing or invalid camera type specification");
+    }
 }
 
 const char* cDefCameraCommand::GetName() {

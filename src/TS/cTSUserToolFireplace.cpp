@@ -380,6 +380,7 @@ public:
     virtual void DeleteObject();  // guess
     virtual void Object88();
     virtual int Cost();  // guess
+    virtual void* SnapPosition(void* out, void* in);  // guess
 
     bool ShutdownObject();                      // guess
     cITSObject* GetObject();                    // guess
@@ -410,6 +411,7 @@ public:
     virtual bool Grabbable(cIObject* object);
     virtual void DeleteObject();
     virtual int Cost();
+    virtual void* SnapPosition(void* out, void* in);  // guess
 
     void RemoveTileOutlines();    // guess
     void CreateTileOutlines();    // guess
@@ -663,6 +665,11 @@ bool cTSUserToolFireplace::Grabbable(cIObject* object) {
         }
     }
     return false;
+}
+
+void* cTSUserToolFireplace::SnapPosition(void* out, void* in) {
+    cTSUserToolObject::SnapPosition(out, in);
+    return out;
 }
 
 bool IsFireplaceObject(cITSObject* object) {

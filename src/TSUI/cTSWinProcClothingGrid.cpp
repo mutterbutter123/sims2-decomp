@@ -601,16 +601,16 @@ void cTSWinProcClothingGrid::GetClothingList(cKeyList& keys, uint32 categoryMask
     }
 }
 
-// Not matching yet
 void cTSWinProcClothingGrid::AddToClothingList(const cGZPersistResourceKey& key) {
-    if (std::find(mClothingList.begin(), mClothingList.end(), key) == mClothingList.end()) {
+    if (std::find(mClothingList.begin()._Unwrapped(), mClothingList.end()._Unwrapped(), key) ==
+        mClothingList.end()._Unwrapped()) {
         mClothingList.push_back(key);
     }
 }
 
-// Not matching yet
 void cTSWinProcClothingGrid::RemoveFromClothingList(const cGZPersistResourceKey& key) {
-    cKeyList::iterator it = std::find(mClothingList.begin(), mClothingList.end(), key);
+    cKeyList::iterator it = mClothingList.begin();
+    it._Seek_to(std::find(mClothingList.begin()._Unwrapped(), mClothingList.end()._Unwrapped(), key));
     if (it != mClothingList.end()) {
         mClothingList.erase(it);
     }

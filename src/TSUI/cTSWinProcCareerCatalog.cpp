@@ -1,4 +1,5 @@
 // cTSWinProcCareerRewardsCatalog: the catalog of career rewards.
+#include <set>
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
@@ -216,6 +217,7 @@ public:
 };
 
 class cITSProduct : public cIGZUnknown {};  // guess
+class cITSProductTerrainPaint : public cITSProduct {};  // guess
 
 template <class T>
 class tProductPtr {  // guess
@@ -293,14 +295,22 @@ class cRewardListener {  // guess
 public:
     virtual void Register(int a, void* b);    // guess
     virtual void Unregister(int a, void* b);  // guess
-    uint32 mUnknown04[2];                     // guess
+    std::set<std::pair<short, short> > mEntries;  // guess
 };
 
 class cITSCatalogOwner;
 bool CheckOwnerTree(cITSCatalogOwner* owner);  // guess
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* proc, cIGZUnknown** out, int flags);  // guess
 
-class cITSWinProcRewardsCatalog : public cIGZUnknown {};  // guess
+class cITSWinProcRewardsCatalog : public cIGZUnknown {  // guess
+public:
+    virtual void Rewards03();              // guess
+    virtual void Rewards04();              // guess
+    virtual void Rewards05();              // guess
+    virtual void Rewards06();              // guess
+    virtual bool HasAvailableItem();       // guess
+    virtual void Rewards08();              // guess
+};
 
 class cTSWinProcCareerRewardsCatalog : public cTSWinProcGrid, public cITSWinProcRewardsCatalog {
 public:
@@ -312,12 +322,13 @@ public:
     virtual bool SetThumbnailItem(cThumbnailItem& item, uint32 index);
     virtual bool CreateThumbnail(cIGZWin* parent, cThumbnailItem& item);
     virtual void SetThumbnailID(cThumbnailItem& item, uint32 id);
+    virtual bool HasAvailableItem();
 
     void OnThumbnailClicked(uint32 index, uint32 data);  // guess
     bool IsRewardAvailable(cITSProduct* product);       // guess
     void LoadRewardProducts();                          // guess
 
-    std::vector<tProductPtr<cITSProduct> > mProducts;  // guess
+    std::vector<tProductPtr<cITSProductTerrainPaint> > mProducts;  // guess
     uint32 mSelected;                                  // guess
     cRewardListener mListener;                         // guess
     cRZAutoRefCount<cITSSound> mSound;                 // guess
@@ -325,6 +336,16 @@ public:
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinProcCareerRewardsCatalog::cTSWinProcCareerRewardsCatalog() {}
+
+cTSWinProcCareerRewardsCatalog::~cTSWinProcCareerRewardsCatalog() {}
+
+bool cTSWinProcCareerRewardsCatalog::HasAvailableItem() {
+    LoadRewardProducts();
+    for (uint32 i = 0; i < mProducts.size(); ++i) {
+        if (IsRewardAvailable(mProducts[i])) return true;
+    }
+    return false;
+}
 
 bool cTSWinProcCareerRewardsCatalog::DoWinProcMessage0(cIGZWin* window, cGZMessage& message) {
     if (CheckOwnerTree(reinterpret_cast<cITSCatalogOwner*>(window)) && message.mType == 0xcdb87338) {
