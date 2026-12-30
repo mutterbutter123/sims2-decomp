@@ -2,6 +2,7 @@
 #include <string>
 
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
 
 // guess: member and method names here are inferred from behaviour.
 
@@ -11,6 +12,7 @@ class cITSPatternEntryBase : public cIGZPersistResource {};  // guess
 class cTSPatternBase : public cITSPatternEntryBase {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual void CopyFrom(void* other);  // guess
     virtual ~cTSPatternBase();  // guess
 
     char mUnknown04[0x74];  // guess
@@ -19,7 +21,13 @@ public:
 class cITSCANHEntry : public cIGZUnknown {};
 class cITSFenceEntry : public cIGZUnknown {};
 class cITSProductPatternEntry : public cIGZUnknown {};
-class cITSTerrainPaintEntry : public cIGZUnknown {};
+class cITSTerrainPaintEntry : public cIGZUnknown {
+public:
+    virtual void Paint03();                    // guess
+    virtual const char* GetTextureName();      // guess
+    virtual const char* GetEffectName();       // guess
+    virtual long GetPaintValue();              // guess
+};
 
 class cITSRoofPatternEntry : public cIGZUnknown {
 public:
@@ -56,6 +64,16 @@ public:
 class cTSTerrainPaintEntry : public cTSPatternBase, public cITSTerrainPaintEntry {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual ~cTSTerrainPaintEntry();  // guess
+    virtual void CopyFrom(void* other);  // guess
+
+    void SetTextureName(const char* name);  // guess
+    void SetEffectName(const char* name);   // guess
+    void SetPaintValue(long value);         // guess
+
+    std::string mTextureName;  // guess
+    std::string mEffectName;   // guess
+    long mPaintValue;          // guess
 };
 
 class cTSRoofPatternEntry : public cTSPatternBase, public cITSRoofPatternEntry {
@@ -104,6 +122,18 @@ bool cTSTerrainPaintEntry::QueryInterface(uint32 id, void** out) {
     *out = static_cast<cITSTerrainPaintEntry*>(this);
     static_cast<cIGZPersistResource*>(this)->AddRef();
     return true;
+}
+
+void cTSTerrainPaintEntry::CopyFrom(void* other) {
+    cTSPatternBase::CopyFrom(other);
+    cRZAutoRefCount<cITSTerrainPaintEntry> source;
+    static_cast<cIGZUnknown*>(other)->QueryInterface(
+        0x4dcadb79, reinterpret_cast<void**>(source.AsPPObj()));
+    if (source) {
+        SetTextureName(source->GetTextureName());
+        SetEffectName(source->GetEffectName());
+        SetPaintValue(source->GetPaintValue());
+    }
 }
 
 bool cTSRoofPatternEntry::QueryInterface(uint32 id, void** out) {

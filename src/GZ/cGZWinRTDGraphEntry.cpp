@@ -130,16 +130,26 @@ public:
 
 class cGZWinRTDEntry : public cGZWin {
 public:
+    virtual ~cGZWinRTDEntry();
     char mEntryData[0x34];  // guess
 };
 
 class cGZWinRTDGraphEntry : public cGZWinRTDEntry {
 public:
+    virtual ~cGZWinRTDGraphEntry();
     virtual bool Init();
     virtual bool Shutdown();
 
     cGZRTDEntry* mEntry;  // guess
 };
+
+// Not matching yet
+cGZWinRTDGraphEntry::~cGZWinRTDGraphEntry() {
+    if (mEntry) {
+        mEntry->Release();
+        mEntry = 0;
+    }
+}
 
 bool cGZWinRTDGraphEntry::Init() {
     SetName(cRZString("cGZWinRTDGraphEntry"));

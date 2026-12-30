@@ -185,6 +185,8 @@ public:
     cIGZResourceManager* mPtr;
 };
 
+extern const uint32 kMainNotificationIds[27];  // guess
+
 class cIGZMessageTarget2 : public cIGZUnknown {  // guess
 public:
     virtual bool DoMessage(class cIGZMessage2* message);  // guess
@@ -195,8 +197,8 @@ public:
     virtual void WinMgr03();
     virtual void AddAccelerator(cIGZWinKeyAccelerator* accelerator, int priority);  // guess
     virtual void RemoveAccelerator(cIGZWinKeyAccelerator* accelerator);             // guess
-    virtual void AddNotification(cIGZMessageTarget2* target, uint32 id, uint32 flags);     // guess
-    virtual void RemoveNotification(cIGZMessageTarget2* target, uint32 id, uint32 flags);  // guess
+    virtual void AddNotification(cIGZMessageTarget2* target, const uint32* ids, uint32 count);     // guess
+    virtual void RemoveNotification(cIGZMessageTarget2* target, const uint32* ids, uint32 count);  // guess
     virtual bool ProcessKey(uint32 key);                                                   // guess
 };
 
@@ -359,7 +361,7 @@ bool cTSWinProcMain::onUserInit(cIGZWin* window, const cGZMessage& message) {
     cITSDialogSource* source = GetDialogSource();
     if (source) mWinMgr = source->GetWinMgr();
     if (mWinMgr) {
-        mWinMgr->AddNotification(static_cast<cIGZMessageTarget2*>(this), 0xa101ddf0, 0x1b);
+        mWinMgr->AddNotification(static_cast<cIGZMessageTarget2*>(this), kMainNotificationIds, 27);
         if (GetNeighborhoodSystem()->IsLoaded()) {
             if (LoadKeyAcceleratorResource(0x6a9362f1, mAccelerator.AsPPObj()))
                 mWinMgr->AddAccelerator(mAccelerator, 0);
@@ -377,7 +379,7 @@ bool cTSWinProcMain::onUserShutdown(cIGZWin* window, const cGZMessage& message) 
             mWinMgr->RemoveAccelerator(mAccelerator);
             mAccelerator = 0;
         }
-        mWinMgr->RemoveNotification(static_cast<cIGZMessageTarget2*>(this), 0xa101ddf0, 0x1b);
+        mWinMgr->RemoveNotification(static_cast<cIGZMessageTarget2*>(this), kMainNotificationIds, 27);
         mWinMgr = 0;
     }
     return true;

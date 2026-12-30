@@ -44,6 +44,23 @@ public:
     T* mPtr;
 };
 
+template <class T>
+class cRZAllocator {
+public:
+    typedef T value_type;
+// Not matching yet
+    cRZAllocator() {}
+    template <class U>
+// Not matching yet
+    cRZAllocator(const cRZAllocator<U>&) {}
+    T* allocate(size_t count);
+    void deallocate(T* ptr, size_t count);
+// Not matching yet
+    bool operator==(const cRZAllocator&) const { return true; }
+// Not matching yet
+    bool operator!=(const cRZAllocator&) const { return false; }
+};
+
 struct cGZPersistResourceKey {
     cGZPersistResourceKey() : mType(0), mGroup(0), mInstance(0), mInstanceHigh(0) {}
 
@@ -108,6 +125,7 @@ class cITSResource;
 typedef std::vector<cAutoPtr<cITSSimFragment> > tFragmentList;  // guess
 typedef std::vector<cAutoPtr<cITSBinInfo> > tBinList;  // guess
 typedef std::map<cGZPersistResourceKey, cAutoPtr<cIGZUnknown> > tIconMap;  // guess
+typedef std::vector<cAutoPtr<cITSBinInfo>, cRZAllocator<cAutoPtr<cITSBinInfo> > > tCacheBinList;  // guess
 
 class cITSCollectionManager {  // guess
 public:
@@ -556,14 +574,13 @@ int cTSUICollectionsSupport::FindObjectInCollection(cITSBinInfo* bin, const cGZP
     return -1;
 }
 
-// Not matching yet
 void cTSUICollectionsSupport::InitBinCache() {
     if (!mFragments.empty()) return;
     cITSCollectionManager* manager = GetCollectionManager();
     if (!manager) return;
-    tBinList bins;
-    manager->GetBinsOfType(&bins, 0x500);
-    for (tBinList::iterator it = bins.begin(); it != bins.end(); ++it) {
+    tCacheBinList bins;
+    manager->GetBinsOfType(reinterpret_cast<tBinList*>(&bins), 0x500);
+    for (tCacheBinList::iterator it = bins.begin(), end = bins.end(); it != end; ++it) {
         if (*it) InitBinCache(*it, false);
     }
 }

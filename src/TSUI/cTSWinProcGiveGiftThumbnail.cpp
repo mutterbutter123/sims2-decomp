@@ -208,6 +208,8 @@ public:
 
 cTSWinProcGiveGiftThumbnail::cTSWinProcGiveGiftThumbnail() {}  // guess
 
+cTSWinProcGiveGiftThumbnail::~cTSWinProcGiveGiftThumbnail() {}
+
 bool cTSWinProcGiveGiftThumbnail::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id != 0x32264781) return cRZWinProc4::QueryInterface(id, out);
