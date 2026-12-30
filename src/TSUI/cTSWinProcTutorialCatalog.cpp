@@ -397,6 +397,8 @@ public:
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinProcTutorialEpisodeCatalog::cTSWinProcTutorialEpisodeCatalog() {}
 
+cTSWinProcTutorialEpisodeCatalog::~cTSWinProcTutorialEpisodeCatalog() {}  // guess
+
 bool cTSWinProcTutorialEpisodeCatalog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id != 0x2cd9a0b0) return cTSWinProcGrid::QueryInterface(id, out);
