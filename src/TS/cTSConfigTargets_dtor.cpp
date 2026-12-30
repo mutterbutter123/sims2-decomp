@@ -7,16 +7,17 @@
 
 // The empty body lets the compiler generate the member destructors (the two
 // cRZAutoRefCount pointers release inline, cMaterialHandle calls out of line at
-// a0ae8870, whose declaration lives in cTSConfigTargets_b.cpp) and the cRZUnknown
-// base destructor, matching the game's a0cd5870.
+// a0ae8870, declared in include/cTSConfigTargets.h with no body in this branch)
+// and the cRZUnknown base destructor, matching the game's a0cd5870.
 cTSConfigTargets::~cTSConfigTargets() {}
 
 // The game initializes the members in declaration order: mFlag10, then the four
 // material-handle members to -1, then the material handle (out of line), then the
 // two strategy pointers, and clears mUnknown0C in the body, which is why the
-// game writes offset 0xC last (a0cd5770). This is the registered constructor;
-// cTSConfigTargets.cpp only carries an empty constructor definition so that the
-// vtable and the deleting destructor ??_G (a0cd5980) are emitted there.
+// game writes offset 0xC last (a0cd5770). This is the registered constructor and
+// the only definition of it; cTSConfigTargets.cpp only carries a table-emission
+// copy constructor so that the vtable and the deleting destructor ??_G (a0cd5980)
+// are emitted there.
 cTSConfigTargets::cTSConfigTargets()
     : mFlag10(0), mBloom14(-1), mVignette18(-1), mFilmGrain1C(-1), mLetterbox20(-1),
       mViewer(0), mStrategy30(0) {

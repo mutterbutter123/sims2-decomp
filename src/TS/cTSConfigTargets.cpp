@@ -4,7 +4,7 @@
 // ??_G (a0cd5980), QueryInterface (a0cd6b90) and Shutdown (a0cd7430). The
 // constructor, the destructor and Invalidate are defined in
 // cTSConfigTargets_dtor.cpp, which is also where the registered constructor
-// (a0cd5770) lives; this unit only carries an empty constructor definition so
+// (a0cd5770) lives; this unit only carries a table-emission copy constructor so
 // that ??_G is emitted here.
 #include "cTSConfigTargets.h"
 
@@ -20,11 +20,12 @@ cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
 }
 
 // The registered constructor (a0cd5770) is defined in cTSConfigTargets_dtor.cpp.
-// This empty definition exists only so that the scalar deleting destructor
+// The game has no copy-constructor symbol for this class; this defaulted copy
+// constructor is only defined here so that the scalar deleting destructor
 // ??_G (a0cd5980), registered in this unit, is emitted here and calls the
 // destructor out of line, like the game does.
-// guess: stands in for the constructor, so the vtable and the deleting destructor are emitted here
-cTSConfigTargets::cTSConfigTargets() {}
+// guess: table emission only, not a game function
+cTSConfigTargets::cTSConfigTargets(const cTSConfigTargets& other) = default;
 
 bool cTSConfigTargets::QueryInterface(uint32 id, void** out) {
     if (id != 0x452294aa) return cRZUnknown::QueryInterface(id, out);
@@ -43,9 +44,3 @@ bool cTSConfigTargets::Shutdown() {
 // registered destructor (a0cd5870) and Invalidate. The destructor stays out of
 // this unit so that the compiler does not inline it into the scalar deleting
 // destructor ??_G (a0cd5980), which the game emits as a call to a0cd5870.
-
-// RestoreRenderStrategy (a0cd71c0) is deliberately not defined here: the game's
-// fingerprint for it spans 101 bytes because the listed extent runs past its own
-// ret through int3 padding and into the following function at a0cd7200, so a
-// correct 55-byte body can never match that size. Defining it would only record
-// a size mismatch.

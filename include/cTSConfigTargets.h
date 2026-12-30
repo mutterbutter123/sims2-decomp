@@ -4,10 +4,10 @@
 #include "cRZAutoRefCount.h"
 
 // cTSConfigTargets: render targets and post processing for the current graphics
-// configuration. The class is spread over several units (cTSConfigTargets.cpp,
-// _b.cpp, _c.cpp and _dtor.cpp) so that the game keeps its constructor, its
-// destructor and the cMaterialHandle members out of line. Every unit includes
-// this header, so they all see one class declaration and one method name.
+// configuration. The class is spread over two units (cTSConfigTargets.cpp and
+// cTSConfigTargets_dtor.cpp) so that the game keeps its constructor, its
+// destructor and the cMaterialHandle members out of line. Both units include
+// this header, so they see one class declaration and one method name.
 
 class cIGZMessage2;
 
@@ -28,8 +28,8 @@ public:
 };
 
 // guess: a material handle held by the targets; -1 means "no material". It is
-// only declared in cTSConfigTargets_b.cpp, so that the destructor is called out
-// of line, like the game does.
+// only declared here, with no body in this branch, so that the constructor and
+// destructor are called out of line, like the game does.
 class cMaterialHandle {  // guess
 public:
     cMaterialHandle();
@@ -58,6 +58,7 @@ public:
 class cTSConfigTargets : public cRZUnknown, public cIGZMessageTarget2 {
 public:
     cTSConfigTargets();
+    cTSConfigTargets(const cTSConfigTargets& other);  // guess: table emission only
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
