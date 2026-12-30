@@ -24499,10 +24499,16 @@
  "src/TSUI/cTSWinProcBadgePopup.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinProcBadgePopup@@UAE@XZ": "a077e474",
    "??_GcTSWinProcBadgePopup@@UAEPAXI@Z": "a077e659",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onDetach@cTSWinProcBadgePopup@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070eb5f"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinProcBadgePopup@@UAE@XZ": "a0d18b40"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcBaseObjectDialog.cpp": {
