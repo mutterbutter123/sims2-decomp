@@ -1,5 +1,6 @@
 // cTSWinProcSimChooser: the column of sim thumbnails for the active household.
 #include <list>
+#include <map>
 #include <utility>
 #include "cRZAutoRefCount.h"
 
@@ -182,7 +183,6 @@ public:
     };
 
     cTSWinProcSimChooser();
-    virtual ~cTSWinProcSimChooser();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -204,7 +204,7 @@ public:
     void UpdateLayout();                                                 // guess
 
     cUIDragHelper mDragHelper;                    // guess
-    cTerrainMessageRegistration mRegistration;    // guess
+    std::map<short, short> mRegistration;         // guess
     cThumbnailList mThumbnails[2];                // guess
     int mBottomMargin1;                           // guess
     int mBottomMargin2;                           // guess
@@ -224,8 +224,6 @@ public:
 };
 
 cTSWinProcSimChooser::cTSWinProcSimChooser() {}  // guess
-
-cTSWinProcSimChooser::~cTSWinProcSimChooser() {}
 
 bool cTSWinProcSimChooser::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

@@ -30471,12 +30471,17 @@
  "src/TSUI/cTSWinProcSimChooser.cpp": {
   "category": "game",
   "functions": {
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBFF@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFF@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBFF@std@@PAX@std@@@1@@Z": "a01c024b",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBFF@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFF@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBFF@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBFF@std@@PAX@1@@Z": "a01c026b",
    "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@PAX@std@@@1@PAU01@@Z": "a0606801",
    "??$_Free_non_head@V?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcITSPerson@@@@PAX@std@@@std@@@?$_List_node@V?$cRZAutoRefCount@VcITSPerson@@@@PAX@std@@SAXAAV?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcITSPerson@@@@PAX@std@@@1@PAU01@@Z": "a0213db2",
    "??$_Freenode@V?$allocator@U?$_List_node@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@PAX@std@@@1@PAU01@@Z": "a0606828",
    "??$_Freenode@V?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcITSPerson@@@@PAX@std@@@std@@@?$_List_node@V?$cRZAutoRefCount@VcITSPerson@@@@PAX@std@@SAXAAV?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcITSPerson@@@@PAX@std@@@1@PAU01@@Z": "a0213e55",
    "??0?$list@V?$cRZAutoRefCount@VcITSPerson@@@@V?$allocator@V?$cRZAutoRefCount@VcITSPerson@@@@@std@@@std@@QAE@XZ": "a0141d1c",
+   "??1?$cWinPtr@VcIGZUnknown@@@@QAE@XZ": "a01cbd45",
+   "??1?$list@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@V?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@@2@@std@@QAE@XZ": "a06069a3",
    "??1?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@QAE@XZ": "a06069a8",
+   "??1cTSWinProcSimChooser@@UAE@XZ": "a062f60a",
    "??_G?$cRZAutoRefCount@VcITSPerson@@@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcSimChooser@@UAEPAXI@Z": "a062f7b4",
    "?Attach@cTSWinProcSimChooser@@UAE_NPAVcIGZWin@@@Z": "a062f7f5",
@@ -30488,11 +30493,14 @@
    "?Refresh@cTSWinProcSimChooser@@UAEXXZ": "a062fd11",
    "?Reposition@cTSWinProcSimChooser@@UAEXXZ": "a062fdeb",
    "?Show@cTSWinProcSimChooser@@UAEXXZ": "a06300de",
+   "?_Tidy@?$list@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@V?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@@2@@std@@AAEXXZ": "a0607a50",
    "?clear@?$list@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@V?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@@2@@std@@QAEXXZ": "a0607aa3",
    "?onDetach@cTSWinProcSimChooser@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0631d9e"
   },
   "locals": {
+   "__ehhandler$??1?$cWinPtr@VcIGZUnknown@@@@QAE@XZ": "a0d18a50",
    "__ehhandler$??1?$pair@V?$cRZAutoRefCount@VcIGZScriptableControlSet@@@@V?$cRZAutoRefCount@VcITSWinProcSimChooserThumbnail@@@@@std@@QAE@XZ": "a0d18b50",
+   "__ehhandler$??1cTSWinProcSimChooser@@UAE@XZ": "a0d18b50",
    "__ehhandler$??_G?$cRZAutoRefCount@VcITSPerson@@@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?Refresh@cTSWinProcSimChooser@@UAEXXZ": "a0d5240c"
   },
