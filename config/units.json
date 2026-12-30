@@ -27811,6 +27811,7 @@
   "category": "game",
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinProcLotCatalog@@UAE@XZ": "a05d926b",
    "??_GcTSWinProcLotCatalog@@UAEPAXI@Z": "a05d9482",
    "?AnyLots@cTSWinProcLotCatalog@@UAE_NI@Z": "a05d9504",
    "?CreateThumbnail@cTSWinProcLotCatalog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a05d9d5c",
@@ -27818,19 +27819,24 @@
    "?HideThumbnail@cTSWinProcLotCatalog@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a05da18b",
    "?Init@cTSWinProcLotCatalog@@UAE_NPAX0@Z": "a05db3a2",
    "?QueryInterface@cTSWinProcLotCatalog@@UAE_NIPAPAX@Z": "a05da542",
+   "?RefreshThumbnailSelection@cTSWinProcLotCatalog@@QAEXXZ": "a05da942",
+   "?SetSelectedLotIndex@cTSWinProcLotCatalog@@QAEXJ@Z": "a05daf4d",
    "?SetThumbnailItem@cTSWinProcLotCatalog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a05dafd9",
    "?Shutdown@cTSWinProcLotCatalog@@UAE_NPAX0@Z": "a05dbcbc",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@V?$cRZAutoRefCount@VcITSLotInfo@@@@V?$allocator@V?$cRZAutoRefCount@VcITSLotInfo@@@@@std@@@std@@AAEXXZ": "a05db370",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onCommand@cTSWinProcLotCatalog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a05dbbe0",
    "?onResize@cTSWinProcLotCatalog@@UAEXXZ": "a05dbddc",
    "?onTick@cTSWinProcLotCatalog@@UAE_NPAVcIGZWin@@@Z": "a05dbead"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcLotCatalog@@UAE@XZ": "a0d18d70",
    "__ehhandler$?AnyLots@cTSWinProcLotCatalog@@UAE_NI@Z": "a0d4c78e",
    "__ehhandler$?CreateThumbnail@cTSWinProcLotCatalog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d4c540",
    "__ehhandler$?DoMessage@cTSWinProcLotCatalog@@UAE_NPAVcIGZMessage2@@@Z": "a0d20bad",
    "__ehhandler$?HideThumbnail@cTSWinProcLotCatalog@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d1ff9d",
+   "__ehhandler$?RefreshThumbnailSelection@cTSWinProcLotCatalog@@QAEXXZ": "a0d1fdfd",
    "__ehhandler$?SetThumbnailItem@cTSWinProcLotCatalog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d",
    "__ehhandler$?onTick@cTSWinProcLotCatalog@@UAE_NPAVcIGZWin@@@Z": "a0d4c957"
   },
