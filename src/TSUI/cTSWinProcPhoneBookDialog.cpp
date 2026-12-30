@@ -3,6 +3,7 @@
 #include <map>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 struct cGZMessage {  // guess
     uint32 m0;
@@ -170,7 +171,16 @@ public:
 
 class cITSObjectDialog : public cIGZUnknown {  // guess
 public:
-    virtual void Dialog03();
+    virtual void Dialog03() = 0;
+    virtual void Dialog04() = 0;  // guess
+    virtual void SetTarget(void* target) = 0;
+    virtual void Dialog06() = 0;  // guess
+    virtual void Dialog07() = 0;  // guess
+    virtual void Dialog08() = 0;  // guess
+    virtual void Accept() = 0;
+    virtual void Dialog10() = 0;  // guess
+    virtual const cRZString& GetName() = 0;
+    virtual void Dialog12() = 0;  // guess
 };
 
 class cITSObjectSelector;
@@ -260,6 +270,9 @@ public:
     virtual void SortNeighborCallListByRelationship();  // guess
     virtual void SortNeighborCallListByChemistry();     // guess
     virtual cIGZUnknown* GetNeighborCallEntryByGUID(uint32 guid);  // guess
+    virtual void SetTarget(void* target);
+    virtual void Accept();
+    virtual const cRZString& GetName();
 
     cRZAutoRefCount<cIGZWin> mWindow;          // guess
     cRZAutoRefCount<cIGZUnknown> mControls[11];  // guess
@@ -358,4 +371,19 @@ void cTSWinProcPhoneBookDialog::SortNeighborCallListByChemistry() {
 cIGZUnknown* cTSWinProcPhoneBookDialog::GetNeighborCallEntryByGUID(uint32 guid) {
     std::map<uint32, cIGZUnknown*>::iterator it = mEntries.find(guid);
     return it != mEntries.end() ? it->second : 0;
+}
+
+void cTSWinProcPhoneBookDialog::SetTarget(void* target) {
+    mStatus = 0;
+    mUnknown114[0] = reinterpret_cast<uint32>(target);
+}
+
+void cTSWinProcPhoneBookDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+const cRZString& cTSWinProcPhoneBookDialog::GetName() {
+    static cRZString name;
+    return name;
 }
