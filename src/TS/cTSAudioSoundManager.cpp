@@ -1,5 +1,6 @@
 // cTSAudioSoundManager: plays sounds and handles the audio events.
 #include <cstddef>
+#include <list>
 
 #include "cRZString.h"
 
@@ -61,6 +62,22 @@ public:
     T* mPtr;
 };
 
+template <class T>
+class cRefHolder {
+public:
+    // Not matching yet
+    cRefHolder(T* ptr) : mPtr(ptr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    ~cRefHolder() {
+        if (mPtr) mPtr->Release();
+    }
+    T* mPtr;
+};
+
+void GetCurrentThreadID(uint32& id);  // guess
+
 class cAbstractBehaviorTypeBase : public cIGZUnknown {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -83,7 +100,7 @@ public:
     virtual void Audio14();  // guess
     virtual void Audio15();  // guess
     virtual void Audio16();  // guess
-    virtual void Audio17();  // guess
+    virtual void PostEvent(cITSAudioEvent* event) = 0;  // guess
     virtual void Audio18();  // guess
     virtual void Audio19();  // guess
     virtual void Audio20();  // guess
@@ -99,11 +116,11 @@ public:
     virtual void Audio30();  // guess
     virtual void Audio31();  // guess
     virtual void Audio32();  // guess
-    virtual void Audio33();  // guess
+    virtual void Request33(uint32 value) = 0;  // guess
     virtual void Audio34();  // guess
     virtual void Audio35();  // guess
     virtual void Audio36();  // guess
-    virtual void Audio37();  // guess
+    virtual void Request37() = 0;  // guess
     virtual uint32 NewInstanceId();  // guess
     virtual void Audio39();  // guess
     virtual void Audio40();  // guess
@@ -118,8 +135,8 @@ public:
     virtual void Audio49();  // guess
     virtual void Audio50();  // guess
     virtual void Audio51();  // guess
-    virtual void Audio52();  // guess
-    virtual void Audio53();  // guess
+    virtual void Request52(uint32 value) = 0;  // guess
+    virtual void Request53(bool value) = 0;  // guess
     virtual void Audio54();  // guess
     virtual void Audio55();  // guess
     virtual bool VoiceServiceSlot11(long param);  // guess
@@ -160,6 +177,77 @@ public:
     virtual void Snd07(); virtual void Snd08(); virtual void Snd09(); virtual void Snd10();
     virtual void Snd11();
     virtual uint32 GetInstanceId();  // guess
+    virtual void Snd13();
+    virtual void Snd14();
+    virtual void Snd15();
+    virtual void Snd16();
+    virtual void Snd17();
+    virtual void Snd18();
+    virtual void Snd19();
+    virtual void Snd20();
+    virtual void Snd21();
+    virtual void Snd22();
+    virtual void Snd23();
+    virtual void Snd24();
+    virtual void Snd25();
+    virtual void Snd26();
+    virtual void Snd27();
+    virtual void Snd28();
+    virtual void Snd29();
+    virtual void Snd30();
+    virtual void Snd31();
+    virtual void Snd32();
+    virtual void Snd33();
+    virtual void Snd34();
+    virtual void Snd35();
+    virtual uint32 GetGroupIndex();  // guess
+    virtual void Snd37();
+    virtual void Snd38();
+    virtual void Snd39();
+    virtual void Snd40();
+    virtual void Snd41();
+    virtual void Snd42();
+    virtual void Snd43();
+    virtual void Snd44();
+    virtual void Snd45();
+    virtual void Snd46();
+    virtual void Snd47();
+    virtual void Snd48();
+    virtual void Snd49();
+    virtual void Snd50();
+    virtual void Snd51();
+    virtual void Snd52();
+    virtual void Snd53();
+    virtual void Snd54();
+    virtual void Snd55();
+    virtual void Snd56();
+    virtual bool IsAllowed(long value);  // guess
+    virtual void Snd58();
+    virtual void Snd59();
+    virtual void Snd60();
+    virtual void Snd61();
+    virtual bool IsAudible();  // guess
+    virtual void Snd63();
+    virtual void Snd64();
+    virtual bool IsExcluded(long value);  // guess
+    virtual void Snd66();
+    virtual void Snd67();
+    virtual void Snd68();
+    virtual void Snd69();
+    virtual void Snd70();
+    virtual uint32 GetState();  // guess
+    virtual void Snd72();
+    virtual void Snd73();
+    virtual void Snd74();
+    virtual void Snd75();
+    virtual void Snd76();
+    virtual void Snd77();
+    virtual void Snd78();
+    virtual void Snd79();
+    virtual void Snd80();
+    virtual void Snd81();
+    virtual void Snd82();
+    virtual void Update(long elapsed);  // guess
 };
 
 class cIGZSndEventHandler : public cIGZUnknown {
@@ -202,6 +290,45 @@ public:
     virtual void Queue07(); virtual void Queue08(); virtual void Queue09(); virtual void Queue10();
     virtual void Queue11();
     virtual void QueueEvent(cITSAudioEvent* event);  // guess
+    virtual void Queue13();
+    virtual void Queue14();
+    virtual void Queue15();
+    virtual void Queue16();
+    virtual void Queue17();
+    virtual void Queue18();
+    virtual void Queue19();
+    virtual void Queue20();
+    virtual void Queue21();
+    virtual void Queue22();
+    virtual void Queue23();
+    virtual void Queue24();
+    virtual void Queue25();
+    virtual void Queue26();
+    virtual void Queue27();
+    virtual void Queue28();
+    virtual void Queue29();
+    virtual void Queue30();
+    virtual void Queue31();
+    virtual void Queue32();
+    virtual void Queue33();
+    virtual void Queue34();
+    virtual void Queue35();
+    virtual void Queue36();
+    virtual void Queue37();
+    virtual void Queue38();
+    virtual void Queue39();
+    virtual void Queue40();
+    virtual void Queue41();
+    virtual void Queue42();
+    virtual void Queue43();
+    virtual void Queue44();
+    virtual void Queue45();
+    virtual void Queue46();
+    virtual void Queue47();
+    virtual void Queue48();
+    virtual void Queue49();
+    virtual void Queue50();
+    virtual uint32 GetThreadID();  // guess
 };
 
 struct cIEventHeader {  // guess
@@ -241,6 +368,11 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual void HandleNotification(uint32 id, uint32 sender, const cIEventHeader& header, void* behaviorType);
+    virtual void PostEvent(cITSAudioEvent* event);  // guess
+    virtual void Request33(uint32 value);  // guess
+    virtual void Request37();  // guess
+    virtual void Request52(uint32 value);  // guess
+    virtual void Request53(bool value);  // guess
     virtual void Update(long elapsed);
     virtual void DoCompletionFunction(cIGZSnd* sound);
     virtual uint32 GetServiceID();
@@ -261,11 +393,20 @@ public:
 
     void DispatchDelayedEvents();       // guess
     void UpdateAllSounds(long elapsed);  // guess
+    void HandleRequest33(uint32 value);  // guess
+    void HandleRequest52(uint32 value);  // guess
+    void HandleRequest53(bool value);  // guess
 
     uint32 mUnknown1c[2];            // guess
     long mTime;                      // guess
-    uint32 mUnknown28[28];
-    cIGZSndQueue* mQueue;            // guess
+    long mUpdateDepth;               // 0x28, guess
+    uint32 mUnknown2c[13];           // 0x2c, guess
+    std::list<cIGZSnd*> mSounds;     // 0x60, guess
+    long mUpdateCount;               // 0x68, guess
+    long mWaitingCount;              // 0x6c, guess
+    long mPlayingCount;              // 0x70, guess
+    long mGroupCounts[9];            // 0x74, guess
+    cIGZSndQueue* mQueue;            // 0x98, guess
     uint32 mUnknown9c[6];
     cTSVolumeFader mMasterFader;     // guess
     uint32 mUnknownc0;
@@ -278,7 +419,9 @@ public:
     cTSResponseCurve mCurve190;      // guess
     cTSResponseCurve mCurve1a0;      // guess
     cTSResponseCurve mCurve1b0;      // guess
-    uint32 mUnknown1c0[71];
+    uint32 mUnknown1c0[16];          // 0x1c0, guess
+    std::list<cRefHolder<cITSAudioEvent> > mPendingEvents;  // 0x200, guess
+    uint32 mUnknown208[53];          // 0x208, guess
     float mUnknown2dc;               // guess
     uint32 mUnknown2e0[6];
     bool mbEnabled;                  // guess
@@ -452,4 +595,69 @@ void cTSAudioSoundManager::SetSpeakerModeName(const cIGZString& name) {
     else if (name.IsEqual("5.1", false)) mode = 3;
     else mode = 1;
     SetSpeakerMode(mode);
+}
+
+void cTSAudioSoundManager::PostEvent(cITSAudioEvent* event) {
+    uint32 thread;
+    GetCurrentThreadID(thread);
+    if (mQueue->GetThreadID() == thread) {
+        mQueue->QueueEvent(event);
+    } else {
+        mPendingEvents.push_back(event);
+    }
+}
+
+void cTSAudioSoundManager::Request33(uint32 value) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest33(value);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0x6bb54195));
+            event->SetUint32(0x6bd63081, value);
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::Request52(uint32 value) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest52(value);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0x2cbf1a2b));
+            event->SetUint32(0xacbf1a9f, value);
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::Request37() {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            UpdateAllSounds(0);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0xabb5419e));
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::Request53(bool value) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest53(value);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0x0d7c4339));
+            event->SetUint32(0x8bd63096, value);
+            PostEvent(event);
+        }
+    }
 }

@@ -380,6 +380,7 @@ public:
     virtual bool GetStateThumbnail(uint32 id, uint32 a, uint32 b) = 0;  // guess
     virtual bool GetCachedObjectThumbnail(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f) = 0;  // guess
     virtual bool GetCachedObjectImage(cThumbnailObject* obj, uint32 a, void** b, uint32 c) = 0;  // guess
+    virtual bool GetCustomThumbnail(uint32 a, uint32 b, uint32 c) = 0;  // guess
 };
 
 class cIGZMessage2;
@@ -498,6 +499,7 @@ public:
     virtual bool GetStateThumbnail(uint32 id, uint32 a, uint32 b);
     virtual bool GetCachedObjectThumbnail(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);
     virtual bool GetCachedObjectImage(cThumbnailObject* obj, uint32 a, void** b, uint32 c);
+    virtual bool GetCustomThumbnail(uint32 a, uint32 b, uint32 c);  // guess
 
     bool CanUseCached(cThumbnailObject* obj);  // guess
     bool InvalidateRecord(uint32 type, uint32 group, uint32 instance, uint32 high);  // guess
@@ -1072,4 +1074,10 @@ sResourceKey cTSUIThumbnailService::MakeCASKey(const sResourceKey& key) {
     if (result.mType == 0) result.mType = 0xc7e9a76;
     if (result.mGroup == 0) result.mGroup = mCASGroup;
     return result;
+}
+
+bool cTSUIThumbnailService::GetCustomThumbnail(uint32 a, uint32 b, uint32 c) {
+    sResourceKey key(0x4f84a091, 0, 1);
+    key.mInstanceHigh = 1;
+    return GetKeyRecord(key, b, c, 0, a, 1);
 }
