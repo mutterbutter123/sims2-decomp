@@ -29374,11 +29374,16 @@
  "src/TSUI/cTSWinProcSeasonProgress.cpp": {
   "category": "game",
   "functions": {
+   "??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a01cbd45",
+   "??1cTSWinProcSeasonProgressionCtrl@@UAE@XZ": "a07d458c",
    "??_GcTSWinProcSeasonProgressionCtrl@@UAEPAXI@Z": "a07d4619",
    "?onCommand@cTSWinProcSeasonProgressionCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d4e52",
    "?onDetach@cTSWinProcSeasonProgressionCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d4e6e"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a0d18a50",
+   "__ehhandler$??1cTSWinProcSeasonProgressionCtrl@@UAE@XZ": "a0d18e90"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcSeasonSequenceDlg.cpp": {
