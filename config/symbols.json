@@ -12266,6 +12266,7 @@
  "_lua_setupvalue": "a0c7ea80",
  "_lua_strlen": "a0c7ead0",
  "_lua_toboolean": "a0c7eb20",
+ "_lua_tocfunction": "a0c7eb70",
  "_lua_tonumber": "a0c7ebc0",
  "_lua_topointer": "a0c7ec20",
  "_lua_tostring": "a0c7ece0",
