@@ -63,11 +63,16 @@ class cRZUnknownList;
 
 class cIGZUnknownList : public cIGZUnknown {
 public:
-    virtual void List03(); virtual bool GetItem(uint32 index, uint32 id, void** out);
+    virtual uint32 List03();  // guess: item count
+    virtual bool GetItem(uint32 index, uint32 id, void** out);
     virtual void List05(); virtual void List06(cRZUnknownList* other);
-    virtual void List07(); virtual void List08(); virtual bool PushBack(cIGZUnknown* item);
+    virtual bool PushFront(cIGZUnknown* item);  // guess
+    virtual bool AppendAll(cRZUnknownList* other);  // guess
+    virtual bool PushBack(cIGZUnknown* item);
     virtual bool GetFront(uint32 id, void** out); virtual bool GetBack(uint32 id, void** out);
-    virtual void List12(); virtual void List13(); virtual void List14();
+    virtual bool PopFront(uint32 id, void** out);  // guess
+    virtual bool PopBack(uint32 id, void** out);   // guess
+    virtual void List14();
     virtual void Assign(cRZUnknownList* other); virtual void Clone(cRZUnknownList** out);
     virtual void List17();
 };
@@ -79,9 +84,13 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool GetItem(uint32 index, uint32 id, void** out);
+    virtual bool PushFront(cIGZUnknown* item);  // guess
+    virtual bool AppendAll(cRZUnknownList* other);  // guess
     virtual bool PushBack(cIGZUnknown* item);
     virtual bool GetFront(uint32 id, void** out);
     virtual bool GetBack(uint32 id, void** out);
+    virtual bool PopFront(uint32 id, void** out);  // guess
+    virtual bool PopBack(uint32 id, void** out);   // guess
     virtual void Assign(cRZUnknownList* other);
     virtual void Clone(cRZUnknownList** out);
     virtual ~cRZUnknownList();
@@ -94,7 +103,7 @@ public:
 cRZRefCount::cRZRefCount() {}
 cRZRefCountMT::cRZRefCountMT() {}
 cRZUnknown::cRZUnknown() {}
-cRZUnknownList::cRZUnknownList() {}
+cRZUnknownList::cRZUnknownList() : mRefCount(0) {}
 
 uint32 cRZRefCount::Release() {
     if (mRefCount > 1)
@@ -161,6 +170,24 @@ bool cRZUnknownList::GetItem(uint32 index, uint32 id, void** out) {
     return false;
 }
 
+bool cRZUnknownList::PushFront(cIGZUnknown* item) {
+    mItems.push_front(cRZMessageRef(item));
+    return true;
+}
+
+bool cRZUnknownList::AppendAll(cRZUnknownList* other) {
+    uint32 count = other->List03();
+    for (uint32 i = 0; i < count; i++) {
+        cIGZUnknown* item;
+        if (other->GetItem(i, 1, (void**)&item)) {
+            mItems.push_back(cRZMessageRef(item));
+            item->Release();
+            item = 0;
+        }
+    }
+    return true;
+}
+
 bool cRZUnknownList::PushBack(cIGZUnknown* item) {
     mItems.push_back(cRZMessageRef(item));
     return true;
@@ -175,6 +202,26 @@ bool cRZUnknownList::GetFront(uint32 id, void** out) {
 bool cRZUnknownList::GetBack(uint32 id, void** out) {
     if (!mItems.empty())
         return mItems.back()->QueryInterface(id, out);
+    return false;
+}
+
+bool cRZUnknownList::PopFront(uint32 id, void** out) {
+    if (!mItems.empty()) {
+        bool result = mItems.front()->QueryInterface(id, out);
+        if (result)
+            mItems.pop_front();
+        return result;
+    }
+    return false;
+}
+
+bool cRZUnknownList::PopBack(uint32 id, void** out) {
+    if (!mItems.empty()) {
+        bool result = mItems.back()->QueryInterface(id, out);
+        if (result)
+            mItems.pop_back();
+        return result;
+    }
     return false;
 }
 
