@@ -3465,10 +3465,13 @@
  "src/GZ/cGZSndEventStd.cpp": {
   "category": "game",
   "functions": {
+   "??_GcGZSndEventStd@@UAEPAXI@Z": "a0b28808",
    "?QueryInterface@cGZSndEventStd@@UAE_NIPAPAX@Z": "a0b2889d",
    "?SetValue@cGZSndEventStd@@UAEXI@Z": "a0b288dc"
   },
-  "locals": {},
+  "locals": {
+   "?__global_delete@@YAXPAXI@Z": "a0140fe0"
+  },
   "profile": "cpp_size_noeh"
  },
  "src/GZ/cGZSndInstanceCache.cpp": {
@@ -12838,9 +12841,12 @@
    "??_GcTSAudioMusicPlayingInstance@@UAEPAXI@Z": "a0238e60",
    "?DoEvent@cTSAudioMusicPlayingInstance@@UAE_NPAVcIGZSndEventStd@@@Z": "a0238e82",
    "?IsPlaying@cTSAudioMusicPlayingInstance@@QAE_NXZ": "a0238eef",
+   "?Pause@cTSAudioMusicPlayingInstance@@QAEXM@Z": "a0238f17",
    "?QueryInterface@cTSAudioMusicPlayingInstance@@UAE_NIPAPAX@Z": "a0239105",
    "?Restart@cTSAudioMusicPlayingInstance@@QAEXXZ": "a0239555",
+   "?Resume@cTSAudioMusicPlayingInstance@@QAEXM@Z": "a02395d0",
    "?Shutdown@cTSAudioMusicPlayingInstance@@QAE_NXZ": "a0239b65",
+   "?Stop@cTSAudioMusicPlayingInstance@@QAEX_N@Z": "a0239bae",
    "?Update@cTSAudioMusicPlayingInstance@@QAEXJ@Z": "a0239c38",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
@@ -23590,6 +23596,7 @@
  "src/TSUI/cTSUIBridgeRelationInfo.cpp": {
   "category": "game",
   "functions": {
+   "??_GcTSUIBridgeRelationshipInfo@@UAEPAXI@Z": "a061683e",
    "?QueryInterface@cTSUIBridgeRelationshipInfo@@UAE_NIPAPAX@Z": "a061811d",
    "?Release@cTSUIBridgeRelationshipInfo@@UAEIXZ": "a0618166"
   },
@@ -31710,6 +31717,7 @@
    "?FloatCostAtScreenPos@cTSWinSceneGraph@@UAEXJJJ@Z": "a05bce4c",
    "?FloatCostAtWorldPos@cTSWinSceneGraph@@UAEXJABUcSceneVector@@@Z": "a05bce03",
    "?GetCursorPosition@cTSWinSceneGraph@@UAEXAAJ0@Z": "a05ba251",
+   "?IsPointInEdgeMargin@cTSWinSceneGraph@@QAE_NJJ@Z": "a05bd7ab",
    "?OnKeyDown@cTSWinSceneGraph@@UAE_NII@Z": "a05b99bb",
    "?PickAwning@cTSWinSceneGraph@@UAEJJJJ@Z": "a05b8777",
    "?PickFence@cTSWinSceneGraph@@UAEJJJJ@Z": "a05b978a",

@@ -1,6 +1,30 @@
 // cTSWinSceneGraph: the window that shows the 3D scene.
 #include "IGZUnknown.h"
 
+struct cRZRect {  // guess
+    long left, top, right, bottom;
+    bool Contains(long x, long y) const;
+};
+
+class cIGZWinBounds : public cIGZUnknown {  // guess
+public:
+    virtual void Bounds03(); virtual void Bounds04(); virtual void Bounds05(); virtual void Bounds06();
+    virtual void Bounds07(); virtual void Bounds08(); virtual void Bounds09(); virtual void Bounds10();
+    virtual void Bounds11(); virtual void Bounds12(); virtual void Bounds13(); virtual void Bounds14();
+    virtual void Bounds15(); virtual void Bounds16(); virtual void Bounds17(); virtual void Bounds18();
+    virtual void Bounds19(); virtual void Bounds20(); virtual void Bounds21(); virtual void Bounds22();
+    virtual void Bounds23(); virtual void Bounds24(); virtual void Bounds25(); virtual void Bounds26();
+    virtual void Bounds27(); virtual void Bounds28(); virtual void Bounds29(); virtual void Bounds30();
+    virtual void Bounds31(); virtual void Bounds32(); virtual void Bounds33(); virtual void Bounds34();
+    virtual void Bounds35(); virtual void Bounds36(); virtual void Bounds37(); virtual void Bounds38();
+    virtual void Bounds39(); virtual void Bounds40(); virtual void Bounds41(); virtual void Bounds42();
+    virtual void Bounds43(); virtual void Bounds44(); virtual void Bounds45(); virtual void Bounds46();
+    virtual void Bounds47(); virtual void Bounds48(); virtual void Bounds49(); virtual void Bounds50();
+    virtual void Bounds51(); virtual void Bounds52(); virtual void Bounds53(); virtual void Bounds54();
+    virtual void Bounds55(); virtual void Bounds56(); virtual void Bounds57(); virtual void Bounds58();
+    virtual const cRZRect& GetBounds();  // guess
+};
+
 struct cScenePoint {  // guess
     long x, y;
 };
@@ -284,7 +308,7 @@ public:
     virtual void Win08();
     virtual void Win09();
     virtual void Win10();
-    virtual void Win11();
+    virtual cIGZWinBounds* Win11();  // guess
     virtual void Win12();
     virtual void Win13();
     virtual void Win14();
@@ -526,9 +550,15 @@ public:
     long PickFenceHelper(long a, long b, long c, long d);  // guess
     long PickAwningHelper(long a, long b, long c, long d);  // guess
     long PickSurfaceOrWallHelper(long a, long b, long c, long d);  // guess
+    bool IsPointInEdgeMargin(long x, long y);  // guess
 
     cIScene* mScene;           // guess
-    char mUnknown108[0x70];   // guess
+    char mUnknown108[0xc];    // guess
+    float mEdgeMarginX;        // guess, 0x114
+    float mEdgeMarginY;        // guess, 0x118
+    char mUnknown11c[8];       // guess
+    cRZRect mEdgeRect;         // guess, 0x124
+    char mUnknown134[0x44];    // guess
     cSceneCamera* mCamera;    // guess
     cTSSceneDimensionsIndicator* mDimensionsIndicator;  // guess
     uint32 mUnknown180;       // guess
@@ -645,4 +675,15 @@ void cTSWinSceneGraph::Win120(long a, long b, long c) {
     cGZWin::Win120(a, b, c);
     if (mScene)
         return mScene->Scene53()->View29(a, b, c);
+}
+
+bool cTSWinSceneGraph::IsPointInEdgeMargin(long x, long y) {
+    if (mEdgeRect.Contains(x, y)) return false;
+    cRZRect rect = Win11()->GetBounds();
+    long margin = (mEdgeMarginX == 0.0f && mEdgeMarginY == 0.0f) ? 4 : 16;
+    rect.left += margin;
+    rect.right -= margin;
+    rect.top += margin;
+    rect.bottom -= margin;
+    return rect.Contains(x, y);
 }
