@@ -1,5 +1,6 @@
 // cTSConfigurationChangeManager: applies changed settings to the running game.
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -13,15 +14,16 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual ~cAbstractBehaviorTypeT();  // guess: the game calls the base subobject destructor
+                                          // as a separate function (a0cd5860)
 
-    uint32 mUnknown04;  // guess
-    uint32 mRefCount;   // guess
+    uint32 mRefCount;  // guess
 };
 }
 
-class cITSConfigurationChangeManager : public nGZEvent::cIAbstractBehaviorType {};
+class cITSConfigurationChangeManager : public nGZEvent::cIAbstractBehaviorType {};  // guess
 
-class cTSConfigTargets {  // guess
+class cTSConfigTargets : public cIGZUnknown {  // guess
 public:
     void SetBloomParams(float a, float b, float c, float d);       // guess
     void SetFilmGrainParam(float value);                           // guess
@@ -42,12 +44,17 @@ public:
     void SetFilmGrainParam(float value);                      // guess
     void SetLetterboxParam(float value);                      // guess
 
-    cTSConfigTargets* mTargets;        // guess
-    uint32 mUnknown10[20];             // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown08;     // guess
+    cRZAutoRefCount<cTSConfigTargets> mTargets;  // guess
+    uint32 mUnknown10[20];                        // guess
 };
 
 // guess
 cTSConfigurationChangeManager::cTSConfigurationChangeManager() {}
+
+// The destructor is defined in cTSConfigChangeManager_dtor.cpp: the game's
+// deleting destructor (??_G) calls it instead of inlining it, which only
+// happens when the body is not visible here.
 
 void cTSConfigurationChangeManager::SetBloomParams(float a, float b, float c, float d) {
     mTargets->SetBloomParams(a, b, c, d);

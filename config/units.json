@@ -13966,6 +13966,16 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSConfigChangeManager_dtor.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSConfigurationChangeManager@@UAE@XZ": "a0cd58f0"
+  },
+  "locals": {
+   "__ehhandler$??1cTSConfigurationChangeManager@@UAE@XZ": "a0d18b50"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSConfigDeviceSettings.cpp": {
   "category": "game",
   "functions": {
