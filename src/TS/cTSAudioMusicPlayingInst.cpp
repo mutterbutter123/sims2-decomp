@@ -71,8 +71,13 @@ public:
     virtual void Manager48(); virtual void Manager4c(); virtual void Manager50();
     virtual void Manager54(); virtual void Manager58(); virtual void Manager5c();
     virtual void Manager60(); virtual void Manager64(); virtual void Manager68();
-    virtual void Manager6c(); virtual void Manager70(); virtual void Manager74();
-    virtual void Pause(uint32 id, uint32 mode, float fade);  // guess
+    virtual void StopInstance(uint32 id, bool fade);  // guess, offset 0x6c
+    virtual void Manager70(); virtual void Manager74();
+    virtual void Pause(uint32 id, uint32 mode, float fade);  // guess, offset 0x78
+    virtual void Manager7c(); virtual void Manager80(); virtual void Manager84(); virtual void Manager88();
+    virtual void Manager8c(); virtual void Manager90(); virtual void Manager94(); virtual void Manager98();
+    virtual void Manager9c(); virtual void Managera0(); virtual void Managera4();
+    virtual void SetSoundProperty(uint32 id, uint32 property, uint32 value, uint32 flags);  // guess, offset 0xa8
 };
 cITSSoundManager* GetSoundManager();  // guess
 
@@ -97,6 +102,8 @@ public:
     bool IsPlaying();
     void Restart();
     void Stop(bool fade);
+    void Pause(float fade);  // guess
+    void Resume(float fade);  // guess
     void Play();  // guess
 
     uint32 mUnknown0c;       // 0x0c  guess
@@ -152,6 +159,37 @@ void cTSAudioMusicPlayingInstance::Update(long delta) {
     cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioMusicPlayingInstance.cpp", 0x196)
         .Printf(gAudioMusicLogCategory, 5, "Current time exceeded allotted time. Restarting.\n");
     Restart();
+}
+
+void cTSAudioMusicPlayingInstance::Stop(bool fade) {
+    if (!mbPlaying) return;
+    if (mPlaced) {
+        GetSoundManager()->SetSoundProperty(mInstanceId, 0xff595ffd, mShortFade, 0);
+    }
+    GetSoundManager()->StopInstance(mInstanceId, fade);
+    mbPlaying = false;
+    cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioMusicPlayingInstance.cpp", 0x15e)
+        .Printf(gAudioMusicLogCategory, 5, "%08x : Stopping music sound for %s.\n", this, mName.c_str());
+}
+
+void cTSAudioMusicPlayingInstance::Pause(float fade) {
+    if (!mbPlaying) return;
+    if (mPaused) return;
+    if (fade == 0.0f) fade = mPauseFade;
+    GetSoundManager()->Pause(mInstanceId, 1, fade);
+    mPaused = true;
+    cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioMusicPlayingInstance.cpp", 0x13d)
+        .Printf(gAudioMusicLogCategory, 5, "%08x : Pausing music sound for %s.\n", this, mName.c_str());
+}
+
+void cTSAudioMusicPlayingInstance::Resume(float fade) {
+    if (!mbPlaying) return;
+    if (!mPaused) return;
+    mPaused = false;
+    if (fade == 0.0f) fade = mPauseFade;
+    GetSoundManager()->Pause(mInstanceId, 0, fade);
+    cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioMusicPlayingInstance.cpp", 0x149)
+        .Printf(gAudioMusicLogCategory, 5, "%08x : Resuming music sound for %s.\n", this, mName.c_str());
 }
 
 void cTSAudioMusicPlayingInstance::Restart() {
