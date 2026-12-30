@@ -50,9 +50,9 @@ public:
     virtual void NodeUnknown03();
     virtual void NodeUnknown04();
     virtual void NodeUnknown05();
-    virtual void NodeUnknown06();
+    virtual uint16 NodeUnknown06();
     virtual void NodeUnknown07();
-    virtual void NodeUnknown08();
+    virtual uint16 NodeUnknown08();
     virtual void NodeUnknown09();
     virtual void NodeUnknown10();
     virtual void NodeUnknown11();
@@ -112,6 +112,16 @@ public:
     virtual uint8 GetLocalsCount();
     virtual void SetLocalsCount(uint8 count);
     virtual void SetCacheableTemps(uint8 count);
+    virtual void TreeUnknown18();
+    virtual void TreeUnknown19();
+    virtual short GetNodeCount();  // guess
+    virtual void TreeUnknown21();
+    virtual cITSBehaviorNode* GetNode(uint32 index);  // guess
+    virtual void TreeUnknown23();
+    virtual void TreeUnknown24();
+    virtual void TreeUnknown25();
+    virtual void RemoveAllNodes();  // guess
+    virtual bool IsBranchTarget(long index);  // guess
 
     short mTreeVersion;                      // guess
     short mStructVersion;                    // guess
@@ -181,4 +191,26 @@ void cTSBehaviorTree::SetLocalsCount(uint8 count) {
 
 void cTSBehaviorTree::SetCacheableTemps(uint8 count) {
     mCacheableTemps = count;
+}
+
+cITSBehaviorNode* cTSBehaviorTree::GetNode(uint32 index) {
+    if (index < mNodes.size()) return mNodes[index];
+    return 0;
+}
+
+// Not matching yet
+void cTSBehaviorTree::RemoveAllNodes() {
+    mNodes.clear();
+    mStructVersion = (short)mNodes.size();
+}
+
+bool cTSBehaviorTree::IsBranchTarget(long index) {
+    if (index < 0) return false;
+    if (index >= GetNodeCount()) return false;
+    for (int i = 0; i < GetNodeCount(); i++) {
+        if (i == index) continue;
+        if (GetNode(i)->NodeUnknown06() == index) return true;
+        if (GetNode(i)->NodeUnknown08() == index) return true;
+    }
+    return false;
 }

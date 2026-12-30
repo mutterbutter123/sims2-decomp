@@ -10,7 +10,7 @@ struct cRZRect {  // guess
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
-    virtual void Win03();
+    virtual cIGZWin* Win03();  // guess
     virtual void Win04();
     virtual void Win05();
     virtual void Win06();
@@ -90,7 +90,7 @@ public:
     virtual void Win80();
     virtual void Win81();
     virtual void Win82();
-    virtual void Win83();
+    virtual void Win83(int value, bool enabled);  // guess
     virtual void Win84();
     virtual void Win85();
     virtual void Win86();
@@ -294,11 +294,13 @@ public:
     virtual bool OnOk();
 
     void SetupAnimation();  // guess
-    void UpdateSelection();  // guess
+    bool UpdateAcceptButton();  // guess
     void UpdateDescription();  // guess
 
     cRZAutoRefCount<cIGZWin> mDialog;                // 0x1c  guess
-    uint32 mUnknown20[5];                            // guess
+    cIGZWin* mAcceptButton;                          // 0x20  guess
+    cIGZWin* mCancelButton;                          // 0x24  guess
+    cIGZWin* mBenefitButtons[3];                     // 0x28  guess
     cRZAutoRefCount<cIGZWin> mPanel;                 // 0x34  guess
     uint32 mPerson;                                  // guess
     cRZAutoRefCount<cITSWantSimulator> mSimulator;   // 0x3c  guess
@@ -383,6 +385,17 @@ uint32 cTSWinProcSecondaryAspirationChooser::GetScriptID() {
     return 0xbb40007;
 }
 
+bool cTSWinProcSecondaryAspirationChooser::UpdateAcceptButton() {
+    bool enabled = mSecondary != -1 && mSecondary != 0x40;
+    if (mAcceptButton) {
+        mAcceptButton->Win03()->Win83(2, enabled);
+    }
+    if (mCancelButton) {
+        mCancelButton->Win03()->Win83(2, true);
+    }
+    return enabled;
+}
+
 bool cTSWinProcSecondaryAspirationChooser::OnButtonPressed(uint32 id) {
     switch (id) {
     default:
@@ -400,7 +413,7 @@ bool cTSWinProcSecondaryAspirationChooser::OnButtonPressed(uint32 id) {
             }
             SetRadioButtons(mDialog, 0xcdc0001, 9, id);
         }
-        UpdateSelection();
+        UpdateAcceptButton();
         UpdateDescription();
         return cTSWinProcBaseDialog::OnButtonPressed(id);
     case 0xa001:
