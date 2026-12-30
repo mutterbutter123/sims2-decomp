@@ -30075,6 +30075,7 @@
   "category": "game",
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinProcTurnOnOffThumbnail@@UAE@XZ": "a06dc19c",
    "??_GcTSWinProcTurnOnOffThumbnail@@UAEPAXI@Z": "a06dc23b",
    "?SetSelected@cTSWinProcTurnOnOffThumbnail@@UAEX_N@Z": "a06dd027",
    "?SetTurnOnOff@cTSWinProcTurnOnOffThumbnail@@UAEXPBX@Z": "a06dd042",
@@ -30085,6 +30086,7 @@
    "?onDetach@cTSWinProcTurnOnOffThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06ddd78"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcTurnOnOffThumbnail@@UAE@XZ": "a0d1fb00",
    "__ehhandler$?SetTurnOnOff@cTSWinProcTurnOnOffThumbnail@@UAEXPBX@Z": "a0d5be59",
    "__ehhandler$?onAttach@cTSWinProcTurnOnOffThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d3f395"
   },
