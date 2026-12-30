@@ -12275,6 +12275,7 @@
  "_lua_setlocal": "a0c88d00",
  "_lua_setmetatable": "a0c7e970",
  "_lua_settable": "a0c7e9f0",
+ "_lua_settag": "a0c87e10",
  "_lua_settop": "a0c7ea30",
  "_lua_setupvalue": "a0c7ea80",
  "_lua_strlen": "a0c7ead0",

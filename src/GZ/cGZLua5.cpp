@@ -50,6 +50,10 @@ void lua_xmove(lua_State* from, lua_State* to, int count);
 void lua_pushlstring(lua_State*, const char*, unsigned int);
 void lua_rawseti(lua_State*, int, int);
 void lua_settable(lua_State* state, int index);
+void lua_pushvalue(lua_State* state, int index);                // guess
+void lua_remove(lua_State* state, int index);                    // guess
+void lua_replace(lua_State* state, int index);                   // guess
+void lua_settag(lua_State* state, int tag);                      // guess
 void lua_gettable(lua_State* state, int index);
 void lua_pushboolean(lua_State* state, int value);
 void lua_concat(lua_State* state, int count);
@@ -126,12 +130,12 @@ public:
     virtual bool Destroy();  // guess
     virtual long GetThreadStatus();  // guess
     virtual int GetTop();  // guess
-    virtual void LuaThread15();  // guess
-    virtual void LuaThread16();  // guess
-    virtual void LuaThread17();  // guess
+    virtual void SetTop(int index);  // guess
+    virtual void PushValue(int index);  // guess
+    virtual void Remove(int index);  // guess
     virtual void Insert(int index);  // guess
     virtual void Pop(int count);  // guess
-    virtual void LuaThread20();  // guess
+    virtual void Replace(int index);  // guess
     virtual void XMove(lua_State* to, int count);  // guess
     virtual bool CheckStack(int size);  // guess
     virtual int AbsoluteIndex(int index);  // guess
@@ -177,7 +181,7 @@ public:
     virtual int GetMetatable(int index);  // guess
     virtual void LuaThread64();  // guess
     virtual void LuaThread65();  // guess
-    virtual void LuaThread66();  // guess
+    virtual void SetTable(int index);  // guess
     virtual void LuaThread67();  // guess
     virtual void RawSetI(int index, int reference);  // guess
     virtual void LuaThread69();  // guess
@@ -206,7 +210,7 @@ public:
     virtual void LuaThread92();  // guess
     virtual void LuaThread93();  // guess
     virtual int GetTagType(int tag);  // guess
-    virtual void LuaThread95();  // guess
+    virtual void SetTag(int tag);  // guess
     virtual int CreateTag(int type);  // guess
     virtual int CloneTag(int tag);  // guess
     virtual void PushUserTag(void* pointer, int tag);  // guess
@@ -223,6 +227,10 @@ public:
     virtual bool IsValid();  // guess
     virtual bool Destroy();  // guess
     virtual long GetThreadStatus();  // guess
+    virtual void SetTop(int index);  // guess
+    virtual void PushValue(int index);  // guess
+    virtual void Remove(int index);  // guess
+    virtual void Replace(int index);  // guess
     virtual int GetMetatable(int index);  // guess
     virtual int Next(int index);  // guess
     virtual void* NewUserData(uint32 size);  // guess
@@ -258,6 +266,8 @@ public:
     virtual void GetRef(int reference);  // guess
     virtual void PushLString(char* text, unsigned int length);  // guess
     virtual void PushUserTag(void* pointer, int tag);  // guess
+    virtual void SetTable(int index);  // guess
+    virtual void SetTag(int tag);  // guess
     virtual void RawGetI(int index, int reference);  // guess
     virtual void RawSetI(int index, int reference);  // guess
     virtual int AbsoluteIndex(int index);  // guess
@@ -852,4 +862,34 @@ void cGZLua5Thread::GetTable(int index) {
 void cGZLua5Thread::GetFEnv(int index) {
     cGZLuaAutoLock lock;
     lua_getfenv(mState, index);
+}
+
+void cGZLua5Thread::SetTop(int index) {
+    cGZLuaAutoLock lock;
+    lua_settop(mState, index);
+}
+
+void cGZLua5Thread::PushValue(int index) {
+    cGZLuaAutoLock lock;
+    lua_pushvalue(mState, index);
+}
+
+void cGZLua5Thread::Remove(int index) {
+    cGZLuaAutoLock lock;
+    lua_remove(mState, index);
+}
+
+void cGZLua5Thread::Replace(int index) {
+    cGZLuaAutoLock lock;
+    lua_replace(mState, index);
+}
+
+void cGZLua5Thread::SetTable(int index) {
+    cGZLuaAutoLock lock;
+    lua_settable(mState, index);
+}
+
+void cGZLua5Thread::SetTag(int tag) {
+    cGZLuaAutoLock lock;
+    lua_settag(mState, tag);
 }
