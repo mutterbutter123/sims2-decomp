@@ -3396,9 +3396,12 @@
   "category": "game",
   "functions": {
    "??$_Emplace@ABI@?$list@IV?$cRZAllocator@I@@@std@@QAEPAU?$_List_node@IPAX@1@QAU21@ABI@Z": "a0b271ea",
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@std@@@1@@Z": "a05b4550",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@1@@Z": "a05b4570",
    "??$_Find@I@?$_Tree@V?$_Tmap_traits@IPAV?$list@IV?$cRZAllocator@I@@@std@@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@2@$0A@@std@@@std@@ABEPAU?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@1@ABI@Z": "a0144c35",
    "??$_Find_lower_bound@I@?$_Tree@V?$_Tmap_traits@IPAV?$list@IV?$cRZAllocator@I@@@std@@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@2@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@std@@@1@ABI@Z": "a0144c95",
    "??$_Lower_bound_duplicate@I@?$_Tree@V?$_Tmap_traits@IPAV?$list@IV?$cRZAllocator@I@@@std@@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@2@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@PAX@1@ABI@Z": "a0144d39",
+   "??1cGZSndInstanceCache@@UAE@XZ": "a0b272dc",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIPAV?$list@IV?$cRZAllocator@I@@@std@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
    "??_GcGZSndInstanceCache@@UAEPAXI@Z": "a0b2732d",
    "?AddInstance@cGZSndInstanceCache@@UAE_NII@Z": "a0b2734c",
