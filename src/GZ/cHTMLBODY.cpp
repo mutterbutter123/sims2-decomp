@@ -26,8 +26,8 @@ public:
     long mWidth;          // guess
 };
 
-class cHTMLImageSource;
 class cRZString;
+class cHTMLImageSource;
 
 class cIGZBuffer : public cIGZUnknown {};  // guess
 
@@ -35,6 +35,11 @@ class cHTMLImageRequester {  // guess
 public:
     virtual void BeginImageDownload(cHTMLImageSource* source);                     // guess
     virtual bool SetBitmap(cIGZBuffer* buffer, const cRZString* url, void* data);  // guess
+};
+
+class cHTMLImageSource {  // guess
+public:
+    virtual void DetachRequester(cHTMLImageRequester* requester);  // guess
 };
 
 class cHTMLElement {  // guess
@@ -69,14 +74,27 @@ public:
     virtual void BeginImageDownload(cHTMLImageSource* source);
     virtual bool SetBitmap(cIGZBuffer* buffer, const cRZString* url, void* data);
 
-    uint32 mUnknown2C[4];                      // guess
+    uint32* mBackgroundColor;                  // guess
+    uint32 mLinkColor;                         // guess
+    uint32 mVisitedColor;                      // guess
+    uint32 mActiveColor;                       // guess
     cRZAutoRefCount<cIGZBuffer> mpBackground;  // guess
     cHTMLImageSource* mpImageSource;           // guess
-    uint32 mUnknown44;                         // guess
+    uint32 mHasFixedBackground;                // guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cHTMLBODY::cHTMLBODY() {}
+
+cHTMLBODY::~cHTMLBODY() {
+    if (mpImageSource) {
+        mpImageSource->DetachRequester(static_cast<cHTMLImageRequester*>(this));
+    }
+    if (mBackgroundColor) {
+        delete mBackgroundColor;
+        mBackgroundColor = 0;
+    }
+}
 
 void cHTMLBODY::Layout(cHTMLDrawContext& context) {
     context.Prepare();
