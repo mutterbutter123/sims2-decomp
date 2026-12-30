@@ -350,7 +350,7 @@ public:
     virtual void Object_48();
     virtual void Object_49();
     virtual void Object_50();
-    virtual void Object_51();
+    virtual long Object_51();  // guess
     virtual void Object_52();
     virtual void Object_53();
     virtual void Object_54();
@@ -489,6 +489,30 @@ public:
     virtual void Object_187();
     virtual bool IsDeleted();  // guess
 };
+
+class cIGZSimObject : public cIGZUnknown {  // guess
+public:
+    virtual void S03(); virtual void S04(); virtual void S05(); virtual void S06();
+    virtual void S07(); virtual void S08(); virtual void S09(); virtual void S10();
+    virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14();
+    virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18();
+    virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22();
+    virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26();
+    virtual void S27(); virtual void S28();
+    virtual cIGZUnknown* S29(int index);  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void M03(); virtual void M04(); virtual void M05(); virtual void M06();
+    virtual void M07(); virtual void M08(); virtual void M09(); virtual void M10();
+    virtual void M11(); virtual void M12(); virtual void M13(); virtual void M14();
+    virtual void M15(); virtual void M16(); virtual void M17(); virtual void M18();
+    virtual void M19(); virtual void M20(); virtual void M21(); virtual void M22();
+    virtual void M23(); virtual void M24(); virtual void M25();
+    virtual cIGZSimObject* M26();  // guess
+};
+cIGZSimManager* GetSimManager();
 
 typedef std::vector<cITSInventoryToken*>::iterator cTokenIterator;  // guess
 
@@ -886,7 +910,7 @@ public:
     virtual void SetSelected(bool selected);  // guess
     virtual void SetIndex(uint32 index);  // guess
     virtual void SetID(uint32 id);  // guess
-    virtual void GiftThumbnail_8();
+    virtual uint32 GiftThumbnail_8();  // guess
     virtual cIGZWin* GetWindow();  // guess
     virtual void Clear();  // guess
 };
@@ -923,12 +947,14 @@ public:
     virtual cITSObject* GetSelectedObject();  // guess
     virtual void AddToken(cITSInventoryToken* token, cITSObject* object) = 0;  // guess
     virtual void RemoveItem(cITSInventoryToken* token);  // guess
+    virtual void ITSGiveGift_15();  // guess
+    virtual long GetTotalValue();  // guess
 
     bool mbEnabled;  // guess
     std::vector<cRZAutoRefCount<cITSInventoryToken> > mTokens;  // guess
     std::vector<cRZAutoRefCount<cITSObject> > mObjects;  // guess
     uint32 mSelected;  // guess
-    uint16 mUnknown184;  // guess
+    short mUnknown184;  // guess
     bool mUnknown186;  // guess
     char pad187;  // guess
     uint32 mUnknown188;  // guess
@@ -1179,4 +1205,52 @@ void cITSWinProcGiveGiftCatalog::RemoveItem(cITSInventoryToken* token) {
             mSelected = -1;
         }
     }
+}
+
+void cITSWinProcGiveGiftCatalog::SelectItem(uint32 index) {
+    mSelected = index;
+    // The grid base of the complete object sits 0x160 bytes before this interface.
+    cTSWinProcGiveGiftCatalog* owner =
+        reinterpret_cast<cTSWinProcGiveGiftCatalog*>(reinterpret_cast<char*>(this) - 0x160);
+    for (uint32 i = 0; i < owner->mItemsPerPage; i++) {
+        cIGZUnknown* cell = owner->mItems[i].second;
+        if (!cell) continue;
+        cRZAutoRefCount<cITSGiftThumbnail> thumbnail;
+        if (cell->QueryInterface(0x32264781, (void**)thumbnail.AsPPObj())) {
+            if (thumbnail->GiftThumbnail_8() == mSelected)
+                thumbnail->SetSelected(true);
+            else
+                thumbnail->SetSelected(false);
+        }
+    }
+}
+
+long cITSWinProcGiveGiftCatalog::GetTotalValue() {
+    long total = 0;
+    for (uint32 i = 0; i < mObjects.size(); i++) {
+        cLocalRef<cITSObject> object(mObjects[i]);
+        if (object) total += object->Object_51();
+    }
+    return total;
+}
+
+void cTSWinProcGiveGiftCatalog::Reload() {
+    for (uint32 i = 0; i < mItemsPerPage; i++) {
+        if (mItems[i].second) {
+            cRZAutoRefCount<cITSGiftThumbnail> thumbnail;
+            if (mItems[i].second->QueryInterface(0x32264781, (void**)thumbnail.AsPPObj())) {
+                cRZString name;
+                thumbnail->SetItem(0, 0, true, name);
+            }
+        }
+    }
+}
+
+cITSObject* cTSWinProcGiveGiftCatalog::GetCurrentInventoryOwner() {
+    cIGZUnknown* object = GetSimManager()->M26()->S29(mUnknown184);
+    if (object) {
+        cRZAutoRefCount<cITSObject> owner;
+        if (object->QueryInterface(0x5a69d3d5, (void**)owner.AsPPObj())) return owner;
+    }
+    return 0;
 }

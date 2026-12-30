@@ -248,7 +248,13 @@ public:
     virtual bool GetIsAnimating() = 0;  // guess
 };
 
-class cITSWinProcGradientFillBar : public cITSWinProcFillBar {};  // guess
+class cITSWinProcGradientFillBar : public cITSWinProcFillBar {  // guess
+public:
+    virtual void GradientFillBar_22();  // guess
+    virtual void GradientFillBar_23();  // guess
+    virtual void GradientFillBar_24();  // guess
+    virtual void CopyFilledImage();     // guess
+};
 
 class cIGZWinMessageFilter : public cIGZUnknown {  // guess
 public:
@@ -256,6 +262,7 @@ public:
 };
 
 float Interpolate(float value, float inMin, float inMax, float outMin, float outMax);  // guess
+bool CreateDisabledImage(cIGZBuffer* image, uint32 iid, void** out);  // guess
 
 __forceinline int RoundToInt(float value) {  // guess
     union {
@@ -292,6 +299,7 @@ public:
     virtual void SetAnimationImage(cIGZBuffer* image);
     virtual bool GetIsAnimating();
     virtual bool DoMessage(cIGZWin* window, cGZMessage& message);
+    virtual void CopyFilledImage();
 
     cITSWinProcFillBar& FillBar() { return *this; }  // guess
     void Step(int direction);  // guess
@@ -536,4 +544,11 @@ bool cTSWinProcGradientFillBar::DoMessage(cIGZWin* window, cGZMessage& message) 
             break;
     }
     return false;
+}
+
+void cTSWinProcGradientFillBar::CopyFilledImage() {
+    if (mBuffer28 && !mAltImage) {
+        CreateDisabledImage(reinterpret_cast<cIGZBuffer*>(mBuffer28.mPtr), 0x20732180,
+                            reinterpret_cast<void**>(&mAltImage));
+    }
 }
