@@ -142,6 +142,43 @@ public:
     T* mPtr;
 };
 
+template <class T>
+class cRefHolder {  // guess
+public:
+    // Not matching yet
+    cRefHolder(T* p = 0) : mPtr(p) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    cRefHolder(const cRefHolder& other) : mPtr(other.mPtr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    ~cRefHolder() {
+        if (mPtr) mPtr->Release();
+    }
+    // Not matching yet
+    cRefHolder& operator=(const cRefHolder& other) {
+        if (&other != this) operator=(other.mPtr);
+        return *this;
+    }
+    // Not matching yet
+    cRefHolder& operator=(T* p) {
+        if (p != mPtr) {
+            T* old = mPtr;
+            if (p) p->AddRef();
+            mPtr = p;
+            if (old) old->Release();
+        }
+        return *this;
+    }
+    // Not matching yet
+    T* operator->() const { return mPtr; }
+    // Not matching yet
+    operator T*() const { return mPtr; }
+    T* mPtr;
+};
+
 typedef std::pair<cRZAutoRefCount<cIGZWin>, cWinPtr<cIGZUnknown> > cThumbnailItem;  // guess
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
@@ -186,6 +223,7 @@ public:
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
 public:
+    virtual ~cTSWinProcGrid();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool DoWinProcMessage0(cIGZWin* window, cGZMessage& message);
     virtual uint32 AddRef();
@@ -248,6 +286,8 @@ public:
     virtual void Entry09();
     virtual void Entry10();
     virtual bool Equals(cITSModelMaterialEntry* other);  // guess
+    uint32 AddRef();   // guess
+    uint32 Release();  // guess
 };
 
 class cITSMaterialList {  // guess
@@ -419,12 +459,13 @@ public:
     uint32 mColumns;  // guess
     uint32 mSelected;  // guess
     uint32 mUnknown170;  // guess
-    std::vector<cITSModelMaterialEntry*> mMaterials;  // guess
+    std::vector<cRefHolder<cITSModelMaterialEntry> > mMaterials;  // guess
     cRZAutoRefCount<cIGZUnknown> mObject;  // guess
     cRZAutoRefCount<cITSObjectSelector> mSelector;  // guess
 };
 
 cTSWinProcMaterialCatalog::cTSWinProcMaterialCatalog() {}  // guess
+cTSWinProcMaterialCatalog::~cTSWinProcMaterialCatalog() {}  // guess
 
 bool cTSWinProcMaterialCatalog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -447,7 +488,6 @@ bool cTSWinProcMaterialCatalog::Init(void* a, void* b) {
     return cTSWinProcGrid::Init(a, b);
 }
 
-// Not matching yet
 bool cTSWinProcMaterialCatalog::Shutdown(void* a, void* b) {
     mMaterials.clear();
     mSelector = 0;
@@ -498,7 +538,9 @@ public:
     ~cThumbnailRef() {
         if (mPtr) mPtr->Release();
     }
+    // Not matching yet
     T* operator->() const { return mPtr; }
+    // Not matching yet
     operator T*() const { return mPtr; }
     T* mPtr;
 };
