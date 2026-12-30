@@ -235,7 +235,18 @@ public:
     uint32 mRefCount;                      // guess
 };
 
-class cITSObjectDialog : public cIGZUnknown {};          // guess
+class cITSObjectDialog : public cIGZUnknown {  // guess
+public:
+    virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void SetTarget(void* target);  // guess
+    virtual void Dialog06();
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Accept();  // guess
+    virtual void Dialog10();
+    virtual const cRZString& GetName();  // guess
+};
 class cITSWinProcGoOnHoneymoonDialog : public cIGZUnknown {};  // guess
 
 class cTSWinProcGoOnHoneymoonDialog : public cRZWinProc4,
@@ -244,6 +255,10 @@ class cTSWinProcGoOnHoneymoonDialog : public cRZWinProc4,
 public:
     cTSWinProcGoOnHoneymoonDialog();
     virtual ~cTSWinProcGoOnHoneymoonDialog() throw();
+    virtual void Accept();  // guess
+    virtual const cRZString& GetName();  // guess
+    virtual void SetTarget(void* target);  // guess
+
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -389,4 +404,19 @@ bool cTSWinProcGoOnHoneymoonDialog::GetAndConfigureDefaultListBox(uint32 id, uin
         }
     }
     return false;
+}
+
+void cTSWinProcGoOnHoneymoonDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+const cRZString& cTSWinProcGoOnHoneymoonDialog::GetName() {
+    static cRZString name;
+    return name;
+}
+
+void cTSWinProcGoOnHoneymoonDialog::SetTarget(void* target) {
+    mStatus = 0;
+    mResult = static_cast<cITSResultList*>(target);
 }
