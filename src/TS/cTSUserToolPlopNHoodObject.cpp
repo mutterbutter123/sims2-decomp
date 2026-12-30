@@ -680,16 +680,13 @@ void cTSUserToolPlopNeighborhoodObject::DeleteNewObject() {
     if (mNeighborhood) mNeighborhood->SetCursorMode(1);
 }
 
-// Not matching yet
 bool cTSUserToolPlopNeighborhoodObject::DoMessage(cIGZMessage2* message) {
     if (!message) return false;
-    bool handled = false;
     cRefHolder<cIGZMessage2Standard> standard;
-    if (message->QueryInterface(0x65297976, standard.AsPPVoid()) && message->GetType() == 0xdf) {
-        RotateOccupant(standard->GetData1() == 1);
-        handled = true;
-    }
-    return handled;
+    if (!message->QueryInterface(0x65297976, standard.AsPPVoid())) return false;
+    if (message->GetType() != 0xdf) return false;
+    RotateOccupant(standard->GetData1() == 1);
+    return true;
 }
 
 // Not matching yet

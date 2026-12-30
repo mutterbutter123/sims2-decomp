@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include <string>
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 class cIGZAllocator : public cIGZUnknown {  // guess
 public:
@@ -49,6 +50,19 @@ class cIGZMessage2;
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
+    virtual void Win_3(); virtual void Win_4(); virtual void Win_5(); virtual void Win_6();
+    virtual void Win_7(); virtual void Win_8(); virtual void Win_9(); virtual void Win_10();
+    virtual void Win_11(); virtual void Win_12(); virtual void Win_13(); virtual void Win_14();
+    virtual void Win_15(); virtual void Win_16(); virtual void Win_17(); virtual void Win_18();
+    virtual void Win_19(); virtual void Win_20(); virtual void Win_21(); virtual void Win_22();
+    virtual void Win_23(); virtual void Win_24(); virtual void Win_25(); virtual void Win_26();
+    virtual void Win_27(); virtual void Win_28(); virtual void Win_29(); virtual void Win_30();
+    virtual void Win_31(); virtual void Win_32(); virtual void Win_33(); virtual void Win_34();
+    virtual void Win_35(); virtual void Win_36(); virtual void Win_37(); virtual void Win_38();
+    virtual void Win_39(); virtual void Win_40(); virtual void Win_41(); virtual void Win_42();
+    virtual void Win_43(); virtual void Win_44(); virtual void Win_45(); virtual void Win_46();
+    virtual void Win_47(); virtual void Win_48();
+    virtual void SetText(const cRZString& text);  // guess
 };
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
@@ -252,6 +266,50 @@ public:
     cIGZUnknown* mPtr;
 };
 
+class cTSGameMode {  // guess
+public:
+    virtual void Game00(); virtual void Game01(); virtual void Game02(); virtual void Game03();
+    virtual void Game04(); virtual void Game05(); virtual void Game06(); virtual void Game07();
+    virtual void Game08(); virtual void Game09(); virtual void Game10(); virtual void Game11();
+    virtual void Game12(); virtual void Game13(); virtual void Game14(); virtual void Game15();
+    virtual void Game16(); virtual void Game17(); virtual void Game18(); virtual void Game19();
+    virtual void Game20(); virtual void Game21(); virtual void Game22(); virtual void Game23();
+    virtual void Game24(); virtual void Game25(); virtual void Game26(); virtual void Game27();
+    virtual void Game28();
+    virtual uint32 GetSpecies();  // guess
+};
+cTSGameMode* GetGameMode();  // guess
+cIGZString* GetSpeciesName(uint32 species);  // guess
+
+class cIGZSimObject : public cIGZUnknown {  // guess
+public:
+    virtual void S03(); virtual void S04(); virtual void S05(); virtual void S06();
+    virtual void S07(); virtual void S08();
+    virtual cIGZSimObject* S09();  // guess
+    virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13();
+    virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17();
+    virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21();
+    virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25();
+    virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29();
+    virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33();
+    virtual void S34(); virtual void S35(); virtual void S36();
+    virtual bool S37();  // guess
+    virtual bool S38();  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void M03(); virtual void M04(); virtual void M05(); virtual void M06();
+    virtual void M07(); virtual void M08(); virtual void M09(); virtual void M10();
+    virtual void M11(); virtual void M12(); virtual void M13(); virtual void M14();
+    virtual cIGZSimObject* M15();  // guess
+    virtual void M16(); virtual void M17(); virtual void M18(); virtual void M19();
+    virtual void M20(); virtual void M21(); virtual void M22(); virtual void M23();
+    virtual void M24(); virtual void M25();
+    virtual cIGZSimObject* M26();  // guess
+};
+cIGZSimManager* GetSimManager();  // guess
+
 class cTSSimulatorMode {  // guess
 public:
     virtual void Sim00(); virtual void Sim01(); virtual void Sim02(); virtual void Sim03();
@@ -299,6 +357,7 @@ void SetWindowVisible(cIGZWin* window, uint32 id, bool visible);  // guess
 void SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);  // guess
 bool IsBuildLocked();                                             // guess
 
+
 class cTSWinProcUCP : public cRZWinProc4, public cITSWinProcUCP, public cIGZMessageTarget2 {
 public:
     virtual ~cTSWinProcUCP();
@@ -313,7 +372,7 @@ public:
     virtual bool Deactivate();
     virtual cIGZWin* GetCachedWindow(uint32 id);
 
-    void onSelectedPersonChanged();                                        // guess
+    bool onSelectedPersonChanged();                                        // guess
     void onSelectableSimsChanged();                                        // guess
     void onFundsChanged();                                                 // guess
     bool onBtnDepressionChanged(cIGZWin* window, const cGZMessage& message);  // guess
@@ -321,6 +380,7 @@ public:
     bool onLevelChanged();                                                 // guess
     bool onWallChanged();                                                  // guess
     bool onModeChanged();                                                  // guess
+    bool GetFlag64();                                                      // guess
 
     cTSWinProcUCP();
     static cITSWinProcUCP* Create();                                       // guess
@@ -336,9 +396,12 @@ public:
     cUCPPanelA* mPanelC;                 // guess
     uint32 m38;                          // guess
     cUCPPanelB* mPanelB;                 // guess
-    char pad40[0x1c];                    // guess
+    char pad40[0x18];                    // guess
+    cIGZWin* mField58;                   // guess
     cIGZWin* mWindow;                    // guess
-    char pad58[8];                       // guess
+    char pad60[4];                       // guess
+    bool mbField64;                      // guess
+    char pad65[3];                       // guess
     int mMode;                           // guess
     uint32 m64;                          // guess
     bool mbCeilings;                     // guess
@@ -536,4 +599,36 @@ uint32 cTSWinProcUCP::PanelClass(int index) {
     case 5: return 0x57d98e37;
     }
     return 0;
+}
+
+bool cTSWinProcUCP::onSelectedPersonChanged() {
+    cTSGameMode* mode = GetGameMode();
+    if (mode && mField58) {
+        cRZString name(*static_cast<const cRZString*>(GetSpeciesName(mode->GetSpecies())));
+        mField58->SetText(name);
+    }
+    return true;
+}
+
+void cTSWinProcUCP::onFundsChanged() {
+    if (!mWindow) return;
+    mMode = 0;
+    mbField64 = false;
+    cIGZSimManager* simManager = GetSimManager();
+    if (simManager) {
+        cIGZSimObject* object = simManager->M26();
+        if (object) {
+            bool flag = object->S37();
+            mbField64 = !flag;
+            if (!flag) {
+                cIGZSimObject* panel = simManager->M15();
+                if (panel) {
+                    cIGZSimObject* child = panel->S09();
+                    if (child) mMode = child->S38() ? 1 : 2;
+                }
+            }
+        }
+    }
+    SetWindowVisible(mWindow, 0x37d97b25, GetFlag64());
+    onWallChanged();
 }

@@ -1,9 +1,55 @@
 // cTSCameraParserState: console commands that build camera controllers.
+#include <map>
+#include <string>
 #include <vector>
 
 #include "IGZUnknown.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
+
+template <class T>
+class cRZAllocator {  // guess
+public:
+    typedef T value_type;
+    // Not matching yet
+    cRZAllocator() {}
+    template <class U>
+    // Not matching yet
+    cRZAllocator(const cRZAllocator<U>&) {}
+    T* allocate(size_t count, int flags = 0);
+    void deallocate(T* ptr, size_t);
+    // Not matching yet
+    bool operator==(const cRZAllocator&) const { return true; }
+    // Not matching yet
+    bool operator!=(const cRZAllocator&) const { return false; }
+};
+
+typedef std::vector<float, cRZAllocator<float> > cFloatList;  // guess
+typedef std::map<uint32, float, std::less<uint32>, cRZAllocator<std::pair<const uint32, float> > > cParameterMap;  // guess
+
+struct cCameraType {  // guess
+    uint32 mUnknown00;  // guess
+    std::string mName;  // guess
+    long mType;         // guess
+    uint32 mUnknown20;  // guess
+};
+
+struct cCamera {  // guess
+    long mType;
+    cFloatList mDistances;
+    char mData10[0x18];
+    cFloatList mFOVs;
+    char mData34[0x18];
+    long mDefaultZoom;
+    cFloatList mOrientations;
+    long mDefaultOrientation;
+    long mSmoothingIn;
+    long mSmoothingOut;
+    float mSlope;
+    float mWheel;
+    std::vector<float> mConstraints;
+    cParameterMap mParameters;
+};
 
 class cRZUnknown : public cIGZUnknown {
 public:
@@ -44,7 +90,8 @@ public:
     virtual uint32 Release();
     virtual void CreateNewSmoothSims1Controller(void** out);
 
-    uint32 mData[6];  // guess
+    std::vector<cCamera> mCameras;  // 0x10  guess
+    std::vector<cCameraType> mTypes;  // 0x1c  guess
 };
 
 // guess
