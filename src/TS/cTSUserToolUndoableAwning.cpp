@@ -79,7 +79,7 @@ public:
 
     void AnnounceChanges();  // guess
     void ExchangeAwnings();
-    void ExchangeSelf();  // guess
+    uint32 ExchangeSelf();  // guess
     void ExchangeAwning(cAwningTile* tile);  // guess
 
     cAwningTile* mTilesBegin;  // guess
@@ -110,9 +110,10 @@ void cTSUserToolUndoableAwning::ExchangeAwnings() {
     }
 }
 
-void cTSUserToolUndoableAwning::ExchangeSelf() {
+uint32 cTSUserToolUndoableAwning::ExchangeSelf() {  // guess
     ExchangeAwnings();
     AnnounceChanges();
+    return 0;
 }
 
 // Not matching yet
