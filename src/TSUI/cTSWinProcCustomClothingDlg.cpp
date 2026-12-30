@@ -1,6 +1,7 @@
 // cTSWinProcCustomClothingDialog: the dialog for choosing custom clothing.
 #include <set>
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 struct cGZMessage {  // guess
     uint32 m0;     // guess
@@ -104,7 +105,18 @@ public:
     virtual bool HasKey(const cGZPersistResourceKey& key) = 0;  // guess
 };
 
-class cITSObjectDialog : public cIGZUnknown {};  // guess
+class cITSObjectDialog : public cIGZUnknown {  // guess
+public:
+    virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void SetTarget(void* target);  // guess
+    virtual void Dialog06();
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Accept();  // guess
+    virtual void Dialog10();
+    virtual const cRZString& GetName();  // guess
+};
 
 class cTSWinProcCustomClothingDialog : public cRZWinProc4,
                                        public cITSWinProcCustomClothingDialog,
@@ -112,6 +124,10 @@ class cTSWinProcCustomClothingDialog : public cRZWinProc4,
 public:
     cTSWinProcCustomClothingDialog();
     virtual ~cTSWinProcCustomClothingDialog();
+    virtual void Accept();  // guess
+    virtual const cRZString& GetName();  // guess
+    virtual void SetTarget(void* target);  // guess
+
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -143,7 +159,8 @@ public:
     int mOutfitSelection;                              // guess
     int mPageSelection;                                // guess
     int mStatus;                                       // guess
-    uint32 mUnknown120[14];                            // guess
+    void* mTarget;                                    // guess
+    uint32 mUnknown124[13];                            // guess
     int mAgeBase;                                      // guess
     int mOutfitBase;                                   // guess
     int mPageBase;                                     // guess
@@ -282,4 +299,19 @@ bool cTSWinProcCustomClothingDialog::SelectCategory(uint32 id) {
 bool cTSWinProcCustomClothingDialog::HasKey(const cGZPersistResourceKey& key) {
     std::set<cGZPersistResourceKey>::iterator it = mKeys.find(key);
     return it != mKeys.end();
+}
+
+void cTSWinProcCustomClothingDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+const cRZString& cTSWinProcCustomClothingDialog::GetName() {
+    static cRZString name;
+    return name;
+}
+
+void cTSWinProcCustomClothingDialog::SetTarget(void* target) {
+    mStatus = 0;
+    mTarget = target;
 }

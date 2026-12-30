@@ -234,6 +234,7 @@ public:
     virtual void Refresh();                                             // guess
 
     void SetStyle(uint32 flag, bool value);                             // guess
+    void Attach(cIGZWin* window, uint32 flags);                         // guess
     void UpdateSelection();                                             // guess
     void SelectIndex(int index, bool select, bool keep, bool notify);   // guess
 
@@ -274,7 +275,10 @@ public:
     T* mPtr;
 };
 
-class cTSWinProcGrid2 : public cTSWinProcGrid {};
+class cTSWinProcGrid2 : public cTSWinProcGrid {
+public:
+    cTSWinProcGrid2();
+};
 
 class cITSGameTip : public cIGZUnknown {  // guess
 public:
@@ -300,7 +304,7 @@ public:
 
 class cTSWinProcGameTipsGrid : public cTSWinProcGrid2 {
 public:
-    cTSWinProcGameTipsGrid();
+    cTSWinProcGameTipsGrid(cIGZWin* window);
     virtual ~cTSWinProcGameTipsGrid();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool SetThumbnailItem(cThumbnailItem& item, uint32 index);
@@ -309,10 +313,20 @@ public:
     virtual void Refresh();
     virtual cTSWinProcGameTipThumbnail* CreateThumbnail();  // guess
 
+    void SetTips(void* tips, bool update);  // guess
+
     const cTSGameTipList* mGameTips;  // guess
 };
 
-cTSWinProcGameTipsGrid::cTSWinProcGameTipsGrid() {}  // guess
+cTSWinProcGameTipsGrid::cTSWinProcGameTipsGrid(cIGZWin* window) : mGameTips(0) {  // guess
+    SetStyle(4, true);
+    if (window) Attach(window, 0);
+}
+
+void cTSWinProcGameTipsGrid::SetTips(void* tips, bool update) {  // guess
+    mGameTips = (const cTSGameTipList*)tips;
+    if (update) Refresh();
+}
 
 cTSWinProcGameTipsGrid::~cTSWinProcGameTipsGrid() {}
 

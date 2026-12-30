@@ -6,6 +6,7 @@ struct cGZMessage;
 class cRZStopwatch {
 public:
     void Restart();
+    ~cRZStopwatch();
 
     uint32 mUnits;  // guess
     unsigned __int64 mStart;  // guess
@@ -243,7 +244,7 @@ public:
     virtual void Win148();
     virtual void Win149();
     virtual void Win150();
-    virtual void Win151();
+    virtual bool OnKeyDown(long key, long modifiers);  // guess
     virtual void Win152();
     virtual void Win153();
     virtual void Win154();
@@ -262,7 +263,7 @@ public:
     virtual void Win167();
     virtual void Win168();
     virtual void Win169();
-    virtual void Win170();
+    virtual ~cIGZWin();
     virtual void Win171();
     virtual void Win172();
 };
@@ -324,8 +325,10 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual ~cGZWinSpinner();  // guess
     virtual bool Init();
     virtual bool Shutdown();
+    virtual bool OnKeyDown(long key, long modifiers);  // guess
     virtual bool Win155(long x, long y, long modifiers);  // guess
     virtual bool Win157(long x, long y, long modifiers);  // guess
     virtual bool Win159(long x, long y, long modifiers);  // guess
@@ -389,6 +392,7 @@ public:
     unsigned char mGutterX;
     unsigned char mGutterY;
     uint32 mOutlineColors[4];
+    char mUnknown188[8];  // guess
 };
 
 bool cGZWinSpinner::QueryInterface(uint32 id, void** out) {
@@ -736,4 +740,27 @@ bool cGZWinSpinner::set_spinner_flag(long flag, bool value) {
         break;
     }
     return true;
+}
+
+cGZWinSpinner::~cGZWinSpinner() {
+    Shutdown();
+}
+
+bool cGZWinSpinner::OnKeyDown(long key, long modifiers) {
+    switch (key) {
+    case 0x23:
+        static_cast<cIGZWinSpinner&>(*this).SetValue(mMax);
+        return true;
+    case 0x24:
+        static_cast<cIGZWinSpinner&>(*this).SetValue(mMin);
+        return true;
+    case 0x26:
+        static_cast<cIGZWinSpinner&>(*this).SetValue(mValue + mStepSize);
+        return true;
+    case 0x28:
+        static_cast<cIGZWinSpinner&>(*this).SetValue(mValue - mStepSize);
+        return true;
+    default:
+        return SendNotify(mID, 5, reinterpret_cast<cIGZWin*>(key), modifiers, 0);
+    }
 }

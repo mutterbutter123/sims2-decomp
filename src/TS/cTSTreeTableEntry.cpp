@@ -39,15 +39,15 @@ public:
     virtual void EntryUnknown23();
     virtual void SetOverrideDisable(bool enabled);  // guess
     virtual void EntryUnknown25();
-    virtual void EntryUnknown26();
+    virtual void SetPreferredByFurious(bool enabled);  // guess
     virtual void EntryUnknown27();
-    virtual void EntryUnknown28();
+    virtual void SetTypeSubQueue(bool enabled);  // guess
     virtual void EntryUnknown29();
-    virtual void EntryUnknown30();
+    virtual void SetResetMotiveDecay(bool enabled);  // guess
     virtual void EntryUnknown31();
     virtual void EntryUnknown32();
     virtual void EntryUnknown33();
-    virtual void EntryUnknown34();
+    virtual void SetParentalControl(bool enabled);  // guess
     virtual void EntryUnknown35();
     virtual void EntryUnknown36();
     virtual void EntryUnknown37();
@@ -64,7 +64,7 @@ public:
     virtual void EntryUnknown48();
     virtual void EntryUnknown49();
     virtual void EntryUnknown50();
-    virtual void EntryUnknown51();
+    virtual void SetFlag22(bool enabled);  // guess
     virtual int GetItemCount(int group);  // guess
     virtual void* GetMotiveAdDelta(int a, int b);  // guess
     virtual void* GetMotiveAdMin(int a, int b);  // guess
@@ -122,6 +122,11 @@ public:
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
     virtual uint32 GetGZCLSID();
+    virtual void SetPreferredByFurious(bool enabled);  // guess
+    virtual void SetResetMotiveDecay(bool enabled);  // guess
+    virtual void SetParentalControl(bool enabled);  // guess
+    virtual void SetTypeSubQueue(bool enabled);  // guess
+    virtual void SetFlag22(bool enabled);  // guess
     virtual void SetFlag(uint32 mask, bool enabled);  // guess
     virtual int GetItemCount(int group);  // guess
     virtual bool MatchesKey(uint32 id, int value, uint32 index);  // guess
@@ -272,4 +277,29 @@ void cTSTreeTableEntry::SetDebugOnly(bool enabled) {
 void cTSTreeTableEntry::SetAutoFirstSelect(bool enabled) {
     mFlags &= ~0x100;
     if (enabled) mFlags |= 0x100;
+}
+
+void cTSTreeTableEntry::SetPreferredByFurious(bool enabled) {
+    mFlags &= ~0x800000;
+    if (enabled) mFlags |= 0x800000;
+}
+
+void cTSTreeTableEntry::SetResetMotiveDecay(bool enabled) {
+    mFlags &= ~0x80000;
+    if (enabled) mFlags |= 0x80000;
+}
+
+void cTSTreeTableEntry::SetParentalControl(bool enabled) {
+    mFlags &= ~0x20000;
+    if (enabled) mFlags |= 0x20000;
+}
+
+void cTSTreeTableEntry::SetTypeSubQueue(bool enabled) {
+    mFlags &= ~0x8000;
+    if (enabled) mFlags |= 0x8000;
+}
+
+void cTSTreeTableEntry::SetFlag22(bool enabled) {
+    mFlags &= ~0x400000;
+    if (enabled) mFlags |= 0x400000;
 }
