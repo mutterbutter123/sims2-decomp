@@ -21056,14 +21056,21 @@
  "src/TS/cTSUserToolMoveLot.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSUserToolMoveLot@@UAE@XZ": "a06ad685",
    "??_GcTSUserToolMoveLot@@UAEPAXI@Z": "a06ad6de",
    "?Init@cTSUserToolMoveLot@@UAE_NPAVcIGZVariant@@@Z": "a06adcfd",
    "?KeyCommand@cTSUserToolMoveLot@@UAE_NPAVcIGZMessage2@@_N@Z": "a06ade02",
+   "?OnLeftDown@cTSUserToolMoveLot@@QAEXABUcTSLocation@@@Z": "a06ad700",
    "?OnMouseEventInternal@cTSUserToolMoveLot@@UAE_NIIABUcTSLocation@@@Z": "a06adec8",
    "?RestoreImposterToOriginalState@cTSUserToolMoveLot@@QAEXXZ": "a06adf03",
-   "?Shutdown@cTSUserToolMoveLot@@UAE_NXZ": "a06adff4"
+   "?Shutdown@cTSUserToolMoveLot@@UAE_NXZ": "a06adff4",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSUserToolMoveLot@@UAE@XZ": "a0d18d70"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolMoveLotToCatalog.cpp": {
@@ -21078,13 +21085,18 @@
  "src/TS/cTSUserToolNHoodEyedropper.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSUserToolNHoodEyedropper@@UAE@XZ": "a06c0675",
    "??_GcTSUserToolNHoodEyedropper@@UAEPAXI@Z": "a06c06c7",
    "?Init@cTSUserToolNHoodEyedropper@@UAE_NPAVcIGZVariant@@@Z": "a06c0879",
    "?KeyCommand@cTSUserToolNHoodEyedropper@@UAE_NPAVcIGZMessage2@@_N@Z": "a06c08b4",
+   "?OnMouseDown@cTSUserToolNHoodEyedropper@@QAEXABUcTSLocation@@@Z": "a06c0913",
    "?OnMouseEventInternal@cTSUserToolNHoodEyedropper@@UAE_NIIABUcTSLocation@@@Z": "a06c08d8",
+   "?OnMouseMove@cTSUserToolNHoodEyedropper@@QAEXABUcTSLocation@@@Z": "a06c0936",
    "?Shutdown@cTSUserToolNHoodEyedropper@@UAE_NXZ": "a06c0afc"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSUserToolNHoodEyedropper@@UAE@XZ": "a0d18b40"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolNeighborhoodMoveIn.cpp": {
