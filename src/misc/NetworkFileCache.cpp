@@ -68,6 +68,8 @@ public:
 
     void DropExpired();
     bool RemoveFile(const cRZString* name);
+    void SaveList();       // guess
+    void DropAll();        // guess
 
     struct HashURL {
         // Not matching yet
@@ -108,4 +110,32 @@ int NetworkFileCache::GetStoreTime(const cRZString* url) {
     NetworkFileCacheEntry* entry;
     if (FindEntry(url, &entry)) return entry->mStoreTime;
     return 0;
+}
+
+bool NetworkFileCache::Shutdown() {
+    if (mReady) {
+        SaveList();
+        DropAll();
+        mReady = false;
+    }
+    return true;
+}
+
+bool NetworkFileCache::FindEntry(const cRZString* url, NetworkFileCacheEntry** entry) {
+    EntryMap::iterator it = mEntries.find(*url);
+    if (it != mEntries.end()) {
+        if (entry)
+            *entry = &it->second;
+        return true;
+    }
+    return false;
+}
+
+bool NetworkFileCache::GetEntry(const cRZString* url, NetworkFileCacheEntry* entry) {
+    EntryMap::iterator it = mEntries.find(*url);
+    if (it != mEntries.end()) {
+        *entry = it->second;
+        return true;
+    }
+    return false;
 }
