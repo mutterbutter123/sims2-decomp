@@ -192,7 +192,7 @@ public:
 
 class cIGZWinAnimation : public cIGZUnknown {  // guess
 public:
-    virtual void WinAnimation_03();
+    virtual cIGZWin* WinAnimation_03();
     virtual void WinAnimation_04();
     virtual void WinAnimation_05();
     virtual void WinAnimation_06();
@@ -575,4 +575,31 @@ void cTSWinProcWantThumbnail::SetLocked(bool locked) {
 void cTSWinProcWantThumbnail::EnableClicks(bool enable) {
     mbClicksEnabled = enable;
     if (mButton) SetButtonEnabled(mButton, 0xe, enable);
+}
+
+void cTSWinProcWantThumbnail::StopAnimations() {
+    if (mWantAnimation) {
+        mWantAnimation->WinAnimation_17();
+        mWantAnimation->WinAnimation_03()->HideWindow();
+    }
+    if (mFearAnimation) {
+        mFearAnimation->WinAnimation_17();
+        mFearAnimation->WinAnimation_03()->HideWindow();
+    }
+    if (mGlow) {
+        mGlow->WinAnimation_17();
+        mGlow->WinAnimation_03()->HideWindow();
+    }
+    if (mFulfilledGlow) {
+        mFulfilledGlow->WinAnimation_17();
+        mFulfilledGlow->WinAnimation_03()->HideWindow();
+    }
+    if (mWantClick) {
+        mWantClick->WinAnimation_17();
+        mWantClick->WinAnimation_03()->HideWindow();
+    }
+    if (mFearClick) {
+        mFearClick->WinAnimation_17();
+        mFearClick->WinAnimation_03()->HideWindow();
+    }
 }
