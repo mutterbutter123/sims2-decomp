@@ -12820,11 +12820,18 @@
  "src/TS/cTSAudioSmallMethods.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSAudioAmbiencePrimitiveAggregate@@UAE@XZ": "a0243ab0",
+   "??_GcTSAudioAmbiencePrimitiveAggregate@@UAEPAXI@Z": "a0243abe",
    "?GetListBoxID@cTSUIWinListBox@@UAEIXZ": "a07d590e",
+   "?GetValue@cTSAudioAmbiencePrimitiveAggregate@@UAEMXZ": "a0243bb4",
    "?QueryInterface@cTSAudioAmbienceSceneNode@@UAE_NIPAPAX@Z": "a0237da7",
    "?QueryInterface@cTSAudioSoundStitcherInstance@@UAE_NIPAPAX@Z": "a024479d",
    "?QueryInterface@cTSUINotificationPresentationStrategy@@UAE_NIPAPAX@Z": "a07acd3f",
    "?Shutdown@cTSAudioAmbiencePrimitiveAggregate@@UAE_NXZ": "a0243b73",
+   "?Update@cTSAudioAmbiencePrimitiveAggregate@@UAEXJ@Z": "a0243b7e",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@VcNeighborRef@@V?$allocator@VcNeighborRef@@@std@@@std@@AAEXXZ": "a022586c",
    "?clear@?$vector@VcNeighborRef@@V?$allocator@VcNeighborRef@@@std@@@std@@QAEXXZ": "a0225aac"
   },
   "locals": {},
