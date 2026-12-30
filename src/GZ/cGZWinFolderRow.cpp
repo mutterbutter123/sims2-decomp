@@ -173,7 +173,7 @@ public:
     virtual void Win73();
     virtual void Win74();
     virtual void Win75();
-    virtual void Win76();
+    virtual void Win76(void* owner, long* x, long* y);  // guess
     virtual void Win77();
     virtual void Win78();
     virtual void Win79();
@@ -252,7 +252,7 @@ public:
     virtual void Win152();
     virtual void Win153();
     virtual void Win154();
-    virtual void Win155();
+    virtual void OnMouseDown(long x, long y, uint32 flags);  // guess
     virtual void Win156();
     virtual void Win157();
     virtual void Win158();
@@ -263,7 +263,7 @@ public:
     virtual void Win163();
     virtual void Win164();
     virtual void Win165();
-    virtual void Win166();
+    virtual void Win166(void* owner, long a, long b, long c, uint32 flags);  // guess
     virtual void Win167();
     virtual void Win168();
     virtual void Win169();
@@ -279,7 +279,9 @@ public:
     virtual bool Shutdown();
     bool IsVisible();
 
-    char mUnknown04[0xf4];
+    char mUnknown04[0x54];
+    void* mpUnknown58;  // guess
+    char mUnknown5c[0x9c];
 };
 
 struct tFolderTab {
@@ -324,6 +326,7 @@ public:
     virtual bool GetSelectedTabID(unsigned long& id);
     virtual bool SelectTab(const cIGZString& name);
     virtual bool SelectTab(unsigned long id);
+    virtual void OnMouseDown(long x, long y, uint32 flags);  // guess
 
     cGZWin& Window() { return *this; }
 
@@ -336,6 +339,18 @@ public:
     int mSelected;          // 0x118  guess
     uint32 mTabCount;       // 0x11c  guess
 };
+
+void cGZWinFolderRow::OnMouseDown(long x, long y, uint32 flags) {
+    int index = 0;
+    for (tFolderList::iterator it = mTabs.begin(); it != mTabs.end(); ++it, ++index) {
+        if (x >= it->mArea.mLeft && x <= it->mArea.mRight) {
+            mSelected = index;
+            break;
+        }
+    }
+    Window().Win76(mpUnknown58, &x, &y);
+    Window().Win166(mpUnknown58, 7, x, y, flags);
+}
 
 bool cGZWinFolderRow::QueryInterface(uint32 id, void** out) {
     switch (id) {
