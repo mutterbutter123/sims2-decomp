@@ -8,7 +8,10 @@
 // that ??_G is emitted here.
 #include "cTSConfigTargets.h"
 
+// The game folds every smart-pointer assignment into one shared instantiation;
+// this unit does not own that address, so it is not registered here.
 template <class T>
+// Not matching yet
 cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
     if (other != mPtr) {
         T* old = mPtr;
