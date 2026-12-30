@@ -1,4 +1,5 @@
 // cTSWinProcPanelTraits: the personality traits sub-panel of the control panel.
+#include <map>
 #include "cRZAutoRefCount.h"
 
 struct cGZMessage {  // guess
@@ -146,6 +147,8 @@ public:
 
 class cTSWinProcUCPSubPanel : public cRZWinProc4, public cITSWinProcUCPSubPanel {  // guess
 public:
+    cTSWinProcUCPSubPanel();
+    virtual ~cTSWinProcUCPSubPanel();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -166,16 +169,27 @@ public:
 class cTSSimulator;
 class cTerrainMessageRegistration {
 public:
+    cTerrainMessageRegistration();
+    ~cTerrainMessageRegistration();
     void Attach(cIGZMessageTarget2* target, int flags);
     void RemoveAll(cIGZMessageTarget2* target, int flags);
+    bool NeedsNotification(uint32 id);  // guess
     uint32 mData[2];
 };
 
-class cUIDragHelper {  // guess
+class cUIDragHelperBase {  // guess
+public:
+    cUIDragHelperBase();
+    virtual void Attach(int flags, cIGZWin* window);  // guess
+    virtual void Detach(int flags, cIGZWin* window);  // guess
+    std::map<short, short> mMap;                      // guess
+};
+
+class cUIDragHelper : public cUIDragHelperBase {  // guess
 public:
     virtual void Attach(int flags, cIGZWin* window);  // guess
     virtual void Detach(int flags, cIGZWin* window);  // guess
-    uint32 mData[2];
+    void ListenForWindowMessage(uint32 id);           // guess
 };
 
 class cITSSimObject {  // guess
@@ -283,18 +297,31 @@ public:
 class cITSCatalogOwner;
 bool CheckOwnerTree(cITSCatalogOwner* owner);  // guess
 
-class cTSTraitButtons {  // guess
+class cTSUITraitsCtrl {  // guess
 public:
-    virtual void Buttons00();
+    cTSUITraitsCtrl();
+    virtual ~cTSUITraitsCtrl();
+    uint32 mData[5];  // guess
+};
+
+class cTSTraitButtons : public cTSUITraitsCtrl {  // guess
+public:
+    cTSTraitButtons();
     void Init(cIGZWin* window, uint32 id);  // guess
     void Clear();                           // guess
-    char mData[0x14];                       // guess
+};
+
+class cTSTraitBar {  // guess
+public:
+    cTSTraitBar();
+    ~cTSTraitBar();
+    char mData[0x24];  // guess
 };
 
 class cTSTraitBars {  // guess
 public:
     void Init();  // guess
-    char mData[0x1d4];  // guess
+    cTSTraitBar mBars[13];  // guess
 };
 
 class cITSWinProcPanelTraits : public cIGZUnknown {};  // guess
@@ -327,7 +354,10 @@ public:
     void UpdateTraits();   // guess
 };
 
-cTSWinProcPanelTraits::cTSWinProcPanelTraits() {}  // guess
+cTSWinProcPanelTraits::cTSWinProcPanelTraits() {
+    mDragHelper.ListenForWindowMessage(0x114a895b);
+    mRegistration.NeedsNotification(0x82);
+}
 
 cTSWinProcPanelTraits::~cTSWinProcPanelTraits() {}
 

@@ -29397,6 +29397,10 @@
  "src/TSUI/cTSWinProcPanelTraits.cpp": {
   "category": "game",
   "functions": {
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBFF@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFF@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBFF@std@@PAX@std@@@1@@Z": "a01c024b",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBFF@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFF@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBFF@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBFF@std@@PAX@1@@Z": "a01c026b",
+   "??0cTSWinProcPanelTraits@@QAE@XZ": "a078bc6c",
+   "??1cTSWinProcPanelTraits@@UAE@XZ": "a078bd31",
    "??_GcTSWinProcPanelTraits@@UAEPAXI@Z": "a078bdd5",
    "?DoMessage@cTSWinProcPanelTraits@@UAE_NPAVcIGZMessage2@@@Z": "a078bdf7",
    "?DoWinProcMessage@cTSWinProcPanelTraits@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a078beac",
@@ -29407,6 +29411,8 @@
    "?onCommand@cTSWinProcPanelTraits@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a078c29c"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcPanelTraits@@QAE@XZ": "a0d674fb",
+   "__ehhandler$??1cTSWinProcPanelTraits@@UAE@XZ": "a0d18b00",
    "__ehhandler$?DoMessage@cTSWinProcPanelTraits@@UAE_NPAVcIGZMessage2@@@Z": "a0d2101d"
   },
   "profile": "cpp_size"
