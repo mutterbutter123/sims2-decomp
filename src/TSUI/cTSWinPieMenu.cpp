@@ -77,6 +77,7 @@ struct cPieData {  // guess
 
 class cTSWinPieMenu : public cGZWin, public cITSWinPieMenu {
 public:
+    virtual ~cTSWinPieMenu();
     virtual bool DoMessage(cGZMessage& message);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool Shutdown();
@@ -87,6 +88,9 @@ public:
     virtual bool SetSpawned(bool spawned);
     virtual bool EnableFacialExpressions(bool enabled);
     virtual void SetMenuDepth(unsigned long depth);
+    virtual bool OnKeyDown(long key, long modifiers);       // guess
+    virtual bool OnMouseDown(long x, long y, long flags);   // guess
+    void EndModalWithMessage(uint32 message);               // guess
 
     long mUnknownFC[3];                             // guess
     long mOriginX;                                  // guess
@@ -109,7 +113,10 @@ public:
     cRZAutoRefCount<cIGZUnknown> mUnknown1f4;       // guess
     long mUnknown1f8[16];                           // guess
     bool mbSpawned;                                 // guess
-    long mUnknown23c[10];                           // guess
+    unsigned char mUnknown239[3];                   // guess
+    unsigned char mUnknown23c;                      // guess
+    bool mbUnknown23d;                              // guess
+    unsigned char mUnknown23e[38];                  // guess
     std::list<cPieData> mItems;                     // guess
     long mUnknown26c[6];                            // guess
     cRZAutoRefCount<cIGZUnknown> mUnknown284;       // guess
@@ -182,3 +189,22 @@ bool cTSWinPieMenu::EnableFacialExpressions(bool enabled) {
 void cTSWinPieMenu::SetMenuDepth(unsigned long depth) {
     mMenuDepth = depth;
 }
+
+bool cTSWinPieMenu::OnKeyDown(long key, long modifiers) {
+    if (key == 9)
+        EndModalWithMessage(0x16cce0e7);
+    else if (key != 0x10)
+        EndModalWithMessage(0x16cce0e5);
+    return true;
+}
+
+bool cTSWinPieMenu::OnMouseDown(long x, long y, long flags) {
+    if (mUnknownFC[0] == -1)
+        EndModalWithMessage(0x16cce0e5);
+    else
+        mbUnknown23d = true;
+    return true;
+}
+
+// Not matching yet
+cTSWinPieMenu::~cTSWinPieMenu() {}
