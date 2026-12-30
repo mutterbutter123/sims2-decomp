@@ -647,6 +647,8 @@ public:
 };
 cIGZSimManager* GetSimManager();
 
+class cStreamVersion;
+
 class cITSMainToolbar : public cIGZUnknown {
 public:
     virtual void Toolbar03();
@@ -707,7 +709,7 @@ public:
     virtual void Toolbar58();
     virtual void Toolbar59(float value);  // guess
     virtual bool UnidentifiedB0(float* out);  // guess
-    virtual void Toolbar61();
+    virtual void SelectBuyTool(int a, cStreamVersion* stream);
     virtual void Toolbar62();
     virtual void Toolbar63(int value);  // guess
     virtual void Toolbar64();
@@ -837,6 +839,7 @@ public:
     virtual void Toolbar48(bool flag);  // guess
     virtual bool Toolbar56();  // guess
     virtual void Toolbar59(float value);  // guess
+    virtual void SelectBuyTool(int a, cStreamVersion* stream);  // guess
     virtual void Toolbar63(int value);  // guess
     virtual void Toolbar68(int delta);  // guess
     virtual void Toolbar69();  // guess
@@ -1252,6 +1255,11 @@ public:
     void H(int id, cStreamVersion* stream);
     void I(int id, cStreamVersion* stream);
 };
+
+void cTSMainToolbar::SelectBuyTool(int a, cStreamVersion* stream) {
+    if (mMode == 3)
+        reinterpret_cast<cTSUI58Target*>(mPip)->H(a, stream);
+}
 
 class cTSUI70Target {  // guess
 public:

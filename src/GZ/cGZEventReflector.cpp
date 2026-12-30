@@ -153,6 +153,7 @@ public:
 class cGZEventReflector : public cAbstractBehaviorTypeBase, public cIGZEventReflector {
 public:
     cGZEventReflector();
+    virtual ~cGZEventReflector();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -162,13 +163,25 @@ public:
     virtual void Shutdown();
     virtual void SetServer(cIGZReflectorServer* server);
     virtual void Connect(cIGZEventSource* source, uint32 id);
+    virtual cGZReflectedEvent GetEventAttribute(uint32 id);  // guess
 
     cRZAutoRefCount<cIGZReflectorServer> mServer;  // 0x0c  guess
     std::vector<cGZReflectedEvent> mEvents;        // 0x10  guess
 };
 
+extern const cGZReflectedEvent kMissingReflectedEvent;  // guess
+
 // guess: stands in for the constructor, so the vtables are emitted here
 cGZEventReflector::cGZEventReflector() {}
+
+// Not matching yet
+cGZEventReflector::~cGZEventReflector() {}
+
+cGZReflectedEvent cGZEventReflector::GetEventAttribute(uint32 id) {
+    cGZReflectedEventIterator it = FindEvent(mEvents.data(), &*mEvents.end(), id);
+    if (it.mpEvent == &*mEvents.end()) return kMissingReflectedEvent;
+    return *it.mpEvent;
+}
 
 cGZReflectedEventIterator FindEvent(cGZReflectedEvent* first, cGZReflectedEvent* last, uint32 id) {
     while (first != last && first->mDescriptor.mData[0] != id) ++first;
