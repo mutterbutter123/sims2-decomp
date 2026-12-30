@@ -38,6 +38,7 @@ public:
     virtual void Win56(); virtual void Win57(); virtual void Win58(); virtual void Win59();
     virtual void Win60(); virtual void Win61(); virtual void Win62(); virtual void Win63();
     virtual void SetArea(long left, long top, long right, long bottom);  // guess
+    virtual ~cIGZWin();
 };
 
 class cIGZMessageWindowProc : public cIGZUnknown {  // guess
@@ -142,6 +143,7 @@ public:
     virtual void GetOutlineColors(unsigned long& left, unsigned long& top, unsigned long& right, unsigned long& bottom);
     virtual bool AutoSize(const cRZRect& parent);
     virtual bool SetSizeMode(long mode);
+    virtual ~cGZWinFlatRect();
 
     uint8 mSizeMode;      // 0xfc  guess
     uint8 mOutlineFlags;  // 0xfd  guess
@@ -155,6 +157,10 @@ bool cGZWinFlatRect::QueryInterface(uint32 id, void** out) {
         return true;
     }
     return cGZWin::QueryInterface(id, out);
+}
+
+cGZWinFlatRect::~cGZWinFlatRect() {
+    Shutdown();
 }
 
 // Not matching yet
