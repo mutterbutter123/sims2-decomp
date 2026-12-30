@@ -24241,6 +24241,9 @@
  },
  "src/TSUI/cTSUIThumbnailService.cpp": {
   "category": "game",
+  "copies": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@std@@PAX@std@@@1@PAU01@@Z": "a072544e"
+  },
   "functions": {
    "??$?0ABVcTSUIThumbCacheEntry@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@VcTSUIThumbCacheEntry@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@VcTSUIThumbCacheEntry@@PAX@std@@@1@ABVcTSUIThumbCacheEntry@@@Z": "a0725127",
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
@@ -24275,6 +24278,7 @@
    "?GetCASThumbnailByID@cTSUIThumbnailService@@UAE_NIIIII@Z": "a07263e8",
    "?GetCachedObjectImage@cTSUIThumbnailService@@UAE_NPAVcThumbnailObject@@IPAPAXI@Z": "a0726931",
    "?GetCachedObjectThumbnail@cTSUIThumbnailService@@UAE_NPAVcThumbnailObject@@IIIIII@Z": "a072687c",
+   "?GetCustomThumbnail@cTSUIThumbnailService@@UAE_NIII@Z": "a07282e0",
    "?GetDefaultLotImage@cTSUIThumbnailService@@UAE_NIIIPAPAX@Z": "a072c6e1",
    "?GetFamilyData@cTSUIThumbnailService@@UAE_NIIIII@Z": "a0726d58",
    "?GetGZCLSID@cTSUIThumbnailService@@QAEIXZ": "a07263de",
@@ -24325,6 +24329,7 @@
    "?Unknown37@cTSUIThumbnailService@@UAE_NIIIII@Z": "a072a3d8",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Deallocate_for_capacity@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAXAAV?$allocator@D@2@QADI@Z": "a0141443",
+   "?_Tidy@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@std@@@std@@@std@@@std@@@std@@@std@@QAEXXZ": "a014416d",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?_Unchecked_erase@?$list@VcTSUIThumbCacheEntry@@V?$allocator@VcTSUIThumbCacheEntry@@@std@@@std@@AAEPAU?$_List_node@VcTSUIThumbCacheEntry@@PAX@2@QAU32@@Z": "a072caf5",
    "?clear@?$_Tree@V?$_Tmap_traits@IV?$cRZAutoRefCount@VcIGZUnknown@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a0217ec1",
@@ -28016,7 +28021,8 @@
    "?QueryInterface@cTSWinProcMain@@UAE_NIPAPAX@Z": "a0614d81",
    "?onAttach@cTSWinProcMain@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0614fc7",
    "?onDetach@cTSWinProcMain@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0614fd1",
-   "?onUserAreaChanged@cTSWinProcMain@@UAE_NPAVcIGZWin@@ABUcRZRect@@@Z": "a0614f6e"
+   "?onUserAreaChanged@cTSWinProcMain@@UAE_NPAVcIGZWin@@ABUcRZRect@@@Z": "a0614f6e",
+   "?onUserShutdown@cTSWinProcMain@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0614f15"
   },
   "locals": {
    "__ehhandler$??1cTSWinProcMain@@UAE@XZ": "a0d20530",
