@@ -21157,10 +21157,13 @@
  "src/TS/cTSUserToolUndoableNHoodObject.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSUserToolUndoableNHoodObject@@UAE@XZ": "a06bfeb5",
    "??_GcTSUserToolUndoableNHoodObject@@UAEPAXI@Z": "a06bff56",
    "?CommitSelf@cTSUserToolUndoableNHoodObject@@UAEIXZ": "a06c02f4"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSUserToolUndoableNHoodObject@@UAE@XZ": "a0d18e90"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolUndoableObject.cpp": {
