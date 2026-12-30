@@ -1,4 +1,5 @@
 // Cheats for the neighborhood, lots and the game session.
+#include <map>
 #include "IGZUnknown.h"
 #include "cRZString.h"
 
@@ -79,8 +80,11 @@ public:
     virtual uint32 Release();
     virtual void Cheat06(); virtual void Cheat07(); virtual void Cheat08(); virtual void Cheat09(); virtual void Cheat10();
     virtual cICheatParser* GetParser();  // guess
+    // Not matching yet
+    virtual ~cCheatCommand() {}
 
     cICheatParser* mParser;  // guess
+    uint32 mUnknown;  // guess
 };
 
 class cServiceRef {
@@ -388,10 +392,17 @@ const char* cTSAudioEventCheat::GetName() {
 
 class cTextDebuggingCheat : public cCheatCommand {
 public:
+    cTextDebuggingCheat();
     virtual void Execute(cICommandArguments* arguments);
     virtual const char* GetName();
     virtual const char* GetDescription(uint32 detail);  // guess
+
+    std::map<long, long> mValues;  // 0xc  guess
 };
+
+// guess: stands in for the constructor, so the class tables are emitted here
+// Not matching yet
+cTextDebuggingCheat::cTextDebuggingCheat() {}
 
 const char* cTextDebuggingCheat::GetName() {
     return "textDebugging";

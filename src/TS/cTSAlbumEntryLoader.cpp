@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -59,8 +60,8 @@ public:
 
     bool AllocateElementBuffer(unsigned long size);
 
-    void* mAlbum;                      // guess
-    void* mEntry;                      // guess
+    cRZAutoRefCount<cIGZUnknown> mAlbum;  // guess
+    cRZAutoRefCount<cIGZUnknown> mEntry;  // guess
     char* mElementBuffer;              // guess
     unsigned long mElementCapacity;    // guess
     unsigned long mElementLength;      // guess
@@ -68,6 +69,11 @@ public:
 
 // guess
 cTSAlbumEntryLoader::cTSAlbumEntryLoader() {}
+
+cTSAlbumEntryLoader::~cTSAlbumEntryLoader() {
+    if (mElementCapacity != 0 && mElementBuffer != 0)
+        delete[] mElementBuffer;
+}
 
 bool cTSAlbumEntryLoader::AllocateElementBuffer(unsigned long size) {
     unsigned long oldCapacity = mElementCapacity;

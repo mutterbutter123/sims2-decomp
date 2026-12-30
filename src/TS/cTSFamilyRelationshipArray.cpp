@@ -45,10 +45,10 @@ public:
 };
 
 struct cGZPersistResourceKey {
-    uint32 mType;      // guess
-    uint32 mGroup;     // guess
-    uint32 mInstance;  // guess
-    uint32 mExtra;     // guess
+    uint32 mType = 0;      // guess
+    uint32 mGroup = 0;     // guess
+    uint32 mInstance = 0;  // guess
+    uint32 mExtra = 0;     // guess
 };
 
 class cStreamVersion {  // guess
@@ -201,8 +201,8 @@ public:
     tData mData;                 // guess
 };
 
-// guess: stands in for the constructor, so the vtables are emitted here
-cTSFamilyRelationshipArray::cTSFamilyRelationshipArray() {}
+cTSFamilyRelationshipArray::cTSFamilyRelationshipArray()
+    : mRefCount(0), mDirty(false), mData() {}
 
 bool cTSFamilyRelationshipArray::QueryInterface(uint32 id, void** out) {
     switch (id) {
