@@ -250,15 +250,9 @@ void cTSCommonPoolWater::Update(float seconds) {
     if (mbRunning && mbDirty) UpdateGomezWater(seconds);
 }
 
-void cTSCommonPoolWater::UpdateGomezWater(float seconds) {
-    // The game compares and subtracts the literal 1/30 (a constant-pool load) and
-    // passes the same literal to the single-step function.
-    mTime += seconds;
-    while (mTime >= 1.0f / 30.0f) {
-        mTime -= 1.0f / 30.0f;
-        UpdateGomezWaterSingleStep(1.0f / 30.0f);
-    }
-}
+// The body of UpdateGomezWater is defined in cTSCommonPoolWaterUpdate.cpp: the game's
+// Update calls it instead of inlining it, which only happens when the body is not
+// visible here.
 
 // Not matching yet
 void cTSCommonPoolWater::AddWaterBlob(int x, int y, float amount, int radius) {
