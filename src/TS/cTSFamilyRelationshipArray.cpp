@@ -188,6 +188,8 @@ public:
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
     virtual uint32 GetGZCLSID();
+    virtual bool ReadFrom(cIGZUnknown& source);  // guess: signature
+    virtual bool WriteTo(cIGZUnknown& target);  // guess: signature
     virtual bool Save();  // guess
     virtual bool Clear();  // guess
 
@@ -314,6 +316,20 @@ bool cTSFamilyRelationshipArray::Read(cIGZIStream& stream) {
         }
     }
     return result;
+}
+
+bool cTSFamilyRelationshipArray::ReadFrom(cIGZUnknown& source) {
+    cRefHolder<cIGZIStream> stream;
+    if (source.QueryInterface(0x51b11bd, stream.AsPPVoid()))
+        return Read(*stream);
+    return false;
+}
+
+bool cTSFamilyRelationshipArray::WriteTo(cIGZUnknown& target) {
+    cRefHolder<cIGZOStream> stream;
+    if (target.QueryInterface(0xc51b11cb, stream.AsPPVoid()))
+        return Write(*stream);
+    return false;
 }
 
 uint32 cTSFamilyRelationshipArray::GetGZCLSID() { return 0x8c870743; }

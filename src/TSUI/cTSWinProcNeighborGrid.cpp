@@ -796,6 +796,13 @@ public:
     virtual bool Filter();  // guess
 };
 
+class cITSFamily : public cIGZUnknown {  // guess
+public:
+};
+class cITSPerson : public cITSFamily {  // guess
+public:
+};
+
 uint32 GetCurrentGroupID();         // guess
 void OpenNeighbor(uint32 id);       // guess
 class cGZWin;
@@ -811,7 +818,7 @@ bool IsButtonState(cIGZWin* window, uint32 id);  // guess
 void ReleaseManageExtra(cIGZUnknown* obj, int value);  // guess
 bool CheckThumbnailWindow(void* target, uint32 id);  // guess
 cIGZCatalogResource* LookupCatalogResource(int id);  // guess
-cIGZWin* LookupSimHandle(int id);  // guess
+cITSPerson* LookupSimHandle(int id);  // guess
 cIGZWin* GetSimFromHandle(cIGZUnknown* handle);  // guess
 bool NotifyMessage(cIGZWin* window, cGZMessage& message);  // guess
 void ShowNeighborInfo(uint32 id);   // guess
@@ -875,6 +882,7 @@ public:
     virtual void Update(const std::vector<short>& ids);
     virtual void OnThumbnailClick(cGZMessage& message);
 
+    void SelectFirst();
     cIGZCatalogResource* GetResource();  // guess
     void UpdateAllButtons();  // guess
 
@@ -1515,6 +1523,17 @@ bool cTSWinProcCustomerGrid::Shutdown(void* a, void* b) {
 bool cTSWinProcEmployeeGrid::Shutdown(void* a, void* b) {
     mCatalogResource = 0;
     return cTSWinProcNeighborGrid::Shutdown(a, b);
+}
+
+void cTSWinProcEmployeeGrid::SelectFirst() {
+    std::vector<cThumbnailItem>::iterator it = mItems.begin();
+    if (it == mItems.end()) return;
+    cThumbnailItem& item = *it;
+    cTSWinProcSimThumbnail* thumbnail = (cTSWinProcSimThumbnail*)(cIGZUnknown*)item.second;
+    if (!thumbnail) return;
+    cWinPtr<cITSFamily>* selected = (cWinPtr<cITSFamily>*)&mCatalogResource;
+    *selected = LookupSimHandle(thumbnail->mSimID);
+    thumbnail->UpdateButton(selected->mPtr != 0);
 }
 
 bool cTSWinProcCustomerThumbnail::Shutdown(void* a, void* b) {
