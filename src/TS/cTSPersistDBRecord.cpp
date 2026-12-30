@@ -1,4 +1,6 @@
 // cTSPersistDBRecord: one database record held in memory, with a header in front of its data.
+#include <string.h>
+
 #include "IGZUnknown.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
@@ -95,6 +97,9 @@ public:
     virtual uint8* GetData();           // guess
     virtual uint32 GetSize();           // guess
 
+    bool grow_to_hold(uint32 size);             // guess
+    bool grow_to_hold_additional(uint32 size);  // guess
+
     uint32 mSize;          // guess
     uint32 mAllocated;     // guess
     uint32 mReadPosition;  // guess
@@ -117,10 +122,20 @@ public:
     virtual uint8* GetHeaderStart() = 0;                          // guess
     virtual uint32 GetHeaderSize() = 0;                           // guess
     virtual void SetHeaderSize(uint32 size) = 0;                  // guess
-    virtual void Record14() = 0;
-    virtual void Record15() = 0;
+    virtual void SetDataSize(uint32 size) = 0;                    // guess
+    virtual uint32 GetDataSize() = 0;                             // guess
     virtual void SetReadPosition(uint32 position) = 0;            // guess
     virtual uint32 GetReadPosition() = 0;                         // guess
+    virtual void Record18() = 0;
+    virtual bool AppendFill(uint8 value, uint32 count) = 0;       // guess
+    virtual void Record20() = 0;
+    virtual bool SetSize(uint32 size) = 0;                        // guess
+    virtual void Record22() = 0;
+    virtual void Record23() = 0;
+    virtual void Record24() = 0;
+    virtual void Record25() = 0;
+    virtual void Record26() = 0;
+    virtual void Record27() = 0;
 };
 
 class cIGZPersistDBRecord : public cIGZUnknown {
@@ -190,6 +205,11 @@ public:
     virtual void SetParentSegment(cIGZPersistDBSegment* segment);
     virtual bool GetUserFlags(uint8 flags);
     virtual void SetUserFlags(uint8 flags, bool set);
+    virtual uint32 GetDataSize();                   // guess
+    virtual void SetReadPosition(uint32 position);  // guess
+    virtual uint32 GetReadPosition();               // guess
+    virtual bool AppendFill(uint8 value, uint32 count);  // guess
+    virtual bool SetSize(uint32 size);              // guess
 
     uint32 mHeaderSize;                             // guess
     bool mbDirty;                                   // guess
@@ -289,4 +309,31 @@ void cTSPersistDBRecord::SetUserFlags(uint8 flags, bool set) {
         mUserFlags |= flags;
     else
         mUserFlags &= ~flags;
+}
+
+uint32 cTSPersistDBRecord::GetDataSize() {
+    uint32 headerSize = GetHeaderSize();
+    return mSize - headerSize;
+}
+
+void cTSPersistDBRecord::SetReadPosition(uint32 position) {
+    mReadPosition = GetHeaderSize() + position;
+}
+
+uint32 cTSPersistDBRecord::GetReadPosition() {
+    return mReadPosition - GetHeaderSize();
+}
+
+bool cTSPersistDBRecord::AppendFill(uint8 value, uint32 count) {
+    grow_to_hold_additional(count);
+    memset(mpData + mSize, value, count);
+    mSize += count;
+    return !GetError();
+}
+
+bool cTSPersistDBRecord::SetSize(uint32 size) {
+    bool result = grow_to_hold(GetHeaderSize() + size);
+    if (result)
+        mSize = GetHeaderSize() + size;
+    return result;
 }

@@ -469,9 +469,9 @@ public:
     virtual long PickFloorOrTerrain(long a, long b, long c, long d, long e);  // guess
     virtual long PickFloorAtLevel(long a, long b, long c, long d, long e);  // guess
     virtual void Graph27();
-    virtual void Graph28();
-    virtual void Graph29();
-    virtual void Graph30();
+    virtual long PickWall(long a, long b, long c, long d);  // guess
+    virtual long PickFence(long a, long b, long c);  // guess
+    virtual long PickAwning(long a, long b, long c);  // guess
     virtual void Graph31();
     virtual void Graph32();
     virtual void Graph33();
@@ -507,11 +507,17 @@ public:
     virtual void GetCursorPosition(long& x, long& y);  // guess
     virtual long PickFloorOrTerrain(long a, long b, long c, long d, long e);  // guess
     virtual long PickFloorAtLevel(long a, long b, long c, long d, long e);  // guess
+    virtual long PickWall(long a, long b, long c, long d);  // guess
+    virtual long PickFence(long a, long b, long c);  // guess
+    virtual long PickAwning(long a, long b, long c);  // guess
     virtual void FloatCostAtScreenPos(long amount, long x, long y);  // guess
     virtual void FloatCostAtWorldPos(long amount, const cSceneVector& point);  // guess
     virtual void Win120(long a, long b, long c);
     virtual ~cTSWinSceneGraph();
     long PickFloor(long a, long b, long c, long d, long e, long f, long g, long h, long i, long j, long k);  // guess
+    long PickWallHelper(long a, long b, long c, long d, long e, long f);  // guess
+    long PickFenceHelper(long a, long b, long c, long d);  // guess
+    long PickAwningHelper(long a, long b, long c, long d);  // guess
 
     cIScene* mScene;           // guess
     char mUnknown108[0x70];   // guess
@@ -580,9 +586,9 @@ cTSWinSceneGraph::~cTSWinSceneGraph() {
         mScene->Release();
 }
 
-// Not matching yet
 void cTSWinSceneGraph::FloatCostAtWorldPos(long amount, const cSceneVector& point) {
-    mCamera->SetCenter(ProjectPoint(point));
+    cSceneCamera* camera = mCamera;
+    camera->SetCenter(ProjectPoint(point));
     mCamera->Rotate(-amount, 0);
     mCamera->Update();
 }
@@ -604,6 +610,19 @@ long cTSWinSceneGraph::PickFloorOrTerrain(long a, long b, long c, long d, long e
 long cTSWinSceneGraph::PickFloorAtLevel(long a, long b, long c, long d, long e) {
     return PickFloor(a, b, 1, 1, 0, 1, e, c, c == 0xffffffffu, d, 0);
 }
+
+long cTSWinSceneGraph::PickWall(long a, long b, long c, long d) {
+    return PickWallHelper(a, b, c, 0, 0, d);
+}
+
+long cTSWinSceneGraph::PickFence(long a, long b, long c) {
+    return PickFenceHelper(a, b, c, 0);
+}
+
+long cTSWinSceneGraph::PickAwning(long a, long b, long c) {
+    return PickAwningHelper(a, b, c, 0);
+}
+
 
 void cTSWinSceneGraph::Win120(long a, long b, long c) {
     cGZWin::Win120(a, b, c);
