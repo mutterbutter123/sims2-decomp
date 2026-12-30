@@ -21808,7 +21808,8 @@
    "?OnRelease@cTSUserToolWater@@UAEXABUcTSLocation@@@Z": "a069162f",
    "?SetBrushWidthChoice@cTSUserToolWater@@UAEXI@Z": "a069148b",
    "?SetWidthChoice@cTSUserToolWater@@QAEXH@Z": "a06916d7",
-   "?Shutdown@cTSUserToolWater@@UAE_NXZ": "a069175d"
+   "?Shutdown@cTSUserToolWater@@UAE_NXZ": "a069175d",
+   "?Tool13@cTSUserToolWater@@UAEXXZ": "a0691699"
   },
   "locals": {
    "__ehhandler$?DoMessage@cTSUserToolWater@@UAE_NPAVcIGZMessage2@@@Z": "a0d1f6bd"
