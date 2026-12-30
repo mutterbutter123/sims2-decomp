@@ -95,7 +95,7 @@ struct cTSMessageRegistration {  // guess
     void Register(cIGZMessageTarget2* target, int priority);
     void Unregister(cIGZMessageTarget2* target, int priority);
 
-    uint32 mData[4];  // guess, ends at 0x34
+    uint32 mData[2];  // guess, ends at 0x2c
 };
 
 class cRZStopwatch {
@@ -106,9 +106,13 @@ public:
     uint32 mData[6];  // guess, 0x18 bytes
 };
 
-class cTSAudioTSObjectUpdateSound {  // guess
+class cTSAudioTSObjectUpdateSound : public cIGZUnknown {  // guess
 public:
-    void Update();  // guess
+    virtual bool QueryInterface(uint32 id, void** out);  // guess
+    virtual uint32 AddRef();                             // guess
+    virtual uint32 Release();                            // guess
+    void Update();                                       // guess
+    void DoRayCast();                                   // guess
 };
 
 class cTSAudioTSObjectUpdateDemon : public cITSAudioTSObjectUpdateDemon,
@@ -131,9 +135,11 @@ public:
     void AddSound(uint16 object, uint32 id, float value);
     void UpdatePlayingSounds();
     void DoNextRayCast();
+    void RotateMonitors();  // guess
     void UpdateAllMonitors();
 
     cTSMessageRegistration mMessages;                        // 0x24, guess
+    std::list<cTSAudioTSObjectUpdateSound*> mSoundList;      // 0x2c, guess
     std::list<cTSAudioTSObjectUpdateSound*> mPlayingSounds;  // 0x34, guess
     uint32 mUnknown3c;                                       // guess
     cRZStopwatch mStopwatch;                                 // 0x40, guess
@@ -233,4 +239,12 @@ void cTSAudioTSObjectUpdateDemon::UpdatePlayingSounds() {
          it != end; ++it) {
         (*it)->Update();
     }
+}
+
+void cTSAudioTSObjectUpdateDemon::DoNextRayCast() {
+    if (mPlayingSounds.size() == 0) return;
+    cRZAutoRefCount<cTSAudioTSObjectUpdateSound> monitor(mPlayingSounds.front());
+    // The game doesn't check this either.
+    monitor->DoRayCast();
+    RotateMonitors();
 }

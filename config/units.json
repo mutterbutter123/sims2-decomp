@@ -12555,6 +12555,7 @@
   "category": "game",
   "functions": {
    "?AddRef@cTSAudioTSObjectUpdateDemon@@UAEIXZ": "a02239ab",
+   "?DoNextRayCast@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a022995a",
    "?Init@cTSAudioTSObjectUpdateDemon@@UAE_NXZ": "a0229d1e",
    "?OnTick@cTSAudioTSObjectUpdateDemon@@UAE_NI@Z": "a0229e45",
    "?QueryInterface@cTSAudioTSObjectUpdateDemon@@UAE_NIPAPAX@Z": "a0229e98",
@@ -12562,7 +12563,9 @@
    "?Shutdown@cTSAudioTSObjectUpdateDemon@@UAE_NXZ": "a0229fbc",
    "?UpdatePlayingSounds@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a022a593"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?DoNextRayCast@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a0d1fdfd"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSAudioQueryFrames.cpp": {
