@@ -160,6 +160,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual uint32 GetCount();  // guess
     void SelectIndex(int index, bool a, bool b, bool c);  // guess
 };
 
@@ -177,7 +178,12 @@ public:
     virtual void OnCancel();                     // guess
 };
 
-class cTSWinProcSortDialog : public cTSWinProcBaseDialog {
+class cTSWinProcBaseUIDialog : public cTSWinProcBaseDialog {  // guess
+public:
+    virtual ~cTSWinProcBaseUIDialog();
+};
+
+class cTSWinProcSortDialog : public cTSWinProcBaseUIDialog {
 public:
     enum eMoveDir { kMoveDir0, kMoveDir1, kMoveDir2, kMoveDir3 };  // guess
 
@@ -215,6 +221,8 @@ public:
 
 // Stub: makes the compiler emit the vtables.
 cTSWinProcSortDialog::cTSWinProcSortDialog() {}  // guess
+
+cTSWinProcSortDialog::~cTSWinProcSortDialog() {}
 
 bool cTSWinProcSortDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (message.mType != 0xd1118d30) return cRZWinProc4::DoWinProcMessage(window, message);
@@ -327,4 +335,9 @@ void cTSWinProcSortDialog::OnMove(eMoveDir dir) {
 bool cTSWinProcSortDialog::CanMoveLeft() {
     int index = GetSelIdx();
     return mGrid && index != -1 && index != 0;
+}
+
+bool cTSWinProcSortDialog::CanMoveRight() {
+    int index = GetSelIdx();
+    return mGrid && index != -1 && index + 1 < mGrid->GetCount();
 }

@@ -40,11 +40,19 @@ public:
     std::vector<cNeighborRef> mRefs;  // guess
 };
 
+struct cVector3 {  // guess
+    float x, y, z;
+};
+
 class cITSAudioAmbienceSceneNode : public cIGZUnknown {};
 
 class cTSAudioAmbienceSceneNode : public cITSAudioAmbienceSceneNode {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual void SetPosition(const cVector3& position);  // guess
+
+    uint32 mUnknown04[4];  // guess
+    cVector3 mPosition;    // guess
 };
 
 class cITSUINotificationPresentationStrategy : public cIGZUnknown {};
@@ -99,6 +107,10 @@ float cTSAudioAmbiencePrimitiveAggregate::GetValue() {
     }
     mValid = true;
     return mValue;
+}
+
+void cTSAudioAmbienceSceneNode::SetPosition(const cVector3& position) {
+    mPosition = position;
 }
 
 bool cTSAudioAmbienceSceneNode::QueryInterface(uint32 id, void** out) {

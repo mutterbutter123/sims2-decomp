@@ -238,6 +238,59 @@ public:
     virtual void SetFocus(cIGZWin* window);  // guess
 };
 
+class cITSMaterialTarget;
+
+class cIGZSimObject : public cIGZUnknown {  // guess
+public:
+    virtual void S03();
+    virtual void S04();
+    virtual void S05();
+    virtual void S06();
+    virtual void S07();
+    virtual void S08();
+    virtual void S09();
+    virtual void S10();
+    virtual void S11();
+    virtual void S12();
+    virtual void S13();
+    virtual void S14();
+    virtual void S15();
+    virtual void S16();
+    virtual void S17();
+    virtual void S18();
+    virtual void S19();
+    virtual void S20();
+    virtual void S21();
+    virtual void S22();
+    virtual void S23();
+    virtual void S24();
+    virtual void S25();
+    virtual void S26();
+    virtual void S27();
+    virtual void S28();
+    virtual cITSMaterialTarget* S29(int value);  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void M03(); virtual void M04(); virtual void M05(); virtual void M06(); virtual void M07();
+    virtual void M08(); virtual void M09(); virtual void M10(); virtual void M11(); virtual void M12();
+    virtual void M13(); virtual void M14(); virtual void M15(); virtual void M16(); virtual void M17();
+    virtual void M18(); virtual void M19(); virtual void M20(); virtual void M21(); virtual void M22();
+    virtual void M23(); virtual void M24(); virtual void M25();
+    virtual cIGZSimObject* M26();  // guess
+};
+
+class cIGZObjectArg : public cIGZUnknown {  // guess
+public:
+    virtual void A03(); virtual void A04(); virtual void A05();
+    virtual void A06(); virtual void A07(); virtual void A08();
+    virtual void A09(); virtual void A10(); virtual void A11();
+    virtual short A12();  // guess
+};
+
+cIGZSimManager* GetSimManager();
+
 cIGZMessageSink* GetGZMessageSink();
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* proc, cIGZUnknown** out, int flags);
 bool CollectTabbedWindows(cIGZWin* window, uint32 id, void* data);  // guess
@@ -333,7 +386,7 @@ class cITSWinProcProductCustomizationDialog : public cITSObjectDialog {  // gues
 public:
     virtual void Dialog04();
     virtual void Dialog05();
-    virtual void Dialog06();
+    virtual void Bind(void* object, void* parameter);  // guess
     virtual void Dialog07();
     virtual void Dialog08();
     virtual void Dialog09();
@@ -675,6 +728,7 @@ public:
     virtual const cRZString& GetMaterialName();  // guess
     virtual uint32 GetPrimaryMaterial();  // guess
     virtual uint32 GetSecondaryMaterial();  // guess
+    virtual void Bind(void* object, void* parameter);  // guess
 
     short mUnknown0c;                       // guess
     bool mbChanged;                         // guess
@@ -834,4 +888,15 @@ uint32 cTSWinProcProductCustomizationDialog::GetSecondaryMaterial() {
     if (mSecondary && mSecondary->GetWindow() && mSecondary->GetWindow()->IsVisible())
         return mSecondary->GetMaterial();
     return 0;
+}
+
+void cTSWinProcProductCustomizationDialog::Bind(void* object, void* parameter) {
+    if (!mUnknown40) return;
+    if (!object) return;
+    cIGZSimManager* sim = GetSimManager();
+    if (!sim) return;
+    cIGZSimObject* obj = sim->M26();
+    if (!obj) return;
+    cIGZObjectArg* arg = static_cast<cIGZObjectArg*>(object);
+    mTarget = obj->S29(arg->A12());
 }

@@ -30,13 +30,30 @@ struct cTSLocation {  // guess
     int x;
     int y;
     int level;
+    int unknown;
+};
+
+class cLotPlacementInfo : public cIGZUnknown {  // guess
+public:
+    virtual void Info03();
+    virtual void Info04();
+    virtual void Info05();
+    virtual void Info06();
+    virtual void Info07();
+    virtual void Info08();
+    virtual void Info09();
+    virtual long GetRotation();  // vtable 0x28, guess
+    virtual void Info11();
+    virtual void Info12();
+    virtual void Info13();
+    virtual bool CanPlaceEdge(int index);  // vtable 0x38, guess
 };
 
 // The lot being moved; only the vtable slots this file needs are declared.
 class cLotImposter : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
-    virtual void Unknown04();
+    virtual cLotPlacementInfo* GetPlacementInfo();  // vtable 0x10, guess
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
@@ -130,6 +147,8 @@ public:
     // The game has this on cTSUserToolPlaceLotFromInventory; it never uses
     // `this`, so declaring it here produces the same code.  // guess
     void SetPreviewLocation(long lot, const cRZPoint& position, int flags);
+    void UpdatePreviewScene(const cTSLocation& location, bool placeable,
+                            const bool* edges, int flags, long rotation);  // guess
 };
 
 class cTSUserToolMoveLot : public cTSUserToolPlaceLotBase {
@@ -145,6 +164,8 @@ public:
     void OnLeftDown(const cTSLocation& location);  // guess
     void OnMouseMove(const cTSLocation& location);  // guess
     void OnLeftUp(const cTSLocation& location);    // guess
+    void ComputeTargetRect(cTSLocation& location);  // guess
+    bool CanPlaceRotatedLot(const cTSLocation& location);  // guess
 
     bool mbInitialized;  // e8, guess
     bool mbImposterHidden;  // e9, guess
@@ -218,6 +239,21 @@ void cTSUserToolMoveLot::RestoreImposterToOriginalState() {
     }
 }
 
+void cTSUserToolMoveLot::EvaluatePlacementValidity() {
+    if (!mLot) return;
+    cTSLocation location;
+    ComputeTargetRect(location);
+    mbMoved = CanPlaceRotatedLot(location);
+    CancelPlacement();
+    cLotPlacementInfo* info = static_cast<cLotImposter*>(mLot.mPtr)->GetPlacementInfo();
+    if (!info) return;
+    bool edges[4];
+    int offset = (mRotation - info->GetRotation() + 4) % 4;
+    for (int i = 0; i < 4; i++) {
+        edges[(i + offset) % 4] = info->CanPlaceEdge(i);
+    }
+    UpdatePreviewScene(location, mbMoved, edges, 1, mRotation);
+}
 
 bool cTSUserToolMoveLot::OnMouseEventInternal(uint32 flags, uint32 eventType, const cTSLocation& location) {
     switch (eventType) {
