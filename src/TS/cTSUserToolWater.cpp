@@ -370,6 +370,7 @@ public:
     virtual bool DoMessage(cIGZMessage2* message);
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
+    virtual void Tool13();  // guess
 
     virtual void OnRelease(const cTSLocation& location);  // guess
     virtual void OnDrag(const cTSLocation& location);  // guess
@@ -526,4 +527,8 @@ void cTSUserToolWater::OnDrag(const cTSLocation& location) {
     if (mResourceManager->GetTick() >= mNextTick) ApplyAt(location);
     if (mUndoable) SetToolState(mUndoable->GetCost());
     PlaceCursor(location);
+}
+
+void cTSUserToolWater::Tool13() {
+    if (mbRaising) ApplyAt(mLastLocation);
 }
