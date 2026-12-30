@@ -24314,12 +24314,18 @@
  "src/TSUI/cTSWinProcAddToInventory.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinProcAddToInventoryPanel@@UAE@XZ": "a0667d3e",
    "??_GcTSWinProcAddToInventoryPanel@@UAEPAXI@Z": "a06682ad",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onAttach@cTSWinProcAddToInventoryPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066ecf6",
    "?onBtnClickedID@cTSWinProcAddToInventoryPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066f4dc",
    "?onDetach@cTSWinProcAddToInventoryPanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066fcbf"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinProcAddToInventoryPanel@@UAE@XZ": "a0d18b40"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcAdoptPetDialog.cpp": {

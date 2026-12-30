@@ -1,5 +1,6 @@
 // cTSWinProcAddToInventoryPanel: the panel that adds an object to the inventory.
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 struct cGZMessage {  // guess
     uint32 mType;   // guess
@@ -111,7 +112,9 @@ public:
 class cTSWinProcAddToInventoryPanel : public cRZWinProc4 {
 public:
     cTSWinProcAddToInventoryPanel();
-    virtual ~cTSWinProcAddToInventoryPanel();
+    // The game's destructor calls __EH_prolog because it destroys a member with a
+    // non-trivial destructor (the cRZString below), so it needs the throw() spec.
+    virtual ~cTSWinProcAddToInventoryPanel() throw();
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
@@ -121,12 +124,14 @@ public:
     cRZAutoRefCount<cIGZWin> mWindow;  // guess
     cWinPtr<cIGZWin> mChild;           // guess
     short mObjectID;                   // guess
-    uint32 mUnknown14[8];              // guess
+    cRZString mText;                   // 0x14, guess
 };
 
+// Not matching yet
 cTSWinProcAddToInventoryPanel::cTSWinProcAddToInventoryPanel() {}  // guess
 
-cTSWinProcAddToInventoryPanel::~cTSWinProcAddToInventoryPanel() {}  // guess
+// The game's destructor calls __EH_prolog (non-trivial members).
+cTSWinProcAddToInventoryPanel::~cTSWinProcAddToInventoryPanel() throw() {}
 
 bool cTSWinProcAddToInventoryPanel::onAttach(cIGZWin* window, const cGZMessage& message) {
     mWindow = window;
