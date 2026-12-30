@@ -355,6 +355,7 @@ public:
 
 class cTSMessageRegistration {
 public:
+    ~cTSMessageRegistration();
     void Register(cIGZMessageTarget2* target, int priority);
     void Unregister(cIGZMessageTarget2* target, int priority);
 
@@ -427,7 +428,7 @@ public:
     virtual uint32 Release();
     virtual bool CreateInstance(cIGZPersistDBRecord& record, uint32 riid, void** ppvObj, uint32 group,
                                 cIGZUnknown* object);
-    virtual ~cTSUIThumbnailFactorySimHead();
+    virtual ~cTSUIThumbnailFactorySimHead() throw();  // the game's destructor calls __EH_prolog3
     virtual void ReleaseScene(unsigned long long id);
     virtual bool Init();
     virtual bool Shutdown();
@@ -445,6 +446,8 @@ public:
 };
 
 cTSUIThumbnailFactorySimHead::cTSUIThumbnailFactorySimHead() {}  // guess
+
+cTSUIThumbnailFactorySimHead::~cTSUIThumbnailFactorySimHead() throw() {}
 
 bool cTSUIThumbnailFactorySimHead::CreateInstance(cIGZPersistDBRecord& record, uint32 riid, void** ppvObj,
                                                   uint32 group, cIGZUnknown* object) {
