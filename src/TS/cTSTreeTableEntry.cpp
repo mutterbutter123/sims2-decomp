@@ -5,6 +5,8 @@
 
 struct TreeItem { uint32 data[3]; };  // guess
 struct TreeKey { uint32 id; short value; };  // guess
+void TrimMotiveAds(std::vector<std::vector<TreeItem>>* ads);  // guess
+void TrimTraitAds(void* ads);  // guess
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -25,7 +27,7 @@ public:
     virtual void EntryUnknown08();
     virtual void EntryUnknown09();
     virtual void EntryUnknown10();
-    virtual void EntryUnknown11();
+    virtual bool HasFlags(uint32 mask);  // guess
     virtual void SetMaskedFlags(uint32 flags, uint32 mask);  // guess
     virtual void SetFlag(uint32 mask, bool enabled);  // guess
     virtual void EntryUnknown14();
@@ -99,7 +101,7 @@ public:
     virtual void EntryUnknown82();
     virtual void EntryUnknown83();
     virtual void EntryUnknown84();
-    virtual void EntryUnknown85();
+    virtual void SetCustomAttenuation(float attenuation);  // guess
     virtual void EntryUnknown86();
     virtual void EntryUnknown87();
     virtual void EntryUnknown88();
@@ -107,7 +109,7 @@ public:
     virtual void EntryUnknown90();
     virtual void EntryUnknown91();
     virtual void EntryUnknown92();
-    virtual void EntryUnknown93();
+    virtual void Trim();  // guess
     virtual void EntryUnknown94();
     virtual void SetAffectsOwnership(bool enabled);  // guess
     virtual void EntryUnknown96();
@@ -147,6 +149,9 @@ public:
     virtual void SetOverrideDisable(bool enabled);  // guess
     virtual void SetDebugOnly(bool enabled);  // guess
     virtual void SetAutoFirstSelect(bool enabled);  // guess
+    virtual bool HasFlags(uint32 mask);  // guess
+    virtual void SetCustomAttenuation(float attenuation);  // guess
+    virtual void Trim();  // guess
     virtual ~cTSTreeTableEntry();
 
     bool Write(cIGZOStream& stream, bool full);
@@ -338,4 +343,21 @@ void cTSTreeTableEntry::ClearAds() {
 bool cTSTreeTableEntry::GetName(cIGZString& name) {
     name.Copy(*reinterpret_cast<cIGZString*>(mName));
     return true;
+}
+
+// Not matching yet
+cTSTreeTableEntry::~cTSTreeTableEntry() {}
+
+bool cTSTreeTableEntry::HasFlags(uint32 mask) {
+    return (mFlags & mask) == mask;
+}
+
+void cTSTreeTableEntry::SetCustomAttenuation(float attenuation) {
+    mAttenuation = 0;
+    mCustomAttenuation = attenuation;
+}
+
+void cTSTreeTableEntry::Trim() {
+    TrimMotiveAds(&mGroups);
+    TrimTraitAds(&mUnknown1c);
 }
