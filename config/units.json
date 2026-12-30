@@ -31513,12 +31513,15 @@
  "src/TSUI/cTSWitchReagentThumbnail.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWitchReagentThumbnail@@UAE@XZ": "a071bcdf",
    "??_GcTSWitchReagentThumbnail@@UAEPAXI@Z": "a071bdd6",
    "?QueryInterface@cTSWitchReagentThumbnail@@UAE_NIPAPAX@Z": "a071c111",
+   "?SetReagent@cTSWitchReagentThumbnail@@UAEXHH@Z": "a071c60c",
    "?onAttach@cTSWitchReagentThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071cf69",
    "?onDetach@cTSWitchReagentThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071d325"
   },
   "locals": {
+   "__ehhandler$??1cTSWitchReagentThumbnail@@UAE@XZ": "a0d20530",
    "__ehhandler$?onAttach@cTSWitchReagentThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d1ff9d"
   },
   "profile": "cpp_size"

@@ -111,10 +111,11 @@ public:
 class cTSWitchReagentThumbnail : public cTSWinProcGridThumbnail {
 public:
     cTSWitchReagentThumbnail();
-    virtual ~cTSWitchReagentThumbnail();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
+    virtual void SetReagent(int a, int b);  // guess
+    void Refresh();                         // guess
 
     cWinPtr<cIGZUnknown> mItem;             // guess
     cWinPtr<cIGZUnknown> mSecond;           // guess
@@ -127,7 +128,11 @@ public:
 // guess: stands in for the constructor, so the vtable is emitted here
 cTSWitchReagentThumbnail::cTSWitchReagentThumbnail() {}
 
-cTSWitchReagentThumbnail::~cTSWitchReagentThumbnail() {}
+void cTSWitchReagentThumbnail::SetReagent(int a, int b) {
+    mUnknown28[0] = a;
+    mUnknown28[2] = b;
+    Refresh();
+}
 
 bool cTSWitchReagentThumbnail::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
