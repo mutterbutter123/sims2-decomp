@@ -52,9 +52,9 @@ public:
 // guess
 cTSConfigurationChangeManager::cTSConfigurationChangeManager() {}
 
-// The game's destructor releases the two owned pointers (the game checks each one for null),
-// then runs the base subobject destructor.
-cTSConfigurationChangeManager::~cTSConfigurationChangeManager() {}
+// The destructor is defined in cTSConfigChangeManager_dtor.cpp: the game's
+// deleting destructor (??_G) calls it instead of inlining it, which only
+// happens when the body is not visible here.
 
 void cTSConfigurationChangeManager::SetBloomParams(float a, float b, float c, float d) {
     mTargets->SetBloomParams(a, b, c, d);
