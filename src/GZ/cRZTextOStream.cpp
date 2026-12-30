@@ -39,7 +39,6 @@ cRZTextODSStream::cRZTextODSStream() {}  // guess
 // guess: stands in for the constructor, so the deleting destructor is emitted here
 cRZTextOStream::cRZTextOStream() {}
 
-// Not matching yet
 bool cRZTextOStream::SetVoid(const void* data, unsigned long size) {
     char buffer[0x100];
     bool ok = SetRZCharStr("\nHEXDUMP:\n");
@@ -47,7 +46,7 @@ bool cRZTextOStream::SetVoid(const void* data, unsigned long size) {
         if (!ok)
             break;
         sprintf(buffer, "%02x ", static_cast<const char*>(data)[i]);
-        bool written = SetRZCharStr(buffer);
+        char written = SetRZCharStr(buffer);
         ok = written;
         if ((i + 1) % 25 == 0)
             ok = written && SetRZCharStr("\n");
