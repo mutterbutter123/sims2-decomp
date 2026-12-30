@@ -45,6 +45,8 @@ public:
 
 cTSUIGroupNeighborInfo::cTSUIGroupNeighborInfo() {}  // guess
 
+cTSUIGroupNeighborInfo::~cTSUIGroupNeighborInfo() {}
+
 void cTSUIGroupNeighborInfo::SetLastName(const cIGZString& name) {
     static_cast<cIGZString&>(mLastName) = name;
 }

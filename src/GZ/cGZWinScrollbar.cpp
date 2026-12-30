@@ -180,7 +180,7 @@ public:
     virtual void Win167();
     virtual void Win168();
     virtual void Win169();
-    virtual void Win170();
+    virtual ~cIGZWin();
     virtual void Win171();
     virtual void Win172();
 };
@@ -195,7 +195,9 @@ public:
 
     bool IsOnTop();  // guess
     void SendToBottom();
-    char mUnknown04[0xf4];  // guess
+    char mUnknown04[0xe4];  // guess
+    uint32 mFlags;          // 0xe8  guess
+    char mUnknownEC[0xc];   // guess
 };
 
 class cIGZWinSlider : public cIGZUnknown {
@@ -214,6 +216,9 @@ public:
 
 class cGZWinSlider : public cGZWin, public cIGZWinSlider {
 public:
+    cGZWinSlider();
+    // Not matching yet
+    virtual ~cGZWinSlider() {}
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void CalculateAllMetrics();
     virtual long GetPrevNextButtonWidth();
@@ -223,7 +228,9 @@ public:
     uint32 mOrientation;    // 0x0fc  guess
     long mMinimumValue;     // 0x100  guess
     long mMaximumValue;     // 0x104  guess
-    char mUnknown108[0x28];  // guess
+    char mUnknown108[0x10];  // guess
+    long mTrackMargin;      // 0x118  guess
+    char mUnknown11C[0x14];  // guess
     cIGZBuffer* mImage;     // 0x130  guess
     cRZRect mImageRect;     // 0x134  guess
 };
@@ -249,9 +256,16 @@ public:
     virtual bool GetMinMaxInfo(cRZRect& info);
 };
 
+class cRZStopwatch {  // guess
+public:
+    cRZStopwatch(uint32 units);
+    char mUnknown[0x18];
+};
+
 class cGZWinScrollbar : public cGZWinSlider, public cIGZWinScrollbar {
 public:
     cGZWinScrollbar();
+    virtual ~cGZWinScrollbar();
     virtual bool Win157(long x, long y, long modifiers);  // guess
     virtual bool OnMouseMove(long x, long y, uint32 flags);  // guess
     virtual void PageUp();  // guess
@@ -286,13 +300,24 @@ public:
 
     long mPageSize;  // 0x148  guess
     long mLineSize;  // 0x14c  guess
-    uint32 mUnknown150[6];  // guess
-    long mPressedPart;  // guess
-    bool mInside;  // guess
+    cRZStopwatch mStopwatch;  // 0x150  guess
+    long mPressedPart;  // 0x168  guess
+    bool mInside;  // 0x16c  guess
 };
 
-// guess: stands in for the constructor, so the vtables are emitted here
-cGZWinScrollbar::cGZWinScrollbar() {}
+cGZWinScrollbar::cGZWinScrollbar()
+    : cGZWinSlider(), mStopwatch(4) {
+    long range = mMaximumValue - mMinimumValue;
+    mPressedPart = 0;
+    mFlags &= ~0x8000u;
+    mTrackMargin = 0;
+    mLineSize = range;
+    mPageSize = range;
+    mInside = true;
+}
+
+// Not matching yet
+cGZWinScrollbar::~cGZWinScrollbar() {}
 
 bool cGZWinScrollbar::Win157(long x, long y, long modifiers) {
     float position;

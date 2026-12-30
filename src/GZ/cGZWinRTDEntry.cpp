@@ -236,6 +236,7 @@ class cGZWinRTDEntry : public cGZWin {
 public:
     virtual bool Init();
     virtual bool Shutdown();
+    virtual ~cGZWinRTDEntry();
 
     cGZRTDEntry* mEntry;     // guess
     cIGZUnknown* mUnknownFC;  // guess
@@ -250,6 +251,10 @@ public:
     static uint32 sDefHeightBar;
     static uint32 sDefWidthText;
 };
+
+// Not matching yet
+cGZWinRTDEntry::~cGZWinRTDEntry() {
+}
 
 bool cGZWinRTDEntry::Init() {
     SetName(cRZString("cGZWinRTDEntry"));
