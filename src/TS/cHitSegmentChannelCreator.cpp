@@ -95,13 +95,23 @@ public:
 
     uint32 mRefCount;                    // 0x0c  guess
     std::list<uint32> mSoundDefs;        // 0x10  guess
-    uint32 mUnknown18;                   // guess
-    cRZAutoRefCount<cIGZUnknown> mParser;  // 0x1c  guess
-    cIGZSoundRenderer* mpRenderer;       // 0x20  guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown18;  // 0x18  guess
+    cRZAutoRefCount<cIGZUnknown> mParser;     // 0x1c  guess
+    cRZAutoRefCount<cIGZSoundRenderer> mpRenderer;  // 0x20  guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
+// Not matching yet
 cHitSegmentDataSourceChannelCreator::cHitSegmentDataSourceChannelCreator() : mRefCount(0) {}
+
+// guess: the game resets the sound-def list and the three owning pointers here
+// (the pointers are released again by their own destructors, in reverse order).
+cHitSegmentDataSourceChannelCreator::~cHitSegmentDataSourceChannelCreator() {
+    mSoundDefs.clear();
+    mpRenderer = 0;
+    mUnknown18 = 0;
+    mParser = 0;
+}
 
 uint32 cHitSegmentDataSourceChannelCreator::Release() {
     if (mRefCount == 1) {
