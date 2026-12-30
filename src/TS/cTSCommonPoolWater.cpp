@@ -250,13 +250,12 @@ void cTSCommonPoolWater::Update(float seconds) {
     if (mbRunning && mbDirty) UpdateGomezWater(seconds);
 }
 
-extern float gWaterTimeStep;  // guess
-
 void cTSCommonPoolWater::UpdateGomezWater(float seconds) {
+    // The game compares and subtracts the literal 1/30 (a constant-pool load) and
+    // passes the same literal to the single-step function.
     mTime += seconds;
-    while (mTime >= gWaterTimeStep) {
-        mTime -= gWaterTimeStep;
-        // The game passes the literal 0.0333333f here even though the comparisons use the global.
+    while (mTime >= 1.0f / 30.0f) {
+        mTime -= 1.0f / 30.0f;
         UpdateGomezWaterSingleStep(1.0f / 30.0f);
     }
 }
