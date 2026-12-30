@@ -1,9 +1,2 @@
-#include "cRZString.h"
-
-static __declspec(noinline) bool helperProbe(cRZString& s) {
-    return s.size() == 0;
-}
-
-bool probeCall(cRZString& s) {
-    return helperProbe(s);
-}
+// Deprecated scratch file: the helper probes it contained are no longer needed.
+// cTSWinProcGameTipThumbnail::Update lives in src/TSUI/cTSWinProcGameTipThumb.cpp.
