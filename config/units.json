@@ -27574,6 +27574,7 @@
  "src/TSUI/cTSWinProcNameArchiveDialog.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcNameArchiveDialog@@UAE@XZ": "a075dea7",
    "??_GcTSWinProcNameArchiveDialog@@UAEPAXI@Z": "a075df17",
    "?GetUIScriptID@cTSWinProcNameArchiveDialog@@UAEIXZ": "a075df91",
    "?OnOk@cTSWinProcNameArchiveDialog@@UAE_NXZ": "a075df97",
@@ -27582,7 +27583,9 @@
    "?onAttach@cTSWinProcNameArchiveDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075e06f",
    "?onDetach@cTSWinProcNameArchiveDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075e10c"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinProcNameArchiveDialog@@UAE@XZ": "a0d18b00"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcNameLotDialog.cpp": {
