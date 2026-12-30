@@ -12287,6 +12287,7 @@
  "src/TS/cTSAudioEvent_b.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSAudioEvent@@QAE@XZ": "a020ff8d",
    "??2cTSAudioEvent@@SAPAXI@Z": "a0210087",
    "??_EcTSAudioEvent@@W7AEPAXI@Z": "a021019d",
    "?AddRef@cTSAudioEvent@@UAEIXZ": "a02101f2",
@@ -12345,6 +12346,7 @@
   },
   "locals": {
    "??_EcTSAudioEvent@@UAEPAXI@Z": "a02101c5",
+   "__ehhandler$??0cTSAudioEvent@@QAE@XZ": "a0d1f7dd",
    "__ehhandler$??2cTSAudioEvent@@SAPAXI@Z": "a0d1b9ed",
    "__ehhandler$?GetExtra@cTSAudioEvent@@UAE_NIPAPAX@Z": "a0d1f814",
    "__ehhandler$?GetFloat32@cTSAudioEvent@@UAEMI@Z": "a0d1f82d",
@@ -30821,14 +30823,27 @@
  "src/TSUI/cTSWinProcZodiacCtrl.cpp": {
   "category": "game",
   "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
    "??1cTSWinProcZodiacCtrl@@UAE@XZ": "a075e4ec",
    "??_GcTSWinProcZodiacCtrl@@UAEPAXI@Z": "a075e536",
    "?OnButtonClicked@cTSWinProcZodiacCtrl@@UAEXI@Z": "a075e5d1",
+   "?UpdateBackground@cTSWinProcZodiacCtrl@@QAEXXZ": "a075e653",
    "?UpdateName@cTSWinProcZodiacCtrl@@QAEXXZ": "a075e614",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
    "?onDetach@cTSWinProcZodiacCtrl@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075e6b8"
   },
   "locals": {
-   "__ehhandler$??1cTSWinProcZodiacCtrl@@UAE@XZ": "a0d18e90"
+   "__ehhandler$??1cTSWinProcZodiacCtrl@@UAE@XZ": "a0d18e90",
+   "__ehhandler$?UpdateBackground@cTSWinProcZodiacCtrl@@QAEXXZ": "a0d1967d"
   },
   "profile": "cpp_size"
  },
