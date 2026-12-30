@@ -138,6 +138,36 @@ public:
     virtual void List11();
     virtual void List12();
     virtual void SetColumnWidth(int width);  // guess
+    virtual void List14();
+    virtual void List15();
+    virtual void List16();
+    virtual void List17();
+    virtual void List18();
+    virtual void List19();
+    virtual void List20();
+    virtual void List21();
+    virtual void List22();
+    virtual void List23();
+    virtual void List24();
+    virtual void List25();
+    virtual void List26();
+    virtual void List27();
+    virtual void List28();
+    virtual void List29();
+    virtual void List30();
+    virtual void List31();
+    virtual void List32();
+    virtual void List33();
+    virtual void List34();
+    virtual void List35();
+    virtual void List36();
+    virtual void List37();
+    virtual void List38();
+    virtual void List39();
+    virtual void List40();
+    virtual void List41();
+    virtual void List42();
+    virtual int List43();  // guess
 };
 
 class cITSWinFactory : public cIGZUnknown {  // guess
@@ -283,6 +313,23 @@ public:
 
 class cITSWinProcCustomPlaylistDialog : public cIGZUnknown {};  // guess
 
+class cITSAudioSoundPlaylist;
+
+class cTSWinProcEditCustomPlaylistDialog : public cRZWinProc4 {  // guess
+public:
+    cTSWinProcEditCustomPlaylistDialog();  // guess
+    cTSWinProcEditCustomPlaylistDialog(cITSAudioSoundPlaylist* playlist, cIGZString* name);  // guess
+    virtual bool OnButton(cIGZWin* window, const cGZMessage& message);  // guess
+    virtual bool Show(cIGZDialogWindow** dialog);  // guess
+    bool RunModal();  // guess
+    char pad[0x110];  // guess
+};
+
+struct cTSPlaylistListItem {  // guess
+    cITSAudioSoundPlaylist* mPlaylist;  // guess
+    cIGZString* mName;  // guess
+};
+
 class cTSWinProcCustomPlaylistDialog : public cRZWinProc4,
                                        public cITSWinProcCustomPlaylistDialog,
                                        public cIGZMessageTarget2 {
@@ -307,6 +354,7 @@ public:
     void OnClose();                                                         // guess
     bool HideWindow();                                                      // guess
     void FetchPlaylists();                                                  // guess
+    void FillList();                                                        // guess
 
     cRZAutoRefCount<cIGZWin> mWindow;          // guess
     cWinPtr<cIListBox> mListBox;               // guess
@@ -446,4 +494,34 @@ bool cTSWinProcCustomPlaylistDialog::HideWindow() {
 void cTSWinProcCustomPlaylistDialog::FetchPlaylists() {
     cSongListsRef lists;
     mPlaylists = lists->GetPlaylists()->GetList();
+}
+
+bool cTSWinProcCustomPlaylistDialog::OnListCommand(cIGZWin* window, const cGZMessage& message) {
+    if (mListBox && message.mData2 == 0x200 && mListBox->List43() != -1) {
+        mAddButton->AsIGZWin()->SetFlag(2, true);
+        mCloseButton->AsIGZWin()->SetFlag(2, true);
+    }
+    return false;
+}
+
+void cTSWinProcCustomPlaylistDialog::OnAddTrack() {
+    int selection = mListBox->List43();
+    if (selection != -1) {
+        cTSPlaylistListItem* item =
+            reinterpret_cast<cTSPlaylistListItem**>(*reinterpret_cast<void**>(mPlaylists))[selection];
+        cRZAutoRefCount<cTSWinProcEditCustomPlaylistDialog> dialog(
+            new cTSWinProcEditCustomPlaylistDialog(item->mPlaylist, item->mName));
+        cRZAutoRefCount<cIGZDialogWindow> window;
+        dialog->Show(window.AsPPObj());
+        dialog->RunModal();
+    }
+    FillList();
+}
+
+void cTSWinProcCustomPlaylistDialog::UpdateList() {
+    cRZAutoRefCount<cTSWinProcEditCustomPlaylistDialog> dialog(new cTSWinProcEditCustomPlaylistDialog);
+    cRZAutoRefCount<cIGZDialogWindow> window;
+    dialog->Show(window.AsPPObj());
+    dialog->RunModal();
+    FillList();
 }

@@ -1,9 +1,21 @@
 // cRZCallbackTimer: a timer that calls back through a timer thread.
+#include <set>
 #include "IGZUnknown.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
 typedef void (*tRZTimerCallback)(void* data);  // guess
+
+class cRZCriticalSection {  // guess
+public:
+    cRZCriticalSection();
+    ~cRZCriticalSection();
+    virtual void Unknown00();  // guess
+    virtual void Lock();  // guess
+    virtual void Unlock();  // guess
+
+    void* mUnknown04;  // guess
+};
 
 class cIGZTimerThread : public cIGZUnknown {  // guess
 public:
@@ -65,8 +77,64 @@ public:
     cIGZUnknown* mpOwner;          // 0x24  guess
 };
 
+static std::set<cRZCallbackTimer*> sCallbackTimers;  // guess
+static cRZCriticalSection sCallbackTimerLock;  // guess
+
 // Not matching yet (stands in for the constructor, so the vtable is emitted here)
 cRZCallbackTimer::cRZCallbackTimer() {}  // guess
+
+cRZCallbackTimer::~cRZCallbackTimer() {
+    sCallbackTimerLock.Lock();
+    std::set<cRZCallbackTimer*>::iterator it = sCallbackTimers.find(this);
+    if (it != sCallbackTimers.end())
+        sCallbackTimers.erase(it);
+    sCallbackTimerLock.Unlock();
+    if (mbRunning)
+        Stop();
+    if (mpOwner) {
+        mpOwner->Release();
+        mpOwner = 0;
+    }
+    mpCallback = 0;
+    mpCallbackData = 0;
+    if (mpThread) {
+        if (mbSharedTimer)
+            mpThread->Release();
+        mpThread = 0;
+    }
+}
+
+void cRZCallbackTimer::InternalCallbackFunction(void* data) {
+    sCallbackTimerLock.Lock();
+    cRZCallbackTimer* timer = static_cast<cRZCallbackTimer*>(data);
+    if (sCallbackTimers.find(timer) == sCallbackTimers.end()) {
+        sCallbackTimerLock.Unlock();
+        return;
+    }
+    bool oneShot = timer->mbOneShot;
+    cIGZUnknown* owner = timer->mpOwner;
+    tRZTimerCallback callback = timer->mpCallback;
+    void* callbackData = timer->mpCallbackData;
+    if (owner)
+        owner->AddRef();
+    if (oneShot) {
+        if (timer->mpOwner) {
+            timer->mpOwner->Release();
+            timer->mpOwner = 0;
+        }
+        timer->mTimerId = 0;
+        timer->mbRunning = false;
+        timer->mbOneShot = false;
+    }
+    if (!callback) {
+        sCallbackTimerLock.Unlock();
+        return;
+    }
+    sCallbackTimerLock.Unlock();
+    callback(callbackData);
+    if (owner)
+        owner->Release();
+}
 
 bool cRZCallbackTimer::SetResolution(unsigned long resolution) {
     cIGZUnknown* owner = mpOwner;
