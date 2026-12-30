@@ -31235,11 +31235,13 @@
    "?PickAwning@cTSWinSceneGraph@@UAEJJJJ@Z": "a05b8777",
    "?PickFence@cTSWinSceneGraph@@UAEJJJJ@Z": "a05b978a",
    "?PickFloorOrTerrain@cTSWinSceneGraph@@UAEJJJJJJ@Z": "a05ba590",
+   "?PickSurfaceOrWall@cTSWinSceneGraph@@UAEJJJJ@Z": "a05ba6a4",
    "?PickWall@cTSWinSceneGraph@@UAEJJJJJ@Z": "a05bd694",
    "?ProjectPoint@cTSWinSceneGraph@@UAE?AUcScenePoint@@ABUcSceneVector@@@Z": "a05bd6b6",
    "?QueryInterface@cTSWinSceneGraph@@UAE_NIPAPAX@Z": "a05bbc7a",
    "?Release@cTSWinSceneGraph@@UAEIXZ": "a05bbe91",
    "?RotateCamera@cTSWinSceneGraph@@UAEXJ@Z": "a05bce92",
+   "?ShowLengthDimensions@cTSWinSceneGraph@@UAEXM@Z": "a05bcb1d",
    "?Win120@cTSWinSceneGraph@@UAEXJJJ@Z": "a05bc888"
   },
   "locals": {},
