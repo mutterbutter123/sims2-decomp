@@ -1,17 +1,47 @@
 // cTSUISimEditor: the Create A Sim editor window.
+#include <list>
 #include "IGZUnknown.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
 
+class cGZWinTextEdit;
+#define UI_WIN_VOID(n) virtual void Win##n();
 class cGZWinTextEdit : public cIGZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    UI_WIN_VOID(3) UI_WIN_VOID(4) UI_WIN_VOID(5) UI_WIN_VOID(6)
+    UI_WIN_VOID(7) UI_WIN_VOID(8) UI_WIN_VOID(9) UI_WIN_VOID(10)
+    UI_WIN_VOID(11) UI_WIN_VOID(12) UI_WIN_VOID(13)
+    virtual void Win14();
+    UI_WIN_VOID(15) UI_WIN_VOID(16) UI_WIN_VOID(17) UI_WIN_VOID(18)
+    UI_WIN_VOID(19) UI_WIN_VOID(20) UI_WIN_VOID(21) UI_WIN_VOID(22)
+    UI_WIN_VOID(23) UI_WIN_VOID(24) UI_WIN_VOID(25) UI_WIN_VOID(26)
+    UI_WIN_VOID(27) UI_WIN_VOID(28) UI_WIN_VOID(29) UI_WIN_VOID(30)
+    UI_WIN_VOID(31) UI_WIN_VOID(32) UI_WIN_VOID(33) UI_WIN_VOID(34)
+    UI_WIN_VOID(35) UI_WIN_VOID(36) UI_WIN_VOID(37) UI_WIN_VOID(38)
+    UI_WIN_VOID(39) UI_WIN_VOID(40) UI_WIN_VOID(41) UI_WIN_VOID(42)
+    UI_WIN_VOID(43) UI_WIN_VOID(44) UI_WIN_VOID(45) UI_WIN_VOID(46)
+    virtual cGZWinTextEdit* Win47(int x, int y);
+    UI_WIN_VOID(48) UI_WIN_VOID(49) UI_WIN_VOID(50) UI_WIN_VOID(51)
+    UI_WIN_VOID(52) UI_WIN_VOID(53) UI_WIN_VOID(54) UI_WIN_VOID(55)
+    UI_WIN_VOID(56) UI_WIN_VOID(57) UI_WIN_VOID(58) UI_WIN_VOID(59)
+    UI_WIN_VOID(60) UI_WIN_VOID(61) UI_WIN_VOID(62) UI_WIN_VOID(63)
+    UI_WIN_VOID(64) UI_WIN_VOID(65) UI_WIN_VOID(66) UI_WIN_VOID(67)
+    UI_WIN_VOID(68) UI_WIN_VOID(69) UI_WIN_VOID(70) UI_WIN_VOID(71)
+    UI_WIN_VOID(72) UI_WIN_VOID(73) UI_WIN_VOID(74)
+    virtual void Win75(int& x, int& y);
+    UI_WIN_VOID(76) UI_WIN_VOID(77) UI_WIN_VOID(78) UI_WIN_VOID(79)
+    UI_WIN_VOID(80) UI_WIN_VOID(81)
+    virtual bool Win82(bool flag);
     bool IsOnTop();  // guess
+    std::list<cGZWinTextEdit*>& GetChildList();  // guess
+    void EndChildList(std::list<cGZWinTextEdit*>& list);  // guess
 
     char mWinData[0x168 - 4];  // guess
 };
+#undef UI_WIN_VOID
 
 struct cSimAppearanceKey {  // guess
     uint32 mData[4];  // guess
@@ -33,6 +63,9 @@ public:
 };
 
 class cGZCharCacheMap {  // guess
+public:
+    uint32 mPad0;
+    uint32 mPad4;
 };
 
 class cITSUISimEditor : public cIGZUnknown {  // guess
@@ -104,7 +137,9 @@ public:
     unsigned char mField340;  // guess: +0x1d8
     unsigned char mPad1d9[0x1dc - 0x1d9];  // guess
     uint16 mChangedMask;  // guess: +0x1dc
-    unsigned char mPad1de[0x630 - 0x1de];  // guess
+    unsigned char mPad1de[0x1e4 - 0x1de];  // guess
+    cGZWinTextEdit* mField34c;  // guess: +0x1e4
+    unsigned char mPad1e8[0x630 - 0x1e8];  // guess
     unsigned char mField798;  // guess: +0x630
     unsigned char mDragging;  // guess: +0x631
     unsigned char mPad632[2];  // guess
@@ -133,6 +168,7 @@ public:
     virtual void ClearChanged();  // guess
     virtual void ForgetUndoSteps();  // guess
     void ForgetHistory(SimEditorData* data);  // guess
+    virtual bool IsBufferPixelTransparent(int x, int y);  // guess
     unsigned char mPad7a8[8];  // guess
 };
 
@@ -190,4 +226,23 @@ void cTSUISimEditor::ClearChanged() {
 
 void cTSUISimEditor::ForgetUndoSteps() {
     ForgetHistory(GetSimEditorData());
+}
+
+bool cTSUISimEditor::IsBufferPixelTransparent(int x, int y) {
+    std::list<cGZWinTextEdit*>& children = GetChildList();
+    cGZWinTextEdit* hit = 0;
+    if (!children.empty()) {
+        Win75(x, y);
+        for (std::list<cGZWinTextEdit*>::iterator it = children.begin(); it != children.end(); ++it) {
+            cGZWinTextEdit* child = *it;
+            if (child->Win82(true)) {
+                hit = child->Win47(x, y);
+                if (hit != 0 && hit != mField34c && hit != this)
+                    break;
+            }
+            hit = 0;
+        }
+    }
+    EndChildList(children);
+    return hit == 0;
 }
