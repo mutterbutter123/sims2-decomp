@@ -179,6 +179,7 @@ public:
 
 class cTSWinProcGridThumbnail : public cRZWinProc4 {  // guess
 public:
+    cTSWinProcGridThumbnail();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
@@ -201,7 +202,7 @@ public:
     uint32 mNeighborID;         // guess
 };
 
-cTSWinProcSimGridThumbnail::cTSWinProcSimGridThumbnail() {}  // guess
+cTSWinProcSimGridThumbnail::cTSWinProcSimGridThumbnail() : mNeighborID(0) {}
 
 cTSWinProcSimGridThumbnail::~cTSWinProcSimGridThumbnail() {}
 
