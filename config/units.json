@@ -25866,6 +25866,7 @@
   "category": "game",
   "functions": {
    "??0cTSWinProcFamilyDescription@@QAE@XZ": "a05d6e1c",
+   "??1cTSWinProcFamilyDescription@@UAE@XZ": "a05d6fb0",
    "??_GcTSWinProcFamilyDescription@@UAEPAXI@Z": "a05d7190",
    "?AsPopup@cTSWinProcFamilyDescription@@UAEPAVcITSWinProcPopup@@XZ": "a05d723b",
    "?GetWindowID@cTSWinProcFamilyDescription@@UAEIXZ": "a05d77b6",
@@ -25878,7 +25879,8 @@
    "?onDetach@cTSWinProcFamilyDescription@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a05d8ecb"
   },
   "locals": {
-   "__ehhandler$??0cTSWinProcFamilyDescription@@QAE@XZ": "a0d4c496"
+   "__ehhandler$??0cTSWinProcFamilyDescription@@QAE@XZ": "a0d4c496",
+   "__ehhandler$??1cTSWinProcFamilyDescription@@UAE@XZ": "a0d18b40"
   },
   "profile": "cpp_size"
  },
