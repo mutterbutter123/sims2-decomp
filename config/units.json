@@ -21284,8 +21284,12 @@
  "src/TS/cTSUserToolUndoableRoof.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSUserToolUndoableRoof@@UAE@XZ": "a06bdec8",
    "??_GcTSUserToolUndoableRoof@@UAEPAXI@Z": "a06bdee8",
-   "?CommitSelf@cTSUserToolUndoableRoof@@UAEIXZ": "a06be34f"
+   "?CommitSelf@cTSUserToolUndoableRoof@@UAEIXZ": "a06be34f",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@UcRoofChange@@V?$allocator@UcRoofChange@@@std@@@std@@AAEXXZ": "a06becbb"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -24944,6 +24948,7 @@
  "src/TSUI/cTSWinProcClothingThumbnail.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcClothingThumbnail@@UAE@XZ": "a06cff2f",
    "??_GcTSWinProcClothingThumbnail@@UAEPAXI@Z": "a06cffea",
    "?IsSelected@cTSWinProcClothingThumbnail@@UAE_NXZ": "a06d0bc9",
    "?QueryInterface@cTSWinProcClothingThumbnail@@UAE_NIPAPAX@Z": "a06d110f",
@@ -24954,7 +24959,9 @@
    "?onCommand@cTSWinProcClothingThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06d38c0",
    "?onDetach@cTSWinProcClothingThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06d39c8"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinProcClothingThumbnail@@UAE@XZ": "a0d18b00"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcCollSortDialog.cpp": {
