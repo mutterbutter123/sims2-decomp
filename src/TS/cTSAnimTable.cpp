@@ -90,7 +90,7 @@ public:
     virtual const cIGZString* GetAnimName(short index);            // guess
     virtual bool CopyAnimName(cIGZString& out, short index);       // guess
     virtual bool FindAnimName(const cIGZString& name, short index);  // guess
-    virtual int CountAnims();                                      // guess
+    virtual int GetCount();                                        // guess
     virtual void MakeNamesLower();                                 // guess
     virtual bool AreNamesLower();                                  // guess
     virtual cIGZPersistResource* AsPersistResource();              // guess
@@ -110,6 +110,7 @@ public:
     virtual const cIGZString* GetAnimName(short index);
     virtual bool CopyAnimName(cIGZString& out, short index);
     virtual bool FindAnimName(const cIGZString& name, short index);
+    virtual int GetCount();
     virtual ~cTSAnimTable() {}
     virtual bool UsesAnyLanguage();  // guess
     virtual cGZPersistResourceKey GetKey() const;
@@ -181,6 +182,11 @@ bool cTSAnimTable::CopyAnimName(cIGZString& out, short index) {
 
 bool cTSAnimTable::FindAnimName(const cIGZString& name, short index) {
     return mResource->FindString(name, index + 1, -1);
+}
+
+int cTSAnimTable::GetCount() {
+    if (UsesAnyLanguage()) return mResource->Count(0);
+    return mResource->Count(0);
 }
 
 bool cTSAnimTable::UsesAnyLanguage() {
