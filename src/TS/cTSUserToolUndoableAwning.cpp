@@ -62,6 +62,15 @@ public:
     int mUnknown08[19];  // guess
 };
 
+// One 20-byte awning tile entry in the undoable list.  // guess
+struct cAwningTile {
+    int mField0;
+    int mField4;
+    int mField8;
+    int mFieldC;
+    int mField10;
+};
+
 class cTSUserToolUndoableAwning : public cTSUserToolUndoable {
 public:
     virtual ~cTSUserToolUndoableAwning();
@@ -69,10 +78,12 @@ public:
     virtual uint32 CommitSelf();  // guess
 
     void AnnounceChanges();  // guess
-    void ExchangeAwnings();  // guess
+    void ExchangeAwnings();
+    uint32 ExchangeSelf();  // guess
+    void ExchangeAwning(cAwningTile* tile);  // guess
 
-    int mUnknown54;  // guess
-    int mUnknown58;  // guess
+    cAwningTile* mTilesBegin;  // guess
+    cAwningTile* mTilesEnd;  // guess
     int mUnknown5c;  // guess
 };
 
@@ -86,9 +97,22 @@ long cTSUserToolUndoableAwning::Do() {
 
 uint32 cTSUserToolUndoableAwning::CommitSelf() {
     ExchangeAwnings();
-    if (mUnknown54 != mUnknown58) {
-        mUnknown58 = mUnknown54;
+    if (mTilesBegin != mTilesEnd) {
+        mTilesEnd = mTilesBegin;
     }
+    return 0;
+}
+
+void cTSUserToolUndoableAwning::ExchangeAwnings() {
+    int count = ((char*)mTilesEnd - (char*)mTilesBegin) / 20;
+    for (int i = 0; i < count; ++i) {
+        ExchangeAwning(mTilesBegin + i);
+    }
+}
+
+uint32 cTSUserToolUndoableAwning::ExchangeSelf() {  // guess
+    ExchangeAwnings();
+    AnnounceChanges();
     return 0;
 }
 
