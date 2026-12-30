@@ -593,7 +593,8 @@ class cTSInventoryList {  // guess
 public:
     cTSInventoryEntry* GetAt(uint32 index);  // guess
     int GetCount();                          // guess
-    uint32 mUnknown00[4];                    // guess
+    cRZAutoRefCount<cTSInventory> mOwner;     // guess
+    std::vector<cTSInventoryEntry> mEntries;  // guess
 };
 
 class cTSWinProcInventoryThumbnail : public cIGZUnknown {  // guess
@@ -689,13 +690,19 @@ public:
     char mUnknownA8[0x160 - 0xa8];  // guess
 };
 
+class cTSWinProcGrid2 : public cTSWinProcGrid {  // guess
+public:
+    virtual ~cTSWinProcGrid2();  // guess
+};
+
 class cITSWinProcRewardsCatalog : public cIGZUnknown {  // guess
 public:
     virtual void CatalogUnknown03();  // guess
 };
 
-class cTSWinProcInventoryPanelBase : public cTSWinProcGrid, public cITSWinProcRewardsCatalog {
+class cTSWinProcInventoryPanelBase : public cTSWinProcGrid2, public cITSWinProcRewardsCatalog {
 public:
+    virtual ~cTSWinProcInventoryPanelBase();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -722,7 +729,6 @@ public:
 class cTSWinProcInventoryNew : public cTSWinProcInventoryPanelBase {
 public:
     cTSWinProcInventoryNew();
-    virtual ~cTSWinProcInventoryNew();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -743,11 +749,19 @@ public:
     char mUnknown171[0x17c - 0x171];          // guess
     cTSInventoryList mItems;                  // guess
     cRZAutoRefCount<cTSInventory> mInventory;  // guess
-    char mUnknown190[0x198 - 0x190];          // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown190;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown194;  // guess
 };
 
-// Stub: makes the compiler emit the vtables.
-cTSWinProcInventoryNew::cTSWinProcInventoryNew() {}  // guess
+// guess: stands in for the constructor, so the vtables are emitted here
+cTSWinProcInventoryNew::cTSWinProcInventoryNew() {}
+
+// Not matching yet: the game's ~PanelBase erases the tree at 0x168 then chains to ~cTSWinProcGrid.
+cTSWinProcInventoryPanelBase::~cTSWinProcInventoryPanelBase() {}
+
+// The game's destructor doesn't reset the vtable pointers; it just tears the
+// members down and chains to the base destructor. cTSWinProcInventoryNew relies on
+// the inherited virtual destructor (no own ??_7), so no vtable stores are emitted.
 
 bool cTSWinProcInventoryNew::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
