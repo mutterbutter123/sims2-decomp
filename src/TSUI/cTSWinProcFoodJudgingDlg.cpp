@@ -11,7 +11,10 @@ struct cGZMessage {  // guess
 class cIGZString;
 class cIGZCursor;
 class cIGZWinMessageFilter;
+class cITSInventory;
+class cITSObject;
 struct cRZRect;
+cITSObject* ConvertFoodJudging(void* value);  // guess
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -218,7 +221,7 @@ public:
     virtual void Object25();
     virtual void Object26();
     virtual void Object27();
-    virtual void Object28();
+    virtual void* Object28();  // guess
     virtual void Object29();
     virtual void Object30();
     virtual void Object31();
@@ -251,7 +254,7 @@ public:
     virtual void Object58();
     virtual void Object59();
     virtual void Object60();
-    virtual void Object61();
+    virtual cITSObject* Object61();  // guess
     virtual void Object62();
     virtual void Object63();
     virtual void Object64();
@@ -336,7 +339,7 @@ public:
     virtual void Object143();
     virtual void Object144();
     virtual void Object145();
-    virtual void* GetEntries(const class cJudgingList& list, bool flag);  // guess
+    virtual cITSInventory* GetInventory();  // guess
 };
 
 class cITSObjectDialog : public cIGZUnknown {  // guess
@@ -344,7 +347,7 @@ public:
     virtual void Dialog03();
     virtual void Dialog04();
     virtual void Dialog05();
-    virtual void Dialog06();
+    virtual void Bind(void* object, void* parameter);  // guess
     virtual void Dialog07();
     virtual void Dialog08();
     virtual void Dialog09();
@@ -355,8 +358,11 @@ public:
 
 class cTSWinProcBaseObjectDialog : public cTSWinProcBaseDialog, public cITSObjectDialog {  // guess
 public:
+    cTSWinProcBaseObjectDialog();
+    virtual ~cTSWinProcBaseObjectDialog();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool OnOk();  // guess
+    virtual void Bind(void* object, void* parameter);  // guess
 
     uint32 mUnknown10[4];  // guess
 };
@@ -399,7 +405,8 @@ public:
     virtual int GetCount();  // guess
     void Attach(cIGZWin* window, uint32 id);                 // guess
     uint16 GetSelectedIndex();  // guess
-    void SelectIndex(int index, bool a, bool b, bool c);     // guess
+    void SetSelection(uint32 index, bool a, bool b, bool c); // guess
+    void LoadInventory(cITSInventory* inventory, void* filter, bool flag);  // guess
     void SetEntries(void* entries);                          // guess
     uint32 mUnknown04[40];                                   // guess
     uint32 mItemTotal;                                       // 0xa4  guess
@@ -422,6 +429,7 @@ public:
     virtual uint32 GetUIScriptID();  // guess
     virtual bool OnOk();             // guess
     virtual void UpdateDialog();     // guess
+    virtual void Bind(void* object, void* parameter);  // guess
 
     void UpdateSelection();  // guess
 
@@ -431,6 +439,9 @@ public:
 
 // Not matching yet
 cTSWinProcFoodJudgingTableDialog::cTSWinProcFoodJudgingTableDialog() {}  // guess
+
+cTSWinProcFoodJudgingTableDialog::~cTSWinProcFoodJudgingTableDialog() {
+}
 
 bool cTSWinProcFoodJudgingTableDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -471,14 +482,19 @@ bool cTSWinProcFoodJudgingTableDialog::OnOk() {
     return cTSWinProcBaseObjectDialog::OnOk();
 }
 
-// Not matching yet
 void cTSWinProcFoodJudgingTableDialog::UpdateDialog() {
     if (mGrid) {
         cJudgingList list(mTable);
-        mGrid->SetEntries(mTable->GetEntries(list, true));
-        if (mGrid->GetCount() == 1) mGrid->SelectIndex(0, true, false, true);
+        mGrid->LoadInventory(mTable->GetInventory(), &list, true);
+        if (mGrid->GetCount() == 1) mGrid->SetSelection(0, true, false, true);
     }
     UpdateSelection();
+}
+
+void cTSWinProcFoodJudgingTableDialog::Bind(void* object, void* parameter) {
+    cTSWinProcBaseObjectDialog::Bind(object, parameter);
+    cITSObject* current = GetObject();
+    mTable = ConvertFoodJudging(current->Object61()->Object28());
 }
 
 void cTSWinProcFoodJudgingTableDialog::UpdateSelection() {

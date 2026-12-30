@@ -134,6 +134,7 @@ public:
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
+    cRZWinProc4();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -202,6 +203,8 @@ public:
     uint32 mIndex;                               // guess
 };
 
+// Not matching yet: the game's constructor installs an EH frame that a plain
+// body of stores does not produce.
 cTSWinProcClothingThumbnail::cTSWinProcClothingThumbnail() {}  // guess
 
 cTSWinProcClothingThumbnail::~cTSWinProcClothingThumbnail() {}

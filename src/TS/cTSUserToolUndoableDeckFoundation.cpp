@@ -62,6 +62,7 @@ public:
     virtual long RedoSelf();  // guess
     virtual long ResetSelf();  // guess
     virtual void AdjustFunds(long amount);  // guess
+    void MakeChildrenFree();  // guess
 
     uint32 mRefCount;
     cTerrainMessageRegistration mRegistration;
@@ -77,21 +78,38 @@ public:
     int mUnknown4c[2];  // guess
 };
 
+struct cAwningTile {  // guess
+    int mData[5];
+};
+
 class cTSUserToolUndoableDeckFoundation : public cTSUserToolUndoable {
 public:
     virtual ~cTSUserToolUndoableDeckFoundation();
+    virtual uint32 Do();
     virtual uint32 CommitSelf();
 
     void ReverseAll();  // guess
+    void Reverse(cAwningTile* tile);  // guess
 
-    std::vector<int> mEntries;  // guess
+    std::vector<cAwningTile> mEntries;  // guess
 };
 
-// Not matching yet
 cTSUserToolUndoableDeckFoundation::~cTSUserToolUndoableDeckFoundation() {}
+
+uint32 cTSUserToolUndoableDeckFoundation::Do() {
+    MakeChildrenFree();
+    return cTSUserToolUndoable::CommitIt();
+}
 
 uint32 cTSUserToolUndoableDeckFoundation::CommitSelf() {
     ReverseAll();
     mEntries.clear();
     return 0;
+}
+
+void cTSUserToolUndoableDeckFoundation::ReverseAll() {
+    int count = ((char*)&*mEntries.end() - (char*)&*mEntries.begin()) / 20;
+    for (int i = 0; i < count; ++i) {
+        Reverse(&*mEntries.begin() + i);
+    }
 }

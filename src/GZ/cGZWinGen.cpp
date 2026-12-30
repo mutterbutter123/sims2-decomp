@@ -455,6 +455,7 @@ public:
 
 class cGZWinFlatRect : public cGZWin, public cIGZWinFlatRect {  // guess
 public:
+    virtual ~cGZWinFlatRect();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -481,7 +482,9 @@ public:
     virtual bool Shutdown();
     virtual bool Win101();
     virtual bool AutoSize(const cRZRect& parent);
-    void GetMinSize(long& width, long& height);  // guess
+    virtual void SetCaption(long arg);  // guess
+    bool GetMinSize(long& width, long& height);  // guess
+    void UpdateDisplayCaption();  // guess
     virtual bool GetTitleBarThing(cIGZUnknown** out);
     virtual bool GetTitleBarDefaults(long& a, long& b, long& c, long& d);
     bool SetButtonFlag(uint32 flag, bool value);  // guess
@@ -1012,6 +1015,27 @@ bool cGZWinGen::Win171(cIGZWinProc* proc) {
 
 cGZWinGenTitleBar::~cGZWinGenTitleBar() {
     Shutdown();
+}
+
+void cGZWinGenTitleBar::SetCaption(long arg) {
+    cIGZWin::Win90(arg);
+    UpdateDisplayCaption();
+}
+
+bool cGZWinGenTitleBar::GetMinSize(long& width, long& height) {
+    width = 0x80;
+    height = 8;
+    if (mField118) {
+        long lineHeight = reinterpret_cast<cIGZFont*>(mField118)->GetLineHeight(0, 0) + 8;
+        if (height < lineHeight)
+            height = lineHeight;
+    }
+    if (mButton130) {
+        long buttonHeight = mButton130->AsIGZWin()->GetH() + 2;
+        if (height < buttonHeight)
+            height = buttonHeight;
+    }
+    return true;
 }
 
 bool cGZWinGenTitleBar::QueryInterface(uint32 id, void** out) {
