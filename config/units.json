@@ -23645,12 +23645,14 @@
    "??1cTSUISimEditorLite@@UAE@XZ": "a05eb234",
    "??_GcTSUISimEditorLite@@UAEPAXI@Z": "a05eb2b0",
    "?ApplyHair@cTSUISimEditorLite@@UAEXII@Z": "a05eb6a6",
+   "?ApplyOverlay@cTSUISimEditorLite@@UAEXIIIIII@Z": "a05eb862",
    "?CopySim@cTSUISimEditorLite@@UAEJJ@Z": "a05eb2d2",
    "?CreateSim@cTSUISimEditorLite@@UAEJII@Z": "a05eb2f1",
    "?NotifyComponentChange@cTSUISimEditorLite@@UAEXI@Z": "a05ebb25",
    "?QueryInterface@cTSUISimEditorLite@@UAE_NIPAPAX@Z": "a05eb60f",
    "?SetCurrentSim@cTSUISimEditorLite@@UAEXPAX@Z": "a05eb58b",
    "?SetHairColor@cTSUISimEditorLite@@UAEXI@Z": "a05eba0e",
+   "?SetSpecies@cTSUISimEditorLite@@UAEXI@Z": "a05eba1b",
    "?UpdateModel@cTSUISimEditorLite@@UAEX_N0@Z": "a05ebad9",
    "?WearsPart@cTSUISimEditorLite@@UAE_NABUcRZRect@@II@Z": "a05eb529"
   },
@@ -30856,8 +30858,10 @@
   "category": "game",
   "functions": {
    "??_GcTSWinProcViewPhotoAlbum@@UAEPAXI@Z": "a070b2ed",
+   "?Bind@cTSWinProcViewPhotoAlbum@@UAEXPAVcBindTarget@@PAVcBindInfo@@@Z": "a070b5a0",
    "?DoMessage@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZMessage2@@@Z": "a070b30c",
    "?DoWinProcMessage@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a070b393",
+   "?GetName@cTSWinProcViewPhotoAlbum@@UAEABVcRZString@@XZ": "a070b416",
    "?QueryInterface@cTSWinProcViewPhotoAlbum@@UAE_NIPAPAX@Z": "a070b53c",
    "?UpdateAlbumShotsBin@cTSWinProcViewPhotoAlbum@@QAEXXZ": "a070b772",
    "?onAttach@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070b9ce",
@@ -30866,6 +30870,9 @@
    "?onDetach@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a070bb34"
   },
   "locals": {
+   "?$TSS0@?1??GetName@cTSWinProcViewPhotoAlbum@@UAEABVcRZString@@XZ@4HA": "a10ddea8",
+   "??__Fname@?1??GetName@cTSWinProcViewPhotoAlbum@@UAEABVcRZString@@XZ@YAXXZ": "a0d94b5d",
+   "?name@?1??GetName@cTSWinProcViewPhotoAlbum@@UAEABVcRZString@@XZ@4V3@A": "a10dde88",
    "__ehhandler$?DoMessage@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZMessage2@@@Z": "a0d20bad",
    "__ehhandler$?onAttach@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5ed15"
   },
