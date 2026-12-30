@@ -37,6 +37,7 @@ public:
     virtual bool Shutdown();
 
     bool IsVisible();
+    void HideWindow();  // guess
     bool IsOnTop();
     bool BringToTop();
     void SendToBottom();
@@ -72,6 +73,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual bool Shutdown();
+    virtual void Hide();
     virtual const void* GetFilename();  // guess
     virtual bool OnMouseDown(long x, long y, long unknown);  // guess
     virtual bool OnMouseUp(long x, long y, long unknown);    // guess
@@ -190,6 +192,11 @@ bool cTSWinAnimationRecorder::OnMouseUp(long x, long y, long unknown) {
     if (IsOnTop())
         SendToBottom();
     return true;
+}
+
+void cTSWinAnimationRecorder::Hide() {
+    HideWindow();
+    Stop(true);
 }
 
 // Not matching yet

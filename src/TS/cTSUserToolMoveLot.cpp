@@ -25,6 +25,8 @@ struct cRZPoint {  // guess
     int x, y;
 };
 
+struct cTSLocation;  // guess
+
 // The lot being moved; only the vtable slots this file needs are declared.
 class cLotImposter : public cIGZUnknown {  // guess
 public:
@@ -90,9 +92,14 @@ public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
     virtual bool KeyCommand(cIGZMessage2* message, bool handled);
+    virtual ~cTSUserToolMoveLot();
+    virtual bool OnMouseEventInternal(uint32 flags, uint32 eventType, const cTSLocation& location);  // guess
 
     void RestoreImposterToOriginalState();
     void EvaluatePlacementValidity();
+    void OnLeftDown(const cTSLocation& location);  // guess
+    void OnMouseMove(const cTSLocation& location);  // guess
+    void OnLeftUp(const cTSLocation& location);    // guess
 
     bool mbInitialized;  // e8, guess
     bool mbImposterHidden;  // e9, guess
@@ -104,6 +111,7 @@ public:
     cRZAutoRefCount<cIGZUnknown> mLot;  // 114, guess
     uint32 mUnknown118[2];  // guess
     long mRotation;      // 120, guess
+    uint32 mUnknown124[2];  // guess
 };
 
 bool cTSUserToolMoveLot::Init(cIGZVariant* args) {
@@ -163,4 +171,25 @@ void cTSUserToolMoveLot::RestoreImposterToOriginalState() {
         CreateLotPreview(mLotID, rotation, 1);
         SetPreviewLocation(mLotID, position, 1);
     }
+}
+
+
+bool cTSUserToolMoveLot::OnMouseEventInternal(uint32 flags, uint32 eventType, const cTSLocation& location) {
+    switch (eventType) {
+    case 3:
+        OnMouseMove(location);
+        return true;
+    case 4:
+        OnLeftDown(location);
+        return true;
+    case 5:
+        OnLeftUp(location);
+        return true;
+    default:
+        return false;
+    }
+}
+
+// Not matching yet
+cTSUserToolMoveLot::~cTSUserToolMoveLot() {
 }

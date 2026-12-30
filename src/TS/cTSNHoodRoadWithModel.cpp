@@ -18,8 +18,17 @@ public:
     virtual bool GetUint8(unsigned char& value) = 0;
 };
 
+class cIGZOStream : public cIGZUnknown {
+public:
+    virtual bool Flush() = 0;  // guess
+    virtual bool SetSint8(char value) = 0;  // guess
+    virtual bool SetUint8(unsigned char value) = 0;  // guess
+};
+
 void ReadVector3(cIGZIStream& stream, cVector3& value);       // guess
 void ReadQuaternion(cIGZIStream& stream, cQuaternion& value);  // guess
+void WriteVector3(cIGZOStream& stream, const cVector3& value);       // guess
+void WriteQuaternion(cIGZOStream& stream, const cQuaternion& value);  // guess
 
 class cITSNHoodOccupant : public cIGZUnknown {
 public:
@@ -68,6 +77,7 @@ public:
 
 class cTSNHoodRoadOccupant : public cTSNHoodOccupant, public cITSNHoodRoadOccupant {
 public:
+    virtual ~cTSNHoodRoadOccupant();  // guess
     virtual bool QueryInterface(uint32 id, void** out) {
         switch (id) {
         case 0xabd4c3f4:
@@ -77,6 +87,7 @@ public:
         }
         return cTSNHoodOccupant::QueryInterface(id, out);
     }
+    virtual bool Write(cIGZOStream& stream);  // guess
     virtual bool Read(cIGZIStream& stream, uint8 version);
 
     uint32 mUnknown2c[27];  // guess
@@ -94,7 +105,9 @@ public:
 class cTSNHoodRoadOccupantWithModel : public cTSNHoodRoadOccupant, public cITSNHoodRoadOccupantWithModel {
 public:
     cTSNHoodRoadOccupantWithModel();  // guess
+    virtual ~cTSNHoodRoadOccupantWithModel();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream, uint8 version);
     virtual cITSNHoodRoadOccupant* AsRoadOccupant();
     virtual void SetPosition(const cVector3& position);
@@ -105,6 +118,18 @@ public:
     cQuaternion mModelOrientation;  // a8, guess
     cVector3 mModelSize;            // b8, guess
 };
+
+// Not matching yet
+cTSNHoodRoadOccupantWithModel::~cTSNHoodRoadOccupantWithModel() {}
+
+bool cTSNHoodRoadOccupantWithModel::Write(cIGZOStream& stream) {
+    cTSNHoodRoadOccupant::Write(stream);
+    stream.SetUint8(3);
+    WriteVector3(stream, mModelPosition);
+    WriteQuaternion(stream, mModelOrientation);
+    WriteVector3(stream, mModelSize);
+    return true;
+}
 
 bool cTSNHoodRoadOccupantWithModel::QueryInterface(uint32 id, void** out) {
     if (id == 0x6bd4d6ce) {

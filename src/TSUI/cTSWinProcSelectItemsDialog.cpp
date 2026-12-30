@@ -670,6 +670,15 @@ public:
 class cITSObjectDialog : public cIGZUnknown {
 public:
     virtual void Dialog03() = 0;
+    virtual void Dialog04() = 0;
+    virtual void Dialog05() = 0;
+    virtual void Dialog06() = 0;
+    virtual void Dialog07() = 0;
+    virtual void Dialog08() = 0;
+    virtual void Accept() = 0;
+    virtual void Dialog10() = 0;
+    virtual const cRZString& GetName() = 0;
+    virtual void Dialog12() = 0;
 };
 
 class cTSWinProcSelectItemsDialog : public cTSWinProcGrid,
@@ -697,6 +706,8 @@ public:
     virtual bool OnOk();
     virtual bool OnCancel();
     virtual void EnableOkButton(bool enabled);
+    virtual void Accept();
+    virtual const cRZString& GetName();
 
     void UpdateStockRemaining();  // guess
     bool CanAfford(int price);  // guess
@@ -981,4 +992,14 @@ bool cTSWinProcSelectItemsDialog::CanAfford(int price) {
     int funds = mUnknown170;
     if (mbAllowMultiple) funds -= mFunds;
     return price <= funds;
+}
+
+void cTSWinProcSelectItemsDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+const cRZString& cTSWinProcSelectItemsDialog::GetName() {
+    static cRZString name;
+    return name;
 }
