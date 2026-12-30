@@ -21,7 +21,8 @@ class cIGZBuffer : public cIGZUnknown {  // guess
 public:
     virtual void Buffer03(); virtual void Buffer04(); virtual void Buffer05();
     virtual bool Lock(uint32 flags);  // guess
-    virtual void Buffer07(); virtual void Buffer08();
+    virtual void Unlock(uint32 flags);  // guess
+    virtual void Buffer08();
     virtual uint32 Width();   // guess
     virtual uint32 Height();  // guess
     virtual void Flush();     // guess
@@ -194,6 +195,37 @@ public:
     uint32 mColors[4];                       // 0xc4  guess
     uint32 mNativeColors[4];                 // 0xd4  guess
 };
+
+void cGZDrawContextRenderToBuffer::UpdateLock() {
+    long level = mLockRequest > mSuspendState ? mLockRequest : mSuspendState;
+    if (level == mLockState)
+        return;
+    switch (mLockState) {
+    case 1:
+        mBuffer->Unlock(0x40);
+        break;
+    case 2:
+        mBuffer->Unlock(0x8040);
+        break;
+    }
+    mLockState = level;
+    if (!level)
+        return;
+    switch (level) {
+    case 1:
+        mBuffer->Lock(0x40);
+        break;
+    case 2:
+        mBuffer->Lock(0x8040);
+        break;
+    }
+    mDesc.mWidth = mBuffer->Width();
+    mDesc.mHeight = mBuffer->Height();
+    mDesc.mColorType = mBuffer->GetColorType().mType;
+    mDesc.mBits = mBuffer->GetBits();
+    mDesc.mLineStep = mBuffer->GetLineStep();
+    mDesc.mPitch = mBuffer->GetPitch();
+}
 
 bool cGZDrawContextRenderToBuffer::QueryInterface(uint32 id, void** out) {
     switch (id) {

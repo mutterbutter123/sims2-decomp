@@ -1308,7 +1308,8 @@
    "?SetColorTable@cGZDrawContextRenderToBuffer@@UAEXJJPBI@Z": "a08c8150",
    "?Shutdown@cGZDrawContextRenderToBuffer@@UAEXXZ": "a08c80d0",
    "?Suspend@cGZDrawContextRenderToBuffer@@UAEXXZ": "a08c8630",
-   "?UnlockTarget@cGZDrawContextRenderToBuffer@@UAEXXZ": "a08c8690"
+   "?UnlockTarget@cGZDrawContextRenderToBuffer@@UAEXXZ": "a08c8690",
+   "?UpdateLock@cGZDrawContextRenderToBuffer@@QAEXXZ": "a08c8b30"
   },
   "locals": {},
   "profile": "cpp_noeh"
