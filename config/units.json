@@ -6681,6 +6681,7 @@
  "src/GZ/cGZWinTreeViewDrag.cpp": {
   "category": "game",
   "functions": {
+   "?OnMouseUp@cGZWinTreeViewDrag@@UAE_NJJJ@Z": "a093d3be",
    "?Shutdown@cGZWinTreeViewDrag@@UAE_NXZ": "a093f141"
   },
   "locals": {},
@@ -12833,11 +12834,18 @@
  "src/TS/cTSAudioSmallMethods.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSAudioAmbiencePrimitiveAggregate@@UAE@XZ": "a0243ab0",
+   "??_GcTSAudioAmbiencePrimitiveAggregate@@UAEPAXI@Z": "a0243abe",
    "?GetListBoxID@cTSUIWinListBox@@UAEIXZ": "a07d590e",
+   "?GetValue@cTSAudioAmbiencePrimitiveAggregate@@UAEMXZ": "a0243bb4",
    "?QueryInterface@cTSAudioAmbienceSceneNode@@UAE_NIPAPAX@Z": "a0237da7",
    "?QueryInterface@cTSAudioSoundStitcherInstance@@UAE_NIPAPAX@Z": "a024479d",
    "?QueryInterface@cTSUINotificationPresentationStrategy@@UAE_NIPAPAX@Z": "a07acd3f",
    "?Shutdown@cTSAudioAmbiencePrimitiveAggregate@@UAE_NXZ": "a0243b73",
+   "?Update@cTSAudioAmbiencePrimitiveAggregate@@UAEXJ@Z": "a0243b7e",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@VcNeighborRef@@V?$allocator@VcNeighborRef@@@std@@@std@@AAEXXZ": "a022586c",
    "?clear@?$vector@VcNeighborRef@@V?$allocator@VcNeighborRef@@@std@@@std@@QAEXXZ": "a0225aac"
   },
   "locals": {},
@@ -13233,7 +13241,9 @@
   "functions": {
    "?GetGZCLSID@cTSBehaviorTree@@UAEIXZ": "a046a120",
    "?GetLocalsCount@cTSBehaviorTree@@UAEEXZ": "a046a7d0",
+   "?GetNode@cTSBehaviorTree@@UAEPAVcITSBehaviorNode@@I@Z": "a046a170",
    "?GetParameterCount@cTSBehaviorTree@@UAEEXZ": "a046bd30",
+   "?IsBranchTarget@cTSBehaviorTree@@UAE_NJ@Z": "a046c3f0",
    "?QueryInterface@cTSBehaviorTree@@UAE_NIPAPAX@Z": "a046d0e0",
    "?SetCacheableTemps@cTSBehaviorTree@@UAEXE@Z": "a046e0d0",
    "?SetLocalsCount@cTSBehaviorTree@@UAEXE@Z": "a046e150",
@@ -15149,6 +15159,7 @@
  "src/TS/cTSInventoryToken.cpp": {
   "category": "game",
   "functions": {
+   "??_GcTSInventoryToken@@UAEPAXI@Z": "a04eb220",
    "?AddProperty@cTSInventoryToken@@UAEXF@Z": "a04eb430",
    "?GetGZCLSID@cTSInventoryToken@@UAEIXZ": "a04eb350",
    "?PopProperty@cTSInventoryToken@@UAE_NAAF@Z": "a04eb400",
@@ -31270,11 +31281,13 @@
    "?PickAwning@cTSWinSceneGraph@@UAEJJJJ@Z": "a05b8777",
    "?PickFence@cTSWinSceneGraph@@UAEJJJJ@Z": "a05b978a",
    "?PickFloorOrTerrain@cTSWinSceneGraph@@UAEJJJJJJ@Z": "a05ba590",
+   "?PickSurfaceOrWall@cTSWinSceneGraph@@UAEJJJJ@Z": "a05ba6a4",
    "?PickWall@cTSWinSceneGraph@@UAEJJJJJ@Z": "a05bd694",
    "?ProjectPoint@cTSWinSceneGraph@@UAE?AUcScenePoint@@ABUcSceneVector@@@Z": "a05bd6b6",
    "?QueryInterface@cTSWinSceneGraph@@UAE_NIPAPAX@Z": "a05bbc7a",
    "?Release@cTSWinSceneGraph@@UAEIXZ": "a05bbe91",
    "?RotateCamera@cTSWinSceneGraph@@UAEXJ@Z": "a05bce92",
+   "?ShowLengthDimensions@cTSWinSceneGraph@@UAEXM@Z": "a05bcb1d",
    "?Win120@cTSWinSceneGraph@@UAEXJJJ@Z": "a05bc888"
   },
   "locals": {},
@@ -31525,8 +31538,15 @@
  "src/misc/NetworkFileCache.cpp": {
   "category": "game",
   "functions": {
+   "??$_Find_last@VcRZString@@@?$_Hash@V?$_Umap_traits@VcRZString@@UNetworkFileCacheEntry@@V?$_Uhash_compare@VcRZString@@UHashURL@NetworkFileCache@@USameURL@3@@std@@V?$allocator@U?$pair@$$CBVcRZString@@UNetworkFileCacheEntry@@@std@@@4@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@U?$pair@$$CBVcRZString@@UNetworkFileCacheEntry@@@std@@PAX@std@@@1@ABVcRZString@@I@Z": "a097b024",
+   "??$_Traits_equal@U?$char_traits@D@std@@@std@@YA_NQBDI0I@Z": "a0144daf",
+   "??$find@X@?$_Hash@V?$_Umap_traits@VcRZString@@UNetworkFileCacheEntry@@V?$_Uhash_compare@VcRZString@@UHashURL@NetworkFileCache@@USameURL@3@@std@@V?$allocator@U?$pair@$$CBVcRZString@@UNetworkFileCacheEntry@@@std@@@4@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBVcRZString@@UNetworkFileCacheEntry@@@std@@@std@@@std@@@1@ABVcRZString@@@Z": "a097b169",
+   "?FindEntry@NetworkFileCache@@UAE_NPBVcRZString@@PAPAUNetworkFileCacheEntry@@@Z": "a097bb7b",
+   "?GetEntry@NetworkFileCache@@UAE_NPBVcRZString@@PAUNetworkFileCacheEntry@@@Z": "a097bb47",
    "?GetSize@NetworkFileCache@@UAEIPBVcRZString@@@Z": "a097bb25",
-   "?GetStoreTime@NetworkFileCache@@UAEHPBVcRZString@@@Z": "a097bff8"
+   "?GetStoreTime@NetworkFileCache@@UAEHPBVcRZString@@@Z": "a097bff8",
+   "?Shutdown@NetworkFileCache@@UAE_NXZ": "a097c7e4",
+   "?_Equal@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE_NABV12@@Z": "a0145ca4"
   },
   "locals": {},
   "profile": "cpp_size"
