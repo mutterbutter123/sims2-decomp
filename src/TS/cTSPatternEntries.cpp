@@ -53,7 +53,11 @@ public:
 
 class cTSFenceEntry : public cTSPatternBase, public cITSFenceEntry {
 public:
+    cTSFenceEntry();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual ~cTSFenceEntry();  // guess
+
+    char mUnknown7C[0x64];  // guess
 };
 
 class cTSProductPatternEntry : public cTSPatternBase, public cITSProductPatternEntry {
@@ -87,6 +91,9 @@ public:
 
 // Not matching yet
 cTSCANHEntry::cTSCANHEntry() {}  // guess
+
+// Not matching yet
+cTSFenceEntry::cTSFenceEntry() {}  // guess: table emission only
 
 bool cTSCANHEntry::QueryInterface(uint32 id, void** out) {
     if (id != 0x6d619371) {

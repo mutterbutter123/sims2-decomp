@@ -17468,6 +17468,7 @@
   "category": "game",
   "functions": {
    "??_GcTSCANHEntry@@UAEPAXI@Z": "a0ca0560",
+   "??_GcTSFenceEntry@@UAEPAXI@Z": "a0ca0590",
    "?CopyFrom@cTSTerrainPaintEntry@@UAEXPAX@Z": "a0ca11e0",
    "?GetRoofName@cTSRoofPatternEntry@@UAEPBDXZ": "a0ca4990",
    "?QueryInterface@cTSCANHEntry@@UAE_NIPAPAX@Z": "a0ca2fb0",
