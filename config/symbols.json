@@ -4405,6 +4405,8 @@
  "??_7cTSWinProcClothingGrid@@6BcIGZMessageTarget@@@": "a0ded880",
  "??_7cTSWinProcClothingGrid@@6BcITSWinProcGrid@@@": "a0ded86c",
  "??_7cTSWinProcClothingGrid@@6BcRZWinProc4@@@": "a0ded7ac",
+ "??_7cTSWinProcClothingThumbnail@@6BcITSWinProcClothingThumbnail@@@": "a0ded774",
+ "??_7cTSWinProcClothingThumbnail@@6BcRZWinProc4@@@": "a0ded70c",
  "??_7cTSWinProcClothingTryOnThumbnail@@6BcITSWinProcClothingTryOnThumbnail@@@": "a0dedbcc",
  "??_7cTSWinProcClothingTryOnThumbnail@@6BcRZWinProc4@@@": "a0dedb64",
  "??_7cTSWinProcCollarGrid@@6BcIGZMessageTarget@@@": "a0e01338",
