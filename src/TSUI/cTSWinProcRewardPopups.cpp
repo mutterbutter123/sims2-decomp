@@ -229,7 +229,7 @@ public:
     char mUnknown08[0x48];  // guess
 };
 
-// guess: the stand-in constructors of the other two popups only make the
+// guess: the empty constructors of the other two popups only make the
 // compiler emit the class's tables.
 // Not matching yet
 cTSWinProcLTARewardPopup::cTSWinProcLTARewardPopup() {}
