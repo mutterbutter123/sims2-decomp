@@ -585,9 +585,14 @@
  "src/GZ/cGZCOMLibrary.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cGZCOMLibrary@@UAE@XZ": "a01450b1",
    "??_GcGZCOMLibrary@@UAEPAXI@Z": "a0145133",
    "?QueryInterface@cGZCOMLibrary@@UAE_NIPAPAX@Z": "a0145b46",
-   "?Release@cGZCOMLibrary@@UAEIXZ": "a0145c14"
+   "?Release@cGZCOMLibrary@@UAEIXZ": "a0145c14",
+   "?Unload@cGZCOMLibrary@@QAE_NXZ": "a0145524",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -1952,10 +1957,12 @@
    "??_GcGZGimexReader@@UAEPAXI@Z": "a087b514",
    "?BeginRead@cGZGimexReader@@UAE_NIAAI@Z": "a087b552",
    "?BeginRead@cGZGimexReader@@UAE_NPBDAAI@Z": "a087b6ea",
+   "?DoBeginRead@cGZGimexReader@@QAE_NAAI@Z": "a087b890",
    "?EndRead@cGZGimexReader@@UAE_NXZ": "a087b8f7",
    "?FinalRelease@cGZGimexReader@@UAEXXZ": "a087b997",
    "?GetFrameInfo@cGZGimexReader@@UAEPAUcGZGimexInfo@@I@Z": "a087b9fa",
    "?GetFramePixels@cGZGimexReader@@UAE_NPAUcGZGimexInfo@@PAXI@Z": "a087ba2e",
+   "?GetInput@cGZGimexReader@@QAEPAVcIGZFile@@XZ": "a087ba76",
    "?GimexReadFrame@@YG_NPAUGimexStream@@PAUcGZGimexInfo@@PAXI@Z": "a087d946",
    "?QueryInterface@cGZGimexReader@@UAE_NIPAPAX@Z": "a087baea",
    "?Release@cGZGimexReader@@UAEIXZ": "a087bb46",
@@ -4738,6 +4745,8 @@
  "src/GZ/cGZWinFlatRect.cpp": {
   "category": "game",
   "functions": {
+   "??1cGZWinFlatRect@@UAE@XZ": "a093a436",
+   "??_GcGZWinFlatRect@@UAEPAXI@Z": "a093a456",
    "?AutoSize@cGZWinFlatRect@@UAE_NABUcRZRect@@@Z": "a093a478",
    "?GetOutlineColor@cGZWinFlatRect@@UAEXJAAE00@Z": "a093a6d2",
    "?GetOutlineColors@cGZWinFlatRect@@UAEXAAK000@Z": "a093a749",
@@ -6841,10 +6850,13 @@
  "src/GZ/cHTMLIMG.cpp": {
   "category": "game",
   "functions": {
+   "??1cHTMLIMG@@UAE@XZ": "a0988b5b",
    "??_GcHTMLIMG@@UAEPAXI@Z": "a0988dd1",
    "?BeginImageDownload@cHTMLIMG@@UAEXPAVcHTMLImageSource@@@Z": "a0988f11",
    "?CalculateWidthThatFitsInLine@cHTMLIMG@@UAE_NJAAJ_N@Z": "a0989d97",
+   "?Draw@cHTMLIMG@@UAEXPAVcHTMLLayout@@@Z": "a098a081",
    "?GetHeight@cHTMLIMG@@UAEXAAJ0@Z": "a09891bb",
+   "?GetSize@cHTMLIMG@@UAEXAAJ0@Z": "a0989194",
    "?SetBitmap@cHTMLIMG@@UAE_NPAVcIGZBuffer@@PBVcRZString@@PAX@Z": "a098947d"
   },
   "locals": {},
@@ -8514,6 +8526,7 @@
  "src/GZ/cRZMessage2Standard.cpp": {
   "category": "game",
   "functions": {
+   "??0cRZMessage2Standard@@QAE@XZ": "a01c033d",
    "??0cRZString@@QAE@XZ": "a0144f5b",
    "??1cRZMessage2NetStandard@@UAE@XZ": "a01c036d",
    "??1cRZMessage2Standard@@UAE@XZ": "a01c0388",

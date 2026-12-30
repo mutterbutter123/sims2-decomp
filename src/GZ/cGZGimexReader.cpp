@@ -31,6 +31,7 @@ int __stdcall GimexFindType(const char* name, int mode);            // guess
 int __stdcall GimexGetType();                                       // guess
 void __stdcall GimexSetType(int type);                              // guess
 int __stdcall GimexIdentify(cIGZFile* file);                        // guess
+int __stdcall GimexOpen(GimexStream** stream, cIGZFile* file, int a, int b);  // guess
 cGZGimexInfo* __stdcall GimexGetInfo(GimexStream* stream, uint32 index);  // guess
 bool __stdcall GimexCloseRead(GimexStream* stream);                 // guess
 
@@ -67,6 +68,8 @@ class cIGZPersistDBSerialRecord;
 class cIGZDBSerialRecordAsIGZFile : public cIGZUnknown {
 public:
     virtual bool SetDBSerialRecord(cIGZPersistDBSerialRecord* record);
+    virtual void SerialFile04();         // guess
+    virtual cIGZFile* SerialFile05();    // guess
 };
 
 class cITSResourceFactory : public cIGZUnknown {
@@ -183,6 +186,21 @@ bool cGZGimexReader::SetInput(cIGZFile* file) {
         mpFile->Release();
     mpFile = file;
     return result;
+}
+
+cIGZFile* cGZGimexReader::GetInput() {
+    if (mpFile)
+        return mpFile;
+    if (mRecordFile.mPtr)
+        return mRecordFile->SerialFile05();
+    return 0;
+}
+
+bool cGZGimexReader::DoBeginRead(uint32& count) {
+    int stream = GimexOpen(&mpStream, GetInput(), 0, 1);
+    count = stream;
+    mbOpen = true;
+    return true;
 }
 
 bool cGZGimexReader::BeginRead(const char* path, uint32& count) {
