@@ -82,8 +82,13 @@ class cTSNHoodOccupant : public cITSNHoodOccupant {
 public:
     bool Read(cIGZIStream& stream);  // guess
 
-    cVector3 mPosition;  // guess
-    uint32 mUnknown10[6];
+    cVector3 mPosition = {0.0f, 0.0f, 0.0f};
+    uint32 mRefCount = 0;
+    uint32 mUnknown14 = 0;
+    uint32 mBoundsMinX = 0x7f7fffff;
+    uint32 mBoundsMinY;
+    uint32 mBoundsMaxX = 0xff7fffff;
+    uint32 mBoundsMaxY;
 };
 
 struct tRoadVertex {
@@ -95,6 +100,8 @@ enum eRectEdgeType { kRectEdge0 };  // guess
 
 class cITSNHoodRoadOccupant : public cIGZUnknown {
 public:
+    // Not matching yet
+    cITSNHoodRoadOccupant() {}
     struct tAddOnPart {
         unsigned long mType;    // guess
         cVector3 mPosition[3];  // guess
@@ -129,6 +136,8 @@ public:
 
 class cTSNHoodRoadOccupant : public cTSNHoodOccupant, public cITSNHoodRoadOccupant {
 public:
+    cTSNHoodRoadOccupant();
+    virtual ~cTSNHoodRoadOccupant();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void SetQuadVertices(tRoadVertex* vertices);
     virtual void GetQuadVertices(tRoadVertex* vertices);
@@ -160,6 +169,10 @@ public:
 extern const float kRoadHeightOffset;     // guess
 extern const int kSameHeightVertexA[4];   // guess
 extern const int kSameHeightVertexB[4];   // guess
+
+cTSNHoodRoadOccupant::cTSNHoodRoadOccupant() : mFlags(0) {
+    mAlphaBlendingNeeded = false;
+}
 
 // Not matching yet
 bool cTSNHoodRoadOccupant::QueryInterface(uint32 id, void** out) {

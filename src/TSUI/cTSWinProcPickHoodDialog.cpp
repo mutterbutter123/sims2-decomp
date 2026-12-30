@@ -1,5 +1,6 @@
 // cTSWinProcPickNeighborhoodLocationDialog: the dialog for picking a place in the neighborhood.
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 struct cGZMessage {  // guess
     uint32 mType;   // guess
@@ -196,7 +197,19 @@ public:
 };
 
 class cITSWinProcPickNeighborhoodLocationDialog : public cIGZUnknown {};  // guess
-class cITSObjectDialog : public cIGZUnknown {};                             // guess
+class cITSObjectDialog : public cIGZUnknown {  // guess
+public:
+    virtual void Dialog03() = 0;
+    virtual void Dialog04() = 0;  // guess
+    virtual void SetTarget(void* target) = 0;
+    virtual void Dialog06() = 0;  // guess
+    virtual void Dialog07() = 0;  // guess
+    virtual void Dialog08() = 0;  // guess
+    virtual void Accept() = 0;
+    virtual void Dialog10() = 0;  // guess
+    virtual const cRZString& GetName() = 0;
+    virtual void Dialog12() = 0;  // guess
+};
 
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);
 void ReleaseManageExtra(cIGZUnknown* window, int flags);              // guess
@@ -218,6 +231,9 @@ public:
     virtual bool Show();                                                      // guess
     virtual bool OnOk();                                                      // guess
     virtual bool OnCancel();                                                  // guess
+    virtual void SetTarget(void* target);
+    virtual void Accept();
+    virtual const cRZString& GetName();
 
     void FillDescription(cITSLotInfo* lot);            // guess
     void FillDescription(cITSNeighborhoodInfo* hood);  // guess
@@ -389,4 +405,19 @@ bool cTSWinProcPickNeighborhoodLocationDialog::OnCancel() {
         return true;
     }
     return false;
+}
+
+void cTSWinProcPickNeighborhoodLocationDialog::SetTarget(void* target) {
+    mStatus = 0;
+    mUnknown168[0] = reinterpret_cast<uint32>(target);
+}
+
+void cTSWinProcPickNeighborhoodLocationDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+const cRZString& cTSWinProcPickNeighborhoodLocationDialog::GetName() {
+    static cRZString name;
+    return name;
 }

@@ -52,7 +52,12 @@ public:
     virtual long GetData1();  // guess
 };
 
-class cPlacementTile {  // guess
+class cPlacementErrorList {  // guess
+public:
+    ~cPlacementErrorList();
+};
+
+class cPlacementTile : public cPlacementErrorList {  // guess
 public:
     void Reset();  // guess
     bool HasError();  // guess
@@ -271,6 +276,8 @@ public:
 
     cTSPlacementView* GetView();  // guess
 
+    virtual ~cTSUserToolGroundBased();
+
     bool mbPointerShown;  // guess
     int mUnknown54[2];
     int mPickLevel;       // guess
@@ -286,7 +293,7 @@ public:
     virtual void StateChange(uint32 state);
     virtual void Update();
     virtual uint32 GetID();
-    virtual ~cTSUserToolFloorPattern();
+    virtual ~cTSUserToolFloorPattern() throw();
     virtual void OnMove(uint32 flags, const cRZPoint& point);
     virtual void Activate();
     virtual void Deactivate();
@@ -401,8 +408,7 @@ void cTSUserToolFloorPattern::StateChange(uint32 state) {
         break;
     }
     if (!IsPaused()) {
-        int mode = mSelectedMode;
-        mMode = mode;
+        mMode = mSelectedMode;
         Refresh();
     }
 }
@@ -415,7 +421,7 @@ uint32 cTSUserToolFloorPattern::GetID() {
     return 0x897ccf8f;
 }
 
-cTSUserToolFloorPattern::~cTSUserToolFloorPattern() {}
+cTSUserToolFloorPattern::~cTSUserToolFloorPattern() throw() {}
 
 // Not matching yet
 void cTSUserToolFloorPattern::OnMove(uint32 flags, const cRZPoint& point) {
