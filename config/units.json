@@ -29125,7 +29125,10 @@
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Destroy_range@V?$allocator@UcHobbyEntry@@@std@@@std@@YAXPAUcHobbyEntry@@QAU1@AAV?$allocator@UcHobbyEntry@@@0@@Z": "a0661863",
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBFF@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFF@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBFF@std@@PAX@std@@@1@@Z": "a01c024b",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBFF@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFF@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBFF@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBFF@std@@PAX@1@@Z": "a01c026b",
    "??1cHobbyEntry@@QAE@XZ": "a0661d0e",
+   "??1cTSWinProcPanelHobbyEnthusiasm@@UAE@XZ": "a078a263",
    "??_GcTSWinProcPanelHobbyEnthusiasm@@UAEPAXI@Z": "a078a340",
    "?CreateThumbnail@cTSWinProcPanelHobbyEnthusiasm@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a078a362",
    "?DoWinProcMessage0@cTSWinProcPanelHobbyEnthusiasm@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a078a470",
@@ -29136,11 +29139,13 @@
    "?SetVisible@cTSWinProcPanelHobbyEnthusiasm@@UAEX_N@Z": "a0662417",
    "?Shutdown@cTSWinProcPanelHobbyEnthusiasm@@UAE_NPAX0@Z": "a078bc1b",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@UcHobbyEntry@@V?$allocator@UcHobbyEntry@@@std@@@std@@AAEXXZ": "a066249b",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?clear@?$vector@UcHobbyEntry@@V?$allocator@UcHobbyEntry@@@std@@@std@@QAEXXZ": "a06624f1",
    "?onResize@cTSWinProcPanelHobbyEnthusiasm@@UAEXXZ": "a06627f0"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcPanelHobbyEnthusiasm@@UAE@XZ": "a0d18b50",
    "__ehhandler$?CreateThumbnail@cTSWinProcPanelHobbyEnthusiasm@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d5638a",
    "__ehhandler$?HideThumbnail@cTSWinProcPanelHobbyEnthusiasm@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d1ff9d"
   },
