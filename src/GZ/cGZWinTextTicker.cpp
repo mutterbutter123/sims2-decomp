@@ -432,6 +432,18 @@ bool cGZWinTextTicker::Win101() {
     return true;
 }
 
+TickerMessage* cGZWinTextTicker::MessageAt(const cGZMouseMessage& message) {
+    if (mShown.empty())
+        return 0;
+    for (std::list<TickerMessage*>::iterator it = mShown.begin(); it != mShown.end(); ++it) {
+        TickerMessage* msg = *it;
+        // The game compares the address of the message itself, not its coordinates.
+        if ((long)&message >= msg->mStart && (long)&message < msg->mEnd)
+            return msg;
+    }
+    return 0;
+}
+
 bool cGZWinTextTicker::Win155(const cGZMouseMessage& event, uint32, uint32) {
     TickerMessage* message = MessageAt(event);
     if (message) {
