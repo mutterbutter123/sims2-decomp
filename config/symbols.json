@@ -4082,6 +4082,7 @@
  "??_7cRZMessage2Queue@@6B@": "a0e9e588",
  "??_7cRZMessage2Standard@@6B@": "a0da4064",
  "??_7cRZMessageQueue@@6B@": "a0ea03d4",
+ "??_7cRZMutex@@6B@": "a0e9ebf0",
  "??_7cRZNetSocket@@6B@": "a0e5d98c",
  "??_7cRZOFStream@@6B@": "a0da2c14",
  "??_7cRZOStream@@6B@": "a0da29bc",
