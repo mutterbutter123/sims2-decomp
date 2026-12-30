@@ -21084,6 +21084,7 @@
   "functions": {
    "??1cTSUserToolObjectForSale@@UAE@XZ": "a06b33ce",
    "??_GcTSUserToolObjectForSale@@UAEPAXI@Z": "a06b33e7",
+   "?Highlight@cTSUserToolObjectForSale@@QAEXXZ": "a06b3e23",
    "?OnDeactivateTool@cTSUserToolObjectForSale@@UAEXXZ": "a06b34a7",
    "?OnEventDown@cTSUserToolObjectForSale@@UAEXPAH@Z": "a06b38c9",
    "?UpdateTarget@cTSUserToolObjectForSale@@QAEXHH@Z": "a06b3e8d"
@@ -31137,7 +31138,10 @@
  "src/TSUI/cTSWinSceneGraphPIP.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinSceneGraphPIP@@UAE@XZ": "a062a7ea",
    "??_GcTSWinSceneGraphPIP@@UAEPAXI@Z": "a062a849",
+   "?Create@cTSWinSceneGraphPIP@@SAPAVcITSWinSceneGraphPIP@@XZ": "a062a86b",
+   "?GetFieldOfView@cITSWinSceneGraphPIP@@UAEMXZ": "a02a3870",
    "?Init@cTSWinSceneGraphPIP@@UAE_NXZ": "a062aae6",
    "?QueryInterface@cTSWinSceneGraphPIP@@UAE_NIPAPAX@Z": "a062aafe",
    "?SetCameraOffset@cITSWinSceneGraphPIP@@UAEXMM@Z": "a062ab50",
@@ -31145,7 +31149,10 @@
    "?SetScene@cITSWinSceneGraphPIP@@UAEXPAVcIGZUnknown@@@Z": "a062ab87",
    "?Shutdown@cTSWinSceneGraphPIP@@UAE_NXZ": "a062acdd"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinSceneGraphPIP@@UAE@XZ": "a0d18b40",
+   "__ehhandler$?Create@cTSWinSceneGraphPIP@@SAPAVcITSWinSceneGraphPIP@@XZ": "a0d4f8a0"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinSimView.cpp": {
