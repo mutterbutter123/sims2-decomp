@@ -6598,6 +6598,7 @@
  "?Clear@cTSWinProcSimList@@QAEXXZ": "a07c371c",
  "?Clear@sFileEntry@@QAEXXZ": "a07c4a0b",
  "?ClearAvailableServices@cTSWinProcPhoneBookServices@@QAEXXZ": "a06df5aa",
+ "?ClearCells@cTSWinProcInventory@@QAEXXZ": "a0668ffa",
  "?ClearDataContainers@cTSNeighborhoodDataImportExportContext@@UAEXXZ": "a04737a0",
  "?ClearDragData@cGZWinDragAndDropManager@@QAEXXZ": "a096f72b",
  "?ClearFlag@cGZWinTextEdit@@UAEXJ@Z": "a094d3d7",
