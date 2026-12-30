@@ -21261,6 +21261,8 @@
    "?CommitPreOperations@cTSUserToolUndoable@@QAEJXZ": "a078efb2",
    "?Cost@cTSUserToolUndoable@@UAEJXZ": "a078efdb",
    "?Init@cTSUserToolUndoable@@UAE_NXZ": "a078f080",
+   "?MakeChildrenFree@cTSUserToolUndoable@@QAEXXZ": "a078eeb1",
+   "?NoCharge@cTSUserToolUndoable@@UAE_NXZ": "a046a260",
    "?PostUndoMessage@cTSUserToolUndoable@@UAEXI@Z": "a078f558",
    "?QueryInterface@cTSUserToolUndoable@@UAE_NIPAPAX@Z": "a078f110",
    "?RedoAbsolutePostOperations@cTSUserToolUndoable@@QAEJXZ": "a078f1cc",

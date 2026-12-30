@@ -159,6 +159,7 @@ public:
     virtual long ResetSelf();  // guess
     virtual void AdjustFunds(long amount);  // guess
     virtual bool DoMessage(cIGZMessage2* message);
+    void MakeChildrenFree();  // guess
 
     void SetFractionalCost(float cost);  // guess
     long CommitPreOperations();  // guess
@@ -291,6 +292,10 @@ long cTSUserToolUndoable::ResetIt() {
 
 void cTSUserToolUndoable::SetCost(long cost) {
     SetFractionalCost((float)cost);
+}
+
+bool cTSUserToolUndoable::NoCharge() {
+    return mbNoCharge;
 }
 
 long cTSUserToolUndoable::Cost() {
@@ -498,6 +503,15 @@ bool cTSUserToolUndoable::ShutdownPostOperations() {
     bool result = true;
     for (tOperations::iterator it = mPostOperations.begin(); it != mPostOperations.end(); ++it) result = (*it)->Shutdown();
     return result;
+}
+
+void cTSUserToolUndoable::MakeChildrenFree() {
+    for (tOperations::iterator it = mAbsolutePostOperations.begin(); it != mAbsolutePostOperations.end(); ++it)
+        (*it)->SetCost(0);
+    for (tOperations::iterator it = mPostOperations.begin(); it != mPostOperations.end(); ++it)
+        (*it)->SetCost(0);
+    for (tOperations::iterator it = mPreOperations.begin(); it != mPreOperations.end(); ++it)
+        (*it)->SetCost(0);
 }
 
 void cTSUserToolUndoable::ReleaseSubOperations() {
