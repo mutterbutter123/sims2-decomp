@@ -18181,13 +18181,19 @@
  "src/TS/cTSProduct32BitGUID.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??1cTSProduct32BitGUID@@UAE@XZ": "a0c1f952",
    "??_GcTSProduct32BitGUID@@UAEPAXI@Z": "a0c1f9b8",
    "?CloneProduct@cTSProduct32BitGUID@@UAEXPAV1@@Z": "a0c1f5de",
    "?QueryInterface@cTSProduct32BitGUID@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a0c1fa9a",
-   "?QueryInterface@cTSProduct32BitGUID@@UAE_NIPAPAX@Z": "a0c1faa2"
+   "?QueryInterface@cTSProduct32BitGUID@@UAE_NIPAPAX@Z": "a0c1faa2",
+   "?SetGuid@cTSProduct32BitGUID@@UAEXI@Z": "a0c1fb6c",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?SetGuid@cTSProduct32BitGUID@@UAEXI@Z": "a0d1967d"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSProductAwning.cpp": {
