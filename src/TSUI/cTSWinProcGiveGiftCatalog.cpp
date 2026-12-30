@@ -918,10 +918,20 @@ public:
     virtual void ITSGiveGift_7();
     virtual void ITSGiveGift_8();
     virtual void ITSGiveGift_9();
-    virtual void ITSGiveGift_10();
+    virtual cITSInventoryToken* GetToken(int index);  // guess
     virtual void ITSGiveGift_11();
-    virtual void ITSGiveGift_12();
+    virtual cITSObject* GetSelectedObject();  // guess
     virtual void AddToken(cITSInventoryToken* token, cITSObject* object) = 0;  // guess
+    virtual void RemoveItem(cITSInventoryToken* token);  // guess
+
+    bool mbEnabled;  // guess
+    std::vector<cRZAutoRefCount<cITSInventoryToken> > mTokens;  // guess
+    std::vector<cRZAutoRefCount<cITSObject> > mObjects;  // guess
+    uint32 mSelected;  // guess
+    uint16 mUnknown184;  // guess
+    bool mUnknown186;  // guess
+    char pad187;  // guess
+    uint32 mUnknown188;  // guess
 };
 
 class cTSWinProcGiveGiftCatalog : public cTSWinProcGrid, public cITSWinProcGiveGiftCatalog {
@@ -955,14 +965,8 @@ public:
     void OnThumbnailClicked(uint32 type, uint32 data);  // guess
     void Reload();  // guess
     cITSObject* GetCurrentInventoryOwner();  // guess
-
-    bool mbEnabled;  // guess
-    std::vector<cRZAutoRefCount<cITSInventoryToken> > mTokens;  // guess
-    std::vector<cRZAutoRefCount<cITSObject> > mObjects;  // guess
-    uint32 mSelected;  // guess
-    uint32 mUnknown184;  // guess
-    uint32 mUnknown188;  // guess
 };
+
 
 cTSWinProcGiveGiftCatalog::cTSWinProcGiveGiftCatalog() {}  // guess
 
@@ -1154,4 +1158,25 @@ void cTSWinProcGiveGiftCatalog::CleanupObjectList() {
 
 void cTSWinProcGiveGiftCatalog::OnThumbnailClicked(uint32 type, uint32 data) {
     if (mOwner && type < mTokens.size()) SelectItem(type);
+}
+
+cITSInventoryToken* cITSWinProcGiveGiftCatalog::GetToken(int index) {
+    if (index >= 0) return mTokens[index];
+    return 0;
+}
+
+cITSObject* cITSWinProcGiveGiftCatalog::GetSelectedObject() {
+    int index = (int)mSelected;
+    if (index >= 0) return mObjects[index];
+    return 0;
+}
+
+void cITSWinProcGiveGiftCatalog::RemoveItem(cITSInventoryToken* token) {
+    for (uint32 i = 0; i < mTokens.size(); ++i) {
+        if (mTokens[i] == token) {
+            mTokens.erase(mTokens.begin() + i);
+            mObjects.erase(mObjects.begin() + i);
+            mSelected = -1;
+        }
+    }
 }
