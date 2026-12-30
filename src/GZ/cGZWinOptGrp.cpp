@@ -882,5 +882,6 @@ int cGZWinOptGrp::SetFlag(unsigned int flag, bool value) {
     return result;
 }
 
-// Not matching yet
-cGZWinOptGrp::~cGZWinOptGrp() {}
+cGZWinOptGrp::~cGZWinOptGrp() {
+    Shutdown();
+}
