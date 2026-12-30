@@ -15637,6 +15637,7 @@
    "??$_Lower_bound_duplicate@I@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@IPAX@1@ABI@Z": "a0144d39",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
    "?Add@cTSMessageRegistration@@QAE_NI@Z": "a01c04a4",
+   "?Attach@cTSMessageRegistration@@QAEXPAVcIGZMessageTarget2@@H@Z": "a01c0458",
    "?Detach@cManageRegistration@@QAEXPAVcIGZMessageTarget2@@H@Z": "a01c081e",
    "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@QAEPAU?$_Tree_node@IPAX@2@U?$_Tree_id@PAU?$_Tree_node@IPAX@std@@@2@QAU32@@Z": "a0143f5f",
    "?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@QAEXPAU?$_Tree_node@IPAX@2@@Z": "a014405e",
