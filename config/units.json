@@ -28023,15 +28023,18 @@
  "src/TSUI/cTSWinProcLrnBehaviorThumb.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcLearnedBehaviorThumbnail@@QAE@_N@Z": "a07d4f63",
    "??1cTSWinProcLearnedBehaviorThumbnail@@UAE@XZ": "a07d4fa4",
    "??_GcTSWinProcLearnedBehaviorThumbnail@@UAEPAXI@Z": "a07d5027",
    "?GetTooltipID@cTSWinProcLearnedBehaviorThumbnail@@UAEIXZ": "a07d5046",
    "?QueryInterface@cTSWinProcLearnedBehaviorThumbnail@@UAE_NIPAPAX@Z": "a07d5055",
    "?SetBehavior@cTSWinProcLearnedBehaviorThumbnail@@QAEXPAVcITSLearnedBehavior@@_N@Z": "a07d52d1",
+   "?ShowProgress@cTSWinProcLearnedBehaviorThumbnail@@QAEXXZ": "a07d52f2",
    "?onAttach@cTSWinProcLearnedBehaviorThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d5318",
    "?onDetach@cTSWinProcLearnedBehaviorThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d5468"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcLearnedBehaviorThumbnail@@QAE@_N@Z": "a0d6b5d6",
    "__ehhandler$??1cTSWinProcLearnedBehaviorThumbnail@@UAE@XZ": "a0d1fb00",
    "__ehhandler$?onAttach@cTSWinProcLearnedBehaviorThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5f732"
   },

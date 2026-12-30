@@ -70,7 +70,9 @@ public:
 template <class T>
 class cWinPtr {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
+    cWinPtr(T* p = 0) : mPtr(p) {
+        if (mPtr) mPtr->AddRef();
+    }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -178,9 +180,6 @@ public:
     cWinPtr<cIGZUnknown> mLevelButton;       // guess
 };
 
-// Not matching yet: the game's constructor carries the old-MSVC call-based
-// __EH_prolog3, but MSVC 14.40 sees no potentially-throwing call after the
-// members start being built and elides the prolog entirely.
 cTSWinProcLearnedBehaviorThumbnail::cTSWinProcLearnedBehaviorThumbnail(bool describes)
     : mUnknown1C(describes) {}
 
