@@ -104,6 +104,7 @@ class cIGZWinProc : public cIGZUnknown {};  // guess
 
 class cRZWinProc4 : public cIGZWinProc {  // guess
 public:
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -160,7 +161,8 @@ public:
     uint32 mIndex;                                  // guess
 };
 
-cTSWinProcMaterialThumbnail::cTSWinProcMaterialThumbnail() {}  // guess
+cTSWinProcMaterialThumbnail::cTSWinProcMaterialThumbnail()
+    : mSelector(0), mEntry(0), mWindow(0), mOwner(0) {}  // guess
 
 cTSWinProcMaterialThumbnail::~cTSWinProcMaterialThumbnail() throw() {}
 
@@ -208,4 +210,12 @@ bool cTSWinProcMaterialThumbnail::onCommand(cIGZWin* window, const cGZMessage& m
 
 void cTSWinProcMaterialThumbnail::SetSelected(bool selected) {
     SetButtonEnabled(mWindow, 1, selected);
+}
+
+bool cTSWinProcMaterialThumbnail::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
+    if (message.mData2 == 1) {
+        static_cast<cITSWinProcMaterialThumbnail&>(*this).SetSelected(true);
+        if (mWindow) SendNotification(mWindow->GetParent(), 3, 0xc58bb8c, mIndex, 0);
+    }
+    return true;
 }
