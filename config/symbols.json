@@ -7247,6 +7247,7 @@
  "?GetBinaryUint32@cRZIFStream@@QAE_NAAK@Z": "a01b5cca",
  "?GetBits@cGZBufferColorType@@QAEJJ@Z": "a05ba211",
  "?GetBits@cGZGimexPixelType@@QAEJJ@Z": "a05ba211",
+ "?GetBits@cTSWinProcTraitsCtrl@@QAEIXZ": "a075e296",
  "?GetBool@cUIParams@@QAE_NPBD@Z": "a0744b68",
  "?GetBool@cUIParams@@QAE_NPBDPA_N@Z": "a0744b39",
  "?GetBuffer@cGZSndEaPacket@@QBEPAEXZ": "a0046390",

@@ -30986,6 +30986,7 @@
    "??1cTSWinProcTraitsCtrl@@UAE@XZ": "a075e1d6",
    "??_GcTSWinProcTraitsCtrl@@UAEPAXI@Z": "a075e255",
    "?DoWinProcMessage@cTSWinProcTraitsCtrl@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a075e274",
+   "?OnTraitChange@cTSWinProcTraitsCtrl@@QAEXXZ": "a075e3e0",
    "?onAttach@cTSWinProcTraitsCtrl@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a075e467",
    "?onDetach@cTSWinProcTraitsCtrl@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a075e483"
   },

@@ -85,10 +85,13 @@ public:
     virtual bool onDetach(cIGZWin* window, cGZMessage& message);
 
     void OnTraitChange();  // guess
+    uint32 GetBits();      // guess
 
     cRZAutoRefCount<cIGZWin> mTraits[5];  // guess
     cRZAutoRefCount<cIGZWin> mWindow;     // guess
 };
+
+void SendWindowMessage(cIGZWin* window, cGZMessage& message);  // guess
 
 cTSWinProcTraitsCtrl::cTSWinProcTraitsCtrl() {}  // guess
 
@@ -102,6 +105,16 @@ bool cTSWinProcTraitsCtrl::DoWinProcMessage(cIGZWin* window, cGZMessage& message
     default:
         return cRZWinProc4::DoWinProcMessage(window, message);
     }
+}
+
+void cTSWinProcTraitsCtrl::OnTraitChange() {
+    cIGZWin* parent = mWindow->GetParentWindow();
+    cGZMessage message;
+    message.mData1 = GetBits();
+    message.mData2 = 0;
+    message.mData3 = 0;
+    message.mType = 0x519fd77a;
+    SendWindowMessage(parent, message);
 }
 
 bool cTSWinProcTraitsCtrl::onAttach(cIGZWin* window, cGZMessage& message) {
