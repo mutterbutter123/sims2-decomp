@@ -41,11 +41,11 @@ public:
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
     virtual void Unknown05();  // guess
-    virtual void Unknown06();  // guess
+    virtual uint16 Unknown06();  // guess
     virtual void Unknown07();  // guess
-    virtual void Unknown08();  // guess
+    virtual uint16 Unknown08();  // guess
     virtual void Unknown09();  // guess
-    virtual void Unknown10();  // guess
+    virtual void CopyFrom(cEdithObjectFunction* other);  // guess
     virtual ~cEdithObjectFunction();
 
     uint32 mRefCount;     // 0x04
@@ -83,4 +83,9 @@ bool cEdithObjectFunction::Read(cIGZIStream& stream) {
     stream.GetUint16(mCheckTreeID);
     stream.GetUint16(mTreeID);
     return !stream.GetError();
+}
+
+void cEdithObjectFunction::CopyFrom(cEdithObjectFunction* other) {
+    mCheckTreeID = other->Unknown08();
+    mTreeID = other->Unknown06();
 }

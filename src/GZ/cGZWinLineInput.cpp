@@ -341,6 +341,7 @@ public:
 
 class cGZWinLineInput : public cGZWin, public cIGZWinLineInput {
 public:
+    virtual ~cGZWinLineInput();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -410,6 +411,9 @@ public:
     uint32 mSoundIDs[3];  // guess
 };
 
+// Not matching yet
+cGZWinLineInput::~cGZWinLineInput() {}
+
 class cVoiceRef : public cRZAutoRefCount<cIGZUnknown> {  // guess
 public:
     void** AsPPVoid() {
@@ -435,7 +439,7 @@ public:
     virtual void Sound08();
     virtual void Sound09();
     virtual void Sound10();
-    virtual void Sound11();
+    virtual void Sound11();  // guess
     virtual bool Play(cIGZUnknown* voice);  // guess
     virtual bool CreateVoice(int type, uint32 group, void** out, uint32 id, int a, int b, int c);  // guess
 };
