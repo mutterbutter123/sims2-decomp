@@ -172,6 +172,7 @@ cITSWinSceneGraphPIP* cTSWinSceneGraphPIP::Create() {
 // The interface is an empty marker; the data members live in the most-derived
 // object so the complete-object destructor inlines their release. The helpers
 // below give the interface methods access to those members.
+// Not matching yet
 cTSWinSceneGraphPIP* cITSWinSceneGraphPIP::self() {
     return reinterpret_cast<cTSWinSceneGraphPIP*>(reinterpret_cast<char*>(this) - 0xf8);
 }
