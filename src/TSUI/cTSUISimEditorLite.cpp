@@ -60,8 +60,16 @@ public:
 class cITSSimView : public cIGZUnknown {  // guess
 public:
 #define V(n) virtual void View##n();
-    V(03) V(04) V(05) V(06) V(07) V(08) V(09) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
-    V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32) V(33) V(34) V(35) V(36)
+    V(03) V(04) V(05) V(06) V(07) V(08) V(09) V(10) V(11) V(12) V(13) V(14)
+    virtual uint32 View15();                                      // guess
+    V(16) V(17) V(18) V(19)
+    V(20) V(21)
+    virtual uint32 View22();                                      // guess
+    virtual uint32 View23();                                      // guess
+    virtual uint32 View24();                                      // guess
+    V(25) V(26) V(27) V(28)
+    virtual void View29(cITSSimView* view, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);  // guess
+    V(30) V(31) V(32) V(33) V(34) V(35) V(36)
     V(37) V(38) V(39) V(40)
     virtual void View41();                                      // guess
     virtual std::vector<cRZRect>* View42(uint32 a, uint32 b);   // guess
@@ -74,7 +82,46 @@ public:
     V(74) V(75) V(76) V(77) V(78) V(79) V(80) V(81) V(82) V(83) V(84) V(85) V(86) V(87)
     V(88) V(89) V(90) V(91) V(92) V(93) V(94)
     virtual void SetSim(cITSSimDescription* sim);  // guess
+    virtual void View96();
+    virtual void View97();
+    virtual void View98();
+    virtual void View99();
+    virtual void View100();
+    virtual void View101();
+    virtual void View102();
+    virtual void View103();
+    virtual void View104();
+    virtual void View105();
+    virtual void View106();
+    virtual void View107();
+    virtual void View108();
+    virtual void View109();
+    virtual void View110();
+    virtual void View111();
+    virtual void View112();
+    virtual void View113();
+    virtual void View114();
+    virtual bool View115(uint32 category);  // guess
 #undef V
+};
+
+class cViewHolder {  // guess
+public:
+    cViewHolder& operator=(cITSSimView* other);
+    // Not matching yet
+    void** AsPPVoid() {
+        if (mPtr) {
+            cITSSimView* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+        return (void**)&mPtr;
+    }
+    // Not matching yet
+    cITSSimView* operator->() const { return mPtr; }
+    // Not matching yet
+    operator cITSSimView*() const { return mPtr; }
+    cITSSimView* mPtr;
 };
 
 class cITSResourceFactory {  // guess
@@ -89,6 +136,7 @@ cITSResourceFactory* GetResourceFactory();
 
 class cRZUnknown : public cIGZUnknown {
 public:
+    cRZUnknown();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -113,42 +161,143 @@ public:
     virtual bool WearsPart(const cRZRect& rect, uint32 part, uint32 slot);  // guess
     E(13) E(14) E(15) E(16) E(17)
     virtual void NotifyComponentChange(uint32 component);  // guess
-    E(19) E(20) E(21) E(22) E(23) E(24) E(25) E(26)
+    E(19) E(20)
+    virtual void HoldOutfit(cITSSimView* view);  // guess
+    E(22)
+    virtual void Editor23(uint32 value);         // guess
+    virtual uint32 Editor24();                   // guess
+    virtual void Editor25(uint32 value);         // guess
+    virtual uint32 Editor26(uint32 value);       // guess
     virtual void SetSpecies(uint32 species);  // guess
     E(28) E(29) E(30) E(31) E(32)
     E(33) E(34) E(35) E(36) E(37) E(38) E(39) E(40) E(41) E(42) E(43) E(44) E(45) E(46) E(47) E(48)
     E(49) E(50) E(51) E(52) E(53) E(54) E(55) E(56) E(57) E(58) E(59) E(60) E(61) E(62) E(63) E(64) E(65)
     virtual void WearPart(uint32 a, uint32 b, uint32 c);  // guess
-    E(67) E(68) E(69) E(70) E(71) E(72) E(73) E(74) E(75) E(76) E(77) E(78) E(79) E(80)
+    virtual void SetActiveCategory(uint32 category);  // guess
+    E(68) E(69) E(70) E(71) E(72) E(73) E(74) E(75) E(76) E(77) E(78) E(79) E(80)
     virtual void ApplyHair(uint32 a, uint32 b);  // guess
     virtual void ApplyOverlay(uint32 p1, uint32 p2, uint32 p3, uint32 p4, uint32 p5, uint32 p6);  // guess
     E(83) E(84)
     virtual long CreateSim(uint32 a, uint32 b);  // guess
     virtual long CopySim(long source);           // guess
+    virtual void RemoveSim(long simId);          // guess
+    virtual void RemoveEditedSim();              // guess
 #undef E
 };
 
 class cTSUISimEditorBase : public cITSUISimEditor {  // guess
 public:
+    cTSUISimEditorBase(uint32 flags);  // guess
     ~cTSUISimEditorBase();
     virtual void UpdateModel(bool a, bool b);
+    bool HasSimView();  // guess
 
-    char mBaseData[0x30 - 4];  // guess
+    uint32 mBaseUnknown04;          // guess
+    cITSSimView* mBaseView;         // guess
+    char mBaseData[0x30 - 12];      // guess
+};
+
+class cITSPerson : public cIGZUnknown {  // guess
+public:
+    virtual void Person03();
+    virtual void Person04();
+    virtual void Person05();
+    virtual void Person06();
+    virtual void Person07();
+    virtual void Person08();
+    virtual void Person09();
+    virtual void Person10();
+    virtual void Person11();
+    virtual void Person12();
+    virtual void Person13();
+    virtual void Person14();
+    virtual uint32 Person15();  // guess
 };
 
 // guess: the editor data block embedded at 0x38. Only the destructor matters
 // here; its definition lives in the game (??1SimEditorData@@QAE@XZ).
 class SimEditorData {  // guess
 public:
+    SimEditorData();  // guess
     ~SimEditorData();  // guess
     void SetSpecies(uint32 species);  // guess
     void SetNeighborById(long id);  // guess
-    unsigned char mUnknown00[0x30];  // guess
+    void Clear();  // guess
+    unsigned char mUnknown00[0x28];  // guess
+    cITSPerson* mSelectedSim;        // guess
+    uint32 mUnknown2c;               // guess
 };
+
+class cIGZSimManagerChild : public cIGZUnknown {  // guess
+public:
+    virtual void Child03();
+    virtual void Child04();
+    virtual void Child05();
+    virtual void Child06();
+    virtual void Child07();
+    virtual void Child08();
+    virtual void Child09();
+    virtual void Child10();
+    virtual void Child11();
+    virtual void Child12();
+    virtual void Child13();
+    virtual void Child14();
+    virtual void Child15();
+    virtual void Child16();
+    virtual void Child17();
+    virtual void Child18();
+    virtual void Child19();
+    virtual void Child20();
+    virtual void RemoveSim(cITSPerson* person);  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void Manager03();
+    virtual void Manager04();
+    virtual void Manager05();
+    virtual void Manager06();
+    virtual void Manager07();
+    virtual void Manager08();
+    virtual void Manager09();
+    virtual cIGZSimManagerChild* GetChild();  // guess
+};
+
+cIGZSimManager* GetSimManager();  // guess
+cITSPerson* LookupSimHandle(int simId);  // guess
+
+class cTSCursorManager {  // guess
+public:
+    virtual void Cursor00();
+    virtual void Cursor01();
+    virtual void Cursor02();
+    virtual void Cursor03();
+    virtual void Cursor04();
+    virtual void Cursor05();
+    virtual void Cursor06();
+    virtual void Cursor07();
+    virtual void Cursor08();
+    virtual void Cursor09();
+    virtual void Cursor10();
+    virtual void Cursor11();
+    virtual void Cursor12();
+    virtual void Cursor13();
+    virtual void Cursor14();
+    virtual void Cursor15();
+    virtual void Cursor16();
+    virtual void Cursor17();
+    virtual void Cursor18();
+    virtual void Cursor19();
+    virtual void Cursor20();
+    virtual void Cursor21();
+    virtual void Cursor22(uint32 a, uint32 b, uint32 c, uint32 d, uint32 e);  // guess
+};
+
+cTSCursorManager* GetCursorManager();  // guess
 
 class cTSUISimEditorLite : public cRZUnknown, public cTSUISimEditorBase {
 public:
-    cTSUISimEditorLite();
+    cTSUISimEditorLite(uint32 flags);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -163,17 +312,29 @@ public:
     virtual void ApplyHair(uint32 a, uint32 b);  // guess
     virtual long CreateSim(uint32 a, uint32 b);  // guess
     virtual long CopySim(long source);           // guess
+    virtual void HoldOutfit(cITSSimView* view);  // guess
+    virtual void SetActiveCategory(uint32 category);  // guess
+    virtual void RemoveSim(long simId);          // guess
+    virtual void RemoveEditedSim();              // guess
+    void LoadWornHair(cITSSimView* view);        // guess
 
     SimEditorData mEditorData;            // guess: 0x38..0x68
-    cITSSimView* mView;                    // guess
+    cViewHolder mView;                    // guess
     char mData6c[0x310 - 0x6c];            // guess
     cAutoPtr<cITSSimDescription> mSim;     // guess
     uint32 mHairColor;                     // guess
     cRZAutoRefCount<cIGZWin> mWindow;      // guess
-    uint32 mData31c;                       // guess
+    uint16 mActiveCategory;                // guess
 };
 
-cTSUISimEditorLite::cTSUISimEditorLite() {}  // guess
+cTSUISimEditorLite::cTSUISimEditorLite(uint32 flags)
+    : cTSUISimEditorBase(flags), mHairColor(0xffffffff), mActiveCategory(1) {
+    GetResourceFactory()->CreateInstance(0xac598eac, 0xac598ea8, mView.AsPPVoid());
+    cITSUISimEditor::Editor11();
+    cITSUISimEditor::Editor23(3);
+    cITSUISimEditor::Editor25(0);
+    SetSpecies(0);
+}
 
 cTSUISimEditorLite::~cTSUISimEditorLite() {}  // guess
 
@@ -225,6 +386,10 @@ public:
 cITSSettings* GetSettings();  // guess
 void FillMissingPart(cITSSimView* view, uint32 part, uint32 value);  // guess
 
+uint32 SpeciesFlagsToCode(uint32 flags);  // guess
+uint32 AgeFlagsToCode(uint32 flags);     // guess
+uint32 GenderFlagsToCode(uint32 flags);  // guess
+
 long cTSUISimEditorLite::CreateSim(uint32 a, uint32 b) {
     long id = cTSUISimEditorBase::CreateSim(a, b);
     mEditorData.SetNeighborById(id);
@@ -273,4 +438,41 @@ void cTSUISimEditorLite::SetSpecies(uint32 species) {
 void cTSUISimEditorLite::ApplyOverlay(uint32 p1, uint32, uint32, uint32, uint32 p5, uint32 p6) {
     UpdateUI(1);
     GetSettings()->ApplyOverlay(mView, &p1, p5, p6);
+}
+
+void cTSUISimEditorLite::HoldOutfit(cITSSimView* view) {
+    if (!view) return;
+    mView = view;
+    SetSpecies(SpeciesFlagsToCode(view->View24()));
+    Editor23(AgeFlagsToCode(view->View22()));
+    Editor25(GenderFlagsToCode(view->View23()));
+    LoadWornHair(view);
+    if (HasSimView()) {
+        mBaseView->View29(view, 1, 1, 1, 1, 1, 1);
+    }
+}
+
+
+void cTSUISimEditorLite::RemoveSim(long simId) {
+    cRZAutoRefCount<cITSPerson> person(LookupSimHandle(simId));
+    if (person) {
+        if (mEditorData.mSelectedSim && mEditorData.mSelectedSim->Person15() == simId) {
+            mEditorData.Clear();
+        }
+        cIGZSimManager* simManager = GetSimManager();
+        if (simManager) {
+            cIGZSimManagerChild* child = simManager->GetChild();
+            if (child) child->RemoveSim(person);
+        }
+    }
+}
+
+void cTSUISimEditorLite::RemoveEditedSim() {
+    if (!mEditorData.mSelectedSim) return;
+    cIGZSimManager* simManager = GetSimManager();
+    if (simManager) {
+        cIGZSimManagerChild* child = simManager->GetChild();
+        if (child) child->RemoveSim(mEditorData.mSelectedSim);
+    }
+    mEditorData.Clear();
 }
