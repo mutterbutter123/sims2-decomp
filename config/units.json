@@ -11862,12 +11862,31 @@
  },
  "src/TS/cTSAudioAmbienceLayer.cpp": {
   "category": "game",
+  "copies": {
+   "?_Tidy@?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@AAEXXZ": "a022586c"
+  },
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Destroy_range@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@YAXPAV?$cRZAutoRefCount@VcIGZUnknown@@@@QAV1@AAV?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@0@@Z": "a02226cc",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@UcAmbienceEventEntry@@PAX@std@@@std@@@?$_List_node@UcAmbienceEventEntry@@PAX@std@@SAXAAV?$allocator@U?$_List_node@UcAmbienceEventEntry@@PAX@std@@@1@PAU01@@Z": "a01adf40",
+   "??1cTSAudioAmbienceLayer@@UAE@XZ": "a023ba0a",
+   "??_G?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAXI@Z": "a021450d",
+   "??_GcTSAudioAmbienceLayer@@UAEPAXI@Z": "a023baf1",
+   "?BeginPass@cTSAudioAmbienceLayer@@UAEXABUcAmbiencePassPosition@@@Z": "a023bb13",
    "?Init@cTSAudioAmbienceLayer@@UAE_NXZ": "a023c0c1",
    "?QueryInterface@cTSAudioAmbienceLayer@@UAE_NIPAPAX@Z": "a023c565",
-   "?Release@cTSAudioAmbienceLayer@@UAEIXZ": "a023d140"
+   "?Release@cTSAudioAmbienceLayer@@UAEIXZ": "a023d140",
+   "?SetActive@cTSAudioAmbienceLayer@@UAEX_N@Z": "a023d447",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$list@UcAmbienceEventEntry@@V?$allocator@UcAmbienceEventEntry@@@std@@@std@@AAEXXZ": "a01ae301",
+   "?_Tidy@?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@AAEXXZ": "a022586c",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?clear@?$list@UcAmbienceEventEntry@@V?$allocator@UcAmbienceEventEntry@@@std@@@std@@QAEXXZ": "a023e534"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSAudioAmbienceLayer@@UAE@XZ": "a0d18e90",
+   "__ehhandler$??_G?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAXI@Z": "a0d18e90"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSAudioAmbienceManager.cpp": {
@@ -22903,9 +22922,15 @@
  "src/TSUI/cTSScriptedProgressDialog.cpp": {
   "category": "game",
   "functions": {
-   "?QueryInterface@cTSScriptedProgressDialog@@UAE_NIPAPAX@Z": "a07c02f1"
+   "??1cTSScriptedProgressDialog@@UAE@XZ": "a07c0115",
+   "??_GcTSScriptedProgressDialog@@UAEPAXI@Z": "a07c0171",
+   "?HideDialog@cTSScriptedProgressDialog@@UAE_NXZ": "a07c0193",
+   "?QueryInterface@cTSScriptedProgressDialog@@UAE_NIPAPAX@Z": "a07c02f1",
+   "?SetChildProperty@cTSScriptedProgressDialog@@UAEXI_N@Z": "a07c033c"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSScriptedProgressDialog@@UAE@XZ": "a0d18e90"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSSeasonDial.cpp": {
@@ -24921,18 +24946,24 @@
   "category": "game",
   "functions": {
    "??_GcTSWinProcClothingDialog@@UAEPAXI@Z": "a06cd758",
+   "?Accept@cTSWinProcClothingDialog@@UAEXXZ": "a06cd77a",
    "?ApplyClothingChoice@cTSWinProcClothingDialog@@UAEXI@Z": "a06cd797",
    "?AsITSObjectDialog@cTSWinProcClothingDialog@@UAEPAVcITSObjectDialog@@XZ": "a05d722c",
    "?DoWinProcMessage@cTSWinProcClothingDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06cf759",
    "?GetItemCount@cTSWinProcClothingDialog@@UAEIXZ": "a06cdc49",
+   "?GetName@cTSWinProcClothingDialog@@UAEABVcRZString@@XZ": "a06cdbef",
    "?OnCancel@cTSWinProcClothingDialog@@UAE_NXZ": "a06cdd5a",
    "?QueryInterface@cTSWinProcClothingDialog@@UAE_NIPAPAX@Z": "a06ce013",
+   "?SetTarget@cTSWinProcClothingDialog@@UAEXPAX@Z": "a06ce6c0",
    "?SetThumbnailItem@cTSWinProcClothingDialog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a06cf0c8",
    "?Show@cTSWinProcClothingDialog@@UAE_NXZ": "a06cdc8d",
    "?Shutdown@cTSWinProcClothingDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06cf8c1",
    "?onCommand@cTSWinProcClothingDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06cf831"
   },
   "locals": {
+   "?$TSS0@?1??GetName@cTSWinProcClothingDialog@@UAEABVcRZString@@XZ@4HA": "a10dd7a4",
+   "??__Fname@?1??GetName@cTSWinProcClothingDialog@@UAEABVcRZString@@XZ@YAXXZ": "a0d94a09",
+   "?name@?1??GetName@cTSWinProcClothingDialog@@UAEABVcRZString@@XZ@4V3@A": "a10dd784",
    "__ehhandler$?ApplyClothingChoice@cTSWinProcClothingDialog@@UAEXI@Z": "a0d1fdfd",
    "__ehhandler$?SetThumbnailItem@cTSWinProcClothingDialog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d",
    "__ehhandler$?Show@cTSWinProcClothingDialog@@UAE_NXZ": "a0d54167"
