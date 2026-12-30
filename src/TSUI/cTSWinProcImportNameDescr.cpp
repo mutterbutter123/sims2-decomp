@@ -464,6 +464,15 @@ public:
 
 cTSWinProcNeighborhoodImportNameAndDescr::~cTSWinProcNeighborhoodImportNameAndDescr() throw() {}
 
+void cTSWinProcNeighborhoodImportNameAndDescr::UpdateNameString() {
+    if (mNameEdit) {
+        mNameEdit->SetSelection(0, 0);
+        // The game builds a window-manager reference here but never uses it.
+        cWinMgrRef winMgr;
+        mNameEdit->GetText(mName);
+    }
+}
+
 void cTSWinProcNeighborhoodImportNameAndDescr::UpdateDescriptionString() {
     if (mDescEdit) {
         mDescEdit->SetSelection(0, 0);
