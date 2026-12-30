@@ -159,6 +159,7 @@ public:
     template <class U>
     cRZAllocator(const cRZAllocator<U>&) {}
     T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
+    // Not matching yet
     void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
     bool operator==(const cRZAllocator&) const { return true; }
     bool operator!=(const cRZAllocator&) const { return false; }
