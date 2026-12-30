@@ -118,7 +118,6 @@ public:
 class cTSWinProcInventoryThumbnailNew : public cTSWinProcObjectThumbnail2 {
 public:
     cTSWinProcInventoryThumbnailNew();
-    virtual ~cTSWinProcInventoryThumbnailNew();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
@@ -130,7 +129,10 @@ public:
 // guess: stands in for the constructor, so the vtable is emitted here
 cTSWinProcInventoryThumbnailNew::cTSWinProcInventoryThumbnailNew() {}
 
-cTSWinProcInventoryThumbnailNew::~cTSWinProcInventoryThumbnailNew() {}
+// The game's destructor is the compiler-generated one: it tears the cWinPtr members
+// down and chains to the base destructor, and emits no vtable reset (same shape as the
+// implicit ~cTSWinProcGridThumbnail). Declaring our own would add a vtable store the
+// game doesn't have, so we rely on the inherited virtual destructor.
 
 bool cTSWinProcInventoryThumbnailNew::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
