@@ -6,12 +6,125 @@
 
 // guess: class, member and most method names here are inferred from behaviour and from the Mac version.
 
+struct cTSResourceKeyData {  // guess
+    // Inlined when these lookups construct a resource key.
+    // Not matching yet
+    cTSResourceKeyData(uint32 type, uint32 group, uint32 instance)
+        : type(type), group(group), instance(instance), instanceHigh(0) {}
+
+    uint32 type;
+    uint32 group;
+    uint32 instance;
+    uint32 instanceHigh;
+};
+
+class cIGZPersistResourceManager : public cIGZUnknown {  // guess
+public:
+    virtual void Manager03();
+    virtual void Manager04();
+    virtual void Manager05();
+    virtual void Manager06();
+    virtual void Manager07();
+    virtual void Manager08();
+    virtual void Manager09();
+    virtual void RemoveResource(const cTSResourceKeyData* key);  // guess
+};
+
+class cITSStateRegistryOwner : public cIGZUnknown {  // guess
+public:
+    virtual cIGZPersistResourceManager* GetResourceManager();  // guess
+};
+cITSStateRegistryOwner* GetStateRegistry();
+
+class cTSPersonGlobals {  // guess
+public:
+    virtual void Globals00();
+    virtual void Globals01();
+    virtual void Globals02();
+    virtual void Globals03();
+    virtual void Globals04();
+    virtual void Globals05();
+    virtual void Globals06();
+    virtual void Globals07();
+    virtual void Globals08();
+    virtual void Globals09();
+    virtual void Globals10();
+    virtual void Globals11();
+    virtual void Globals12();
+    virtual void Globals13();
+    virtual void Globals14();
+    virtual void Globals15();
+    virtual void Globals16();
+    virtual void Globals17();
+    virtual void Globals18();
+    virtual void Globals19();
+    virtual void Globals20();
+    virtual void Globals21();
+    virtual void Globals22();
+    virtual void Globals23();
+    virtual void Globals24();
+    virtual void Globals25();
+    virtual void Globals26();
+    virtual void Globals27();
+    virtual void Globals28();
+    virtual void Globals29();
+    virtual void Globals30();
+    virtual void Globals31();
+    virtual void Globals32();
+    virtual void Globals33();
+    virtual void Globals34();
+    virtual void Globals35();
+    virtual void Globals36();
+    virtual void Globals37();
+    virtual void Globals38();
+    virtual void Globals39();
+    virtual void Globals40();
+    virtual void Globals41();
+    virtual void Globals42();
+    virtual void Globals43();
+    virtual void Globals44();
+    virtual void Globals45();
+    virtual void Globals46();
+    virtual void Globals47();
+    virtual void Globals48();
+    virtual void Globals49();
+    virtual void Globals50();
+    virtual void Globals51();
+    virtual void Globals52();
+    virtual void Globals53();
+    virtual void Globals54();
+    virtual void Globals55();
+    virtual void Globals56();
+    virtual void Globals57();
+    virtual void Globals58();
+    virtual void Globals59();
+    virtual void Globals60();
+    virtual void Globals61();
+    virtual void Globals62();
+    virtual void Globals63();
+    virtual void Globals64();
+    virtual void Globals65();
+    virtual void Globals66();
+    virtual void Globals67();
+    virtual void Globals68();
+    virtual void Globals69();
+    virtual void Globals70();
+    virtual void Globals71();
+    virtual bool GetResource(const cTSResourceKeyData& key, uint32 iid, void** out);  // guess
+};
+cTSPersonGlobals* GetPersonGlobals();
+
 class cIEdithLanguage : public cIGZUnknown {  // guess
 public:
     virtual void Method03();
     virtual void Method04();
     virtual void Method05();
     virtual void Method06(void* behavior, uint32 a, uint32 b, void* c);
+};
+
+class cITSBehaviorTreeDumper : public cIGZUnknown {  // guess
+public:
+    virtual bool PrivateTreesOnly();  // guess
 };
 
 class cITSBehaviorPrimitive : public cIGZUnknown {  // guess
@@ -154,7 +267,7 @@ public:
     virtual void Behavior15() = 0;
     virtual void Behavior16() = 0;
     virtual cITSObjectFileRef* GetSourceForId(short id) = 0;  // guess
-    virtual void Behavior18() = 0;
+    virtual cITSObjectFileRef* GetSourceForKind(short kind) = 0;
     virtual bool GetGlobalSourceName(cIGZString* name) = 0;    // guess
     virtual bool GetSemiGlobalSourceName(cIGZString* name) = 0;  // guess
     virtual bool GetPrivateSourceName(cIGZString* name) = 0;   // guess
@@ -163,9 +276,9 @@ public:
     virtual void GetTreeName(short id, cIGZString& name) = 0;  // guess
     virtual cITSBehaviorTree* GetBehaviorTree(short id) = 0;   // guess
     virtual void Behavior26() = 0;
-    virtual void Behavior27() = 0;
+    virtual bool ReloadTree(short id) = 0;
     virtual void Behavior28() = 0;
-    virtual void Behavior29() = 0;
+    virtual bool GetConstants(short id, uint32 iid, void** out) = 0;
     virtual void Behavior30() = 0;
     virtual void Behavior31() = 0;
     virtual void Behavior32() = 0;
@@ -179,9 +292,9 @@ public:
     virtual void Behavior40() = 0;
     virtual void Behavior41() = 0;
     virtual void Behavior42() = 0;
-    virtual void Behavior43() = 0;
-    virtual unsigned short Behavior44(long id) = 0;  // guess
-    virtual void Behavior45() = 0;
+    virtual void DumpTrees(cITSBehaviorTreeDumper* dumper) = 0;
+    virtual unsigned short GetBaseIdForKind(short kind) = 0;  // guess
+    virtual unsigned short GetMaxIdForKind(short kind) = 0;
     virtual void Behavior46() = 0;
     virtual void Behavior47() = 0;
     virtual void Behavior48() = 0;
@@ -208,8 +321,16 @@ public:
     virtual bool GetPrivateSourceName(cIGZString* name);
     virtual bool GetSourceName(short id, cIGZString* name);
     virtual void DescribePrimitive(uint32 a, uint32 b, void* c);
+    virtual cITSObjectFileRef* GetSourceForKind(short kind);
+    virtual bool ReloadTree(short id);
+    virtual bool GetConstants(short id, uint32 iid, void** out);
+    virtual unsigned short GetBaseIdForKind(short kind);
+    virtual unsigned short GetMaxIdForKind(short kind);
+    virtual void DumpTrees(cITSBehaviorTreeDumper* dumper);
     virtual ~cTSBehavior();
 
+    static void DumpSourceTrees(cTSBehavior* behavior, cITSObjectFileRef* source,
+                                cITSBehaviorTreeDumper* dumper);  // guess
     static void RefreshFileBreakpoints(cTSBehavior* behavior, cITSObjectFileRef* file);  // guess
 
     uint32 mRefCount;                          // guess
@@ -364,15 +485,15 @@ bool cTSBehavior::GetSourceName(short id, cIGZString* name) {
 }
 
 bool cTSBehavior::GetGlobalSourceName(cIGZString* name) {
-    return GetSourceName(Behavior44(1), name);
+    return GetSourceName(GetBaseIdForKind(1), name);
 }
 
 bool cTSBehavior::GetSemiGlobalSourceName(cIGZString* name) {
-    return GetSourceName(Behavior44(3), name);
+    return GetSourceName(GetBaseIdForKind(3), name);
 }
 
 bool cTSBehavior::GetPrivateSourceName(cIGZString* name) {
-    return GetSourceName(Behavior44(2), name);
+    return GetSourceName(GetBaseIdForKind(2), name);
 }
 
 void cTSBehavior::DescribePrimitive(uint32 a, uint32 b, void* c) {
@@ -380,5 +501,84 @@ void cTSBehavior::DescribePrimitive(uint32 a, uint32 b, void* c) {
         mLanguage->Method06(this, a, b, c);
     } else {
         static_cast<cITSBehaviorPrimitive*>(c)->Method26(0, -1);
+    }
+}
+
+cITSObjectFileRef* cTSBehavior::GetSourceForKind(short kind) {
+    short id = 0;
+    switch (kind) {
+    case 0:
+        id = 0;
+        break;
+    case 1:
+        id = 0x100;
+        break;
+    case 2:
+        id = 0x1000;
+        break;
+    case 3:
+        id = 0x2000;
+        break;
+    }
+    return GetSourceForId(id);
+}
+
+unsigned short cTSBehavior::GetBaseIdForKind(short kind) {
+    unsigned short id = 0;
+    switch (kind) {
+    case 0:
+        id = 0;
+        break;
+    case 1:
+        id = 0x100;
+        break;
+    case 2:
+        id = 0x1000;
+        break;
+    case 3:
+        id = 0x2000;
+        break;
+    }
+    return id;
+}
+
+unsigned short cTSBehavior::GetMaxIdForKind(short kind) {
+    unsigned short id = 0;
+    switch (kind) {
+    case 0:
+        id = 0;
+        break;
+    case 1:
+        id = 0xfff;
+        break;
+    case 2:
+        id = 0x1fff;
+        break;
+    case 3:
+        id = 0x2710;
+        break;
+    }
+    return id;
+}
+
+bool cTSBehavior::ReloadTree(short id) {
+    cTSResourceKeyData key(0x42484156, GetGroupId(id), id);
+    GetStateRegistry()->GetResourceManager()->RemoveResource(&key);
+    return FindBehaviorTree(id) != 0;
+}
+
+bool cTSBehavior::GetConstants(short id, uint32 iid, void** out) {
+    cTSPersonGlobals* globals = GetPersonGlobals();
+    return globals->GetResource(cTSResourceKeyData(0x42434f4e, GetGroupId(id), id), iid, out);
+}
+
+void cTSBehavior::DumpTrees(cITSBehaviorTreeDumper* dumper) {
+    cITSObjectFileRef* privateSource = GetSourceForId(0x1000);
+    DumpSourceTrees(this, privateSource, dumper);
+    if (!dumper->PrivateTreesOnly()) {
+        if (cITSObjectFileRef* source = GetSourceForId(0x2000))
+            DumpSourceTrees(this, source, dumper);
+        if (cITSObjectFileRef* source = GetSourceForId(0x100))
+            DumpSourceTrees(this, source, dumper);
     }
 }

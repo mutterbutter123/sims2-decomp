@@ -1,5 +1,6 @@
 // cTSWinProcSetMajorDialog: the dialog for choosing a student's major.
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 struct cGZMessage {  // guess
     uint32 mType;   // guess
@@ -359,7 +360,68 @@ void ReleaseManageExtra(cIGZUnknown* window, int flags);  // guess
 void CenterDialog(cIGZWin* window);                       // guess
 
 class cITSWinProcSetMajorDialog : public cIGZUnknown {};  // guess
-class cITSObjectDialog : public cIGZUnknown {};           // guess
+class cITSSimDescription;
+
+class cBindInfo;
+
+class cBindTarget : public cIGZUnknown {  // guess
+public:
+    virtual void Target03();
+    virtual void Target04();
+    virtual void Target05();
+    virtual void Target06();
+    virtual void Target07();
+    virtual void Target08();
+    virtual void Target09();
+    virtual void Target10();
+    virtual void Target11();
+    virtual short GetIndex(int variable);  // guess
+};
+
+class cFamilyLookup : public cIGZUnknown {  // guess
+public:
+    virtual void Lookup03();
+    virtual void Lookup04();
+    virtual void Lookup05();
+    virtual void Lookup06();
+    virtual void Lookup07();
+    virtual void Lookup08();
+    virtual void Lookup09();
+    virtual void Lookup10();
+    virtual void Lookup11();
+    virtual void Lookup12();
+    virtual void Lookup13();
+    virtual void Lookup14();
+    virtual void Lookup15();
+    virtual cITSSimDescription* GetObject(int index);  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void Sim03();
+    virtual void Sim04();
+    virtual void Sim05();
+    virtual void Sim06();
+    virtual void Sim07();
+    virtual void Sim08();
+    virtual void Sim09();
+    virtual cFamilyLookup* GetLookup();  // guess
+};
+
+cIGZSimManager* GetSimManager();
+
+class cITSObjectDialog : public cIGZUnknown {  // guess
+public:
+    virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void Dialog05();
+    virtual void Bind(cBindTarget* target, cBindInfo* info);  // guess
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Accept();  // guess
+    virtual void Dialog10();
+    virtual const cRZString& GetName();  // guess
+};
 
 class cTSWinProcSetMajorDialog : public cRZWinProc4,
                                  public cITSWinProcSetMajorDialog,
@@ -367,6 +429,9 @@ class cTSWinProcSetMajorDialog : public cRZWinProc4,
 public:
     cTSWinProcSetMajorDialog();
     virtual ~cTSWinProcSetMajorDialog() throw();
+    virtual void Bind(cBindTarget* target, cBindInfo* info);  // guess
+    virtual const cRZString& GetName();  // guess
+    virtual void Accept();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -551,3 +616,23 @@ bool cTSWinProcSetMajorDialog::Show() {
 }
 
 cTSWinProcSetMajorDialog::~cTSWinProcSetMajorDialog() throw() {}  // guess
+
+const cRZString& cTSWinProcSetMajorDialog::GetName() {
+    static cRZString name;
+    return name;
+}
+
+void cTSWinProcSetMajorDialog::Bind(cBindTarget* target, cBindInfo*) {
+    mStatus = 0;
+    if (!mUnknown58 || !target) return;
+    cIGZSimManager* sim = GetSimManager();
+    if (!sim) return;
+    cFamilyLookup* lookup = sim->GetLookup();
+    if (!lookup) return;
+    mSim = lookup->GetObject(target->GetIndex(1));
+}
+
+void cTSWinProcSetMajorDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
+}

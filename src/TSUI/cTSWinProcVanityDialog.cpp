@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 struct cGZMessage {  // guess
     uint32 m0;
@@ -87,7 +88,7 @@ public:
     virtual void Win75();
     virtual void Win76();
     virtual void Win77();
-    virtual void Win78();
+    virtual uint32 Win78();  // guess
     virtual void Win79();
     virtual void Win80();
     virtual void Win81();
@@ -145,6 +146,40 @@ public:
 class cITSObjectDialog : public cIGZUnknown {  // guess
 public:
     virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void SetTarget(void* target);  // guess
+    virtual void Dialog06();
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Dialog09();
+    virtual void Dialog10();
+    virtual const cRZString& GetName();  // guess
+};
+
+class cITSVanityTab : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* GetWindow();  // guess
+    virtual void Tab04();
+    virtual void Tab05();
+    virtual void Activate();  // guess
+    virtual void Deactivate();  // guess
+};
+
+class cVanityTabSelection {  // guess
+public:
+    // Not matching yet
+    explicit cVanityTabSelection(uint32 id) : mTabId(id) {}
+
+    // Not matching yet
+    void operator()(cITSVanityTab* tab) const {
+        if (tab->GetWindow()->Win78() == mTabId)
+            tab->Activate();
+        else
+            tab->Deactivate();
+    }
+
+private:
+    uint32 mTabId;
 };
 
 class cITSUICASComponent : public cIGZUnknown {  // guess
@@ -327,20 +362,23 @@ public:
     virtual void Vanity27();
     virtual bool OnOk();  // guess
     virtual bool OnCancel();  // guess
-    virtual bool OnTabClicked(long id);  // guess
-    virtual void Vanity31();
-    virtual void Vanity32();
+    virtual bool SelectTab(uint32 id);  // guess
+    virtual void Vanity31(uint32 id);  // guess
+    virtual void Vanity32(uint32 id);  // guess
     virtual void ResultProcessed();  // guess
     virtual bool HasCosmetics();  // guess
     virtual void SetupChildComponents(uint32 id);  // guess
     virtual bool ShowChildComponents(uint32 id, bool show);  // guess
+    virtual void SetTarget(void* target);  // guess
+    virtual const cRZString& GetName();  // guess
 
     std::vector<cRZAutoPtr<cITSUICASComponent> > mComponents;  // guess
     std::vector<cRZAutoPtr<cITSUICASComponent> > mPanels;  // guess
     cRZAutoRefCount<cITSUICASComponent> mPanel24;  // guess
     cRZAutoRefCount<cITSUICASComponent> mPanel28;  // guess
     cRZAutoRefCount<cITSUICASComponent> mPanel2c;  // guess
-    uint32 mUnknown30[4];  // guess
+    std::vector<cITSVanityTab*> mTabs;  // guess
+    uint32 mActiveTabId;  // guess
     cRZAutoRefCount<cITSPerson> mPerson40;  // guess
     cRZAutoRefCount<cITSPreviewWindow> mPreview;  // guess
     cWinPtr<cITSPerson> mPerson;  // guess
@@ -355,7 +393,8 @@ public:
     cRZAutoRefCount<cIGZWin> mWindow;  // guess
     uint32 mUnknownA8;  // guess
     int mStatus;  // guess
-    char padB0[0x1c];  // guess
+    void* mTarget;  // guess
+    char padB4[0x18];  // guess
 };
 
 cTSWinProcVanityDialog::cTSWinProcVanityDialog() {}  // guess
@@ -530,4 +569,21 @@ bool cTSWinProcVanityDialog::ShowChildComponents(uint32 id, bool show) {
         }
     }
     return found;
+}
+
+void cTSWinProcVanityDialog::SetTarget(void* target) {
+    mStatus = 0;
+    mTarget = target;
+}
+
+const cRZString& cTSWinProcVanityDialog::GetName() {
+    static cRZString name;
+    return name;
+}
+
+bool cTSWinProcVanityDialog::SelectTab(uint32 id) {
+    std::for_each(mTabs.begin(), mTabs.end(), cVanityTabSelection(id));
+    Vanity32(mActiveTabId);
+    Vanity31(id);
+    return true;
 }

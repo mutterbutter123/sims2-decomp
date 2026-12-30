@@ -149,6 +149,7 @@ class cITSMoodPopup : public cIGZUnknown {  // guess
 public:
     virtual void Popup03();
     virtual void Popup04();
+    virtual void Hide();  // guess
 };
 
 class cITSMoodPopupOwner : public cIGZUnknown {  // guess
@@ -225,7 +226,7 @@ public:
 
 class cITSWinProcLivePanelBase : public cIGZUnknown {
 public:
-    virtual void LiveUnknown03();
+    virtual void TogglePanel();  // guess
 };
 
 class cIGZMessage2;
@@ -251,6 +252,7 @@ public:
     cIGZWin* GetCurWindow();     // guess
     cITSWinProcUCPSubPanel* GetCurSubPanel();
     std::pair<cRZAutoRefCount<cIGZWin>, cRZAutoRefCount<cITSWinProcUCPSubPanel> >& GetSubPanel(long page);
+    void CacheCurSubPanelIdx();  // guess
 
     int mUnknown1c[8];
     int mPage;
@@ -275,6 +277,7 @@ public:
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool onSelPersonChanged();                                        // guess
     virtual void Refresh();
+    virtual void TogglePanel();  // guess
 
     void UpdateMood(bool a, bool b);           // guess
     void UpdateAge(bool a, bool b);            // guess
@@ -469,4 +472,25 @@ uint32 cTSWinProcLivePetPanel::GetTabButtonID(long index) {
         return 0x47defbf2;
     }
     return 0;
+}
+
+void cTSWinProcLivePetPanel::OnShowMoodPopup() {
+    if (mMoodPopup) mMoodPopup->GetPopup()->Hide();
+}
+
+void cTSWinProcLivePetPanel::TogglePanel() {
+    if (mbUnknown70) {
+        SelectSubPanel(mUnknown40[0], true);
+        mbUnknown70 = false;
+        if (mUnknown40[0] == -1) {
+            if (GetSound()) GetSound()->Play(1, kPanelOpenSound, 0, 0, 0);
+        }
+    } else {
+        CacheCurSubPanelIdx();
+        SelectSubPanel(-1, true);
+        mbUnknown70 = true;
+        if (mUnknown40[0] == -1) {
+            if (GetSound()) GetSound()->Play(1, kPanelCloseSound, 0, 0, 0);
+        }
+    }
 }
