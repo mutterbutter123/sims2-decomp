@@ -12,12 +12,15 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual bool Init(long guid, long count);  // guess
-    virtual long GetNumAttr();                 // guess
-    virtual short GetAttr(long index);         // guess
+    virtual bool Init(uint32 id, uint32 count);  // guess
+    virtual long GetNumAttr();                   // guess
+    virtual short GetAttr(long index);           // guess
+    virtual void SetValue(long index, short value);  // guess
+    virtual void ZeroValues();                       // guess
+    virtual ~cEdithObjectTypeAttribute();
 
     uint32 mRefCount;            // 0x04
-    long mGUID;                  // 0x08  guess
+    uint32 mGUID;                // 0x08  guess
     std::vector<short> mAttrs;   // 0x0c  guess
 };
 
@@ -35,10 +38,9 @@ bool cEdithObjectTypeAttribute::QueryInterface(uint32 id, void** out) {
     return false;
 }
 
-// Not matching yet
-bool cEdithObjectTypeAttribute::Init(long guid, long count) {
-    mGUID = guid;
-    mAttrs.resize(count, 0);
+bool cEdithObjectTypeAttribute::Init(uint32 id, uint32 count) {
+    mGUID = id;
+    mAttrs.assign(count, 0);
     return true;
 }
 
@@ -51,3 +53,15 @@ short cEdithObjectTypeAttribute::GetAttr(long index) {
         return mAttrs[index];
     return 0;
 }
+
+void cEdithObjectTypeAttribute::SetValue(long index, short value) {
+    if (index >= 0 && index < mAttrs.size())
+        mAttrs[index] = value;
+}
+
+void cEdithObjectTypeAttribute::ZeroValues() {
+    mAttrs.assign(mAttrs.size(), 0);
+}
+
+// Not matching yet
+cEdithObjectTypeAttribute::~cEdithObjectTypeAttribute() {}

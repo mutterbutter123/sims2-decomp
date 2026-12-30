@@ -98,7 +98,7 @@ public:
 class cIGZWinText : public cIGZUnknown {  // guess
 public:
     virtual void Text3();
-    virtual void Text4();
+    virtual void SetCaption(long value);  // guess
     virtual void SetTextFlag(long flag, long value);
     virtual void Text6();
     virtual void Text7();
@@ -241,14 +241,14 @@ public:
     virtual void Win80();
     virtual void Win81();
     virtual bool TestFlag(long flag);  // guess
-    virtual void Win83();
+    virtual int SetFlag(unsigned int flag, bool value);  // guess
     virtual void Win84();
     virtual void HideWindow();
     virtual void Win86();
     virtual void Win87();
     virtual void Win88();
     virtual void Win89();
-    virtual void Win90();
+    virtual void SetCaption(long value);  // guess
     virtual void Win91();
     virtual void Win92();
     virtual void Win93();
@@ -323,12 +323,12 @@ public:
     virtual void Win162();
     virtual void Win163();
     virtual void Win164();
-    virtual void Win165();
+    virtual bool OnCommand(uint32 command, uint32 value);  // guess
     virtual void Win166();
     virtual void Win167();
     virtual bool SendNotify(uint32 id, uint32 type, uint32 message, cIGZWin* target, uint32 value);
     virtual void Win169();
-    virtual void Win170();
+    virtual ~cIGZWin();
     virtual void Win171();
     virtual void Win172();
 };
@@ -338,6 +338,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool Init();
     virtual bool Shutdown();
+    virtual int SetFlag(unsigned int flag, bool value);  // guess
     bool IsVisible();
     bool GetFlag(long flag);     // guess
     bool IsChild(cIGZWin* win);  // guess
@@ -394,8 +395,12 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual ~cGZWinOptGrp();
     virtual bool Init();
     virtual bool Shutdown();
+    virtual int SetFlag(unsigned int flag, bool value);   // guess
+    virtual void SetCaption(long value);                  // guess
+    virtual bool OnCommand(uint32 command, uint32 value); // guess
 
     virtual bool SetOptGrpFlag(long flag, bool value);
     virtual bool SetGutters(unsigned char x, unsigned char y);
@@ -442,6 +447,7 @@ public:
     void update_button_colors();
     static bool enumfunc_btncolors(cIGZWin* win, unsigned long id, void* object, void* data);  // guess
     static bool enumfunc_btnfont(cIGZWin* win, unsigned long id, void* object, void* data);
+    static bool enumfunc_btnflag(cIGZWin* win, unsigned long id, void* object, void* data);  // guess
 
     uint32 mUnknownFC;
     long mAutoFill;    // guess
@@ -834,3 +840,35 @@ bool cGZWinOptGrp::enumfunc_btncolors(cIGZWin* win, unsigned long id, void* obje
     group->Release();
     return true;
 }
+
+bool cGZWinOptGrp::OnCommand(uint32 command, uint32 value) {
+    switch (command) {
+    case 0x287259f6:
+        static_cast<cIGZWinOptGrp&>(*this).SetValue(value);
+        return true;
+    default:
+        return false;
+    }
+}
+
+void cGZWinOptGrp::SetCaption(long value) {
+    cIGZWinText* caption = 0;
+    if (GetChildAs(0x2e3a3e5, 0x212cdc1f, reinterpret_cast<void**>(&caption))) {
+        caption->SetCaption(value);
+        caption->Release();
+    }
+    cIGZWin::SetCaption(value);
+}
+
+int cGZWinOptGrp::SetFlag(unsigned int flag, bool value) {
+    int result = cGZWin::SetFlag(flag, value);
+    if (flag == 2) {
+        EnumChildren(0x8810, enumfunc_btnflag, &value);
+        update_font_flags_label();
+        update_label_color();
+    }
+    return result;
+}
+
+// Not matching yet
+cGZWinOptGrp::~cGZWinOptGrp() {}
