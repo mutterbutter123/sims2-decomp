@@ -624,8 +624,7 @@ void cTSWinProcInventory::Open() {
         CleanupObjectList();
     }
 
-    cITSWinProcGrid& grid = *static_cast<cITSWinProcGrid*>(this);
-    grid.UpdateGrid();
+    UpdateGrid();
 
     if (mGridWindow) {
         if (IsEmpty()) SendNotification(mGridWindow->GetParentWindow(), 3, 0xef792723, 0, 0);
