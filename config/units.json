@@ -23190,15 +23190,22 @@
  "src/TSUI/cTSKissingCodeThumbnail.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??0cTSKissingPointsCodeThumbnail@@QAE@XZ": "a07d9792",
+   "??1cTSKissingPointsCodeThumbnail@@UAE@XZ": "a07d9845",
    "??_GcTSKissingPointsCodeThumbnail@@UAEPAXI@Z": "a07d9937",
+   "?OnPersonalStringButtonPressed@cTSKissingPointsCodeThumbnail@@QAE_NXZ": "a07d99aa",
    "?QueryInterface@cTSKissingPointsCodeThumbnail@@UAE_NIPAPAX@Z": "a07d9a39",
    "?SetReward@cTSKissingPointsCodeThumbnail@@QAEXJPAVcIGZWin@@@Z": "a07d9ce9",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?onAttach@cTSKissingPointsCodeThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d9d8b",
    "?onCommand@cTSKissingPointsCodeThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d9e50"
   },
   "locals": {
-   "__ehhandler$??0cTSKissingPointsCodeThumbnail@@QAE@XZ": "a0d6bb6a"
+   "__ehhandler$??0cTSKissingPointsCodeThumbnail@@QAE@XZ": "a0d6bb6a",
+   "__ehhandler$??1cTSKissingPointsCodeThumbnail@@UAE@XZ": "a0d1fb00",
+   "__ehhandler$?OnPersonalStringButtonPressed@cTSKissingPointsCodeThumbnail@@QAE_NXZ": "a0d6bbc5"
   },
   "profile": "cpp_size"
  },
