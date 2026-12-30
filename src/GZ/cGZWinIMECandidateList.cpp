@@ -21,8 +21,9 @@ public:
     cIGZMessageServer2* operator->() const { return static_cast<cIGZMessageServer2*>(mPtr); }
 };
 
-// guess: stands in for the constructor, so the vtables are emitted here
-cGZWinIMECandidateList::cGZWinIMECandidateList() {}
+cGZWinIMECandidateList::cGZWinIMECandidateList() :
+    cGZWinGen(), mFlags(0), mFontColors(), mRenderer(0), mUnknown168(0), mFont(0) {
+}
 
 bool cGZWinIMECandidateList::QueryInterface(uint32 id, void** out) {
     if (id == 0x2ac44a93) {

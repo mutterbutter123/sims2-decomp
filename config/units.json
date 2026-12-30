@@ -5304,6 +5304,7 @@
  "src/GZ/cGZWinIMECandidateList.cpp": {
   "category": "game",
   "functions": {
+   "??0cGZWinIMECandidateList@@QAE@XZ": "a096c9c9",
    "?AddRef@cGZWinIMECandidateList@@UAEIXZ": "a096cd9b",
    "?ClearCandidateListFlag@cGZWinIMECandidateList@@UAEXJ@Z": "a096ce54",
    "?DoMessage@cGZWinIMECandidateList@@UAE_NAAUcGZMessage@@@Z": "a096ce97",
