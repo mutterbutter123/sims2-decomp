@@ -7,6 +7,7 @@
 // OpenSSL.
 struct SSL;
 struct SSL_CTX;
+struct SSL_SESSION;
 struct BIO_METHOD;
 struct BIO {  // guess: only the field used here
     char mUnknown00[0x20];
@@ -26,6 +27,9 @@ SSL* SSL_new(SSL_CTX* context);                             // guess
 void SSL_set_bio(SSL* ssl, BIO* read, BIO* write);          // guess
 long SSL_ctrl(SSL* ssl, int command, long value, void* p);  // guess
 BIO* BIO_new(BIO_METHOD* method);                           // guess
+int SSL_set_session(SSL* ssl, SSL_SESSION* session);        // guess
+SSL_SESSION* SSL_get1_session(SSL* ssl);                    // guess
+void SSL_SESSION_free(SSL_SESSION* session);                // guess
 }
 
 extern BIO_METHOD kSocketBIOMethod;  // guess
@@ -131,11 +135,21 @@ public:
     int mUnknown68;  // guess
 };
 
+class cIGZNetStreamSSLSocket;  // guess
+
 class cIGZNetSSLManager : public cIGZUnknown {
 public:
-    virtual void Manager03();  // guess
-    virtual void Manager04();  // guess
+    virtual bool Init();  // guess
+    virtual bool Shutdown();  // guess
     virtual SSL_CTX* GetContext();  // guess
+    virtual void SetContext(SSL_CTX* context);  // guess
+    virtual cIGZNetStreamSSLSocket* CreateNetStreamSSLSocket();  // guess
+    virtual long GetMode();  // guess
+    virtual void SetMode(long mode);  // guess
+    virtual void SeedRandomNumberGenerator(const void* data, unsigned long size);  // guess
+    virtual bool SetRootCertificatePath(const char* path);  // guess
+    virtual SSL_SESSION* GetSession(const char* name, bool remove);  // guess
+    virtual bool SetSession(SSL_SESSION* session, const char* name);  // guess
 };
 
 class cIGZNetStreamSSLSocket : public cIGZUnknown {
@@ -174,8 +188,9 @@ public:
     virtual bool CreateSocket();
     virtual void FinalRelease();
 
-    void SaveClientSession();
-    void RestoreClientSession();
+    bool SaveClientSession();
+    bool RestoreClientSession();
+    bool GetSessionName(cRZString& name);  // guess
 
     bool mbSSLEnabled;                                // 0x70  guess
     bool mbHandshake;                                 // 0x71  guess
@@ -367,4 +382,30 @@ bool cRZNetStreamSSLSocket::CreateSocket() {
 void cRZNetStreamSSLSocket::FinalRelease() {
     Shutdown();
     delete this;
+}
+
+bool cRZNetStreamSSLSocket::RestoreClientSession() {
+    if (mpSSL && mpSSLManager) {
+        cRZString name;
+        GetSessionName(name);
+        SSL_SESSION* session = mpSSLManager->GetSession(name.c_str(), true);
+        if (session) {
+            SSL_set_session(mpSSL, session);
+            SSL_SESSION_free(session);
+        }
+    }
+    return false;
+}
+
+bool cRZNetStreamSSLSocket::SaveClientSession() {
+    if (mpSSL && mpSSLManager) {
+        SSL_SESSION* session = SSL_get1_session(mpSSL);
+        if (session) {
+            cRZString name;
+            GetSessionName(name);
+            mpSSLManager->SetSession(session, name.c_str());
+            SSL_SESSION_free(session);
+        }
+    }
+    return false;
 }

@@ -11,6 +11,7 @@ class cITSPatternEntryBase : public cIGZPersistResource {};  // guess
 class cTSPatternBase : public cITSPatternEntryBase {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual ~cTSPatternBase();  // guess
 
     char mUnknown04[0x74];  // guess
 };
@@ -33,7 +34,13 @@ public:
 
 class cTSCANHEntry : public cTSPatternBase, public cITSCANHEntry {
 public:
+    cTSCANHEntry();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual ~cTSCANHEntry();  // guess
+
+    std::string mUnknown7C;  // guess
+    std::string mUnknown94;  // guess
+    char mUnknownAC[0x18];   // guess
 };
 
 class cTSFenceEntry : public cTSPatternBase, public cITSFenceEntry {
@@ -59,6 +66,9 @@ public:
     char mUnknown7C[0x60];   // guess
     std::string mRoofName;   // guess
 };
+
+// Not matching yet
+cTSCANHEntry::cTSCANHEntry() {}  // guess
 
 bool cTSCANHEntry::QueryInterface(uint32 id, void** out) {
     if (id != 0x6d619371) {

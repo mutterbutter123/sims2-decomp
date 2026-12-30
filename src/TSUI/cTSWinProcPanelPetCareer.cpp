@@ -1,4 +1,5 @@
 // cTSWinProcPanelPetCareer: the pet career sub-panel of the control panel.
+#include <map>
 #include "cRZAutoRefCount.h"
 
 struct cGZMessage {  // guess
@@ -195,7 +196,19 @@ class cUIDragHelper {  // guess
 public:
     virtual void Attach(int flags, cIGZWin* window);  // guess
     virtual void Detach(int flags, cIGZWin* window);  // guess
-    uint32 mData[2];                                  // guess
+    std::map<short, short> mMap;                      // guess
+};
+
+class cTSUILearnedBehaviorsListCtrl {  // guess
+public:
+    virtual ~cTSUILearnedBehaviorsListCtrl();
+    uint32 mUnknown04[14];  // guess
+};
+
+class cTSUIDaysOfWeekCtrl {  // guess
+public:
+    virtual ~cTSUIDaysOfWeekCtrl();
+    uint32 mUnknown04[10];  // guess
 };
 
 class cITSNeighbor {  // guess
@@ -236,7 +249,6 @@ class cTSWinProcPanelPetCareer : public cTSWinProcUCPSubPanel,
                                  public cIGZMessageTarget2 {
 public:
     cTSWinProcPanelPetCareer();
-    virtual ~cTSWinProcPanelPetCareer();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -248,18 +260,16 @@ public:
     void OnSelPetJobInfoChanged(bool changed);  // guess
     void OnSelPetChanged();                     // guess
 
-    cUIDragHelper mDragHelper;               // guess
-    cTSMessageRegistration mRegistration;    // guess
-    cRZAutoRefCount<cIGZUnknown> mPreview;   // guess
-    uint32 mUnknown34[11];                   // guess
-    cRZAutoRefCount<cIGZUnknown> mPetGrid;   // guess
-    uint32 mUnknown64[15];                   // guess
-    cWinPtr<cITSPerson> mPet;                // guess
+    cUIDragHelper mDragHelper;                       // guess
+    cTSMessageRegistration mRegistration;            // guess
+    cRZAutoRefCount<cIGZUnknown> mPreview;           // guess
+    cTSUIDaysOfWeekCtrl mDaysOfWeek;                 // guess
+    cRZAutoRefCount<cIGZUnknown> mPetGrid;           // guess
+    cTSUILearnedBehaviorsListCtrl mLearnedBehaviors; // guess
+    cWinPtr<cITSPerson> mPet;                        // guess
 };
 
 cTSWinProcPanelPetCareer::cTSWinProcPanelPetCareer() {}  // guess
-
-cTSWinProcPanelPetCareer::~cTSWinProcPanelPetCareer() {}  // guess
 
 bool cTSWinProcPanelPetCareer::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

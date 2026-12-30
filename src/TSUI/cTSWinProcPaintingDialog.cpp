@@ -1,5 +1,44 @@
 // cTSWinProcCustomPaintingDialog: the dialog for making a custom painting.
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
+
+namespace PaintingDetail {  // guess: file-local filter type
+
+template <class T>
+class cRefHolder {  // guess
+public:
+    // Not matching yet
+    cRefHolder(T* object = 0) : mPtr(object) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    ~cRefHolder() {
+        if (mPtr) mPtr->Release();
+    }
+    T* mPtr;
+};
+
+class cTSImgFileFilter {  // guess
+public:
+    // Not matching yet
+    cTSImgFileFilter(cIGZUnknown* filter) : mFilter(filter) {}
+    virtual bool QueryInterface(uint32 id, void** out);  // guess
+    virtual uint32 AddRef();  // guess
+    virtual uint32 Release();  // guess
+    virtual bool Matches(cIGZUnknown* file);  // guess
+
+    cRefHolder<cIGZUnknown> mFilter;  // guess
+};
+
+}
+using PaintingDetail::cTSImgFileFilter;
+
+class cDraftGrid : public cIGZUnknown {  // guess
+public:
+    void SetDirectory(const cRZString& directory, bool append, cTSImgFileFilter* filter);  // guess
+};
+
+void LoadResourceString(uint32 group, cIGZString& out, int id, int a, int language);  // guess
 
 struct cGZMessage {  // guess
     uint32 mType;   // guess
@@ -161,7 +200,7 @@ public:
     bool ShowHelp();                                                    // guess
     bool RefreshPictures();                                             // guess
     bool SetFitMode(uint32 mode);                                       // guess
-    bool ListPictures();                                                // guess
+    void ListPictures();                                                // guess
     void UpdatePreview();                                               // guess
     void UpdateTabs();                                                  // guess
     void ApplyPainting();   // guess
@@ -179,7 +218,13 @@ public:
     bool PreparePainting();   // guess
     void CommitPainting();    // guess
 
-    uint32 mUnknown24[39];          // guess
+    cWinPtr<cDraftGrid> mGrid;      // guess
+    uint32 mUnknown28;              // guess
+    uint32 mUnknown2c;              // guess
+    cWinPtr<cIGZUnknown> mFilter;   // guess
+    uint32 mUnknown34;              // guess
+    uint32 mUnknown38;              // guess
+    uint32 mUnknown3c[33];          // guess
     cWinPtr<cIGZUnknown> mPreview;  // guess
 };
 
@@ -269,10 +314,24 @@ bool cTSWinProcCustomPaintingDialog::RefreshPictures() {
 }
 
 bool cTSWinProcCustomPaintingDialog::SetFitMode(uint32 mode) {
-    if (mode != mUnknown24[5]) {  // offset 0x38
-        mUnknown24[5] = mode;
+    if (mode != mUnknown38) {
+        mUnknown38 = mode;
         UpdatePreview();
     }
     UpdateTabs();
+    return true;
+}
+
+void cTSWinProcCustomPaintingDialog::ListPictures() {
+    if (!mGrid) return;
+    cRZString path;
+    LoadResourceString(0x10ede041, path, 1, 0, -1);
+    cTSImgFileFilter filter(mFilter);
+    mGrid->SetDirectory(path, false, &filter);
+}
+
+bool cTSWinProcCustomPaintingDialog::OnSelChange() {
+    UpdateUnknown7();
+    UpdateUnknown8();
     return true;
 }

@@ -1,5 +1,6 @@
 // cTSProduct32BitGUID: a catalog product known by a 32-bit GUID.
 #include "IGZUnknown.h"
+#include "cRZString.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -50,7 +51,7 @@ public:
     virtual void ProductUnknown1();  // guess
     virtual void ProductUnknown2();  // guess
     virtual void CloneProduct(cTSProduct* other);
-    virtual void ProductUnknown4();  // guess
+    virtual void ProductUnknown4(const char* text);  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -61,7 +62,7 @@ public:
 
 class cITSProduct32BitGUID : public virtual cITSProduct {
 public:
-    virtual void SetID(uint32 id);       // guess
+    virtual void SetGuid(uint32 id);     // guess
     virtual void SetProxyID(uint32 id);  // guess
     virtual uint32 ID();                 // guess
     virtual uint32 ProxyID();            // guess
@@ -73,10 +74,12 @@ public:
     cTSProduct32BitGUID();
     virtual ~cTSProduct32BitGUID();
     virtual bool QueryInterface(uint32 id, void** out);
-    virtual void SetID(uint32 id);
+    virtual void SetGuid(uint32 id);
     virtual void CloneProduct(cTSProduct32BitGUID* other);
 
-    char mUnknownFC[0xc];  // guess
+    uint32 mGuid;         // guess
+    uint32 mDefaultGuid;  // guess
+    bool mHasDefaultGuid; // guess
 };
 
 // guess: stands in for the constructor, so that the vtable and ??_G are emitted
@@ -84,8 +87,15 @@ cTSProduct32BitGUID::cTSProduct32BitGUID() {}
 
 void cTSProduct32BitGUID::CloneProduct(cTSProduct32BitGUID* other) {
     cTSProduct::CloneProduct(other);
-    other->SetID(ID());
+    other->SetGuid(ID());
     if (HasProxy()) other->SetProxyID(ProxyID());
+}
+
+void cTSProduct32BitGUID::SetGuid(uint32 id) {
+    mGuid = id;
+    cRZString text;
+    text.Sprintf("%x", id);
+    ProductUnknown4(text.ToChar());
 }
 
 cTSProduct32BitGUID::~cTSProduct32BitGUID() {}

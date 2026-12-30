@@ -31,11 +31,22 @@ public:
     virtual uint32 Release();
     virtual ~cTSLotStats();
 
-    uint32 mRefCount;  // guess
+    uint32 mRefCount;         // guess
+    uint32 mUnidentified08;   // guess
+    uint32 mMemberCount;      // guess
+    uint32 mUnidentified10;   // guess
+    uint32 mUnidentified14;   // guess
+    uint32 mLevelCount;       // guess
+    uint32 mSizeClass;        // guess
+    uint32 mObjectScore;      // guess
+    uint32 mObjectCount;      // guess
 };
 
 // guess
 cTSLotStats::cTSLotStats() {}
+
+// Not matching yet
+cTSLotStats::~cTSLotStats() {}
 
 bool cTSLotStats::QueryInterface(uint32 id, void** out) {
     switch (id) {
