@@ -199,8 +199,10 @@ public:
     virtual bool DoMessage(cGZMessage& message);
 };
 
+namespace {
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
 public:
+    cTSWinProcGrid();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool DoWinProcMessage0(cIGZWin* window, cGZMessage& message);
     virtual uint32 AddRef();
@@ -254,6 +256,7 @@ public:
     cIGZWin* mInfoWindow;   // guess
     char pad78[0xe8];       // guess
 };
+}
 
 // Owning pointer constructed from an existing object.
 template <class T>
@@ -350,7 +353,7 @@ public:
     cRZAutoRefCount<cTSWinProcBadgeDescription> mDescription;      // guess
 };
 
-cTSWinProcBadgeGrid::cTSWinProcBadgeGrid() {}  // guess
+cTSWinProcBadgeGrid::cTSWinProcBadgeGrid() : mDescription(0) {}  // guess
 
 cTSWinProcBadgeGrid::~cTSWinProcBadgeGrid() {}
 

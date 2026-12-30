@@ -24873,6 +24873,7 @@
  "src/TSUI/cTSWinProcBadgeGrid.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcBadgeGrid@@QAE@XZ": "a077e2fa",
    "??1cTSWinProcBadgeGrid@@UAE@XZ": "a077e404",
    "??4?$vector@V?$cRZAutoRefCount@VcITSBadge@@@@V?$allocator@V?$cRZAutoRefCount@VcITSBadge@@@@@std@@@std@@QAEAAV01@ABV01@@Z": "a077e5a9",
    "??_GcTSWinProcBadgeGrid@@UAEPAXI@Z": "a077e637",
@@ -24887,6 +24888,8 @@
    "?onCommand@cTSWinProcBadgeGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a077f245"
   },
   "locals": {
+   "??1cTSWinProcGrid@?A0xca3328a3@@UAE@XZ": "a074668e",
+   "__ehhandler$??0cTSWinProcBadgeGrid@@QAE@XZ": "a0d664d2",
    "__ehhandler$??1cTSWinProcBadgeGrid@@UAE@XZ": "a0d18e90",
    "__ehhandler$?CreateThumbnail@cTSWinProcBadgeGrid@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d66550",
    "__ehhandler$?SetThumbnailItem@cTSWinProcBadgeGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d665c3"
