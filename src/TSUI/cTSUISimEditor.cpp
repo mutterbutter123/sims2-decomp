@@ -45,7 +45,7 @@ public:
     virtual void Editor8();
     virtual void Editor9();
     virtual void Editor10(uint32 arg);  // guess
-    virtual void Editor11();
+    virtual void ClearChanged();  // guess
     virtual void Editor12();
     virtual void Editor13();
     virtual void Editor14();
@@ -64,7 +64,7 @@ public:
     virtual void Editor27();
     virtual void* Editor28();  // guess
     virtual void Editor29();
-    virtual void Editor30();
+    virtual void ForgetUndoSteps();  // guess
     virtual void Editor31();
     virtual void Editor32();
     virtual const cSimAppearanceKey& GetAppearanceKey();  // guess
@@ -93,15 +93,18 @@ public:
     virtual void UpdateModel(bool a, bool b);
     virtual uint32 GetAgeCount();  // guess
     virtual uint32 GetAgeAt(uint32 index);  // guess
+    virtual void ClearChanged();  // guess
 
     cITSUISimEditor* mField4;  // guess: +0x04
     unsigned char mPad08[0x138 - 8];  // guess
     uint32 mField138;  // guess: +0x138
     unsigned char mPad13c[0x17c - 0x13c];  // guess
-    cGZCharCacheMap mCache;  // guess: +0x17c
+    char mCache[8];  // guess: +0x17c
     unsigned char mPad184[0x1d8 - 0x184];  // guess
     unsigned char mField340;  // guess: +0x1d8
-    unsigned char mPad1d9[0x630 - 0x1d9];  // guess
+    unsigned char mPad1d9[0x1dc - 0x1d9];  // guess
+    uint16 mChangedMask;  // guess: +0x1dc
+    unsigned char mPad1de[0x630 - 0x1de];  // guess
     unsigned char mField798;  // guess: +0x630
     unsigned char mDragging;  // guess: +0x631
     unsigned char mPad632[2];  // guess
@@ -118,6 +121,7 @@ public:
 class cTSUISimEditor : public cTSUIWinHandler, public cTSUISimEditorBase {
 public:
     cTSUISimEditor();  // guess
+    virtual ~cTSUISimEditor();  // guess
     virtual const cSimAppearanceKey& GetAppearanceKey();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -126,6 +130,10 @@ public:
     virtual void ApplyOverlay(uint32 p1, uint32 p2, uint32 p3, uint32 p4, uint32 p5, uint32 p6);  // guess
     virtual uint32 GetAgeCount();  // guess
     virtual uint32 GetAgeAt(uint32 index);  // guess
+    virtual void ClearChanged();  // guess
+    virtual void ForgetUndoSteps();  // guess
+    void ForgetHistory(SimEditorData* data);  // guess
+    unsigned char mPad7a8[8];  // guess
 };
 
 class cWaitCursor {
@@ -173,4 +181,13 @@ uint32 cTSUISimEditor::GetAgeAt(uint32 index) {
 uint32 cTSUISimEditor::GetAgeCount() {
     if (mField138 == 1 && Editor28() == 0) return 1;
     return cTSUISimEditorBase::GetAgeCount();
+}
+
+void cTSUISimEditor::ClearChanged() {
+    cTSUISimEditorBase::ClearChanged();
+    mChangedMask = 0x1fff;
+}
+
+void cTSUISimEditor::ForgetUndoSteps() {
+    ForgetHistory(GetSimEditorData());
 }
