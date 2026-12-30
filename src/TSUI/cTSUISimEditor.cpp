@@ -226,6 +226,9 @@ void cTSUISimEditor::ClearChanged() {
 
 void cTSUISimEditor::ForgetUndoSteps() {
     ForgetHistory(GetSimEditorData());
+}
+
+bool cTSUISimEditor::IsBufferPixelTransparent(int x, int y) {
     std::list<cGZWinTextEdit*>& children = GetChildList();
     cGZWinTextEdit* hit = 0;
     if (!children.empty()) {
