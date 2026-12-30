@@ -6967,7 +6967,9 @@
  "src/GZ/cHTMLLayout_size.cpp": {
   "category": "game",
   "functions": {
-   "?ToWindow@cHTMLLayout@@QAEXABUcRZRect@@AAU2@@Z": "a097d26b"
+   "?IsVisible@cHTMLLayout@@QAE_NABUcRZRect@@_N@Z": "a097d406",
+   "?ToWindow@cHTMLLayout@@QAEXABUcRZRect@@AAU2@@Z": "a097d26b",
+   "?ToWindow@cHTMLLayout@@QAEXUcRZPoint@@PAJ1@Z": "a097d248"
   },
   "locals": {},
   "profile": "cpp_size_noeh_fp"
