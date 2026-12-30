@@ -1,5 +1,7 @@
 // cTSWinProcCustomPlaylistDialog: the dialog for managing a custom music playlist.
+#include <vector>
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 class cIGZString;
 class cIGZWin;
@@ -143,14 +145,14 @@ public:
     virtual void List16();
     virtual void List17();
     virtual void List18();
-    virtual void List19();
+    virtual int List19(cIGZString* name, int a, int b);  // guess
     virtual void List20();
     virtual void List21();
-    virtual void List22();
+    virtual void List22(const cRZString& text, int a, int b, int c);  // guess
     virtual void List23();
     virtual void List24();
-    virtual void List25();
-    virtual void List26();
+    virtual void List25(int index);  // guess
+    virtual void List26(int value);  // guess
     virtual void List27();
     virtual void List28();
     virtual void List29();
@@ -355,6 +357,7 @@ public:
     bool HideWindow();                                                      // guess
     void FetchPlaylists();                                                  // guess
     void FillList();                                                        // guess
+    void UpdateSelection();                                                 // guess
 
     cRZAutoRefCount<cIGZWin> mWindow;          // guess
     cWinPtr<cIListBox> mListBox;               // guess
@@ -494,6 +497,20 @@ bool cTSWinProcCustomPlaylistDialog::HideWindow() {
 void cTSWinProcCustomPlaylistDialog::FetchPlaylists() {
     cSongListsRef lists;
     mPlaylists = lists->GetPlaylists()->GetList();
+}
+
+void cTSWinProcCustomPlaylistDialog::FillList() {
+    if (mListBox) {
+        mListBox->List26(1);
+        FetchPlaylists();
+        for (std::vector<cTSPlaylistListItem*>::iterator it =
+                 static_cast<std::vector<cTSPlaylistListItem*>*>(mPlaylists)->begin();
+             it != static_cast<std::vector<cTSPlaylistListItem*>*>(mPlaylists)->end(); ++it) {
+            mListBox->List22(cRZString(), 0, 0, 0);
+            mListBox->List25(mListBox->List19((*it)->mName, 0, 0) - 1);
+        }
+    }
+    UpdateSelection();
 }
 
 bool cTSWinProcCustomPlaylistDialog::OnListCommand(cIGZWin* window, const cGZMessage& message) {

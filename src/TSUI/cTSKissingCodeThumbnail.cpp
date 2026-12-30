@@ -127,6 +127,25 @@ public:
     T* mPtr;
 };
 
+// Owning pointer constructed from a borrowed pointer.
+template <class T>
+class cAutoRef {  // guess
+public:
+    // Not matching yet
+    cAutoRef(T* ptr = 0) : mPtr(ptr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    ~cAutoRef() {
+        if (mPtr) mPtr->Release();
+    }
+    // Not matching yet
+    T* operator->() const { return mPtr; }
+    // Not matching yet
+    operator T*() const { return mPtr; }
+    T* mPtr;
+};
+
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -146,6 +165,41 @@ public:
     uint32 mRefCount;                                                   // guess
 };
 
+class cTSWinProcBaseDialog : public cRZWinProc4 {  // guess
+public:
+    virtual uint32 GetUIScriptID();           // guess
+    virtual bool OnButtonPressed(uint32 id);  // guess
+    virtual bool OnOk();                      // guess
+    cRZAutoRefCount<cIGZWin> mDialog;         // guess
+};
+
+class cTSWinProcBaseUIDialog : public cTSWinProcBaseDialog {  // guess
+public:
+    virtual ~cTSWinProcBaseUIDialog();
+    void Load();  // guess
+    long Display(uint32 flags);  // guess
+    uint32 mUnknown0c[2];  // guess
+};
+
+class cITSKissingPointsPersonalStringDialog : public cIGZUnknown {  // guess
+public:
+    virtual bool Show();                    // guess
+    virtual void SetReward(cIGZWin* reward);  // guess
+};
+
+class cTSKissingPointsPersonalStringDialog : public cTSWinProcBaseUIDialog,
+                                             public cITSKissingPointsPersonalStringDialog {  // guess
+public:
+    cTSKissingPointsPersonalStringDialog();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool Show();
+    virtual void SetReward(cIGZWin* reward);
+
+    uint32 mUnknown18;  // guess
+};
+
 class cTSWinProcGridThumbnail : public cRZWinProc4 {  // guess
 public:
     cTSWinProcGridThumbnail();
@@ -162,12 +216,11 @@ public:
 class cTSKissingPointsCodeThumbnail : public cTSWinProcGridThumbnail {
 public:
     cTSKissingPointsCodeThumbnail();
-    virtual ~cTSKissingPointsCodeThumbnail();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
 
-    void OnPersonalStringButtonPressed();
+    bool OnPersonalStringButtonPressed();  // guess
     void SetReward(long reward, cIGZWin* win);  // guess
     void Refresh();                             // guess
 
@@ -181,7 +234,16 @@ public:
 
 cTSKissingPointsCodeThumbnail::cTSKissingPointsCodeThumbnail() : mUnknown14(-1) {}
 
-cTSKissingPointsCodeThumbnail::~cTSKissingPointsCodeThumbnail() {}
+bool cTSKissingPointsCodeThumbnail::OnPersonalStringButtonPressed() {
+    cAutoRef<cTSKissingPointsPersonalStringDialog> dialog(new cTSKissingPointsPersonalStringDialog);
+    if (dialog) {
+        dialog->Load();
+        static_cast<cITSKissingPointsPersonalStringDialog*>(dialog)->SetReward(mReward);
+        static_cast<cITSKissingPointsPersonalStringDialog*>(dialog)->Show();
+        Refresh();
+    }
+    return true;
+}
 
 void cTSKissingPointsCodeThumbnail::SetReward(long reward, cIGZWin* win) {
     mUnknown14 = reward;
