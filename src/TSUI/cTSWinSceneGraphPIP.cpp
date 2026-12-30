@@ -137,6 +137,7 @@ public:
     float mOffsetY;                  // guess
 };
 
+// Not matching yet
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinSceneGraphPIP::cTSWinSceneGraphPIP() {
     mViewer.mPtr = 0;
