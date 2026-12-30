@@ -219,6 +219,10 @@ public:
 
 class cTSWinProcGrid2 : public cTSWinProcGrid {
 public:
+    // Declared but not defined here: the game's cTSKissingPointsCodesGrid constructor calls the
+    // out-of-line cTSWinProcGrid2 constructor, so the call must stay external for the match.
+    // Defining it in this file lets MSVC inline it and breaks the recorded constructor's match
+    // (the game really has this intermediate class, so dropping it is not an option either).
     cTSWinProcGrid2();  // guess
 };
 
