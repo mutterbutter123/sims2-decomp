@@ -20278,11 +20278,15 @@
  "src/TS/cTSUserToolCameraMiddleClick.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSUserToolCameraMiddleClick@@UAE@XZ": "a0682e8c",
    "??_GcTSUserToolCameraMiddleClick@@UAEPAXI@Z": "a0682f74",
+   "?GetID@cTSUserToolCameraMiddleClick@@UAEIXZ": "a06836c4",
    "?SetActive@cTSUserToolCameraMiddleClick@@UAE_N_N@Z": "a06830a7",
    "?Shutdown@cTSUserToolCameraMiddleClick@@UAE_NXZ": "a068459f"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSUserToolCameraMiddleClick@@UAE@XZ": "a0d18d70"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolCameraRightClick.cpp": {

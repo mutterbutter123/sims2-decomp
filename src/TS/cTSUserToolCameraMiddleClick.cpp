@@ -52,6 +52,10 @@ class cTSUserToolCameraBase : public cTSUserToolBase {
 public:
     virtual bool HandleRequest(uint32 a, uint32 b, const void* event);
     virtual bool HandleRequest2(uint32 a, uint32 b, const void* event);
+    // The game's middle-click destructor chains through an out-of-line
+    // CameraBase destructor thunk (which sets this class's vtable and then
+    // runs the cTSUserToolBase destructor), so declare one here.
+    virtual ~cTSUserToolCameraBase();  // guess
 
     void* mUnknown1C;                    // guess: used while rotating
     unsigned char mUnknown20[9];         // guess
