@@ -307,6 +307,16 @@ void cTSUserToolPlaceNewLot::OnLeftDown(const cLotPoint& point) {
     mbUnknown12c = true;
 }
 
+void cTSUserToolPlaceNewLot::OnHoverMove(const cLotPoint& point) {
+    long x;
+    long y;
+    GetLotPoint(point, x, y);
+    if (IsLotPointValid(x, y)) {
+        static_cast<cITSPlaceNewLot&>(*this).SetLocation(x, y);
+    }
+    SetCursorID(0x19);
+}
+
 void cTSUserToolPlaceNewLot::OnDragMove(const cLotPoint& point) {
     if (mbUnknown12c) {
         long edge;

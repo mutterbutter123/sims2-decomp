@@ -1,5 +1,6 @@
 // cTSWinProcFillDialog: the dialog in which the player buys units to refill an object.
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 struct cGZMessage {  // guess
     uint32 mType;   // guess
@@ -211,6 +212,15 @@ public:
 class cITSObjectDialog : public cIGZUnknown {  // guess
 public:
     virtual void Dialog03();
+    virtual void Dialog04();
+    virtual void Dialog05();
+    virtual void Dialog06();
+    virtual void Dialog07();
+    virtual void Dialog08();
+    virtual void Accept();  // guess
+    virtual void Dialog10();
+    virtual cRZString* GetName();  // guess
+    virtual void Dialog12();
 };
 
 class cITSWantDialog : public cIGZUnknown {  // guess
@@ -244,6 +254,8 @@ public:
     virtual void UpdateAmounts();                    // guess
     virtual int CalculateCostPerUnit();              // guess
     virtual int CalculateCostOfUnits(long units);    // guess
+    virtual void Accept();                           // guess
+    virtual cRZString* GetName();                    // guess
 
     uint32 mWindowID;                            // guess
     int mMinimum;                                // guess
@@ -381,4 +393,14 @@ int cTSWinProcFillDialog::CalculateCostPerUnit() {
 
 int cTSWinProcFillDialog::CalculateCostOfUnits(long units) {
     return mBasePrice + (mPrice * units - 1 + mUnitsPerPrice) / mUnitsPerPrice;
+}
+
+void cTSWinProcFillDialog::Accept() {
+    OnCancel();
+    mStatus = 5;
+}
+
+cRZString* cTSWinProcFillDialog::GetName() {
+    static cRZString name;
+    return &name;
 }
