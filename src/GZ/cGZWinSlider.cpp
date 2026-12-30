@@ -134,17 +134,11 @@ cGZWinSlider::cGZWinSlider() {
     SetArea(0, 0, 32, 96);
 }
 
-void cGZWinSlider::SetArea(long left, long top, long right, long bottom) {
-    if (mpImage) {
-        if (mOrientation == 2)
-            cGZWin::SetArea(left, top, mImageRect[2] - mImageRect[0] + left, bottom);
-        else if (mOrientation == 1)
-            cGZWin::SetArea(left, top, right, mImageRect[3] - mImageRect[1] + top);
-    } else {
-        cGZWin::SetArea(left, top, right, bottom);
-    }
-    CalculateAllMetrics();  // guess: the game ends with a virtual call here
-}
+// Not matching yet: defining SetArea here makes the constructor inline it; the definition
+// lives in src/GZ/cGZWinSlider_b.cpp instead.
+// void cGZWinSlider::SetArea(long left, long top, long right, long bottom) {
+//     ...
+// }
 
 bool cGZWinSlider::QueryInterface(uint32 id, void** out) {
     if (id != 0x21325207)
