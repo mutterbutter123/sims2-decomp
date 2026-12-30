@@ -6107,6 +6107,7 @@
  "src/GZ/cGZWinText.cpp": {
   "category": "game",
   "functions": {
+   "??1cGZWinText@@UAE@XZ": "a0949f68",
    "??_GcGZWinText@@UAEPAXI@Z": "a0949f97",
    "?ClearTextColor@cGZWinText@@UAE_NI@Z": "a0949fb9",
    "?ClearTextColor@cGZWinText@@UAE_NXZ": "a0949ff5",
