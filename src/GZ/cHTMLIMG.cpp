@@ -1,4 +1,5 @@
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -23,6 +24,7 @@ public:
     virtual uint16 GetHeight();  // guess
 };
 
+class cHTMLLayout;  // guess
 class cHTMLImageSource;
 
 class cHTMLDrawContext {  // guess
@@ -37,18 +39,19 @@ public:
 
 class cHTMLElement {  // guess
 public:
-    virtual ~cHTMLElement();
+    // Not matching yet
+    virtual ~cHTMLElement() {}
     virtual void Element01();
     virtual void Element02();
-    virtual void Element03();
+    virtual void Element03(cHTMLLayout* layout);  // guess
     virtual void Element04();
-    virtual void Element05();
+    virtual void Draw(cHTMLLayout* layout);  // guess
     virtual void Element06();
     virtual void Element07();
     virtual void Element08();
     virtual void Element09();
     virtual void Element10();
-    virtual void GetElementDimensions(long& width, long& height);  // guess
+    virtual void GetSize(long& width, long& height);  // guess
 
     uint32 mUnknown04;     // guess
     bool mbUnknown08;      // guess
@@ -70,21 +73,37 @@ public:
     virtual bool SetBitmap(cIGZBuffer* buffer, const cRZString* url, void* data);   // guess
 };
 
+class cHTMLImageSource {  // guess
+public:
+    virtual void DetachRequester(cHTMLImageRequester* requester);  // guess
+};
+
+class cHTMLLayout {  // guess
+public:
+    bool IsVisible(const cRZRect& area, bool force);                 // guess
+    void ToWindow(const cRZRect& area, cRZRect& windowArea);        // guess
+};
+
 class cHTMLIMG : public cHTMLElement, public cHTMLInlineElement, public cHTMLImageRequester {
 public:
     cHTMLIMG();
     virtual ~cHTMLIMG();
+    virtual void GetSize(long& width, long& height);
     virtual void GetHeight(long& ascent, long& height);
     virtual bool CalculateWidthThatFitsInLine(long available, long& used, bool force);
     virtual bool RenderOneLine(cHTMLDrawContext& context);
     virtual void BeginImageDownload(cHTMLImageSource* source);
     virtual bool SetBitmap(cIGZBuffer* buffer, const cRZString* url, void* data);
+    virtual void Draw(cHTMLLayout* layout);
+
+    void DrawImage(const cRZRect& area, cHTMLLayout* layout);  // guess
 
     cRZAutoRefCount<cIGZBuffer> mpImage;  // guess
-    uint32 mUnknown28;                    // guess
+    cRZString* mAltText;                  // guess
     uint16 mWidth;                        // guess
-    uint16 mUnknown2E;                    // guess
+    uint16 mHorizontalSpace;              // guess
     uint16 mHeight;                       // guess
+    uint16 mVerticalSpace;                // guess
     long mAlign;                          // guess
     uint32 mUnknown38;                    // guess
     cHTMLImageSource* mpImageSource;      // guess
@@ -93,9 +112,21 @@ public:
 // guess: stands in for the constructor, so the vtables and the deleting destructor are emitted here
 cHTMLIMG::cHTMLIMG() {}
 
+cHTMLIMG::~cHTMLIMG() {
+    if (mpImageSource)
+        mpImageSource->DetachRequester(this);  // guess
+    if (mAltText)
+        mAltText->Release();
+}
+
+void cHTMLIMG::GetSize(long& width, long& height) {
+    width = mWidth + mHorizontalSpace * 2;
+    height = mHeight + mVerticalSpace * 2;
+}
+
 void cHTMLIMG::GetHeight(long& ascent, long& height) {
     long width;
-    GetElementDimensions(width, height);
+    GetSize(width, height);
     ascent = height;
     switch (mAlign) {
     case 3:
@@ -110,7 +141,7 @@ void cHTMLIMG::GetHeight(long& ascent, long& height) {
 bool cHTMLIMG::CalculateWidthThatFitsInLine(long available, long& used, bool force) {
     long width;
     long height;
-    GetElementDimensions(width, height);
+    GetSize(width, height);
     if (available < width && !force) {
         used = 0;
         return false;
@@ -119,13 +150,23 @@ bool cHTMLIMG::CalculateWidthThatFitsInLine(long available, long& used, bool for
     return width >= available;
 }
 
+void cHTMLIMG::Draw(cHTMLLayout* layout) {
+    if (!mbDrawn)
+        Element03(layout);
+    if (!layout->IsVisible(mScreenArea, false))
+        return;
+    cRZRect windowArea;
+    layout->ToWindow(mScreenArea, windowArea);
+    DrawImage(windowArea, layout);
+}
+
 // Not matching yet
 bool cHTMLIMG::RenderOneLine(cHTMLDrawContext& context) {
     cRZRect area;
     area.mLeft = context.mLeft;
     long width;
     long height;
-    GetElementDimensions(width, height);
+    GetSize(width, height);
     switch (mAlign) {
     default:
         area.mTop = context.mBaseline + context.mTop - height;
