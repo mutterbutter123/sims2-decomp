@@ -117,6 +117,7 @@ public:
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -146,6 +147,7 @@ public:
 };
 
 void SendNotification(cIGZWin* window, uint32 code, uint32 a, uint32 b, uint32 c);
+bool SetButtonEnabled(cIGZWin* window, uint32 button, bool enabled);
 
 class cTSWinProcTurnOnOffDialogThumbnail : public cRZWinProc4 {
 public:
@@ -154,12 +156,17 @@ public:
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);
+    virtual cIGZWin* GetWindow();          // guess
+    virtual void SetTraitID(uint32 id);    // guess
+    virtual void Thumbnail28();            // guess
+    virtual void SetSelected(bool selected);
 
     cRZAutoRefCount<cIGZWin> mWindow;  // guess
     uint32 mID;                        // guess
 };
 
-cTSWinProcTurnOnOffDialogThumbnail::cTSWinProcTurnOnOffDialogThumbnail() {}  // guess
+// Not matching yet
+cTSWinProcTurnOnOffDialogThumbnail::cTSWinProcTurnOnOffDialogThumbnail() : mID(0xffffffff) {}  // guess
 
 cTSWinProcTurnOnOffDialogThumbnail::~cTSWinProcTurnOnOffDialogThumbnail() {}
 
@@ -177,4 +184,8 @@ bool cTSWinProcTurnOnOffDialogThumbnail::onDetach(cIGZWin* window, const cGZMess
 bool cTSWinProcTurnOnOffDialogThumbnail::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
     if (message.mData2 == 1) SendNotification(mWindow->GetParentWindow(), 3, 0x8fa83d99, mID, 0);
     return false;
+}
+
+void cTSWinProcTurnOnOffDialogThumbnail::SetSelected(bool selected) {
+    if (mWindow) SetButtonEnabled(mWindow, 1, selected);
 }

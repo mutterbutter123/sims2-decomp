@@ -1,4 +1,5 @@
 // cTSWinProcPanelSatisfaction: the aspiration and satisfaction sub-panel of the control panel.
+#include <map>
 #include "cRZAutoRefCount.h"
 
 struct cGZMessage {  // guess
@@ -96,6 +97,8 @@ public:
     virtual bool IsVisible();  // guess
 };
 
+bool UpdateThumbnailButton(cIGZWin* window, uint32 id, bool a, bool b);  // guess
+
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -113,7 +116,7 @@ public:
     virtual void Proc12();
     virtual bool onCommand(cIGZWin* window, cGZMessage& message);  // guess
     virtual void Proc14();
-    virtual void Proc15();
+    virtual cIGZWin* Proc15();  // guess
     virtual void Proc16();
     virtual void Proc17();
     virtual void Proc18();
@@ -153,6 +156,7 @@ public:
     virtual bool Init(cIGZWin* window, cGZMessage& message);
     virtual bool Shutdown(cIGZWin* window, cGZMessage& message);
     virtual void SetVisible(bool visible);
+    virtual ~cTSWinProcUCPSubPanel();  // guess
     uint32 mUnknown0c[2];  // guess
 };
 
@@ -166,6 +170,7 @@ public:
 class cTSSimulator;
 class cTerrainMessageRegistration {
 public:
+    ~cTerrainMessageRegistration();  // guess
     void Attach(cIGZMessageTarget2* target, int flags);
     void RemoveAll(cIGZMessageTarget2* target, int flags);
     uint32 mData[2];
@@ -175,7 +180,7 @@ class cUIDragHelper {  // guess
 public:
     virtual void Attach(int flags, cIGZWin* window);  // guess
     virtual void Detach(int flags, cIGZWin* window);  // guess
-    uint32 mData[2];
+    std::map<short, short> mMap;  // guess
 };
 
 class cITSSimObject {  // guess
@@ -290,6 +295,7 @@ public:
     virtual void Popup02();
     virtual void Popup03();
     virtual void Close();  // guess
+    virtual void Popup04();  // guess
 };
 
 class cITSPanelPopup : public cIGZUnknown {  // guess
@@ -340,11 +346,25 @@ public:
     bool UpdateSatisfaction(); // guess
     void ShowRewards();        // guess
     void ShowAspiration();     // guess
+    void HidePopup();          // guess
+    void UnidentifiedPanel10(bool expanded);  // guess
 };
 
 cTSWinProcPanelSatisfaction::cTSWinProcPanelSatisfaction() {}  // guess
 
 cTSWinProcPanelSatisfaction::~cTSWinProcPanelSatisfaction() {}
+
+void cTSWinProcPanelSatisfaction::HidePopup() {
+    if (mPopup)
+        mPopup->GetWindow()->Popup04();
+}
+
+void cTSWinProcPanelSatisfaction::UnidentifiedPanel10(bool expanded) {
+    if (!Proc15())
+        return;
+    UpdateThumbnailButton(Proc15(), 0xa002, !expanded, false);
+    UpdateThumbnailButton(Proc15(), 0xa001, expanded, false);
+}
 
 bool cTSWinProcPanelSatisfaction::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
