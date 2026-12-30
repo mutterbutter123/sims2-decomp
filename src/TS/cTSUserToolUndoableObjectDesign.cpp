@@ -126,6 +126,7 @@ public:
 
 class cVariantRef {  // guess
 public:
+    ~cVariantRef() { if (mPtr) mPtr->Release(); }
     cVariantRef& operator=(cIGZUnknown* other);
     // Not matching yet
     cITSObjectDesignManager* operator->() const { return static_cast<cITSObjectDesignManager*>(mPtr); }
@@ -202,5 +203,4 @@ bool cTSUserToolUndoableObjectDesign::Shutdown() {
     return cTSUserToolUndoable::Shutdown();
 }
 
-// Not matching yet
 cTSUserToolUndoableObjectDesign::~cTSUserToolUndoableObjectDesign() {}
