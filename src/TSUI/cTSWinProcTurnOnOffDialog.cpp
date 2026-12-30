@@ -302,6 +302,7 @@ typedef std::pair<cRZAutoRefCount<cIGZWin>, cWinPtr<cIGZUnknown> > cGridThumbnai
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {  // guess
 public:
+    cTSWinProcGrid();
     virtual ~cTSWinProcGrid();
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);  // guess
     virtual void Grid25();
@@ -355,8 +356,7 @@ public:
     TraitList mTraits;  // guess
 };
 
-// Not matching yet
-cTSWinProcSelectTurnOnOffDialog::cTSWinProcSelectTurnOnOffDialog() {}  // guess
+cTSWinProcSelectTurnOnOffDialog::cTSWinProcSelectTurnOnOffDialog() : mSelectedID(-1) {}
 
 cTSWinProcSelectTurnOnOffDialog::~cTSWinProcSelectTurnOnOffDialog() {}
 
