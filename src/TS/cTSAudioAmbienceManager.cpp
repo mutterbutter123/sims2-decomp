@@ -350,6 +350,8 @@ public:
 
 cTSAudioAmbienceManager::cTSAudioAmbienceManager() : mRefCount(0) {}
 
+cTSAudioAmbienceManager::~cTSAudioAmbienceManager() {}
+
 bool cTSAudioAmbienceManager::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 0xbb523bb2:

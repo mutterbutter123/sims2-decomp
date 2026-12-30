@@ -93,6 +93,10 @@ public:
 
 class cVariantRef {
 public:
+    // Not matching yet
+    ~cVariantRef() {
+        if (mPtr) mPtr->Release();
+    }
     cVariantRef& operator=(cIGZUnknown* other);
 
     cIGZUnknown* mPtr;
@@ -102,7 +106,7 @@ class cTSUserToolMoveLotToCatalog : public cTSNHoodUserToolBase {
 public:
     cTSUserToolMoveLotToCatalog();  // guess
     virtual bool Init(cIGZVariant* args);
-    virtual ~cTSUserToolMoveLotToCatalog();
+    virtual ~cTSUserToolMoveLotToCatalog() throw();
 
     char mUnknown7c;          // guess
     bool mbFlag7d;            // guess
@@ -113,6 +117,8 @@ public:
 // guess: stub, needed so that the vtable and ??_G are emitted
 // Not matching yet
 cTSUserToolMoveLotToCatalog::cTSUserToolMoveLotToCatalog() {}
+
+cTSUserToolMoveLotToCatalog::~cTSUserToolMoveLotToCatalog() throw() {}
 
 bool cTSUserToolMoveLotToCatalog::Init(cIGZVariant* args) {
     cTSNHoodUserToolBase::Init(args);

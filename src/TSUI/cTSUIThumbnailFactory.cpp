@@ -1,5 +1,6 @@
 // cTSUIThumbnailFactory: the resource factory for thumbnail images.
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
 
@@ -23,13 +24,15 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cTSUIThumbnailFactory();
+    virtual ~cTSUIThumbnailFactory() throw();
 
-    uint32 mContext;  // guess
+    cRZAutoRefCount<cIGZUnknown> mContext;  // guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSUIThumbnailFactory::cTSUIThumbnailFactory() {}
+
+cTSUIThumbnailFactory::~cTSUIThumbnailFactory() throw() {}
 
 bool cTSUIThumbnailFactory::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
