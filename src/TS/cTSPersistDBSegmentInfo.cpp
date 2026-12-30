@@ -18,6 +18,13 @@ public:
 void LoadResourceString(uint32 id, cIGZString& text, int a, int b, int c);
 void AddTrailingCharacter(cIGZString& text, char character);  // guess
 
+// guess: helper at a0b391b0; returns a non-negative index or a negative error code.
+int GetFolderIndexFromLocation(const cIGZString& location);
+
+// guess: helper at a0b394d0. The batch attributes it to cTSPersistDBSegmentInfo, but the
+// game's code never uses the this pointer, so it is written here as a free function.
+bool IsBaseOrUserDataPath(const cIGZString& location);
+
 class cRZUnknown : public cIGZUnknown {
 public:
     virtual ~cRZUnknown();
@@ -49,7 +56,7 @@ public:
     virtual void SetGroupName(const cIGZString& name) = 0;
     virtual void SetGroupName(const char* name) = 0;
     virtual void SetLocationID(long id) = 0;
-    virtual void Segment20();  // guess
+    virtual void Segment20(int id);  // guess: the game calls it with a product/location id.
     virtual void SetFlag(uint32 flag, bool set) = 0;
 };
 
@@ -161,4 +168,24 @@ void cTSPersistDBSegmentInfo::SetFlag(uint32 flag, bool set) {
     } else {
         mFlags &= ~flag;
     }
+}
+
+void cTSPersistDBSegmentInfo::SetProductIDFromLocation() {
+    // The game reads a raw field 0x14 bytes into the location string's storage; it is zero
+    // for an empty location.
+    uint32 field = *reinterpret_cast<uint32*>(reinterpret_cast<char*>(&mLocation) + 0x14);
+    if (field == 0) {
+        Segment20(0xffff);
+        return;
+    }
+    int folder = GetFolderIndexFromLocation(mLocation);
+    if (folder >= 0) {
+        Segment20(folder + 1);
+        return;
+    }
+    if (IsBaseOrUserDataPath(mLocation)) {
+        Segment20(0);
+        return;
+    }
+    Segment20(0xffff);
 }

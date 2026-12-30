@@ -17252,7 +17252,8 @@
    "?SetGroupName@cTSPersistDBSegmentInfo@@UAEXPBD@Z": "a01e4dc0",
    "?SetLocation@cTSPersistDBSegmentInfo@@UAEXABVcIGZString@@_N@Z": "a01e4f20",
    "?SetLocation@cTSPersistDBSegmentInfo@@UAEXPBD_N@Z": "a01e4f40",
-   "?SetPath@cTSPersistDBSegmentInfo@@UAEXABVcIGZString@@_N@Z": "a01e5090"
+   "?SetPath@cTSPersistDBSegmentInfo@@UAEXABVcIGZString@@_N@Z": "a01e5090",
+   "?SetProductIDFromLocation@cTSPersistDBSegmentInfo@@QAEXXZ": "a01e52f0"
   },
   "locals": {
    "__ehhandler$?Init@cTSPersistDBSegmentInfo@@UAEXABVcIGZString@@@Z": "a0d1cf18",
@@ -21346,6 +21347,7 @@
    "??$_Uninitialized_copy@PAV?$cRefHolder@VcTSUserToolUndoableObject@@@@PAV1@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@PAV1@00AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a02228b4",
    "??$_Uninitialized_move@PAV?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@QAV1@0PAV1@AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a02228b4",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??1cTSUserToolUndoableObjectDesign@@UAE@XZ": "a06b701b",
    "??_G?$cRefHolder@VcTSUserToolUndoableObject@@@@QAEPAXI@Z": "a021450d",
    "??_GcTSUserToolUndoableObjectDesign@@UAEPAXI@Z": "a06b707c",
    "?ApplyDesign@cTSUserToolUndoableObjectDesign@@QAE_NPAVcTSUserToolUndoableObject@@@Z": "a06b709b",
@@ -21357,6 +21359,7 @@
    "?_Calculate_growth@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@ABEII@Z": "a014396a",
    "?_Change_array@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEXQAV?$cRefHolder@VcTSUserToolUndoableObject@@@@II@Z": "a0225811",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEXXZ": "a022586c",
    "?_Xlength@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@CAXXZ": "a01443b0",
    "?allocate@?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@QAEPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@I@Z": "a01443c6",
    "?clear@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@QAEXXZ": "a0225aac",
@@ -21366,6 +21369,7 @@
    "__ehhandler$??$_Emplace_reallocate@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@?$vector@V?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@AAEPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@QAV2@$$QAV2@@Z": "a0d20cc2",
    "__ehhandler$??$_Uninitialized_copy@PAV?$cRefHolder@VcTSUserToolUndoableObject@@@@PAV1@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@PAV1@00AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a0d20cf6",
    "__ehhandler$??$_Uninitialized_move@PAV?$cRefHolder@VcTSUserToolUndoableObject@@@@V?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@std@@@std@@YAPAV?$cRefHolder@VcTSUserToolUndoableObject@@@@QAV1@0PAV1@AAV?$allocator@V?$cRefHolder@VcTSUserToolUndoableObject@@@@@0@@Z": "a0d20cf6",
+   "__ehhandler$??1cTSUserToolUndoableObjectDesign@@UAE@XZ": "a0d18e90",
    "__ehhandler$??_G?$cRefHolder@VcTSUserToolUndoableObject@@@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?ApplyDesign@cTSUserToolUndoableObjectDesign@@QAE_NPAVcTSUserToolUndoableObject@@@Z": "a0d18c5d"
   },
@@ -26523,13 +26527,16 @@
  "src/TSUI/cTSWinProcGridThumbnail.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcGridThumbnail@@UAE@XZ": "a0601da0",
    "??_GcTSWinProcGridThumbnail@@UAEPAXI@Z": "a0601ef9",
    "?QueryInterface@cTSWinProcGridThumbnail@@UAE_NIPAPAX@Z": "a075dc5b",
    "?onAttach@cTSWinProcGridThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075dd0a",
    "?onCommand@cTSWinProcGridThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075dd91",
    "?onDetach@cTSWinProcGridThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075de32"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinProcGridThumbnail@@UAE@XZ": "a0d18b00"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcGroupNameDialog.cpp": {
