@@ -1,4 +1,5 @@
 // cTSWinProcPanelInterests: the interests sub-panel of the control panel.
+#include <map>
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
@@ -62,6 +63,8 @@ public:
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {  // guess
 public:
+    cTSWinProcGrid();
+    virtual ~cTSWinProcGrid();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool DoWinProcMessage0(cIGZWin* window, cGZMessage& message);  // guess
     virtual uint32 AddRef();
@@ -128,11 +131,19 @@ struct cInterestEntry {  // guess
     cRZAutoRefCount<cIGZUnknown> mInterest;  // guess
 };
 
-class cUIDragHelper {  // guess
+class cUIDragHelperBase {  // guess
+public:
+    cUIDragHelperBase();
+    virtual void Attach(int flags, cIGZWin* window);  // guess
+    virtual void Detach(int flags, cIGZWin* window);  // guess
+    std::map<short, short> mMap;                      // guess
+};
+
+class cUIDragHelper : public cUIDragHelperBase {  // guess
 public:
     virtual void Attach(int flags, cIGZWin* window);  // guess
     virtual void Detach(int flags, cIGZWin* window);  // guess
-    uint32 mData[2];                                  // guess
+    void ListenForWindowMessage(uint32 id);           // guess
 };
 
 class cITSWinProcUCPSubPanel : public cIGZUnknown {  // guess
