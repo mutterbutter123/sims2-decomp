@@ -21311,6 +21311,7 @@
  "src/TS/cTSUserToolPlaceFromInv.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSUserToolPlaceLotFromInventory@@UAE@XZ": "a06ac931",
    "??_GcTSUserToolPlaceLotFromInventory@@UAEPAXI@Z": "a06ac9ab",
    "?BeginDrag@cTSUserToolPlaceLotFromInventory@@UAEXABUcLotPoint@@@Z": "a06acf71",
    "?GetLotRect@cTSUserToolPlaceLotFromInventory@@QAEXAAUcCellRect@@@Z": "a06acc2a",
@@ -21325,9 +21326,12 @@
    "?SetLocation@cTSUserToolPlaceLotFromInventory@@UAEXJJ@Z": "a06ad4e0",
    "?SetRotation@cTSUserToolPlaceLotFromInventory@@UAEXJ@Z": "a06ad51f",
    "?Shutdown@cTSUserToolPlaceLotFromInventory@@UAE_NXZ": "a06ad52a",
-   "?UnidentifiedSlot13@cTSUserToolPlaceLotFromInventory@@UAEXXZ": "a06ad172"
+   "?UnidentifiedSlot13@cTSUserToolPlaceLotFromInventory@@UAEXXZ": "a06ad172",
+   "?UpdatePlacementValidity@cTSUserToolPlaceLotFromInventory@@QAEXXZ": "a06ad599"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSUserToolPlaceLotFromInventory@@UAE@XZ": "a0d1a890"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolPlaceNewLot.cpp": {
