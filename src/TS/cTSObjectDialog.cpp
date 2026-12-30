@@ -187,6 +187,11 @@ public:
 // guess: stands in for the constructor, so the vtable is emitted here
 cTSObjectDialog::cTSObjectDialog() {}
 
+// Defining the destructor emits the deleting destructor matched here; the
+// destructor body itself is not matched yet.
+// Not matching yet
+cTSObjectDialog::~cTSObjectDialog() {}
+
 bool cTSObjectDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     switch (id) {

@@ -284,6 +284,7 @@ public:
 
 class cGZWin : public cIGZWin {
 public:
+    ~cGZWin();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool Init();
     virtual bool Shutdown();
@@ -397,7 +398,7 @@ public:
     uint32 mUnknown10C;  // guess
     cRZString mText;
     bool mDeleting;  // guess
-    cRZAutoRefCount<cIGZFont> mFont;
+    cIGZFont* mFont;
     long mLineHeight;  // guess
     uint32 mOutlineColors[3];
     long mOutlineType;
@@ -414,8 +415,9 @@ public:
     uint32 mSoundIDs[3];  // guess
 };
 
-// Not matching yet
-cGZWinLineInput::~cGZWinLineInput() {}
+cGZWinLineInput::~cGZWinLineInput() {
+    Shutdown();
+}
 
 class cVoiceRef : public cRZAutoRefCount<cIGZUnknown> {  // guess
 public:
@@ -481,8 +483,8 @@ bool cGZWinLineInput::Shutdown() {
 
 bool cGZWinLineInput::SetFont(cIGZFont* font) {
     if (font) font->AddRef();
-    if (mFont.mPtr) mFont.mPtr->Release();
-    mFont.mPtr = font;
+    if (mFont) mFont->Release();
+    mFont = font;
     mLineHeight = font ? font->GetLineHeight(0, 0) : 1;
     return true;
 }
