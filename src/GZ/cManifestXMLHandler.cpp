@@ -1,3 +1,4 @@
+#include <map>
 #include <vector>
 
 #include "cRZString.h"
@@ -32,6 +33,12 @@ struct cManifestElement {  // guess
     char mUnknown24[8];  // guess
 };
 
+// guess: element type for the two string-list members below. It only needs a non-trivial
+// destructor so the compiler emits a container-destructor call for each member.
+struct cManifestString {  // guess
+    cRZString mText;  // guess
+};
+
 class cManifestXMLHandler : public cIGZExpatContentHandler,
                             public cIGZExpatCommentHandler,
                             public cIGZExpatDefaultHandler,
@@ -50,14 +57,22 @@ public:
 
     long GetElementType(const char* name);  // guess
 
-    uint32 mRefCount;                       // guess
-    char mUnknown1C[8];                     // guess
-    std::vector<cManifestElement> mStack;   // guess
-    char mUnknown30[0x40];                  // guess
+    uint32 mRefCount;                        // guess
+    std::map<int, long> mTagMap;             // guess
+    std::vector<cManifestElement> mStack;    // guess
+    uint32 mFlag;                            // guess
+    cRZString mString;                       // guess
+    uint32 mValue;                           // guess
+    std::vector<cManifestString> mStringsOne;  // guess
+    std::vector<cManifestString> mStringsTwo;  // guess
 };
 
 // guess: stands in for the constructor, so the vtables and the deleting destructor are emitted here
 cManifestXMLHandler::cManifestXMLHandler() {}
+
+// The game's destructor resets the six base-class vtables and destroys the members in
+// reverse declaration order; an empty body produces exactly that.
+cManifestXMLHandler::~cManifestXMLHandler() {}
 
 bool cManifestXMLHandler::QueryInterface(uint32 id, void** out) {
     switch (id) {
