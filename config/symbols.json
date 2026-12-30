@@ -8953,6 +8953,8 @@
  "?SetSizeRelatedParameters@cTSNHoodTerrain@@QAEXII@Z": "a04b2200",
  "?SetSortMode@cTSWinProcBuildPanel@@QAEXH@Z": "a0634c1f",
  "?SetSourceBufferAreaFromWindowArea@cGZWinBMP@@QAEXABUcRZRect@@@Z": "a0937942",
+ "?SetSpecies@SimEditorData@@QAEXI@Z": "a075556d",
+ "?SetSpecies@cITSUISimEditor@@UAEXI@Z": "a07555a6",
  "?SetSpinDuration@cTSCameraSmoothSims1Controller@@UAEXK@Z": "a0b4b950",
  "?SetState@cTSAudioAmbienceSystem@@QAEXABUcVector3@@M@Z": "a02254a3",
  "?SetState@cTSWinProcCatalogThumbnail@@QAEXH@Z": "a07ce5a7",
