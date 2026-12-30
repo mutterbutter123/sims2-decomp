@@ -6897,6 +6897,7 @@
  "?GetDialogSource@@YAPAVcITSDialogSource@@XZ": "a020e031",
  "?GetDirectory@cRZPath@@QAEABVcRZString@@XZ": "a01c8800",
  "?GetDraggedFrontEdge@@YG_NABUcLotPoint@@0AAJ@Z": "a07aa86d",
+ "?GetDrive@cRZPath@@ABEABVcRZString@@XZ": "a01c87ba",
  "?GetEffectiveVolume@cTSAudioSoundInstance@@QAEMXZ": "a022fb76",
  "?GetElapsed@cMemoryTimer@@QAEJXZ": "a01bc274",
  "?GetElapsed@cRZStopwatch@@QBEIXZ": "a01c9256",
