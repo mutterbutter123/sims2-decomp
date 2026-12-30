@@ -4,6 +4,7 @@ extern float gWaterTimeStep;  // guess
 class cT2 {  // guess
 public:
     float mTime;
+    float mStep;
     void w_a(float seconds);   // plain while, with member call
     void w_b(float seconds);   // do-while + if, with member call
     void w_c(float seconds);   // plain while, call is free function no-arg
@@ -22,6 +23,10 @@ public:
     void w_p(float seconds);   // float arg from a global struct member
     void w_q(float seconds);   // accumulator in a local across the loop
     void w_r(float seconds);   // step before subtract, constant float arg
+    void w_s(float seconds);   // callee takes a double
+    void w_t(float seconds);   // callee takes a double, explicit double arg
+    void w_u(float seconds);   // float member arg (memory), game order
+    void w_v(float seconds);   // no-arg callee, game order
     void step(float s);        // declared, not defined
     float stepF(float s);      // declared, not defined
     void step0();              // declared, not defined
@@ -200,6 +205,64 @@ void cT2::w_r(float seconds) {
     while (mTime >= gWaterTimeStep) {
         step(1.0f / 30.0f);
         mTime -= gWaterTimeStep;
+    }
+}
+
+void stepD2(double s);  // declared, not defined
+// S: callee takes a double; call site should emit push-ecx + immediate store
+void cT2::w_s(float seconds) {
+    mTime += seconds;
+    if (mTime >= gWaterTimeStep) {
+        do {
+            mTime = mTime - gWaterTimeStep;
+            stepD2(1.0f / 30.0f);
+        } while (mTime >= gWaterTimeStep);
+    }
+}
+void stepD2(double s);  // declared, not defined
+
+// T: same but explicit double literal argument
+void cT2::w_t(float seconds) {
+    mTime += seconds;
+    if (mTime >= gWaterTimeStep) {
+        do {
+            mTime = mTime - gWaterTimeStep;
+            stepD2((double)0.0333333351f);
+        } while (mTime >= gWaterTimeStep);
+    }
+}
+
+// U: float member as the step argument (memory arg), game statement order
+void cT2::w_u(float seconds) {
+    mTime += seconds;
+    if (mTime >= gWaterTimeStep) {
+        do {
+            mTime = mTime - gWaterTimeStep;
+            step(mStep);
+        } while (mTime >= gWaterTimeStep);
+    }
+}
+
+// V: no-arg member callee, game statement order (control)
+void cT2::w_v(float seconds) {
+    mTime += seconds;
+    if (mTime >= gWaterTimeStep) {
+        do {
+            mTime = mTime - gWaterTimeStep;
+            step0();
+        } while (mTime >= gWaterTimeStep);
+    }
+}
+
+// W: constexpr float variable as the argument
+constexpr float kStepW = 1.0f / 30.0f;
+void cT2::w_w(float seconds) {
+    mTime += seconds;
+    if (mTime >= gWaterTimeStep) {
+        do {
+            mTime = mTime - gWaterTimeStep;
+            step(kStepW);
+        } while (mTime >= gWaterTimeStep);
     }
 }
 
