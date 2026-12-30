@@ -20814,7 +20814,8 @@
   "functions": {
    "??_GcTSUserToolUndoableAwning@@UAEPAXI@Z": "a06bcd0a",
    "?CommitSelf@cTSUserToolUndoableAwning@@UAEIXZ": "a06bce8f",
-   "?Do@cTSUserToolUndoableAwning@@UAEJXZ": "a06bcdcd"
+   "?Do@cTSUserToolUndoableAwning@@UAEJXZ": "a06bcdcd",
+   "?ExchangeAwnings@cTSUserToolUndoableAwning@@QAEXXZ": "a06bcf75"
   },
   "locals": {},
   "profile": "cpp_size"
