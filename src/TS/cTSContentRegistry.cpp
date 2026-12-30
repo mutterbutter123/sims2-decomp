@@ -363,24 +363,20 @@ bool cTSContentRegistry::UpdateOnSegmentAddition(cIGZPersistDBSegment* segment) 
     return ok;
 }
 
-// Not matching yet.
 bool cTSContentRegistry::DeleteContentSegment(cIGZPersistDBSegment* segment) {
     if (!segment) return false;
     cTSCrc128 crc;
-    bool ok = CRCForSegment(segment, crc);
-    if (ok) {
+    if (CRCForSegment(segment, crc)) {
         uint16 product;
-        ok = GetProductForCrc(crc, product);
-        if (ok) {
+        if (GetProductForCrc(crc, product)) {
             tProductRecord& record = mProducts[product];
             tSegmentMap::iterator it = record.mSegments.find(crc);
             if (it != record.mSegments.end()) mSegmentCrcs.erase(it->second.mCrc);
             record.mSegments.erase(crc);
             record.mbDirty = true;
-            return true;
         }
     }
-    return ok;
+    return true;
 }
 
 bool cTSContentRegistry::UpdateOnSegmentRemoval(cIGZPersistDBSegment* segment) {

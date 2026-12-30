@@ -168,7 +168,7 @@ public:
     virtual void SetColorType(const cGZBufferColorType& colorType);
     virtual bool PushWriteVersion(uint32 version);
     virtual bool PopWriteVersion();
-    virtual uint32 GetWriteVersion();
+    virtual uint32 GetWriteFormat();
 };
 
 class cGZBufferResourceFactory : public cGZPersistResourceFactory, public cIGZBufferResourceFactory {
@@ -187,7 +187,7 @@ public:
     virtual void SetColorType(const cGZBufferColorType& colorType);
     virtual bool PushWriteVersion(uint32 version);
     virtual bool PopWriteVersion();
-    virtual uint32 GetWriteVersion();
+    virtual uint32 GetWriteFormat();
 
     cGZBufferColorType mColorType;        // 0x14  guess
     std::deque<uint32> mWriteVersions;    // 0x1c  guess
@@ -236,7 +236,7 @@ bool cGZBufferResourceFactory::SerialWrite(cIGZPersistResource& resource, cIGZPe
     cIGZBufferResource* bufferResource = 0;
     if (resource.GetType() == 0x62b9da24) {
         if (resource.QueryInterface(0x22b9da52, reinterpret_cast<void**>(&bufferResource))) {
-            result = bufferResource->Write(&record, GetWriteVersion());
+            result = bufferResource->Write(&record, GetWriteFormat());
             bufferResource->Release();
         }
     }
@@ -254,7 +254,7 @@ bool cGZBufferResourceFactory::SaveToFile(const cIGZString& path, cIGZBuffer* bu
         cGZBufferResource resource;
         resource.AddRef();
         resource.SetBuffer(buffer);
-        result = resource.Write(&record, GetWriteVersion());
+        result = resource.Write(&record, GetWriteFormat());
         record.Close();
     }
     return result;
@@ -265,7 +265,7 @@ bool cGZBufferResourceFactory::SaveToSerialRecord(cIGZBuffer* buffer, cIGZPersis
         cGZBufferResource resource;
         resource.AddRef();
         resource.SetBuffer(buffer);
-        return resource.Write(record, GetWriteVersion());
+        return resource.Write(record, GetWriteFormat());
     }
     return false;
 }
@@ -286,9 +286,6 @@ bool cGZBufferResourceFactory::PopWriteVersion() {
     return true;
 }
 
-// Not matching yet
-uint32 cGZBufferResourceFactory::GetWriteVersion() {
-    if (!mWriteVersions.empty())
-        return mWriteVersions.back();
-    return 2;
+uint32 cGZBufferResourceFactory::GetWriteFormat() {
+    return !mWriteVersions.empty() ? mWriteVersions.back() : 2;
 }

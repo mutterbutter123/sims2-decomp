@@ -21,6 +21,7 @@ public:
 
 class cGZWin : public cIGZWin {
 public:
+    ~cGZWin();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -187,7 +188,6 @@ bool cTSUIWinHandler::HandleButtonClicked(uint32 id) {
     return false;
 }
 
-// Not matching yet
 cTSUIWinHandler::~cTSUIWinHandler() {}
 
 bool cTSUIWinHandler::HandleSlider(uint32 id, bool finished) {
