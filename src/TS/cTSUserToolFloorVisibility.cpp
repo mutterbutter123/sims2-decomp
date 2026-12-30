@@ -125,6 +125,7 @@ public:
 
 class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
 public:
+    virtual ~cTSUserToolGroundBased();                    // guess
     virtual void OnHover(const cTSLocation& location);    // guess
     virtual void OnClick(const cTSLocation& location);    // guess
     virtual void OnRelease(const cTSLocation& location);  // guess
@@ -150,7 +151,7 @@ public:
     virtual void StateChange(uint32 state);
     virtual void Tool12();
     virtual uint32 GetID();
-    virtual ~cTSUserToolFloorVisibility();
+    virtual ~cTSUserToolFloorVisibility() throw();
     virtual void Activate();
     virtual void OnHover(const cTSLocation& location);
     virtual void OnClick(const cTSLocation& location);
@@ -235,4 +236,8 @@ void cTSUserToolFloorVisibility::OnDrag(const cTSLocation& location) {
 void cTSUserToolFloorVisibility::UpdateWorldState() {
     mVisibility->Refresh();
     ChangeTile(mTile);
+}
+
+cTSUserToolFloorVisibility::~cTSUserToolFloorVisibility() throw() {
+    mVisibility = 0;
 }
