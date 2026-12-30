@@ -21121,6 +21121,7 @@
    "??_GcTSUserToolUndoableAwning@@UAEPAXI@Z": "a06bcd0a",
    "?CommitSelf@cTSUserToolUndoableAwning@@UAEIXZ": "a06bce8f",
    "?Do@cTSUserToolUndoableAwning@@UAEJXZ": "a06bcdcd",
+   "?ExchangeAwning@cTSUserToolUndoableAwning@@QAEXPAUcAwningTile@@@Z": "a06bcfa8",
    "?ExchangeAwnings@cTSUserToolUndoableAwning@@QAEXXZ": "a06bcf75",
    "?ExchangeSelf@cTSUserToolUndoableAwning@@QAEIXZ": "a06bce77",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
