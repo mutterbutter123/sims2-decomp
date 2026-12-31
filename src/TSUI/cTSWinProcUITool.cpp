@@ -1,6 +1,7 @@
 // cTSWinProcUITool: the developer tool that shows the window hierarchy.
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -210,13 +211,6 @@ public:
     cWinMgrRef();
     cIGZWinMgr* operator->() const { return mPtr; }
     cIGZWinMgr* mPtr;  // guess
-};
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
 };
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
