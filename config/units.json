@@ -20603,6 +20603,40 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/TS/cTSSkinCatalog.cpp": {
+  "category": "game",
+  "functions": {
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$cSkinEntryRef@VcITSBodyOption@nTSCASCore@@@nTSCASCore@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$cSkinEntryRef@VcITSHairTone@nTSCASCore@@@nTSCASCore@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$cSkinEntryRef@VcITSMeshOverlay@nTSCASCore@@@nTSCASCore@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$cSkinEntryRef@VcITSNeutralPart@nTSCASCore@@@nTSCASCore@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$cSkinEntryRef@VcITSPartArchetype@nTSCASCore@@@nTSCASCore@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$cSkinEntryRef@VcITSPartModifier@nTSCASCore@@@nTSCASCore@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$cSkinEntryRef@VcITSPartRegionMask@nTSCASCore@@@nTSCASCore@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$cSkinEntryRef@VcITSSkinTone@nTSCASCore@@@nTSCASCore@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$cSkinEntryRef@VcITSTextureOverlay@nTSCASCore@@@nTSCASCore@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
+   "?FindBodyOptions@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSBodyOption@nTSCASCore@@V?$cRZAllocator@PAVcITSBodyOption@nTSCASCore@@@@@std@@PAVcITSSkinFilter@2@_NI@Z": "a0b7cb70",
+   "?FindHairTones@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSHairTone@nTSCASCore@@V?$cRZAllocator@PAVcITSHairTone@nTSCASCore@@@@@std@@PAVcITSSkinFilter@2@_NI@Z": "a0b7b8c0",
+   "?FindMeshOverlays@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSMeshOverlay@nTSCASCore@@V?$cRZAllocator@PAVcITSMeshOverlay@nTSCASCore@@@@@std@@PAVcITSSkinFilter@2@_NI@Z": "a0b7c210",
+   "?FindNeutralParts@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSNeutralPart@nTSCASCore@@V?$cRZAllocator@PAVcITSNeutralPart@nTSCASCore@@@@@std@@PAVcITSSkinFilter@2@_NI@Z": "a0b7cf20",
+   "?FindPartArchetypes@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSPartArchetype@nTSCASCore@@V?$cRZAllocator@PAVcITSPartArchetype@nTSCASCore@@@@@std@@PAVcITSSkinFilter@2@_NI@Z": "a0b7c980",
+   "?FindPartModifiers@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSPartModifier@nTSCASCore@@V?$cRZAllocator@PAVcITSPartModifier@nTSCASCore@@@@@std@@PAVcITSSkinFilter@2@_NI@Z": "a0b7cd60",
+   "?FindPartRegionMasks@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSPartRegionMask@nTSCASCore@@V?$cRZAllocator@PAVcITSPartRegionMask@nTSCASCore@@@@@std@@PAVcITSSkinFilter@2@_NI@Z": "a0b7d110",
+   "?FindSkinTones@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSSkinTone@nTSCASCore@@V?$cRZAllocator@PAVcITSSkinTone@nTSCASCore@@@@@std@@PAVcITSSkinFilter@2@_NI@Z": "a0b7d650",
+   "?FindTextureOverlays@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSTextureOverlay@nTSCASCore@@V?$cRZAllocator@PAVcITSTextureOverlay@nTSCASCore@@@@@std@@PAVcITSSkinFilter@2@_NI@Z": "a0b7e2b0",
+   "?HasHairTone@cTSSkinCatalog@nTSCASCore@@UAE_NABUcSkinID@2@@Z": "a0b7ad30",
+   "?HasSkinTone@cTSSkinCatalog@nTSCASCore@@UAE_NABUcSkinID@2@@Z": "a0b7ada0",
+   "?QueryBodyOptions@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSBodyOption@nTSCASCore@@V?$cRZAllocator@PAVcITSBodyOption@nTSCASCore@@@@@std@@EEEGPBUcSkinID@2@@Z": "a0b7ca30",
+   "?QueryHairTones@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSHairTone@nTSCASCore@@V?$cRZAllocator@PAVcITSHairTone@nTSCASCore@@@@@std@@EEEIPBUcSkinID@2@@Z": "a0b7b780",
+   "?QueryNeutralParts@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSNeutralPart@nTSCASCore@@V?$cRZAllocator@PAVcITSNeutralPart@nTSCASCore@@@@@std@@EEEG@Z": "a0b7ce10",
+   "?QueryPartArchetypes@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSPartArchetype@nTSCASCore@@V?$cRZAllocator@PAVcITSPartArchetype@nTSCASCore@@@@@std@@EEEGPBUcSkinID@2@@Z": "a0b7c840",
+   "?QueryPartModifiers@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSPartModifier@nTSCASCore@@V?$cRZAllocator@PAVcITSPartModifier@nTSCASCore@@@@@std@@EEEGPBUcSkinID@2@@Z": "a0b7cc20",
+   "?QueryPartRegionMasks@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSPartRegionMask@nTSCASCore@@V?$cRZAllocator@PAVcITSPartRegionMask@nTSCASCore@@@@@std@@EEEGPBUcSkinID@2@@Z": "a0b7cfd0",
+   "?QuerySkinTones@cTSSkinCatalog@nTSCASCore@@UAEXAAV?$vector@PAVcITSSkinTone@nTSCASCore@@V?$cRZAllocator@PAVcITSSkinTone@nTSCASCore@@@@@std@@EEEIPBUcSkinID@2@@Z": "a0b7d510"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSSlot.cpp": {
   "category": "game",
   "functions": {
