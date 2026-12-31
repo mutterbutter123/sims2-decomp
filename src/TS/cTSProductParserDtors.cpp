@@ -94,7 +94,7 @@ public:
 class cTSProductModularStairsParser : public cTSProduct32BitGUIDParser {
 public:
     cTSProductModularStairsParser();
-    virtual ~cTSProductModularStairsParser();
+    virtual ~cTSProductModularStairsParser() throw();
     cKeywordTable mStairsTable;  // guess
 };
 
@@ -184,6 +184,10 @@ extern const cKeywordEntry kVerticalSpanKeywords[];  // guess
 extern const cKeywordEntry kWallKeywords[];          // guess
 
 cTSProductModularStairsParser::cTSProductModularStairsParser() : mStairsTable(kStairsKeywords) {}
+
+cTSProductModularStairsParser::~cTSProductModularStairsParser() throw() {
+    mServiceData.Shutdown();
+}
 
 cTSProductPartitionParser::cTSProductPartitionParser()
     : mUserToolTable(kUserToolKeywords), mVerticalSpanTable(kVerticalSpanKeywords) {}
