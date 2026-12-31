@@ -21315,6 +21315,7 @@
    "?CreateAndBindTool@cTSUserToolHandler@@UAE_NIIPAVcIGZVariant@@I@Z": "a076bc91",
    "?DoMessage@cTSUserToolHandler@@UAE_NPAVcIGZMessage2@@@Z": "a076c00c",
    "?FindTool@cTSUserToolHandler@@QAEPAVcITSUserTool@@IPAI@Z": "a076c0b8",
+   "?FindToolBinding@cTSUserToolHandler@@QAEPAUsToolBinding@@I@Z": "a076c1d7",
    "?FlushEvents@cTSUserToolHandler@@UAEXXZ": "a076c6a8",
    "?FlushMouseEvents@cTSUserToolHandler@@QAEXXZ": "a076c179",
    "?Init@cTSUserToolHandler@@UAE_NPAVcIGZWin@@@Z": "a076c5eb",
