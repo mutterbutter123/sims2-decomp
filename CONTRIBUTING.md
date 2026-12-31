@@ -348,6 +348,12 @@ By opening a pull request you dedicate your own contribution to the public domai
 - No invented functions. If a function only matches when the file has a helper that the game doesn't, it isn't matched yet. An empty constructor marked `// guess` is fine when it only makes the compiler emit a class's tables.
 - Name source files with letters, digits, `_` and `-` only, such as `Gimex_size.cpp`, not `Gimex.size.cpp`. Use plain ASCII inside them.
 - Real functions that don't match yet may stay in the source with a `// Not matching yet` comment. Don't record them.
-- Use the shared types in `include/` where they exist, and never copy the string class into a source file. Many existing files still declare their own interfaces; moving those into shared headers is welcome.
+- Use the shared types in `include/` where they exist, and never copy the string class into a source file. The most common ones are:
+  - `IGZUnknown.h`, `cRZString.h`, `cRZAutoRefCount.h`: base interface, strings, reference pointer
+  - `cGZMessage.h`, `cIGZMessage2.h`: messages and their targets
+  - `cIGZWin.h`: the window interface with every slot; name an unnamed slot there when you learn what it does
+  - `cWinPtr.h`, `cRZRect.h`, `cVector3.h`, `cRZAllocator.h`: window pointer, rectangle, vector, container allocator
+
+  Some files still declare their own versions, because the shared one doesn't match there yet. Moving them over is welcome if every recorded function still matches.
 - Mark guessed names with `// guess`.
 - `tools/`, `.github/`, the fingerprints, compiler settings and progress files are changed by maintainers. If `add` corrects a function boundary in `config/fingerprints.csv`, open an issue with the address.
