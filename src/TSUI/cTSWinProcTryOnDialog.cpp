@@ -4,47 +4,10 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cRZRect {  // guess
-    int left;    // guess
-    int top;     // guess
-    int right;   // guess
-    int bottom;  // guess
-};
-
-struct cGZMessage {  // guess
-    uint32 m0;  // guess
-    long data;  // guess
-    uint32 type;  // guess
-    long data2;  // guess
-};
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
+#include "cRZRect.h"
+#include "cIGZWin.h"
 
 struct cGZPersistResourceKey {  // guess
     cGZPersistResourceKey() : mType(0), mGroup(0), mInstance(0), mInstanceHigh(0) {}
@@ -58,28 +21,6 @@ bool operator<(const cGZPersistResourceKey& a, const cGZPersistResourceKey& b); 
 typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> > cKeyList;  // guess
 
 class cRZWinProc4;
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void IGZWin_3();
-    virtual void IGZWin_4();
-    virtual void IGZWin_5();
-    virtual void IGZWin_6();
-    virtual void IGZWin_7();
-    virtual void IGZWin_8();
-    virtual void IGZWin_9();
-    virtual void IGZWin_10();
-    virtual cIGZWin* GetParentWin();  // guess
-    virtual void IGZWin_12();
-    virtual void IGZWin_13();
-    virtual void IGZWin_14();
-    virtual void IGZWin_15();
-    virtual void IGZWin_16();
-    virtual void IGZWin_17();
-    virtual void IGZWin_18();
-    virtual void IGZWin_19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
-};
 
 class cIGZDialogWindow : public cIGZUnknown {  // guess
 public:
@@ -480,7 +421,7 @@ bool cTSWinProcClothingTryOnDialog::Shutdown(cIGZWin* window, cGZMessage& messag
 
 bool cTSWinProcClothingTryOnDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (window) {
-        switch (message.type) {
+        switch (message.mData2) {
             case 0x6cc7318b:
                 return OnOk();
             case 0x6cc73195:
@@ -513,7 +454,7 @@ bool cTSWinProcClothingTryOnDialog::Show() {
             dialog->SetVisible(0);
             cIGZWin* window = dialog->GetChild(0);
             if (window) {
-                if (window->GetParentWin()) window->GetParentWin()->ChildRemove(window);
+                if (window->GetParentWindow()) window->GetParentWindow()->RemoveChild(window);
                 cRZAutoRefCount<cIGZWinProcOwner> owner;
                 if (window->QueryInterface(0x5386d516, (void**)owner.AsPPObj())) result = owner->SetWinProc(this);
             }
