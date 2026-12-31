@@ -110,6 +110,7 @@ public:
 
 class cTSWinProcUCPSubPanel : public cRZWinProc4, public cITSWinProcUCPSubPanel {  // guess
 public:
+    cTSWinProcUCPSubPanel();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -124,11 +125,19 @@ public:
 class cITSCatalogOwner;
 bool CheckOwnerTree(cITSCatalogOwner* owner);  // guess
 
-class cUIDragHelper {  // guess
+class cUIDragHelperBase {  // guess
 public:
+    cUIDragHelperBase();  // guess
     virtual void Attach(int flags, cIGZWin* window);  // guess
     virtual void Detach(int flags, cIGZWin* window);  // guess
     std::map<short, short> mMap;                      // guess
+};
+
+class cUIDragHelper : public cUIDragHelperBase {  // guess
+public:
+    virtual void Attach(int flags, cIGZWin* window);  // guess
+    virtual void Detach(int flags, cIGZWin* window);  // guess
+    void ListenForWindowMessage(uint32 id);           // guess
 };
 
 bool UpdateThumbnailButton(cIGZWin* window, uint32 id, bool a, bool b);  // guess
@@ -187,7 +196,9 @@ public:
     uint32 mUnknown34;                      // guess
 };
 
-cTSWinProcPanelChemistry::cTSWinProcPanelChemistry() {}  // guess
+cTSWinProcPanelChemistry::cTSWinProcPanelChemistry() : mUnknown34(0xffffffff) {
+    mDragHelper.ListenForWindowMessage(0xfabce39a);
+}
 
 bool cTSWinProcPanelChemistry::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
