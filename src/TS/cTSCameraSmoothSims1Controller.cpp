@@ -423,6 +423,7 @@ struct cAttributeIDList {  // guess
     uint32 mUnknown[3];
 };
 struct cAttributeInfo {  // guess
+    // Not matching yet
     cAttributeInfo() : mType(0), mName(""), mUnknown08(0), mUnknown0c(0), mUnknown10(0), mUnknown14(0) {}
 
     uint32 mType;       // guess

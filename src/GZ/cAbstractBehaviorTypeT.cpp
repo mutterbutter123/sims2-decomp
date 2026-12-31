@@ -16,6 +16,7 @@ public:
 };
 
 struct cListenerRange {  // guess
+    // Not matching yet
     cListener Current() const {  // guess
         cListener current;
         mPosition->GetCurrent(&current);

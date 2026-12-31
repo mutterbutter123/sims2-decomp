@@ -5,6 +5,7 @@
 #include "cRZAutoRefCount.h"
 
 template <class T>
+// Not matching yet
 cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
     if (other != mPtr) {
         T* old = mPtr;
@@ -19,6 +20,7 @@ class cIGZPersistSerializableReferent : public cIGZUnknown {};
 
 namespace nGZEvent {
 struct cAttributeInfo {  // guess
+    // Not matching yet
     cAttributeInfo() : mType(0), mName(""), mUnknown08(0), mUnknown0c(0), mUnknown10(0), mUnknown14(0) {}
 
     uint32 mType;       // guess
