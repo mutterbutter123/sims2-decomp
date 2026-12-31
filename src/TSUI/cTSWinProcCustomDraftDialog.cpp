@@ -632,6 +632,22 @@ void cTSWinProcCustomDraftDialog::DrawPicture() {
     }
 }
 
+uint32 cTSWinProcCustomDraftDialog::GetFitMode() {
+    uint32 mode = 0;
+    switch (mSelectedTab) {
+    case 0:
+        mode = 0x13;
+        break;
+    case 1:
+        mode = 0xe;
+        break;
+    case 2:
+        mode = 0x16;
+        break;
+    }
+    return mode;
+}
+
 void cTSWinProcCustomDraftDialog::UpdateGrid() {
     cWinPtr<cIGZWin> window;
     if (mDialog->GetChildAsRecursive(0xa000, 0x5386d516, window.AsPPVoid())) {

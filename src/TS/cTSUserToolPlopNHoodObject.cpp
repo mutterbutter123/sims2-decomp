@@ -372,6 +372,58 @@ public:
 };
 cIGZMessageTarget* GetMessageTarget();
 
+class cTSWantMessage : public cIGZUnknown {  // guess
+public:
+    static void* operator new(size_t size);
+    cTSWantMessage();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Want03();
+    virtual void Want04();
+    virtual void SetType(uint32 type);  // guess
+    virtual void Want06();
+    virtual void Want07();
+    virtual void Want08();
+    virtual void Want09();
+    virtual void Want10();
+    virtual void Want11();
+    virtual void Want12();
+    virtual void Want13();
+    virtual void Want14();
+    virtual void Want15();
+    virtual void Want16();
+    virtual void Want17();
+    virtual void Want18();
+    virtual void Want19();
+    virtual void Want20();
+    virtual void Want21();
+    virtual void Want22();
+    virtual void Want23();
+    virtual void Want24();
+    virtual void Want25();
+    virtual void Want26();
+    virtual void Want27();
+    virtual void Want28();
+    virtual void Want29();
+    virtual void Want30();
+    virtual void Want31();
+    virtual void Want32();
+    virtual void SetOccupant(cIGZUnknown* occupant);  // guess
+
+    char mUnknown04[0x28];
+};
+
+class cTSMessageServer {  // guess
+public:
+    virtual void Server00();
+    virtual void Server01();
+    virtual void Server02();
+    virtual void Server03();
+    virtual void Send(cTSWantMessage* message, int flags);  // guess
+};
+cTSMessageServer* GetMessageServer();
+
 struct cNHoodMessage {  // guess
     uint32 mType;
     void* mData;
@@ -458,6 +510,8 @@ public:
     virtual void Lot05();
     virtual void Lot06();
     virtual void RemoveOccupant(cIGZUnknown* occupant);  // guess
+    virtual void Lot08();
+    virtual void NotifyOccupant(cIGZUnknown* occupant);  // guess
 };
 
 class cITSNeighborhoodSystem {  // guess
@@ -953,5 +1007,15 @@ void cTSUserToolPlopNeighborhoodObject::RestorePreExistingObjectState() {
             mOccupant = 0;
         }
         mIsExisting = false;
+    }
+}
+
+void cTSUserToolPlopNeighborhoodObject::NotifyOccupantChanged() {
+    if (mOccupant) {
+        mLotManager->NotifyOccupant(mOccupant);
+        cRefHolder<cTSWantMessage> message(new cTSWantMessage);
+        message->SetType(0x4c095286);
+        message->SetOccupant(mOccupant);
+        GetMessageServer()->Send(message, 0);
     }
 }
