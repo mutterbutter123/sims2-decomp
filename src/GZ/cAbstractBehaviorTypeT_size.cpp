@@ -23,3 +23,12 @@ template void nGZEvent::cAbstractBehaviorTypeT<cITSMainToolbarEventSink, nGZEven
     uint32, uint32, const nGZEvent::cIEventHeader&);
 template bool nGZEvent::cAbstractBehaviorTypeT<cITSMainToolbarEventSink, nGZEvent::cRefSingleThreaded>::Behavior06(
     uint32, uint32, uint32);
+
+template uint32 nGZEvent::cAbstractBehaviorTypeT<cITSAudioSoundManager, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<cITSAudioSoundManager, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template uint32 nGZEvent::cAbstractBehaviorTypeT<cITSWinSceneGraph, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<cITSWinSceneGraph, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template uint32 nGZEvent::cAbstractBehaviorTypeT<cITSScreenGrabber, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<cITSScreenGrabber, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template uint32 nGZEvent::cAbstractBehaviorTypeT<cITSMainToolbarEventSink, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<cITSMainToolbarEventSink, nGZEvent::cRefSingleThreaded>::AttributeIDs();

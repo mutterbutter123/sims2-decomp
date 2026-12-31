@@ -57,6 +57,20 @@ void cAbstractBehaviorTypeT<T, Ref>::Behavior05(uint32 type, uint32 data, const 
 }
 
 template <class T, class Ref>
+uint32 cAbstractBehaviorTypeT<T, Ref>::NumAttributes() {
+    return Attributes().size();
+}
+
+template <class T, class Ref>
+cAttributeIDList cAbstractBehaviorTypeT<T, Ref>::AttributeIDs() {
+    cRZAutoRefCount<tAttributeIDs> ids(new tAttributeIDs);
+    for (typename tAttributeMap::iterator it = Attributes().begin(); it != Attributes().end(); ++it) {
+        ids->push_back(it->first);
+    }
+    return cAttributeIDList(new cAttributeIDIterator(ids, ids->begin()), new cAttributeIDIterator(ids, ids->end()));
+}
+
+template <class T, class Ref>
 bool cAbstractBehaviorTypeT<T, Ref>::Behavior06(uint32 type, uint32 data, uint32 header) {
     bool asked = false;
     bool result = true;

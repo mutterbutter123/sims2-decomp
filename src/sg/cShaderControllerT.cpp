@@ -1,4 +1,4 @@
-// The members that every shader controller shares: QueryInterface.
+// The members that every shader controller shares: QueryInterface and IsEquivalent.
 #include "IGZUnknown.h"
 
 namespace nGZSceneGraph {
@@ -223,6 +223,16 @@ bool cShaderControllerT<I>::QueryInterface(uint32 id, void** out) {
     return cShaderComponentT<I>::QueryInterface(id, out);
 }
 
+template <class I>
+bool cShaderControllerT<I>::IsEquivalent(cIShaderController* other) {
+    cShaderControllerT* same;
+    if (other->QueryInterface(I::kControllerID, reinterpret_cast<void**>(&same))) {
+        if (same == this) return true;
+        return this->mKind == other->GetKind() && this->HasSameParameters(same);
+    }
+    return false;
+}
+
 template bool cShaderControllerT<cIAttributeEdithShapeColor>::QueryInterface(uint32, void**);
 template bool cShaderControllerT<nTSSG::cIApplyUserLightState>::QueryInterface(uint32, void**);
 template bool cShaderControllerT<cIAnimColorScalarAlpha>::QueryInterface(uint32, void**);
@@ -240,5 +250,25 @@ template bool cShaderControllerT<cIAttributeFFTextureMatrix>::QueryInterface(uin
 template bool cShaderControllerT<cIFFApplyTransforms>::QueryInterface(uint32, void**);
 template bool cShaderControllerT<cIFFDepthOffset>::QueryInterface(uint32, void**);
 template bool cShaderControllerT<cIValidateRenderShaderContext>::QueryInterface(uint32, void**);
+
+template bool cShaderControllerT<cIAttributeEdithShapeColor>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIAnimColorScalarAlpha>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIAnimatedTextureMatrix>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIAnimatedTiledTexture>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIApplyColorScalarRadiance>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIApplyFFLightStates>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIApplyForceDepthTestFailCondition>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIApplyNonStandardLightState>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIApplyRenderTarget>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIApplyShaderProgramConstants>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIApplyStencilStateForOverlappingReflections>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIAttributeColorScalar>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIAttributeFFMaterial>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIAttributeFFScaleModelToViewTransform>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIAttributeFFTextureMatrix>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIFFApplyTransforms>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIFFDepthOffset>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIShaderControllerNotify>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIValidateRenderShaderContext>::IsEquivalent(cIShaderController*);
 
 }  // namespace nGZSceneGraph

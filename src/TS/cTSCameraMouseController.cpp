@@ -3,6 +3,7 @@
 #include <map>
 #include <vector>
 
+#include "cAttributeIDList.h"
 #include "IGZUnknown.h"
 
 // Engine allocator (see src/TS/cTSFamily_b.cpp).
@@ -107,19 +108,6 @@ void GetNodeBounds(cBoundingBox* box, uint32 flags, nGZSceneGraph::cIViewerRefNo
 namespace nGZEvent {
 struct cIEventHeader;
 class cIInputDeviceMap;
-struct cAttributeIDList {  // guess
-    uint32 mUnknown[3];
-};
-struct cAttributeInfo {  // guess
-    cAttributeInfo() : mType(0), mName(""), mUnknown08(0), mUnknown0c(0), mUnknown10(0), mUnknown14(0) {}
-
-    uint32 mType;       // guess
-    const char* mName;  // guess
-    uint32 mUnknown08;
-    uint32 mUnknown0c;
-    uint32 mUnknown10;
-    uint32 mUnknown14;
-};
 
 class cIAbstractBehaviorType : public cIGZUnknown {
 public:
@@ -295,6 +283,15 @@ cTSCameraMouseController::tAttributeMap& cTSCameraMouseController::Attributes(
     static tAttributeMap sAttributes(InheritedMouseAttributes());
     if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
     return sAttributes;
+}
+
+nGZEvent::cAttributeIDList cTSCameraMouseController::AttributeIDs() {
+    cRZAutoRefCount<nGZEvent::tAttributeIDs> ids(new nGZEvent::tAttributeIDs);
+    for (tAttributeMap::iterator it = Attributes().begin(); it != Attributes().end(); ++it) {
+        ids->push_back(it->first);
+    }
+    return nGZEvent::cAttributeIDList(new nGZEvent::cAttributeIDIterator(ids, ids->begin()),
+                                      new nGZEvent::cAttributeIDIterator(ids, ids->end()));
 }
 
 nGZEvent::cAttributeInfo cTSCameraMouseController::AttributeInfo(unsigned long id) {

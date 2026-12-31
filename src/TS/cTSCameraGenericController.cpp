@@ -1,4 +1,5 @@
 #include <map>
+#include "cAttributeIDList.h"
 #include "cRZString.h"
 
 // Engine allocator (see src/TS/cTSFamily_b.cpp).
@@ -72,21 +73,6 @@ public:
     virtual void Map05();                                    // guess
     virtual void Map06();                                    // guess
     virtual void AddMapping(cEventSpec spec, uint32 id);     // guess
-};
-
-struct cAttributeIDList {  // guess
-    uint32 mUnknown[3];
-};
-
-struct cAttributeInfo {  // guess
-    cAttributeInfo() : mType(0), mName(""), mUnknown08(0), mUnknown0c(0), mUnknown10(0), mUnknown14(0) {}
-
-    uint32 mType;       // guess
-    const char* mName;  // guess
-    uint32 mUnknown08;
-    uint32 mUnknown0c;
-    uint32 mUnknown10;
-    uint32 mUnknown14;
 };
 
 class cIAbstractBehaviorType : public cIGZUnknown {
@@ -248,7 +234,8 @@ public:
 
 nGZEvent::cAttributeInfo gDefaultAttributeInfo;  // guess
 
-void RegisterCameraAttributes();  // guess
+void RegisterCameraAttributes();                                   // guess
+cTSCameraGenericController::tAttributeMap& InheritedAttributes();  // guess
 
 cTSCameraGenericController::cTSCameraGenericController()
     : mTranslation(kOrigin) {
@@ -258,8 +245,8 @@ cTSCameraGenericController::cTSCameraGenericController()
 cTSCameraGenericController::tAttributeMap& cTSCameraGenericController::Attributes(
     unsigned long id, const nGZEvent::cAttributeInfo& info) {
     RegisterCameraAttributes();
-    static tAttributeMap sAttributes;
-    if (id) sAttributes[id] = info;
+    static tAttributeMap sAttributes(InheritedAttributes());
+    if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
     return sAttributes;
 }
 
@@ -277,6 +264,15 @@ bool cTSCameraGenericController::QueryInterface(uint32 id, void** out) {
 
 uint32 cTSCameraGenericController::NumAttributes() {
     return Attributes().size();
+}
+
+nGZEvent::cAttributeIDList cTSCameraGenericController::AttributeIDs() {
+    cRZAutoRefCount<nGZEvent::tAttributeIDs> ids(new nGZEvent::tAttributeIDs);
+    for (tAttributeMap::iterator it = Attributes().begin(); it != Attributes().end(); ++it) {
+        ids->push_back(it->first);
+    }
+    return nGZEvent::cAttributeIDList(new nGZEvent::cAttributeIDIterator(ids, ids->begin()),
+                                      new nGZEvent::cAttributeIDIterator(ids, ids->end()));
 }
 
 nGZEvent::cAttributeInfo cTSCameraGenericController::AttributeInfo(unsigned long id) {
