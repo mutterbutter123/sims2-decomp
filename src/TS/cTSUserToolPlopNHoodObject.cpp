@@ -692,7 +692,8 @@ void cTSUserToolPlopNeighborhoodObject::SetHighlight(bool highlight) {
 }
 
 void cTSUserToolPlopNeighborhoodObject::RotateOccupant(bool clockwise) {
-    // Game code: the non-clockwise branch clears a base flag and calls a vtable slot.
+    // Game code: when not rotating clockwise, clear the base "selected object"
+    // flag (base offset 0x52) and call the base ClearSelectedObject vtable slot (index 34).
     if (!clockwise) {
         mUnknown52[0] = 0;
         ClearSelectedObject();
