@@ -1106,3 +1106,7 @@ bool cTSUIThumbnailService::HasKey(const sResourceKey& key) {
     }
     return false;
 }
+
+cITSUIThumbnailService* CreateTSUIThumbnailService() {  // guess
+    return new cTSUIThumbnailService;
+}

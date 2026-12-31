@@ -1083,3 +1083,7 @@ bool cTSUIDialogManager::DoMessage(cIGZMessage2* message) {
     }
     return result;
 }
+
+cITSUIDialogManager* CreateTSUIDialogManager() {  // guess
+    return new cTSUIDialogManager;
+}

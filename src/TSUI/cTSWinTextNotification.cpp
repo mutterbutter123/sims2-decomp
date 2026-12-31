@@ -191,3 +191,7 @@ void cTSWinTextNotification::GetText(cIGZString& text) {
 // Not matching yet
 cTSWinTextNotification::~cTSWinTextNotification() {
 }
+
+cITSWinTextNotification* CreateTSWinTextNotification() {  // guess
+    return new cTSWinTextNotification;
+}

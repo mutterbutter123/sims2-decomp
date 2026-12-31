@@ -878,3 +878,7 @@ void cTSWinProcMultiObjectSelectDialog::SetTarget(void* target) {
     mStatus = 0;
     mTarget = target;
 }
+
+cITSWinProcMultiObjectSelectDialog* CreateTSWinProcMultiObjectSelectDialog() {  // guess
+    return new cTSWinProcMultiObjectSelectDialog;
+}

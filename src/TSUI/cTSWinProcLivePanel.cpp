@@ -1401,3 +1401,7 @@ void cTSWinProcLivePanel::UpdateTick2() {
     }
     mRank = rank;
 }
+
+cITSWinProcLivePanel* CreateTSWinProcLivePanel() {  // guess
+    return new cTSWinProcLivePanel;
+}
