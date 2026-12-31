@@ -1,4 +1,5 @@
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
 
 class cIGZString;
 class cRZColor;
@@ -74,11 +75,6 @@ public:
 };
 
 struct cGZMessage;
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
-};
 
 class cIGZWin : public cIGZMessageTarget {
 public:

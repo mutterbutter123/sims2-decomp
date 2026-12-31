@@ -4,6 +4,8 @@
 #include <string>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
 
 enum tWebResult { kWebOk = 0 };  // guess
 enum tWebAssetType {
@@ -11,19 +13,6 @@ enum tWebAssetType {
     kWebAssetLot = 1,     // guess
     kWebAssetObject = 3,  // guess
     kWebAssetPet = 4      // guess
-};
-
-template <class T>
-class cRZAllocator {  // only its string _Tidy is referenced here
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 class cRZSettingKey {  // guess
@@ -47,12 +36,6 @@ public:
 };
 
 class cIGZUnit;
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(class cIGZMessage2* message) = 0;
-};
-
-class cIGZMessage2 : public cIGZUnknown {};
 
 class cIGZMessage2Standard : public cIGZMessage2 {
 public:

@@ -4,13 +4,9 @@
 #include <vector>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;    // guess
-    uint32 mData1;   // guess
-    uint32 mData2;   // guess
-    uint32 mData3;   // guess
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cWinPtr.h"
 
 class cITSThumbnail;
 class cIGZWin : public cIGZUnknown {  // guess
@@ -182,11 +178,6 @@ public:
 
 class cIGZMessage2;
 
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message);  // guess
-};
-
 class cTSMessageServer {  // guess
 public:
     virtual void Server00();  // guess
@@ -239,27 +230,6 @@ public:
 };
 
 template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    void** Receive() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return (void**)&mPtr;
-    }
-    cWinPtr& operator=(T* other);
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
-
-template <class T>
 class cRefHolder {  // guess
 public:
     ~cRefHolder() {
@@ -305,11 +275,6 @@ public:
 class cITSWinProcGrid : public cIGZUnknown {  // guess
 public:
     virtual void Refresh() = 0;  // guess
-};
-
-class cIGZMessageTarget : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cGZMessage& message);  // guess
 };
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {

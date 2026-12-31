@@ -1,4 +1,5 @@
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
 
 class cITSWinListBox : public cIGZUnknown {
 public:
@@ -51,11 +52,6 @@ public:
 };
 
 class cGZMessage;
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
-};
 
 class cIGZWin : public cIGZMessageTarget {
 public:

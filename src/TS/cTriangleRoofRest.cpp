@@ -1,13 +1,10 @@
 #include <algorithm>
 #include <vector>
 #include "IGZUnknown.h"
+#include "cVector3.h"
 
 // Roof triangles: the gable, half hipped and mansard variants.
 // guess: class layout and member names are inferred from behaviour and from the Mac version.
-
-struct cVector3 {  // guess
-    float x, y, z;
-};
 
 class cFlagSet {
 public:
