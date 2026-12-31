@@ -1,17 +1,14 @@
 // cTSProductStringIDParser: catalog product parser keyed by string IDs.
 //
-// The game's complete-object destructor at 0xa0c18846 (88 bytes) does:
-//   1. reset the most-derived vftable at this+0 and the two virtual-base
-//      sub-vftables reached through the vbptr at this+8,
-//   2. reset the vbptrs of the two virtual bases (MSVC virtual-base
-//      teardown; the game computes them with lea from vbtable entries
-//      0x1c8/0x1d0),
-//   3. call the service-data Shutdown on the member at this+0x1b8,
-//   4. tail-jump to the cTSProductParser base complete destructor.
+// The game's complete-object destructor at 0xa0c18846 (88 bytes) is
+// compiler-generated for a class with two virtual bases. It resets the
+// most-derived vftable and the two virtual-base sub-vftables through the
+// vbptr at this+8, resets the virtual bases' vbptrs (MSVC virtual-base
+// teardown), calls the service-data Shutdown on the member at this+0x1b8,
+// then tail-jumps to the cTSProductParser base complete destructor.
 //
 // The most-derived object carries a uint32 "magic" member right after the
-// most-derived vftable so the vbptr of the virtual bases lands at offset 8,
-// and the two virtual bases sit at the end of the 0x1e0-byte object.
+// most-derived vftable so the vbptr of the virtual bases lands at offset 8.
 #include "IGZUnknown.h"
 
 // guess: the magic most-base. Its vftable sits at offset 0 and its uint32
