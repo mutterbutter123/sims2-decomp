@@ -22,6 +22,7 @@ struct cServiceRef {  // guess
 template <class T, uint32 kService, uint32 kInterface>
 class cServicePtr {  // guess
 public:
+    // Not matching yet
     static T* Get() {
         if (!sPtr) {
             cServiceRef ref;

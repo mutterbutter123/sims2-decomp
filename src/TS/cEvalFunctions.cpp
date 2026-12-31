@@ -7,7 +7,9 @@
 // guess: class, member and method names here are inferred from behaviour.
 
 struct cVector4 {  // guess
+    // Not matching yet
     cVector4() {}
+    // Not matching yet
     cVector4(float x, float y, float z, float w) {
         mValues[0] = x;
         mValues[1] = y;
@@ -18,7 +20,9 @@ struct cVector4 {  // guess
 };
 
 struct cExpressionValue {  // guess
+    // Not matching yet
     cExpressionValue() {}
+    // Not matching yet
     cExpressionValue(const cVector4& value) : mValue(value), mCount(1) {}
 
     cVector4 mValue;
@@ -30,6 +34,7 @@ class cArguments;  // guess
 void ExpectCharacter(cArguments* arguments, char character);  // guess
 
 struct cToken {  // guess
+    // Not matching yet
     cToken() {}
     const char* mText;
     uint32 mLength;
