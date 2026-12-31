@@ -2,13 +2,7 @@
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    long data;
-    long data2;
-};
+#include "cGZMessage.h"
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -169,11 +163,6 @@ public:
 class cITSWinProcGrid : public cIGZUnknown {
 public:
     virtual void Refresh() = 0;  // guess
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
 };
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
@@ -424,7 +413,7 @@ bool cTSWinProcPanelRelationships::QueryInterface(uint32 id, void** out) {
 cTSWinProcPanelRelationships::~cTSWinProcPanelRelationships() {}
 
 bool cTSWinProcPanelRelationships::DoWinProcMessage0(cIGZWin* window, cGZMessage& message) {
-    if (message.m0 != 0x3abe8f7f) return cTSWinProcGrid::DoWinProcMessage0(window, message);
+    if (message.mType != 0x3abe8f7f) return cTSWinProcGrid::DoWinProcMessage0(window, message);
     if (CheckOwnerTree((cITSCatalogOwner*)window)) LoadRelationships(mFilter);
     return true;
 }
@@ -459,8 +448,8 @@ bool cTSWinProcPanelRelationships::Shutdown(void* a, void* b) {
 }
 
 bool cTSWinProcPanelRelationships::onCommand(cIGZWin* window, cGZMessage& message) {
-    if (message.type != 0x6d59a395) return cTSWinProcGrid::onCommand(window, message);
-    ShowRelationshipDescription(message.data);
+    if (message.mData1 != 0x6d59a395) return cTSWinProcGrid::onCommand(window, message);
+    ShowRelationshipDescription(message.mData2);
     return true;
 }
 
@@ -501,7 +490,7 @@ void cTSWinProcPanelRelationships::HideThumbnail(cThumbnailItem& item) {
 }
 
 bool cTSWinProcPanelRelationships::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData2) {
     case 0xba1677f:
         ShowFamilyTree();
         break;
