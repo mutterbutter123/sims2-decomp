@@ -1,14 +1,17 @@
 """Contributor commands. next works offline and ignores reservations. Use claim.py to reserve work.
 
-  show ADDRESS                 disassemble one function
+  show ADDRESS                 disassemble one function and name matched functions of the same shape
   next [--min N] [--max N]     list unmatched functions by size (offline)
-  try SOURCE NAME ADDRESS      compile and compare one function
-  add SOURCE [NAME=ADDRESS..]  record every function in SOURCE that matches
+  repeats [--solved]           list shapes that occur more than once; --solved: with a matched example (offline)
+  try SOURCE NAME ADDRESS      compile and compare one function; --diff shows the differing instructions
+  add SOURCE [NAME=ADDRESS..]  record every function in SOURCE that matches, and the jump stubs made for them
   index FUNCTIONS.json         rebuild config/fingerprints.csv (maintainers)
 """
 import argparse
 import bisect
+import difflib
 import json
+import re
 
 import project
 from coff import functions
@@ -45,10 +48,46 @@ def cmd_show(args):
     a = int(args.address, 16)
     names = {v: k for k, v in project.load("symbols.json").items()}
     code = game.read(a, a + index[a][0])
+    same = twins(index, a)
+    solved = recorded_at()
+    for t in [t for t in same if t in solved][:3]:
+        print("Same shape, already matched: %08x %s in %s" % ((t,) + solved[t]))
+    if waiting := [t for t in same if t not in solved]:
+        print(f"Same shape, still open: {len(waiting)} more, for example " + " ".join(f"{t:08x}" for t in waiting[:6]))
     for i in capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32).disasm(code, a):
         note = next((names[int(t, 16)] for t in i.op_str.replace("[", " ").replace("]", " ").split()
                      if t.startswith("0xa0") and int(t, 16) in names), "")
         print(f"{i.address:08x}  {i.mnemonic:8}{i.op_str}" + (f"    ; {note}" if note else ""))
+
+
+def recorded_at():
+    """Address -> (name, source) of every matched function."""
+    return {int(a, 16): (n, s) for s, u in project.load("units.json").items() for n, a in u["functions"].items()}
+
+
+def twins(index, a):
+    """Other functions with the same bytes apart from address fields. Tiny ones say nothing."""
+    return [t for t, v in index.items() if t != a and v[:2] == index[a][:2]] if index[a][0] >= 24 else []
+
+
+def cmd_repeats(args):
+    """Works offline: shapes that occur more than once, most open bytes first."""
+    solved, shapes = recorded_at(), {}
+    for a, v in project.load_index().items():
+        shapes.setdefault(v[:2], []).append(a)
+    rows = []
+    for (size, _), group in shapes.items():
+        open_ = sorted(a for a in group if a not in solved)
+        example = next((solved[a] for a in group if a in solved and not project.library_name(solved[a][0])), None)
+        library = any(a in solved and project.library_name(solved[a][0]) for a in group)
+        if size >= args.min and open_ and len(group) > 1 and not library and bool(example) == args.solved:
+            rows.append((size * len(open_), size, open_, example))
+    for total, size, open_, example in sorted(rows, key=lambda r: (-r[0], r[2]))[:args.count]:
+        print(f"{size} bytes x {len(open_)} open: " + " ".join(f"{a:08x}" for a in open_[:4]) + (" ..." if len(open_) > 4 else ""))
+        if example:
+            print("    solved example: %s in %s" % example)
+    print(f"{len(rows)} shapes, {sum(len(r[2]) for r in rows)} open functions, {sum(r[0] for r in rows)} bytes "
+          "(claims not checked; functions can look alike and still need different code)")
 
 
 def cmd_next(args):
@@ -64,6 +103,34 @@ def compare(game, func, base):
     want = game.read(base, base + len(func.code))
     skip = {r.offset + i for r in func.refs for i in range(4)}
     return [i for i in range(len(func.code)) if i not in skip and (i >= len(want) or func.code[i] != want[i])]
+
+
+def difference(game, func, base, size):
+    """Unified diff of the instructions, game first. Address fields count as equal, jumps show their distance."""
+    import capstone
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+
+    def lines(code, start, fields):
+        code = bytearray(code)
+        for o in fields:
+            code[o:o + 4] = bytes(4)
+        out = []
+        for i in md.disasm(bytes(code), 0):
+            hidden = any(i.address <= o < i.address + i.size for o in fields)
+            text = i.op_str
+            if hidden and i.mnemonic in ("call", "jmp"):
+                text = "(address)"
+            elif i.mnemonic.startswith("j") and text.startswith("0x"):
+                text = "forward" if int(text, 16) > i.address else "back"
+            elif hidden:
+                text += "  (address left out)"
+            out.append(f"{i.mnemonic} {text}")
+        return out
+
+    code = game.read(base, base + size)
+    want = lines(code, base, [o for o, _, _ in game.refs(base, code)])
+    mine = lines(func.code, 0, [r.offset for r in func.refs])
+    return list(difflib.unified_diff(want, mine, "game", "yours", n=2, lineterm=""))
 
 
 def find_unit(source):
@@ -83,6 +150,34 @@ def cmd_try(args):
             bad, size = compare(game, f, base), project.load_index()[base][0]
             print(f"{f.name}: {len(f.code)} bytes, game {size}: "
                   + ("MATCH" if not bad and size == len(f.code) else f"{len(bad)} bytes differ, first at {bad[:8]}"))
+            if args.diff and (bad or size != len(f.code)):
+                print("\n".join(difference(game, f, base, size)) or "The instructions agree; only encodings or fixed values differ.")
+
+
+THUNK = re.compile(r"@@(W|\$R|\$4)")
+
+
+def jump_stubs(game, index, skip):
+    """(bytes before the jump's distance, target) -> addresses of the open tiny functions that end in a jump."""
+    out = {}
+    for a, (size, _, _) in index.items():
+        if 5 <= size < 16 and a not in skip:
+            code = game.read(a, a + size)
+            if code[-5] == 0xE9:
+                target = (a + size + int.from_bytes(code[-4:], "little")) & 0xFFFFFFFF
+                out.setdefault((code[:-4], target), []).append(a)
+    return out
+
+
+def find_thunks(stubs, funcs, address):
+    """The compiler makes jump stubs itself. Record one if its bytes and target fit a single open place in the game."""
+    found = []
+    for f in funcs.values():
+        if THUNK.search(f.name) and len(f.refs) == 1 and f.refs[0].kind == 0x14 and f.refs[0].offset == len(f.code) - 4:
+            places = stubs.get((bytes(f.code[:-4]), address(f.refs[0].key)), [])
+            if len(places) == 1:
+                found.append((f.name, places[0]))
+    return found
 
 
 def cmd_add(args):
@@ -109,7 +204,13 @@ def cmd_add(args):
             at = locate(game, f)
             if at:
                 queue.append((f.name, at))
-    while queue:
+    stubs = None if args.no_stubs else jump_stubs(game, index, set(recorded_at()) - set(old.values()))
+    while queue or stubs is not None:
+        if not queue:  # everything given is placed, so the stubs that jump to it can be found
+            queue = find_thunks(stubs, {n: f for n, f in funcs.items() if n not in placed},
+                                lambda k: placed.get(k) or recorded(k))
+            stubs = None
+            continue
         name, base = queue.pop()
         f = funcs.get(name)
         if not f or name in placed or name in refused or not MAIN[0] <= base < MAIN[1]:
@@ -230,11 +331,16 @@ def main():
     c = s.add_parser("next"); c.set_defaults(run=cmd_next)
     c.add_argument("--min", type=int, default=16); c.add_argument("--max", type=int, default=256)
     c.add_argument("--count", type=int, default=20)
+    c = s.add_parser("repeats"); c.set_defaults(run=cmd_repeats)
+    c.add_argument("--solved", action="store_true", help="only shapes with a matched example to follow")
+    c.add_argument("--min", type=int, default=24); c.add_argument("--count", type=int, default=20)
     c = s.add_parser("try"); c.set_defaults(run=cmd_try)
     c.add_argument("source"); c.add_argument("name"); c.add_argument("address"); c.add_argument("--profile")
+    c.add_argument("--diff", action="store_true", help="show the instructions that differ (keep them on your computer)")
     c = s.add_parser("add"); c.set_defaults(run=cmd_add)
     c.add_argument("source"); c.add_argument("names", nargs="*"); c.add_argument("--profile")
     c.add_argument("--include", action="append"); c.add_argument("--category", choices=["game", "library"])
+    c.add_argument("--no-stubs", action="store_true", help="don't record the compiler's jump stubs along with your functions")
     c.add_argument("--locate", action="store_true", help="also search for functions with unique bytes")
     a = p.parse_args()
     a.run(a)
