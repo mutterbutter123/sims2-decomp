@@ -26551,10 +26551,13 @@
  "src/TSUI/cTSWinAnimationRecorder.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinAnimationRecorder@@UAE@XZ": "a077589b",
    "??_GcTSWinAnimationRecorder@@UAEPAXI@Z": "a07759bc",
    "?CaptureAndUpdate@cTSWinAnimationRecorder@@QAEXXZ": "a07762f9",
    "?GetFilename@cTSWinAnimationRecorder@@UAEPBXXZ": "a0776028",
    "?Hide@cTSWinAnimationRecorder@@UAEXXZ": "a077602f",
+   "?OnCommand@cTSWinAnimationRecorder@@UAE_NII@Z": "a0775e4a",
    "?OnMouseDown@cTSWinAnimationRecorder@@UAE_NJJJ@Z": "a0775f38",
    "?OnMouseUp@cTSWinAnimationRecorder@@UAE_NJJJ@Z": "a0775fa7",
    "?OnTick@cTSWinAnimationRecorder@@UAE_NJ@Z": "a0775fc0",
@@ -26562,9 +26565,14 @@
    "?QueryInterface@cTSWinAnimationRecorder@@WPI@AE_NIPAPAX@Z": "a07762e3",
    "?QueryInterface@cTSWinAnimationRecorder@@WPM@AE_NIPAPAX@Z": "a07762ee",
    "?Show@cTSWinAnimationRecorder@@UAE_NXZ": "a0776378",
-   "?Shutdown@cTSWinAnimationRecorder@@UAE_NXZ": "a07763a2"
+   "?Shutdown@cTSWinAnimationRecorder@@UAE_NXZ": "a07763a2",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinAnimationRecorder@@UAE@XZ": "a0d18b00",
+   "__ehhandler$?OnCommand@cTSWinAnimationRecorder@@UAE_NII@Z": "a0d1b65a"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinBMP.cpp": {
@@ -29540,6 +29548,7 @@
    "?GetCandidateName@cTSWinProcHireEmployeesDialog@@QAE_NAAVcIGZString@@@Z": "a06ec761",
    "?GetDialogText@cTSWinProcHireEmployeesDialog@@UAEAAVcIGZString@@XZ": "a06ec6b0",
    "?GetSpecies@cTSWinProcHireEmployeesDialog@@QAEIXZ": "a06ec784",
+   "?InitBadgeGrid@cTSWinProcHireEmployeesDialog@@QAEXXZ": "a06ec559",
    "?InitCandidatesListBox@cTSWinProcHireEmployeesDialog@@QAE_NXZ": "a06ecca6",
    "?InitStrings@cTSWinProcHireEmployeesDialog@@QAE_NXZ": "a06ec799",
    "?IsSelectedHired@cTSWinProcHireEmployeesDialog@@QAE_NXZ": "a06ecd91",
@@ -29582,6 +29591,7 @@
    "__ehhandler$??1cTSWinProcHireEmployeesDialog@@UAE@XZ": "a0d36090",
    "__ehhandler$??_G?$cRZAutoRefCount@VcITSBadge@@@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?CreateTSWinProcHireEmployeesDialog@@YAPAVcITSWinProcHireEmployeesDialog@@XZ": "a0d51c91",
+   "__ehhandler$?InitBadgeGrid@cTSWinProcHireEmployeesDialog@@QAEXXZ": "a0d1958d",
    "__ehhandler$?InitStrings@cTSWinProcHireEmployeesDialog@@QAE_NXZ": "a0d5cff9",
    "__ehhandler$?UpdateBadges@cTSWinProcHireEmployeesDialog@@QAEXXZ": "a0d5d0b5",
    "__ehhandler$?UpdateHireButtons@cTSWinProcHireEmployeesDialog@@QAEXXZ": "a0d5d0de",
@@ -31635,7 +31645,13 @@
  "src/TSUI/cTSWinProcPaintingDialog.cpp": {
   "category": "game",
   "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Reallocate_for@V<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@IV<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@Z": "a0141a25",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??1cTSWinProcCustomPaintingDialog@@UAE@XZ": "a06f85c0",
+   "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z": "a014205a",
    "??_GcTSWinProcCustomPaintingDialog@@UAEPAXI@Z": "a06f86a6",
    "?ApplyPainting@cTSWinProcCustomPaintingDialog@@QAEXXZ": "a06f8756",
    "?DoWinProcMessage@cTSWinProcCustomPaintingDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f886d",
@@ -31646,17 +31662,26 @@
    "?QueryInterface@cTSWinProcCustomPaintingDialog@@UAE_NIPAPAX@Z": "a06f8f74",
    "?QueryInterface@cTSWinProcCustomPaintingDialog@@WCA@AE_NIPAPAX@Z": "a06f8fc0",
    "?QueryInterface@cTSWinProcCustomPaintingDialog@@WM@AE_NIPAPAX@Z": "a06f8fc8",
+   "?ReadPainting@cTSWinProcCustomPaintingDialog@@QAEXXZ": "a06f8b09",
    "?RefreshPictures@cTSWinProcCustomPaintingDialog@@QAE_NXZ": "a06f8f04",
    "?SetFitMode@cTSWinProcCustomPaintingDialog@@QAE_NI@Z": "a06f8f31",
    "?ShowHelp@cTSWinProcCustomPaintingDialog@@QAE_NXZ": "a06f8edd",
+   "?UpdatePreview@cTSWinProcCustomPaintingDialog@@QAEXXZ": "a06f913e",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402",
    "?onAttach@cTSWinProcCustomPaintingDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f929c",
    "?onBtnClickedID@cTSWinProcCustomPaintingDialog@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f931e",
    "?onCommand@cTSWinProcCustomPaintingDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f9385"
   },
   "locals": {
-   "__ehhandler$?ListPictures@cTSWinProcCustomPaintingDialog@@QAEXXZ": "a0d5dbcb"
+   "__ehhandler$??1cTSWinProcCustomPaintingDialog@@UAE@XZ": "a0d20530",
+   "__ehhandler$?ListPictures@cTSWinProcCustomPaintingDialog@@QAEXXZ": "a0d5dbcb",
+   "__ehhandler$?ReadPainting@cTSWinProcCustomPaintingDialog@@QAEXXZ": "a0d5db91",
+   "__ehhandler$?UpdatePreview@cTSWinProcCustomPaintingDialog@@QAEXXZ": "a0d18d8d"
   },
   "profile": "cpp_size"
  },

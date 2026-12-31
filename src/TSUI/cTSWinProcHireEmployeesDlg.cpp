@@ -470,6 +470,7 @@ public:
     bool InitStrings();             // guess
     bool InitCandidatesListBox();   // guess
     bool InitSkillBars();           // guess
+    void RefreshCandidates();       // guess
     void InitBadgeGrid();           // guess
     void UpdateCandidates();        // guess
     void UpdateSelCandidateName();  // guess
@@ -770,4 +771,28 @@ void cTSWinProcHireEmployeesDialog::UpdateSelCandidateName() {
 
 cITSWinProcHireEmployeesDialog* CreateTSWinProcHireEmployeesDialog() {  // guess
     return new cTSWinProcHireEmployeesDialog;
+}
+
+void cTSWinProcHireEmployeesDialog::InitBadgeGrid() {
+    if (!mListBox) return;
+    RefreshCandidates();
+    mListBox->List26(1);
+    cITSNeighborhood* neighborhood = GetNeighborhoodSystem()->GetNeighborhood();
+    if (!neighborhood) return;
+    for (std::vector<long>::iterator it = mCandidates.begin(); it != mCandidates.end(); ++it) {
+        long id = *it;
+        cITSSimDescription* sim = neighborhood->GetSimDescription(id, true);
+        if (sim) {
+            mListBox->List20(0, 0, id, 0);
+            cRZString name;
+            sim->GetName(name);
+            int index = mListBox->List19() - 1;
+            mListBox->List24(index, name, mUnknown1c, 0, 0);
+        }
+    }
+    if (mListBox->List19()) {
+        mListBox->List61();
+        int index = mListBox->List59();
+        mListBox->List41(index, true, true, false);
+    }
 }
