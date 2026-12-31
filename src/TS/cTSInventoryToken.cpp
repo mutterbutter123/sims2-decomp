@@ -140,19 +140,23 @@ public:
     virtual uint32 GetGZCLSID() = 0;
 };
 
+struct cPropertyIterator {  // guess
+    short* mPtr;
+};
+
 class cITSInventoryToken : public cIGZSerializable {
 public:
-    virtual void TokenUnknown06();
-    virtual void TokenUnknown07();
-    virtual void TokenUnknown08();
-    virtual void TokenUnknown09();
+    virtual long GetGUID();                       // guess
+    virtual void SetGUID(long guid);              // guess
+    virtual uint16 GetFlags();                    // guess
+    virtual void SetFlags(uint16 flags);          // guess
     virtual void TokenUnknown10();
     virtual void TokenUnknown11();
     virtual void TokenUnknown12();
     virtual void TokenUnknown13();
     virtual void TokenUnknown14();
-    virtual void TokenUnknown15();
-    virtual void TokenUnknown16();
+    virtual uint16 GetType();                     // guess
+    virtual void SetType(uint16 type);            // guess
     virtual void TokenUnknown17();
     virtual void TokenUnknown18();
     virtual bool PopProperty(short& value);      // guess
@@ -161,11 +165,11 @@ public:
     virtual void TokenUnknown22();
     virtual bool RemoveProperty(short index);    // guess
     virtual void TokenUnknown24();
-    virtual void TokenUnknown25();
-    virtual void TokenUnknown26();
-    virtual void TokenUnknown27();
-    virtual void TokenUnknown28();
-    virtual void TokenUnknown29();
+    virtual cPropertyIterator PropertiesBegin();  // guess
+    virtual cPropertyIterator PropertiesEnd();    // guess
+    virtual long GetInstanceID();                 // guess
+    virtual void SetInstanceID(long id);          // guess
+    virtual cITSInventoryToken* CopyFrom(cITSInventoryToken* other);  // guess
 };
 
 class cTSInventoryToken : public cITSInventoryToken {
@@ -179,6 +183,7 @@ public:
     virtual bool PopProperty(short& value);
     virtual void AddProperty(short value);
     virtual bool RemoveProperty(short index);
+    virtual cITSInventoryToken* CopyFrom(cITSInventoryToken* other);
     virtual ~cTSInventoryToken();
 
     uint32 mRefCount;                // guess
@@ -263,6 +268,16 @@ bool cTSInventoryToken::RemoveProperty(short index) {
     if (count == 0 || index < 0 || (uint32)index >= count) return false;
     mProperties.erase(mProperties.begin() + index);
     return false;  // The game doesn't return true here either.
+}
+
+cITSInventoryToken* cTSInventoryToken::CopyFrom(cITSInventoryToken* other) {
+    SetGUID(other->GetGUID());
+    SetFlags(other->GetFlags());
+    SetType(other->GetType());
+    mProperties.clear();
+    mProperties.insert(mProperties.begin(), other->PropertiesBegin().mPtr, other->PropertiesEnd().mPtr);
+    SetInstanceID(other->GetInstanceID());
+    return this;
 }
 
 // Not matching yet

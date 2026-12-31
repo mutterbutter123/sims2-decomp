@@ -1,5 +1,6 @@
 // cTSLearnedBehavior: a behaviour a pet has learned.
 #include "IGZUnknown.h"
+#include "cRZString.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -20,6 +21,14 @@ public:
     virtual void DefinitionUnknown01();
     virtual void DefinitionUnknown02();
     virtual long GetData(long index);  // guess
+    virtual void DefinitionUnknown04();
+    virtual void DefinitionUnknown05();
+    virtual void DefinitionUnknown06();
+    virtual void DefinitionUnknown07();
+    virtual void DefinitionUnknown08();
+    virtual void DefinitionUnknown09();
+    virtual void DefinitionUnknown10();
+    virtual long GetValue();  // guess
 };
 
 class cITSObjectSelector {  // guess
@@ -29,6 +38,63 @@ public:
     virtual void SelectorUnknown02();
     virtual void SelectorUnknown03();
     virtual cITSObjectDefinition* GetDefinition();  // guess
+    virtual void SelectorUnknown05();
+    virtual void SelectorUnknown06();
+    virtual void SelectorUnknown07();
+    virtual void SelectorUnknown08();
+    virtual void SelectorUnknown09();
+    virtual void SelectorUnknown10();
+    virtual void SelectorUnknown11();
+    virtual void SelectorUnknown12();
+    virtual void SelectorUnknown13();
+    virtual void SelectorUnknown14();
+    virtual void SelectorUnknown15();
+    virtual void SelectorUnknown16();
+    virtual void SelectorUnknown17();
+    virtual cITSObjectDefinition* GetCurrentDefinition();  // guess
+    virtual void SelectorUnknown19();
+    virtual void SelectorUnknown20();
+    virtual void SelectorUnknown21();
+    virtual void SelectorUnknown22();
+    virtual void SelectorUnknown23();
+    virtual void SelectorUnknown24();
+    virtual void SelectorUnknown25();
+    virtual void SelectorUnknown26();
+    virtual void SelectorUnknown27();
+    virtual void SelectorUnknown28();
+    virtual void SelectorUnknown29();
+    virtual void SelectorUnknown30();
+    virtual void SelectorUnknown31();
+    virtual void SelectorUnknown32();
+    virtual void SelectorUnknown33();
+    virtual void SelectorUnknown34();
+    virtual void SelectorUnknown35();
+    virtual void SelectorUnknown36();
+    virtual void SelectorUnknown37();
+    virtual void SelectorUnknown38();
+    virtual void SelectorUnknown39();
+    virtual void SelectorUnknown40();
+    virtual void SelectorUnknown41();
+    virtual void SelectorUnknown42();
+    virtual void SelectorUnknown43();
+    virtual void SelectorUnknown44();
+    virtual void SelectorUnknown45();
+    virtual void SelectorUnknown46();
+    virtual void SelectorUnknown47();
+    virtual void SelectorUnknown48();
+    virtual bool GetName(cIGZString& name);  // guess
+    virtual void SelectorUnknown50();
+    virtual void SelectorUnknown51();
+    virtual void SelectorUnknown52();
+    virtual bool GetDescription(cIGZString& description);  // guess
+};
+
+class cTSResourceString : public cRZString {  // guess
+public:
+    cTSResourceString(uint32 set, uint32 index, uint32 group, uint32 type);
+    virtual ~cTSResourceString();
+
+    uint32 mUnknown20[5];  // guess
 };
 
 class cITSLearnedBehavior : public cIGZUnknown {
@@ -37,8 +103,8 @@ public:
     virtual long GetType() = 0;                          // guess
     virtual void BehaviorUnknown05() = 0;
     virtual void BehaviorUnknown06() = 0;
-    virtual void BehaviorUnknown07() = 0;
-    virtual void BehaviorUnknown08() = 0;
+    virtual bool GetName(cIGZString& name, bool localized) = 0;
+    virtual bool GetDescription(cIGZString& description, bool localized) = 0;
     virtual cITSObjectSelector* GetObjectSelector() = 0;  // guess
 };
 
@@ -52,8 +118,8 @@ public:
     virtual long GetType();
     virtual void BehaviorUnknown05();
     virtual void BehaviorUnknown06();
-    virtual void BehaviorUnknown07();
-    virtual void BehaviorUnknown08();
+    virtual bool GetName(cIGZString& name, bool localized);
+    virtual bool GetDescription(cIGZString& description, bool localized);
     virtual cITSObjectSelector* GetObjectSelector();
 
     uint32 mData[2];  // guess: not read here
@@ -89,4 +155,23 @@ long cTSLearnedBehavior::GetType() {
         }
     }
     return 0;
+}
+
+bool cTSLearnedBehavior::GetName(cIGZString& name, bool localized) {
+    cITSObjectSelector* selector = GetObjectSelector();
+    if (localized) {
+        name = cTSResourceString(0x12d, 1, selector->GetCurrentDefinition()->GetValue(), 0x2026960b);
+        return true;
+    }
+    return selector->GetName(name);
+}
+
+bool cTSLearnedBehavior::GetDescription(cIGZString& description, bool localized) {
+    cITSObjectSelector* selector = GetObjectSelector();
+    if (localized) {
+        description =
+            cTSResourceString(0x12d, 2, selector->GetCurrentDefinition()->GetValue(), 0x2026960b);
+        return true;
+    }
+    return selector->GetDescription(description);
 }

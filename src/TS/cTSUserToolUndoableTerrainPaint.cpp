@@ -1,7 +1,25 @@
 // cTSUserToolUndoableTerrainPaint: the undoable step that paints terrain vertices.
+#include <unordered_map>
 #include "IGZUnknown.h"
 
 class cIGZMessage2;
+
+struct cVertexData {  // guess
+    int mCount;
+    short mValues[4];
+};
+
+class cVariantRef {  // guess
+public:
+    // Not matching yet
+    ~cVariantRef() {
+        if (mPtr) mPtr->Release();
+    }
+    cVariantRef& operator=(cIGZUnknown* other);
+    cIGZUnknown* mPtr;
+};
+
+typedef std::unordered_map<uint32, cVertexData> tVertexMap;  // guess
 
 class cIGZMessageTarget2 : public cIGZUnknown {
 public:
@@ -70,15 +88,15 @@ public:
 
     void ReverseAll();  // guess
 
-    uint32 mVertices[8];  // guess
+    tVertexMap mVertices;  // guess
     int mTiles_x0;  // guess
     int mTiles_y0;  // guess
     int mTiles_x1;  // guess
     int mTiles_y1;  // guess
     uint32 mVerticesPerTile;  // guess
-    void* mTerrain;  // guess
-    void* mSceneTerrain;  // guess
-    void* mSimulator;  // guess
+    cVariantRef mTerrain;  // guess
+    cVariantRef mSceneTerrain;  // guess
+    cVariantRef mSimulator;  // guess
     float mCostPerVertex;  // guess
     float mPainted;  // guess
     int mCost;  // guess
@@ -96,6 +114,8 @@ long cTSUserToolUndoableTerrainPaint::RedoSelf() {
     return 0;
 }
 
-// Not matching yet
 cTSUserToolUndoableTerrainPaint::~cTSUserToolUndoableTerrainPaint() {
+    mSimulator = 0;
+    mSceneTerrain = 0;
+    mTerrain = 0;
 }

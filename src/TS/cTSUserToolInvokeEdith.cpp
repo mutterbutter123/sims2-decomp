@@ -120,7 +120,7 @@ public:
     virtual void Base26();
     virtual void Base27();
     virtual void Base28();
-    virtual void Base29();
+    virtual cITSObject* Base29(int a, int b, int c, int d, int e);  // guess
     virtual void Base30();
     virtual void Base31();
     virtual void Base32();
@@ -140,6 +140,12 @@ public:
 
     bool HitTest(int x, int y, cITSObject** out);  // guess
 };
+
+bool cTSUserToolInvokeEdith::HitTest(int x, int y, cITSObject** out) {
+    cITSObject* object = Base29(x, y, 0, 0, 0);
+    *out = object;
+    return object != 0;
+}
 
 bool cTSUserToolInvokeEdith::OnMouseEventInternal(uint32 flags, uint32 eventType, int* pos) {
     if (eventType != 4) return false;

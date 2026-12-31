@@ -33,8 +33,40 @@ public:
 class cITSStateRegistryOwner : public cIGZUnknown {  // guess
 public:
     virtual cIGZPersistResourceManager* GetResourceManager();  // guess
+    virtual void Registry04();  // guess
+    virtual bool GetResource(const cTSResourceKeyData& key, uint32 iid, void** out, uint32 a, uint32 b);  // guess
 };
 cITSStateRegistryOwner* GetStateRegistry();
+
+class cITSBehaviorConstants : public cIGZUnknown {  // guess
+public:
+    virtual void Constants03(); virtual void Constants04(); virtual void Constants05();
+    virtual void Constants06(); virtual void Constants07(); virtual void Constants08();
+    virtual void Constants09(); virtual void Constants10(); virtual void Constants11();
+    virtual void Constants12();
+    virtual bool GetName(cIGZString& name);  // guess
+};
+
+class cITSStringSet : public cIGZUnknown {  // guess
+public:
+    virtual void StringSet03();  // guess
+    virtual void StringSet04();  // guess
+    virtual uint32 GetStringCount(long language);  // guess
+};
+
+class cITSResourceFactory : public cIGZUnknown {  // guess
+public:
+    virtual bool CreateInstance(uint32 classId, uint32 iid, void** out);  // guess
+};
+cITSResourceFactory* GetResourceFactory();  // guess
+
+class cITSBehaviorFramework : public cIGZUnknown {  // guess
+public:
+    virtual void Framework03(); virtual void Framework04();
+    virtual long CheckOwner(cIGZUnknown* owner, uint32 id);  // guess
+    virtual void Framework06(); virtual void Framework07(); virtual void Framework08();
+    virtual bool Check(uint32 a, uint32 b);  // guess
+};
 
 class cTSPersonGlobals {  // guess
 public:
@@ -214,6 +246,9 @@ public:
     virtual short GetNodeCount();                 // guess
     virtual void Tree21();
     virtual cITSBehaviorNode* GetNode(int index);  // guess
+    virtual void Tree23(); virtual void Tree24(); virtual void Tree25(); virtual void Tree26();
+    virtual void Tree27(); virtual void Tree28(); virtual void Tree29();
+    virtual void SetLanguage(cIEdithLanguage* language);  // guess
 };
 
 struct cTSBreakpoint {  // guess
@@ -245,6 +280,15 @@ public:
     }
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
+    // Not matching yet
+    T** AsPPObj() {
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+        return &mPtr;
+    }
 
     T* mPtr;
 };
@@ -265,7 +309,7 @@ public:
     virtual uint32 GetGroupIdByClass(short type) = 0;  // guess
     virtual void Behavior14() = 0;
     virtual void Behavior15() = 0;
-    virtual void Behavior16() = 0;
+    virtual cIGZUnknown* Behavior16() = 0;
     virtual cITSObjectFileRef* GetSourceForId(short id) = 0;  // guess
     virtual cITSObjectFileRef* GetSourceForKind(short kind) = 0;
     virtual bool GetGlobalSourceName(cIGZString* name) = 0;    // guess
@@ -284,11 +328,11 @@ public:
     virtual void Behavior32() = 0;
     virtual void DescribePrimitive(uint32 a, uint32 b, void* c) = 0;  // guess
     virtual void Behavior34() = 0;
-    virtual void Behavior35() = 0;
-    virtual void Behavior36() = 0;
+    virtual void GetConstantsName(short id, cIGZString& name) = 0;  // guess
+    virtual uint16 GetStringCount() = 0;  // guess
     virtual void Behavior37() = 0;
     virtual void Behavior38() = 0;
-    virtual void Behavior39() = 0;
+    virtual bool CheckFramework(uint32 a, uint32 b, uint32 c) = 0;  // guess
     virtual void Behavior40() = 0;
     virtual void Behavior41() = 0;
     virtual void Behavior42() = 0;
@@ -322,8 +366,12 @@ public:
     virtual bool GetSourceName(short id, cIGZString* name);
     virtual void DescribePrimitive(uint32 a, uint32 b, void* c);
     virtual cITSObjectFileRef* GetSourceForKind(short kind);
+    virtual cITSBehaviorTree* FindBehaviorTree(short id);
     virtual bool ReloadTree(short id);
     virtual bool GetConstants(short id, uint32 iid, void** out);
+    virtual void GetConstantsName(short id, cIGZString& name);
+    virtual uint16 GetStringCount();
+    virtual bool CheckFramework(uint32 a, uint32 b, uint32 c);
     virtual unsigned short GetBaseIdForKind(short kind);
     virtual unsigned short GetMaxIdForKind(short kind);
     virtual void DumpTrees(cITSBehaviorTreeDumper* dumper);
@@ -582,3 +630,45 @@ void cTSBehavior::DumpTrees(cITSBehaviorTreeDumper* dumper) {
             DumpSourceTrees(this, source, dumper);
     }
 }
+
+cITSBehaviorTree* cTSBehavior::FindBehaviorTree(short id) {
+    cTSResourceKeyData key(0x42484156, GetGroupId(id), id);
+    cRefHolder<cITSBehaviorTree> tree;
+    cTSPersonGlobals* globals = GetPersonGlobals();
+    if (!globals->GetResource(key, 0x5b267c7c, reinterpret_cast<void**>(tree.AsPPObj())))
+        return 0;
+    tree->SetLanguage(mLanguage);
+    return tree;
+}
+
+void cTSBehavior::GetConstantsName(short id, cIGZString& name) {
+    cRefHolder<cITSBehaviorConstants> constants;
+    if (GetConstants(id, 0x5b267c89, reinterpret_cast<void**>(&constants.mPtr))) {
+        constants->GetName(name);
+    } else {
+        cRZString empty;
+        name.Copy(empty);
+    }
+}
+
+uint16 cTSBehavior::GetStringCount() {
+    cTSResourceKeyData key(0x53545223, 0x7fe59fd0, 0x8b);
+    cITSStateRegistryOwner* registry = GetStateRegistry();
+    cRefHolder<cITSStringSet> strings;
+    if (registry->GetResource(key, 0xfb4cb0de, reinterpret_cast<void**>(&strings.mPtr), 0, 0))
+        return strings->GetStringCount(0);
+    return 0;
+}
+
+bool cTSBehavior::CheckFramework(uint32 a, uint32 b, uint32 c) {
+    cIGZUnknown* owner = Behavior16();
+    cRefHolder<cITSBehaviorFramework> framework;
+    cITSResourceFactory* factory = GetResourceFactory();
+    factory->CreateInstance(0x5b561442, 0x3b56143a, reinterpret_cast<void**>(framework.AsPPObj()));
+    if (framework->CheckOwner(owner, a) != 0)
+        return false;
+    return framework->Check(c, b);
+}
+
+// Not matching yet
+cTSBehavior::~cTSBehavior() {}

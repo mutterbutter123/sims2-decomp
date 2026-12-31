@@ -94,11 +94,40 @@ public:
     virtual void ShowWindow(int value);  // guess
     virtual void HideWindow();           // guess
     virtual bool IsVisible();            // guess
+    virtual void Win87();
+    virtual void Win88();
+    virtual void Win89();
+    virtual void Win90();
+    virtual void Win91();
+    virtual void Win92();
+    virtual void Win93();
+    virtual void Win94();
+    virtual void Win95();
+    virtual void Win96();
+    virtual void Win97();
+    virtual void Win98();
+    virtual void Win99();
+    virtual void Win100();
+    virtual void Win101();
+    virtual void Win102();
+    virtual void Win103();
+    virtual void Win104();
+    virtual void Win105();
 };
 
 class cIGZWinBtn : public cIGZUnknown {  // guess
 public:
     virtual cIGZWin* GetWindow();  // guess
+    virtual void Button04();  // guess
+    virtual void Button05();  // guess
+    virtual void Button06();  // guess
+    virtual void Button07();  // guess
+    virtual void Button08();  // guess
+    virtual void Button09();  // guess
+    virtual void Button10();  // guess
+    virtual int Button11();  // guess
+    virtual void Button12();  // guess
+    virtual void Button13(int value);  // guess
 };
 
 class cIGZMessage2 : public cIGZUnknown {  // guess
@@ -114,6 +143,7 @@ public:
 
 class cTSMessageRegistration {
 public:
+    ~cTSMessageRegistration();
     void Register(cIGZMessageTarget2* target, int flags);
     void Unregister(cIGZMessageTarget2* target, int flags);
     uint32 mData[2];  // guess
@@ -329,6 +359,10 @@ template <class T>
 class cRefSlot {
 public:
     cRefSlot() : mPtr(0) {}
+    // Not matching yet
+    ~cRefSlot() {
+        if (mPtr) mPtr->Release();
+    }
     void** Receive() {
         if (mPtr) {
             T* old = mPtr;
@@ -397,7 +431,7 @@ class cTSWinProcNeighborhoodUCPSubPanelCANHObjects
       public cIGZMessageTarget2 {
 public:
     cTSWinProcNeighborhoodUCPSubPanelCANHObjects();
-    virtual ~cTSWinProcNeighborhoodUCPSubPanelCANHObjects();
+    virtual ~cTSWinProcNeighborhoodUCPSubPanelCANHObjects() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -433,6 +467,8 @@ public:
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinProcNeighborhoodUCPSubPanelCANHObjects::cTSWinProcNeighborhoodUCPSubPanelCANHObjects() {}
+
+cTSWinProcNeighborhoodUCPSubPanelCANHObjects::~cTSWinProcNeighborhoodUCPSubPanelCANHObjects() throw() {}
 
 bool cTSWinProcNeighborhoodUCPSubPanelCANHObjects::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -618,5 +654,18 @@ void cTSWinProcNeighborhoodUCPSubPanelCANHObjects::ToggleSortButton(unsigned lon
     for (int i = 5; i != 0; --i) {
         SetButtonChecked(mWindow, buttonId, buttonId == id);
         buttonId += 0x100;
+    }
+}
+
+void cTSWinProcNeighborhoodUCPSubPanelCANHObjects::SetButtonChecked(cIGZWin* window, uint32 id, bool checked) {
+    if (!window) return;
+    cRZAutoRefCount<cIGZWinBtn> button;
+    if (window->GetDescendantAs(id, 0x8810, (void**)button.AsPPObj())) {
+        if (button->Button11() != 3) button->Button13(3);
+        if (checked)
+            button->Button06();
+        else
+            button->Button07();
+        button->GetWindow()->Win105();
     }
 }

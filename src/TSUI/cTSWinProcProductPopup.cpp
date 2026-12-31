@@ -286,10 +286,16 @@ public:
     virtual void SetOverridePrice(long price) = 0;                           // guess
 };
 
+class cTSResourceString {  // guess
+public:
+    virtual ~cTSResourceString();  // guess
+    uint32 mUnknown[7];            // guess
+};
+
 class cTSWinProcProductDescriptionPopup : public cTSWinProcPopup, public cITSWinProcProductDescriptionPopup {
 public:
     cTSWinProcProductDescriptionPopup();
-    virtual ~cTSWinProcProductDescriptionPopup();
+    virtual ~cTSWinProcProductDescriptionPopup() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -311,12 +317,15 @@ public:
     bool mbWholesale;                                  // guess
     bool mbOverridePrice;                              // guess
     long mOverridePrice;                               // guess
-    uint32 mUnknown9c[188];                            // guess
+    uint32 mCollectionItem[4];                         // guess
+    cTSResourceString mRatingTexts[23];                // guess
     cWinPtr<cITSProductThumbnail> mFirstThumbnail;     // guess
     cWinPtr<cITSProductThumbnail> mSecondThumbnail;    // guess
     cWinPtr<cIGZUnknown> mProduct;                     // guess
     tProductPtr<cITSThumbnailAnimator> mAnimator;      // guess
 };
+
+cTSWinProcProductDescriptionPopup::~cTSWinProcProductDescriptionPopup() throw() {}  // guess
 
 // Not matching yet
 cTSWinProcProductDescriptionPopup::cTSWinProcProductDescriptionPopup() {}  // guess

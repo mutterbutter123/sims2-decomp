@@ -563,12 +563,12 @@
    "bytes": 12186414
   },
   "matched": {
-   "functions": 16648,
-   "bytes": 1376046
+   "functions": 16661,
+   "bytes": 1378030
   },
   "game": {
-   "functions": 16222,
-   "bytes": 1289201
+   "functions": 16235,
+   "bytes": 1291185
   },
   "library": {
    "functions": 426,
@@ -595,8 +595,8 @@
      "bytes": 621302
     },
     "matched": {
-     "functions": 7033,
-     "bytes": 265912
+     "functions": 7034,
+     "bytes": 265937
     }
    },
    {
@@ -607,8 +607,8 @@
      "bytes": 2618986
     },
     "matched": {
-     "functions": 5539,
-     "bytes": 684041
+     "functions": 5551,
+     "bytes": 686000
     }
    },
    {
@@ -649,5 +649,98 @@
    }
   ],
   "date": "2026-12-30"
+ },
+ {
+  "total": {
+   "functions": 63993,
+   "bytes": 12186414
+  },
+  "matched": {
+   "functions": 16757,
+   "bytes": 1387254
+  },
+  "game": {
+   "functions": 16331,
+   "bytes": 1300409
+  },
+  "library": {
+   "functions": 426,
+   "bytes": 86845
+  },
+  "bands": [
+   {
+    "from": 0,
+    "to": 16,
+    "total": {
+     "functions": 16365,
+     "bytes": 153642
+    },
+    "matched": {
+     "functions": 3112,
+     "bytes": 29425
+    }
+   },
+   {
+    "from": 17,
+    "to": 64,
+    "total": {
+     "functions": 16303,
+     "bytes": 621302
+    },
+    "matched": {
+     "functions": 7061,
+     "bytes": 267034
+    }
+   },
+   {
+    "from": 65,
+    "to": 256,
+    "total": {
+     "functions": 19468,
+     "bytes": 2618986
+    },
+    "matched": {
+     "functions": 5606,
+     "bytes": 693604
+    }
+   },
+   {
+    "from": 257,
+    "to": 1024,
+    "total": {
+     "functions": 9967,
+     "bytes": 4693773
+    },
+    "matched": {
+     "functions": 966,
+     "bytes": 375548
+    }
+   },
+   {
+    "from": 1025,
+    "to": 4096,
+    "total": {
+     "functions": 1732,
+     "bytes": 3040734
+    },
+    "matched": {
+     "functions": 11,
+     "bytes": 15943
+    }
+   },
+   {
+    "from": 4097,
+    "to": 1073741824,
+    "total": {
+     "functions": 158,
+     "bytes": 1057977
+    },
+    "matched": {
+     "functions": 1,
+     "bytes": 5700
+    }
+   }
+  ],
+  "date": "2026-12-31"
  }
 ]
