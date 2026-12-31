@@ -21303,7 +21303,8 @@
    "?ShowEffects@cTSUserToolFloorLevel@@QAEXXZ": "a068eb0a",
    "?UnidentifiedSlot55@cTSUserToolFloorLevel@@UAEXABUcTSLocation@@@Z": "a068e8dc",
    "?UnidentifiedSlot56@cTSUserToolFloorLevel@@UAEXABUcTSLocation@@@Z": "a068e714",
-   "?UnidentifiedSlot60@cTSUserToolFloorLevel@@UAEXXZ": "a068e8ae"
+   "?UnidentifiedSlot60@cTSUserToolFloorLevel@@UAEXXZ": "a068e8ae",
+   "?UpdateLocation@cTSUserToolFloorLevel@@QAEXABUcTSLocation@@@Z": "a068ecd4"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -21731,6 +21732,7 @@
    "?GetLotAt@cTSNHoodUserToolBase@@UAE_NABUcRZ2DPointFloat32@@AAJ@Z": "a079a553",
    "?IsValidCell@cTSNHoodUserToolBase@@UAE_NII@Z": "a0799f4e",
    "?RemoveRectMessage@cTSNHoodUserToolBase@@UAEXXZ": "a079a006",
+   "?RestorePreExistingObjectState@cTSUserToolPlopNeighborhoodObject@@QAEXXZ": "a06b263c",
    "?RotateOccupant@cTSUserToolPlopNeighborhoodObject@@QAEX_N@Z": "a079ab67",
    "?SendRectMessage@cTSNHoodUserToolBase@@UAEXIABUcCellRect@@I@Z": "a0799c28",
    "?SetHighlight@cTSUserToolPlopNeighborhoodObject@@QAEX_N@Z": "a0799c83",
@@ -21742,7 +21744,8 @@
   },
   "locals": {
    "__ehhandler$?DoMessage@cTSUserToolPlopNeighborhoodObject@@UAE_NPAVcIGZMessage2@@@Z": "a0d27d0d",
-   "__ehhandler$?GetLotAt@cTSNHoodUserToolBase@@UAE_NABUcRZ2DPointFloat32@@AAJ@Z": "a0d1967d"
+   "__ehhandler$?GetLotAt@cTSNHoodUserToolBase@@UAE_NABUcRZ2DPointFloat32@@AAJ@Z": "a0d1967d",
+   "__ehhandler$?RestorePreExistingObjectState@cTSUserToolPlopNeighborhoodObject@@QAEXXZ": "a0d318f5"
   },
   "profile": "cpp_size"
  },
