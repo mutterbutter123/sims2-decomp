@@ -30,14 +30,18 @@ public:
 
 class cIEventManager;  // guess
 
-// How a behavior changes the top bit of its reference count, which marks that it has listeners.
+// How a behavior changes its reference count. Add returns the new count. The top bit marks that it has listeners.
 class cRefSingleThreaded {
 public:
+    template <class N>
+    static int Add(N& count, int amount);  // guess
     template <class N>
     static void SetTopBit(N& count, bool set);  // guess
 };
 class cRefMultiThreaded {
 public:
+    template <class N>
+    static int Add(N& count, int amount);  // guess
     template <class N>
     static void SetTopBit(N& count, bool set);  // guess
 };
@@ -73,7 +77,7 @@ public:
 
     static cAttributeInfo sDefaultAttributeInfo;  // guess
 
-    int mRefCount;  // guess
+    volatile int mRefCount;  // guess
 };
 }
 
