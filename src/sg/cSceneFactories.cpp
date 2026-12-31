@@ -172,3 +172,53 @@ cShaderControllerNotify* cShaderControllerNotify::Create() {
 }
 
 }  // namespace nGZSceneGraph
+
+namespace nGZSceneGraph {
+
+class cISGResource {  // guess: only that it is a virtual base here
+public:
+    virtual void Resource00();  // guess
+};
+
+class cSceneNode : public virtual cISGResource {
+public:
+    cSceneNode();
+    static cSceneNode* Create();  // guess
+
+    char mUnknown00[0xe4];  // guess: only the size is known
+};
+
+cSceneNode* cSceneNode::Create() {
+    return new cSceneNode;
+}
+
+class cResourceNode : public virtual cISGResource {
+public:
+    cResourceNode();
+    static cResourceNode* Create();  // guess
+
+    char mUnknown00[0x5c];  // guess: only the size is known
+};
+
+cResourceNode* cResourceNode::Create() {
+    return new cResourceNode;
+}
+
+class cTextureImage {
+public:
+    explicit cTextureImage(int kind);  // guess
+    static cTextureImage* NewCube();     // guess
+    static cTextureImage* NewTexture();  // guess
+
+    char mUnknown00[0x28];  // guess: only the size is known
+};
+
+cTextureImage* cTextureImage::NewCube() {
+    return new cTextureImage(6);
+}
+
+cTextureImage* cTextureImage::NewTexture() {
+    return new cTextureImage(4);
+}
+
+}  // namespace nGZSceneGraph
