@@ -42,7 +42,10 @@ public:
 class cRendererHolder {  // guess
 public:
     cRendererHolder() : mPtr(0) {}
-    ~cRendererHolder();
+    // Not matching yet
+    ~cRendererHolder() {
+        if (mPtr) mPtr->Release();
+    }
     cRendererHolder& operator=(cITSStateRenderer* renderer);
     cITSStateRenderer* operator->() const { return mPtr; }
     operator cITSStateRenderer*() const { return mPtr; }
@@ -304,7 +307,7 @@ public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
     virtual uint32 GetID();
-    virtual ~cTSUserToolRoof();
+    virtual ~cTSUserToolRoof() throw();
     virtual void OnButtonDown(const cRZPoint& point);
     virtual void Activate();
     virtual void Deactivate();
@@ -340,6 +343,8 @@ public:
 };
 
 cTSUserToolRoof::cTSUserToolRoof() {}
+
+cTSUserToolRoof::~cTSUserToolRoof() throw() {}
 
 bool cTSUserToolRoof::Init(cIGZVariant* args) {
     cTSUserToolBuyBuild::Init(args);
