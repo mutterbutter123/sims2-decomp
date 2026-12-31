@@ -1,20 +1,10 @@
 #include <string>
 
 #include "cRZString.h"
+#include "cGZMessage.h"
+#include "cRZRect.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
-
-struct cGZMessage {  // guess
-    uint32 mType;    // guess
-    uint32 mData1;   // guess
-};
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
 
 struct tGZTipInfo {  // guess
     uint32 mUnknown00;        // guess

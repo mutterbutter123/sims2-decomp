@@ -1,13 +1,10 @@
 #include "cRZString.h"
+#include "cRZRect.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
 struct cGZMessage;
 class cIGZWin;
-
-struct cRZRect {  // guess
-    long left, top, right, bottom;
-};
 
 void __cdecl GZWinDrawBevelRect(cIGZWin* graphics, cRZRect* area, uint32 color1, uint32 color2);  // guess
 
@@ -307,7 +304,6 @@ bool cGZWinMsgBox::DestroyDlg() {
 void cGZWinMsgBox::DoModalDlg(long a, long b, long c) {
     mResult = DoModal(a, b, c);
 }
-
 
 bool cGZWinMsgBox::OnKeyDown(uint32 key, uint32 modifiers) {
     switch (key) {

@@ -3,13 +3,7 @@
 #include <list>
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;
-    long mData1;
-    long mData2;
-    long mData3;
-};
+#include "cGZMessage.h"
 
 class cIGZBuffer : public cIGZUnknown {};  // guess
 
