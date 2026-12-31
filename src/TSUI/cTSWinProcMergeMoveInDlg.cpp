@@ -1,146 +1,10 @@
 // cTSWinProcMergeMoveInChoiceDialog: asks whether a household moves in or merges.
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;     // guess
-    uint32 type;   // guess
-    uint32 data;   // guess
-    uint32 data2;  // guess
-};
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cIGZWinMessageFilter;
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual cIGZWin* GetChild(int index);  // guess
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParentWin();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetWidth();   // guess
-    virtual int GetHeight();  // guess
-    virtual void Win51();
-    virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Move(int x, int y);  // guess
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual void Win78();
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual bool GetFlag(uint32 flag);              // guess
-    virtual void SetFlag(uint32 flag, bool value);  // guess
-    virtual void Win84();
-    virtual void Win85();
-    virtual void Win86();
-    virtual void Win87();
-    virtual void Win88();
-    virtual void Win89();
-    virtual void Win90();
-    virtual void Win91();
-    virtual void Win92();
-    virtual void Win93();
-    virtual void Win94();
-    virtual void Win95();
-    virtual void Win96();
-    virtual void Win97();
-    virtual void Win98();
-    virtual void Win99();
-    virtual void Win100();
-    virtual void Win101();
-    virtual void Win102();
-    virtual void Win103();
-    virtual void Win104();
-    virtual void Win105();
-    virtual void Win106();
-    virtual void Win107();
-    virtual void Win108();
-    virtual void Win109();
-    virtual void Win110();
-    virtual void Win111();
-    virtual void Win112();
-    virtual void Win113();
-    virtual void Win114();
-    virtual void Win115();
-    virtual void Win116();
-    virtual void Win117();
-    virtual void Win118();
-    virtual void Win119();
-    virtual void Win120();
-    virtual void Win121();
-    virtual void Win122();
-    virtual void Win123();
-    virtual void Win124();
-    virtual void Win125();
-    virtual void Win126();
-    virtual void Win127();
-    virtual void Win128();
-    virtual void AddMessageFilter(cIGZWinMessageFilter* filter);     // guess
-    virtual void RemoveMessageFilter(cIGZWinMessageFilter* filter);  // guess
-};
 
 class cIGZWinButton : public cIGZUnknown {  // guess
 public:
@@ -152,28 +16,6 @@ public:
     virtual void Button08();
     virtual void SetSelected(bool selected);  // guess
     virtual bool IsSelected();                // guess
-};
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
 };
 
 class cIGZWinMgr : public cIGZUnknown {  // guess
@@ -345,7 +187,7 @@ bool cTSWinProcMergeMoveInChoiceDialog::onDetach(cIGZWin* window, const cGZMessa
 }
 
 bool cTSWinProcMergeMoveInChoiceDialog::onKeyDown(cIGZWin* window, const cGZMessage& message) {
-    if (message.data2 == 0xd && mOkButton && mOkButton->AsIGZWin()->GetFlag(2)) {
+    if (message.mData3 == 0xd && mOkButton && mOkButton->AsIGZWin()->GetFlag(2)) {
         cGZMessage click = {3, 0x287259f6, 0xa000, 1};
         return onBtnClickedID(window, click);
     }
@@ -354,7 +196,7 @@ bool cTSWinProcMergeMoveInChoiceDialog::onKeyDown(cIGZWin* window, const cGZMess
 
 bool cTSWinProcMergeMoveInChoiceDialog::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
     if (window) {
-        switch (message.data) {
+        switch (message.mData2) {
         case 0xa001:
             ReleaseManageExtra(window, 0);
             return true;
@@ -390,7 +232,7 @@ bool cTSWinProcMergeMoveInChoiceDialog::Initialize() {
     if (LoadWindow(0xc11f0005, 0, 0, reinterpret_cast<cIGZUnknown**>(mDialog.AsPPObj()), 1) && mDialog) {
         cIGZWin* child = mDialog->GetChild(0);
         if (child) {
-            if (child->GetParentWin()) child->GetParentWin()->ChildRemove(child);
+            if (child->GetParentWindow()) child->GetParentWindow()->RemoveChild(child);
             cRZAutoRefCount<cITSWantDialog> dialog;
             if (child->QueryInterface(0x5386d516, reinterpret_cast<void**>(dialog.AsPPObj())))
                 return dialog->Attach(static_cast<cRZWinProc4*>(this));
@@ -411,7 +253,7 @@ int cTSWinProcMergeMoveInChoiceDialog::Show() {
             }
             if (mOkButton) mOkButton->AsIGZWin()->SetFlag(2, false);
             if (winMgr.mPtr->GetMainWindow()) {
-                mWindow->Move((winMgr.mPtr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
+                mWindow->SetPosition((winMgr.mPtr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
                               (winMgr.mPtr->GetMainWindow()->GetHeight() - mWindow->GetHeight()) / 2);
             }
             int result = winMgr.mPtr->DoModal(mWindow);
@@ -428,13 +270,13 @@ void cTSWinProcMergeMoveInChoiceDialog::Close() {
 }
 
 bool cTSWinProcMergeMoveInChoiceDialog::DoMessage(cIGZWin* window, cGZMessage& message) {
-    if (message.m0 == 5) {
-        if (message.type == 0xd) {
+    if (message.mType == 5) {
+        if (message.mData1 == 0xd) {
             if (mOkButton && mOkButton->AsIGZWin()->GetFlag(2)) {
                 cGZMessage click = {3, 0x287259f6, 0xa000, 1};
                 return onBtnClickedID(window, click);
             }
-        } else if (message.type == 0x1b) {
+        } else if (message.mData1 == 0x1b) {
             ReleaseManageExtra(window, 0);
             return true;
         }

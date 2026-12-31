@@ -1,52 +1,14 @@
 // cTSWinProcMaterialThumbnail: one material choice for an object.
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cITSObjectSelector : public cIGZUnknown {};      // guess
 class cITSModelMaterialEntry : public cIGZUnknown {};  // guess
 
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
 class cIGZWin;
 class cRZWinProc4;
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParent();  // guess
-};
 
 class cITSMaterialDialog : public cIGZUnknown {  // guess
 public:
@@ -198,7 +160,7 @@ bool cTSWinProcMaterialThumbnail::onCommand(cIGZWin* window, const cGZMessage& m
                 cITSMaterialDialog* dialog = source->GetMaterialDialog();
                 if (dialog && dialog->EditMaterial(mSelector, mEntry, 0)) {
                     SetMaterial(mSelector, mEntry);
-                    if (mWindow) SendNotification(mWindow->GetParent(), 3, 0xfb2d407, mIndex, 0);
+                    if (mWindow) SendNotification(mWindow->GetParentWindow(), 3, 0xfb2d407, mIndex, 0);
                     return true;
                 }
             }
@@ -215,7 +177,7 @@ void cTSWinProcMaterialThumbnail::SetSelected(bool selected) {
 bool cTSWinProcMaterialThumbnail::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
     if (message.mData2 == 1) {
         static_cast<cITSWinProcMaterialThumbnail&>(*this).SetSelected(true);
-        if (mWindow) SendNotification(mWindow->GetParent(), 3, 0xc58bb8c, mIndex, 0);
+        if (mWindow) SendNotification(mWindow->GetParentWindow(), 3, 0xc58bb8c, mIndex, 0);
     }
     return true;
 }
