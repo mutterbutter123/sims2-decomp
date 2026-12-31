@@ -1,6 +1,8 @@
 #include <map>
 #include "cAttributeIDList.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 // Engine allocator (see src/TS/cTSFamily_b.cpp).
 template <class T>
@@ -17,10 +19,6 @@ public:
 };
 
 uint32 HashNameHigh(const char* name, bool ignoreCase);  // guess
-
-struct cVector3 {  // guess
-    float x, y, z;
-};
 
 struct cQuaternion {  // guess
     cQuaternion() : x(0.0f), y(0.0f), z(0.0f), w(1.0f) {}
@@ -125,11 +123,6 @@ public:
 };
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
 
 class cTSMessageRegistration {  // guess
 public:

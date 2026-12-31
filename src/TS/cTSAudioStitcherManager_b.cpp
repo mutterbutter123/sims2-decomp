@@ -1,15 +1,10 @@
 #include <list>
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 class cIGZSndEventStd : public cIGZUnknown {
 public:
     virtual void Event03();
-    virtual uint32 GetType();  // guess
-};
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
     virtual uint32 GetType();  // guess
 };
 
@@ -38,11 +33,6 @@ public:
 class cIGZSndUpdateTarget : public cIGZUnknown {
 public:
     virtual void Update(long elapsed) = 0;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cRZUnknown : public cIGZUnknown {

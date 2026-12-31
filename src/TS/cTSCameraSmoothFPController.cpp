@@ -2,10 +2,9 @@
 
 #include "cAttributeIDList.h"
 #include "IGZUnknown.h"
-
-struct cVector3 {  // guess
-    float x, y, z;
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 struct cQuaternion {  // guess
     cQuaternion() {}
@@ -132,11 +131,6 @@ public:
 struct cGZMessage;
 class cIGZMessage2;
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
-
 class cGenericControllerV : public virtual cITSCameraGenericController, public virtual cIGZMessageTarget2 {};
 
 namespace nGZEvent {
@@ -217,18 +211,6 @@ public:
     virtual void UpdateMouseOrientation() = 0;    // guess
     virtual void SetPlaced(bool placed) = 0;      // guess
     virtual void SetVelocitySensitivity(float value) = 0;  // guess
-};
-
-struct cGZMessage {
-    uint32 mType;
-    uint32 mData1;
-    uint32 mData2;
-    uint32 mData3;
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message) = 0;
 };
 
 class cTSCameraSmoothFirstPersonController

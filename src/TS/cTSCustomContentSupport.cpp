@@ -2,6 +2,7 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 class cRZFile {
 public:
@@ -26,17 +27,6 @@ public:
 };
 
 typedef std::vector<cRZAutoRefCount<cIGZString>, cRZAllocator<cRZAutoRefCount<cIGZString> > > tFileList;  // guess
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void MessageUnknown03();
-    virtual uint32 GetType();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cTSMessageServer : public cIGZUnknown {  // guess
 public:
@@ -377,7 +367,6 @@ void cTSCustomContentSupport::GetNameForContentType(unsigned long type, cIGZStri
         name = kContentTypeNames[0];
     }
 }
-
 
 uint32 GetCustomContentSupportServiceID() {  // guess
     return 0xec59ab08;
