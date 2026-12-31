@@ -496,7 +496,7 @@ public:
     cWinPtr<cIGZWinElement> mStar;                // guess
     cRZAutoRefCount<cITSNeighbor> mNeighbor;      // guess
     uint32 mInterestID;                           // guess
-    cITSPopup* mPopup;                            // guess
+    cRZAutoRefCount<cITSPopup> mPopup;            // guess
 };
 
 // Not matching yet

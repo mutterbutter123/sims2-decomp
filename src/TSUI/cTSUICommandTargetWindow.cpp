@@ -51,6 +51,8 @@ class cITSUICommandTarget : public cIGZUnknown {  // guess
 public:
     virtual cITSUICommand* RegisterCommand(uint32 id, long data, void* context, const cIGZString& name,
                                            const cIGZString& description) = 0;  // guess
+    virtual cITSUICommand* CreateCommand(uint32 id, long data, void* context, const cIGZString& name,
+                                         const cIGZString& description) = 0;  // guess
 };
 
 class cTSUICommandTarget : public cRZUnknown, public cITSUICommandTarget {
@@ -82,6 +84,8 @@ public:
     virtual ~cTSUICommandTargetWindow() throw();
     virtual cITSUICommand* CreateLeftBtnClickCommand(uint32 id, long data, void* context, const cIGZString& name,
                                                      const cIGZString& description);
+    virtual cITSUICommand* CreateCommand(uint32 id, long data, void* context, const cIGZString& name,
+                                         const cIGZString& description);  // guess
     virtual cITSUICommandTarget* AsITSUICommandTarget();
     virtual bool AttachWindow(cIGZWin* window, bool flag);
 
@@ -97,6 +101,13 @@ bool cTSUICommandTargetWindow::QueryInterface(uint32 id, void** out) {
     *out = static_cast<cITSUICommandTargetWindow*>(this);
     AddRef();
     return true;
+}
+
+cITSUICommand* cTSUICommandTargetWindow::CreateCommand(uint32 id, long data, void* context,
+                                                        const cIGZString& name, const cIGZString& description) {
+    if (id != 0x4c34d4a9)
+        return cTSUICommandTarget::RegisterCommand(id, data, context, name, description);
+    return CreateLeftBtnClickCommand(id, data, context, name, description);
 }
 
 cITSUICommand* cTSUICommandTargetWindow::CreateLeftBtnClickCommand(uint32 id, long data, void* context,

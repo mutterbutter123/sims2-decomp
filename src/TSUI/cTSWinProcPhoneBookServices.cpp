@@ -31,6 +31,7 @@ public:
 };
 
 class cIGZWin;
+class cITSObject;
 
 class cIGZWinTextBox : public cIGZUnknown {  // guess
 public:
@@ -65,18 +66,18 @@ public:
     virtual void Grid16();
     virtual void Grid17();
     virtual void Grid18();
-    virtual void Grid19();
+    virtual int Grid19(const cRZString& name, uint32& key, int flags, cITSObject* object);  // guess
     virtual void Grid20();
     virtual void Grid21();
-    virtual void Grid22();
+    virtual void Grid22(const cRZString& text, int a, int b, uint32 id);  // guess
     virtual void Grid23();
-    virtual void Grid24();
+    virtual void Grid24(int index);  // guess
     virtual void Grid25();
     virtual void Grid26(int value);  // guess
     virtual void Grid27();
     virtual void Grid28();
     virtual void Grid29();
-    virtual void Grid30();
+    virtual bool Grid30(int row, uint32* out);  // guess
     virtual void Grid31();
     virtual void Grid32();
     virtual void Grid33();
@@ -89,7 +90,7 @@ public:
     virtual void Grid40();
     virtual void SetSelection(int row, int column, int flags, int notify);  // guess
     virtual void Grid42();
-    virtual void Grid43();
+    virtual int Grid43();  // guess
     virtual void Grid44();
     virtual void Grid45();
     virtual void Grid46();
@@ -435,7 +436,20 @@ public:
     virtual std::vector<short>* GetServiceList(int index);  // guess
 };
 
-class cITSObject;
+class cITSObject : public cIGZUnknown {  // guess
+public:
+    virtual void Object03(); virtual void Object04(); virtual void Object05(); virtual void Object06(); virtual void Object07();
+    virtual void Object08(); virtual void Object09(); virtual void Object10(); virtual void Object11(); virtual void Object12();
+    virtual void Object13(); virtual void Object14(); virtual void Object15(); virtual void Object16(); virtual void Object17();
+    virtual void Object18(); virtual void Object19(); virtual void Object20(); virtual void Object21(); virtual void Object22();
+    virtual void Object23(); virtual void Object24(); virtual void Object25(); virtual void Object26(); virtual void Object27();
+    virtual void Object28(); virtual void Object29(); virtual void Object30(); virtual void Object31(); virtual void Object32();
+    virtual void Object33(); virtual void Object34(); virtual void Object35(); virtual void Object36(); virtual void Object37();
+    virtual void Object38(); virtual void Object39(); virtual void Object40(); virtual void Object41(); virtual void Object42();
+    virtual void Object43(); virtual void Object44(); virtual void Object45(); virtual void Object46(); virtual void Object47();
+    virtual void Object48();
+    virtual bool GetName(cRZString& name);  // guess
+};
 
 class cITSSelector : public cIGZUnknown {  // guess
 public:
@@ -619,7 +633,9 @@ public:
     virtual void Book37();
 
     cWinPtr<cIGZWin> mWindow;    // guess
-    uint32 mUnknown14[31];       // guess
+    uint32 mUnknown14[22];       // guess
+    uint32 mSelectedService;     // guess
+    uint32 mUnknown70[8];        // guess
     cRZString mSelectedName;     // guess
     uint32 mUnknownB0[26];       // guess
     cITSServiceCaller* mCaller;  // guess
@@ -732,6 +748,15 @@ void cTSWinProcPhoneBookServices::ClearAvailableServices() {
 
 cITSWinProcPhoneBookDialog* cTSWinProcPhoneBookServices::AsITSWinProcPhoneBookDialog() {
     return this;
+}
+
+uint32 cTSWinProcPhoneBookServices::GetSelectedService() {
+    if (!mList) return 0;
+    int row = mList->Grid43();
+    if (row == -1) return 0;
+    uint32 value;
+    if (mList->Grid30(row, &value)) return value;
+    return 0;
 }
 
 cTSWinProcPhoneBookServices::~cTSWinProcPhoneBookServices() throw() {}  // guess

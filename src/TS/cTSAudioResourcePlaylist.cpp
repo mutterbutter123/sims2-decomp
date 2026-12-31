@@ -31,6 +31,7 @@ public:
 class cTSAudioSoundPlaylist : public cRZUnknown, public cITSAudioSoundPlaylist {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual ~cTSAudioSoundPlaylist();
 
     uint32 mFlags;                                    // guess
     bool mInitialized;                                // guess
@@ -107,9 +108,10 @@ public:
     uint32 mData50[4];  // guess
 };
 
-// Not matching yet
 // guess: stub, needed so that the vtables and ??_G are emitted
 cTSAudioResourceSoundPlaylist::cTSAudioResourceSoundPlaylist() {}
+
+cTSAudioResourceSoundPlaylist::~cTSAudioResourceSoundPlaylist() {}
 
 bool cTSAudioResourceSoundPlaylist::QueryInterface(uint32 id, void** out) {
     switch (id) {
