@@ -5988,9 +5988,11 @@
  "src/GZ/cGZWinMsgBox.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??0cGZWinDlg@@QAE@XZ": "a0952858",
    "??0cGZWinMsgBox@@QAE@XZ": "a0952874",
    "??0cRZString@@QAE@XZ": "a0144f5b",
+   "??1cGZWinMsgBox@@UAE@XZ": "a09528ea",
    "??_GcGZWinMsgBox@@UAEPAXI@Z": "a095294d",
    "?AsIGZWin@cGZWinMsgBox@@UAEPAVcIGZWin@@XZ": "a095296f",
    "?CreateDlg@cGZWinMsgBox@@UAE_NABVcIGZString@@I@Z": "a09529b5",
@@ -6004,8 +6006,12 @@
    "?OnMouseUp@cGZWinMsgBox@@UAE_NJJI@Z": "a0952abc",
    "?QueryInterface@cGZWinDlg@@WPI@AE_NIPAPAX@Z": "a095339e",
    "?QueryInterface@cGZWinMsgBox@@UAE_NIPAPAX@Z": "a09533a9",
+   "?QueryInterface@cGZWinMsgBox@@WPI@AE_NIPAPAX@Z": "a09533d7",
+   "?QueryInterface@cGZWinMsgBox@@WPM@AE_NIPAPAX@Z": "a09533e2",
    "?Shutdown@cGZWinMsgBox@@UAE_NXZ": "a0953411",
-   "?Win165@cGZWinMsgBox@@UAE_NII@Z": "a09529f0"
+   "?Win165@cGZWinMsgBox@@UAE_NII@Z": "a09529f0",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
