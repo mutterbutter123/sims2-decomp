@@ -34,7 +34,7 @@ public:
     virtual uint32 Release();
     virtual void Win4();  // guess
     virtual void Win5();  // guess
-    virtual void Win6();  // guess
+    virtual bool Shutdown();  // guess
     virtual void Win7();  // guess
     virtual void Win8();  // guess
     virtual void Win9();  // guess
@@ -238,6 +238,6 @@ bool cGZWinCustom::OnKeyUp(long key, long mods) {
     return mKeyTarget->DoMessage(msg);
 }
 
-// Not matching yet
 cGZWinCustom::~cGZWinCustom() {
+    Shutdown();
 }

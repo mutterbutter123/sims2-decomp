@@ -107,17 +107,19 @@ void cTSUIPhoneBookEntryNeighbor::SetChemistryScore(long score) {
     mChemistryScore = score;
 }
 
-// Not matching yet
 char cTSUIPhoneBookEntryNeighbor::CompareByRelationship(cITSUIPhoneBookEntryNeighbor* other) {
     if (other) {
         if (mFlag86 || mFlag87) {
             if (!other->GetFlag86() && !other->GetFlag87()) return -1;
+            if (mRelationshipScore < other->GetRelationshipScore()) return 1;
+            if (mRelationshipScore > other->GetRelationshipScore()) return -1;
+            return CompareByName(other);
         } else {
             if (other->GetFlag86() || other->GetFlag87()) return 1;
+            if (mRelationshipScore < other->GetRelationshipScore()) return 1;
+            if (mRelationshipScore > other->GetRelationshipScore()) return -1;
+            return CompareByName(other);
         }
-        if (mRelationshipScore < other->GetRelationshipScore()) return 1;
-        if (mRelationshipScore > other->GetRelationshipScore()) return -1;
-        return CompareByName(other);
     }
     return 0;
 }
