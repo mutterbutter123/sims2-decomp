@@ -1,5 +1,6 @@
 // cTSUserToolRoofPattern: the build tool that applies roof patterns.
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 // guess: class, member and method names are inferred from behaviour.
 class cIGZMessage2;
@@ -21,11 +22,6 @@ public:
     cVariantRef& operator=(cIGZUnknown* other);
 
     cITSStateRenderer* mPtr;  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cITSUserTool : public cIGZMessageTarget2 {

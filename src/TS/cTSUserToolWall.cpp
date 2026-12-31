@@ -2,11 +2,8 @@
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cVector3.h"
 
-struct cVector3 {  // guess
-    cVector3() {}
-    float x, y, z;
-};
 struct cRZPoint { int x, y; };
 
 __forceinline int FloatToOrdered(float f) {  // guess
@@ -228,7 +225,6 @@ public:
 
     uint32 mUnknown30[8];
 };
-
 
 class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
 public:

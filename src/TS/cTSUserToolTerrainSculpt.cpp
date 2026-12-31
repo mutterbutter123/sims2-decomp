@@ -4,6 +4,9 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 template <class T>
 class cRefHolder {  // guess
@@ -18,11 +21,6 @@ public:
     T* mPtr;
 };
 
-struct cVector3 {  // guess
-    cVector3() {}
-    cVector3(const cVector3& o) : x(o.x), y(o.y), z(o.z) {}
-    float x, y, z;
-};
 struct cPosition { float x, y, z; };  // guess
 struct cQuaternion;  // guess
 struct cRZPoint { int x, y; };
@@ -208,8 +206,6 @@ public:
     virtual void Standard05(); virtual void Standard06(); virtual void Standard07(); virtual void Standard08();
     virtual uint32 GetData1();  // guess
 };
-class cIGZMessage2 : public cIGZUnknown {
-};
 
 struct cTerrainBrushContext {  // guess
     char mUnknown00[0xc];
@@ -251,30 +247,6 @@ __forceinline int FastCeil(float value) {  // guess
     return result;
 }
 
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-cIGZAllocator* GetAllocator();  // guess
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
-
 class cRZSettingKey : public std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > {  // guess
 public:
     cRZSettingKey(const char* name);
@@ -305,11 +277,6 @@ public:
     cSettingsRef();
     ~cSettingsRef();
     cITSSettings* operator->() const { return static_cast<cITSSettings*>(mPtr); }
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cITSUserTool : public cIGZMessageTarget2 {

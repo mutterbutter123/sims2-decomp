@@ -4,6 +4,7 @@
 
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 struct cTSLocation;  // guess
 struct tDirection {  // guess
@@ -65,14 +66,6 @@ public:
     T* mPtr;
 };
 
-class cIGZMessage2 : public cIGZUnknown {
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cITSUserToolUndoable : public cIGZUnknown {
 public:
     virtual bool Init() = 0;  // guess
@@ -123,7 +116,6 @@ public:
 
     int mUnknown08[19];  // guess
 };
-
 
 class cTSUserToolUndoableObject : public cTSUserToolUndoable {  // guess
 public:

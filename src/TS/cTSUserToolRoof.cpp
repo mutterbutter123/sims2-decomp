@@ -1,6 +1,7 @@
 // cTSUserToolRoof: the build tool for roofs.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 struct cVector3 {  // guess
     cVector3() {}
@@ -108,11 +109,6 @@ cTSSound* GetSound();
 
 bool IsToolPaused();
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cITSUserTool : public cIGZMessageTarget2 {
 public:
     virtual bool Init(cIGZVariant* args);
@@ -201,7 +197,6 @@ public:
     virtual bool Shutdown();
     void StopCursor();  // guess
 };
-
 
 class cITSRoofProduct {  // guess
 public:
