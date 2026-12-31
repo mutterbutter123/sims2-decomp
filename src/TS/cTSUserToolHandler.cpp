@@ -5,13 +5,11 @@
 #include <set>
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 class cIGZWin;
 class cIGZVariant;
 class cGZMessage;
-
-class cIGZMessage2 : public cIGZUnknown {  // guess
-};
 
 class cRZRefCount {
 public:
@@ -37,11 +35,6 @@ public:
     virtual void FlushKeyEvents();    // guess
     virtual bool IsDone();  // guess
     virtual uint32 GetID();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cITSUserToolHandler : public cIGZUnknown {  // guess

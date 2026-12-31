@@ -1,4 +1,6 @@
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 #include <vector>
 #include <cmath>
 
@@ -25,7 +27,6 @@ public:
     T* mPtr;
 };
 
-struct cVector3 { float x, y, z; };  // guess
 struct cPosition { float x, y, z; };  // guess
 class cIGZEffect;  // guess
 class cITSStateRenderer;  // guess
@@ -154,11 +155,6 @@ public:
     virtual void View80(int value);  // guess
 };
 cITSStateRenderer* ConvertRenderer(void* renderer);  // guess
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserTool : public cIGZMessageTarget2 {
 public:
@@ -776,11 +772,7 @@ public:
     virtual void Arg77();
     virtual cITSObject** GetObjectValue();  // guess
 };
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
+
 class cIClassFactory : public cIGZUnknown {  // guess
 public:
     virtual bool CreateInstance(uint32 id, void** out);  // guess
@@ -1707,7 +1699,6 @@ void cTSUserToolElevator::Tool95(cITSObject* object) {
     factory->CreateInstance(0xec167825, (void**)mFieldF8.AsPPObj());
 }
 
-
 void cTSUserToolObject::SetFlag50() {
     mbFlag50 = true;
 }
@@ -1747,7 +1738,6 @@ bool IsObjectType(cITSObject* object, bool allowOthers) {  // guess
     return false;
 }
 
-
 void cTSUserToolObject::UpdatePlacement() {
     int count = (int)mStatus.mVector.size();
     for (int i = 0; i < count; i++) {
@@ -1760,7 +1750,6 @@ void cTSUserToolObject::UpdatePlacement() {
     }
     mStatus.mVector.clear();
 }
-
 
 bool CheckCatalogState(cITSObject* object) {  // guess
     if (!object)
@@ -1776,7 +1765,6 @@ bool CheckCatalogState(cITSObject* object) {  // guess
     }
     return true;
 }
-
 
 bool cTSUserToolObject::DoBaseMessage(cIGZMessage2* message) {
     if (((cIGZWin*)this)->cIGZWin::Win163(message))
@@ -1816,7 +1804,6 @@ bool cTSUserToolObject::DoBaseMessage(cIGZMessage2* message) {
     }
     return false;
 }
-
 
 void cTSUserToolObject::CallHost19() {
     PrepareCallHost19();
@@ -1858,14 +1845,12 @@ void cTSUserToolObject::CallHost19() {
     mUnknown13c[2] = 0;
 }
 
-
 void cTSUserToolObject::AddStatusEntry() {
     cStatusEntry entry;
     entry.mData[0] = GetRendererFor(gStatusRendererA);
     entry.mData[1] = GetRendererFor(gStatusRendererB);
     mStatus.mVector.push_back(entry);
 }
-
 
 // Not matching yet
 bool cTSUserToolObject::Grabbable(cIObject* object) {
@@ -1902,7 +1887,6 @@ bool cTSUserToolObject::Grabbable(cIObject* object) {
     return result;
 }
 
-
 bool cTSUserToolObject::CheckLocationFree(cITSObject* object, const cTSLocation* location) {
     if (!object)
         return false;
@@ -1924,7 +1908,6 @@ bool cTSUserToolObject::CheckLocationFree(cITSObject* object, const cTSLocation*
     }
     return found;
 }
-
 
 bool cTSUserToolObject::CheckLocationBlocked(cITSObject* object, const cTSLocation* location) {
     if (!object)
@@ -1960,7 +1943,6 @@ bool cTSUserToolObject::CheckLocationBlocked(cITSObject* object, const cTSLocati
     return found;
 }
 
-
 void cTSUserToolObject::ProcessValue(cPartOwner* owner, int index, cITSObject* object) {
     if (!mValue.mPtr) {
         object->Obj09(0xfa1c39f7, 0xfa1c39ed, mValue.ReleaseAndGet());
@@ -1980,7 +1962,6 @@ void cTSUserToolObject::ProcessValue(cPartOwner* owner, int index, cITSObject* o
     }
     mValue.mPtr->Obj96(6, 1);
 }
-
 
 void cTSUserToolObject::UpdateDirection(const cTSLocation& location) {
     if (!HasObject())
@@ -2016,7 +1997,6 @@ void cTSUserToolObject::UpdateDirection(const cTSLocation& location) {
     }
     SetVisibleState(ok);
 }
-
 
 // Not matching yet
 bool CreateElevatorRenderer(const char* name, void** out) {

@@ -2,6 +2,8 @@
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
 
 class cIGZString;
 typedef unsigned char uint8;
@@ -15,12 +17,6 @@ struct cCellRect {  // guess
 };
 
 bool __stdcall GetDraggedFrontEdge(const cLotPoint& start, const cLotPoint& point, long& edge);  // guess
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
@@ -113,11 +109,6 @@ public:
     virtual uint32* GetValue();  // guess
 };
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
-
 class cITSUserTool : public cIGZMessageTarget2 {
 public:
     virtual bool Init(cIGZVariant* args) = 0;
@@ -196,19 +187,6 @@ struct cNeighborRef {  // guess
         if (mPtr) mPtr->Release();
     }
     cIGZUnknown* mPtr;  // guess
-};
-
-template <class T>
-class cRZAllocator {  // guess
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 typedef std::vector<cNeighborRef, cRZAllocator<cNeighborRef> > tNeighborList;  // guess

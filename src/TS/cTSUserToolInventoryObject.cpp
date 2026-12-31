@@ -1,6 +1,7 @@
 // cTSUserToolInventoryObject: places an object taken from the inventory.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 class cIGZVariant;
 class cITSObject;
@@ -9,12 +10,6 @@ struct cVector3 {  // guess
     cVector3() {}
     cVector3(const cVector3& o) : x(o.x), y(o.y), z(o.z) {}
     float x, y, z;
-};
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
 };
 
 class cTSWantMessage {  // guess
@@ -481,11 +476,6 @@ public:
     virtual void Effect06();
     virtual void Effect07();
     virtual void Update();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cTSUserToolObject : public cIGZMessageTarget2 {

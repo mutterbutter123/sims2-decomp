@@ -1,14 +1,9 @@
 // cTSUserToolEvictFamily: the neighborhood tool that moves a family out of its lot.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 class cIGZVariant;
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
 
 class cITSLotType {  // guess
 public:
@@ -139,11 +134,6 @@ public:
     virtual void Owner16();
     virtual void Owner17();
     virtual void SetStatus(int a, int b);  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cITSUserTool : public cIGZMessageTarget2 {
