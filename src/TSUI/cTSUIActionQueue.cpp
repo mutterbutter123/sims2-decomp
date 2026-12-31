@@ -163,6 +163,16 @@ void cTSUIActionQueue::SetSizeNeededBySimChooser(long size) {
     if (size + 8 > mSize) mSize = size + 8;
 }
 
+void cTSUIActionQueue::RecycleIcons() {
+    for (cRefHolder<cITSUIActionIcon> icon : mIcons) {
+        if (icon) {
+            icon->Hide();
+            mRemovedIcons.push_back(icon);
+        }
+    }
+    mIcons.clear();
+}
+
 void cTSUIActionQueue::DestroyAllActionIcons() {
     RecycleIcons();
     for (cRefHolder<cITSUIActionIcon> icon : mRemovedIcons) {
