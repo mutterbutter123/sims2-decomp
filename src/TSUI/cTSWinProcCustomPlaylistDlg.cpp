@@ -16,6 +16,10 @@ struct cGZMessage {  // guess
 
 class cRZColor {  // guess
 public:
+    // Not matching yet
+    cRZColor() : mValue(0xff000000) {}  // guess
+    // Not matching yet
+    cRZColor(const cRZColor& other) : mValue(other.mValue) {}  // guess
     uint32 mValue;  // guess
 };
 
@@ -63,12 +67,12 @@ public:
     virtual void ZWin42();
     virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
     virtual void ZWin44();
-    virtual void ZWin45();
+    virtual bool GetChildInterfaceRecursive(uint32 id, uint32 iid, void** out);  // guess
     virtual void ZWin46();
     virtual void ZWin47();
     virtual void ZWin48();
     virtual int GetWidth();  // guess
-    virtual void ZWin50();
+    virtual int GetHeight();  // guess
     virtual void ZWin51();
     virtual void ZWin52();
     virtual void ZWin53();
@@ -130,15 +134,15 @@ public:
 class cIListBox : public cIGZUnknown {  // guess
 public:
     virtual cIGZWin* AsIGZWin();  // guess
-    virtual void List04();
-    virtual void List05();
-    virtual void List06();
-    virtual void List07();
+    virtual void List04(uint32 value);  // guess
+    virtual void List05(uint32 value);  // guess
+    virtual void List06(cIGZUnknown* font);  // guess
+    virtual void List07(uint32 value);  // guess
     virtual void List08();
     virtual void List09();
     virtual void List10();
     virtual void List11();
-    virtual void List12();
+    virtual uint32 List12();  // guess
     virtual void SetColumnWidth(int width);  // guess
     virtual void List14();
     virtual void List15();
@@ -170,6 +174,15 @@ public:
     virtual void List41();
     virtual void List42();
     virtual int List43();  // guess
+    virtual void List44();
+    virtual void List45();
+    virtual void List46();
+    virtual void List47();
+    virtual void List48(cRZColor color, bool enabled);  // guess
+    virtual void List49();
+    virtual void List50();
+    virtual void List51();
+    virtual void List52(uint32 a, uint32 b, cIGZUnknown* arrows, cIGZUnknown* container, cIGZUnknown* thumb, uint32 flags);  // guess
 };
 
 class cITSWinFactory : public cIGZUnknown {  // guess
@@ -552,4 +565,20 @@ void cTSWinProcCustomPlaylistDialog::UpdateList() {
     dialog->Show(window.AsPPObj());
     dialog->RunModal();
     FillList();
+}
+
+bool cTSWinProcCustomPlaylistDialog::GetAndConfigureDefaultListBox(uint32 id, uint32 iid, void** out) {
+    if (mWindow) {
+        cRZAutoRefCount<cIListBox> list;
+        if (mWindow->GetChildInterfaceRecursive(id, 0xac17ce2e, reinterpret_cast<void**>(list.AsPPObj()))) {
+            list->List06(mFont);
+            list->List05(mRowHeight);
+            list->List04(list->AsIGZWin()->GetHeight() / list->List12());
+            list->List07(1);
+            list->List52(1, 0, mScrollArrows, mScrollContainer, mScrollThumb, 3);
+            list->List48(mSelectedRowColor, false);
+            return list->QueryInterface(iid, out);
+        }
+    }
+    return false;
 }
