@@ -286,3 +286,7 @@ bool cTSUISimEditor::IsBufferPixelTransparent(int x, int y) {
     EndChildList(children);
     return hit == 0;
 }
+
+cTSUISimEditorBase* CreateTSUISimEditor() {  // guess
+    return new cTSUISimEditor;
+}

@@ -864,3 +864,7 @@ bool cTSWinProcCreatePhotoAlbum::Hide() {
     }
     return true;
 }
+
+cITSWinProcCreatePhotoAlbum* CreateTSWinProcCreatePhotoAlbum() {  // guess
+    return new cTSWinProcCreatePhotoAlbum;
+}

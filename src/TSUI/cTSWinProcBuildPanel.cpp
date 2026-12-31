@@ -717,3 +717,7 @@ bool cTSWinProcBuildPanel::onBtnToggledID(cIGZWin* window, const cGZMessage& mes
     }
     return true;
 }
+
+cITSWinProcBuildPanel* CreateTSWinProcBuildPanel() {  // guess
+    return new cTSWinProcBuildPanel;
+}

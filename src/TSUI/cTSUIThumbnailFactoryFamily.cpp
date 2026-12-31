@@ -233,3 +233,7 @@ bool cTSUIThumbnailFactoryFamily::DoMessage(cIGZMessage2* message) {
     }
     return false;
 }
+
+cITSUIThumbnailFactory* CreateTSUIThumbnailFactoryFamily() {  // guess
+    return new cTSUIThumbnailFactoryFamily;
+}

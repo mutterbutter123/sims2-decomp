@@ -163,3 +163,7 @@ cTSUIThumbnailFactoryAwning::cTSUIThumbnailFactoryAwning() {}
 cTSUIThumbnailFactoryObject::cTSUIThumbnailFactoryObject() {}
 
 cTSUIThumbnailFactorySimHeadShadow::cTSUIThumbnailFactorySimHeadShadow() {}
+
+cITSUIThumbnailFactory* CreateTSUIThumbnailFactoryObject() {  // guess
+    return new cTSUIThumbnailFactoryObject;
+}

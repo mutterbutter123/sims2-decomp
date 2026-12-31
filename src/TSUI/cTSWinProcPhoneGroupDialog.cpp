@@ -1048,3 +1048,7 @@ bool cTSWinProcPhoneGroupDialog::AddEntryToMemberListBox(uint32 id) {
 void cTSWinProcPhoneGroupDialog::UpdateMaxMembersCaption() {
     if (mCaption) mCaption->AsIGZWin()->Disable();
 }
+
+cITSWinProcPhoneGroupDialog* CreateTSWinProcPhoneGroupDialog() {  // guess
+    return new cTSWinProcPhoneGroupDialog;
+}

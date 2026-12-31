@@ -420,3 +420,7 @@ void cTSWinProcGoOnHoneymoonDialog::SetTarget(void* target) {
     mStatus = 0;
     mResult = static_cast<cITSResultList*>(target);
 }
+
+cITSWinProcGoOnHoneymoonDialog* CreateTSWinProcGoOnHoneymoonDialog() {  // guess
+    return new cTSWinProcGoOnHoneymoonDialog;
+}

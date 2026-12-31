@@ -597,3 +597,7 @@ void cTSWinProcFindRoommateDialog::UpdateButtons() {
         mList->SelectRow(row, true, true, false);
     }
 }
+
+cITSWinProcFindRoommateDialog* CreateTSWinProcFindRoommateDialog() {  // guess
+    return new cTSWinProcFindRoommateDialog;
+}

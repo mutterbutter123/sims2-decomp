@@ -760,3 +760,7 @@ uint32 cTSWinProcPhoneBookServices::GetSelectedService() {
 }
 
 cTSWinProcPhoneBookServices::~cTSWinProcPhoneBookServices() throw() {}  // guess
+
+cITSWinProcPhoneBookServices* CreateTSWinProcPhoneBookServices() {  // guess
+    return new cTSWinProcPhoneBookServices;
+}
