@@ -23,6 +23,7 @@ public:
 
 class cTSEffectsCollection : public cITSEffectsCollection {
 public:
+    cTSEffectsCollection();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -49,6 +50,7 @@ public:
 
 class cGZPersistResource : public cIGZPersistResource {
 public:
+    cGZPersistResource();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -77,8 +79,11 @@ public:
     uint32 mUnknownAC[3];  // guess
 };
 
-// guess: stands in for the constructor, so that the vtables and their thunks are emitted
-cTSEffectsResource::cTSEffectsResource() {}
+cTSEffectsResource::cTSEffectsResource() {
+    mUnknownAC[0] = 0;
+    mUnknownAC[1] = 0;
+    mUnknownAC[2] = 0;
+}
 
 bool cTSEffectsResource::QueryInterface(uint32 id, void** out) {
     switch (id) {
