@@ -225,6 +225,14 @@ bool cTSWinProcSimGridThumbnail::onAttach(cIGZWin* window, const cGZMessage& mes
     return true;
 }
 
+void cTSWinProcSimGridThumbnail::AddIcon(uint32 id) {
+    cRZAutoRefCount<cIGZUnknown> child;
+    if (mWindow->GetChildAsRecursive(id, 0x22ba0121, reinterpret_cast<void**>(child.AsPPObj()))) {
+        cRZAutoRefCount<cIGZUnknown>& icon = mIcons[id];
+        if (&child != &icon) icon = child.mPtr;
+    }
+}
+
 bool cTSWinProcSimGridThumbnail::onDetach(cIGZWin* window, const cGZMessage& message) {
     mMask = 0;
     mNeighborID = 0;

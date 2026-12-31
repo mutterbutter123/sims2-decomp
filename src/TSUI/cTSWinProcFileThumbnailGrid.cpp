@@ -315,6 +315,18 @@ bool cTSWinProcFileThumbnailGrid::IsTooBig(uint32 index) {
            (mMaxSize.mHeight > 0 && size.mHeight > mMaxSize.mHeight);
 }
 
+bool cTSWinProcFileThumbnailGrid::PopulateCell(sGridCell* cell, uint32 index) {
+    if (!cell->mWinProc || index >= GetItemCount()) return false;
+    cRZAutoRefCount<cTSWinProcFileThumbnail> thumbnail;
+    if (!cell->mWinProc->QueryInterface(0x50ede660, (void**)thumbnail.AsPPObj()))
+        return false;
+    sSize size;
+    if (mMaxSize != size) mFiles[index].ReadSize(mLoader.mPtr);
+    bool isTooBig = IsTooBig(index);
+    thumbnail->SetFile(&mFiles[index], index, isTooBig);
+    return true;
+}
+
 bool cTSWinProcFileThumbnailGrid::GetSelectedFile(cIGZString* path, bool* isTooBig) {
     uint32 index = static_cast<uint32>(GetSelectedKey());
     if (index == 0xffffffff || index >= GetItemCount()) return false;

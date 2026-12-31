@@ -120,6 +120,7 @@ public:
     virtual void Win162(); virtual void Win163(); virtual void Win164(); virtual void Win165();
     virtual void Win166(); virtual void Win167(); virtual void Win168(); virtual void Win169();
     virtual void Win170(); virtual void Win171(); virtual void Win172();
+    ~cIGZWin();
 };
 
 class cGZWin : public cIGZWin {
@@ -194,16 +195,8 @@ cGZWinToolTip::cGZWinToolTip() {
     mTipFlags = 0;
 }
 
-// Not matching yet
 cGZWinToolTip::~cGZWinToolTip() {
-    if (mpBuffer) {
-        mpBuffer->Release();
-        mpBuffer = 0;
-    }
-    if (mpFont) {
-        mpFont->Release();
-        mpFont = 0;
-    }
+    Shutdown();
 }
 
 bool cGZWinToolTip::Draw() {
