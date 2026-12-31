@@ -31175,6 +31175,7 @@
   "category": "game",
   "functions": {
    "??$_Emplace_one_at_back@F@?$vector@FV?$allocator@F@std@@@std@@AAEAAF$$QAF@Z": "a06df2de",
+   "??0cTSWinProcPhoneGroupDialog@@QAE@XZ": "a06ea878",
    "??1cTSWinProcPhoneGroupDialog@@UAE@XZ": "a06ea8c4",
    "??_GcTSWinProcPhoneGroupDialog@@UAEPAXI@Z": "a06ea8e7",
    "?Bind@cTSWinProcPhoneGroupDialog@@UAEXPAX0@Z": "a06ead5e",
@@ -33296,6 +33297,7 @@
  "src/TSUI/cTSWinTextNotification.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinTextNotification@@QAE@XZ": "a06c72e8",
    "??_GcTSWinTextNotification@@UAEPAXI@Z": "a06c7530",
    "?AddRef@cTSWinTextNotification@@WBEM@AEIXZ": "a06c7552",
    "?AsITSWinNotification@cTSWinTextNotification@@UAEPAVcITSWinNotification@@XZ": "a06c755d",
@@ -33309,6 +33311,7 @@
    "?Shutdown@cTSWinTextNotification@@UAE_NXZ": "a06c8654"
   },
   "locals": {
+   "__ehhandler$??0cTSWinTextNotification@@QAE@XZ": "a0d5ab25",
    "__ehhandler$?CreateTSWinTextNotification@@YAPAVcITSWinTextNotification@@XZ": "a0d5ab46"
   },
   "profile": "cpp_size"
