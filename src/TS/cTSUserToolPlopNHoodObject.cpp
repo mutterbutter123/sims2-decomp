@@ -3,6 +3,8 @@
 #include <string.h>
 
 #include "cRZString.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 struct cRZPoint {
     int x, y;
@@ -10,10 +12,6 @@ struct cRZPoint {
 
 struct cRZ2DPointFloat32 {
     float x, y;
-};
-
-struct cVector3 {  // guess
-    float x, y, z;
 };
 
 struct cCellRect {  // guess
@@ -42,12 +40,6 @@ public:
     operator T*() const { return mPtr; }
 
     T* mPtr;
-};
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
 };
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
@@ -597,11 +589,6 @@ class tProductPtr {  // guess
 public:
     tProductPtr& operator=(T* product);
     T* mPtr;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cITSUserTool : public cIGZMessageTarget2 {

@@ -4,127 +4,9 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual cIGZWin* GetChild(int index);  // guess
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void ChildRemove(cIGZWin* child);  // guess
-    virtual bool ChildDelete(cIGZWin* child);  // guess
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual cIGZWin* GetChildByID(uint32 id);  // guess
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win44();
-    virtual bool GetChildRecursive(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetWidth();  // guess
-    virtual int GetHeight();  // guess
-    virtual void Win51();
-    virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void SetArea(int left, int top, int right, int bottom);  // guess
-    virtual void Win65();
-    virtual void Move(int x, int y);  // guess
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual void Win78();
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void Win83();
-    virtual void ShowWindow(int value);  // guess
-    virtual void HideWindow();  // guess
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
+#include "cIGZWin.h"
 
 // Owning pointer whose out-parameter accessor drops the old reference.
 template <class T>
@@ -336,7 +218,7 @@ bool cTSWinProcGraphicsOptionsDialog::DoWinProcMessage(cIGZWin* window, cGZMessa
         if (mWindow) {
             cIGZWin* child = mWindow->GetChildByID(0xc000);
             if (child) {
-                child->SetArea(window->GetWidth() + (-10 - child->GetWidth()),
+                child->SetBounds(window->GetWidth() + (-10 - child->GetWidth()),
                                window->GetHeight() + (-10 - child->GetHeight()),
                                window->GetWidth() - 10, window->GetHeight() - 10);
             }
@@ -446,12 +328,12 @@ bool cTSWinProcGraphicsOptionsDialog::Initialize(cIGZWin** window) {
         if (*window) {
             cIGZWin* dialog = (*window)->GetChild(0);
             if (dialog) {
-                if (dialog->GetParentWindow()) dialog->GetParentWindow()->ChildRemove(dialog);
+                if (dialog->GetParentWindow()) dialog->GetParentWindow()->RemoveChild(dialog);
                 cWinRef<cIGZScriptedWindow> scripted;
                 if (dialog->QueryInterface(0x5386d516, scripted.AsPPVoid()) && scripted->SetWinProc(this)) {
                     cWinMgrRef winMgr;
                     if (winMgr.mPtr && winMgr.mPtr->GetMainWindow()) {
-                        dialog->Move((winMgr.mPtr->GetMainWindow()->GetWidth() - dialog->GetWidth()) / 2,
+                        dialog->SetPosition((winMgr.mPtr->GetMainWindow()->GetWidth() - dialog->GetWidth()) / 2,
                                      (winMgr.mPtr->GetMainWindow()->GetHeight() - dialog->GetHeight()) / 2);
                     }
                     return true;

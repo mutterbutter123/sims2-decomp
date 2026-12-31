@@ -3,12 +3,7 @@
 
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
+#include "cIGZMessage2.h"
 
 class cIGZVariant;
 
@@ -34,11 +29,6 @@ public:
     virtual cIGZUnknown* GetOccupantManager();  // guess
 };
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserTool : public cIGZMessageTarget2 {
 public:

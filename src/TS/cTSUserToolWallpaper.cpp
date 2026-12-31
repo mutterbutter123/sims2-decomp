@@ -1,5 +1,6 @@
 #include <set>
 #include <string.h>
+#include "cIGZMessage2.h"
 
  #include "cRZAutoRefCount.h"
 
@@ -322,11 +323,6 @@ public:
 };
 cTSSound* GetSound();  // guess
 extern const uint32 kWallpaperSound;  // guess
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserTool : public cIGZMessageTarget2 {
 public:

@@ -1,17 +1,7 @@
 // cTSUserToolUndoableNHoodObject: the undoable step for neighborhood objects.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
-
-class cIGZMessage2 : public cIGZUnknown {
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    virtual bool DoMessage(cIGZMessage2* message);
-};
+#include "cIGZMessage2.h"
 
 class cITSUserToolUndoable : public cIGZUnknown {
 public:

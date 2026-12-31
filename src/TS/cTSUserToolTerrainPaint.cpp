@@ -1,6 +1,8 @@
 #include <set>
 
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 template <class T>
 class cRefHolder {  // guess
@@ -14,11 +16,6 @@ public:
     T* mPtr;
 };
 
-struct cVector3 {  // guess
-    cVector3() {}
-    cVector3(const cVector3& o) : x(o.x), y(o.y), z(o.z) {}
-    float x, y, z;
-};
 struct cPosition { float x, y, z; };  // guess
 struct cQuaternion;  // guess
 struct cRZPoint { int x, y; };
@@ -125,11 +122,6 @@ struct cTerrainBrushContext {  // guess
     float mScale;         // guess
     char mUnknown10[0x18];
     unsigned char mHigh;  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cITSUserTool : public cIGZMessageTarget2 {

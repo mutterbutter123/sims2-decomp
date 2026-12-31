@@ -7,6 +7,7 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 // The engine's allocator for standard containers.
 template <class T>
@@ -943,11 +944,6 @@ public:
 
 class cIGZMessage2;
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cITSDataContainer : public cIGZUnknown {
 public:
     virtual void ContainerUnknown03();
@@ -1680,7 +1676,6 @@ int cTSWantSimulator::GetAspirationLevelN(cITSPerson* person) {
     return result;
 }
 
-
 cTSPersonWants* cTSWantSimulator::GetPersonWants(short id) {
     std::map<short, int>::iterator it = mPeople.find(id);
     if (it != mPeople.end()) return (cTSPersonWants*)it->second;
@@ -1700,8 +1695,6 @@ void cTSWantSimulator::AddDefaultMemory(short id) {
         store->AddMemory(want);
     }
 }
-
-
 
 bool WantCompare::operator()(cITSWantInstance* a, cITSWantInstance* b) const {
     uint32 typeA = a->GetType();
@@ -1793,7 +1786,6 @@ void GetTunableSkills(std::set<short>* skills) {
 bool WantScoreGreater(cITSWantInstance* a, cITSWantInstance* b) {  // guess
     return a->WantUnknown25() > b->WantUnknown25();
 }
-
 
 void cTSWantSimulator::ScoreCandidates(cITSPerson* person, std::vector<cITSWantInstance*>& candidates) {
     for (std::vector<cITSWantInstance*>::iterator it = candidates.begin(); it != candidates.end(); ++it) {

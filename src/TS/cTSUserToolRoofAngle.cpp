@@ -3,9 +3,11 @@
 
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 class cIGZString;
-struct cVector3 { float x, y, z; };  // guess
+
 struct cRZPoint { int x, y; };
 struct cTSLocation {  // guess
     long mX, mY, mLevel;
@@ -185,11 +187,6 @@ public:
     virtual void Shutdown();  // guess
 };
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cITSUserTool : public cIGZMessageTarget2 {
 public:
     virtual bool Init(cIGZVariant* args);
@@ -262,7 +259,6 @@ public:
 
     uint32 mUnknown30[8];
 };
-
 
 class cTSUserToolEyedropper : public cTSUserToolBuyBuild {
 public:

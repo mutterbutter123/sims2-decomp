@@ -2,14 +2,10 @@
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 class cIGZMessage2;
 class cIGZWin;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserToolUndoable : public cIGZUnknown {
 public:

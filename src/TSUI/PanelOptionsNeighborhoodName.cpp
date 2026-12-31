@@ -1,22 +1,10 @@
 // cTSUIPanelOptionsNeighborhoodName: the options panel page that shows and renames the neighborhood.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cGZMessage.h"
+#include "cRZRect.h"
 
 // guess: class, member and method names here are inferred from behaviour.
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-struct cRZRect {  // guess
-    int mLeft;
-    int mTop;
-    int mRight;
-    int mBottom;
-};
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:

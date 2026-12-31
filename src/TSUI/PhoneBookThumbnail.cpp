@@ -1,12 +1,7 @@
 #include <list>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    uint32 data;
-    uint32 data2;
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
 
 class cIGZWin;
 class cITSPerson;
@@ -15,19 +10,6 @@ class cNeighborhood;
 class cNeighborManager;
 class cITSNeighborhoodSystem;
 class cRZWinProc4;
-
-template <class T>
-class cRZAllocator {  // guess
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
 
 typedef std::list<uint32, cRZAllocator<uint32> > cUIntList;  // guess
 
@@ -529,11 +511,11 @@ bool cTSWinProcSetAspirationDialog::Shutdown(int a, int b) {
 }
 
 bool cTSWinProcSetAspirationDialog::onCommand(cIGZWin* window, cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData1) {
     case 0x287259f6:
         return DoWinProcMessage(window, message);
     case 0xafa46eb4:
-        return SetupDialog(message.data);
+        return SetupDialog(message.mData2);
     default:
         return cRZWinProc4::onCommand(window, message);
     }
@@ -541,7 +523,7 @@ bool cTSWinProcSetAspirationDialog::onCommand(cIGZWin* window, cGZMessage& messa
 
 bool cTSWinProcSetAspirationDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (window) {
-        switch (message.data) {
+        switch (message.mData2) {
         case 0x8002:
             return SetupDialog(0);
         case 0x9002:
@@ -553,8 +535,8 @@ bool cTSWinProcSetAspirationDialog::DoWinProcMessage(cIGZWin* window, cGZMessage
         case 0xa002:
             return SetupDialog(2);
         }
-        if ((message.data & 0xcdc0000) == 0xcdc0000) {
-            uint32 bit = 1 << (message.data - 1);
+        if ((message.mData2 & 0xcdc0000) == 0xcdc0000) {
+            uint32 bit = 1 << (message.mData2 - 1);
             if (mCatalogResource) {
                 if (mField50 != bit) {
                     mField50 = bit;
@@ -567,7 +549,7 @@ bool cTSWinProcSetAspirationDialog::DoWinProcMessage(cIGZWin* window, cGZMessage
                 }
                 UpdateState();
             }
-            SetRadioButtons(mWindow, 0xcdc0001, 9, message.data);
+            SetRadioButtons(mWindow, 0xcdc0001, 9, message.mData2);
         }
     }
     return false;
@@ -664,7 +646,7 @@ bool cTSWinProcNeighborsPhoneBookGridThumbnail::onAttach(cIGZWin* window, const 
 }
 
 bool cTSWinProcNeighborsPhoneBookGridThumbnail::onCommand(cIGZWin* window, cGZMessage& message) {
-    if (message.type == 0x287259f6 && message.data == 2) {
+    if (message.mData1 == 0x287259f6 && message.mData2 == 2) {
         if (mButton && mButton->GetSound()) PlayCatalogSound(mButton->GetSound(), 3, 0xcd21120b, mUnknown0c, 0);
         return true;
     }

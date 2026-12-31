@@ -2,6 +2,7 @@
 #include <map>
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 struct cWallPattern {  // guess
     long mID;
@@ -169,14 +170,6 @@ public:
     virtual cITSApplication* App062();  // guess
 };
 cITSApplication* GetApplication();  // guess
-
-class cIGZMessage2 : public cIGZUnknown {
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserToolUndoable : public cIGZUnknown {
 public:

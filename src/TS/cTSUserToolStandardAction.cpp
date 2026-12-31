@@ -1,12 +1,10 @@
 // cTSUserToolStandardAction: the default live mode tool.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 struct cRZPoint {  // guess
     int x, y;
-};
-
-class cIGZMessage2 : public cIGZUnknown {
 };
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
@@ -151,11 +149,6 @@ public:
     virtual cITSNeighborManager* GetNeighborManager();  // guess
 };
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cTSMessageRegistration {
 public:
