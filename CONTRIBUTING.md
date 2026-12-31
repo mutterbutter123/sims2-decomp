@@ -344,7 +344,7 @@ By opening a pull request you dedicate your own contribution to the public domai
 
 - Never commit or post game files, machine code or disassembly, not even one line of it in a comment. Describe it in words.
 - No leaked source or confidential material, and no code copied from projects whose licence doesn't allow it. Names, types and method order from public sources are fine; say where they came from.
-- No inline assembly, raw bytes or tricks to steer the compiler: no `volatile`, `noexcept`, `throw()`, `goto`, pragmas or `noinline`. The one exception is `throw()` on a destructor, when the game's destructor calls `__EH_prolog` and yours doesn't (see [matching notes](docs/matching-notes.md)). GitHub's check refuses the rest; test with `python tools/check_rules.py`.
+- No inline assembly, raw bytes or tricks to steer the compiler: no `volatile`, `noexcept`, `throw()`, `goto`, pragmas or `noinline`. There are two exceptions, both explained in the [matching notes](docs/matching-notes.md): `throw()` on a destructor, when the game's destructor calls `__EH_prolog` and yours doesn't, and `volatile` on one field, `mRefCount` in `include/cAbstractBehaviorTypeT.h`. GitHub's check refuses the rest; test with `python tools/check_rules.py`.
 - No invented functions. If a function only matches when the file has a helper that the game doesn't, it isn't matched yet. An empty constructor marked `// guess` is fine when it only makes the compiler emit a class's tables.
 - Name source files with letters, digits, `_` and `-` only, such as `Gimex_size.cpp`, not `Gimex.size.cpp`. Use plain ASCII inside them.
 - Real functions that don't match yet may stay in the source with a `// Not matching yet` comment. Don't record them.
