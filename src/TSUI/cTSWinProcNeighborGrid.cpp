@@ -744,6 +744,12 @@ public:
     bool InitInternal();  // guess
     void UpdateInternal();  // guess
     void SetId(uint32 id);  // guess
+    void ShowPage1();  // guess
+    void ShowPage2();  // guess
+    void ShowPage3();  // guess
+    void ShowPage4();  // guess
+    void ShowPage5();  // guess
+    void HidePage5();  // guess
     void ClearId(uint32 id);  // guess
     void RefreshState();  // guess
     void UpdateState();   // guess
@@ -1780,4 +1786,39 @@ bool cTSWinProcGrid::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
 
 uint32 cTSWinProcManageBusiness::Release() {
     return cRZWinProc4::Release();
+}
+
+void SetRadioButtons(cIGZWin* window, uint32 first, int count, uint32 selected);
+
+void cTSWinProcManageBusiness::ClearId(uint32 id) {
+    if (!id) return;
+    uint32 page = (id & ~0xac00) | 0xab00;
+    SetButtonEnabled(mWindow, page, false);
+    for (uint32 i = 1; i <= 5; ++i) {
+        uint32 button = 0xac00 | i;
+        UpdateThumbnailButton(mWindow, button, false, 0);
+    }
+    typedef void (cTSWinProcManageBusiness::*Handler)();
+    static Handler handlers[] = {0, 0, 0, 0, &cTSWinProcManageBusiness::HidePage5};
+    uint32 index = (id & ~0xac00) - 1;
+    if (handlers[index]) (this->*handlers[index])();
+}
+
+void cTSWinProcManageBusiness::SetId(uint32 id) {
+    if (!id) return;
+    if (mId != id) ClearId(mId);
+    mId = id;
+    SetRadioButtons(mWindow, 0xab01, 5, (id & ~0xac00) | 0xab00);
+    for (uint32 i = 1; i <= 5; ++i) {
+        uint32 button = 0xac00 | i;
+        UpdateThumbnailButton(mWindow, button, id == button, 0);
+    }
+    typedef void (cTSWinProcManageBusiness::*Handler)();
+    static Handler handlers[] = {
+        &cTSWinProcManageBusiness::ShowPage1, &cTSWinProcManageBusiness::ShowPage2,
+        &cTSWinProcManageBusiness::ShowPage3, &cTSWinProcManageBusiness::ShowPage4,
+        &cTSWinProcManageBusiness::ShowPage5
+    };
+    uint32 index = (id & ~0xac00) - 1;
+    if (handlers[index]) (this->*handlers[index])();
 }
