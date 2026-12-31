@@ -33478,6 +33478,7 @@
    "__ehhandler$?AttributeIDs@?$cCompositionTreeNodeT@VcICompositionTreeNode@nGZSceneGraph@@VcCompositionTreeNodeImpl@2@@nGZSceneGraph@@UAE?AUcAttributeIDList@nGZEvent@@XZ": "a0d18b9e",
    "__ehhandler$?AttributeIDs@?$cLightRefNodeT@VcILightRefNode@nGZSceneGraph@@VcLightRefNodeImpl@2@@nGZSceneGraph@@UAE?AUcAttributeIDList@nGZEvent@@XZ": "a0d18b9e",
    "__ehhandler$?AttributeIDs@?$cShapeRefNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@UAE?AUcAttributeIDList@nGZEvent@@XZ": "a0d18b9e",
+   "__ehhandler$?AttributeIDs@?$cTransformNodeT@VcITransformNode@nGZSceneGraph@@VcTransformNodeImpl@2@@nGZSceneGraph@@UAE?AUcAttributeIDList@nGZEvent@@XZ": "a0d18b9e",
    "__ehhandler$?AttributeIDs@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAE?AUcAttributeIDList@nGZEvent@@XZ": "a0d18b9e",
    "__ehhandler$?Clone@?$cExplicitBoundNodeT@VcIExplicitBoundNode@nGZSceneGraph@@VcExplicitBoundNodeImpl@2@@nGZSceneGraph@@UAEXIIPAPAXPAVcICloneContext@2@@Z": "a0d720fc",
    "__ehhandler$?Clone@?$cLightRefNodeT@VcILightRefNode@nGZSceneGraph@@VcLightRefNodeImpl@2@@nGZSceneGraph@@UAEXIIPAPAXPAVcICloneContext@2@@Z": "a0d7312f",
