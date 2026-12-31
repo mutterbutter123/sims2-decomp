@@ -12727,10 +12727,12 @@
   "category": "game",
   "functions": {
    "??_GcTSArchiveWriter@@UAEPAXI@Z": "a0cc9d50",
-   "?AddFile@cTSArchiveWriter@@UAE_NPAX0PAI00@Z": "a0cc9e80"
+   "?AddFile@cTSArchiveWriter@@UAE_NPAX0PAI00@Z": "a0cc9e80",
+   "?AddRequiredPack@cTSArchiveWriter@@UAE_NABVcIGZString@@@Z": "a0cca090"
   },
   "locals": {
-   "__ehhandler$?AddFile@cTSArchiveWriter@@UAE_NPAX0PAI00@Z": "a0d8a920"
+   "__ehhandler$?AddFile@cTSArchiveWriter@@UAE_NPAX0PAI00@Z": "a0d8a920",
+   "__ehhandler$?AddRequiredPack@cTSArchiveWriter@@UAE_NABVcIGZString@@@Z": "a0d1958d"
   },
   "profile": "cpp"
  },
