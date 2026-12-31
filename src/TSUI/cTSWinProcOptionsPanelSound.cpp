@@ -1,60 +1,9 @@
 // cTSWinProcOptionsPanelSound: the sound page of the options dialog.
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;  // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void IGZWin_3();
-    virtual void IGZWin_4();
-    virtual void IGZWin_5();
-    virtual void IGZWin_6();
-    virtual void IGZWin_7();
-    virtual void IGZWin_8();
-    virtual void IGZWin_9();
-    virtual void IGZWin_10();
-    virtual void IGZWin_11();
-    virtual void IGZWin_12();
-    virtual void IGZWin_13();
-    virtual void IGZWin_14();
-    virtual void IGZWin_15();
-    virtual void IGZWin_16();
-    virtual void IGZWin_17();
-    virtual void IGZWin_18();
-    virtual void IGZWin_19();
-    virtual void IGZWin_20();
-    virtual void IGZWin_21();
-    virtual void IGZWin_22();
-    virtual void IGZWin_23();
-    virtual void IGZWin_24();
-    virtual void IGZWin_25();
-    virtual void IGZWin_26();
-    virtual void IGZWin_27();
-    virtual void IGZWin_28();
-    virtual void IGZWin_29();
-    virtual void IGZWin_30();
-    virtual void IGZWin_31();
-    virtual void IGZWin_32();
-    virtual void IGZWin_33();
-    virtual void IGZWin_34();
-    virtual void IGZWin_35();
-    virtual void IGZWin_36();
-    virtual void IGZWin_37();
-    virtual void IGZWin_38();
-    virtual void IGZWin_39();
-    virtual void IGZWin_40();
-    virtual void IGZWin_41();
-    virtual void IGZWin_42();
-    virtual void IGZWin_43();
-    virtual void IGZWin_44();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cIGZWin.h"
 
 class cIGZWinSlider : public cIGZUnknown {  // guess
 public:
@@ -80,12 +29,6 @@ public:
 struct cMessageValue {  // guess
     uint32 mType;  // guess
     uint32 mValue;  // guess
-};
-
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual void Message2_3();
-    virtual uint32 GetType();  // guess
 };
 
 class cIGZMessage2Standard : public cIGZMessage2 {  // guess
@@ -346,11 +289,6 @@ public:
     virtual void SetVisible(bool visible) = 0;  // guess
 };
 
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;  // guess
-};
-
 class cTSWinProcOptionsSubPanel : public cRZWinProc4, public cITSWinProcOptionsSubPanel,
                                   public cIGZMessageTarget2 {  // guess
 public:
@@ -540,7 +478,7 @@ void cTSWinProcOptionsPanelSound::ToggleCategoryButton(uint32 id) {
         for (uint32 i = 0; i < 6; i++) {
             uint32 buttonID = 0xd01 + i;
             cRZAutoRefCount<cIGZWinButton> button;
-            if (mWindow->GetChildAs(buttonID, 0x8810, (void**)button.AsPPObj()))
+            if (mWindow->GetChildAsRecursive(buttonID, 0x8810, (void**)button.AsPPObj()))
                 button->SetToggled(buttonID == id);
         }
         UpdateThumbnailButton(mWindow, 0xd07, id == 0xd06, 0);
@@ -553,7 +491,7 @@ void cTSWinProcOptionsPanelSound::SelectPanel(uint32 id) {
         for (uint32 i = 0; i < mPanelButtonCount; i++) {
             uint32 buttonID = 0x201 + i;
             cRZAutoRefCount<cIGZWinButton> button;
-            if (mWindow->GetChildAs(buttonID, 0x8810, (void**)button.AsPPObj()))
+            if (mWindow->GetChildAsRecursive(buttonID, 0x8810, (void**)button.AsPPObj()))
                 button->SetToggled(buttonID == id);
         }
     }

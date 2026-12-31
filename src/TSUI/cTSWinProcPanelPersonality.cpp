@@ -1,14 +1,8 @@
 // cTSWinProcPanelPersonality: the personality sub-panel of the control panel.
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;    // guess
-    uint32 mData1;   // guess
-    uint32 mData2;   // guess
-    uint32 mData3;   // guess
-};
-
-class cIGZMessage2 : public cIGZUnknown {};  // guess
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cWinPtr.h"
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
@@ -19,11 +13,6 @@ public:
     virtual void Standard07();
     virtual bool HasValue();  // guess
     virtual int GetData1();   // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message);  // guess
 };
 
 class cTSMessageRegistration {  // guess
@@ -234,19 +223,6 @@ public:
     SLOT(03) SLOT(04) SLOT(05) SLOT(06) SLOT(07)
 #undef SLOT
     virtual cITSNeighbor* GetNeighbor();  // guess
-};
-
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
 };
 
 class cITSHouse {  // guess

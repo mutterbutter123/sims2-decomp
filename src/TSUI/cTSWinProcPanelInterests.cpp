@@ -2,17 +2,10 @@
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cIGZString;  // guess
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {};  // guess
 
 // Owning pointer whose out-parameter accessor drops the old reference.
 template <class T>
@@ -53,11 +46,6 @@ public:
 class cITSWinProcGrid : public cIGZUnknown {  // guess
 public:
     virtual void Refresh() = 0;  // guess
-};
-
-class cIGZMessageTarget : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cGZMessage& message);
 };
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {  // guess
