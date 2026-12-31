@@ -2,9 +2,13 @@
 #include "IGZUnknown.h"
 
 class cITSMaterialSystem;  // guess
+class cITSMaterialNameManager;
+class cMaterialParser;  // guess
 
 namespace nGZSceneGraph {
 class cSceneTexture;  // guess
+class cDetailObject;  // guess
+class cRenderGroupRegistry;  // guess
 
 class cTextureManager : public cIGZUnknown {  // guess
 public:
@@ -37,6 +41,11 @@ public:
     virtual void System04();  // guess
     virtual cITSMaterialSystem* GetMaterialSystem();  // guess
     virtual cTextureManager* GetTextureManager();  // guess
+    virtual cRenderGroupRegistry* GetRenderGroupRegistry();  // guess
+    virtual cITSMaterialNameManager* GetMaterialNameManager();  // guess
+    virtual cDetailObject* GetDetailObject();  // guess
+    virtual void System10();  // guess
+    virtual cMaterialParser* GetMaterialParser();  // guess
 };
 }
 
@@ -82,4 +91,44 @@ cITSMaterialSystem* GetMaterialSystem() {  // guess
         gMaterialSystem = static_cast<nGZSceneGraph::cSceneGraphSystem*>(ref.mPtr)->GetMaterialSystem();
     }
     return gMaterialSystem;
+}
+
+cITSMaterialNameManager* gMaterialNameManager;  // guess
+
+cITSMaterialNameManager* GetMaterialNameManager() {
+    if (!gMaterialNameManager) {
+        cSceneGraphSystemRef ref;
+        gMaterialNameManager = static_cast<nGZSceneGraph::cSceneGraphSystem*>(ref.mPtr)->GetMaterialNameManager();
+    }
+    return gMaterialNameManager;
+}
+
+cMaterialParser* gMaterialParser;  // guess
+
+cMaterialParser* GetMaterialParser() {  // guess
+    if (!gMaterialParser) {
+        cSceneGraphSystemRef ref;
+        gMaterialParser = static_cast<nGZSceneGraph::cSceneGraphSystem*>(ref.mPtr)->GetMaterialParser();
+    }
+    return gMaterialParser;
+}
+
+nGZSceneGraph::cRenderGroupRegistry* gRenderGroupRegistry;  // guess
+
+nGZSceneGraph::cRenderGroupRegistry* GetRenderGroupRegistry() {  // guess
+    if (!gRenderGroupRegistry) {
+        cSceneGraphSystemRef ref;
+        gRenderGroupRegistry = static_cast<nGZSceneGraph::cSceneGraphSystem*>(ref.mPtr)->GetRenderGroupRegistry();
+    }
+    return gRenderGroupRegistry;
+}
+
+nGZSceneGraph::cDetailObject* gDetailObject;  // guess
+
+nGZSceneGraph::cDetailObject* GetDetailObject() {  // guess
+    if (!gDetailObject) {
+        cSceneGraphSystemRef ref;
+        gDetailObject = static_cast<nGZSceneGraph::cSceneGraphSystem*>(ref.mPtr)->GetDetailObject();
+    }
+    return gDetailObject;
 }
