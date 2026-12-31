@@ -126,7 +126,7 @@ public:
     virtual void Behavior03(uint32, uint32, uint32, uint32) = 0;  // guess
     virtual bool HandleRequest(unsigned long, unsigned long, const cIEventHeader&) = 0;
     virtual void Behavior05(uint32, uint32, uint32) = 0;  // guess
-    virtual void Behavior06(uint32, uint32, uint32) = 0;  // guess
+    virtual bool Behavior06(uint32, uint32, uint32) = 0;  // guess
     virtual void Behavior07() = 0;                        // guess
     virtual void Behavior08(uint32, uint32, uint32) = 0;  // guess
     virtual void Behavior09(uint32, uint32, uint32) = 0;  // guess
@@ -188,7 +188,7 @@ public:
     virtual uint32 Release();
     virtual void Behavior03(uint32, uint32, uint32, uint32);
     virtual void Behavior05(uint32, uint32, uint32);
-    virtual void Behavior06(uint32, uint32, uint32);
+    virtual bool Behavior06(uint32, uint32, uint32);
     virtual void Behavior07();
     virtual void Behavior08(uint32, uint32, uint32);
     virtual void Behavior09(uint32, uint32, uint32);
@@ -234,11 +234,6 @@ public:
     virtual void Controller01();  // guess
     virtual void Controller02();  // guess
 
-    typedef std::map<uint32, nGZEvent::cAttributeInfo, std::less<uint32>,
-                     cRZAllocator<std::pair<const uint32, nGZEvent::cAttributeInfo> > > tAttributeMap;  // guess
-    static tAttributeMap& Attributes(uint32 id = 0,
-                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
-
     int mUnknown08[20];  // guess
 };
 
@@ -265,6 +260,10 @@ public:
     virtual void SetCOI(const cVector3& coi);
     virtual void ResetCameraCOIOffset(nGZSceneGraph::cIViewerRefNode* viewer);
 
+    typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes(unsigned long id = 0,
+                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
+
     cVector3 mCOIOffset;              // guess
     cVector3 mCOI;                    // guess
     int mUnknown70[5];                // guess
@@ -283,6 +282,25 @@ public:
     float mUnknownD4;                 // guess
     float mUnknownD8;                 // guess
 };
+
+nGZEvent::cAttributeInfo gDefaultMouseAttributeInfo;  // guess
+
+void RegisterMouseAttributes();                        // guess
+cTSCameraMouseController::tAttributeMap& InheritedMouseAttributes();  // guess
+
+// Not matching yet
+cTSCameraMouseController::tAttributeMap& cTSCameraMouseController::Attributes(
+    unsigned long id, const nGZEvent::cAttributeInfo& info) {
+    RegisterMouseAttributes();
+    static tAttributeMap sAttributes(InheritedMouseAttributes());
+    if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
+    return sAttributes;
+}
+
+nGZEvent::cAttributeInfo cTSCameraMouseController::AttributeInfo(unsigned long id) {
+    tAttributeMap::iterator it = Attributes().find(id);
+    return it != Attributes().end() ? it->second : gDefaultMouseAttributeInfo;
+}
 
 uint32 cTSCameraMouseController::NumAttributes() {
     return Attributes().size();

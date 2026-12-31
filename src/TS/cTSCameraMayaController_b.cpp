@@ -87,7 +87,7 @@ public:
     virtual void Behavior03(uint32, uint32, uint32, uint32) = 0;  // guess
     virtual bool HandleRequest(unsigned long, unsigned long, const cIEventHeader&) = 0;
     virtual void Behavior05(uint32, uint32, uint32) = 0;  // guess
-    virtual void Behavior06(uint32, uint32, uint32) = 0;  // guess
+    virtual bool Behavior06(uint32, uint32, uint32) = 0;  // guess
     virtual void Behavior07() = 0;                        // guess
     virtual void Behavior08(uint32, uint32, uint32) = 0;  // guess
     virtual void Behavior09(uint32, uint32, uint32) = 0;  // guess
@@ -145,7 +145,7 @@ public:
     virtual uint32 Release();
     virtual void Behavior03(uint32, uint32, uint32, uint32);
     virtual void Behavior05(uint32, uint32, uint32);
-    virtual void Behavior06(uint32, uint32, uint32);
+    virtual bool Behavior06(uint32, uint32, uint32);
     virtual void Behavior07();
     virtual void Behavior08(uint32, uint32, uint32);
     virtual void Behavior09(uint32, uint32, uint32);
