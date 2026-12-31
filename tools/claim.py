@@ -37,7 +37,8 @@ def api(path, data=None, pages=False, method="POST"):
 
 def remaining():
     done = {a for unit in project.load("units.json").values() for a in unit["functions"].values()}
-    return {f"{a:08x}": row[0] for a, row in project.load_index().items() if f"{a:08x}" not in done}
+    skip = project.skipped()
+    return {f"{a:08x}": row[0] for a, row in project.load_index().items() if f"{a:08x}" not in done and a not in skip}
 
 
 def address(issue):
