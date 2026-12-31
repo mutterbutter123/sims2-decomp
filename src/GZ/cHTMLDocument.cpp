@@ -195,6 +195,16 @@ public:
     void ResetDocument();                        // guess
     void SetParseState(long state);              // guess
     bool ParseSGMLDocument();                    // guess
+    bool ParseHead();                            // guess
+    void ParseBody();                            // guess
+    void Unload();                               // guess
+    void ParseA03c24();                          // guess
+    void ParseA05303();                          // guess
+    void ParseA055a5();                          // guess
+    void ParseA05679(long value);                // guess
+    void ParseA059ec();                          // guess
+    void ParseA060e1();                          // guess
+    void ParseA067f9();                          // guess
     void BuildLayout(cRZString& url, cHTMLLayoutRoot* root);  // guess
     void InitTagList();                          // guess
     void FinishLayout();                         // guess
@@ -302,6 +312,59 @@ bool cHTMLDocument::Reparse() {
 void cHTMLDocument::SetOriginalBaseURL(const cRZString& url) {
     SetBaseURL(url);
     Reparse();
+}
+
+bool cHTMLDocument::ParseHead() {
+    if (mDocumentType == 6)
+        SetParseState(1);
+    for (;;) {
+        switch (mDocumentType) {
+        case 7:
+            return true;
+        case 10:
+            ParseA067f9();
+            break;
+        case 12:
+            ParseA03c24();
+            break;
+        case 13:
+            ParseA060e1();
+            break;
+        case 15:
+            ParseA055a5();
+            break;
+        case 16:
+            ParseA05303();
+            break;
+        case 17:
+            break;
+        case 0x39:
+            ParseA05679(0);
+            break;
+        case 0x3c:
+            ParseA059ec();
+            break;
+        default:
+            Unload();
+            return true;
+        }
+        SetParseState(1);
+    }
+}
+
+bool cHTMLDocument::ParseSGMLDocument() {
+    mRoot = new cHTMLLayoutRoot(sColor21, sColor22, sColor23);
+    AbortAllImageRequests();
+    if (mDocumentType == 4)
+        SetParseState(0);
+    ParseHead();
+    AbortAllImageRequests();
+    SetParseState(0);
+    ParseBody();
+    SetParseState(1);
+    if (mDocumentType != 5)
+        Unload();
+    return true;
 }
 
 bool cHTMLDocument::ParseHTMLDocument() {

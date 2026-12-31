@@ -164,10 +164,24 @@ class cTSTreeConstant : public cITSTreeConstant {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
+    virtual uint32 Release();  // guess
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
+    virtual void Slot05();  // guess
+    virtual void Slot06();  // guess
+    virtual void Slot07();  // guess
+    virtual void Slot08();  // guess
+    virtual cIGZString* GetName();  // guess
+    virtual cIGZString* GetDescription();  // guess
+    virtual void SetName(const char* value);  // guess
+    virtual void SetDescription(const char* value);  // guess
+    virtual unsigned short GetValue();  // guess
+    virtual void SetValue(unsigned short value);  // guess
     virtual bool GetRange(short* low, short* high);
     virtual void SetRange(short low, short high);
+    virtual void SetHasRange(bool value);  // guess
+    virtual void CopyFrom(cTSTreeConstant* other);
+    virtual ~cTSTreeConstant();
 
     uint32 mRefCount;      // guess
     long mIndex;           // guess
@@ -247,4 +261,24 @@ bool cTSTreeConstant::GetRange(short* low, short* high) {
 void cTSTreeConstant::SetRange(short low, short high) {
     mMinimum = low;
     mMaximum = high;
+}
+
+// Not matching yet
+cTSTreeConstant::~cTSTreeConstant() {
+}
+
+void cTSTreeConstant::CopyFrom(cTSTreeConstant* other) {
+    if (!other)
+        return;
+    SetName(other->GetName()->ToChar());
+    SetDescription(other->GetDescription()->ToChar());
+    SetValue(other->GetValue());
+    short low = 0;
+    short high = 0;
+    if (other->GetRange(&low, &high)) {
+        SetRange(low, high);
+        SetHasRange(true);
+    } else {
+        SetHasRange(false);
+    }
 }

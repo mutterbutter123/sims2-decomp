@@ -205,7 +205,7 @@ public:
     virtual void SetFEnv(int index);  // guess
     virtual void SetMetatable(int index);  // guess
     virtual void Call(int arguments, int results);  // guess
-    virtual void LuaThread72();  // guess
+    virtual int LuaThread72(int a, int b, int c, int d);  // guess
     virtual int DoFile(char* fileName);  // guess
     virtual int DoString(char* text);  // guess
     virtual int DoBuffer(const char* buffer, unsigned int size, const char* name);  // guess
@@ -218,18 +218,18 @@ public:
     virtual int Next(int index);  // guess
     virtual void Concat(int count);  // guess
     virtual void RegisterFunction(int (*function)(lua_State*), const char* name);  // guess
-    virtual void LuaThread85();  // guess
+    virtual int UpvalueIndex(int upvalue);  // guess
     virtual void SetGlobal(char* name);  // guess
     virtual void GetGlobal(char* name);  // guess
     virtual int Ref();  // guess
     virtual void GetRef(int reference);  // guess
     virtual void Unref(int reference);  // guess
     virtual void LuaThread91();  // guess
-    virtual void LuaThread92();  // guess
-    virtual void LuaThread93();  // guess
-    virtual int GetTagType(int tag);  // guess
+    virtual void GetTagMethod(int tag, char* event);  // guess
+    virtual void SetTagMethod(int tag, char* event);  // guess
+    virtual int NewTag();  // guess
     virtual void SetTag(int tag);  // guess
-    virtual int CreateTag(int type);  // guess
+    virtual int CopyTagMethods(int toTag, int fromTag);  // guess
     virtual int CloneTag(int tag);  // guess
     virtual void PushUserTag(void* pointer, int tag);  // guess
     virtual void* UnboxUserTag(int index);  // guess
@@ -242,6 +242,10 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual int UpvalueIndex(int upvalue);  // guess
+    virtual void SetTagMethod(int tag, char* event);  // guess
+    virtual void GetTagMethod(int tag, char* event);  // guess
+    virtual int CopyTagMethods(int toTag, int fromTag);  // guess
     virtual bool IsValid();  // guess
     virtual bool Destroy();  // guess
     virtual long GetThreadStatus();  // guess
@@ -430,6 +434,43 @@ public:
     cGZLua5ThreadMap mThreads;           // 0x0c  guess
     tLuaErrorReporter mErrorReporter;    // 0x40  guess
 };
+
+int TagCopyCallback(lua_State*);  // guess
+int TagSetCallback(lua_State*);  // guess
+int TagGetCallback(lua_State*);  // guess
+
+int cGZLua5Thread::UpvalueIndex(int upvalue) {
+    cGZLuaAutoLock lock;
+    return -10001 - upvalue;
+}
+
+int cGZLua5Thread::CopyTagMethods(int toTag, int fromTag) {
+    cGZLuaAutoLock lock;
+    PushCClosure(TagCopyCallback, 0);
+    lua_pushnumber(mState, toTag);
+    lua_pushnumber(mState, fromTag);
+    LuaThread72(2, 0, 0, 1);
+    return toTag;
+}
+
+void cGZLua5Thread::SetTagMethod(int tag, char* event) {
+    cGZLuaAutoLock lock;
+    PushCClosure(TagSetCallback, 0);
+    lua_pushnumber(mState, tag);
+    lua_pushstring(mState, event);
+    lua_pushvalue(mState, -4);
+    LuaThread72(3, 0, 0, 1);
+    lua_settop(mState, -2);
+}
+
+void cGZLua5Thread::GetTagMethod(int tag, char* event) {
+    cGZLuaAutoLock lock;
+    PushCClosure(TagGetCallback, 0);
+    lua_pushnumber(mState, tag);
+    lua_pushstring(mState, event);
+    if (LuaThread72(2, 1, 0, 1))
+        lua_pushnil(mState);
+}
 
 cGZLua5Thread::cGZLua5Thread() {}  // guess
 
@@ -856,7 +897,7 @@ int cGZLua5Thread::AbsoluteIndex(int index) {
 
 int cGZLua5Thread::CloneTag(int tag) {
     cGZLuaAutoLock lock;
-    return CreateTag(GetTagType(tag));
+    return CopyTagMethods(NewTag(), tag);
 }
 
 int cGZLua5Thread::DoFile(char* fileName) {

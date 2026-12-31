@@ -171,6 +171,21 @@ public:
     cITSStateRegistry* mPtr;  // guess
 };
 
+class cTSWantTreeParserBase {  // guess
+public:
+    virtual void Base00();
+    char mData[0x18];
+};
+
+class cTSWantTreeParser : public cTSWantTreeParserBase, public cIGZPropertySet {  // guess
+public:
+    cTSWantTreeParser();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    char mData2[0x30];
+};
+
 class cITSSaveGameInfo : public cIGZUnknown {  // guess
 public:
     virtual void PopulateDefaults() = 0;
@@ -205,6 +220,14 @@ public:
 
 // guess: stands in for the constructor, so the vtable and the deleting destructor are emitted here
 cTSSaveGameInfo::cTSSaveGameInfo() {}
+
+bool cTSSaveGameInfo::InitPropertySet() {
+    if (!mPropertySet) {
+        cTSWantTreeParser* parser = new cTSWantTreeParser();
+        mPropertySet = parser;
+    }
+    return mPropertySet != 0;
+}
 
 // Not matching yet
 bool cTSSaveGameInfo::QueryInterface(uint32 id, void** out) {

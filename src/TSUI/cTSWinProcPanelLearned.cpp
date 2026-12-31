@@ -147,6 +147,7 @@ public:
 
 class cTSWinProcUCPSubPanel : public cRZWinProc4, public cITSWinProcUCPSubPanel {  // guess
 public:
+    cTSWinProcUCPSubPanel();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -167,17 +168,27 @@ public:
 
 class cTSMessageRegistration {  // guess
 public:
+    cTSMessageRegistration();                                // guess
     ~cTSMessageRegistration();
     void Register(cIGZMessageTarget2* target, int flags);    // guess
     void Unregister(cIGZMessageTarget2* target, int flags);  // guess
+    void NeedsNotification(uint32 id);                       // guess
     uint32 mData[2];                                         // guess
 };
 
-class cUIDragHelper {  // guess
+class cUIDragHelperBase {  // guess
 public:
+    cUIDragHelperBase();                              // guess
     virtual void Attach(int flags, cIGZWin* window);  // guess
     virtual void Detach(int flags, cIGZWin* window);  // guess
     std::set<cIGZWin*> mWindows;                      // guess
+};
+
+class cUIDragHelper : public cUIDragHelperBase {  // guess
+public:
+    virtual void Attach(int flags, cIGZWin* window);  // guess
+    virtual void Detach(int flags, cIGZWin* window);  // guess
+    void ListenForWindowMessage(uint32 id);           // guess
 };
 
 class cITSSimObject {  // guess
@@ -367,8 +378,10 @@ public:
     cRZAutoRefCount<cTSWinProcPetGrid> mGrid;   // guess
 };
 
-// Not matching yet
-cTSWinProcPanelLearnedBehaviors::cTSWinProcPanelLearnedBehaviors() {}  // guess
+cTSWinProcPanelLearnedBehaviors::cTSWinProcPanelLearnedBehaviors() {
+    mDragHelper.ListenForWindowMessage(0xf1abf6c4);
+    mRegistration.NeedsNotification(0x82);
+}
 
 cTSWinProcPanelLearnedBehaviors::~cTSWinProcPanelLearnedBehaviors() {}
 

@@ -24,6 +24,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual void ShowCursor(bool show);
+    virtual void GetCursorHotSpot(long* x, long* y);  // guess
 
     uint32 mRefCount;   // guess
     HCURSOR mCursor;    // guess
@@ -42,6 +43,11 @@ bool cTSCursorDynamicW32::QueryInterface(uint32 id, void** out) {
         return true;
     }
     return false;
+}
+
+void cTSCursorDynamicW32::GetCursorHotSpot(long* x, long* y) {
+    *x = 0x10;
+    *y = 0x10;
 }
 
 void cTSCursorDynamicW32::ShowCursor(bool show) {

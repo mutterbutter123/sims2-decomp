@@ -447,6 +447,12 @@ bool cTSWinProcTrackItem::IsSelected() {
     return mSelected;
 }
 
+void cTSWinProcTrackItem::onBtnMouseEnter() {
+    if (!mHilite->AsIGZWin()->Win86()) {
+        static_cast<cITSWinProcTrackItem&>(*this).SetHilited(true);
+    }
+}
+
 void cTSWinProcTrackItem::onBtnMouseExit() {
     if (mHilite->AsIGZWin()->Win86()) {
         SetHilited(false);

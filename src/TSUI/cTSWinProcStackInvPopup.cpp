@@ -1,5 +1,6 @@
 // cTSWinProcStackableInventoryPopup: the popup listing the items of an inventory stack.
 #include <vector>
+#include "cRZString.h"
 #include "cRZAutoRefCount.h"
 
 struct cGZMessage {  // guess
@@ -224,6 +225,7 @@ public:
 
 class cTSWinProcPopup : public cRZWinProc4, public cITSWinProcPopup {
 public:
+    virtual ~cTSWinProcPopup() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -236,13 +238,16 @@ public:
     virtual int GetBackgroundLeaderExtraHeight();
     virtual void AddHoverArea(const cRZRect& area);
 
-    uint32 mUnknown0c[23];  // guess
+    uint32 mUnknown0c[21];  // guess
+    cIGZWin* mNotifyWindow; // guess
+    uint32 mUnknown64;      // guess
     cIGZWin* mWindow;       // guess
     uint32 mUnknown6c[10];  // guess
 };
 
 class cTSTokenGroup {  // guess
 public:
+    ~cTSTokenGroup();
     cTSTokenGroup& operator=(const cTSTokenGroup& other);
     std::vector<int>& GetTokens();  // guess: public accessor; non-member code (FillGrid/SelectItem) must go through it
     uint32 mUnknown;  // 0x00  guess
@@ -301,7 +306,7 @@ public:
     virtual void Object44();
     virtual void Object45();
     virtual void Object46();
-    virtual void Object47();
+    virtual short Object47();  // guess
     virtual void Object48();
     virtual void Object49();
     virtual void Object50();
@@ -320,8 +325,10 @@ public:
 
 class cTSInventory : public cIGZUnknown {  // guess
 public:
-    cITSObject* GetObject(uint16 id);
+    cITSObject* GetObject(int id);
 };
+
+void SendNotification(cIGZWin* window, uint32 a, uint32 b, uint32 c, uint32 d);
 
 // The grid window proc. Three polymorphic bases put the cITSWinProcGrid subobject
 // at offset 8 (its vtable is the one Refresh is called through).
@@ -517,7 +524,7 @@ class cITSWinProcStackableInventoryPopup {};  // guess
 class cTSWinProcStackableInventoryPopup : public cTSWinProcPopup {
 public:
     cTSWinProcStackableInventoryPopup();
-    virtual ~cTSWinProcStackableInventoryPopup();
+    virtual ~cTSWinProcStackableInventoryPopup() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -542,7 +549,8 @@ public:
     cRZAutoRefCount<cITSObject> mObject;           // guess
     cRZAutoRefCount<cTSInventory> mInventory;      // guess
     cRZAutoRefCount<cTSWinProcSelectGrid> mGrid;   // guess
-    uint32 mUnknownc0[16];                         // guess
+    cRZString mUnknownC0;                          // guess
+    cRZString mUnknownE0;                          // guess
     cTSInventoryEntry mGroup;                      // guess
 };
 
@@ -639,4 +647,16 @@ void cTSWinProcStackableInventoryPopup::PopulateGrid() {
         mGrid->AddItem((unsigned short)*it, false);
     }
     mGrid->Refresh();
+}
+
+cTSWinProcStackableInventoryPopup::~cTSWinProcStackableInventoryPopup() throw() {}
+
+void cTSWinProcStackableInventoryPopup::UpdateSelection(uint32 index) {
+    if (index > static_cast<uint32>(mGroup.GetCount())) return;
+    std::vector<int> tokens = mGroup.GetTokens();
+    mObject = mInventory->GetObject(tokens[index]);
+    if (mObject) {
+        UpdateTextAndIcon();
+        SendNotification(mNotifyWindow->GetParentWindow(), 3, 0x8dacdcaf, mObject->Object47(), 1);
+    }
 }
