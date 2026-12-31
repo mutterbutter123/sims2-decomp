@@ -2,150 +2,15 @@
 #include <vector>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;  // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cRZRect.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cIGZString;
 class cIGZCursor;
 class cIGZWinMessageFilter;
 struct cRZRect;
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void SetWinProc(cIGZUnknown* proc);  // guess
-    virtual cIGZWin* GetChild(int index);  // guess
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual cIGZWin* GetChildByID(uint32 id);  // guess
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win44();
-    virtual bool GetChildRecursive(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetWidth();  // guess
-    virtual int GetHeight();  // guess
-    virtual int GetLeft();  // guess
-    virtual int GetTop();  // guess
-    virtual int GetRight();  // guess
-    virtual int GetBottom();  // guess
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual const cRZRect& GetArea();  // guess
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Move(int x, int y);  // guess
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual void Win78();
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual bool GetFlag(uint32 flag);  // guess
-    virtual void SetFlag(uint32 flag, bool value);  // guess
-    virtual void Win84();
-    virtual void Win85();
-    virtual bool IsVisible();  // guess
-    virtual void Win87();
-    virtual void Win88();
-    virtual void Win89();
-    virtual void SetCaption(const cIGZString& text);  // guess
-    virtual void Win91();
-    virtual void Win92();
-    virtual void Win93();
-    virtual void Win94();
-    virtual void Win95();
-    virtual void Win96();
-    virtual void Win97();
-    virtual void SetCursor(cIGZCursor* cursor, bool force);  // guess
-    virtual void Win99();
-    virtual void Win100();
-    virtual void Win101();
-    virtual void Win102();
-    virtual void Win103();
-    virtual void Win104();
-    virtual void Win105();
-    virtual void Win106();
-    virtual void Win107();
-    virtual void Win108();
-    virtual void Win109();
-    virtual void Win110();
-    virtual void Win111();
-    virtual void Win112();
-    virtual void Win113();
-    virtual void Win114();
-    virtual void Win115();
-    virtual void Win116();
-    virtual void Win117();
-    virtual void Win118();
-    virtual void Win119();
-    virtual void Win120();
-    virtual void Win121();
-    virtual void Win122();
-    virtual void Win123();
-    virtual void Win124();
-    virtual void Win125();
-    virtual void Win126();
-    virtual void Win127();
-    virtual void Win128();
-    virtual void Win129();
-    virtual void RemoveMessageFilter(cIGZWinMessageFilter* filter);  // guess
-};
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
@@ -175,35 +40,6 @@ public:
     virtual void Proc23();
     virtual bool onTick(cIGZWin* window);  // guess
     uint32 mRefCount;  // guess
-};
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
-
-struct cRZRect {  // guess
-    int left;
-    int top;
-    int right;
-    int bottom;
 };
 
 class cITSWinProcPopup : public cIGZUnknown {
@@ -329,13 +165,6 @@ public:
 };
 
 void SendNotification(cIGZWin* window, uint32 a, uint32 b, uint32 c, uint32 d);
-
-// The grid window proc. Three polymorphic bases put the cITSWinProcGrid subobject
-// at offset 8 (its vtable is the one Refresh is called through).
-class cIGZMessageTarget : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cGZMessage& message);  // guess
-};
 
 class cITSWinProcGrid : public cIGZUnknown {  // guess
 public:
@@ -575,7 +404,7 @@ bool cTSWinProcStackableInventoryPopup::onAttach(cIGZWin* window, const cGZMessa
     if (!cTSWinProcPopup::onAttach(window, message)) return false;
     mWindowHeight = mWindow->GetHeight();
     cRZAutoRefCount<cIGZWin> gridWindow;
-    if (mWindow->GetChildRecursive(0xa000, 0x5386d516, reinterpret_cast<void**>(gridWindow.AsPPObj()))) {
+    if (mWindow->GetChildAsRecursive(0xa000, 0x5386d516, reinterpret_cast<void**>(gridWindow.AsPPObj()))) {
         mGrid = new cTSWinProcSelectGrid(true);
         mGrid->Attach(gridWindow, 0);
     }
@@ -595,7 +424,7 @@ void cTSWinProcStackableInventoryPopup::OnShow() {
     mGrid->SelectIndex(mGroup.GetCount() - 1, true, false, true);
     cRZAutoRefCount<cIGZWin> text;
     mWindow->GetChildAs(0xa000, 0x22ba0121, reinterpret_cast<void**>(text.AsPPObj()));
-    AddHoverArea(text->GetArea());
+    AddHoverArea(text->GetScreenArea());
     mObject = mInventory->GetObject(mGroup.GetID());
     if ((mAnimator || mObject) && mWindow) {
         cNHoodRectMessage rect;
