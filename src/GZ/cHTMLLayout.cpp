@@ -3,6 +3,7 @@
 
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 // Layout, drawing and deletion of the HTML elements.
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
@@ -11,13 +12,6 @@ class cRZString;
 class cIGZBuffer : public cIGZUnknown {};  // guess
 
 extern "C" uint32 SND_clock();
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
 
 class cHTMLDrawContext {  // guess
 public:

@@ -5,6 +5,8 @@
 #include <math.h>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 typedef unsigned char uint8;
 
@@ -130,9 +132,6 @@ struct cTerrainRect {
     int left, top, right, bottom;
 };
 
-struct cVector3 {
-    float x, y, z;
-};
 extern const cVector3 kDefaultNormal;  // guess
 
 struct cPaintWeight {
@@ -391,8 +390,6 @@ public:
     virtual uint32 GetRefCount();
 };
 
-class cIGZMessage2 : public cIGZUnknown {};
-
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
     virtual void Standard03();
@@ -455,11 +452,6 @@ public:
     virtual bool OpenRecord(const cResourceKey& key, uint32 id, cITSTerrainRecord** record);  // guess
 };
 cITSStateRegistryOwner* GetStateRegistry();
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cTSWantMessage {  // guess
 public:

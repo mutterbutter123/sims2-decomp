@@ -1,18 +1,7 @@
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
 
 // guess: class, member and method names here are inferred from behaviour.
-
-struct cGZMessage {
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message) = 0;
-};
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:

@@ -3,6 +3,7 @@
 #include <unordered_map>
 #include <vector>
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 // guess: class layout, member and most method names are inferred from behaviour and from the Mac version.
 
@@ -49,8 +50,6 @@ public:
     virtual void GetScriptPaths(std::vector<const char*>& out) = 0;         // guess: slot
     virtual bool GetScriptFilePathByName(const char* name, cIGZString& path) = 0;
 };
-
-class cIGZMessageTarget2 : public cIGZUnknown {};
 
 class cRZUnknown : public cIGZUnknown {
 public:

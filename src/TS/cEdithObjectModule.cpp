@@ -8,6 +8,7 @@
 #include <set>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 class cIGZAllocator : public cIGZUnknown {  // guess
 public:
@@ -922,11 +923,6 @@ public:
 
 class cIGZMessage2;
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cIEdithObjectModuleAggregate : public cIGZUnknown {};
 
 void LoadResourceString(uint32 group, cIGZString& out, int id, int a, int language);  // guess
@@ -953,7 +949,6 @@ struct cObjectHolderEqual {  // guess
 // The objects that offer one entry of the object function table.
 struct cRoomRecord  // guess
     : public std::unordered_set<cRefHolder<cITSObject>, cObjectHolderHash, cObjectHolderEqual> {};
-
 
 typedef std::unordered_set<long> tObjectSet;
 typedef std::vector<std::pair<tObjectSet::const_iterator, tObjectSet::const_iterator> > tObjectRanges;
@@ -1202,7 +1197,6 @@ public:
     std::unordered_map<uint32, std::unordered_map<int, cRZString> > mSubscribers;  // 0x1b10
     int mIdleState;                                        // 0x1b30
 };
-
 
 // Not matching yet: required for the deleting destructor and secondary-base thunks.
 cEdithObjectModule::~cEdithObjectModule() {}

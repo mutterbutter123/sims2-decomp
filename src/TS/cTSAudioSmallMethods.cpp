@@ -2,6 +2,7 @@
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cVector3.h"
 
 // guess: member and method names here are inferred from behaviour.
 
@@ -38,10 +39,6 @@ public:
     bool mValid;                       // guess
     float mBaseValue;                  // guess
     std::vector<cNeighborRef> mRefs;  // guess
-};
-
-struct cVector3 {  // guess
-    float x, y, z;
 };
 
 class cITSAudioAmbienceSceneNode : public cIGZUnknown {};

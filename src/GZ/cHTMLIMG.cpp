@@ -1,16 +1,10 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZRect.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
 class cRZString;
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
 
 class cIGZBuffer : public cIGZUnknown {  // guess
 public:

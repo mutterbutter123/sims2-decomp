@@ -1,19 +1,6 @@
 #include "IGZUnknown.h"
-
-// cTSCameraAnimatedController: a camera that follows a scripted path.
-// Camera controller declarations as in cTSCameraMouseController.cpp.
-struct cVector3 {  // guess
-    cVector3() {}
-    cVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-
-
-
-    cVector3 operator+(const cVector3& o) const { return cVector3(x + o.x, y + o.y, z + o.z); }
-    cVector3 operator-(const cVector3& o) const { return cVector3(x - o.x, y - o.y, z - o.z); }
-    cVector3 operator*(float scale) const { return cVector3(x * scale, y * scale, z * scale); }
-
-    float x, y, z;
-};
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 namespace nGZSceneGraph {
 class cIViewerRefNode {
@@ -111,11 +98,6 @@ public:
 };
 
 class cGZMessage;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage* message, void* context) = 0;  // guess
-};
 
 class cGenericControllerV : public virtual cITSCameraGenericController, public virtual cIGZMessageTarget2 {};
 

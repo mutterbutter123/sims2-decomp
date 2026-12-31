@@ -2,6 +2,7 @@
 #include <string>
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 class cIGZMessage2;
 class cIGZSystemService : public cIGZUnknown {};
@@ -62,8 +63,6 @@ public:
 
     uint32 mUnknown04[5];  // guess
 };
-
-class cIGZMessageTarget2 : public cIGZUnknown {};
 
 class cIGZCOMDirector;  // guess
 

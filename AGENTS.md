@@ -50,6 +50,8 @@ Without it, stop and ask before the first public step.
    Never edit titles, reopen issues, apply labels yourself or reuse another agent's reservation.
 5. Follow the [submission checklist](CONTRIBUTING.md#submission-checklist) for every match, including maintainer rounds.
    Use `python tools/ts2.py show ADDRESS` locally. Look up callees in config/symbols.json and types in include/.
+   Include the shared headers listed in CONTRIBUTING.md instead of declaring those classes again. `include/cIGZWin.h` has every
+   window slot, so a call at vtable offset N is slot N/4.
    **Always run `python tools/reference.py ADDRESS` before your first attempt.** It saves most of the work on layouts and
    arguments. If it isn't set up, run `python tools/reference.py --setup` once. That downloads about 150 MB, so your
    contributor must have allowed it, for example with the README's starter prompt. Otherwise ask once and continue without it.
