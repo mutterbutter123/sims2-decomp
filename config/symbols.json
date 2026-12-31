@@ -4609,6 +4609,7 @@
  "??_7cTSUIActionQueue@@6BcTSUIService@@@": "a0decd6c",
  "??_7cTSUIBridge@@6BcIGZMessageTarget2@@@": "a0de19ac",
  "??_7cTSUIBridge@@6BcITSUIBridge@@@": "a0de1954",
+ "??_7cTSUIBridgeRelationshipInfo@@6B@": "a0de19d8",
  "??_7cTSUICollectionsSupport@@6BcITSUICollectionsSupport@@@": "a0df3344",
  "??_7cTSUICollectionsSupport@@6BcTSUIService@@@": "a0df3324",
  "??_7cTSUICollegeMajorInfo@@6BcITSUICollegeMajorInfo@@@": "a0df3470",
