@@ -34,6 +34,11 @@ def load_index():
         return {int(r["address"], 16): (int(r["size"]), r["code"], r["refs"]) for r in csv.DictReader(f)}
 
 
+def skipped():
+    """Functions the project leaves alone (config/skipped.txt). Work lists hide them; progress still counts them as open."""
+    return {int(s, 16) for s in (CONFIG / "skipped.txt").read_text(encoding="utf8").splitlines() if s and not s.startswith("#")}
+
+
 def save_index(index):
     with open(CONFIG / "fingerprints.csv", "w", newline="", encoding="utf8") as f:
         f.write("address,size,code,refs\n")

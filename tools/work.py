@@ -56,7 +56,7 @@ def owners():
 
 
 def open_functions():
-    done = {int(a, 16) for u in project.load("units.json").values() for a in u["functions"].values()}
+    done = {int(a, 16) for u in project.load("units.json").values() for a in u["functions"].values()} | project.skipped()
     index = project.load_index()
     by = collections.defaultdict(list)
     for f, (name, slot, off) in owners().items():
