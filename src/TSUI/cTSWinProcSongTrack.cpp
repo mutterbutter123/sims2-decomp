@@ -261,6 +261,7 @@ public:
 
 class cRZWinProc4 : public cIGZWinProc {
 public:
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -327,11 +328,12 @@ public:
 class cTSWinProcSongTrack : public cRZWinProc4, public cITSWinProcSongTrack,
                             public cIGZMessageTarget {
 public:
+    cTSWinProcSongTrack();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool DoWinProcMessage(cIGZWin* window, cGZMessage& message);
-    virtual ~cTSWinProcSongTrack();
+    virtual ~cTSWinProcSongTrack() throw();
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
@@ -369,17 +371,24 @@ public:
     uint32 mVisibleCount;  // guess
     char mUnknown34[0x14];  // guess
     cRZAutoRefCount<cIGZWinSlider> mSlider;  // guess
-    int mUnknown4C;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown4C;  // guess
     cRZAutoRefCount<cIGZWin> mTrackPanel;  // guess
-    char mUnknown54[0xc];  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown54;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown58;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown5C;  // guess
     int mSpacing;  // guess
     int mSelected;  // guess
     uint64 mListID;  // guess
     bool mFlag70;  // guess
 };
 
-// Not matching yet
-cTSWinProcSongTrack::~cTSWinProcSongTrack() {}
+cTSWinProcSongTrack::cTSWinProcSongTrack()
+    : mWindow(0), mPosition(0), mVisibleCount(6),
+      mSlider(0), mUnknown4C(0), mTrackPanel(0),
+      mUnknown54(0), mUnknown58(0), mUnknown5C(0),
+      mSpacing(5), mSelected(0), mListID(0), mFlag70(false) {}
+
+cTSWinProcSongTrack::~cTSWinProcSongTrack() throw() {}
 
 bool cTSWinProcSongTrack::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -592,9 +601,9 @@ void cTSWinProcSongTrack::SetX(int x) {
 
 // Not matching yet
 void cTSWinProcSongTrack::Refresh() {
-    int step = 25;
     int x = 0;
     int y = 0;
+    int step = 25;
     if (mTrackPanel) {
         x = mTrackPanel->GetX();
         y = mTrackPanel->GetY();

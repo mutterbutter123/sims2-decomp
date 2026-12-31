@@ -1,6 +1,7 @@
 // cTSUserToolWall: the build tool for walls.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 struct cVector3 {  // guess
     cVector3() {}
@@ -50,17 +51,6 @@ public:
     virtual void Play(int type, uint32 id, int a, int b, int c);  // guess
 };
 cTSSound* GetSound();
-
-class cTSCursor {  // guess
-public:
-    virtual void Cursor00();
-    virtual void Cursor01();
-    virtual void Cursor02();
-    virtual void Cursor03();
-    virtual void Cursor04();
-    virtual uint32 GetImage();  // guess
-    uint32 mData[7];
-};
 
 class cTSUserToolHost;  // guess
 class cIGZString;
@@ -265,7 +255,7 @@ public:
     virtual bool KeyCommand(cIGZMessage2* message, bool handled);
     virtual void StateChange(uint32 state);
     virtual uint32 GetID();
-    virtual ~cTSUserToolWall();
+    virtual ~cTSUserToolWall() throw();
     virtual void Activate();
     virtual void Deactivate();
     virtual void OnMove(const cTSLocation& location);
@@ -285,10 +275,10 @@ public:
     long mBaseMode;                                                            // guess
     long mUnknown80;                                                           // guess
     cTSLocation mLocation;                                                     // guess
-    cTSCursor mDrawCursor;                                                     // guess
-    cTSCursor mCursorB0;                                                       // guess
-    cTSCursor mRemoveCursor;                                                   // guess
-    cTSCursor mRoomCursor;                                                     // guess
+    cRZString mDrawCursor;                                                     // guess
+    cRZString mCursorB0;                                                       // guess
+    cRZString mRemoveCursor;                                                   // guess
+    cRZString mRoomCursor;                                                     // guess
     cTSLocation mStartLocation;                                                // guess
     bool mbDragging;                                                           // guess
     bool mbDirty;                                                              // guess
@@ -297,6 +287,9 @@ public:
 };
 
 cTSUserToolWall::cTSUserToolWall() {  // guess
+}
+
+cTSUserToolWall::~cTSUserToolWall() throw() {
 }
 
 bool cTSUserToolWall::Shutdown() {
@@ -338,7 +331,7 @@ bool cTSUserToolWall::KeyCommand(cIGZMessage2* message, bool handled) {
         if (mBaseMode == 3)
             SetCursorImage(kWallCursor);
         else
-            mDrawCursor.GetImage();
+            reinterpret_cast<uint32>(mDrawCursor.ToChar());
         mMode = mBaseMode;
         return true;
     case 0x51462721: {
@@ -354,7 +347,7 @@ bool cTSUserToolWall::KeyCommand(cIGZMessage2* message, bool handled) {
             SetCursorImage(kWallCursor);
             handled = true;
         } else {
-            mDrawCursor.GetImage();
+            reinterpret_cast<uint32>(mDrawCursor.ToChar());
             handled = false;
         }
         SetCursor(handled);
@@ -391,17 +384,17 @@ void cTSUserToolWall::StateChange(uint32 state) {
     case 2:
         mMode = 1;
         if (IsPaused())
-            SetCursorImage(mRoomCursor.GetImage());
+            SetCursorImage(reinterpret_cast<uint32>(mRoomCursor.ToChar()));
         else
-            SetCursorImage(mCursorB0.GetImage());
+            SetCursorImage(reinterpret_cast<uint32>(mCursorB0.ToChar()));
         break;
     case 1:
         mMode = mBaseMode;
         if (mMode != 2 && mMode != 4 && mMode != 3) {
             if (IsPaused())
-                SetCursorImage(mRemoveCursor.GetImage());
+                SetCursorImage(reinterpret_cast<uint32>(mRemoveCursor.ToChar()));
             else
-                SetCursorImage(mDrawCursor.GetImage());
+                SetCursorImage(reinterpret_cast<uint32>(mDrawCursor.ToChar()));
         } else {
             SetCursorImage(IsPaused() ? kWallPausedCursor : kWallCursor);
         }
@@ -456,11 +449,11 @@ void cTSUserToolWall::OnClick(const cTSLocation& location) {
             if (GetSound()) GetSound()->Play(1, kWallPlaceSound, 0, 0, 0);
             break;
         case 1:
-            SetCursorImage(mRoomCursor.GetImage());
+            SetCursorImage(reinterpret_cast<uint32>(mRoomCursor.ToChar()));
             if (GetSound()) GetSound()->Play(1, kWallStartSound, 0, 0, 0);
             break;
         case 0:
-            SetCursorImage(mRemoveCursor.GetImage());
+            SetCursorImage(reinterpret_cast<uint32>(mRemoveCursor.ToChar()));
             if (GetSound()) GetSound()->Play(1, kWallPlaceSound, 0, 0, 0);
             break;
         }

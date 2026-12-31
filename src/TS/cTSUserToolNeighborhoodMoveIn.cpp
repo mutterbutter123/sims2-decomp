@@ -36,14 +36,21 @@ public:
     unsigned char mData[0x18];
 };
 
+class cTerrainMessageRegistration {  // guess
+public:
+    ~cTerrainMessageRegistration();
+    uint32 mData[2];  // guess
+};
+
 class cITSFieldTarget {  // guess
 public:
-#define V(n) virtual void T##n();
-    V(00) V(01) V(02) V(03)
-#undef V
+    virtual void T00();
+    virtual void T01();
+    virtual uint32 Release();
+    virtual void T03();
     virtual void* Check(int a, int b, int c);  // guess
-    uint32 Release();  // guess
 };
+
 
 class cITSC8Target {  // guess
 public:
@@ -66,9 +73,8 @@ class cITSC8Holder {  // guess
 public:
     virtual void H00();
     virtual void H01();
-    virtual void H02();
+    virtual uint32 Release();
     virtual cITSC8Target* GetTarget();  // guess
-    uint32 Release();  // guess
 };
 
 class cTSNHoodUserToolBase {
@@ -100,7 +106,7 @@ class cTSUserToolNeighborhoodMoveIn : public cTSNHoodUserToolBase {
 public:
     virtual bool SetActive(bool active);
     virtual void UnidentifiedSlot13();
-    virtual ~cTSUserToolNeighborhoodMoveIn();
+    virtual ~cTSUserToolNeighborhoodMoveIn() throw();
     virtual bool OnMouseEventInternal(uint32 flags, uint32 type, const cTSLocation& location);
     virtual void HideTooltip();
 
@@ -113,12 +119,15 @@ public:
     int mField80;                              // guess
     unsigned char mUnknown84[0xc];             // guess
     cRZStopwatch mStopwatch;                   // guess
-    unsigned char mUnknownA8[0x14];            // guess
+    unsigned char mUnknownA8[0xc];             // guess
+    cTerrainMessageRegistration mRegistration; // guess
     cRZAutoRefCount<cITSFieldTarget> mFieldBc; // guess
-    unsigned char mUnknownC0[8];               // guess
+    cRZAutoRefCount<cIGZUnknown> mFieldC0;     // guess
+    cRZAutoRefCount<cIGZUnknown> mFieldC4;     // guess
     cRZAutoRefCount<cITSC8Holder> mFieldC8;    // guess
     cRZAutoRefCount<cITSC8Holder> mFieldCC;    // guess
-    unsigned char mUnknownD0[8];               // guess
+    unsigned char mUnknownD0[4];               // guess
+    cRZAutoRefCount<cIGZUnknown> mFieldD4;     // guess
 };
 
 bool cTSUserToolNeighborhoodMoveIn::SetActive(bool active) {
@@ -174,5 +183,4 @@ void cTSUserToolNeighborhoodMoveIn::HideTooltip() {
     cTSNHoodUserToolBase::KillTooltip();
 }
 
-// Not matching yet
-cTSUserToolNeighborhoodMoveIn::~cTSUserToolNeighborhoodMoveIn() {}
+cTSUserToolNeighborhoodMoveIn::~cTSUserToolNeighborhoodMoveIn() throw() {}

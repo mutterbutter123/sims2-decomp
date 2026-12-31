@@ -48,6 +48,9 @@ public:
     void* mpHandle;               // 0x30  guess
 };
 
+cGZCOMLibrary::cGZCOMLibrary(const cIGZString& path)
+    : mbLoaded(false), mUnknown08(0), mpDirector(0), mPath(path), mpHandle(0) {}
+
 typedef bool (*tLibraryIterator)(cIGZCOMLibrary* library, void* context);  // guess
 
 class cIGZCOM : public cIGZUnknown {
@@ -227,24 +230,23 @@ bool cGZCOM::GetLibObject(cGZCOMLibrary& library, uint32 classID, uint32 interfa
     return false;
 }
 
-// Not matching yet
 bool cGZCOM::AddLibrary(const cIGZString& path) {
     cGZCOMLibrary library(path);
     mLock.Lock();
-    if (mLibraries.find(library) != mLibraries.end()) {
+    tLibrarySet::iterator found = mLibraries.find(library);
+    if (found != mLibraries.end()) {
         mLock.Unlock();
-    } else {
-        std::pair<tLibrarySet::iterator, bool> inserted = mLibraries.insert(library);
-        mLock.Unlock();
-        cGZCOMLibrary& added = const_cast<cGZCOMLibrary&>(*inserted.first);
-        if (UpdateClassRegistry(added)) {
-            cIGZCOMDirector* director = added.GetDirector();
-            if (director) director->OnStart(this);
-            return true;
-        }
-        return false;
+        return true;
     }
-    return true;
+    std::pair<tLibrarySet::iterator, bool> inserted = mLibraries.insert(library);
+    mLock.Unlock();
+    cGZCOMLibrary& added = const_cast<cGZCOMLibrary&>(*inserted.first);
+    if (UpdateClassRegistry(added)) {
+        cIGZCOMDirector* director = added.GetDirector();
+        if (director) director->OnStart(this);
+        return true;
+    }
+    return false;
 }
 
 bool cGZCOM::CanUnloadLibrary(cGZCOMLibrary& library) {
