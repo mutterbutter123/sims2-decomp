@@ -3,6 +3,7 @@
 #include <algorithm>
 
 #include "cRZString.h"
+#include "cGZMessage.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -93,10 +94,6 @@ public:
 };
 
 cIGZFontSys* GZFontSys();  // guess
-
-struct cGZMessage {  // guess
-    uint32 mType;
-};
 
 class cIGZWin : public cIGZUnknown {
 public:

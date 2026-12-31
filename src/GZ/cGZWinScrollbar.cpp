@@ -1,11 +1,5 @@
 #include "IGZUnknown.h"
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
+#include "cRZRect.h"
 
 class cIGZBuffer : public cIGZUnknown {};  // guess
 

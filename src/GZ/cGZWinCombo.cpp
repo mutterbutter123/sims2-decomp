@@ -1,11 +1,8 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
 #include <iterator>
 #include <list>
-
-struct cGZMessage {  // guess
-    uint32 mType;
-};
 
 struct cRZRect {  // guess
     cRZRect() {}

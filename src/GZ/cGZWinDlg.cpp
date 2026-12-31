@@ -1,5 +1,6 @@
 // cGZWinDlg: dialog window.
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
 
 class cIGZWin;
 
@@ -13,11 +14,6 @@ public:
     virtual void Hook5();  // guess
     virtual void Hook6();  // guess
     virtual void Notify(uint32 id, cIGZWin* window, uint32 value);  // guess
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(void* message);  // guess
 };
 
 class cIGZWin : public cIGZMessageTarget {
