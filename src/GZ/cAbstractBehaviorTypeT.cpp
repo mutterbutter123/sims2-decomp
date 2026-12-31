@@ -1,4 +1,5 @@
 #include "cAbstractBehaviorTypeTImpl.h"
+#include "cAbstractBehaviorTypeTEntries.h"
 
 namespace nGZGraphic4 {
 class cIDraw2D : public nGZEvent::cIAbstractBehaviorType {};
@@ -84,6 +85,62 @@ typename cAbstractBehaviorTypeT<T, Ref>::tAttributeMap& cAbstractBehaviorTypeT<T
     return sAttributes;
 }
 
+// The attributes that these types only observe.
+extern const cAttributeInfo kDisplayListObserved;  // guess
+extern const cAttributeInfo kMaterialManagerObserved;  // guess
+extern const cAttributeInfo kTextureManagerObserved;  // guess
+extern const cAttributeInfo kConfigDeviceSettingsObserved;  // guess
+extern const cAttributeInfo kConfigurationChangeManagerObserved;  // guess
+
+struct cDisplayListAttributes : public nGZSceneGraph::cEventAttributes {  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nGZSceneGraph::cIDisplayList, cRefSingleThreaded>, 0xca7ccbbc,
+                                           kDisplayListObserved> mObserved;  // guess
+};
+
+struct cMaterialManagerAttributes : public nGZSceneGraph::cEventAttributes {  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nGZSceneGraph::cIMaterialManager, cRefSingleThreaded>, 0xca7ccbbc,
+                                           kMaterialManagerObserved> mObserved;  // guess
+};
+
+struct cTextureManagerAttributes : public nGZSceneGraph::cEventAttributes {  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nGZSceneGraph::cITextureManager, cRefSingleThreaded>, 0xca7ccbbc,
+                                           kTextureManagerObserved> mObserved;  // guess
+};
+
+struct cConfigDeviceSettingsAttributes : public nGZSceneGraph::cEventAttributes {  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<cITSConfigDeviceSettings, cRefSingleThreaded>, 0x1bf6e8a1,
+                                           kConfigDeviceSettingsObserved> mObserved;  // guess
+};
+
+struct cConfigurationChangeManagerAttributes : public nGZSceneGraph::cEventAttributes {  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<cITSConfigurationChangeManager, cRefSingleThreaded>, 0xca7ccbbc,
+                                           kConfigurationChangeManagerObserved> mObserved;  // guess
+};
+
+template void RegisterAttributes<cDisplayListAttributes>();
+template void RegisterAttributes<cMaterialManagerAttributes>();
+template void RegisterAttributes<cTextureManagerAttributes>();
+template void RegisterAttributes<cConfigDeviceSettingsAttributes>();
+template void RegisterAttributes<cConfigurationChangeManagerAttributes>();
+
+
+// The constructors that the object graph node constructors call.
+template cAbstractBehaviorTypeT<nGZSceneGraph::cILight, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cICompositionTreeNode, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cITransformNode, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cIDrawStateLight, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cILinearFogLight, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cIStandardLight, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cITextureLight, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cISceneNode, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cIResourceNode, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cILooseOctreePartitionNode, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cIShapeRefNode, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cIShape, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cILightRefNode, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cIViewerRefNode, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cIViewerRefNodeRecursive, cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template cAbstractBehaviorTypeT<nGZSceneGraph::cIRenderableNode, cRefSingleThreaded>::cAbstractBehaviorTypeT();
 }
 
 template void nGZEvent::cAbstractBehaviorTypeT<nGZEvent::cIAbstractBehaviorType, nGZEvent::cRefMultiThreaded>::Behavior05(

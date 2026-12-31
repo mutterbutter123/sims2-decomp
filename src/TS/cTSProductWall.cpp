@@ -128,3 +128,11 @@ void cTSProductWall::CloneProduct(cTSProductWall* other) {
     other->SetThickness(Thickness());
     other->SetDefaultPatternName(DefaultPatternName());
 }
+
+bool cTSProductWall::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x9da4246) return cTSProductPartition::QueryInterface(id, out);
+    *out = static_cast<cITSProductWall*>(this);
+    AddRef();
+    return true;
+}

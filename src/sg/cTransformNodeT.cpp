@@ -2,6 +2,7 @@
 #include <map>
 
 #include "cAbstractBehaviorTypeT.h"
+#include "cAbstractBehaviorTypeTEntries.h"
 #include "cAttributeIDList.h"
 #include "cRZAutoRefCount.h"
 
@@ -21,6 +22,12 @@ class cIGZPersistSerializableReferent : public cIGZUnknown {};
 
 namespace nGZSceneGraph {
 
+class cILight : public nGZEvent::cIAbstractBehaviorType {};
+class cIDrawStateLight : public nGZEvent::cIAbstractBehaviorType {};
+class cILinearFogLight : public nGZEvent::cIAbstractBehaviorType {};
+class cIStandardLight : public nGZEvent::cIAbstractBehaviorType {};
+class cITextureLight : public nGZEvent::cIAbstractBehaviorType {};
+class cIShape : public nGZEvent::cIAbstractBehaviorType {};
 
 // Makes the copies when a whole graph is cloned.
 class cICloneContext : public cIGZUnknown {  // guess
@@ -41,8 +48,16 @@ public:
                         cICompositionTreeNode* node);  // guess
 };
 
+class cReferentNodeImpl {
+public:
+    cReferentNodeImpl();
+
+    char mUnknown00[4];  // guess
+};
+
 class cCompositionTreeNodeImpl {
 public:
+    cCompositionTreeNodeImpl();
     ~cCompositionTreeNodeImpl();
     // Not matching yet
     void NotifyListeners(cICompositionTreeNode* node, uint32 type, uint32 data,
@@ -58,6 +73,7 @@ public:
 
 class cTransformNodeImpl : public cCompositionTreeNodeImpl {
 public:
+    cTransformNodeImpl();
     void CloneInto(cITransformNode* source, cITransformNode* copy, cTransformNodeImpl* copyImpl, uint32 mode,
                    cICloneContext* context) const;  // guess
 
@@ -72,11 +88,18 @@ public:
     char mUnknown3c[0x28];
 };
 
-class cPartitionNodeImpl : public cTransformNodeImpl {};
-class cRenderableNodeImpl : public cTransformNodeImpl {};
+class cPartitionNodeImpl : public cTransformNodeImpl {
+public:
+    cPartitionNodeImpl();
+};
+class cRenderableNodeImpl : public cTransformNodeImpl {
+public:
+    cRenderableNodeImpl();
+};
 
 class cShapeRefNodeImpl : public cRenderableNodeImpl {
 public:
+    cShapeRefNodeImpl();
     void CloneInto(cIShapeRefNode* source, cIShapeRefNode* copy, cShapeRefNodeImpl* copyImpl, uint32 mode,
                    cICloneContext* context) const;  // guess
 
@@ -85,6 +108,7 @@ public:
 
 class cLightRefNodeImpl : public cRenderableNodeImpl {
 public:
+    cLightRefNodeImpl();
     void CloneInto(cILightRefNode* source, cILightRefNode* copy, cLightRefNodeImpl* copyImpl, uint32 mode,
                    cICloneContext* context) const;  // guess
 
@@ -93,6 +117,7 @@ public:
 
 class cViewerRefNodeImpl : public cRenderableNodeImpl {
 public:
+    cViewerRefNodeImpl();
     void CloneInto(cIViewerRefNode* source, cIViewerRefNode* copy, cViewerRefNodeImpl* copyImpl, uint32 mode,
                    cICloneContext* context) const;  // guess
 
@@ -102,6 +127,7 @@ public:
 // The only one of these with a vtable, so its base starts at +4.
 class cViewerRefNodeRecursiveImpl : public cRenderableNodeImpl {
 public:
+    cViewerRefNodeRecursiveImpl();
     virtual void Unknown00();  // guess
     void CloneInto(cIViewerRefNodeRecursive* source, cIViewerRefNodeRecursive* copy,
                    cViewerRefNodeRecursiveImpl* copyImpl, uint32 mode, cICloneContext* context) const;  // guess
@@ -328,22 +354,6 @@ struct cAttributeEntry {  // guess
         nGZEvent::cAttributeInfo info(Info);
         Traits::Attributes(ID, info);
     }
-};
-
-// The same for an attribute that the node type only observes.
-template <class Traits, unsigned long ID, const nGZEvent::cAttributeInfo& Info>
-struct cObservedAttributeEntry {  // guess
-    // Not matching yet
-    cObservedAttributeEntry() {
-        nGZEvent::cAttributeInfo info(Info.mType, Info.mName, Info.mUnknown08, Info.mUnknown0c, Info.mUnknown10, 4);
-        Traits::Attributes(ID, info);
-    }
-};
-
-struct cEventAttributes {  // guess
-    cEventAttributes();
-
-    char mUnknown00[2];  // guess
 };
 
 struct cObjectGraphNodeAttributes : public cEventAttributes {  // guess
@@ -681,6 +691,10 @@ void cViewerRefNodeRecursiveT<I, Impl>::Clone(uint32 mode, uint32 id, void** out
     copy->QueryInterface(id, out);
 }
 
+template <class I, class Impl>
+// Not matching yet
+cObjectGraphNodeT<I, Impl>::cObjectGraphNodeT() {}
+
 // Constructors: each level sets its flag bits.
 template <class I, class Impl>
 // Not matching yet
@@ -706,6 +720,23 @@ cRenderableNodeT<I, Impl>::cRenderableNodeT() {
     this->SetNodeFlag(5, true);
     this->SetNodeFlag(10, true);
 }
+
+template cObjectGraphNodeT<cILight, cReferentNodeImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cIDrawStateLight, cReferentNodeImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cILinearFogLight, cReferentNodeImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cIStandardLight, cReferentNodeImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cITextureLight, cReferentNodeImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cIShape, cReferentNodeImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cICompositionTreeNode, cCompositionTreeNodeImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cIResourceNode, cCompositionTreeNodeImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cITransformNode, cTransformNodeImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cISceneNode, cPartitionNodeImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cILooseOctreePartitionNode, cPartitionNodeImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cIShapeRefNode, cShapeRefNodeImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cILightRefNode, cLightRefNodeImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cIViewerRefNode, cViewerRefNodeImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cIViewerRefNodeRecursive, cViewerRefNodeRecursiveImpl>::cObjectGraphNodeT();
+template cObjectGraphNodeT<cIRenderableNode, cRenderableNodeImpl>::cObjectGraphNodeT();
 
 template cTransformNodeT<cITransformNode, cTransformNodeImpl>::cTransformNodeT();
 template cTransformNodeT<cIExplicitBoundNode, cExplicitBoundNodeImpl>::cTransformNodeT();

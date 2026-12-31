@@ -31,10 +31,17 @@ public:
     virtual void Director7();
 };
 
-class cRZCOMDllDirector : public cIGZCOMDirector, public cIGZFrameWorkHooks {};
+class cRZCOMDllDirector : public cIGZCOMDirector, public cIGZFrameWorkHooks {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+};
 
 class cGZWinCOMDirector : public cRZCOMDllDirector {
 public:
+    cGZWinCOMDirector();
+    ~cGZWinCOMDirector();
     virtual bool OnStart(cIGZCOM* com);
 };
 
@@ -54,4 +61,9 @@ bool cGZWinCOMDirector::OnStart(cIGZCOM* com) {
         service->Release();
     }
     return true;
+}
+
+cRZCOMDllDirector* GetWinCOMDirector() {  // guess
+    static cGZWinCOMDirector sDirector;
+    return &sDirector;
 }

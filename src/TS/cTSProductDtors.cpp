@@ -13,14 +13,20 @@ public:
 };
 class cTSProduct : public virtual cITSProduct {
 public:
+    virtual void Product00();
     cTSProduct();
     virtual ~cTSProduct();
-    uint32 mUnknown[62];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    uint32 mUnknown[61];  // guess
 };
 class cTSProduct32BitGUID : public cTSProduct, public virtual cITSProduct32BitGUID {
 public:
+    virtual void Product32BitGUID00();
     cTSProduct32BitGUID();
     virtual ~cTSProduct32BitGUID();
+    virtual bool QueryInterface(uint32 id, void** out);
     uint32 mUnknownGUID[3];  // guess
 };
 
@@ -31,9 +37,11 @@ public:
 
 class cTSProductStringID : public cTSProduct, public virtual cITSProductStringID {
 public:
+    virtual void StringIDUnknown();
     cTSProductStringID();
     virtual ~cTSProductStringID();
-    uint32 mUnknownStringID[19];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    uint32 mUnknownStringID[17];  // guess
 };
 
 class cITSProductObject : public virtual cITSProduct {
@@ -43,9 +51,11 @@ public:
 
 class cTSProductObject : public cTSProduct, public virtual cITSProductObject {
 public:
+    virtual void ObjectUnknown();
     cTSProductObject();
     virtual ~cTSProductObject();
-    uint32 mUnknownObject[3];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    uint32 mUnknownObject[1];  // guess
 };
 
 class cITSProductRoof : public virtual cITSProduct32BitGUID {
@@ -55,9 +65,11 @@ public:
 
 class cTSProductRoof : public cTSProduct32BitGUID, public virtual cITSProductRoof {
 public:
+    virtual void RoofUnknown();
     cTSProductRoof();
     virtual ~cTSProductRoof();
-    uint32 mUnknownRoof[20];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    uint32 mUnknownRoof[17];  // guess
 };
 
 class cITSProductRoofPattern : public virtual cITSProduct32BitGUID {
@@ -67,9 +79,10 @@ public:
 
 class cTSProductRoofPattern : public cTSProduct32BitGUID, public virtual cITSProductRoofPattern {
 public:
+    virtual void RoofPatternUnknown();
     cTSProductRoofPattern();
     virtual ~cTSProductRoofPattern();
-    uint32 mUnknownRoofPattern[44];  // guess
+    uint32 mUnknownRoofPattern[41];  // guess
 };
 
 class cITSProductPartition : public virtual cITSProduct32BitGUID {
@@ -79,9 +92,11 @@ public:
 
 class cTSProductPartition : public cTSProduct32BitGUID, public virtual cITSProductPartition {
 public:
+    virtual void PartitionUnknown();
     cTSProductPartition();
     virtual ~cTSProductPartition();
-    uint32 mUnknownPartition[15];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    uint32 mUnknownPartition[12];  // guess
 };
 
 class cITSProductNeighborhoodObject : public virtual cITSProduct32BitGUID {
@@ -91,9 +106,11 @@ public:
 
 class cTSProductNeighborhoodObject : public cTSProduct32BitGUID, public virtual cITSProductNeighborhoodObject {
 public:
+    virtual void NeighborhoodObjectUnknown();
     cTSProductNeighborhoodObject();
     virtual ~cTSProductNeighborhoodObject();
-    uint32 mUnknownNeighborhoodObject[15];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    uint32 mUnknownNeighborhoodObject[12];  // guess
 };
 
 class cITSProductModularStairs : public virtual cITSProduct32BitGUID {
@@ -103,9 +120,11 @@ public:
 
 class cTSProductModularStairs : public cTSProduct32BitGUID, public virtual cITSProductModularStairs {
 public:
+    virtual void ModularStairsUnknown();
     cTSProductModularStairs();
     virtual ~cTSProductModularStairs();
-    uint32 mUnknownModularStairs[8];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    uint32 mUnknownModularStairs[5];  // guess
 };
 
 class cITSProductFireplace : public virtual cITSProduct32BitGUID {
@@ -115,9 +134,10 @@ public:
 
 class cTSProductFireplace : public cTSProduct32BitGUID, public virtual cITSProductFireplace {
 public:
+    virtual void FireplaceUnknown();
     cTSProductFireplace();
     virtual ~cTSProductFireplace();
-    uint32 mUnknownFireplace[43];  // guess
+    uint32 mUnknownFireplace[40];  // guess
 };
 
 class cITSProductDeckFoundation : public virtual cITSProduct32BitGUID {
@@ -127,9 +147,11 @@ public:
 
 class cTSProductDeckFoundation : public cTSProduct32BitGUID, public virtual cITSProductDeckFoundation {
 public:
+    virtual void DeckFoundationUnknown();
     cTSProductDeckFoundation();
     virtual ~cTSProductDeckFoundation();
-    uint32 mUnknownDeckFoundation[35];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    uint32 mUnknownDeckFoundation[32];  // guess
 };
 
 class cITSProductTerrainSculptBrush : public virtual cITSProductStringID {
@@ -139,9 +161,11 @@ public:
 
 class cTSProductTerrainSculptBrush : public cTSProductStringID, public virtual cITSProductTerrainSculptBrush {
 public:
+    virtual void TerrainSculptBrushUnknown();
     cTSProductTerrainSculptBrush();
     virtual ~cTSProductTerrainSculptBrush();
-    uint32 mUnknownTerrainSculptBrush[20];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    uint32 mUnknownTerrainSculptBrush[19];  // guess
 };
 
 class cITSProductTerrainPaint : public virtual cITSProductStringID {
@@ -151,9 +175,11 @@ public:
 
 class cTSProductTerrainPaint : public cTSProductStringID, public virtual cITSProductTerrainPaint {
 public:
+    virtual void TerrainPaintUnknown();
     cTSProductTerrainPaint();
     virtual ~cTSProductTerrainPaint();
-    uint32 mUnknownTerrainPaint[11];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    uint32 mUnknownTerrainPaint[10];  // guess
 };
 
 class cITSProductPattern : public virtual cITSProductStringID {
@@ -163,9 +189,11 @@ public:
 
 class cTSProductPattern : public cTSProductStringID, public virtual cITSProductPattern {
 public:
+    virtual void PatternUnknown();
     cTSProductPattern();
     virtual ~cTSProductPattern();
-    uint32 mUnknownPattern[27];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    uint32 mUnknownPattern[26];  // guess
 };
 
 class cITSProductWall : public virtual cITSProductPartition {
@@ -175,6 +203,7 @@ public:
 
 class cTSProductWall : public cTSProductPartition, public virtual cITSProductWall {
 public:
+    virtual void WallUnknown();
     cTSProductWall();
     virtual ~cTSProductWall();
 };
@@ -186,9 +215,10 @@ public:
 
 class cTSProductHalfWall : public cTSProductWall, public virtual cITSProductHalfWall {
 public:
+    virtual void HalfWallUnknown();
     cTSProductHalfWall();
     virtual ~cTSProductHalfWall();
-    uint32 mUnknownHalfWall[15];  // guess
+    uint32 mUnknownHalfWall[13];  // guess
 };
 
 class cITSProductFence : public virtual cITSProductPartition {
@@ -198,9 +228,11 @@ public:
 
 class cTSProductFence : public cTSProductPartition, public virtual cITSProductFence {
 public:
+    virtual void FenceUnknown();
     cTSProductFence();
     virtual ~cTSProductFence();
-    uint32 mUnknownFence[27];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    uint32 mUnknownFence[26];  // guess
 };
 
 class cITSProductFenceArch : public virtual cITSProductPartition {
@@ -210,9 +242,24 @@ public:
 
 class cTSProductFenceArch : public cTSProductPartition, public virtual cITSProductFenceArch {
 public:
+    virtual void FenceArchUnknown();
     cTSProductFenceArch();
     virtual ~cTSProductFenceArch();
-    uint32 mUnknownFenceArch[33];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    uint32 mUnknownFenceArch[32];  // guess
+};
+
+class cITSProductUserToolProxy : public virtual cITSProduct {
+public:
+    virtual void UserToolProxyUnknown();  // guess
+};
+
+class cTSProductUserToolProxy : public cTSProduct, public virtual cITSProductUserToolProxy {
+public:
+    virtual void UserToolProxyUnknown();
+    virtual ~cTSProductUserToolProxy();
+    virtual bool QueryInterface(uint32 id, void** out);
+    uint32 mUnknownUserToolProxy;  // guess
 };
 
 // guess: empty, only so that the compiler emits the vtables and ??_G
@@ -245,3 +292,107 @@ cTSProductHalfWall::cTSProductHalfWall() {}
 cTSProductFence::cTSProductFence() {}
 
 cTSProductFenceArch::cTSProductFenceArch() {}
+
+bool cTSProductPattern::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0xe9da450e) return cTSProductStringID::QueryInterface(id, out);
+    *out = static_cast<cITSProductPattern*>(this);
+    AddRef();
+    return true;
+}
+
+bool cTSProductObject::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x69da3f9f) return cTSProduct::QueryInterface(id, out);
+    *out = static_cast<cITSProductObject*>(this);
+    AddRef();
+    return true;
+}
+
+bool cTSProductFence::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0xaad51b06) return cTSProductPartition::QueryInterface(id, out);
+    *out = static_cast<cITSProductFence*>(this);
+    AddRef();
+    return true;
+}
+
+bool cTSProductTerrainPaint::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x8b8d69b7) return cTSProductStringID::QueryInterface(id, out);
+    *out = static_cast<cITSProductTerrainPaint*>(this);
+    AddRef();
+    return true;
+}
+
+bool cTSProductNeighborhoodObject::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x2c649910) return cTSProduct32BitGUID::QueryInterface(id, out);
+    *out = static_cast<cITSProductNeighborhoodObject*>(this);
+    AddRef();
+    return true;
+}
+
+bool cTSProductStringID::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0xce2cfdd) return cTSProduct::QueryInterface(id, out);
+    *out = static_cast<cITSProductStringID*>(this);
+    AddRef();
+    return true;
+}
+
+bool cTSProductPartition::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x8c9fedd0) return cTSProduct32BitGUID::QueryInterface(id, out);
+    *out = static_cast<cITSProductPartition*>(this);
+    AddRef();
+    return true;
+}
+
+bool cTSProductTerrainSculptBrush::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x8b968389) return cTSProductStringID::QueryInterface(id, out);
+    *out = static_cast<cITSProductTerrainSculptBrush*>(this);
+    AddRef();
+    return true;
+}
+
+bool cTSProductFenceArch::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0xb4ce79b) return cTSProductPartition::QueryInterface(id, out);
+    *out = static_cast<cITSProductFenceArch*>(this);
+    AddRef();
+    return true;
+}
+
+bool cTSProductDeckFoundation::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x2acd1426) return cTSProduct32BitGUID::QueryInterface(id, out);
+    *out = static_cast<cITSProductDeckFoundation*>(this);
+    AddRef();
+    return true;
+}
+
+bool cTSProductModularStairs::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x2b394006) return cTSProduct32BitGUID::QueryInterface(id, out);
+    *out = static_cast<cITSProductModularStairs*>(this);
+    AddRef();
+    return true;
+}
+
+bool cTSProductRoof::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x8b79864b) return cTSProduct32BitGUID::QueryInterface(id, out);
+    *out = static_cast<cITSProductRoof*>(this);
+    AddRef();
+    return true;
+}
+
+bool cTSProductUserToolProxy::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0xec716b82) return cTSProduct::QueryInterface(id, out);
+    *out = static_cast<cITSProductUserToolProxy*>(this);
+    AddRef();
+    return true;
+}

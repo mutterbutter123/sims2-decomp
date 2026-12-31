@@ -42,6 +42,10 @@ public:
 
 class cRZCOMDllDirector : public cIGZCOMDirector, public cIGZFrameWorkHooks {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+public:
     virtual void Dll08();
     virtual void Dll09();
     virtual void Dll10();
@@ -63,16 +67,22 @@ public:
 
 class cFontCOMDirector : public cRZCOMDllDirector {
 public:
+    cFontCOMDirector();
+    ~cFontCOMDirector();
     virtual bool OnStart(cIGZCOM* com);
 };
 
 class cGZUIScriptCOMDirector : public cRZCOMDllDirector {
 public:
+    cGZUIScriptCOMDirector();
+    ~cGZUIScriptCOMDirector();
     virtual bool OnStart(cIGZCOM* com);
 };
 
 class cGZSndEaCOMDirector : public cRZCOMDllDirector {
 public:
+    cGZSndEaCOMDirector();
+    ~cGZSndEaCOMDirector();
     virtual bool OnStart(cIGZCOM* com);
 };
 
@@ -104,4 +114,124 @@ bool cGZSndEaCOMDirector::OnStart(cIGZCOM*) {
         return true;
     }
     return false;
+}
+
+// The directors below are only constructed here; each getter owns the one instance.
+
+class cGZScriptCOMDirector : public cRZCOMDllDirector {
+public:
+    cGZScriptCOMDirector();
+    ~cGZScriptCOMDirector();
+};
+
+class cGZExpatCOMDirector : public cRZCOMDllDirector {
+public:
+    cGZExpatCOMDirector();
+    ~cGZExpatCOMDirector();
+};
+
+class cGZWin32COMDirector : public cRZCOMDllDirector {
+public:
+    cGZWin32COMDirector();
+    ~cGZWin32COMDirector();
+};
+
+class cFreshnessCOMDirector : public cRZCOMDllDirector {
+public:
+    cFreshnessCOMDirector();
+    ~cFreshnessCOMDirector();
+};
+
+class cRZMessageCOMDirector : public cRZCOMDllDirector {
+public:
+    cRZMessageCOMDirector();
+    ~cRZMessageCOMDirector();
+};
+
+class cGZCOMDirector : public cRZCOMDllDirector {
+public:
+    cGZCOMDirector();
+    ~cGZCOMDirector();
+};
+
+namespace nGZEvent {
+
+class cEventCOMDirector : public cRZCOMDllDirector {
+public:
+    cEventCOMDirector();
+    ~cEventCOMDirector();
+};
+
+class cConnectionManager {
+public:
+    cConnectionManager();
+    ~cConnectionManager();
+};
+
+// guess: name
+cRZCOMDllDirector* GetEventCOMDirector() {
+    static cEventCOMDirector sDirector;
+    return &sDirector;
+}
+
+// guess: name
+cConnectionManager* GetConnectionManagerStatic() {
+    static cConnectionManager sManager;
+    return &sManager;
+}
+
+}  // namespace nGZEvent
+
+class cGZSystemThing;  // guess
+
+// guess: name
+cRZCOMDllDirector* GetScriptCOMDirector() {
+    static cGZScriptCOMDirector sDirector;
+    return &sDirector;
+}
+
+// guess: name
+cRZCOMDllDirector* GetUIScriptCOMDirector() {
+    static cGZUIScriptCOMDirector sDirector;
+    return &sDirector;
+}
+
+// guess: name
+cRZCOMDllDirector* GetExpatCOMDirector() {
+    static cGZExpatCOMDirector sDirector;
+    return &sDirector;
+}
+
+// guess: name
+cRZCOMDllDirector* GetWin32COMDirector() {
+    static cGZWin32COMDirector sDirector;
+    return &sDirector;
+}
+
+// guess: name
+cRZCOMDllDirector* GetFreshnessCOMDirector() {
+    static cFreshnessCOMDirector sDirector;
+    return &sDirector;
+}
+
+// guess: name
+cRZCOMDllDirector* GetMessageCOMDirector() {
+    static cRZMessageCOMDirector sDirector;
+    return &sDirector;
+}
+
+// guess: name
+cRZCOMDllDirector* GetFontCOMDirector() {
+    static cFontCOMDirector sDirector;
+    return &sDirector;
+}
+
+cIGZCOMDirector* GetAudioDirector3() {  // guess
+    static cGZSndEaCOMDirector sDirector;
+    return &sDirector;
+}
+
+cGZSystemThing* GetGZSystemThing() {  // guess
+    static cGZCOMDirector sDirector;
+    return reinterpret_cast<cGZSystemThing*>(&sDirector);
 }

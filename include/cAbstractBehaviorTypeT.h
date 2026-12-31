@@ -27,6 +27,9 @@ class cRefMultiThreaded {};
 template <class T, class Ref>
 class cAbstractBehaviorTypeT : public T {
 public:
+    cAbstractBehaviorTypeT();
+    ~cAbstractBehaviorTypeT();
+
     virtual void Behavior03(uint32, uint32, uint32, uint32);  // guess
     virtual bool HandleRequest(unsigned long, unsigned long, const cIEventHeader&);
     virtual void Behavior05(uint32 type, uint32 data, const cIEventHeader& header);  // guess
