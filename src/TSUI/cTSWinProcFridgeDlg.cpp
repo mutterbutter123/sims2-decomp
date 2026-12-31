@@ -275,7 +275,7 @@ public:
     virtual uint32 GetUIScriptID();  // guess
     virtual void OnShow();           // guess
     virtual void OnAdd();            // guess
-    virtual void OnRemove();         // guess
+    virtual void TakeBackSelected(); // guess
     virtual void UpdateButtons();    // guess
     void SetGrids(cTSWinProcGrid* left, cTSWinProcGrid* right);  // guess
     void Refresh();                                              // guess
@@ -300,7 +300,7 @@ public:
     virtual bool OnOk();                                                // guess
     virtual void OnShow();                                              // guess
     virtual void OnAdd();                                               // guess
-    virtual void OnRemove();                                            // guess
+    virtual void TakeBackSelected();                                    // guess
     virtual void UpdateButtons();                                       // guess
 
     cTSWinProcSelectGrid* GetObjectGridLeft();   // guess
@@ -383,19 +383,19 @@ void cTSWinProcFridgeStorageDialog::OnAdd() {
     }
 }
 
-// Not matching yet
-void cTSWinProcFridgeStorageDialog::OnRemove() {
+void cTSWinProcFridgeStorageDialog::TakeBackSelected() {
     cTSWinProcSelectGrid* left = GetObjectGridLeft();
     cTSWinProcFridgeGrid* right = GetObjectGridRight();
     int id = right->FindItem(1);
     if (id) {
-        std::set<std::pair<short, short> >& transfers = mTransfers;
-        std::set<std::pair<short, short> >::iterator it;
-        for (it = transfers.begin(); it != transfers.end(); ++it) {
+        std::set<std::pair<short, short> >::iterator it = mTransfers.begin();
+        for (; it != mTransfers.end(); ++it) {
             if (it->first == id) break;
         }
-        if (it != transfers.end()) transfers.erase(it);
-        left->Restore(id, true);
+        if (it != mTransfers.end()) {
+            mTransfers.erase(it);
+            left->Restore(id, true);
+        }
         EnableButton(0x11111111, right && right->GetItemCount());
     }
 }
