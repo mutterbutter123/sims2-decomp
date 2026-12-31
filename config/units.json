@@ -36223,32 +36223,6 @@
   },
   "profile": "cpp"
  },
- "src/TS/cRZAllocatorNodes.cpp": {
-  "category": "game",
-  "functions": {
-   "?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBIUcArchetypeEntry@nTSCASCore@@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcArchetypeEntry@nTSCASCore@@@std@@PAX@std@@IH@Z": "a0cfcb90",
-   "?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBIUcBodyPartEntry64@nTSCASCore@@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcBodyPartEntry64@nTSCASCore@@@std@@PAX@std@@IH@Z": "a0cfcd70",
-   "?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBIUcBodyPartEntry68@nTSCASCore@@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcBodyPartEntry68@nTSCASCore@@@std@@PAX@std@@IH@Z": "a0cfcff0",
-   "?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBIUcBodyPartEntry88@nTSCASCore@@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcBodyPartEntry88@nTSCASCore@@@std@@PAX@std@@IH@Z": "a0cfcc30",
-   "?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBIUcLotImposterEntry@nTSSG@@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcLotImposterEntry@nTSSG@@@std@@PAX@std@@IH@Z": "a02b3560",
-   "?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBIUcPartModifierEntry@nTSCASCore@@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcPartModifierEntry@nTSCASCore@@@std@@PAX@std@@IH@Z": "a0cfccd0",
-   "?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBIUcSnapEntry2C@ObjectPlacement@@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcSnapEntry2C@ObjectPlacement@@@std@@PAX@std@@IH@Z": "a07f0da0",
-   "?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBUcBodyPartKey@nTSCASCore@@UcBodyPartEntry4C@2@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBUcBodyPartKey@nTSCASCore@@UcBodyPartEntry4C@2@@std@@PAX@std@@IH@Z": "a0cfd090",
-   "?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBUcSnapKey@ObjectPlacement@@UcSnapEntry34@2@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBUcSnapKey@ObjectPlacement@@UcSnapEntry34@2@@std@@PAX@std@@IH@Z": "a07f0d00"
-  },
-  "locals": {
-   "__ehhandler$?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBIUcArchetypeEntry@nTSCASCore@@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcArchetypeEntry@nTSCASCore@@@std@@PAX@std@@IH@Z": "a0d1a9d1",
-   "__ehhandler$?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBIUcBodyPartEntry64@nTSCASCore@@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcBodyPartEntry64@nTSCASCore@@@std@@PAX@std@@IH@Z": "a0d1a9d1",
-   "__ehhandler$?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBIUcBodyPartEntry68@nTSCASCore@@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcBodyPartEntry68@nTSCASCore@@@std@@PAX@std@@IH@Z": "a0d1a9d1",
-   "__ehhandler$?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBIUcBodyPartEntry88@nTSCASCore@@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcBodyPartEntry88@nTSCASCore@@@std@@PAX@std@@IH@Z": "a0d1a9d1",
-   "__ehhandler$?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBIUcLotImposterEntry@nTSSG@@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcLotImposterEntry@nTSSG@@@std@@PAX@std@@IH@Z": "a0d1a9d1",
-   "__ehhandler$?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBIUcPartModifierEntry@nTSCASCore@@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcPartModifierEntry@nTSCASCore@@@std@@PAX@std@@IH@Z": "a0d1a9d1",
-   "__ehhandler$?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBIUcSnapEntry2C@ObjectPlacement@@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcSnapEntry2C@ObjectPlacement@@@std@@PAX@std@@IH@Z": "a0d1a9d1",
-   "__ehhandler$?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBUcBodyPartKey@nTSCASCore@@UcBodyPartEntry4C@2@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBUcBodyPartKey@nTSCASCore@@UcBodyPartEntry4C@2@@std@@PAX@std@@IH@Z": "a0d1a9d1",
-   "__ehhandler$?allocate@?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBUcSnapKey@ObjectPlacement@@UcSnapEntry34@2@@std@@PAX@std@@@@QAEPAU?$_Tree_node@U?$pair@$$CBUcSnapKey@ObjectPlacement@@UcSnapEntry34@2@@std@@PAX@std@@IH@Z": "a0d1a9d1"
-  },
-  "profile": "cpp"
- },
  "src/TS/cTSSimulatorLuaWorld.cpp": {
   "category": "game",
   "functions": {
