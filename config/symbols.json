@@ -9053,6 +9053,7 @@
  "?ResetGameTips@cTSWinProcOptionsPanelGameTips@@QAEXXZ": "a0654a9c",
  "?ResetGroupsAndSegments@cTSPersistSystem@@QAEXXZ": "a01e5580",
  "?ResetLayerIterators@cTSAudioAmbienceSystem@@QAEXXZ": "a0225425",
+ "?ResetList@cTSWinProcFindRoommateDialog@@QAEXXZ": "a071f737",
  "?ResetObjectState@cTSUserToolFireplace@@QAEXXZ": "a069e702",
  "?ResetPage@cTSWinProcSnapshotBin@@QAEXXZ": "a0763a76",
  "?ResetPart@cTSObject@@QAEXXZ": "a053d1a0",
