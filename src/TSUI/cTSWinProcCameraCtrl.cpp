@@ -1,14 +1,11 @@
 // cTSWinProcCameraCtrl: the camera rotate and zoom buttons.
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
 
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
 class cIGZWin;
 
 class cUIParams {  // guess
@@ -27,29 +24,6 @@ extern const char* kZoomMinKey;      // guess
 extern const char* kZoomMaxKey;      // guess
 extern const char* kOffsetZKey;      // guess
 
-class cIGZWin : public cIGZUnknown {};  // guess
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return (void**)&mPtr;
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 class cIGZWinProc : public cIGZUnknown {};  // guess
 
 class cRZWinProc4 : public cIGZWinProc {  // guess
