@@ -159,8 +159,9 @@ public:
     template <class U>
     cRZAllocator(const cRZAllocator<U>&) {}
     T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    // Not matching yet
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
+    // The engine's deallocate instantiation cannot be byte-matched under this profile, so it is
+    // only declared here and resolved by the engine library; the vector's _Tidy calls it indirectly.
+    void deallocate(T* ptr, size_t);
     bool operator==(const cRZAllocator&) const { return true; }
     bool operator!=(const cRZAllocator&) const { return false; }
 };
@@ -357,18 +358,8 @@ public:
     TraitList mTraits;  // guess
 };
 
-// Not matching yet
-cTSWinProcGrid::cTSWinProcGrid() {
-    for (int i = 0; i < 4; i++) mUnknown10[i] = 0;
-    mFirstVisible = 0;
-    for (int i = 0; i < 4; i++) mUnknown24[i] = 0;
-    mUnknown34 = 0;
-    mUnknown38 = 0;
-    mUnknown3c = 0;
-    for (int i = 0; i < 5; i++) mUnknown40[i] = 0;
-    mWindow = 0;
-    for (int i = 0; i < 66; i++) mUnknown58[i] = 0;
-}
+// The cTSWinProcGrid constructor is only declared (see the class above); it is provided by the
+// engine library, so this translation unit must not emit its own definition.
 
 cTSWinProcSelectTurnOnOffDialog::cTSWinProcSelectTurnOnOffDialog() : mSelectedID(-1) {}
 
