@@ -204,6 +204,15 @@ public:
     void ParseA05679(long value);                // guess
     bool SkipScript();                           // guess
     bool SkipTo(long token);                     // guess
+    bool ParseColumnGroup(long value);           // guess
+    bool SkipAddress(long value);                // guess
+    bool SkipFieldSet(long value);               // guess
+    bool SkipNoScript(long value);               // guess
+    bool SkipObject(long value);                 // guess
+    bool SkipOptGroup(long value);               // guess
+    bool SkipCaption(long value);                // guess
+    bool SkipDir(long value);                    // guess
+    bool SkipMenu(long value);                   // guess
     void ParseA060e1();                          // guess
     bool ParseTitle();                           // guess
     void BuildLayout(cRZString& url, cHTMLLayoutRoot* root);  // guess
@@ -358,6 +367,59 @@ bool cHTMLDocument::ParseHead() {
 bool cHTMLDocument::SkipScript() {
     cRZString token;
     return SkipTo(0x3d);
+}
+
+bool cHTMLDocument::SkipTo(long token) {
+    while (mPosition < mBaseURL.size()) {
+        SetParseState(0);
+        if (mDocumentType == token)
+            return true;
+    }
+    return false;
+}
+
+// The game's thunks end in "ret 4", so each takes a 4-byte stack argument
+// (confirmed by the mangled names, e.g. ?SkipObject@...@QAE_NJ@Z).
+bool cHTMLDocument::SkipAddress(long value) {
+    return SkipTo(0x7d);
+}
+
+bool cHTMLDocument::SkipFieldSet(long value) {
+    return SkipTo(0x7b);
+}
+
+bool cHTMLDocument::SkipNoScript(long value) {
+    return SkipTo(0x72);
+}
+
+bool cHTMLDocument::SkipObject(long value) {
+    return SkipTo(0x3a);
+}
+
+bool cHTMLDocument::SkipOptGroup(long value) {
+    return SkipTo(0x52);
+}
+
+bool cHTMLDocument::SkipCaption(long value) {
+    return SkipTo(0x85);
+}
+
+bool cHTMLDocument::SkipDir(long value) {
+    return SkipTo(0x81);
+}
+
+bool cHTMLDocument::SkipMenu(long value) {
+    return SkipTo(0x83);
+}
+
+// The game's function ends in "ret 4" although it uses no stack argument,
+// so it takes a 4-byte parameter that the body ignores.
+bool cHTMLDocument::ParseColumnGroup(long value) {
+    SetParseState(1);
+    while (mDocumentType == 0x86)
+        SetParseState(1);
+    Unload();
+    return true;
 }
 
 bool cHTMLDocument::ParseTitle() {
