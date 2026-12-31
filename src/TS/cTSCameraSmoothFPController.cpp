@@ -1,3 +1,6 @@
+#include <map>
+
+#include "cAttributeIDList.h"
 #include "IGZUnknown.h"
 
 struct cVector3 {  // guess
@@ -80,12 +83,6 @@ struct cQuaternionEventHeader : cIEventHeader {  // guess
 };
 struct cPositionEventHeader : cIEventHeader {  // guess
     cVector3 mPosition;
-};
-struct cAttributeIDList {  // guess
-    uint32 mUnknown[3];
-};
-struct cAttributeInfo {  // guess
-    uint32 mUnknown[4];
 };
 
 class cIAbstractBehaviorType : public cIGZUnknown {
@@ -262,6 +259,10 @@ public:
     virtual void SetPlaced(bool placed);
     virtual void SetVelocitySensitivity(float value);
 
+    typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes(unsigned long id = 0,
+                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
+
     tSavedCameraBookmark mBookmarks[7];  // 0x64, guess
     uint32 mUnknown198[5];               // guess
     cSmoothedValue<cVector3> mPosition;        // 0x1ac, guess
@@ -299,6 +300,38 @@ public:
 
 // Not matching yet
 cTSCameraSmoothFirstPersonController::~cTSCameraSmoothFirstPersonController() {}
+
+nGZEvent::cAttributeInfo gDefaultSmoothFPAttributeInfo;  // guess
+
+void RegisterSmoothFPAttributes();  // guess
+cTSCameraSmoothFirstPersonController::tAttributeMap& InheritedSmoothFPAttributes();  // guess
+
+// Not matching yet
+cTSCameraSmoothFirstPersonController::tAttributeMap& cTSCameraSmoothFirstPersonController::Attributes(
+    unsigned long id, const nGZEvent::cAttributeInfo& info) {
+    RegisterSmoothFPAttributes();
+    static tAttributeMap sAttributes(InheritedSmoothFPAttributes());
+    if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
+    return sAttributes;
+}
+
+uint32 cTSCameraSmoothFirstPersonController::NumAttributes() {
+    return Attributes().size();
+}
+
+nGZEvent::cAttributeIDList cTSCameraSmoothFirstPersonController::AttributeIDs() {
+    cRZAutoRefCount<nGZEvent::tAttributeIDs> ids(new nGZEvent::tAttributeIDs);
+    for (tAttributeMap::iterator it = Attributes().begin(); it != Attributes().end(); ++it) {
+        ids->push_back(it->first);
+    }
+    return nGZEvent::cAttributeIDList(new nGZEvent::cAttributeIDIterator(ids, ids->begin()),
+                                      new nGZEvent::cAttributeIDIterator(ids, ids->end()));
+}
+
+nGZEvent::cAttributeInfo cTSCameraSmoothFirstPersonController::AttributeInfo(unsigned long id) {
+    tAttributeMap::iterator it = Attributes().find(id);
+    return it != Attributes().end() ? it->second : gDefaultSmoothFPAttributeInfo;
+}
 
 bool cTSCameraSmoothFirstPersonController::QueryInterface(uint32 id, void** out) {
     switch (id) {

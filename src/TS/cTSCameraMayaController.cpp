@@ -1,3 +1,6 @@
+#include <map>
+
+#include "cAttributeIDList.h"
 #include "IGZUnknown.h"
 
 // Camera controller declarations as in cTSCameraMouseController.cpp.
@@ -75,12 +78,6 @@ public:
 namespace nGZEvent {
 struct cIEventHeader;
 class cIInputDeviceMap;
-struct cAttributeIDList {  // guess
-    uint32 mUnknown[3];
-};
-struct cAttributeInfo {  // guess
-    uint32 mUnknown[4];
-};
 
 class cIAbstractBehaviorType : public cIGZUnknown {
 public:
@@ -247,7 +244,43 @@ public:
     virtual nGZEvent::cAttributeInfo AttributeInfo(unsigned long);
     virtual void FillDeviceMap(nGZEvent::cIInputDeviceMap* map);
 
+    typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes(unsigned long id = 0,
+                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
+
     int mUnknownDC[5];  // guess
 };
 
 cTSCameraMayaController::cTSCameraMayaController() {}
+
+nGZEvent::cAttributeInfo gDefaultMayaAttributeInfo;  // guess
+
+void RegisterMayaAttributes();  // guess
+cTSCameraMayaController::tAttributeMap& InheritedMayaAttributes();  // guess
+
+// Not matching yet
+cTSCameraMayaController::tAttributeMap& cTSCameraMayaController::Attributes(
+    unsigned long id, const nGZEvent::cAttributeInfo& info) {
+    RegisterMayaAttributes();
+    static tAttributeMap sAttributes(InheritedMayaAttributes());
+    if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
+    return sAttributes;
+}
+
+uint32 cTSCameraMayaController::NumAttributes() {
+    return Attributes().size();
+}
+
+nGZEvent::cAttributeIDList cTSCameraMayaController::AttributeIDs() {
+    cRZAutoRefCount<nGZEvent::tAttributeIDs> ids(new nGZEvent::tAttributeIDs);
+    for (tAttributeMap::iterator it = Attributes().begin(); it != Attributes().end(); ++it) {
+        ids->push_back(it->first);
+    }
+    return nGZEvent::cAttributeIDList(new nGZEvent::cAttributeIDIterator(ids, ids->begin()),
+                                      new nGZEvent::cAttributeIDIterator(ids, ids->end()));
+}
+
+nGZEvent::cAttributeInfo cTSCameraMayaController::AttributeInfo(unsigned long id) {
+    tAttributeMap::iterator it = Attributes().find(id);
+    return it != Attributes().end() ? it->second : gDefaultMayaAttributeInfo;
+}

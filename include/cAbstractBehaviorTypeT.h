@@ -2,7 +2,10 @@
 // interfaces come from the game's type information.
 #pragma once
 
+#include <map>
+
 #include "IGZUnknown.h"
+#include "cAttributeIDList.h"
 
 namespace nGZEvent {
 struct cIEventHeader {
@@ -29,6 +32,12 @@ public:
     virtual void Behavior05(uint32 type, uint32 data, const cIEventHeader& header);  // guess
     virtual bool Behavior06(uint32 type, uint32 data, uint32 header);               // guess
 
+    virtual uint32 NumAttributes();
+    virtual cAttributeIDList AttributeIDs();
+    virtual cAttributeInfo AttributeInfo(unsigned long id);
+
+    typedef std::map<unsigned long, cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes();                                             // guess
     static cIEventManager* GetEventManager();  // guess
 
     int mRefCount;  // guess

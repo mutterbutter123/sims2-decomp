@@ -1,7 +1,8 @@
-// Members of the scene graph node templates that exist once per node class: AttributeInfo and Clone.
+// Members of the scene graph node templates that exist once per node class: the attribute functions and Clone.
 #include <map>
 
 #include "cAbstractBehaviorTypeT.h"
+#include "cAttributeIDList.h"
 #include "cRZAutoRefCount.h"
 
 template <class T>
@@ -17,20 +18,6 @@ cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
 }
 
 class cIGZPersistSerializableReferent : public cIGZUnknown {};
-
-namespace nGZEvent {
-struct cAttributeInfo {  // guess
-    // Not matching yet
-    cAttributeInfo() : mType(0), mName(""), mUnknown08(0), mUnknown0c(0), mUnknown10(0), mUnknown14(0) {}
-
-    uint32 mType;       // guess
-    const char* mName;  // guess
-    uint32 mUnknown08;
-    uint32 mUnknown0c;
-    uint32 mUnknown10;
-    uint32 mUnknown14;
-};
-}
 
 namespace nGZSceneGraph {
 
@@ -129,6 +116,46 @@ public:
                                      const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
 };
 
+// Attributes that all nodes of an object graph share.
+class cObjectGraphNodeBehaviorTraits {  // guess
+public:
+    typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes(unsigned long id = 0,
+                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
+};
+
+// Attributes that all composition tree nodes share.
+class cCompositionTreeNodeBehaviorTraits {  // guess
+public:
+    typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes(unsigned long id = 0,
+                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
+};
+
+// Attributes of a node that shows a shape.
+class cShapeRefNodeBehaviorTraits {  // guess
+public:
+    typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes(unsigned long id = 0,
+                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
+};
+
+// Attributes of a node that places a light.
+class cLightRefNodeBehaviorTraits {  // guess
+public:
+    typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes(unsigned long id = 0,
+                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
+};
+
+// Attributes of a node that places a viewer.
+class cViewerRefNodeBehaviorTraits {  // guess
+public:
+    typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes(unsigned long id = 0,
+                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
+};
+
 template <class I, class Impl>
 class cObjectGraphNodeT : public nGZEvent::cAbstractBehaviorTypeT<I, nGZEvent::cRefSingleThreaded>,
                           public cIGZPersistSerializableReferent {
@@ -143,6 +170,8 @@ class cCompositionTreeNodeT : public cObjectGraphNodeT<I, Impl> {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void Behavior05(uint32 type, uint32 data, const nGZEvent::cIEventHeader& header);  // guess
+    virtual uint32 NumAttributes();
+    virtual nGZEvent::cAttributeIDList AttributeIDs();
 
     Impl mImpl;  // guess
 };
@@ -150,6 +179,8 @@ public:
 template <class I, class Impl>
 class cTransformNodeT : public cCompositionTreeNodeT<I, Impl> {
 public:
+    virtual uint32 NumAttributes();
+    virtual nGZEvent::cAttributeIDList AttributeIDs();
     virtual nGZEvent::cAttributeInfo AttributeInfo(unsigned long id);
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
 
@@ -171,12 +202,16 @@ class cRenderableNodeT : public cBoundedNodeT<I, Impl> {};
 template <class I, class Impl>
 class cShapeRefNodeT : public cRenderableNodeT<I, Impl> {
 public:
+    virtual uint32 NumAttributes();
+    virtual nGZEvent::cAttributeIDList AttributeIDs();
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
 };
 
 template <class I, class Impl>
 class cLightRefNodeT : public cRenderableNodeT<I, Impl> {
 public:
+    virtual uint32 NumAttributes();
+    virtual nGZEvent::cAttributeIDList AttributeIDs();
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
 };
 
@@ -186,6 +221,8 @@ class cViewerRefNodeBaseT : public cRenderableNodeT<I, Impl> {};
 template <class I, class Impl>
 class cViewerRefNodeT : public cViewerRefNodeBaseT<I, Impl> {
 public:
+    virtual uint32 NumAttributes();
+    virtual nGZEvent::cAttributeIDList AttributeIDs();
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
 };
 
@@ -226,14 +263,185 @@ public:
     cViewerRefNodeRecursive();
 };
 
-void RegisterTransformNodeAttributes();                                    // guess
-cTransformNodeBehaviorTraits::tAttributeMap& InheritedNodeAttributes();  // guess
+// The attributes by name. The shape and light nodes have copies of their own for shared names.
+extern const nGZEvent::cAttributeInfo kGraphConnChanged;  // guess
+extern const nGZEvent::cAttributeInfo kSubordinateListChanged;  // guess
+extern const nGZEvent::cAttributeInfo kPartitioningUpdateReqStateChanged;  // guess
+extern const nGZEvent::cAttributeInfo kIncludeInPartitionStateChanged;  // guess
+extern const nGZEvent::cAttributeInfo kBoneID;  // guess
+extern const nGZEvent::cAttributeInfo kBoneTransform;  // guess
+extern const nGZEvent::cAttributeInfo kBoneTranslation;  // guess
+extern const nGZEvent::cAttributeInfo kBoneOrientation;  // guess
+extern const nGZEvent::cAttributeInfo kBoundsUpdated;  // guess
+extern const nGZEvent::cAttributeInfo kHandleGeometryNodeUpdated;  // guess
+extern const nGZEvent::cAttributeInfo kMaterialBindingsUpdated;  // guess
+extern const nGZEvent::cAttributeInfo kPartCountUpdated;  // guess
+extern const nGZEvent::cAttributeInfo kMorphWeight;  // guess
+extern const nGZEvent::cAttributeInfo kMaterialFloat1;  // guess
+extern const nGZEvent::cAttributeInfo kMaterialFloat2;  // guess
+extern const nGZEvent::cAttributeInfo kMaterialFloat3;  // guess
+extern const nGZEvent::cAttributeInfo kMaterialFloat4;  // guess
+extern const nGZEvent::cAttributeInfo kShapeColor;  // guess
+extern const nGZEvent::cAttributeInfo kLightRefNodeBoundsUpdated;  // guess
+extern const nGZEvent::cAttributeInfo kLightDependentAttributesChanged;  // guess
+extern const nGZEvent::cAttributeInfo kLightDiffuseScale;  // guess
+extern const nGZEvent::cAttributeInfo kLightRelSpecularScale;  // guess
+extern const nGZEvent::cAttributeInfo kLightColor;  // guess
+extern const nGZEvent::cAttributeInfo kLightFalloffRate;  // guess
+extern const nGZEvent::cAttributeInfo kLightRange;  // guess
+extern const nGZEvent::cAttributeInfo kLightConeAngle;  // guess
+extern const nGZEvent::cAttributeInfo kLightConePenumbra;  // guess
+extern const nGZEvent::cAttributeInfo kViewerFOV;  // guess
+extern const nGZEvent::cAttributeInfo kViewerNearFarClip;  // guess
+
+// Registers one attribute when it is constructed.
+template <class Traits, unsigned long ID, const nGZEvent::cAttributeInfo& Info>
+struct cAttributeEntry {  // guess
+    // Not matching yet
+    cAttributeEntry() {
+        nGZEvent::cAttributeInfo info(Info);
+        Traits::Attributes(ID, info);
+    }
+};
+
+// The same for an attribute that the node type only observes.
+template <class Traits, unsigned long ID, const nGZEvent::cAttributeInfo& Info>
+struct cObservedAttributeEntry {  // guess
+    // Not matching yet
+    cObservedAttributeEntry() {
+        nGZEvent::cAttributeInfo info(Info.mType, Info.mName, Info.mUnknown08, Info.mUnknown0c, Info.mUnknown10, 4);
+        Traits::Attributes(ID, info);
+    }
+};
+
+struct cEventAttributes {  // guess
+    cEventAttributes();
+
+    char mUnknown00[2];  // guess
+};
+
+struct cObjectGraphNodeAttributes : public cEventAttributes {  // guess
+    cAttributeEntry<cObjectGraphNodeBehaviorTraits, 0x7b54c99c, kGraphConnChanged> mGraphConnChanged;  // guess
+    cAttributeEntry<cObjectGraphNodeBehaviorTraits, 0x1d05597b, kSubordinateListChanged> mSubordinateListChanged;  // guess
+};
+
+struct cCompositionTreeNodeAttributes : public cObjectGraphNodeAttributes {  // guess
+    cAttributeEntry<cCompositionTreeNodeBehaviorTraits, 0x0a884a15, kPartitioningUpdateReqStateChanged> mPartitioningUpdateReqStateChanged;  // guess
+    cAttributeEntry<cCompositionTreeNodeBehaviorTraits, 0xcc6c9992, kIncludeInPartitionStateChanged> mIncludeInPartitionStateChanged;  // guess
+};
+
+struct cTransformNodeAttributes : public cCompositionTreeNodeAttributes {  // guess
+    cAttributeEntry<cTransformNodeBehaviorTraits, 0xc9de8b96, kBoneID> mBoneID;  // guess
+    cAttributeEntry<cTransformNodeBehaviorTraits, 0x9b59fb00, kBoneTransform> mBoneTransform;  // guess
+    cAttributeEntry<cTransformNodeBehaviorTraits, 0xfb5b3383, kBoneTranslation> mBoneTranslation;  // guess
+    cAttributeEntry<cTransformNodeBehaviorTraits, 0x9b5b3506, kBoneOrientation> mBoneOrientation;  // guess
+};
+
+struct cShapeRefNodeAttributes : public cTransformNodeAttributes {  // guess
+    cObservedAttributeEntry<cShapeRefNodeBehaviorTraits, 0xdd041f30, kBoundsUpdated> mBoundsUpdated;  // guess
+    cObservedAttributeEntry<cShapeRefNodeBehaviorTraits, 0x2a7e3a48, kHandleGeometryNodeUpdated> mHandleGeometryNodeUpdated;  // guess
+    cObservedAttributeEntry<cShapeRefNodeBehaviorTraits, 0x3d44b140, kMaterialBindingsUpdated> mMaterialBindingsUpdated;  // guess
+    cObservedAttributeEntry<cShapeRefNodeBehaviorTraits, 0xedf79966, kPartCountUpdated> mPartCountUpdated;  // guess
+    cAttributeEntry<cShapeRefNodeBehaviorTraits, 0x69c7eb40, kMorphWeight> mMorphWeight;  // guess
+    cAttributeEntry<cShapeRefNodeBehaviorTraits, 0x09f5fdb0, kMaterialFloat1> mMaterialFloat1;  // guess
+    cAttributeEntry<cShapeRefNodeBehaviorTraits, 0x09f5fdb6, kMaterialFloat2> mMaterialFloat2;  // guess
+    cAttributeEntry<cShapeRefNodeBehaviorTraits, 0x09f5fdbc, kMaterialFloat3> mMaterialFloat3;  // guess
+    cAttributeEntry<cShapeRefNodeBehaviorTraits, 0x09f5fdc0, kMaterialFloat4> mMaterialFloat4;  // guess
+    cAttributeEntry<cShapeRefNodeBehaviorTraits, 0x8c798726, kShapeColor> mShapeColor;  // guess
+};
+
+struct cLightRefNodeAttributes : public cTransformNodeAttributes {  // guess
+    cObservedAttributeEntry<cLightRefNodeBehaviorTraits, 0xdd041f30, kLightRefNodeBoundsUpdated> mBoundsUpdated;  // guess
+    cObservedAttributeEntry<cLightRefNodeBehaviorTraits, 0x69f75eba, kLightDependentAttributesChanged> mLightDependentAttributesChanged;  // guess
+    cAttributeEntry<cLightRefNodeBehaviorTraits, 0xe9d24d51, kLightDiffuseScale> mLightDiffuseScale;  // guess
+    cAttributeEntry<cLightRefNodeBehaviorTraits, 0x69de427a, kLightRelSpecularScale> mLightRelSpecularScale;  // guess
+    cAttributeEntry<cLightRefNodeBehaviorTraits, 0x29de3049, kLightColor> mLightColor;  // guess
+    cAttributeEntry<cLightRefNodeBehaviorTraits, 0x49e37821, kLightFalloffRate> mLightFalloffRate;  // guess
+    cAttributeEntry<cLightRefNodeBehaviorTraits, 0x0a5622e9, kLightRange> mLightRange;  // guess
+    cAttributeEntry<cLightRefNodeBehaviorTraits, 0x29de5328, kLightConeAngle> mLightConeAngle;  // guess
+    cAttributeEntry<cLightRefNodeBehaviorTraits, 0x49de5331, kLightConePenumbra> mLightConePenumbra;  // guess
+};
+
+struct cViewerRefNodeAttributes : public cTransformNodeAttributes {  // guess
+    cAttributeEntry<cViewerRefNodeBehaviorTraits, 0x4d40c00f, kViewerFOV> mViewerFOV;  // guess
+    cAttributeEntry<cViewerRefNodeBehaviorTraits, 0x4d40c014, kViewerNearFarClip> mViewerNearFarClip;  // guess
+};
+
+// Creates the entries of a node type once; their constructors fill its attribute map.
+template <class Entries>
+// Not matching yet
+void RegisterAttributes() {  // guess
+    static bool sbRegistered = false;
+    if (!sbRegistered) {
+        sbRegistered = true;
+        static Entries* sEntries = new Entries();
+    }
+}
+
+cObjectGraphNodeBehaviorTraits::tAttributeMap& InheritedObjectGraphNodeAttributes();  // guess
+
+std::map<unsigned long, nGZEvent::cAttributeInfo>& InheritedCompositionTreeNodeAttributes() {  // guess
+    return cObjectGraphNodeBehaviorTraits::Attributes();
+}
+
+std::map<unsigned long, nGZEvent::cAttributeInfo>& InheritedNodeAttributes() {  // guess
+    return cCompositionTreeNodeBehaviorTraits::Attributes();
+}
+
+std::map<unsigned long, nGZEvent::cAttributeInfo>& InheritedRefNodeAttributes() {  // guess
+    return cTransformNodeBehaviorTraits::Attributes();
+}
+
+// Not matching yet
+cObjectGraphNodeBehaviorTraits::tAttributeMap& cObjectGraphNodeBehaviorTraits::Attributes(
+    unsigned long id, const nGZEvent::cAttributeInfo& info) {
+    RegisterAttributes<cObjectGraphNodeAttributes>();
+    static tAttributeMap sAttributes(InheritedObjectGraphNodeAttributes());
+    if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
+    return sAttributes;
+}
+
+// Not matching yet
+cCompositionTreeNodeBehaviorTraits::tAttributeMap& cCompositionTreeNodeBehaviorTraits::Attributes(
+    unsigned long id, const nGZEvent::cAttributeInfo& info) {
+    RegisterAttributes<cCompositionTreeNodeAttributes>();
+    static tAttributeMap sAttributes(InheritedCompositionTreeNodeAttributes());
+    if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
+    return sAttributes;
+}
 
 // Not matching yet
 cTransformNodeBehaviorTraits::tAttributeMap& cTransformNodeBehaviorTraits::Attributes(
     unsigned long id, const nGZEvent::cAttributeInfo& info) {
-    RegisterTransformNodeAttributes();
+    RegisterAttributes<cTransformNodeAttributes>();
     static tAttributeMap sAttributes(InheritedNodeAttributes());
+    if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
+    return sAttributes;
+}
+
+// Not matching yet
+cShapeRefNodeBehaviorTraits::tAttributeMap& cShapeRefNodeBehaviorTraits::Attributes(
+    unsigned long id, const nGZEvent::cAttributeInfo& info) {
+    RegisterAttributes<cShapeRefNodeAttributes>();
+    static tAttributeMap sAttributes(InheritedRefNodeAttributes());
+    if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
+    return sAttributes;
+}
+
+// Not matching yet
+cLightRefNodeBehaviorTraits::tAttributeMap& cLightRefNodeBehaviorTraits::Attributes(
+    unsigned long id, const nGZEvent::cAttributeInfo& info) {
+    RegisterAttributes<cLightRefNodeAttributes>();
+    static tAttributeMap sAttributes(InheritedRefNodeAttributes());
+    if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
+    return sAttributes;
+}
+
+// Not matching yet
+cViewerRefNodeBehaviorTraits::tAttributeMap& cViewerRefNodeBehaviorTraits::Attributes(
+    unsigned long id, const nGZEvent::cAttributeInfo& info) {
+    RegisterAttributes<cViewerRefNodeAttributes>();
+    static tAttributeMap sAttributes(InheritedRefNodeAttributes());
     if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
     return sAttributes;
 }
@@ -257,6 +465,90 @@ bool cCompositionTreeNodeT<cICompositionTreeNode, cCompositionTreeNodeImpl>::Que
             return true;
     }
     return cObjectGraphNodeT<cICompositionTreeNode, cCompositionTreeNodeImpl>::QueryInterface(id, out);
+}
+
+template <class I, class Impl>
+uint32 cCompositionTreeNodeT<I, Impl>::NumAttributes() {
+    return cCompositionTreeNodeBehaviorTraits::Attributes().size();
+}
+
+template <class I, class Impl>
+nGZEvent::cAttributeIDList cCompositionTreeNodeT<I, Impl>::AttributeIDs() {
+    typedef cCompositionTreeNodeBehaviorTraits tTraits;
+    cRZAutoRefCount<nGZEvent::tAttributeIDs> ids(new nGZEvent::tAttributeIDs);
+    for (tTraits::tAttributeMap::iterator it = tTraits::Attributes().begin(); it != tTraits::Attributes().end(); ++it) {
+        ids->push_back(it->first);
+    }
+    return nGZEvent::cAttributeIDList(new nGZEvent::cAttributeIDIterator(ids, ids->begin()),
+                                      new nGZEvent::cAttributeIDIterator(ids, ids->end()));
+}
+
+template <class I, class Impl>
+// Not matching yet
+uint32 cTransformNodeT<I, Impl>::NumAttributes() {
+    return cTransformNodeBehaviorTraits::Attributes().size();
+}
+
+template <class I, class Impl>
+// Not matching yet
+nGZEvent::cAttributeIDList cTransformNodeT<I, Impl>::AttributeIDs() {
+    typedef cTransformNodeBehaviorTraits tTraits;
+    cRZAutoRefCount<nGZEvent::tAttributeIDs> ids(new nGZEvent::tAttributeIDs);
+    for (tTraits::tAttributeMap::iterator it = tTraits::Attributes().begin(); it != tTraits::Attributes().end(); ++it) {
+        ids->push_back(it->first);
+    }
+    return nGZEvent::cAttributeIDList(new nGZEvent::cAttributeIDIterator(ids, ids->begin()),
+                                      new nGZEvent::cAttributeIDIterator(ids, ids->end()));
+}
+
+template <class I, class Impl>
+uint32 cShapeRefNodeT<I, Impl>::NumAttributes() {
+    return cShapeRefNodeBehaviorTraits::Attributes().size();
+}
+
+template <class I, class Impl>
+nGZEvent::cAttributeIDList cShapeRefNodeT<I, Impl>::AttributeIDs() {
+    typedef cShapeRefNodeBehaviorTraits tTraits;
+    cRZAutoRefCount<nGZEvent::tAttributeIDs> ids(new nGZEvent::tAttributeIDs);
+    for (tTraits::tAttributeMap::iterator it = tTraits::Attributes().begin(); it != tTraits::Attributes().end(); ++it) {
+        ids->push_back(it->first);
+    }
+    return nGZEvent::cAttributeIDList(new nGZEvent::cAttributeIDIterator(ids, ids->begin()),
+                                      new nGZEvent::cAttributeIDIterator(ids, ids->end()));
+}
+
+template <class I, class Impl>
+uint32 cLightRefNodeT<I, Impl>::NumAttributes() {
+    return cLightRefNodeBehaviorTraits::Attributes().size();
+}
+
+template <class I, class Impl>
+nGZEvent::cAttributeIDList cLightRefNodeT<I, Impl>::AttributeIDs() {
+    typedef cLightRefNodeBehaviorTraits tTraits;
+    cRZAutoRefCount<nGZEvent::tAttributeIDs> ids(new nGZEvent::tAttributeIDs);
+    for (tTraits::tAttributeMap::iterator it = tTraits::Attributes().begin(); it != tTraits::Attributes().end(); ++it) {
+        ids->push_back(it->first);
+    }
+    return nGZEvent::cAttributeIDList(new nGZEvent::cAttributeIDIterator(ids, ids->begin()),
+                                      new nGZEvent::cAttributeIDIterator(ids, ids->end()));
+}
+
+template <class I, class Impl>
+// Not matching yet
+uint32 cViewerRefNodeT<I, Impl>::NumAttributes() {
+    return cViewerRefNodeBehaviorTraits::Attributes().size();
+}
+
+template <class I, class Impl>
+// Not matching yet
+nGZEvent::cAttributeIDList cViewerRefNodeT<I, Impl>::AttributeIDs() {
+    typedef cViewerRefNodeBehaviorTraits tTraits;
+    cRZAutoRefCount<nGZEvent::tAttributeIDs> ids(new nGZEvent::tAttributeIDs);
+    for (tTraits::tAttributeMap::iterator it = tTraits::Attributes().begin(); it != tTraits::Attributes().end(); ++it) {
+        ids->push_back(it->first);
+    }
+    return nGZEvent::cAttributeIDList(new nGZEvent::cAttributeIDIterator(ids, ids->begin()),
+                                      new nGZEvent::cAttributeIDIterator(ids, ids->end()));
 }
 
 template <class I, class Impl>
@@ -352,6 +644,17 @@ void cViewerRefNodeRecursiveT<I, Impl>::Clone(uint32 mode, uint32 id, void** out
     }
     copy->QueryInterface(id, out);
 }
+
+template uint32 cCompositionTreeNodeT<cICompositionTreeNode, cCompositionTreeNodeImpl>::NumAttributes();
+template nGZEvent::cAttributeIDList cCompositionTreeNodeT<cICompositionTreeNode, cCompositionTreeNodeImpl>::AttributeIDs();
+template uint32 cTransformNodeT<cITransformNode, cTransformNodeImpl>::NumAttributes();
+template nGZEvent::cAttributeIDList cTransformNodeT<cITransformNode, cTransformNodeImpl>::AttributeIDs();
+template uint32 cShapeRefNodeT<cIShapeRefNode, cShapeRefNodeImpl>::NumAttributes();
+template nGZEvent::cAttributeIDList cShapeRefNodeT<cIShapeRefNode, cShapeRefNodeImpl>::AttributeIDs();
+template uint32 cLightRefNodeT<cILightRefNode, cLightRefNodeImpl>::NumAttributes();
+template nGZEvent::cAttributeIDList cLightRefNodeT<cILightRefNode, cLightRefNodeImpl>::AttributeIDs();
+template uint32 cViewerRefNodeT<cIViewerRefNode, cViewerRefNodeImpl>::NumAttributes();
+template nGZEvent::cAttributeIDList cViewerRefNodeT<cIViewerRefNode, cViewerRefNodeImpl>::AttributeIDs();
 
 template nGZEvent::cAttributeInfo cTransformNodeT<cITransformNode, cTransformNodeImpl>::AttributeInfo(unsigned long);
 template nGZEvent::cAttributeInfo cTransformNodeT<cIExplicitBoundNode, cExplicitBoundNodeImpl>::AttributeInfo(unsigned long);
