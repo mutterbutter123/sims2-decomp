@@ -1,12 +1,7 @@
 // cTSWinProcThumbnail: draws the thumbnail of an object, selector or person.
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;  // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
 
 struct cRZColor {  // guess
     uint32 mValue;  // guess
@@ -253,8 +248,6 @@ public:
     virtual cITSObject* GetSimObject();  // guess
 };
 
-class cIGZMessage2 : public cIGZUnknown {};  // guess
-
 class cIGZMessage2Standard : public cIGZMessage2 {  // guess
 public:
     virtual void Message03();
@@ -269,11 +262,6 @@ public:
     virtual void Message12();
     virtual void Message13();
     virtual uint32 GetData1();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;  // guess
 };
 
 class cTerrainMessageRegistration {  // guess
