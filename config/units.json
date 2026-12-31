@@ -31176,6 +31176,7 @@
  "src/TSUI/cTSWinProcTurnOnOffDialog.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcSelectTurnOnOffDialog@@QAE@XZ": "a075d3c7",
    "??1cTSWinProcSelectTurnOnOffDialog@@UAE@XZ": "a075d43b",
    "??_GcTSWinProcSelectTurnOnOffDialog@@UAEPAXI@Z": "a075d4af",
    "?CreateThumbnail@cTSWinProcSelectTurnOnOffDialog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a075d4f0",
