@@ -29867,6 +29867,8 @@
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@IPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@IPAX@std@@@1@PAU?$_Tree_node@IPAX@1@@Z": "a01c026b",
    "??1cTSWinProcPanelRewards@@UAE@XZ": "a06681bd",
    "??_GcTSWinProcPanelRewards@@UAEPAXI@Z": "a06683f2",
+   "?OnOwnerClose@cITSRewardsCatalog@@AAEXXZ": "a066ae68",
+   "?OnOwnerOpen@cITSRewardsCatalog@@AAEXXZ": "a066af2e",
    "?QueryInterface@cTSWinProcPanelRewards@@UAE_NIPAPAX@Z": "a066b790",
    "?RefreshButtons@cTSWinProcPanelRewards@@UAEXXZ": "a0668ac4",
    "?SelectTab@cTSWinProcPanelRewards@@QAEXJ_N@Z": "a066c662",

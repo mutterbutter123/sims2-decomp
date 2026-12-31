@@ -19,7 +19,7 @@ public:
     virtual void Win08();
     virtual void Win09();
     virtual void Win10();
-    virtual void Win11();
+    virtual cIGZWin* Win11();  // guess
     virtual void Win12();
     virtual void Win13();
     virtual void Win14();
@@ -189,6 +189,31 @@ public:
     virtual bool IsActive();  // guess
 };
 
+class cTSRewardsCatalogPart {  // guess
+public:
+    virtual void Part00();
+    virtual void Part01();
+    virtual void Part02();
+    virtual void Part03();
+    virtual void Part04();
+    virtual void Part05();
+};
+
+class cTSRewardsCatalogView {  // guess
+public:
+    virtual void View00();
+    virtual void View01();
+    virtual void View02();
+    virtual cTSRewardsCatalogPart* GetPart();
+};
+
+class cTSWinProcInventoryPanelBase {  // guess
+public:
+    void ClearItems();
+};
+
+void SendNotification(cIGZWin* window, uint32 a, uint32 b, uint32 c, uint32 d);  // guess
+
 class cITSRewardsCatalog : public cIGZUnknown {  // guess
 public:
     virtual void Catalog03();
@@ -236,7 +261,7 @@ public:
     virtual void Catalog45();
     virtual void Catalog46();
     virtual void SetReady(bool ready);  // guess
-    virtual void Catalog48();
+    virtual bool Catalog48();  // guess
     virtual void Catalog49();
     virtual void Catalog50(uint16 id);  // guess
     virtual void Catalog51();
@@ -254,8 +279,15 @@ private:
     void OnOwnerOpen();   // guess: work done when this catalog becomes the owner
     void OnOwnerClose();  // guess: work done when this catalog stops being the owner
 
-    unsigned char mPadding04[0x174];  // guess: interface fields before the owner flag
+    void RefreshOwnerState();         // guess
+    unsigned char mPad04[4];          // 0x04
+    cTSRewardsCatalogView mView;      // 0x08
+    unsigned char mPad0c[0x48];       // 0x0c
+    cIGZWin* mpWindow54;              // 0x54
+    unsigned char mPad58[0x120];      // 0x58
     bool mbCurrentOwner;              // 0x178: whether this catalog is the current owner
+    unsigned char mPad179[0x17];      // 0x179
+    cTSRewardsCatalogView* mpView190; // 0x190
 };
 
 class cTSSimulatorListener {  // guess
@@ -584,4 +616,22 @@ void cITSRewardsCatalog::SetCurrentOwner(bool visible, uint16 id) {
             Catalog50(0);
         }
     }
+}
+
+void cITSRewardsCatalog::OnOwnerOpen() {
+    if (mpWindow54) {
+        if (mpView190) mpView190->GetPart()->Part05();
+        RefreshOwnerState();
+    }
+    mView.GetPart();
+    if (mpWindow54 && Catalog48()) {
+        SendNotification(mpWindow54->Win11(), 3, 0xef792723, 0, 0);
+    }
+    Catalog57();
+}
+
+void cITSRewardsCatalog::OnOwnerClose() {
+    if (mpView190) mpView190->GetPart()->Part05();
+    reinterpret_cast<cTSWinProcInventoryPanelBase*>(this)->ClearItems();
+    Catalog55();
 }
