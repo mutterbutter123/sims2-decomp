@@ -21,16 +21,21 @@ CODE = {
 }
 # The game has destructors that only this reproduces (see docs/matching-notes.md); destructors never throw anyway.
 DESTRUCTOR = re.compile(r"(~\s*\w+\s*\(\s*(?:void)?\s*\)\s*)throw\s*\(\s*\)")
+# The one volatile field: the game's AddRef and Release of this template reload the count (see docs/matching-notes.md).
+VOLATILE_FILE = "include/cAbstractBehaviorTypeT.h"
+VOLATILE_FIELD = re.compile(r"\bvolatile int mRefCount;")
 # An empty constructor that only makes the compiler emit a class's tables is allowed.
 HELPER = r"stands? in for(?![^\n]*constructor)|stand-in"
 NAME = re.compile(r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:h|hpp|cpp|c)")
 TOKEN = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
 
 
-def count(text):
+def count(text, name=""):
     text = text.replace("\\\r\n", "").replace("\\\n", "")
     comments = "\n".join(t for t in TOKEN.findall(text) if t[0] == "/")
     code = DESTRUCTOR.sub(r"\1", TOKEN.sub(" ", text))
+    if name == VOLATILE_FILE:
+        code = VOLATILE_FIELD.sub("int mRefCount;", code, count=1)
     found = {name: len(re.findall(rule, code)) for name, rule in CODE.items()}
     found["invented helper"] = len(re.findall(HELPER, comments, re.I))
     return {name: n for name, n in found.items() if n}
@@ -38,7 +43,8 @@ def count(text):
 
 def scan():
     files = sorted(p for d in ("src", "include") for p in (ROOT / d).rglob("*") if p.suffix in (".cpp", ".h", ".c"))
-    found = {p.relative_to(ROOT).as_posix(): count(p.read_text(encoding="utf8", errors="replace")) for p in files}
+    names = {p: p.relative_to(ROOT).as_posix() for p in files}
+    found = {f: count(p.read_text(encoding="utf8", errors="replace"), f) for p, f in names.items()}
     return {f: c for f, c in found.items() if c}
 
 

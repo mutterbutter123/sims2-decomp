@@ -23,6 +23,15 @@ class Rules(unittest.TestCase):
                      "/* noexcept */", "virtual ~A() throw();", "A::~A(void) throw( ) {}"):
             self.assertEqual(count(text), {}, text)
 
+    def test_one_volatile_field(self):
+        header, field = "include/cAbstractBehaviorTypeT.h", "volatile int mRefCount;  // guess\n"
+        self.assertEqual(count(field, header), {})
+        self.assertEqual(count(field), {"volatile": 1})
+        self.assertEqual(count(field, "include/cOther.h"), {"volatile": 1})
+        self.assertEqual(count(field * 2, header), {"volatile": 1})
+        self.assertEqual(count(field + "volatile int mOther;", header), {"volatile": 1})
+        self.assertEqual(count("volatile int mRefCount2;", header), {"volatile": 1})
+
     def test_limits(self):
         known = {"a.cpp": {"goto": 2}, "b.cpp": {"goto": 1}}
         self.assertEqual(excess({"a.cpp": {"goto": 2}}, known), [])
