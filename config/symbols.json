@@ -4745,6 +4745,7 @@
  "??_7cTSWinProcBadgePopup@@6BcRZWinProc4@@@": "a0dfc878",
  "??_7cTSWinProcBaseObjectDialog@@6BcITSObjectDialog@@@": "a0e010b4",
  "??_7cTSWinProcBaseObjectDialog@@6BcTSWinProcBaseDialog@@@": "a0e01034",
+ "??_7cTSWinProcBaseUIDialog@@6B@": "a0e00060",
  "??_7cTSWinProcBuildPanel@@6BcIGZMessageTarget2@@@": "a0de4e18",
  "??_7cTSWinProcBuildPanel@@6BcITSWinProcBuildPanel@@@": "a0de4e08",
  "??_7cTSWinProcBuildPanel@@6BcITSWinProcUCPSubPanel@@@": "a0de4dc4",
