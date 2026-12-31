@@ -24047,10 +24047,23 @@
   "locals": {},
   "profile": "cpp_size"
  },
- "src/TSUI/cTSUICASComponentBin.cpp": {
+ "src/TSUI/cTSUICASComponent.cpp": {
   "category": "game",
   "functions": {
-   "?QueryInterface@cTSUICASComponentBin@nTSUICAS@@UAE_NIPAPAX@Z": "a05fcc7a"
+   "?QueryInterface@cTSUICASComponent@nTSUICAS@@UAE_NIPAPAX@Z": "a075907f",
+   "?QueryInterface@cTSUICASComponentAccessories@nTSUICAS@@UAE_NIPAPAX@Z": "a05f1471",
+   "?QueryInterface@cTSUICASComponentArchetypes@nTSUICAS@@UAE_NIPAPAX@Z": "a05f67bc",
+   "?QueryInterface@cTSUICASComponentBabyMaker@nTSUICAS@@UAE_NIPAPAX@Z": "a05f3570",
+   "?QueryInterface@cTSUICASComponentBin@nTSUICAS@@UAE_NIPAPAX@Z": "a05fcc7a",
+   "?QueryInterface@cTSUICASComponentBodyOptions@nTSUICAS@@UAE_NIPAPAX@Z": "a060610f",
+   "?QueryInterface@cTSUICASComponentClothing@nTSUICAS@@UAE_NIPAPAX@Z": "a05ecf40",
+   "?QueryInterface@cTSUICASComponentGenetics@nTSUICAS@@UAE_NIPAPAX@Z": "a05efa4c",
+   "?QueryInterface@cTSUICASComponentModifiers@nTSUICAS@@UAE_NIPAPAX@Z": "a05f8da6",
+   "?QueryInterface@cTSUICASComponentOverlays@nTSUICAS@@UAE_NIPAPAX@Z": "a05fb48e",
+   "?QueryInterface@cTSUICASComponentPersonality@nTSUICAS@@UAE_NIPAPAX@Z": "a05ee467",
+   "?QueryInterface@cTSUICASComponentPetCoatColors@nTSUICAS@@UAE_NIPAPAX@Z": "a0602f00",
+   "?QueryInterface@cTSUICASComponentPetGenetics@nTSUICAS@@UAE_NIPAPAX@Z": "a0600f33",
+   "?QueryInterface@cTSUICASComponentSimBin@nTSUICAS@@UAE_NIPAPAX@Z": "a05f1f44"
   },
   "locals": {},
   "profile": "cpp_size"
