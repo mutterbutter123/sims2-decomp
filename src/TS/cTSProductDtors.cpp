@@ -1,5 +1,6 @@
 // Catalog products: their deleting destructors.
 #include "IGZUnknown.h"
+#include "cRZString.h"
 
 // guess: member names and sizes here are inferred from behaviour.
 
@@ -110,7 +111,9 @@ public:
     cTSProductNeighborhoodObject();
     virtual ~cTSProductNeighborhoodObject();
     virtual bool QueryInterface(uint32 id, void** out);
-    uint32 mUnknownNeighborhoodObject[12];  // guess
+    uint32 mUnknown108;  // guess
+    cRZString mModelName;  // guess
+    uint32 mUnknownNeighborhoodObject[3];  // guess
 };
 
 class cITSProductModularStairs : public virtual cITSProduct32BitGUID {
@@ -276,6 +279,8 @@ cTSProductPartition::cTSProductPartition() {}
 cTSProductPartition::~cTSProductPartition() {}
 
 cTSProductNeighborhoodObject::cTSProductNeighborhoodObject() {}
+
+cTSProductNeighborhoodObject::~cTSProductNeighborhoodObject() {}
 
 cTSProductModularStairs::cTSProductModularStairs() {}
 
