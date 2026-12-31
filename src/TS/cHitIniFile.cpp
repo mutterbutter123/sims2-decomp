@@ -1,4 +1,7 @@
+#include <map>
+
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -100,7 +103,7 @@ public:
 cITSResourceFactory* GetResourceFactory();
 
 template <class T>
-class cAutoRelease {  // guess
+class cAutoRelease : public cRZAutoRefCount<T> {  // guess
 public:
     T** Reset() {
         if (mPtr) {
@@ -110,7 +113,6 @@ public:
         }
         return &mPtr;
     }
-    T* mPtr;
 };
 
 class cIHitIniFile : public cIGZUnknown {  // guess
@@ -139,15 +141,18 @@ public:
     virtual bool SetFilename(const cIGZString& filename);
 
     uint32 mRefCount;                        // guess
-    char mUnknown48[8];                      // guess
+    std::map<short, short> mUnknown48;       // guess
     bool mbUnknown50;                        // guess
     bool mbFileExists;                       // guess
-    char mUnknown52[0x22];                   // guess
+    char mUnknown52[2];                      // guess
+    cRZString mUnknown54;                    // guess
     cAutoRelease<cITSDataSource> mpSource;   // guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cHitIniFile::cHitIniFile() {}
+
+cHitIniFile::~cHitIniFile() {}
 
 bool cHitIniFile::QueryInterface(uint32 id, void** out) {
     switch (id) {
