@@ -77,7 +77,8 @@ public:
     V(54) V(55) V(56) V(57) V(58) V(59) V(60) V(61) V(62) V(63) V(64) V(65) V(66) V(67) V(68)
     virtual void View69(uint32 a);                              // guess
     V(70)
-    V(71) V(72)
+    virtual void View71(uint32 flags);                          // guess
+    virtual void View72();                                      // guess
     virtual void View73(uint32 a, uint32 b, uint32 c);          // guess
     V(74) V(75) V(76) V(77) V(78) V(79) V(80) V(81) V(82) V(83) V(84) V(85) V(86) V(87)
     V(88) V(89) V(90) V(91) V(92) V(93) V(94)
@@ -183,6 +184,11 @@ public:
     virtual void RemoveSim(long simId);          // guess
     virtual void RemoveEditedSim();              // guess
 #undef E
+
+    uint32 mBaseUnknown04;          // guess
+    cITSSimView* mBaseView;         // guess
+    uint32 mSpecies;                 // guess
+    char mBaseData[0x30 - 16];      // guess
 };
 
 class cTSUISimEditorBase : public cITSUISimEditor {  // guess
@@ -191,10 +197,6 @@ public:
     ~cTSUISimEditorBase();
     virtual void UpdateModel(bool a, bool b);
     bool HasSimView();  // guess
-
-    uint32 mBaseUnknown04;          // guess
-    cITSSimView* mBaseView;         // guess
-    char mBaseData[0x30 - 12];      // guess
 };
 
 class cITSPerson : public cIGZUnknown {  // guess
@@ -390,6 +392,8 @@ void FillMissingPart(cITSSimView* view, uint32 part, uint32 value);  // guess
 uint32 SpeciesFlagsToCode(uint32 flags);  // guess
 uint32 AgeFlagsToCode(uint32 flags);     // guess
 uint32 GenderFlagsToCode(uint32 flags);  // guess
+// guess: the game's internal helper maps a species code to a species flag bit.
+uint32 SpeciesCodeToFlags(uint32 species);  // guess
 
 long cTSUISimEditorLite::CreateSim(uint32 a, uint32 b) {
     long id = cTSUISimEditorBase::CreateSim(a, b);
@@ -429,6 +433,17 @@ void cTSUISimEditorLite::ApplyHair(uint32 a, uint32 b) {
     mView->View41();
     UpdateUI(0x20);
     GetSettings()->ApplyHair(mView, a, b);
+}
+
+void cITSUISimEditor::SetSpecies(uint32 species) {
+    if (mSpecies == species)
+        return;
+    cITSSimView* view = mBaseView;
+    mSpecies = species;
+    if (view) {
+        view->View71(SpeciesCodeToFlags(species));
+    }
+    UpdateUI(-1);
 }
 
 void cTSUISimEditorLite::SetSpecies(uint32 species) {
