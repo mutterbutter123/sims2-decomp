@@ -85,6 +85,23 @@ public:
     virtual void Win170(); virtual void Win171(); virtual void Win172();
 };
 
+class cIGZGraphics : public cIGZUnknown {  // guess
+public:
+    virtual void G3(); virtual void G4(); virtual void G5(); virtual void G6();
+    virtual void G7(); virtual void G8(); virtual void G9(); virtual void G10();
+    virtual void G11(); virtual void G12(); virtual void G13(); virtual void G14();
+    virtual void G15(); virtual void G16(); virtual void G17(); virtual void G18();
+    virtual void G19(); virtual void G20();
+    virtual void Graphics21(long color);                              // guess
+    virtual void G22(); virtual void G23(); virtual void G24(); virtual void G25();
+    virtual void G26(); virtual void G27(); virtual void G28(); virtual void G29();
+    virtual void G30(); virtual void G31(); virtual void G32(); virtual void G33();
+    virtual void G34(); virtual void G35();
+    virtual void Graphics36(const cRZRect* area);                     // guess
+    virtual void G37(); virtual void G38(); virtual void G39();
+    virtual void Graphics40(void* helper, long value);                // guess
+};
+
 class cGZWin : public cIGZWin {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -95,6 +112,7 @@ public:
 
     bool IsVisible();
     cGZWin();  // guess: the game builds the window part out of line
+    virtual ~cGZWin();  // guess: declared so the game's destructor chain is emitted
     uint32 MakeColor(uint32 r, uint32 g, uint32 b);  // guess: the game's helper at this+0x84
     void SetDragOrigin(long x, long y);  // guess
     void BringToTop();
@@ -117,14 +135,28 @@ class cGZWinDlg : public cGZWin, public cIGZWinDlg {  // guess
 public:
     cGZWinDlg();  // guess: the game builds the base part out of line
     virtual bool QueryInterface(uint32 id, void** out);
+    // The game's cGZWinMsgBox destructor tail-jumps into this destructor, so
+    // the intermediate base's destructor must exist here; its body calls the
+    // window's Shutdown and then runs the base destructor chain (emitted by
+    // the compiler as a tail call).
+    virtual ~cGZWinDlg();
 };
 
 // guess: the base part is built by its own constructor, as the game does
 cGZWinDlg::cGZWinDlg() {
 }
 
+// The game's cGZWinMsgBox destructor tail-jumps into this destructor, so the
+// intermediate base's destructor must exist; its body calls the base's
+// Shutdown before the base destructor chain runs.
+// Not matching yet
+cGZWinDlg::~cGZWinDlg() {
+    cGZWin::Shutdown();
+}
+
 class cIGZWinMsgBox : public cIGZUnknown {  // guess
 public:
+    virtual bool QueryInterface(uint32 id, void** out);                                   // guess
     virtual cIGZWin* AsIGZWin();                                                             // guess
     virtual bool CreateDlg(const cIGZString& text, uint32 style);                            // guess
     virtual bool CreateMessageDlg(const cIGZString& title, const cIGZString& text, uint32 style);  // guess
@@ -152,6 +184,10 @@ public:
     virtual bool Win165(uint32 id, uint32 value);  // guess
     virtual bool Draw();  // guess
     virtual ~cGZWinMsgBox();
+
+    // The game reaches the cIGZWinMsgBox subobject through this accessor; a
+    // reference avoids the null-check a pointer static_cast would add.
+    cIGZWinMsgBox& AsMsgBox() { return *this; }  // guess
 
     cRZString mText;          // guess
     uint32 mStyle;            // guess
@@ -300,6 +336,7 @@ bool cGZWinMsgBox::Draw() {
     return true;
 }
 
-// Not matching yet
 cGZWinMsgBox::~cGZWinMsgBox() {
+    // The game calls DestroyDlg through the cIGZWinMsgBox subobject.
+    AsMsgBox().cIGZWinMsgBox::DestroyDlg();
 }
