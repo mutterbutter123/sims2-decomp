@@ -7,7 +7,8 @@ struct cWallPattern {  // guess
     long mID;
 };
 struct cWallLocator {  // guess
-    long mData[7];
+    long mData[6];
+    cWallPattern mPattern;
     bool operator<(const cWallLocator& other) const;
 };
 struct cWallPatternChangeEntry {  // guess
@@ -172,6 +173,7 @@ public:
     void UndoChanges();  // guess
     void RedoChanges();  // guess
     void SwapPattern(const cWallLocator* locator);  // guess
+    void ApplyPattern(cWallPattern* pattern, const cWallLocator* locator, bool otherSide);  // guess
 
     typedef std::map<cWallLocator, cWallPatternChangeEntry> tChanges;  // guess
     tChanges mChanges;  // guess
@@ -225,4 +227,14 @@ void cTSUserToolUndoableWallpaper::RedoChanges() {
     for (tChanges::iterator it = mChanges.begin(); it != mChanges.end(); ++it) {
         SwapPattern(&it->first);
     }
+}
+
+void cTSUserToolUndoableWallpaper::SwapPattern(const cWallLocator* locator) {
+    cWallLocator* wall = const_cast<cWallLocator*>(locator);
+    cWallPatternChangeEntry* change = reinterpret_cast<cWallPatternChangeEntry*>(wall + 1);
+    cWallPattern oldPattern = wall->mPattern;
+    cWallPattern newPattern = change->mPattern;
+    ApplyPattern(&oldPattern, locator, change->mbOtherSide);
+    wall->mPattern = newPattern;
+    change->mPattern = oldPattern;
 }
