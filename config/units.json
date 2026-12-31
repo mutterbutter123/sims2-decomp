@@ -18050,7 +18050,40 @@
    "?Create@cTSPortalPointFilter@@SAPAV1@XZ": "a0457680",
    "?Create@cTSSimOutfitData@nTSCASCore@@SAPAV12@XZ": "a0b98ce0",
    "?Create@cTSSkinCatalog@nTSCASCore@@SAPAV12@XZ": "a0b7a0e0",
-   "?Create@cWallGraph@nTSWorld@@SAPAV12@XZ": "a0806a30"
+   "?Create@cWallGraph@nTSWorld@@SAPAV12@XZ": "a0806a30",
+   "?Create@?$cTSCompDescriptionBaseT@UcTSLightDescription@@$0N@@@SAPAV1@XZ": "a0bf9370",
+   "?Create@?$cTSCompDescriptionBaseT@UcTSModelDescription@@$09@@SAPAV1@XZ": "a0bf3050",
+   "?Create@?$cTSCompDescriptionBaseT@UcTSWaterDescription@@$0M@@@SAPAV1@XZ": "a0bf6f90",
+   "?Create@cEdithObjectModule@@SAPAV1@XZ": "a0427900",
+   "?Create@cTSArchiveReader@@SAPAV1@XZ": "a0cca700",
+   "?Create@cTSCameraControllerManager@@SAPAV1@XZ": "a0cc3040",
+   "?Create@cTSCommonPoolWater@@SAPAV1@XZ": "a0cbd760",
+   "?Create@cTSCommonSystem@@SAPAV1@XZ": "a0cb9dd0",
+   "?Create@cTSConfigurationChangeManager@@SAPAV1@XZ": "a0cd62a0",
+   "?Create@cTSConfigurationManager@@SAPAV1@XZ": "a0cd0360",
+   "?Create@cTSDataTables@@SAPAV1@XZ": "a0b62a80",
+   "?Create@cTSEffectsCollection@@SAPAV1@XZ": "a0bd8820",
+   "?Create@cTSEffectsMaps@@SAPAV1@XZ": "a0bd96a0",
+   "?Create@cTSEffectsResource@@SAPAV1@XZ": "a0bd2f90",
+   "?Create@cTSEffectsResourceFactory@@SAPAV1@XZ": "a0bd2ff0",
+   "?Create@cTSFamilyRelationship@@SAPAV1@XZ": "a04f2680",
+   "?Create@cTSFamilyRelationshipArray@@SAPAV1@XZ": "a04f26e0",
+   "?Create@cTSGameTipService@@SAPAV1@XZ": "a0cb5ce0",
+   "?Create@cTSInventory@@SAPAV1@XZ": "a04e9b50",
+   "?Create@cTSMaterialCatalog@@SAPAV1@XZ": "a0d06930",
+   "?Create@cTSNeighborGeneticDataTable@@SAPAV1@XZ": "a04f0f30",
+   "?Create@cTSNeighborhood@@SAPAV1@XZ": "a0473b80",
+   "?Create@cTSObjectSelector@@SAPAV1@XZ": "a04d9870",
+   "?Create@cTSOverlayManager@@SAPAV1@XZ": "a0bdaf50",
+   "?Create@cTSPatternCatalog@@SAPAV1@XZ": "a0ca27f0",
+   "?Create@cTSRenderTargetTextureManager@@SAPAV1@XZ": "a0cbf380",
+   "?Create@cTSSaveGameInfo@@SAPAV1@XZ": "a0cd7aa0",
+   "?Create@cTSSimulatorLuaScriptParser@@SAPAV1@XZ": "a04eddf0",
+   "?Create@cTSStringPool@@SAPAV1@XZ": "a0cd9000",
+   "?Create@cTSStringSet@@SAPAV1@XZ": "a01eba70",
+   "?Create@cTSTradeableRewardsService@@SAPAV1@XZ": "a0cb7b50",
+   "?Create@cTSWinCalloutBox@@SAPAV1@XZ": "a0b6b5d0",
+   "?Create@cTSWinListBox@@SAPAV1@XZ": "a0b689b0"
   },
   "locals": {
    "__ehhandler$?Create@cPartitionManager@nTSWorld@@SAPAV12@XZ": "a0d292c7",
@@ -18065,7 +18098,40 @@
    "__ehhandler$?Create@cTSPortalPointFilter@@SAPAV1@XZ": "a0d2c8e4",
    "__ehhandler$?Create@cTSSimOutfitData@nTSCASCore@@SAPAV12@XZ": "a0d70c27",
    "__ehhandler$?Create@cTSSkinCatalog@nTSCASCore@@SAPAV12@XZ": "a0d3f477",
-   "__ehhandler$?Create@cWallGraph@nTSWorld@@SAPAV12@XZ": "a0d2c464"
+   "__ehhandler$?Create@cWallGraph@nTSWorld@@SAPAV12@XZ": "a0d2c464",
+   "__ehhandler$?Create@?$cTSCompDescriptionBaseT@UcTSLightDescription@@$0N@@@SAPAV1@XZ": "a0d2d7b4",
+   "__ehhandler$?Create@?$cTSCompDescriptionBaseT@UcTSModelDescription@@$09@@SAPAV1@XZ": "a0d72194",
+   "__ehhandler$?Create@?$cTSCompDescriptionBaseT@UcTSWaterDescription@@$0M@@@SAPAV1@XZ": "a0d29ac4",
+   "__ehhandler$?Create@cEdithObjectModule@@SAPAV1@XZ": "a0d39d77",
+   "__ehhandler$?Create@cTSArchiveReader@@SAPAV1@XZ": "a0d24b27",
+   "__ehhandler$?Create@cTSCameraControllerManager@@SAPAV1@XZ": "a0d29ac4",
+   "__ehhandler$?Create@cTSCommonPoolWater@@SAPAV1@XZ": "a0d28ee4",
+   "__ehhandler$?Create@cTSCommonSystem@@SAPAV1@XZ": "a0d2e774",
+   "__ehhandler$?Create@cTSConfigurationChangeManager@@SAPAV1@XZ": "a0d28ee4",
+   "__ehhandler$?Create@cTSConfigurationManager@@SAPAV1@XZ": "a0d8ae57",
+   "__ehhandler$?Create@cTSDataTables@@SAPAV1@XZ": "a0d26644",
+   "__ehhandler$?Create@cTSEffectsCollection@@SAPAV1@XZ": "a0d70b04",
+   "__ehhandler$?Create@cTSEffectsMaps@@SAPAV1@XZ": "a0d6ddb4",
+   "__ehhandler$?Create@cTSEffectsResource@@SAPAV1@XZ": "a0d810e7",
+   "__ehhandler$?Create@cTSEffectsResourceFactory@@SAPAV1@XZ": "a0d3e344",
+   "__ehhandler$?Create@cTSFamilyRelationship@@SAPAV1@XZ": "a0d29484",
+   "__ehhandler$?Create@cTSFamilyRelationshipArray@@SAPAV1@XZ": "a0d30384",
+   "__ehhandler$?Create@cTSGameTipService@@SAPAV1@XZ": "a0d30384",
+   "__ehhandler$?Create@cTSInventory@@SAPAV1@XZ": "a0d30384",
+   "__ehhandler$?Create@cTSMaterialCatalog@@SAPAV1@XZ": "a0d26644",
+   "__ehhandler$?Create@cTSNeighborGeneticDataTable@@SAPAV1@XZ": "a0d1b2a4",
+   "__ehhandler$?Create@cTSNeighborhood@@SAPAV1@XZ": "a0d34717",
+   "__ehhandler$?Create@cTSObjectSelector@@SAPAV1@XZ": "a0d3f477",
+   "__ehhandler$?Create@cTSOverlayManager@@SAPAV1@XZ": "a0d2c8e4",
+   "__ehhandler$?Create@cTSPatternCatalog@@SAPAV1@XZ": "a0d1ccd4",
+   "__ehhandler$?Create@cTSRenderTargetTextureManager@@SAPAV1@XZ": "a0d29484",
+   "__ehhandler$?Create@cTSSaveGameInfo@@SAPAV1@XZ": "a0d3b614",
+   "__ehhandler$?Create@cTSSimulatorLuaScriptParser@@SAPAV1@XZ": "a0d3f477",
+   "__ehhandler$?Create@cTSStringPool@@SAPAV1@XZ": "a0d30384",
+   "__ehhandler$?Create@cTSStringSet@@SAPAV1@XZ": "a0d1da44",
+   "__ehhandler$?Create@cTSTradeableRewardsService@@SAPAV1@XZ": "a0d2e774",
+   "__ehhandler$?Create@cTSWinCalloutBox@@SAPAV1@XZ": "a0d7c1b7",
+   "__ehhandler$?Create@cTSWinListBox@@SAPAV1@XZ": "a0d7c097"
   },
   "profile": "cpp"
  },
@@ -24593,7 +24659,8 @@
    "?Create@cShadowManager@nTSSG@@SAPAV12@XZ": "a02e7ba0",
    "?Create@cTerrainCutoutObjectManager@nTSSG@@SAPAV12@XZ": "a032ed60",
    "?Create@cTerrainSnowManager@nTSSG@@SAPAV12@XZ": "a031b280",
-   "?Create@cWallManager@nTSSG@@SAPAV12@XZ": "a0300c70"
+   "?Create@cWallManager@nTSSG@@SAPAV12@XZ": "a0300c70",
+   "?Create@cTerrain@nTSSG@@SAPAV12@XZ": "a0295800"
   },
   "locals": {
    "__ehhandler$?Create@c3DUIManager@nTSSG@@SAPAV12@XZ": "a0d2e774",
@@ -24621,7 +24688,8 @@
    "__ehhandler$?Create@cShadowManager@nTSSG@@SAPAV12@XZ": "a0d28357",
    "__ehhandler$?Create@cTerrainCutoutObjectManager@nTSSG@@SAPAV12@XZ": "a0d2e774",
    "__ehhandler$?Create@cTerrainSnowManager@nTSSG@@SAPAV12@XZ": "a0d26644",
-   "__ehhandler$?Create@cWallManager@nTSSG@@SAPAV12@XZ": "a0d2c464"
+   "__ehhandler$?Create@cWallManager@nTSSG@@SAPAV12@XZ": "a0d2c464",
+   "__ehhandler$?Create@cTerrain@nTSSG@@SAPAV12@XZ": "a0d272b7"
   },
   "profile": "cpp"
  },
@@ -36575,5 +36643,101 @@
    "__ehhandler$?Create@cTSWinSimView@@SAPAVcITSWinSimView@@XZ": "a0d51a46"
   },
   "profile": "cpp_size"
+ },
+ "src/TS/cTSCameraFactories.cpp": {
+  "category": "game",
+  "functions": {
+   "?Create@cTSCameraMayaController@@SAPAVcIGZUnknown@@XZ": "a0cc1b30",
+   "?Create@cTSCameraMouseController@@SAPAVcIGZUnknown@@XZ": "a0cc02a0",
+   "?Create@cTSCameraSmoothSims1Controller@@SAPAVcIGZUnknown@@XZ": "a0b48000"
+  },
+  "locals": {
+   "__ehhandler$?Create@cTSCameraMayaController@@SAPAVcIGZUnknown@@XZ": "a0d8a1e7",
+   "__ehhandler$?Create@cTSCameraMouseController@@SAPAVcIGZUnknown@@XZ": "a0d8a137",
+   "__ehhandler$?Create@cTSCameraParserState@@SAPAVcITSCameraParserState@@XZ": "a0d30384",
+   "__ehhandler$?Create@cTSCameraSmoothSims1Controller@@SAPAVcIGZUnknown@@XZ": "a0d30507"
+  },
+  "profile": "cpp"
+ },
+ "src/TSSG/cTSSGAnimFactories.cpp": {
+  "category": "game",
+  "functions": {
+   "?Create@cAnimRequest@nTSSG@@SAPAVcIGZUnknown@@XZ": "a02b6380",
+   "?Create@cChannelFunction@nTSSG@@SAPAVcIGZUnknown@@XZ": "a02bcb10",
+   "?Create@cCustomAnimTimer2@nTSSG@@SAPAVcIGZUnknown@@XZ": "a02b7420",
+   "?Create@cCustomChoreoQueue@nTSSG@@SAPAVcIGZUnknown@@XZ": "a02bbaa0",
+   "?Create@cCustomEventHandler2@nTSSG@@SAPAVcIGZUnknown@@XZ": "a02b7f30",
+   "?Create@cCustomEventHandler@nTSSG@@SAPAVcIGZUnknown@@XZ": "a02b7a70",
+   "?Create@cDiffusionLightExtension@nTSSG@@SAPAVcIGZUnknown@@XZ": "a02ea3b0",
+   "?Create@cEventHandlerCinematics@nTSSG@@SAPAVcIGZUnknown@@XZ": "a02bafd0",
+   "?Create@cEventHandlerReach@nTSSG@@SAPAVcIGZUnknown@@XZ": "a02ba220",
+   "?Create@cObjectModule@nTSSG@@SAPAVcIGZUnknown@@XZ": "a0289680",
+   "?Create@cSharedChannelFunction@nTSSG@@SAPAVcIGZUnknown@@XZ": "a02bcfc0"
+  },
+  "locals": {
+   "__ehhandler$?Create@cAnimRequest@nTSSG@@SAPAVcIGZUnknown@@XZ": "a0d29297",
+   "__ehhandler$?Create@cChannelFunction@nTSSG@@SAPAVcIGZUnknown@@XZ": "a0d295b0",
+   "__ehhandler$?Create@cCustomAnimTimer2@nTSSG@@SAPAVcIGZUnknown@@XZ": "a0d292c7",
+   "__ehhandler$?Create@cCustomChoreoQueue@nTSSG@@SAPAVcIGZUnknown@@XZ": "a0d29557",
+   "__ehhandler$?Create@cCustomEventHandler2@nTSSG@@SAPAVcIGZUnknown@@XZ": "a0d292f4",
+   "__ehhandler$?Create@cCustomEventHandler@nTSSG@@SAPAVcIGZUnknown@@XZ": "a0d292f4",
+   "__ehhandler$?Create@cDiffusionLightExtension@nTSSG@@SAPAVcIGZUnknown@@XZ": "a0d2b2a7",
+   "__ehhandler$?Create@cEventHandlerCinematics@nTSSG@@SAPAVcIGZUnknown@@XZ": "a0d29484",
+   "__ehhandler$?Create@cEventHandlerReach@nTSSG@@SAPAVcIGZUnknown@@XZ": "a0d29484",
+   "__ehhandler$?Create@cObjectModule@nTSSG@@SAPAVcIGZUnknown@@XZ": "a0d26644",
+   "__ehhandler$?Create@cSharedChannelFunction@nTSSG@@SAPAVcIGZUnknown@@XZ": "a0d295d7"
+  },
+  "profile": "cpp"
+ },
+ "src/TSSG/cTSSGEventHandlers.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cCustomEventHandler2@nTSSG@@QAE@XZ": "a02b7db0",
+   "??0cCustomEventHandler@nTSSG@@QAE@XZ": "a02b7930"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/TSSG/cTSSGNodeFactories.cpp": {
+  "category": "game",
+  "functions": {
+   "?Create@cAnimatable@nTSSG@@SAPAVcIObject@2@XZ": "a02705e0",
+   "?Create@cCameraBuild@nTSSG@@SAPAVcIGZUnknown@@XZ": "a035a510",
+   "?Create@cCameraLive@nTSSG@@SAPAVcIGZMessageTarget2@@XZ": "a0358b00",
+   "?Create@cCameraNeighborhood@nTSSG@@SAPAVcIGZMessageTarget2@@XZ": "a035b350",
+   "?Create@cCameraParserState@nTSSG@@SAPAVcITSCameraParserState@@XZ": "a0357fd0",
+   "?Create@cFenceGeometryNode@nTSSG@@SAPAVcIFenceGeometryNode@2@XZ": "a0347930",
+   "?Create@cFloorGeometryNode@nTSSG@@SAPAVcIFloorGeometryNode@2@XZ": "a02eefc0",
+   "?Create@cFloorThicknessGeometryNode@nTSSG@@SAPAVcIFloorThicknessGeometryNode@2@XZ": "a02f3b70",
+   "?Create@cLightSnowGeometryNode@nTSSG@@SAPAVcILightSnowGeometryNode@2@XZ": "a0325890",
+   "?Create@cLocomotable@nTSSG@@SAPAVcIObject@2@XZ": "a0284990",
+   "?Create@cMergedGeometryNode@nTSSG@@SAPAVcIMergedGeometryNode@2@XZ": "a034fc20",
+   "?Create@cNHoodFloraGeometryNode@nTSSG@@SAPAVcINHoodFloraGeometryNode@2@XZ": "a034d030",
+   "?Create@cObject@nTSSG@@SAPAVcIObject@2@XZ": "a025c6b0",
+   "?Create@cPerson@nTSSG@@SAPAVcIObject@2@XZ": "a028c6f0",
+   "?Create@cPoolGeometryNode@nTSSG@@SAPAVcIPoolGeometryNode@2@XZ": "a0353970",
+   "?Create@cTerrainSnowGeometryNode@nTSSG@@SAPAVcITerrainSnowGeometryNode@2@XZ": "a0320810",
+   "?Create@cWallGeometryNode@nTSSG@@SAPAVcIWallGeometryNode@2@XZ": "a033d500"
+  },
+  "locals": {
+   "__ehhandler$?Create@cAnimatable@nTSSG@@SAPAVcIObject@2@XZ": "a0d257a7",
+   "__ehhandler$?Create@cCameraBuild@nTSSG@@SAPAVcIGZUnknown@@XZ": "a0d30507",
+   "__ehhandler$?Create@cCameraLive@nTSSG@@SAPAVcIGZMessageTarget2@@XZ": "a0d303f7",
+   "__ehhandler$?Create@cCameraNeighborhood@nTSSG@@SAPAVcIGZMessageTarget2@@XZ": "a0d30587",
+   "__ehhandler$?Create@cCameraParserState@nTSSG@@SAPAVcITSCameraParserState@@XZ": "a0d30384",
+   "__ehhandler$?Create@cFenceGeometryNode@nTSSG@@SAPAVcIFenceGeometryNode@2@XZ": "a0d2f987",
+   "__ehhandler$?Create@cFloorGeometryNode@nTSSG@@SAPAVcIFloorGeometryNode@2@XZ": "a0d29e97",
+   "__ehhandler$?Create@cFloorThicknessGeometryNode@nTSSG@@SAPAVcIFloorThicknessGeometryNode@2@XZ": "a0d2ba27",
+   "__ehhandler$?Create@cLightSnowGeometryNode@nTSSG@@SAPAVcILightSnowGeometryNode@2@XZ": "a0d2dfd7",
+   "__ehhandler$?Create@cLocomotable@nTSSG@@SAPAVcIObject@2@XZ": "a0d26357",
+   "__ehhandler$?Create@cMergedGeometryNode@nTSSG@@SAPAVcIMergedGeometryNode@2@XZ": "a0d2d697",
+   "__ehhandler$?Create@cNHoodFloraGeometryNode@nTSSG@@SAPAVcINHoodFloraGeometryNode@2@XZ": "a0d2fc97",
+   "__ehhandler$?Create@cObject@nTSSG@@SAPAVcIObject@2@XZ": "a0d24b27",
+   "__ehhandler$?Create@cPerson@nTSSG@@SAPAVcIObject@2@XZ": "a0d268b7",
+   "__ehhandler$?Create@cPoolGeometryNode@nTSSG@@SAPAVcIPoolGeometryNode@2@XZ": "a0d30207",
+   "__ehhandler$?Create@cTerrainSnowGeometryNode@nTSSG@@SAPAVcITerrainSnowGeometryNode@2@XZ": "a0d2dc57",
+   "__ehhandler$?Create@cWallGeometryNode@nTSSG@@SAPAVcIWallGeometryNode@2@XZ": "a0d2f207"
+  },
+  "profile": "cpp"
  }
 }
