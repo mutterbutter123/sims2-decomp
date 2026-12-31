@@ -16,7 +16,7 @@ public:
     virtual bool IsStarted() = 0;  // guess
     virtual void Update(float time, cTSEffectStats& stats) = 0;  // guess
     virtual void SetTransforms(const cTSEffectsTransform& source, const cTSEffectsTransform& effect) = 0;  // guess
-    virtual bool SetFloatParams(int type, const float* data, int count) = 0;  // guess
+    virtual bool HandleEvent(int type, const float* data, int count) = 0;  // guess
     virtual bool SetUnknownParam(int type, cIGZUnknown* param) = 0;
     virtual void SetIsVisible(bool visible) = 0;  // guess
 };
@@ -77,7 +77,7 @@ struct cTSDecalEffectDescription {  // guess
 class cTSDecalEffect : public cTSEffectBase {
 public:
     virtual void Stop(int transition);  // guess
-    virtual bool SetFloatParams(int type, const float* data, int count);  // guess
+    virtual bool HandleEvent(int type, const float* data, int count);  // guess
     virtual void SetIsVisible(bool visible);  // guess
 
     cTSDecalEffectDescription* mDescription;  // guess
@@ -85,11 +85,11 @@ public:
     char mUnknown11[0x83];
     float mRotation;                          // guess
     char mUnknown98[0xc];
-    float mWidth;                             // guess
-    float mAspect;                            // guess
-    float mScaleMultiplier;                   // guess
-    float mAlphaScale;                        // guess
-    bool mbHasBounds;                         // guess
+    float mRepeatScale;                       // guess
+    float mAspectScale;                       // guess
+    float mAlphaFactor;                       // guess
+    float mSizeFactor;                        // guess
+    bool mbPinned;                            // guess
     char mUnknownb5[0xb];
     cAutoRef<cITSDecalManager> mDecalManager;  // guess
     cAutoRef<cITSDecal> mDecal;                // guess
@@ -105,30 +105,28 @@ void cTSDecalEffect::Stop(int transition) {
     }
 }
 
-// Not matching yet
-bool cTSDecalEffect::SetFloatParams(int type, const float* data, int count) {
+bool cTSDecalEffect::HandleEvent(int type, const float* data, int count) {
     switch (type) {
-    case 0x101:
-        mAlphaScale = data[1];
+    case 3:
+        mAlphaFactor = data[0];
         return true;
     case 0xb: {
         float width = data[2] - data[0];
         float height = data[3] - data[1];
         mRotation = 0.0f;
-        mAspect = height / width;
+        mAspectScale = height / width;
         if (mDescription->IsStretched()) {
-            mWidth = width;
-            mbHasBounds = true;
+            mRepeatScale = width;
         }
-        break;
+        mbPinned = true;
+        return true;
     }
-    case 3:
-        mScaleMultiplier = data[0];
-        break;
+    case 0x101:
+        mSizeFactor = data[1];
+        return true;
     default:
         return false;
     }
-    return true;
 }
 
 void cTSDecalEffect::SetIsVisible(bool visible) {

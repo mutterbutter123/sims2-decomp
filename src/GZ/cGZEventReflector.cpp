@@ -131,6 +131,7 @@ public:
 
 class cAbstractBehaviorTypeBase : public cIGZBehaviorType {  // guess: nGZEvent::cAbstractBehaviorTypeT
 public:
+    virtual ~cAbstractBehaviorTypeBase();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -153,7 +154,6 @@ public:
 class cGZEventReflector : public cAbstractBehaviorTypeBase, public cIGZEventReflector {
 public:
     cGZEventReflector();
-    virtual ~cGZEventReflector();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -173,9 +173,6 @@ extern const cGZReflectedEvent kMissingReflectedEvent;  // guess
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cGZEventReflector::cGZEventReflector() {}
-
-// Not matching yet
-cGZEventReflector::~cGZEventReflector() {}
 
 cGZReflectedEvent cGZEventReflector::GetEventAttribute(uint32 id) {
     cGZReflectedEventIterator it = FindEvent(mEvents.data(), &*mEvents.end(), id);
