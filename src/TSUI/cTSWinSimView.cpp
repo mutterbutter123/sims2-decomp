@@ -2,6 +2,7 @@
 #include <math.h>
 
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -28,13 +29,6 @@ struct cQuaternion {  // guess
 };
 
 extern const cVector3 kZAxis;  // guess
-
-struct cRZRect {  // guess
-    long mLeft;    // guess
-    long mTop;     // guess
-    long mRight;   // guess
-    long mBottom;  // guess
-};
 
 class cIGZWin : public cIGZUnknown {
 public:
