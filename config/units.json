@@ -6811,6 +6811,7 @@
  "src/GZ/cHTMLBODY.cpp": {
   "category": "game",
   "functions": {
+   "??1cHTMLBODY@@UAE@XZ": "a0988ac5",
    "??_GcHTMLBODY@@UAEPAXI@Z": "a0988daf",
    "?BeginImageDownload@cHTMLBODY@@UAEXPAVcHTMLImageSource@@@Z": "a0988f04",
    "?Layout@cHTMLBODY@@UAEXAAVcHTMLDrawContext@@@Z": "a098a6fd",
