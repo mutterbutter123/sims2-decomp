@@ -3,10 +3,24 @@
 // guess: member and method names here are inferred from behaviour.
 
 struct cVector4 {  // guess
+    // Not matching yet
+    cVector4() {}
+    // Not matching yet
+    cVector4(float x, float y, float z, float w) {
+        mValues[0] = x;
+        mValues[1] = y;
+        mValues[2] = z;
+        mValues[3] = w;
+    }
     float mValues[4];
 };
 
 struct cExpressionValue {  // guess
+    // Not matching yet
+    cExpressionValue() {}
+    // Not matching yet
+    cExpressionValue(const cVector4& value) : mValue(value), mCount(1) {}
+
     cVector4 mValue;
     int mCount;
 };
@@ -60,14 +74,8 @@ public:
 // guess: stands in for the constructor, so the vtables are emitted here
 cRSCNumTransformsFunction::cRSCNumTransformsFunction() {}
 
-// Not matching yet
 cExpressionValue cRSCNumTransformsFunction::Evaluate(void* arguments, void* context) {
-    cExpressionValue result;
-    cVector4 value = {0.0f, 0.0f, 0.0f, 0.0f};
-    value.mValues[0] = (float)(int)mParser->mNumTransforms;
-    result.mCount = 1;
-    result.mValue = value;
-    return result;
+    return cExpressionValue(cVector4((float)(int)mParser->mNumTransforms, 0.0f, 0.0f, 0.0f));
 }
 
 const char* cRSCNumTransformsFunction::GetDescription() {

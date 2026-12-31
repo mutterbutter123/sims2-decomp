@@ -18,14 +18,19 @@ public:
 
 class cTSAudioAmbienceGlobalPrimitiveBase : public cITSAudioAmbienceGlobalPrimitive {
 public:
-    cTSAudioAmbienceGlobalPrimitiveBase();  // guess
+    cTSAudioAmbienceGlobalPrimitiveBase();  // guess: stub, emits the vtable and deleting destructor
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual ~cTSAudioAmbienceGlobalPrimitiveBase();
 
-    uint32 mRefCount;  // guess
+    uint32 mRefCount;    // guess
+    uint32 mUnknown08;   // guess
 };
+
+// guess
+// Not matching yet
+cTSAudioAmbienceGlobalPrimitiveBase::cTSAudioAmbienceGlobalPrimitiveBase() {}
 
 bool cTSAudioAmbienceGlobalPrimitiveBase::QueryInterface(uint32 id, void** out) {
     switch (id) {

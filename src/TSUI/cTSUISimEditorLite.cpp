@@ -221,6 +221,7 @@ public:
     SimEditorData();  // guess
     ~SimEditorData();  // guess
     void SetSpecies(uint32 species);  // guess
+    void SetHairKey(uint32 slot, const cRZRect* rect, uint32 kind);  // guess
     void SetNeighborById(long id);  // guess
     void Clear();  // guess
     unsigned char mUnknown00[0x28];  // guess
@@ -438,6 +439,15 @@ void cTSUISimEditorLite::SetSpecies(uint32 species) {
 void cTSUISimEditorLite::ApplyOverlay(uint32 p1, uint32, uint32, uint32, uint32 p5, uint32 p6) {
     UpdateUI(1);
     GetSettings()->ApplyOverlay(mView, &p1, p5, p6);
+}
+
+void cTSUISimEditorLite::LoadWornHair(cITSSimView* view) {
+    for (int i = 0; i < 13; ++i) {
+        std::vector<cRZRect>* list = view->View42(1, 1 << i);
+        if (list && !list->empty()) {
+            mEditorData.SetHairKey(i, &(*list)[list->size() - 1], 3);
+        }
+    }
 }
 
 void cTSUISimEditorLite::HoldOutfit(cITSSimView* view) {
