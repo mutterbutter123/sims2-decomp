@@ -14,6 +14,11 @@ BODY = re.compile(
 SKIP = {"if", "switch", "while", "for", "catch", "return"}
 
 
+# Headers with the engine classes that most sources need.
+SHARED = ("cGZMessage.h", "cIGZMessage2.h", "cIGZWin.h", "cRZAllocator.h", "cRZRect.h", "cVector3.h", "cWinPtr.h",
+          "cRZAutoRefCount.h", "cRZString.h", "IGZUnknown.h")
+
+
 def definitions(text):
     code = TOKEN.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), text)
     lines = text.splitlines()
@@ -106,11 +111,31 @@ def split_warnings(path, text, old, new):
             return
 
 
+def shared_types(headers):
+    """Map each class that a shared header in include/ defines to that header, for headers named in SHARED."""
+    found = {}
+    for path, text in headers.items():
+        for name in re.findall(r"(?m)^(?:class|struct) (\w+)[^;{]*\{", text):
+            found.setdefault(name, path.rsplit("/", 1)[-1])
+    return found
+
+
+def redeclared(path, before, after, shared):
+    """Yield a warning for each shared class that this change declares again in a source."""
+    pattern = r"(?m)^(?:class|struct) (\w+)[^;{]*\{"
+    for name in sorted(set(re.findall(pattern, after)) - set(re.findall(pattern, before))):
+        if name in shared:
+            yield (f'{path} declares {name} again. Use #include "{shared[name]}" if the match survives. '
+                   "Add missing methods to the header.")
+
+
 def check(base, head="HEAD"):
     old, new = units_at(base), units_at(head)
     paths = git("diff", "--no-renames", "--diff-filter=AM", "--name-only", base, head, "--", "src")
     errors = settings(old, new) if addresses(new) - addresses(old) else []
     previous_files, current_files = {}, {}
+    shared = shared_types({f"include/{name}": git("show", f"{head}:include/{name}").decode("utf8", "replace")
+                           for name in SHARED if git("ls-tree", head, "--", f"include/{name}")})
     for path in paths.decode().splitlines():
         if not path.endswith((".cpp", ".c")):
             continue
@@ -120,6 +145,8 @@ def check(base, head="HEAD"):
         if path.endswith(".cpp"):
             previous_files[path], current_files[path] = before, after
             for warning in split_warnings(path, after, old, new):
+                print("Review:", warning)
+            for warning in redeclared(path, before, after, shared):
                 print("Review:", warning)
         if after.count("__forceinline") > before.count("__forceinline"):
             print(f"Review: {path} adds __forceinline. The reviewer often holds this: remove it if the match survives.")
