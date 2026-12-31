@@ -11,6 +11,11 @@ public:
     char mWinData[0x164];  // guess
 };
 
+class cRelationFilter {  // guess
+public:
+    void* GetButtons() const;
+};
+
 namespace nTSUICAS {
 
 class cITSUICASComponent : public cIGZUnknown {};  // guess
@@ -19,6 +24,7 @@ class cTSUICASComponent : public cTSUIWinHandler, public cITSUICASComponent {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
+    virtual void ChangeListedPartFlags(uint32 mask, bool on);  // guess
     char mComponentData[0x124];  // guess
 };
 
@@ -28,6 +34,15 @@ bool cTSUICASComponent::QueryInterface(uint32 id, void** out) {
     *out = static_cast<cITSUICASComponent*>(this);
     cTSUIWinHandler::AddRef();
     return true;
+}
+
+void cTSUICASComponent::ChangeListedPartFlags(uint32 mask, bool on) {
+    uint32 flags = *reinterpret_cast<uint32*>(reinterpret_cast<char*>(this) + 0x124);
+    if (on)
+        flags |= mask;
+    else
+        flags &= ~mask;
+    *reinterpret_cast<uint32*>(reinterpret_cast<char*>(this) + 0x124) = flags;
 }
 
 class cITSUICASComponentPetGenetics : public cIGZUnknown {};  // guess
