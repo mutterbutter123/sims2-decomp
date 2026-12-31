@@ -4,6 +4,8 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZAllocator.h"
+#include "cVector3.h"
 
 struct FTilePt {
     int x, y;
@@ -15,12 +17,6 @@ struct cVector2 {
     float x, y;
     cVector2() {}
     cVector2(float x_, float y_) : x(x_), y(y_) {}
-};
-
-struct cVector3 {
-    float x, y, z;
-    cVector3() {}
-    cVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 };
 
 cVector2 TileToPosition(const FTilePt& tile);  // guess
@@ -236,33 +232,6 @@ public:
     virtual void OutUnknown16();
     virtual void OutUnknown17();
     virtual bool GetError();               // guess
-};
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 class cIEdithObject;
