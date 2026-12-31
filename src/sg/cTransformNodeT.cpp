@@ -172,6 +172,9 @@ public:
     virtual void Behavior05(uint32 type, uint32 data, const nGZEvent::cIEventHeader& header);  // guess
     virtual uint32 NumAttributes();
     virtual nGZEvent::cAttributeIDList AttributeIDs();
+    virtual nGZEvent::cAttributeInfo AttributeInfo(unsigned long id);
+
+    static nGZEvent::cAttributeInfo sDefaultAttributeInfo;  // guess
 
     Impl mImpl;  // guess
 };
@@ -484,6 +487,16 @@ nGZEvent::cAttributeIDList cCompositionTreeNodeT<I, Impl>::AttributeIDs() {
 }
 
 template <class I, class Impl>
+nGZEvent::cAttributeInfo cCompositionTreeNodeT<I, Impl>::sDefaultAttributeInfo;
+
+template <class I, class Impl>
+nGZEvent::cAttributeInfo cCompositionTreeNodeT<I, Impl>::AttributeInfo(unsigned long id) {
+    typedef cCompositionTreeNodeBehaviorTraits tTraits;
+    tTraits::tAttributeMap::iterator it = tTraits::Attributes().find(id);
+    return it != tTraits::Attributes().end() ? it->second : sDefaultAttributeInfo;
+}
+
+template <class I, class Impl>
 // Not matching yet
 uint32 cTransformNodeT<I, Impl>::NumAttributes() {
     return cTransformNodeBehaviorTraits::Attributes().size();
@@ -685,5 +698,16 @@ template void cCompositionTreeNodeT<cILightRefNode, cLightRefNodeImpl>::Behavior
 template void cCompositionTreeNodeT<cIViewerRefNode, cViewerRefNodeImpl>::Behavior05(uint32, uint32, const nGZEvent::cIEventHeader&);
 template void cCompositionTreeNodeT<cIViewerRefNodeRecursive, cViewerRefNodeRecursiveImpl>::Behavior05(uint32, uint32, const nGZEvent::cIEventHeader&);
 template void cCompositionTreeNodeT<cIRenderableNode, cRenderableNodeImpl>::Behavior05(uint32, uint32, const nGZEvent::cIEventHeader&);
+template nGZEvent::cAttributeInfo cCompositionTreeNodeT<cICompositionTreeNode, cCompositionTreeNodeImpl>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo cCompositionTreeNodeT<cITransformNode, cTransformNodeImpl>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo cCompositionTreeNodeT<cIExplicitBoundNode, cExplicitBoundNodeImpl>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo cCompositionTreeNodeT<cISceneNode, cPartitionNodeImpl>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo cCompositionTreeNodeT<cIResourceNode, cCompositionTreeNodeImpl>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo cCompositionTreeNodeT<cILooseOctreePartitionNode, cPartitionNodeImpl>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo cCompositionTreeNodeT<cIShapeRefNode, cShapeRefNodeImpl>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo cCompositionTreeNodeT<cILightRefNode, cLightRefNodeImpl>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo cCompositionTreeNodeT<cIViewerRefNode, cViewerRefNodeImpl>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo cCompositionTreeNodeT<cIViewerRefNodeRecursive, cViewerRefNodeRecursiveImpl>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo cCompositionTreeNodeT<cIRenderableNode, cRenderableNodeImpl>::AttributeInfo(unsigned long);
 
 }  // namespace nGZSceneGraph
