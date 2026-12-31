@@ -3,9 +3,12 @@
 
 // guess: class member and method names here are inferred from behaviour and from the Mac version.
 
+struct cKeywordEntry;  // guess
+
 class cKeywordTable {  // guess: size
 public:
-    void Destroy();  // guess
+    cKeywordTable(const cKeywordEntry* entries);  // guess
+    ~cKeywordTable();  // guess
     int Find(const char* name);
     uint32 mData[3];
 };
@@ -92,7 +95,7 @@ class cTSProductModularStairsParser : public cTSProduct32BitGUIDParser {
 public:
     cTSProductModularStairsParser();
     virtual ~cTSProductModularStairsParser();
-    uint32 mUnknown[3];  // guess
+    cKeywordTable mStairsTable;  // guess
 };
 
 class cTSProductPartitionParser : public cTSProduct32BitGUIDParser {
@@ -123,6 +126,12 @@ public:
     virtual ~cTSProductTerrainSculptBrushParser();
 };
 
+class cTSProductUserToolProxyParser : public cTSProductParser {
+public:
+    cTSProductUserToolProxyParser();
+    virtual ~cTSProductUserToolProxyParser();
+};
+
 class cTSProductWallParser : public cTSProductPartitionParser {
 public:
     cTSProductWallParser();
@@ -145,11 +154,8 @@ public:
 
 cTSProductPartitionParser::~cTSProductPartitionParser() throw() {
     mServiceData.Shutdown();
-    mVerticalSpanTable.Destroy();
-    mUserToolTable.Destroy();
 }
 
-// guess: empty, only so that the compiler emits the vtables and ??_G
 cTSProduct32BitGUIDParser::cTSProduct32BitGUIDParser() {}
 
 cTSProduct32BitGUIDParser::~cTSProduct32BitGUIDParser() throw() {
@@ -172,9 +178,15 @@ cTSProductDeckFoundationParser::cTSProductDeckFoundationParser() {}
 
 cTSProductAwningParser::cTSProductAwningParser() {}
 
-cTSProductModularStairsParser::cTSProductModularStairsParser() {}
+extern const cKeywordEntry kStairsKeywords[];        // guess
+extern const cKeywordEntry kUserToolKeywords[];      // guess
+extern const cKeywordEntry kVerticalSpanKeywords[];  // guess
+extern const cKeywordEntry kWallKeywords[];          // guess
 
-cTSProductPartitionParser::cTSProductPartitionParser() {}
+cTSProductModularStairsParser::cTSProductModularStairsParser() : mStairsTable(kStairsKeywords) {}
+
+cTSProductPartitionParser::cTSProductPartitionParser()
+    : mUserToolTable(kUserToolKeywords), mVerticalSpanTable(kVerticalSpanKeywords) {}
 
 cTSProductPatternParser::cTSProductPatternParser() {}
 
@@ -182,7 +194,9 @@ cTSProductTerrainPaintParser::cTSProductTerrainPaintParser() {}
 
 cTSProductTerrainSculptBrushParser::cTSProductTerrainSculptBrushParser() {}
 
-cTSProductWallParser::cTSProductWallParser() {}
+cTSProductUserToolProxyParser::cTSProductUserToolProxyParser() {}
+
+cTSProductWallParser::cTSProductWallParser() : mWallTable(kWallKeywords) {}
 
 cTSProductFenceParser::cTSProductFenceParser() {}
 

@@ -1,0 +1,214 @@
+// The accessors of the managers and DLL directors that live in a function-local
+// static. Class names are from RTTI; only construction and destruction are declared.
+
+namespace nGZGraphic4 {
+
+class cNullDevice {
+public:
+    cNullDevice();
+    ~cNullDevice();
+    static cNullDevice* Instance();  // guess: name
+};
+
+cNullDevice* cNullDevice::Instance() {
+    static cNullDevice instance;
+    return &instance;
+}
+
+class cPixelFormatsManagerDX {
+public:
+    cPixelFormatsManagerDX();
+    ~cPixelFormatsManagerDX();
+    static cPixelFormatsManagerDX* Instance();  // guess: name
+};
+
+cPixelFormatsManagerDX* cPixelFormatsManagerDX::Instance() {
+    static cPixelFormatsManagerDX instance;
+    return &instance;
+}
+
+}  // namespace nGZGraphic4
+
+namespace nGZCompGeom {
+
+class cDllCOMDirector {
+public:
+    cDllCOMDirector();
+    ~cDllCOMDirector();
+    static cDllCOMDirector* Instance();  // guess: name
+};
+
+cDllCOMDirector* cDllCOMDirector::Instance() {
+    static cDllCOMDirector instance;
+    return &instance;
+}
+
+}  // namespace nGZCompGeom
+
+namespace nPathPlanner {
+
+class cPathPlanCOMDirector {
+public:
+    cPathPlanCOMDirector();
+    ~cPathPlanCOMDirector();
+    static cPathPlanCOMDirector* Instance();  // guess: name
+};
+
+cPathPlanCOMDirector* cPathPlanCOMDirector::Instance() {
+    static cPathPlanCOMDirector instance;
+    return &instance;
+}
+
+}  // namespace nPathPlanner
+
+namespace nTSSG {
+
+class cDllCOMDirector {
+public:
+    cDllCOMDirector();
+    ~cDllCOMDirector();
+    static cDllCOMDirector* Instance();  // guess: name
+};
+
+cDllCOMDirector* cDllCOMDirector::Instance() {
+    static cDllCOMDirector instance;
+    return &instance;
+}
+
+}  // namespace nTSSG
+
+namespace nTSWorld {
+
+class cDllCOMDirector {
+public:
+    cDllCOMDirector();
+    ~cDllCOMDirector();
+    static cDllCOMDirector* Instance();  // guess: name
+};
+
+cDllCOMDirector* cDllCOMDirector::Instance() {
+    static cDllCOMDirector instance;
+    return &instance;
+}
+
+}  // namespace nTSWorld
+
+namespace nGZNumerics {
+
+class cDllCOMDirector {
+public:
+    cDllCOMDirector();
+    ~cDllCOMDirector();
+    static cDllCOMDirector* Instance();  // guess: name
+};
+
+cDllCOMDirector* cDllCOMDirector::Instance() {
+    static cDllCOMDirector instance;
+    return &instance;
+}
+
+}  // namespace nGZNumerics
+
+namespace nGZSceneDBAnim {
+
+class cDllCOMDirector {
+public:
+    cDllCOMDirector();
+    ~cDllCOMDirector();
+    static cDllCOMDirector* Instance();  // guess: name
+};
+
+cDllCOMDirector* cDllCOMDirector::Instance() {
+    static cDllCOMDirector instance;
+    return &instance;
+}
+
+}  // namespace nGZSceneDBAnim
+
+namespace nGZSceneGraph {
+
+class cDllCOMDirector {
+public:
+    cDllCOMDirector();
+    ~cDllCOMDirector();
+    static cDllCOMDirector* Instance();  // guess: name
+};
+
+cDllCOMDirector* cDllCOMDirector::Instance() {
+    static cDllCOMDirector instance;
+    return &instance;
+}
+
+class cMaterialManager {
+public:
+    cMaterialManager();
+    ~cMaterialManager();
+    static cMaterialManager* Instance();  // guess: name
+};
+
+cMaterialManager* cMaterialManager::Instance() {
+    static cMaterialManager instance;
+    return &instance;
+}
+
+class cTextureManager {
+public:
+    cTextureManager();
+    ~cTextureManager();
+    static cTextureManager* Instance();  // guess: name
+};
+
+cTextureManager* cTextureManager::Instance() {
+    static cTextureManager instance;
+    return &instance;
+}
+
+class cStringPool {
+public:
+    cStringPool();
+    ~cStringPool();
+    static cStringPool* Instance();  // guess: name
+};
+
+cStringPool* cStringPool::Instance() {
+    static cStringPool instance;
+    return &instance;
+}
+
+}  // namespace nGZSceneGraph
+
+class cTSEffectsCOMDirector {
+public:
+    cTSEffectsCOMDirector();
+    ~cTSEffectsCOMDirector();
+    static cTSEffectsCOMDirector* Instance();  // guess: name
+};
+
+cTSEffectsCOMDirector* cTSEffectsCOMDirector::Instance() {
+    static cTSEffectsCOMDirector instance;
+    return &instance;
+}
+
+class cTSCASCOMDirector {
+public:
+    cTSCASCOMDirector();
+    ~cTSCASCOMDirector();
+    static cTSCASCOMDirector* Instance();  // guess: name
+};
+
+cTSCASCOMDirector* cTSCASCOMDirector::Instance() {
+    static cTSCASCOMDirector instance;
+    return &instance;
+}
+
+class cTSUICommonCOMDirector {
+public:
+    cTSUICommonCOMDirector();
+    ~cTSUICommonCOMDirector();
+    static cTSUICommonCOMDirector* Instance();  // guess: name
+};
+
+cTSUICommonCOMDirector* cTSUICommonCOMDirector::Instance() {
+    static cTSUICommonCOMDirector instance;
+    return &instance;
+}
