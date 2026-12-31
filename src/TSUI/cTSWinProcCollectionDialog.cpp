@@ -3,15 +3,9 @@
 #include <vector>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
 
 class cITSStateRenderer;
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 data;
-    uint32 type;
-    long data2;
-};
 
 class cIGZWin;
 
@@ -193,11 +187,6 @@ public:
 class cITSWinProcGrid : public cIGZUnknown {
 public:
     virtual void Refresh() = 0;  // guess
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
 };
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
@@ -525,12 +514,12 @@ bool cTSWinProcCollectionDialog::Shutdown(void* a, void* b) {
 }
 
 bool cTSWinProcCollectionDialog::onCommand(cIGZWin* window, cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData1) {
         default:
             return cTSWinProcGrid::onCommand(window, message);
         case 0x4cad05e3:
         {
-            uint32 index = message.type;
+            uint32 index = message.mData2;
             mSelected = index < mIconCount ? index : -1;
             for (uint32 i = 0; i < mItemsPerPage; i++) {
                 cIGZUnknown* item = mItems[i].second;
@@ -577,7 +566,7 @@ bool cTSWinProcCollectionDialog::CreateThumbnail(cIGZWin* parent, cThumbnailItem
 // Not matching yet
 bool cTSWinProcCollectionDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (window) {
-        switch (message.type) {
+        switch (message.mData2) {
             case 0xb2:
                 if (!mButtonA->IsChecked() && !mButtonB->IsChecked()) mButtonA->SetChecked(true);
                 if (mButtonB) {

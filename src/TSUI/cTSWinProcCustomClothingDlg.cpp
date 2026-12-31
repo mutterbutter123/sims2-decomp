@@ -2,54 +2,8 @@
 #include <set>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;     // guess
-    uint32 type;   // guess
-    uint32 data;   // guess
-    uint32 data2;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual void Win11();
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void Win20();
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual cIGZWin* GetChildFromID(uint32 id);  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 struct cGZPersistResourceKey {  // guess
     uint32 mType;      // guess
@@ -187,7 +141,7 @@ bool cTSWinProcCustomClothingDialog::QueryInterface(uint32 id, void** out) {
 }
 
 bool cTSWinProcCustomClothingDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    if (message.type != 0x287259f6) return cRZWinProc4::DoWinProcMessage(window, message);
+    if (message.mData1 != 0x287259f6) return cRZWinProc4::DoWinProcMessage(window, message);
     return onBtnClickedID(window, message);
 }
 
@@ -196,7 +150,7 @@ bool cTSWinProcCustomClothingDialog::onAttach(cIGZWin* window, const cGZMessage&
     if (mWindow) {
         uint32 ids[3] = {0x10, 0x20, 0x30};
         for (uint32 i = 0; i < 3; i++) {
-            cIGZWin* child = mWindow->GetChildFromID(ids[i]);
+            cIGZWin* child = mWindow->FindChildByID(ids[i]);
             if (child) SetTipTarget(child, mWindow);
         }
         SelectCategory(0x1a);

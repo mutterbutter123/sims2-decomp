@@ -2,13 +2,7 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
 
 struct cGridCounts {  // guess: a selection grid's item count sits at offset 0xa4
     char mPad[0xa4];  // guess
