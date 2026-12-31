@@ -155,6 +155,24 @@ public:
     virtual void Refresh();  // guess
 };
 
+// Owning pointer whose out-parameter accessor drops the old reference.
+template <class T>
+class cWinPtr {  // guess
+public:
+    cWinPtr(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
+    ~cWinPtr() {
+        if (mPtr) mPtr->Release();
+    }
+    cWinPtr& operator=(T* other);
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
+    T* mPtr;
+};
+
+class cITSWinProcOptionsPanelHouse : public cIGZUnknown {};  // guess
+
 class cTSWinProcOptionsSubPanel : public cRZWinProc4,
                                   public cITSWinProcOptionsSubPanel,
                                   public cIGZMessageTarget2 {
@@ -218,4 +236,21 @@ void cTSWinProcOptionsSubPanel::SetVisible(bool visible) {
         }
     }
     if (visible) RefreshPanel();
+}
+
+// The house page of the options dialog.  Its constructor is defined here,
+// not in cTSWinProcOptionsPanelHouse.cpp: the game compiles it with the
+// call-based __EH_prolog of the cpp_size profile, and defining it in the
+// file that holds Create would let /O1 inline it into Create and change
+// Create's code generation.
+class cTSWinProcOptionsPanelHouse : public cTSWinProcOptionsSubPanel,
+                                     public cITSWinProcOptionsPanelHouse {
+public:
+    cTSWinProcOptionsPanelHouse();
+    virtual ~cTSWinProcOptionsPanelHouse() throw();
+
+    cWinPtr<cIGZWin> mPanel;  // guess
+};
+
+cTSWinProcOptionsPanelHouse::cTSWinProcOptionsPanelHouse() {
 }

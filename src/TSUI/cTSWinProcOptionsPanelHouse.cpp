@@ -228,13 +228,11 @@ cTSWinProcOptionsPanelHouse::~cTSWinProcOptionsPanelHouse() throw() {
     // The game doesn't check anything else here either.
 }
 
+// The constructor is defined in cTSWinProcOptionsSubPanel.cpp: under this file's
+// /O1 profile an out-of-line definition there keeps Create calling the game's
+// standalone constructor instead of inlining it.
 cITSWinProcOptionsPanelHouse* cTSWinProcOptionsPanelHouse::Create() {
     return new cTSWinProcOptionsPanelHouse;
-}
-
-cTSWinProcOptionsPanelHouse::cTSWinProcOptionsPanelHouse() {
-    // The game doesn't do anything else here either: the base subpanel constructor runs,
-    // the vtable pointers are installed and the mPanel member is zeroed.
 }
 
 bool cTSWinProcOptionsPanelHouse::QueryInterface(uint32 id, void** out) {
