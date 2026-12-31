@@ -1,4 +1,5 @@
 // cTSWinProcWriteNovelDialog: the dialog for writing a novel.
+#include <cmath>
 #include "cRZAutoRefCount.h"
 
 struct cGZMessage {  // guess
@@ -41,7 +42,7 @@ public:
     virtual void Win05();
     virtual void Win06();
     virtual void Win07();
-    virtual void Win08();
+    virtual int GetValue();  // guess
     virtual void Win09();
     virtual void Win10();
     virtual cIGZWin* GetParentWindow();  // guess
@@ -78,7 +79,7 @@ public:
     virtual void Win42();
     virtual void Win43();
     virtual void Win44();
-    virtual void Win45();
+    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
     virtual void Win46();
     virtual void Win47();
     virtual void Win48();
@@ -402,4 +403,24 @@ bool cTSWinProcWriteNovelDialog::DoMessage(cIGZWin* window, cGZMessage& message)
             OnReject();
     }
     return false;
+}
+
+void cTSWinProcWriteNovelDialog::OnReject() {
+    cRZAutoRefCount<cIGZWin> slider;
+    if (mWindow->GetChildAs(0x1018, 0x4b42da53, reinterpret_cast<void**>(slider.AsPPObj()))) {
+        int value = slider->GetValue();
+        int pages = static_cast<int>(floor(2.3333333f));
+        int page = static_cast<int>(static_cast<float>(value) / (pages * 30.0f - 20.0f) * pages);
+        if (page != mChoicePage) ChangeGenre(page - mChoicePage, false);
+    }
+}
+
+void cTSWinProcWriteNovelDialog::OnAccept() {
+    cRZAutoRefCount<cIGZWin> slider;
+    if (mWindow->GetChildAs(0x1008, 0x4b42da53, reinterpret_cast<void**>(slider.AsPPObj()))) {
+        int value = slider->GetValue();
+        int pages = static_cast<int>(floor(2.9333334f));
+        int page = static_cast<int>(static_cast<float>(value) / (pages * 50.0f - 20.0f) * pages);
+        if (page != mTitlePage) ChangeSubject(page - mTitlePage, false);
+    }
 }

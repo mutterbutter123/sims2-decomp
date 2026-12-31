@@ -509,6 +509,7 @@ int GetObjectPrice(cIGZUnknown* object, bool option);  // guess
 
 class cUIParams {  // guess
 public:
+    ~cUIParams();
     void Reset();  // guess
     void Load(cIGZWin* window, uint32 id);  // guess
     int GetInt(const char* name, int defaultValue);  // guess
@@ -686,7 +687,7 @@ class cTSWinProcSelectItemsDialog : public cTSWinProcGrid,
                                     public cITSObjectDialog {
 public:
     cTSWinProcSelectItemsDialog();
-    virtual ~cTSWinProcSelectItemsDialog();
+    virtual ~cTSWinProcSelectItemsDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -731,10 +732,12 @@ public:
     cUIParams mParams;  // guess
     uint32 mStatus;  // guess
     uint32 mUnknown1C8;  // guess
-    cDialogPtr<cITSIntListOwner> mObject;  // guess
+    cITSIntListOwner* mObject;  // guess
 };
 
 cTSWinProcSelectItemsDialog::cTSWinProcSelectItemsDialog() {}  // guess
+
+cTSWinProcSelectItemsDialog::~cTSWinProcSelectItemsDialog() throw() {}
 
 bool cTSWinProcSelectItemsDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
