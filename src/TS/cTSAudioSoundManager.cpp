@@ -20,7 +20,7 @@ class cITSAudioEvent : public cIGZSndEventStd {  // guess
 public:
     virtual void Event1c();
     virtual void Event20();
-    virtual void Event24();
+    virtual void SetFloat(uint32 key, float value);  // guess
     virtual void Event28();
     virtual void Event2c();
     virtual void SetUint32(uint32 key, uint32 value);  // guess
@@ -104,7 +104,7 @@ public:
     virtual void Audio16();  // guess
     virtual void PostEvent(cITSAudioEvent* event) = 0;  // guess
     virtual void Audio18();  // guess
-    virtual void Audio19();  // guess
+    virtual void Request19(uint32 value, float amount) = 0;  // guess
     virtual void Audio20();  // guess
     virtual void Audio21();  // guess
     virtual void Audio22();  // guess
@@ -129,12 +129,12 @@ public:
     virtual void Audio41();  // guess
     virtual void Audio42();  // guess
     virtual void Audio43();  // guess
-    virtual void Audio44();  // guess
+    virtual void Request44(uint32 value, float amount) = 0;  // guess
     virtual void Audio45();  // guess
-    virtual void Audio46();  // guess
-    virtual void Audio47();  // guess
-    virtual void Audio48();  // guess
-    virtual void Audio49();  // guess
+    virtual void Request46(uint32 value, float amount) = 0;  // guess
+    virtual void Request47(uint32 value, float amount) = 0;  // guess
+    virtual void Request48(uint32 value, float amount) = 0;  // guess
+    virtual void Request49(uint32 value, float amount) = 0;  // guess
     virtual void Audio50();  // guess
     virtual void Audio51();  // guess
     virtual void Request52(uint32 value) = 0;  // guess
@@ -369,6 +369,12 @@ public:
     virtual void HandleNotification(uint32 id, uint32 sender, const cIEventHeader& header, void* behaviorType);
     virtual void PostEvent(cITSAudioEvent* event);  // guess
     virtual void Request33(uint32 value);  // guess
+    virtual void Request19(uint32 value, float amount);  // guess
+    virtual void Request44(uint32 value, float amount);  // guess
+    virtual void Request46(uint32 value, float amount);  // guess
+    virtual void Request47(uint32 value, float amount);  // guess
+    virtual void Request48(uint32 value, float amount);  // guess
+    virtual void Request49(uint32 value, float amount);  // guess
     virtual void Request37();  // guess
     virtual void Request52(uint32 value);  // guess
     virtual void Request53(bool value);  // guess
@@ -393,6 +399,12 @@ public:
     void DispatchDelayedEvents();       // guess
     void UpdateAllSounds(long elapsed);  // guess
     bool HandleRequest33(uint32 value);  // guess
+    void HandleRequest19(uint32 value, float amount);  // guess
+    void HandleRequest44(uint32 value, float amount);  // guess
+    void HandleRequest46(uint32 value, float amount);  // guess
+    void HandleRequest47(uint32 value, float amount);  // guess
+    void HandleRequest48(uint32 value, float amount);  // guess
+    void HandleRequest49(uint32 value, float amount);  // guess
     void HandleRequest52(uint32 value);  // guess
     void HandleRequest53(bool value);  // guess
     void ForgetSound(cIGZSnd* sound);    // guess
@@ -678,6 +690,96 @@ void cTSAudioSoundManager::Request53(bool value) {
         } else {
             cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0x0d7c4339));
             event->SetUint32(0x8bd63096, value);
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::Request19(uint32 value, float amount) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest19(value, amount);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0x8bc77093));
+            event->SetUint32(0x8bd63087, value);
+            event->SetFloat(0x0bd63084, amount);
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::Request44(uint32 value, float amount) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest44(value, amount);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0xcc488a33));
+            event->SetUint32(0x6bd63081, value);
+            event->SetFloat(0xec488a52, amount);
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::Request46(uint32 value, float amount) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest46(value, amount);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0xac5a4651));
+            event->SetUint32(0x6bd63081, value);
+            event->SetFloat(0x8c5a463d, amount);
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::Request47(uint32 value, float amount) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest47(value, amount);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0xac5a4657));
+            event->SetUint32(0x6bd63081, value);
+            event->SetFloat(0x8c5a463d, amount);
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::Request48(uint32 value, float amount) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest48(value, amount);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0x2c5b9799));
+            event->SetUint32(0x6bd63081, value);
+            event->SetFloat(0x8c5a463d, amount);
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::Request49(uint32 value, float amount) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest49(value, amount);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0x2c5b979e));
+            event->SetUint32(0x6bd63081, value);
+            event->SetFloat(0x8c5a463d, amount);
             PostEvent(event);
         }
     }
