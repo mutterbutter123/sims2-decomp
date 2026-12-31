@@ -6988,6 +6988,7 @@
    "?SetFontSizeTable@cHTMLDocument@@UAEXPBKH@Z": "a0986fa8",
    "?SetLayoutValid@cHTMLDocument@@UAEX_N@Z": "a0983617",
    "?SetOriginalBaseURL@cHTMLDocument@@UAEXABVcRZString@@@Z": "a0985c19",
+   "?SetURL@cHTMLDocument@@QAEXABVcRZString@@@Z": "a09870ea",
    "?SkipAddress@cHTMLDocument@@QAE_NJ@Z": "a0983806",
    "?SkipCaption@cHTMLDocument@@QAE_NJ@Z": "a0984265",
    "?SkipDir@cHTMLDocument@@QAE_NJ@Z": "a0984471",
@@ -27180,6 +27181,7 @@
    "?Bind@cTSWinProcFindRoommateDialog@@UAEXPAX0@Z": "a071f580",
    "?GetName@cTSWinProcFindRoommateDialog@@UAEPAVcRZString@@XZ": "a071ed04",
    "?GetSelectedName@cTSWinProcFindRoommateDialog@@QBE_NPAVcIGZString@@@Z": "a071ed5e",
+   "?LoadCandidates@cTSWinProcFindRoommateDialog@@QAEXXZ": "a071f737",
    "?OnButton@cTSWinProcFindRoommateDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a071fbd9",
    "?OnCancel@cTSWinProcFindRoommateDialog@@QAE_NXZ": "a071f407",
    "?OnOk@cTSWinProcFindRoommateDialog@@QAE_NXZ": "a071f441",
@@ -31047,6 +31049,7 @@
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cTSWinProcSimBioPopup@@QAE@XZ": "a0780478",
    "??1cTSWinProcSimBioPopup@@UAE@XZ": "a07804cc",
    "??_GcTSWinProcSimBioPopup@@UAEPAXI@Z": "a0780532",
    "?DoWinProcMessage@cTSWinProcSimBioPopup@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0780554",
@@ -31060,6 +31063,7 @@
    "?_Xlen_string@std@@YAXXZ": "a01411c0"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcSimBioPopup@@QAE@XZ": "a0d666da",
    "__ehhandler$??1cTSWinProcSimBioPopup@@UAE@XZ": "a0d18b40",
    "__ehhandler$?DoWinProcMessage@cTSWinProcSimBioPopup@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d570e5"
   },
