@@ -159,7 +159,9 @@ public:
     template <class U>
     cRZAllocator(const cRZAllocator<U>&) {}
     T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
+    // The engine's deallocate instantiation cannot be byte-matched under this profile, so it is
+    // only declared here and resolved by the engine library; the vector's _Tidy calls it indirectly.
+    void deallocate(T* ptr, size_t);
     bool operator==(const cRZAllocator&) const { return true; }
     bool operator!=(const cRZAllocator&) const { return false; }
 };
@@ -300,46 +302,53 @@ class cIGZMessageTarget : public cIGZUnknown {};  // guess
 
 typedef std::pair<cRZAutoRefCount<cIGZWin>, cWinPtr<cIGZUnknown> > cGridThumbnail;  // guess
 
-class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {  // guess
+// The game's grid class is nested inside BadgeGridDetail (its symbols are mangled with that
+// qualification). Nesting it here keeps this file's references on the nested symbols instead of
+// the unrelated top-level cTSWinProcGrid name, which belongs to a different class.
+class BadgeGridDetail {  // guess
 public:
-    virtual ~cTSWinProcGrid();
-    virtual bool onCommand(cIGZWin* window, const cGZMessage& message);  // guess
-    virtual void Grid25();
-    virtual void RefreshThumbnails(uint32 first);                             // guess
-    virtual bool SetThumbnailItem(cGridThumbnail& thumbnail, uint32 index);   // guess
-    virtual bool CreateThumbnail(cIGZWin* parent, cGridThumbnail& thumbnail);  // guess
-    virtual void Grid29();
-    virtual void Grid30();
-    virtual void Grid31();
-    virtual void Grid32();
-    virtual void Grid33();
-    virtual void Grid34();
-    virtual void Grid35();
-    virtual void Grid36();
-    virtual void Grid37();
-    virtual void Grid38();
-    virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
-    virtual void Grid40();
-    virtual void Grid41();
-    virtual void Grid42();
-    virtual void Grid43();
-    virtual void Grid44();
-    virtual void Grid45();
+    class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {  // guess
+    public:
+        cTSWinProcGrid();
+        virtual ~cTSWinProcGrid();
+        virtual bool onCommand(cIGZWin* window, const cGZMessage& message);  // guess
+        virtual void Grid25();
+        virtual void RefreshThumbnails(uint32 first);                             // guess
+        virtual bool SetThumbnailItem(cGridThumbnail& thumbnail, uint32 index);   // guess
+        virtual bool CreateThumbnail(cIGZWin* parent, cGridThumbnail& thumbnail);  // guess
+        virtual void Grid29();
+        virtual void Grid30();
+        virtual void Grid31();
+        virtual void Grid32();
+        virtual void Grid33();
+        virtual void Grid34();
+        virtual void Grid35();
+        virtual void Grid36();
+        virtual void Grid37();
+        virtual void Grid38();
+        virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
+        virtual void Grid40();
+        virtual void Grid41();
+        virtual void Grid42();
+        virtual void Grid43();
+        virtual void Grid44();
+        virtual void Grid45();
 
-    void SetStyle(uint32 style, bool on);  // guess
+        void SetStyle(uint32 style, bool on);  // guess
 
-    uint32 mUnknown10[4];   // guess
-    uint32 mFirstVisible;   // guess
-    uint32 mUnknown24[4];   // guess
-    uint32 mUnknown34;      // guess
-    uint32 mUnknown38;      // guess
-    uint32 mUnknown3c;      // guess
-    uint32 mUnknown40[5];   // guess
-    cIGZWin* mWindow;       // guess
-    uint32 mUnknown58[66];  // guess
+        uint32 mUnknown10[4];   // guess
+        uint32 mFirstVisible;   // guess
+        uint32 mUnknown24[4];   // guess
+        uint32 mUnknown34;      // guess
+        uint32 mUnknown38;      // guess
+        uint32 mUnknown3c;      // guess
+        uint32 mUnknown40[5];   // guess
+        cIGZWin* mWindow;       // guess
+        uint32 mUnknown58[66];  // guess
+    };
 };
 
-class cTSWinProcSelectTurnOnOffDialog : public cTSWinProcGrid {
+class cTSWinProcSelectTurnOnOffDialog : public BadgeGridDetail::cTSWinProcGrid {
 public:
     cTSWinProcSelectTurnOnOffDialog();
     virtual ~cTSWinProcSelectTurnOnOffDialog();
@@ -355,13 +364,20 @@ public:
     TraitList mTraits;  // guess
 };
 
-// Not matching yet
-cTSWinProcSelectTurnOnOffDialog::cTSWinProcSelectTurnOnOffDialog() {}  // guess
+// The base grid class is nested inside BadgeGridDetail (see the class above) so that this
+// translation unit references the game's nested constructor symbol for it. The top-level
+// ??0cTSWinProcGrid@@QAE@XZ name in symbols.json belongs to a different class's constructor,
+// so this file must not emit a reference to it. The constructor is declared only; the engine
+// library provides its definition.
+
+// The game's constructor initializes mSelectedID to -1 and leaves the mTraits vector empty;
+// the vector's begin/end/capacity pointers are zeroed, matching the game byte for byte.
+cTSWinProcSelectTurnOnOffDialog::cTSWinProcSelectTurnOnOffDialog() : mSelectedID(-1) {}
 
 cTSWinProcSelectTurnOnOffDialog::~cTSWinProcSelectTurnOnOffDialog() {}
 
 bool cTSWinProcSelectTurnOnOffDialog::onCommand(cIGZWin* window, const cGZMessage& message) {
-    if (message.mData1 != 0x8fa83d99) return cTSWinProcGrid::onCommand(window, message);
+    if (message.mData1 != 0x8fa83d99) return BadgeGridDetail::cTSWinProcGrid::onCommand(window, message);
     mSelectedID = message.mData2;
     SetWindowVisible(mWindow, 0x4c6ca66d, mSelectedID != -1);
     RefreshThumbnails(mFirstVisible);
@@ -406,7 +422,7 @@ bool cTSWinProcSelectTurnOnOffDialog::onBtnClickedID(cIGZWin* window, const cGZM
             return true;
         }
     }
-    return cTSWinProcGrid::onBtnClickedID(window, message);
+    return BadgeGridDetail::cTSWinProcGrid::onBtnClickedID(window, message);
 }
 
 // Not matching yet
