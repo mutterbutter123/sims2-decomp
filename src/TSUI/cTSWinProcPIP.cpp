@@ -2,6 +2,7 @@
 #include <math.h>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZWin.h"
 
 struct cGZMessage {  // guess
     uint32 mType;  // guess
@@ -42,106 +43,6 @@ struct cBoundingBox {  // guess
 };
 
 class cIGZCursor;
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void IGZWin_3();
-    virtual void IGZWin_4();
-    virtual void IGZWin_5();
-    virtual void IGZWin_6();
-    virtual void IGZWin_7();
-    virtual void IGZWin_8();
-    virtual void IGZWin_9();
-    virtual void IGZWin_10();
-    virtual cIGZWin* GetParent();  // guess
-    virtual void IGZWin_12();
-    virtual void IGZWin_13();
-    virtual void IGZWin_14();
-    virtual void IGZWin_15();
-    virtual void IGZWin_16();
-    virtual void IGZWin_17();
-    virtual void IGZWin_18();
-    virtual void IGZWin_19();
-    virtual void IGZWin_20();
-    virtual bool RemoveChild(cIGZWin* child);  // guess
-    virtual void IGZWin_22();
-    virtual void IGZWin_23();
-    virtual void IGZWin_24();
-    virtual void IGZWin_25();
-    virtual void IGZWin_26();
-    virtual void IGZWin_27();
-    virtual void BringToFront();  // guess
-    virtual void IGZWin_29();
-    virtual void IGZWin_30();
-    virtual void IGZWin_31();
-    virtual void IGZWin_32();
-    virtual void IGZWin_33();
-    virtual void IGZWin_34();
-    virtual void IGZWin_35();
-    virtual void IGZWin_36();
-    virtual void IGZWin_37();
-    virtual cIGZWin* GetChildWindow(uint32 id);  // guess
-    virtual void IGZWin_39();
-    virtual void IGZWin_40();
-    virtual void IGZWin_41();
-    virtual void IGZWin_42();
-    virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
-    virtual void IGZWin_44();
-    virtual void IGZWin_45();
-    virtual void IGZWin_46();
-    virtual void IGZWin_47();
-    virtual void IGZWin_48();
-    virtual void IGZWin_49();
-    virtual void IGZWin_50();
-    virtual int GetAreaL();  // guess
-    virtual int GetAreaT();  // guess
-    virtual void IGZWin_53();
-    virtual void IGZWin_54();
-    virtual void IGZWin_55();
-    virtual void IGZWin_56();
-    virtual void IGZWin_57();
-    virtual void IGZWin_58();
-    virtual void IGZWin_59();
-    virtual void IGZWin_60();
-    virtual void IGZWin_61();
-    virtual void IGZWin_62();
-    virtual void IGZWin_63();
-    virtual void IGZWin_64();
-    virtual void IGZWin_65();
-    virtual void Move(int x, int y);  // guess
-    virtual void IGZWin_67();
-    virtual void IGZWin_68();
-    virtual void IGZWin_69();
-    virtual void IGZWin_70();
-    virtual void IGZWin_71();
-    virtual void IGZWin_72();
-    virtual void IGZWin_73();
-    virtual void IGZWin_74();
-    virtual void IGZWin_75();
-    virtual void IGZWin_76();
-    virtual void IGZWin_77();
-    virtual void IGZWin_78();
-    virtual void IGZWin_79();
-    virtual void IGZWin_80();
-    virtual void IGZWin_81();
-    virtual void IGZWin_82();
-    virtual void SetFlag(uint32 flag, bool value);  // guess
-    virtual void SetVisible(bool visible);  // guess
-    virtual void Hide();  // guess
-    virtual bool IsVisible();  // guess
-    virtual void IGZWin_87();
-    virtual void IGZWin_88();
-    virtual void IGZWin_89();
-    virtual void IGZWin_90();
-    virtual void IGZWin_91();
-    virtual void IGZWin_92();
-    virtual void IGZWin_93();
-    virtual void IGZWin_94();
-    virtual void IGZWin_95();
-    virtual void IGZWin_96();
-    virtual void IGZWin_97();
-    virtual void SetCursor(cIGZCursor* cursor, bool force);  // guess
-};
 
 class cIGZWinElement : public cIGZUnknown {  // guess
 public:
@@ -1238,12 +1139,12 @@ bool cTSWinProcPIP::QueryInterface(uint32 id, void** out) {
 bool cTSWinProcPIP::onAttach(cIGZWin* window, const cGZMessage& message) {
     mWindow = window;
     if (mWindow) {
-        mWindow->Hide();
-        mWindow->GetChildAsRecursive(0xa1, 0x8980d835, mView.AsPPObj());
-        cIGZWin* frame = mWindow->GetChildWindow(0xa4);
+        mWindow->HideWindow();
+        mWindow->GetChildAs(0xa1, 0x8980d835, mView.AsPPObj());
+        cIGZWin* frame = mWindow->GetChildByID(0xa4);
         if (frame) {
-            mLeft = frame->GetAreaL();
-            mTop = frame->GetAreaT();
+            mLeft = frame->GetLeft();
+            mTop = frame->GetTop();
         }
         cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
         if (system) mObjects = system->GetObjectManager();
@@ -1251,7 +1152,7 @@ bool cTSWinProcPIP::onAttach(cIGZWin* window, const cGZMessage& message) {
         if (drag.mPtr) {
             drag->SetWindow(mWindow);
             cRZAutoRefCount<cIGZWinElement> handle;
-            mWindow->GetChildAsRecursive(0xa2, 0x8810, (void**)handle.AsPPObj());
+            mWindow->GetChildAs(0xa2, 0x8810, (void**)handle.AsPPObj());
             drag->SetHandle(handle->AsIGZWin());
         }
         return true;
@@ -1282,27 +1183,27 @@ bool cTSWinProcPIP::onCommand(cIGZWin* window, const cGZMessage& message) {
     case 0x2000:
         if (message.mData2 == 0xa2) {
             GetGZMessageSink()->ReleaseCapture();
-            cIGZWin* handle = window->GetChildWindow(0xa2);
+            cIGZWin* handle = window->GetChildByID(0xa2);
             if (handle) handle->SetCursor(0, true);
         }
         break;
     case 0x1000:
         if (message.mData2 == 0xa2) {
             GetGZMessageSink()->ReleaseCapture();
-            cIGZWin* handle = window->GetChildWindow(0xa2);
+            cIGZWin* handle = window->GetChildByID(0xa2);
             if (handle) handle->SetCursor(cWinMgrRef()->GetCursorMgr()->GetCursor(0x1a), true);
         }
         break;
     case 0x287259f6:
         return onBtnClickedID(window, message);
     case 0xecc077c5:
-        mWindow->Move(message.mData2, message.mData3);
+        mWindow->SetPosition(message.mData2, message.mData3);
         break;
     case 0x4c3220e7:
         if (message.mData2 == 2 && !mView->IsLocked())
-            mWindow->SetVisible(true);
+            mWindow->ShowWindow(true);
         else
-            mWindow->Hide();
+            mWindow->HideWindow();
         break;
     case 0x287259f8:
         if (message.mData2 == 0xa2) {
@@ -1312,8 +1213,8 @@ bool cTSWinProcPIP::onCommand(cIGZWin* window, const cGZMessage& message) {
                     int x;
                     int y;
                     GetGZMessageSink()->GetMousePosition(&x, &y);
-                    mDragX = x - mWindow->GetAreaL();
-                    mDragY = y - mWindow->GetAreaT();
+                    mDragX = x - mWindow->GetLeft();
+                    mDragY = y - mWindow->GetTop();
                 }
             } else {
                 mDragging = false;
@@ -1412,7 +1313,7 @@ bool cTSWinProcPIP::Init() {
 }
 
 bool cTSWinProcPIP::Shutdown() {
-    if (mWindow && mWindow->GetParent()) return mWindow->GetParent()->RemoveChild(mWindow);
+    if (mWindow && mWindow->GetParentWindow()) return mWindow->GetParentWindow()->DeleteChild(mWindow);
     return false;
 }
 
@@ -1453,7 +1354,7 @@ void cTSWinProcPIP::Show(uint32 objectID) {
                     mWindow->BringToFront();
                     mWindow->SetFlag(0x800, false);
                     Position(false);
-                    mWindow->SetVisible(true);
+                    mWindow->ShowWindow(true);
                     cGZMessage message = {0x8ecc276b, 0, 0, 0};
                     GetMessageTarget()->SendMessage(message, 0);
                 }

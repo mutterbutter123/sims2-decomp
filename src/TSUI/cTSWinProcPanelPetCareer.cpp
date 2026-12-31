@@ -1,15 +1,10 @@
 // cTSWinProcPanelPetCareer: the pet career sub-panel of the control panel.
 #include <map>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;    // guess
-    uint32 mData1;   // guess
-    uint32 mData2;   // guess
-    uint32 mData3;   // guess
-};
-
-class cIGZMessage2 : public cIGZUnknown {};  // guess
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
@@ -20,11 +15,6 @@ public:
     virtual void Standard07();
     virtual bool HasValue();  // guess
     virtual int GetData1();   // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message);  // guess
 };
 
 class cTSMessageRegistration {  // guess
@@ -85,47 +75,6 @@ public:
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
     T* mPtr;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Invalidate();  // guess
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual void Win11();
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void Win20();
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual cIGZWin* GetChildByID(uint32 id);  // guess
 };
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
@@ -227,19 +176,6 @@ public:
     SLOT(03) SLOT(04) SLOT(05) SLOT(06) SLOT(07)
 #undef SLOT
     virtual cITSNeighbor* GetNeighbor();  // guess
-};
-
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
 };
 
 class cITSWinProcPanelPetCareer : public cIGZUnknown {};  // guess
