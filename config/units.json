@@ -4117,6 +4117,7 @@
    "?SetMaxSize@cGZVideoDecoderDshow@@UAEXJJ@Z": "a0ac6300",
    "?SetSnd@cGZVideoDecoderDshow@@UAE_NPAVcIGZSnd@@@Z": "a0c5f380",
    "?Shutdown@cGZVideoDecoderDshow@@UAE_NXZ": "a0c5f6e0",
+   "?ShutdownGraph@cGZVideoDecoderDshow@@QAEXXZ": "a0c5f7a0",
    "?Start@cGZVideoDecoderDshow@@UAE_NXZ": "a0c5f8f0",
    "?Stop@cGZVideoDecoderDshow@@UAE_NXZ": "a0c60300",
    "?StopReadAhead@cGZVideoDecoderDshow@@UAEX_N@Z": "a0c5a370",
@@ -28270,6 +28271,7 @@
    "?QueryInterface@cTSWinProcLivePanel@@UAE_NIPAPAX@Z": "a063f2bb",
    "?Refresh@cTSWinProcLivePanel@@UAEXXZ": "a063f31e",
    "?ShowPetBackground@cTSWinProcLivePanel@@UAEX_N@Z": "a063fd9c",
+   "?UpdateTick2@cTSWinProcLivePanel@@QAEXXZ": "a0640c90",
    "?onSelPersonChanged@cTSWinProcLivePanel@@UAE_NXZ": "a0642f3f",
    "?onTick@cTSWinProcLivePanel@@UAE_NPAVcIGZWin@@@Z": "a0644a90"
   },
