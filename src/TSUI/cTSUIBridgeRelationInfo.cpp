@@ -48,6 +48,7 @@ public:
     virtual ~cTSUIBridgeRelationshipInfo();
 
     uint32 mRefCount;  // guess
+    char mUnknown08[0x90];  // guess: pad class to 0x98 bytes
 };
 
 cTSUIBridgeRelationshipInfo::cTSUIBridgeRelationshipInfo() {}  // guess
