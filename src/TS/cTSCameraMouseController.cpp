@@ -5,26 +5,11 @@
 
 #include "cAttributeIDList.h"
 #include "IGZUnknown.h"
-
-// Engine allocator (see src/TS/cTSFamily_b.cpp).
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count, int = 0);
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
+#include "cRZAllocator.h"
 
 struct cVector3 {  // guess
     cVector3() {}
     cVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-
-
 
     cVector3 operator+(const cVector3& o) const { return cVector3(x + o.x, y + o.y, z + o.z); }
     cVector3 operator-(const cVector3& o) const { return cVector3(x - o.x, y - o.y, z - o.z); }

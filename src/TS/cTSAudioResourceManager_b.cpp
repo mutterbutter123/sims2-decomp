@@ -2,6 +2,7 @@
 #include <list>
 
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: member and method names here are inferred from behaviour and from the Mac version.
 
@@ -25,8 +26,6 @@ class cIGZSndUpdateTarget : public cIGZUnknown {
 public:
     virtual void Update(long time) = 0;  // guess
 };
-
-class cIGZMessageTarget2 : public cIGZUnknown {};
 
 class cIGZSystemService : public cIGZUnknown {};
 

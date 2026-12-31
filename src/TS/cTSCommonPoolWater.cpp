@@ -3,14 +3,9 @@
 #include <vector>
 
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
-
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
@@ -23,11 +18,6 @@ public:
     virtual long GetData3();  // guess
     virtual void Standard20(); virtual void Standard21(); virtual void Standard22(); virtual void Standard23();
     virtual long GetData4();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 struct cTSWaterVector {  // guess

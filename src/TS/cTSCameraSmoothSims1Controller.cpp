@@ -5,30 +5,11 @@
 #include <vector>
 #include "cAttributeIDList.h"
 #include "IGZUnknown.h"
-
-// Engine allocator (see src/TS/cTSFamily_b.cpp).
-class cIGZAllocator {
-public:
-    virtual void Unknown00();
-    virtual void* Allocate(uint32 size);
-    virtual void Unknown02();
-    virtual void Free(void* ptr);
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
 
 cIGZAllocator* Allocator();
-
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count, int extra = 0) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
 
 inline float MaxOf(float a, float b) { return a > b ? a : b; }  // guess
 inline float MinOf(float a, float b) { return a < b ? a : b; }  // guess
@@ -467,11 +448,6 @@ public:
 
 class cIGZMessage2;
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
-
 class cGenericControllerV : public virtual cITSCameraGenericController, public virtual cIGZMessageTarget2 {};
 
 namespace nGZEvent {
@@ -591,15 +567,6 @@ public:
                                        const cQuaternion& orientation) = 0;
     virtual const tSavedCameraPosition& GetSavedCamera() = 0;
     virtual void SetSavedCamera(const tSavedCameraPosition& saved) = 0;
-};
-
-struct cGZMessage {
-    uint32 mType;
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message) = 0;
 };
 
 class cIGZMessageServer : public cIGZUnknown {  // guess

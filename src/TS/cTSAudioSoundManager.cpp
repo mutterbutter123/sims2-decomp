@@ -4,6 +4,7 @@
 #include <unordered_map>
 
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 // guess: member and most method names here are inferred from behaviour and from the Mac version.
 
@@ -265,11 +266,6 @@ public:
 class cIGZSndCompletionFunctionObject : public cIGZUnknown {
 public:
     virtual void DoCompletionFunction(cIGZSnd* sound) = 0;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(class cIGZMessage2* message) = 0;
 };
 
 class cIGZSystemService : public cIGZUnknown {
