@@ -7,6 +7,9 @@ class cIGZMessage2Standard : public cIGZUnknown {};
 
 class cRZMessage2Standard : public cIGZMessage2Standard {
 public:
+    static void* operator new(size_t size);
+    static void operator delete(void* ptr);
+
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -27,7 +30,9 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual ~cGZSndEventStd();
     virtual void SetValue(uint32 value);
+    static void operator delete(void* ptr, size_t size);
 
     uint32 mValue;    // guess
     bool mbHasValue;  // guess

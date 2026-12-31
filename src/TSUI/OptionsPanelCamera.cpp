@@ -237,6 +237,7 @@ public:
 
 class cRZStopwatch {
 public:
+    ~cRZStopwatch();
     void Restart();
     void Stop();
     uint32 mData[6];  // guess
@@ -273,7 +274,7 @@ class cTSWinProcOptionsPanelCamera : public cTSWinProcOptionsSubPanel,
                                      public cIGZWinMessageFilter {
 public:
     cTSWinProcOptionsPanelCamera();
-    virtual ~cTSWinProcOptionsPanelCamera();
+    virtual ~cTSWinProcOptionsPanelCamera() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -294,7 +295,7 @@ public:
 
 cTSWinProcOptionsPanelCamera::cTSWinProcOptionsPanelCamera() {}  // guess
 
-cTSWinProcOptionsPanelCamera::~cTSWinProcOptionsPanelCamera() {}  // guess
+cTSWinProcOptionsPanelCamera::~cTSWinProcOptionsPanelCamera() throw() {}
 
 bool cTSWinProcOptionsPanelCamera::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
