@@ -6973,6 +6973,7 @@
    "?InvalidateVisual@cHTMLDocument@@UAEXXZ": "a0983455",
    "?IsSpaceAt@@YA_NABVcRZString@@K@Z": "a0987f1b",
    "?NextPosition@@YAKABVcRZString@@K@Z": "a0987ec2",
+   "?ParseColumnGroup@cHTMLDocument@@QAE_NJ@Z": "a09843a0",
    "?ParseHTMLDocument@cHTMLDocument@@UAE_NXZ": "a0984c98",
    "?ParseHead@cHTMLDocument@@QAE_NXZ": "a0984b05",
    "?ParseSGMLDocument@cHTMLDocument@@QAE_NXZ": "a0984cc5",
@@ -6985,7 +6986,16 @@
    "?SetFontSizeTable@cHTMLDocument@@UAEXPBKH@Z": "a0986fa8",
    "?SetLayoutValid@cHTMLDocument@@UAEX_N@Z": "a0983617",
    "?SetOriginalBaseURL@cHTMLDocument@@UAEXABVcRZString@@@Z": "a0985c19",
+   "?SkipAddress@cHTMLDocument@@QAE_NJ@Z": "a0983806",
+   "?SkipCaption@cHTMLDocument@@QAE_NJ@Z": "a0984265",
+   "?SkipDir@cHTMLDocument@@QAE_NJ@Z": "a0984471",
+   "?SkipFieldSet@cHTMLDocument@@QAE_NJ@Z": "a09846fd",
+   "?SkipMenu@cHTMLDocument@@QAE_NJ@Z": "a0985598",
+   "?SkipNoScript@cHTMLDocument@@QAE_NJ@Z": "a098566f",
+   "?SkipObject@cHTMLDocument@@QAE_NJ@Z": "a0985679",
+   "?SkipOptGroup@cHTMLDocument@@QAE_NJ@Z": "a098577f",
    "?SkipScript@cHTMLDocument@@QAE_NXZ": "a09859ec",
+   "?SkipTo@cHTMLDocument@@QAE_NJ@Z": "a098732c",
    "?_Calculate_growth@?$vector@UcHTMLTag@@V?$allocator@UcHTMLTag@@@std@@@std@@ABEII@Z": "a0987506",
    "?_Change_array@?$vector@UcHTMLTag@@V?$allocator@UcHTMLTag@@@std@@@std@@AAEXQAUcHTMLTag@@II@Z": "a0987570",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
@@ -24374,6 +24384,7 @@
    "?RemoveSim@cTSUISimEditorLite@@UAEXJ@Z": "a05eb346",
    "?SetCurrentSim@cTSUISimEditorLite@@UAEXPAX@Z": "a05eb58b",
    "?SetHairColor@cTSUISimEditorLite@@UAEXI@Z": "a05eba0e",
+   "?SetSpecies@cITSUISimEditor@@UAEXI@Z": "a07555a6",
    "?SetSpecies@cTSUISimEditorLite@@UAEXI@Z": "a05eba1b",
    "?UpdateModel@cTSUISimEditorLite@@UAEX_N0@Z": "a05ebad9",
    "?WearsPart@cTSUISimEditorLite@@UAE_NABUcRZRect@@II@Z": "a05eb529"
@@ -27141,7 +27152,14 @@
  },
  "src/TSUI/cTSWinProcFoodJudgingDlg.cpp": {
   "category": "game",
+  "copies": {
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHH@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@1@@Z": "a05b4550",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHH@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBHH@std@@PAX@1@@Z": "a05b4570"
+  },
   "functions": {
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHH@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@1@@Z": "a05b4550",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHH@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBHH@std@@PAX@1@@Z": "a05b4570",
+   "??1cJudgingList@@QAE@XZ": "a0715009",
    "??1cTSWinProcFoodJudgingTableDialog@@UAE@XZ": "a0715058",
    "??_GcTSWinProcFoodJudgingTableDialog@@UAEPAXI@Z": "a07150b0",
    "?Bind@cTSWinProcFoodJudgingTableDialog@@UAEXPAX0@Z": "a071520a",
@@ -27155,6 +27173,7 @@
    "?onDetach@cTSWinProcFoodJudgingTableDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f529b"
   },
   "locals": {
+   "__ehhandler$??1cJudgingList@@QAE@XZ": "a0d18e90",
    "__ehhandler$??1cTSWinProcFoodJudgingTableDialog@@UAE@XZ": "a0d18e90",
    "__ehhandler$?UpdateDialog@cTSWinProcFoodJudgingTableDialog@@UAEXXZ": "a0d5f5ef",
    "__ehhandler$?onAttach@cTSWinProcFoodJudgingTableDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5e2ad"
