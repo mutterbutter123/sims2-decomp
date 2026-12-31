@@ -24377,6 +24377,7 @@
    "?ApplyOverlay@cTSUISimEditorLite@@UAEXIIIIII@Z": "a05eb862",
    "?CopySim@cTSUISimEditorLite@@UAEJJ@Z": "a05eb2d2",
    "?CreateSim@cTSUISimEditorLite@@UAEJII@Z": "a05eb2f1",
+   "?Editor23@cITSUISimEditor@@UAEXI@Z": "a07545f7",
    "?HoldOutfit@cTSUISimEditorLite@@UAEXPAVcITSSimView@@@Z": "a05eb98a",
    "?LoadWornHair@cTSUISimEditorLite@@QAEXPAVcITSSimView@@@Z": "a05eb6db",
    "?NotifyComponentChange@cTSUISimEditorLite@@UAEXI@Z": "a05ebb25",

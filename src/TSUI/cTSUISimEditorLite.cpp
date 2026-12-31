@@ -147,6 +147,46 @@ public:
     uint32 mRefCount;  // guess
 };
 
+// guess: the editor's age data block. The vtable slot at 0x140 of the editor
+// interface hands out a pointer to this block, which lives at editor offset 0x30.
+class cITSParamHolder;  // guess
+class cITSAgeView;      // guess
+class cITSAgeData {  // guess
+public:
+    // Not matching yet
+    bool SetAgeCode(uint32 code);
+    char mPad00[0x28];                    // guess
+    cITSParamHolder* mParams;             // guess: vtable slot 0x44 used below
+    cITSAgeView* mAgeView;                // guess: vtable slots 0x58/0xc8/0x164 used below
+    char mPad34[0x248 - 0x38];            // guess
+    uint32 mAgeCode;                      // guess: compared and stored by SetAgeCode
+};
+
+// guess: the object the age data talks to through vtable slot 0x44.
+class cITSParamHolder : public cIGZUnknown {  // guess
+public:
+#define P(n) virtual void Param##n();
+    P(03) P(04) P(05) P(06) P(07) P(08) P(09) P(10) P(11) P(12) P(13) P(14) P(15) P(16)
+#undef P
+    virtual void SetParam(uint32 key, uint32 value);  // guess: vtable slot 0x44
+};
+
+// guess: the object the age data talks to through vtable slots 0x58, 0xc8 and 0x164.
+class cITSAgeView : public cIGZUnknown {  // guess
+public:
+#define G(n) virtual void AgeView##n();
+    G(03) G(04) G(05) G(06) G(07) G(08) G(09) G(10) G(11) G(12) G(13) G(14) G(15) G(16) G(17) G(18) G(19) G(20) G(21)
+    virtual uint32 GetAgeFlags();  // guess: vtable slot 0x58
+    G(23) G(24) G(25) G(26) G(27) G(28) G(29) G(30) G(31) G(32) G(33) G(34) G(35) G(36) G(37) G(38) G(39) G(40)
+    G(41) G(42) G(43) G(44) G(45) G(46) G(47) G(48) G(49)
+    virtual void SetAgeFlags(uint32 flags);  // guess: vtable slot 0xc8
+    G(51) G(52) G(53) G(54) G(55) G(56) G(57) G(58) G(59) G(60) G(61) G(62) G(63) G(64) G(65) G(66) G(67) G(68)
+    G(69) G(70) G(71) G(72) G(73) G(74) G(75) G(76) G(77) G(78) G(79) G(80) G(81) G(82) G(83) G(84) G(85) G(86)
+    G(87) G(88)
+    virtual void AgeChanged();  // guess: vtable slot 0x164
+#undef G
+};
+
 class cITSUISimEditor : public cIGZUnknown {  // guess
 public:
     virtual void UpdateModel(bool a, bool b);
@@ -175,7 +215,9 @@ public:
     E(49) E(50) E(51) E(52) E(53) E(54) E(55) E(56) E(57) E(58) E(59) E(60) E(61) E(62) E(63) E(64) E(65)
     virtual void WearPart(uint32 a, uint32 b, uint32 c);  // guess
     virtual void SetActiveCategory(uint32 category);  // guess
-    E(68) E(69) E(70) E(71) E(72) E(73) E(74) E(75) E(76) E(77) E(78) E(79) E(80)
+    E(68) E(69) E(70) E(71) E(72) E(73) E(74) E(75) E(76) E(77) E(78) E(79)
+    // The age-data accessor sits at vtable slot 0x140 (index 80), right before ApplyHair.
+    virtual cITSAgeData* GetAgeData();  // guess: vtable slot 0x140, returns this + 0x30
     virtual void ApplyHair(uint32 a, uint32 b);  // guess
     virtual void ApplyOverlay(uint32 p1, uint32 p2, uint32 p3, uint32 p4, uint32 p5, uint32 p6);  // guess
     E(83) E(84)
@@ -198,6 +240,59 @@ public:
     virtual void UpdateModel(bool a, bool b);
     bool HasSimView();  // guess
 };
+
+void cITSUISimEditor::Editor23(uint32 value) {
+    cITSAgeData* data = GetAgeData();  // guess: vtable slot 0x140 returns the block at editor offset 0x30
+    if (data && data->SetAgeCode(value))
+        UpdateUI(2);
+}
+
+// Not matching yet
+uint32 AgeCodeToFlags(uint32 code) {
+    switch (code) {
+        case 0: return 1;
+        case 1: return 2;
+        case 2: return 4;
+        case 3: return 8;
+        case 4: return 0x10;
+        case 5: return 0x20;
+        case 6: return 0x40;
+        case 7: return 0x80;
+    }
+    return 0;  // The game doesn't handle larger codes either.
+}
+
+// Not matching yet
+bool cITSAgeData::SetAgeCode(uint32 code) {
+    bool changed = mAgeCode != code;
+    mAgeCode = code;
+    if (mAgeView) {
+        uint32 oldFlags = mAgeView->GetAgeFlags();
+        uint32 newFlags = AgeCodeToFlags(code);
+        if (oldFlags != newFlags) {
+            mAgeView->SetAgeFlags(newFlags);
+            mAgeView->AgeChanged();
+            changed = true;
+        }
+    }
+    if (mParams) {
+        uint32 param;
+        switch (code) {
+            case 0: param = 2; break;
+            case 1: param = 3; break;
+            case 2: param = 0x10; break;
+            case 3: param = 0x13; break;
+            case 4: param = 0x33; break;
+            case 7:
+                mParams->SetParam(0xaf, 1);
+                param = 0x13;
+                break;
+            default: param = 0x13; break;
+        }
+        mParams->SetParam(0x3a, param);
+    }
+    return changed;
+}
 
 class cITSPerson : public cIGZUnknown {  // guess
 public:

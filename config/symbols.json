@@ -9207,6 +9207,7 @@
  "?SetActive@cTSCameraGenericController@@UAEX_NPBVcIViewerRefNode@nGZSceneGraph@@@Z": "a0b4d950",
  "?SetActive@cTSNHoodUserToolBase@@UAE_N_N@Z": "a0799ab3",
  "?SetAdjustableCameraPitch@cTSCameraSmoothSims1Controller@@UAEX_N@Z": "a0b4aea0",
+ "?SetAgeCode@cITSAgeData@@QAE_NI@Z": "a075454d",
  "?SetAntialiasingQuality@cTSWinProcOptionsPanelPerformance@@QAEXI@Z": "a064d3f7",
  "?SetArea@cGZWin@@QAEXJJJJ@Z": "a0932914",
  "?SetArea@cGZWin@@UAEXJJJJ@Z": "a0932914",
