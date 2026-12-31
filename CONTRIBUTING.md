@@ -43,10 +43,11 @@ If the compiler reports that a path is too long, add `"toolchain": "C:/ts2-toolc
 ## Match a function
 
 1. Pick a candidate with `python tools/claim.py list`. The offline `ts2.py next` command ignores reservations.
+   For the quickest matches, `python tools/ts2.py repeats --solved` lists open functions with the same shape as a matched one, and names the source to follow.
 2. Reserve it as described above. Replace the example address and symbols below with yours.
-3. Read it: `python tools/ts2.py show a0123450`
-4. Write it in `src/`, then compare: `python tools/ts2.py try src/file.cpp FunctionName a0123450`
-5. Record it, using the compiler's decorated name that `try` prints: `python tools/ts2.py add src/file.cpp "?Name@@YAXXZ=a0123450"`
+3. Read it: `python tools/ts2.py show a0123450`. The first lines name matched functions of the same shape, if there are any. Read those sources first.
+4. Write it in `src/`, then compare: `python tools/ts2.py try src/file.cpp FunctionName a0123450`. Add `--diff` to see which instructions differ. Keep that output on your computer.
+5. Record it, using the compiler's decorated name that `try` prints: `python tools/ts2.py add src/file.cpp "?Name@@YAXXZ=a0123450"`. This also records the jump stubs the compiler makes for your class, so don't write or claim those. Use `--no-stubs` if someone else reserved one.
 
    Choose the settings with `--profile`:
 
