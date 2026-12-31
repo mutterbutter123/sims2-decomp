@@ -3968,6 +3968,8 @@
  "??_7cGZSndEaRenderer@@6BcIGZSndRenderer@@@": "a0e7ffbc",
  "??_7cGZSndEaRenderer@@6BcIGZSndUpdateTarget@@@": "a0e7ffa8",
  "??_7cGZSndEaRenderer@@6BcIGZSystemService@@@": "a0e7ff6c",
+ "??_7cGZSndEventStd@@6BcIGZSndEventStd@@@": "a0e81488",
+ "??_7cGZSndEventStd@@6BcRZMessage2Standard@@@": "a0e813ec",
  "??_7cGZSndInstanceCache@@6B@": "a0e81288",
  "??_7cGZSndMgr@@6BcIGZSndMgr@@@": "a0e81168",
  "??_7cGZSndMgr@@6BcIGZSndUpdateTarget@@@": "a0e811ec",
