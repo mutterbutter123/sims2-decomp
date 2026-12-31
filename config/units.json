@@ -26077,6 +26077,7 @@
  "src/TSUI/cTSWinProcClothingPurchase.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Find@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a06cfa87",
    "??_GcTSWinProcClothingPurchaseDialog@@UAEPAXI@Z": "a06cffc8",
    "?Accept@cTSWinProcClothingPurchaseDialog@@UAEXXZ": "a06d0009",
@@ -26096,7 +26097,10 @@
    "?Show@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a06d0aff",
    "?ShowGrid@cTSWinProcClothingPurchaseDialog@@UAE_NI@Z": "a06d263e",
    "?Shutdown@cTSWinProcClothingPurchaseDialog@@UAE_NPAX0@Z": "a06d3967",
-   "?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a022ea36"
+   "?UpdateTotal@cTSWinProcClothingPurchaseDialog@@QAEXXZ": "a06d2d04",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a022ea36",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
   "locals": {
    "?$TSS0@?1??GetName@cTSWinProcClothingPurchaseDialog@@UAEPAXXZ@4HA": "a10dd7fc",
@@ -26106,6 +26110,7 @@
    "__ehhandler$?OnAddToCart@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a0d5b484",
    "__ehhandler$?OnRemoveFromCart@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a0d5b49d",
    "__ehhandler$?Show@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a0d54167",
+   "__ehhandler$?UpdateTotal@cTSWinProcClothingPurchaseDialog@@QAEXXZ": "a0d5b0a6",
    "__ehhandler$?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a0d18a50"
   },
   "profile": "cpp_size"
@@ -28072,6 +28077,7 @@
   },
   "functions": {
    "??$_Buyheadnode@V?$allocator@U?$_Tree_node@JPAX@std@@@std@@@?$_Tree_node@JPAX@std@@SAPAU01@AAV?$allocator@U?$_Tree_node@JPAX@std@@@1@@Z": "a01c01a2",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Find@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a06cfa87",
    "??$insert@$0A@$0A@@?$_Tree@V?$_Tset_traits@JU?$less@J@std@@V?$allocator@J@2@$0A@@std@@@std@@QAE?AU?$pair@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@J@std@@@std@@@std@@_N@1@ABJ@Z": "a01c029c",
    "??_GcTSWinProcJewelryPurchaseDialog@@UAEPAXI@Z": "a070144b",
@@ -28097,7 +28103,10 @@
    "?Shutdown@cTSWinProcJewelryPurchaseDialog@@UAE_NPAX0@Z": "a0705608",
    "?UpdateGridSettings@cTSWinProcJewelryPurchaseDialog@@UAEXXZ": "a07040ae",
    "?UpdatePreviewWindow@cTSWinProcJewelryPurchaseDialog@@UAE_NXZ": "a0702a18",
-   "?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a022ea36"
+   "?UpdateTotal@cTSWinProcJewelryPurchaseDialog@@QAEXXZ": "a07048d7",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a022ea36",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
   "locals": {
    "?$TSS0@?1??GetName@cITSObjectDialog@@UAEAAVcRZString@@XZ@4HA": "a10ddde8",
@@ -28110,6 +28119,7 @@
    "__ehhandler$?OnRemoveSelected@cTSWinProcJewelryPurchaseDialog@@UAE_NXZ": "a0d5b49d",
    "__ehhandler$?Show@cTSWinProcJewelryPurchaseDialog@@UAE_NXZ": "a0d54167",
    "__ehhandler$?UpdatePreviewWindow@cTSWinProcJewelryPurchaseDialog@@UAE_NXZ": "a0d2896d",
+   "__ehhandler$?UpdateTotal@cTSWinProcJewelryPurchaseDialog@@QAEXXZ": "a0d5b0a6",
    "__ehhandler$?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a0d18a50"
   },
   "profile": "cpp_size"
