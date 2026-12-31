@@ -323,6 +323,114 @@ public:
     virtual void Person55();
     virtual void Person56();
     virtual short GetObjectID();  // guess
+    virtual void Person58();
+    virtual void Person59();
+    virtual void Person60();
+    virtual void Person61();
+    virtual void Person62();
+    virtual void Person63();
+    virtual void Person64();
+    virtual void Person65();
+    virtual void Person66();
+    virtual void Person67();
+    virtual void Person68();
+    virtual void Person69();
+    virtual void Person70();
+    virtual void Person71();
+    virtual void Person72();
+    virtual void Person73();
+    virtual void Person74();
+    virtual void Person75();
+    virtual void Person76();
+    virtual void Person77();
+    virtual void Person78();
+    virtual void Person79();
+    virtual void Person80();
+    virtual void Person81();
+    virtual void Person82();
+    virtual void Person83();
+    virtual void Person84();
+    virtual void Person85();
+    virtual void Person86();
+    virtual void Person87();
+    virtual void Person88();
+    virtual void Person89();
+    virtual void Person90();
+    virtual void Person91();
+    virtual void Person92();
+    virtual void Person93();
+    virtual void Person94();
+    virtual void Person95();
+    virtual void Person96();
+    virtual void Person97();
+    virtual void Person98();
+    virtual void Person99();
+    virtual void Person100();
+    virtual void Person101();
+    virtual void Person102();
+    virtual void Person103();
+    virtual void Person104();
+    virtual void Person105();
+    virtual void Person106();
+    virtual void Person107();
+    virtual void Person108();
+    virtual void Person109();
+    virtual void Person110();
+    virtual void Person111();
+    virtual void Person112();
+    virtual void Person113();
+    virtual void Person114();
+    virtual void Person115();
+    virtual void Person116();
+    virtual void Person117();
+    virtual void Person118();
+    virtual void Person119();
+    virtual void Person120();
+    virtual void Person121();
+    virtual void Person122();
+    virtual void Person123();
+    virtual void Person124();
+    virtual void Person125();
+    virtual void Person126();
+    virtual void Person127();
+    virtual void Person128();
+    virtual void Person129();
+    virtual void Person130();
+    virtual void Person131();
+    virtual void Person132();
+    virtual void Person133();
+    virtual void Person134();
+    virtual void Person135();
+    virtual void Person136();
+    virtual void Person137();
+    virtual void Person138();
+    virtual void Person139();
+    virtual void Person140();
+    virtual void Person141();
+    virtual void Person142();
+    virtual void Person143();
+    virtual void Person144();
+    virtual void Person145();
+    virtual void Person146();
+    virtual void Person147();
+    virtual void Person148();
+    virtual void Person149();
+    virtual void Person150();
+    virtual void Person151();
+    virtual void Person152();
+    virtual void Person153();
+    virtual void Person154();
+    virtual void Person155();
+    virtual void Person156();
+    virtual void Person157();
+    virtual void Person158();
+    virtual void Person159();
+    virtual void Person160();
+    virtual void Person161();
+    virtual void Person162();
+    virtual void Person163();
+    virtual void Person164();
+    virtual short GetRank();  // guess
 };
 
 class cTSSimulatorMode {
@@ -873,7 +981,8 @@ public:
     cIGZWin* mTabWindow;                    // guess
     cIGZWin* mButtonWindow;                 // guess
     cIGZWin* mButtonWindow2;                // guess
-    uint32 mUnknown240[5];                  // guess
+    uint32 mUnknown240[4];  // guess
+    cWinPtr<cIGZWin> mRankWindow;                  // guess
     bool mbWFPanel;                         // guess
     bool mbSavedWFPanel;                    // guess
     bool mbSmallScreen;                     // guess
@@ -882,7 +991,9 @@ public:
     bool mbPetBackground;                   // guess
     uint32 mUnknown25c;                     // guess
     int mRewardsState;                      // guess
-    uint32 mUnknown264[14];                 // guess
+    uint32 mUnknown264[2];  // guess
+    short mRank;  // guess
+    uint32 mUnknown270[11];                 // guess
     cWinPtr<cITSSubDisplay> mWantsAndFears;  // guess
     uint32 mUnknown2a0[18];                 // guess
     short mAgeGroup;                        // guess
@@ -1270,4 +1381,23 @@ uint32 cTSWinProcLivePanel::GetAspirationCount() {
         }
     }
     return 0;
+}
+
+void cTSWinProcLivePanel::UpdateTick2() {
+    if (!mRankWindow) {
+        GetWin()->GetChildAs(0x7235f4c8, 0x22ba0121, mRankWindow.AsPPVoid());
+        mRank = -1;
+    }
+    if (!mPerson) return;
+    short rank = mPerson->GetRank();
+    if (rank == mRank) return;
+    uint32 ids[] = {0xc0a0, 0xc0a1, 0xc0a4, 0xc0a3, 0xc0a2};
+    for (int i = 0; i < 5; ++i) {
+        if (ids[i]) {
+            // The original assumes the rank window lookup succeeded.
+            cIGZWin* child = mRankWindow->GetChildByID(ids[i]);
+            if (child) child->SetVisible(i == rank);
+        }
+    }
+    mRank = rank;
 }
