@@ -20,7 +20,7 @@ public:
     virtual void Method12() = 0;  // guess
     virtual void Method13() = 0;  // guess
     virtual void Method14() = 0;  // guess
-    virtual void Method15() = 0;  // guess
+    virtual ~cIShaderController() = 0;  // guess
 };
 
 }  // namespace nGZSceneGraph
@@ -190,14 +190,19 @@ public:
     virtual void Method21() = 0;  // guess
 };
 
+class cIShader : public cIGZUnknown {};  // guess
+class cIShaderPreRenderStrategy : public cIGZUnknown {};  // guess
+
 template <class I>
 class cShaderComponentT : public I {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
 
+    cShaderComponentT();
+    virtual ~cShaderComponentT();
+
     uint32 mUnknown04;
     uint32 mUnknown08;
-    uint32 mKind;  // guess
 };
 
 template <class I>
@@ -206,7 +211,21 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool IsEquivalent(cIShaderController* other);
     virtual bool HasSameParameters(cShaderControllerT* other) = 0;  // guess
+    cShaderControllerT();
+    virtual ~cShaderControllerT();
+
+    uint32 mKind;  // guess
 };
+
+// Not matching yet
+template <class I>
+// Not matching yet
+cShaderComponentT<I>::cShaderComponentT() {}
+
+// Not matching yet
+template <class I>
+// Not matching yet
+cShaderControllerT<I>::cShaderControllerT() {}
 
 template <class I>
 bool cShaderControllerT<I>::QueryInterface(uint32 id, void** out) {
@@ -270,5 +289,48 @@ template bool cShaderControllerT<cIFFApplyTransforms>::IsEquivalent(cIShaderCont
 template bool cShaderControllerT<cIFFDepthOffset>::IsEquivalent(cIShaderController*);
 template bool cShaderControllerT<cIShaderControllerNotify>::IsEquivalent(cIShaderController*);
 template bool cShaderControllerT<cIValidateRenderShaderContext>::IsEquivalent(cIShaderController*);
+
+template cShaderControllerT<cIAttributeEdithShapeColor>::cShaderControllerT();
+template cShaderControllerT<nTSSG::cIApplyUserLightState>::cShaderControllerT();
+template cShaderControllerT<cIAnimColorScalarAlpha>::cShaderControllerT();
+template cShaderControllerT<cIAnimatedTextureMatrix>::cShaderControllerT();
+template cShaderControllerT<cIAnimatedTiledTexture>::cShaderControllerT();
+template cShaderControllerT<cIApplyColorScalarRadiance>::cShaderControllerT();
+template cShaderControllerT<cIApplyFFLightStates>::cShaderControllerT();
+template cShaderControllerT<cIApplyForceDepthTestFailCondition>::cShaderControllerT();
+template cShaderControllerT<cIApplyNonStandardLightState>::cShaderControllerT();
+template cShaderControllerT<cIApplyRenderTarget>::cShaderControllerT();
+template cShaderControllerT<cIApplyShaderProgramConstants>::cShaderControllerT();
+template cShaderControllerT<cIApplyStencilStateForOverlappingReflections>::cShaderControllerT();
+template cShaderControllerT<cIAttributeColorScalar>::cShaderControllerT();
+template cShaderControllerT<cIAttributeFFMaterial>::cShaderControllerT();
+template cShaderControllerT<cIAttributeFFScaleModelToViewTransform>::cShaderControllerT();
+template cShaderControllerT<cIAttributeFFTextureMatrix>::cShaderControllerT();
+template cShaderControllerT<cIFFApplyTransforms>::cShaderControllerT();
+template cShaderControllerT<cIFFDepthOffset>::cShaderControllerT();
+template cShaderControllerT<cIShaderControllerNotify>::cShaderControllerT();
+template cShaderControllerT<cIValidateRenderShaderContext>::cShaderControllerT();
+template cShaderComponentT<cIAttributeEdithShapeColor>::cShaderComponentT();
+template cShaderComponentT<nTSSG::cIApplyUserLightState>::cShaderComponentT();
+template cShaderComponentT<cIShader>::cShaderComponentT();
+template cShaderComponentT<cIShaderPreRenderStrategy>::cShaderComponentT();
+template cShaderComponentT<cIAnimColorScalarAlpha>::cShaderComponentT();
+template cShaderComponentT<cIAnimatedTextureMatrix>::cShaderComponentT();
+template cShaderComponentT<cIAnimatedTiledTexture>::cShaderComponentT();
+template cShaderComponentT<cIApplyColorScalarRadiance>::cShaderComponentT();
+template cShaderComponentT<cIApplyFFLightStates>::cShaderComponentT();
+template cShaderComponentT<cIApplyForceDepthTestFailCondition>::cShaderComponentT();
+template cShaderComponentT<cIApplyNonStandardLightState>::cShaderComponentT();
+template cShaderComponentT<cIApplyRenderTarget>::cShaderComponentT();
+template cShaderComponentT<cIApplyShaderProgramConstants>::cShaderComponentT();
+template cShaderComponentT<cIApplyStencilStateForOverlappingReflections>::cShaderComponentT();
+template cShaderComponentT<cIAttributeColorScalar>::cShaderComponentT();
+template cShaderComponentT<cIAttributeFFMaterial>::cShaderComponentT();
+template cShaderComponentT<cIAttributeFFScaleModelToViewTransform>::cShaderComponentT();
+template cShaderComponentT<cIAttributeFFTextureMatrix>::cShaderComponentT();
+template cShaderComponentT<cIFFApplyTransforms>::cShaderComponentT();
+template cShaderComponentT<cIFFDepthOffset>::cShaderComponentT();
+template cShaderComponentT<cIShaderControllerNotify>::cShaderComponentT();
+template cShaderComponentT<cIValidateRenderShaderContext>::cShaderComponentT();
 
 }  // namespace nGZSceneGraph
