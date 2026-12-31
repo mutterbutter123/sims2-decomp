@@ -58,6 +58,7 @@ class cOutfit;  // guess
 class SimEditorData {  // guess
 public:
     cOutfit* OutfitFor(uint32 age, uint32 gender, uint32 flag);  // guess
+    bool SetGenderCode(uint32 code);  // guess: the gender-set helper called by Editor25
 
     unsigned char mPad00[0x244];  // guess
     uint32 mField244;  // guess
@@ -111,7 +112,7 @@ public:
     virtual void Editor22();
     virtual void Editor23();
     virtual uint32 GetAge();  // guess
-    virtual void Editor25();
+    virtual void Editor25(uint32 code);  // guess: SetGenderCode
     virtual uint32 GetGender();  // guess
     virtual void Editor27();
     virtual void* Editor28();  // guess
@@ -212,6 +213,14 @@ bool cTSUISimEditor::QueryInterface(uint32 id, void** out) {
 void cTSUISimEditor::UpdateModel(bool a, bool b) {
     cWaitCursor wait;
     cTSUISimEditorBase::UpdateModel(a, b);
+}
+
+// guess: the game's name for this is SetGenderCode; it forwards the gender code
+// to the sim data and marks the editor dirty when the data changed.
+void cITSUISimEditor::Editor25(uint32 code) {
+    SimEditorData* data = GetSimEditorData();
+    if (data != 0 && data->SetGenderCode(code))
+        Editor10(4);
 }
 
 const cSimAppearanceKey& cTSUISimEditor::GetAppearanceKey() {
