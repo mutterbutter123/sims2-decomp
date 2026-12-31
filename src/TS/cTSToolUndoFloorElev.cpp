@@ -2,14 +2,7 @@
 #include <map>
 
 #include "IGZUnknown.h"
-
-class cIGZMessage2 : public cIGZUnknown {
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
+#include "cIGZMessage2.h"
 
 class cITSUserToolUndoable : public cIGZUnknown {
 public:

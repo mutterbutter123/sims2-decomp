@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 class cExternalContext;
 class cLocation;
@@ -803,9 +804,6 @@ static inline void FlipDirection(float& direction) {  // guess
     }
 }
 
-class cIGZMessage2 : public cIGZUnknown {
-};
-
 class cIGZMessage2Standard : public cIGZMessage2 {
 public:
     virtual void Unknown03();
@@ -898,11 +896,6 @@ public:
 };
 
 static const float kLowFenceHeight = 1.4f;  // guess
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSRouteManager : public cIGZMessageTarget2 {
 public:
@@ -1044,7 +1037,6 @@ public:
     short mErrorB[2];
     cRZString mExtraErrorText;
 };
-
 
 void cTSRouteManager::UpdateDirtyFootprints() {
     if (mDirtyObjects.empty()) return;
@@ -1685,5 +1677,4 @@ void cPlannerTuning::AdjustOffset(float* x, float* y, float angle, const void* i
     *x -= (float)cos(angle) * scale;
     *y -= (float)sin(angle) * scale;
 }
-
 

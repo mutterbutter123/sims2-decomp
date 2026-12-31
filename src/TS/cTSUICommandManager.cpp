@@ -4,6 +4,7 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 class cIGZWin;
 
@@ -213,12 +214,6 @@ public:
 };
 cITSResourceFactory* GetResourceFactory();  // guess
 
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
-
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
     virtual void Standard03();
@@ -314,11 +309,6 @@ public:
     virtual cITSUICommandTarget* GetNextCommandTarget() = 0;
     virtual cITSUICommandTarget* GetCommandTargetByID(uint32 id) = 0;
     virtual cITSUICommandTarget* GetCommandTargetByName(const cIGZString& name) = 0;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 typedef std::map<uint32, cAutoPtr<cITSUICommandTarget> > tCommandTargetMap;  // guess

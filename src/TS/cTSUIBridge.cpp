@@ -4,6 +4,7 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 class cITSPerson;
 class cITSObject;
@@ -776,11 +777,6 @@ public:
 };
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cIGZMessageTarget;
 cIGZMessageTarget* GetMessageTarget();

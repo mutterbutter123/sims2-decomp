@@ -2,6 +2,7 @@
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -64,13 +65,6 @@ public:
     ~cTerrainMessageRegistration();
 
     uint32 mData[2];  // guess
-};
-
-class cIGZMessage2 : public cIGZUnknown {};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cTSMessageRef {  // guess

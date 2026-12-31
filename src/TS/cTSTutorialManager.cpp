@@ -1,6 +1,7 @@
 #include <vector>
 #include <unordered_map>
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 // Owning pointer that takes a reference when copied.
 template <class T>
@@ -45,8 +46,6 @@ public:
 
     T* mPtr;
 };
-
-class cIGZMessage2 : public cIGZUnknown {};  // guess
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
@@ -440,11 +439,6 @@ public:
     virtual bool IsValidWindow(cIGZWin* window);  // guess
 };
 cIGZMessageSink* GetGZMessageSink();  // guess
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
 
 class cTerrainMessageRegistration {  // guess
 public:

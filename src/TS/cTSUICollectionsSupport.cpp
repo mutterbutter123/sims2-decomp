@@ -3,6 +3,7 @@
 #include <vector>
 #include "IGZUnknown.h"
 #include "cRZString.h"
+#include "cRZAllocator.h"
 
 template <class T>
 class cAutoPtr {
@@ -42,23 +43,6 @@ public:
     operator T*() const { return mPtr; }
 
     T* mPtr;
-};
-
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-// Not matching yet
-    cRZAllocator() {}
-    template <class U>
-// Not matching yet
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
-// Not matching yet
-    bool operator==(const cRZAllocator&) const { return true; }
-// Not matching yet
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 struct cGZPersistResourceKey {
