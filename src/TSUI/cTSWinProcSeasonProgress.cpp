@@ -3,14 +3,7 @@
 // cTSSeasonDial's (identical layout and virtual functions), so the control
 // repeats the dial's member layout on top of the same cRZWinProc4 base.
 #include "cTSSeasonDial.h"
-
-// guess: message struct, field names inferred from the TS2Decomp lookup and behaviour.
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
 
 class cTSWinProcSeasonProgressionCtrl : public cRZWinProc4 {
 public:

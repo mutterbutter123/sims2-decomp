@@ -1,6 +1,7 @@
 // cTSWinProcSecondaryAspirationChooser: the dialog for picking a second aspiration.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cGZMessage.h"
 
 struct cRZRect {  // guess
     cRZRect(long l, long t, long r, long b) : left(l), top(t), right(r), bottom(b) {}
@@ -226,13 +227,6 @@ cITSNeighborhoodSystem* GetNeighborhoodSystem();
 cIGZServiceManager* GetServiceManager();
 void SetRadioButtons(cIGZWin* window, unsigned int first, int count, unsigned long selected);
 void SetSecondaryAspiration(cITSWantSimulator* simulator, uint16 aspiration);  // guess
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:

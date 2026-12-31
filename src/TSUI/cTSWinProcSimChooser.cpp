@@ -2,13 +2,8 @@
 #include <list>
 #include <utility>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;     // guess
-    uint32 type;   // guess
-    uint32 data;   // guess
-    uint32 data2;  // guess
-};
+#include "cGZMessage.h"
+#include "cWinPtr.h"
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -96,26 +91,6 @@ public:
     virtual void SetVisible(bool visible);  // guess
     virtual void HideWindow();              // guess
     virtual bool IsVisible();               // guess
-};
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* mPtr;
 };
 
 class cUIParams {  // guess
@@ -236,7 +211,7 @@ bool cTSWinProcSimChooser::QueryInterface(uint32 id, void** out) {
 }
 
 bool cTSWinProcSimChooser::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    if (message.m0 != 0xed7f9ece) return cRZWinProc4::DoWinProcMessage(window, message);
+    if (message.mType != 0xed7f9ece) return cRZWinProc4::DoWinProcMessage(window, message);
     if (window->IsVisible()) Refresh();
     return true;
 }
