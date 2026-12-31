@@ -2,109 +2,11 @@
 #include <unordered_map>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cGZMessage.h"
+#include "cRZRect.h"
+#include "cIGZWin.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cGZMessage& message);  // guess
-    virtual bool Init();                          // guess
-    virtual bool Shutdown();                      // guess
-    virtual void Win06();
-    virtual void Win07();
-    virtual cIGZWin* GetChildWindowFromIndex(uint32 index);  // guess
-    virtual void SetParentIndex(uint32 index);               // guess
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void RemoveChild(cIGZWin* window);  // guess
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual void Win45();
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual long GetWidth();   // guess
-    virtual long GetHeight();  // guess
-    virtual void Win51();
-    virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual cRZRect& GetArea();  // guess
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Move(long x, long y);  // guess
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual uint32 GetID();  // guess
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void Win83();
-    virtual void Win84();
-    virtual void Invalidate();  // guess
-};
 
 class cRZWinProc4;
 
@@ -482,8 +384,8 @@ bool cTSWinProcBusinessRewards::onBtnClickedID(cIGZWin* window, const cGZMessage
 bool cTSWinProcBusinessRewards::Initialize(long business) {
     mBusiness = business;
     if (LoadWindow(0xabba4020, 0, 0, reinterpret_cast<cIGZUnknown**>(mRoot.AsPPVoid()), 1) && mRoot) {
-        mRoot->SetParentIndex(0);
-        cIGZWin* child = mRoot->GetChildWindowFromIndex(0);
+        mRoot->SetModalState(0);
+        cIGZWin* child = mRoot->GetChild(0);
         if (child) {
             if (child->GetParentWindow()) child->GetParentWindow()->RemoveChild(child);
             cRefHolder<cIGZWinProcOwner> owner;
@@ -500,13 +402,13 @@ uint32 cTSWinProcBusinessRewards::Show() {
         if (windowManager.mPtr) {
             if (Configure()) {
                 if (windowManager->GetMainWindow())
-                    mDialog->Move((windowManager->GetMainWindow()->GetWidth() - mDialog->GetWidth()) / 2,
+                    mDialog->SetPosition((windowManager->GetMainWindow()->GetWidth() - mDialog->GetWidth()) / 2,
                                   (windowManager->GetMainWindow()->GetHeight() - mDialog->GetHeight()) / 2);
                 mShowing = true;
                 cTSSimulatorMode* mode = GetSimulatorMode();
                 if (mode) mode->Pause();
                 uint32 result = windowManager->DoModal(mDialog);
-                mDialog->Invalidate();
+                mDialog->HideWindow();
                 if (mode) mode->Resume();
                 mShowing = false;
                 mDialog->Shutdown();
@@ -541,7 +443,7 @@ bool cTSWinProcBusinessRewards::DoMessage(cIGZWin* window, cGZMessage& message) 
                 cRZString name;
                 cRZString description;
                 GetRewardText(track, reward, name, description);
-                cRZRect area = window->GetArea();
+                cRZRect area = window->GetScreenArea();
                 mPopup->SetReward(thumbnail, name, description);
                 mPopup->SetArea(area);
                 mPopup->SetFlag(1, 0x10);
