@@ -2,38 +2,12 @@
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    cGZMessage() {}  // guess
-    cGZMessage(uint32 t) : type(t), data(0), data2(0), data3(0) {}  // guess
-    uint32 type;   // guess
-    uint32 data;   // guess
-    uint32 data2;  // guess
-    uint32 data3;  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cRZRect.h"
+#include "cWinPtr.h"
 
 class cIGZWin;
-
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 
 template <class T>
 class cRefLocal {  // guess
@@ -56,13 +30,6 @@ public:
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
     T* mPtr;
-};
-
-struct cRZRect {  // guess
-    int mLeft;    // guess
-    int mTop;     // guess
-    int mRight;   // guess
-    int mBottom;  // guess
 };
 
 class cIGZWin : public cIGZUnknown {  // guess
@@ -654,11 +621,6 @@ bool IsWindowEnabled(cIGZWin* window);                             // guess
 void SetButtonEnabled(cIGZWin* window, unsigned int id, bool enabled);
 void SetButtonNotification(cIGZWin* window, uint32 id, cIGZWin* target);  // guess
 
-class cIGZMessageTarget : public cIGZUnknown {  // guess
-public:
-    virtual void Target3();
-    virtual void MessageSend(cGZMessage& message, cIGZWin* target);  // guess
-};
 cIGZMessageTarget* GetMessageTarget();
 
 class cRZStopwatch {
@@ -670,8 +632,6 @@ public:
     uint32 mData[6];
 };
 
-class cIGZMessage2 : public cIGZUnknown {};  // guess
-
 class cIGZMessage2Standard : public cIGZMessage2 {  // guess
 public:
     virtual void Standard3();
@@ -681,11 +641,6 @@ public:
     virtual void Standard07();
     virtual void Standard08();
     virtual long GetData1();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;  // guess
 };
 
 class cTerrainMessageRegistration {
@@ -1087,7 +1042,7 @@ bool cTSWinProcLivePanel::QueryInterface(uint32 id, void** out) {
 // Not matching yet
 bool cTSWinProcLivePanel::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (IsWindowEnabled(GetWin())) {
-        switch (message.type) {
+        switch (message.mType) {
             case 0x7ab56431:
                 UpdateSimTemperature(false, false);
                 return true;
@@ -1118,12 +1073,12 @@ bool cTSWinProcLivePanel::DoWinProcMessage(cIGZWin* window, cGZMessage& message)
                     cITSFamily* family = GetNeighborhoodSystem()->GetActiveFamily();
                     if (family) {
                         cITSPerson* person = family->GetSelectedPerson();
-                        if (person && static_cast<long>(message.data) == person->GetObjectID()) {
-                            if (message.type == 0x8fce6d62 || message.type == 0x8fce6d68 ||
-                                message.type == 0x8fce6d6e) {
+                        if (person && static_cast<long>(message.mData1) == person->GetObjectID()) {
+                            if (message.mType == 0x8fce6d62 || message.mType == 0x8fce6d68 ||
+                                message.mType == 0x8fce6d6e) {
                                 UpdateWFPanel(false);
                                 onMoodChanged(false, true);
-                            } else if (message.type == 0x8fce6d74) {
+                            } else if (message.mType == 0x8fce6d74) {
                                 if (mWantsAndFears && mWantsAndFears->IsReady()) {
                                     Sub05();
                                     uint32 count = GetAspirationCount();
@@ -1165,7 +1120,7 @@ bool cTSWinProcLivePanel::DoWinProcMessage(cIGZWin* window, cGZMessage& message)
 
 // Not matching yet
 bool cTSWinProcLivePanel::onCommand(cIGZWin* window, const cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData1) {
         case 0x2c6b2ef8:
             if (mCurSubPanel != -1) {
                 cIGZWin* panel = GetCurSubPanelWin();
@@ -1181,7 +1136,7 @@ bool cTSWinProcLivePanel::onCommand(cIGZWin* window, const cGZMessage& message) 
         case 0x287259f6:
             return onBtnClickedID(window, message);
         case 0x2000:
-            switch (message.data2) {
+            switch (message.mData2) {
                 case 0x49064809:
                 case 0x4906480a:
                     HideSimPopup();
@@ -1198,7 +1153,7 @@ bool cTSWinProcLivePanel::onCommand(cIGZWin* window, const cGZMessage& message) 
             }
             return true;
         case 0x1000:
-            switch (message.data2) {
+            switch (message.mData2) {
                 case 0x49064809:
                 case 0x4906480a:
                     ShowSimPopup();
@@ -1275,7 +1230,7 @@ void cTSWinProcLivePanel::SelectSubPanel(long index, bool show) {
 
 // Not matching yet
 bool cTSWinProcLivePanel::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
-    uint32 button = message.data2;
+    uint32 button = message.mData2;
     switch (button) {
         case 0x49064809:
         case 0x4906480a:

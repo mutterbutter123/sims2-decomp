@@ -1,42 +1,10 @@
 // cTSWinProcMajorDescriptionPopup: popup describing a university major.
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
+#include "cRZRect.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
-class cIGZWin : public cIGZUnknown {};  // guess
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr(T* ptr = 0) : mPtr(ptr) {
-        if (ptr) ptr->AddRef();
-    }
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    cWinPtr& operator=(const cWinPtr& other) {
-        if (&other != this) *this = other.mPtr;
-        return *this;
-    }
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return (void**)&mPtr;
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
     cRZWinProc4();
@@ -66,12 +34,6 @@ public:
     virtual void Proc23();
     virtual void Proc24();
     uint32 mRefCount;  // guess
-};
-struct cRZRect {  // guess
-    int left;
-    int top;
-    int right;
-    int bottom;
 };
 
 class cITSWinProcPopup : public cIGZUnknown {  // guess

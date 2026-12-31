@@ -2,6 +2,8 @@
 #include <unordered_map>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cWinPtr.h"
 
 struct cGZMessage;
 
@@ -435,40 +437,6 @@ bool IsButtonState(cIGZWin* window, uint32 id);
 void RegisterNotification(cIGZWin* window, uint32 id, void* data);
 void ReleaseManageExtra(cIGZUnknown* window, int result);
 
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr(T* ptr = 0) : mPtr(ptr) {
-        if (ptr) ptr->AddRef();
-    }
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    cWinPtr& operator=(const cWinPtr& other) {
-        if (&other != this) *this = other.mPtr;
-        return *this;
-    }
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return (void**)&mPtr;
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
     cRZWinProc4();
