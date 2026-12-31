@@ -1,3 +1,4 @@
+#include "cRZAutoRefCount.h"
 #include <algorithm>
 #include <string>
 #include <vector>
@@ -60,9 +61,18 @@ class cIGZMessageServer2 : public cIGZUnknown {  // guess
 public:
     virtual void Server03();
     virtual void Server04();
-    virtual void Server05();
+    virtual void AddNotification(cIGZMessageTarget2* target, uint32 id);  // guess
     virtual void Server06();
     virtual void MessagePost(cIGZMessage2* message, cIGZMessageTarget2* target);  // guess
+};
+
+class cIGZWWWSystem : public cIGZUnknown {};  // guess
+
+class cMessageServerPtr {  // guess
+public:
+    cMessageServerPtr();
+    ~cMessageServerPtr();
+    cIGZMessageServer2* mPtr;  // guess
 };
 
 class cGZWinHTML {  // guess
@@ -71,7 +81,17 @@ public:
 #define W(n) virtual void Win##n##0(); virtual void Win##n##1(); virtual void Win##n##2(); virtual void Win##n##3(); \
     virtual void Win##n##4(); virtual void Win##n##5(); virtual void Win##n##6(); virtual void Win##n##7(); \
     virtual void Win##n##8(); virtual void Win##n##9();
-    W(0) W(1) W(2) W(3) W(4) W(5) W(6) W(7) W(8) W(9)
+    virtual void Win00();
+    virtual uint32 AddRef();
+    virtual void Win02();
+    virtual void Win03();
+    virtual void Win04();
+    virtual void Win05();
+    virtual void Win06();
+    virtual void Win07();
+    virtual void Win08();
+    virtual void Win09();
+    W(1) W(2) W(3) W(4) W(5) W(6) W(7) W(8) W(9)
 #undef W
     virtual void Win100(); virtual void Win101(); virtual void Win102(); virtual void Win103(); virtual void Win104();
     virtual void Invalidate();  // guess
@@ -192,6 +212,10 @@ public:
     virtual void ResourceHasBeenDownloaded(const void* job);
 
     void AbortAllImageRequests();                // guess
+    bool Init(cGZWinHTML* window, cIGZWWWSystem* www, const cRZString& url,
+              const cRZString& variable, const cRZString& fixed);  // guess
+    void SetURL(const cRZString& url);  // guess
+    static uint32 sDefaultColor;  // guess
     void ResetDocument();                        // guess
     void SetParseState(long state);              // guess
     bool ParseSGMLDocument();                    // guess
@@ -227,12 +251,13 @@ public:
     uint32 mUnknown0c;                       // guess
     uint32 mUnknown10;                       // guess
     cHTMLLayoutRoot* mRoot;                  // guess
-    uint32 mUnknown18;                       // guess
+    bool mbInitialized;                       // guess
     long mRefCount;                          // guess
     char mUnknown20[9];                      // guess
     bool mbLayoutValid;                      // guess
     cGZWinHTML* mWindow;                     // guess
-    char mUnknown30[0x10];                   // guess
+    cIGZWWWSystem* mWWW;  // guess
+    char mUnknown34[0xc];                   // guess
     cRZString mVariableFontName;             // guess
     unsigned long mVariableFontSize;         // guess
     cRZString mFixedFontName;                // guess
@@ -254,7 +279,7 @@ public:
     unsigned long mPosition;                 // guess
     char mUnknown220[0xc];                   // guess
     unsigned long mFontSizes[7];             // guess
-    cIGZMessageServer2* mMessageServer;      // guess
+    cRZAutoRefCount<cIGZMessageServer2> mMessageServer;      // guess
 };
 
 bool cHTMLDocument::QueryInterface(uint32 id, void** out) {
@@ -559,4 +584,28 @@ unsigned long NextPosition(const cRZString& text, unsigned long position) {
 
 bool IsSpaceAt(const cRZString& text, unsigned long position) {
     return IsSpaceCharacter(text.data() + position, text.size() - position);
+}
+
+bool cHTMLDocument::Init(cGZWinHTML* window, cIGZWWWSystem* www, const cRZString& url,
+                         const cRZString& variable, const cRZString& fixed) {
+    if (!mbInitialized) {
+        mbInitialized = true;
+        mMessageServer = cMessageServerPtr().mPtr;
+        mMessageServer->AddNotification(this, 0xae0b7b01);
+        mMessageServer->AddNotification(this, 0xae0b7b00);
+        mWindow = window;
+        mWindow->AddRef();
+        mWWW = www;
+        if (mWWW) mWWW->AddRef();
+        SetURL(url);
+        mCurrentTag.mUnknown20[0] = 1;
+        mCurrentTag.mUnknown20[1] = mFontSizes[3];
+        mCurrentTag.mUnknown20[2] = sDefaultColor;
+        mCurrentTag.mUnknown20[3] = 0;
+        mCurrentTag.mbUnknown30 = false;
+        mCurrentTag.mbUnknown31 = false;
+        if (!variable.empty()) mVariableFontName = variable;
+        if (!fixed.empty()) mFixedFontName = fixed;
+    }
+    return true;
 }
