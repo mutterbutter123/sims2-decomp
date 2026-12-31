@@ -69,16 +69,32 @@ public:
     virtual short GetSkillLevel(int skill);  // 0x40  guess
 };
 
+class cIGZWin : public cIGZWinBar {  // guess
+};
+
+// Owning pointer to a window.
+template <class T>
+class cWinRef : public cRZAutoRefCount<T> {  // guess
+public:
+    using cRZAutoRefCount<T>::operator=;
+};
+
 class cSkillBars {  // guess
 public:
+    virtual ~cSkillBars();  // guess
     void Reset();  // guess
     void Clear();  // guess
     void SetPerson(cITSPerson* person);  // guess
     void SetDescription(cITSSimDescription* description);  // guess
 
-    uint32 mUnknown00;                              // guess
-    cRZAutoRefCount<cIGZWinBar> mBars[10];          // guess
+    cWinRef<cIGZWin> mBars[10];                     // guess
 };
+
+// The shared assignment template is also instantiated for the bar interface.
+template cRZAutoRefCount<cIGZWinBar>& cRZAutoRefCount<cIGZWinBar>::operator=(cIGZWinBar*);
+
+cSkillBars::~cSkillBars() {
+}
 
 void cSkillBars::Reset() {
     for (int i = 0; i < 10; i++) {

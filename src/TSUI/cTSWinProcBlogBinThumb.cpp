@@ -351,6 +351,7 @@ public:
     virtual void SetAlbumEntry(cIAlbumEntry* entry);
 
     bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
+    void RefreshEntry();                                               // guess
 
     cWinPtr<cIGZWin> mWindow;          // guess
     long mID;                          // guess
@@ -467,6 +468,11 @@ bool cTSWinProcAlbumBlogBinThumbnail::onDetach(cIGZWin* window, const cGZMessage
 bool cTSWinProcAlbumBlogBinThumbnail::onCommand(cIGZWin* window, const cGZMessage& message) {
     if (message.mData1 != 0x287259f6) return false;
     return onBtnClickedID(window, message);
+}
+
+void cTSWinProcAlbumBlogBinThumbnail::SetAlbumEntry(cIAlbumEntry* entry) {
+    mEntry = entry;
+    RefreshEntry();
 }
 
 bool cTSWinProcAlbumBlogBinThumbnail::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {

@@ -424,6 +424,26 @@ public:
     void InitSomething(int value);  // guess
 };
 
+struct cSculptBrush {  // guess
+    void* mAction;         // +0x00 guess
+    void* mMask;           // +0x04 guess
+    bool mThreshold;       // +0x08 guess
+    char mPad09[3];
+    float mStrength;       // +0x0c guess
+    float mSize;           // +0x10 guess
+    float mAngle;          // +0x14 guess
+    float mPosition[2];    // +0x18 guess
+    float mLastPosition[2];  // +0x20 guess
+    bool mSample;          // +0x28 guess
+    char mPad29[3];
+    int mTouchedX0;        // +0x2c guess
+    int mTouchedY0;        // +0x30 guess
+    int mTouchedX1;        // +0x34 guess
+    int mTouchedY1;        // +0x38 guess
+    float mTilesPerVertex;  // +0x3c guess
+    float mVerticesPerTileReal;  // +0x40 guess
+};
+
 class cTSUserToolTerrainBrush {
 public:
     virtual ~cTSUserToolTerrainBrush();  // guess
@@ -438,13 +458,8 @@ public:
     void Done();  // guess
     void ApplyBrush(void* params);  // guess
 
-    uint32 mUnknown04[8];
-    uint32 mUnknown24;
-    bool mbPreviewSet;  // guess
-    uint32 mUnknown2c;
-    uint32 mUnknown30;
-    int mUnknown34;
-    uint32 mUnknown38[11];
+    uint32 mUnknown04[7];
+    cSculptBrush mBrush;
 };
 
 class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
@@ -457,9 +472,12 @@ public:
     virtual void OnClick(const cTSLocation& location);    // guess
     virtual void OnRelease(const cTSLocation& location);  // guess
     virtual void OnDrag(const cTSLocation& location);     // guess
+    void SetCursorSize(float size);  // guess
 
     int mUnknown50[6];
 };
+
+extern const float kSculptCursorSizes[3];  // guess
 
 class cTSUserToolTerrainSculpt : public cTSUserToolTerrainBrush, public cTSUserToolGroundCursor {
 public:
@@ -570,8 +588,16 @@ bool cTSUserToolTerrainSculpt::SmoothenBrushFn(long x, long y, const cTerrainBru
 void cTSUserToolTerrainSculpt::InitBrushContext(const cTSLocation& location) {
     cTSUserToolTerrainBrush::InitBrushContext(location);
     SetBrushWidthChoice(mChoice);
-    mUnknown34 = 0;
-    mbPreviewSet = false;
+    mBrush.mAngle = 0.0f;
+    mBrush.mThreshold = false;
+}
+
+void cTSUserToolTerrainSculpt::SetBrushWidthChoice(uint32 choice) {
+    mChoice = choice;
+    if (mChoice >= 3) mChoice = 2;
+    cSculptBrush* brush = &mBrush;
+    if (brush) brush->mSize = mChoice * 4.5f + 1.0f;
+    SetCursorSize(kSculptCursorSizes[mChoice]);
 }
 
 bool cTSUserToolTerrainSculpt::DoMessage(cIGZMessage2* message) {
