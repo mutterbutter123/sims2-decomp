@@ -793,6 +793,7 @@ cTSCameraSmoothSims1Controller::tAttributeMap& cTSCameraSmoothSims1Controller::A
     return sAttributes;
 }
 
+// Not matching yet
 uint32 cTSCameraSmoothSims1Controller::NumAttributes() {
     return Attributes().size();
 }

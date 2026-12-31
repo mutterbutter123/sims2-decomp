@@ -532,11 +532,13 @@ nGZEvent::cAttributeIDList cLightRefNodeT<I, Impl>::AttributeIDs() {
 }
 
 template <class I, class Impl>
+// Not matching yet
 uint32 cViewerRefNodeT<I, Impl>::NumAttributes() {
     return cViewerRefNodeBehaviorTraits::Attributes().size();
 }
 
 template <class I, class Impl>
+// Not matching yet
 nGZEvent::cAttributeIDList cViewerRefNodeT<I, Impl>::AttributeIDs() {
     typedef cViewerRefNodeBehaviorTraits tTraits;
     cRZAutoRefCount<nGZEvent::tAttributeIDs> ids(new nGZEvent::tAttributeIDs);
