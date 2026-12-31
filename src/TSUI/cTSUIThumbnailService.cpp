@@ -218,6 +218,7 @@ public:
 
 class cTSUIService : public cITSUIService {
 public:
+    cTSUIService();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -531,6 +532,8 @@ public:
     bool mUnknown80;
     char mUnknown81[3];
 };
+
+cTSUIService::cTSUIService() : mRefCount(0) {}
 
 cTSUIThumbnailService::cTSUIThumbnailService() {}
 
