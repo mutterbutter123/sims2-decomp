@@ -412,12 +412,6 @@ bool cTSWinProcUITool::onTick(cIGZWin* window) {
     return true;
 }
 
-void cTSWinProcUITool::OpenTreeToWindow(cIGZWin* window) {
-    if (mWindowTree && window) {
-        int node = FindNode(window, 0);
-        if (node != -1) {
-            mWindowTree->Tree47(node);
-            mWindowTree->Tree55(node, true);
-        }
-    }
-}
+// OpenTreeToWindow lives in cTSWinProcUITool_OpenTreeToWindow.cpp: defining it
+// here lets the compiler inline it into onCommand/onTick, which changes those
+// functions' bytes (the game calls it out of line).
