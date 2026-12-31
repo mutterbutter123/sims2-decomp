@@ -23863,9 +23863,13 @@
  "src/TSUI/cTSUIBridgeRelationInfo.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSUIBridgeRelationshipInfo@@UAE@XZ": "a06167ed",
    "??_GcTSUIBridgeRelationshipInfo@@UAEPAXI@Z": "a061683e",
    "?QueryInterface@cTSUIBridgeRelationshipInfo@@UAE_NIPAPAX@Z": "a061811d",
-   "?Release@cTSUIBridgeRelationshipInfo@@UAEIXZ": "a0618166"
+   "?Release@cTSUIBridgeRelationshipInfo@@UAEIXZ": "a0618166",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
   "locals": {},
   "profile": "cpp_size"
