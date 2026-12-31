@@ -232,9 +232,14 @@ cITSWinProcOptionsPanelHouse* cTSWinProcOptionsPanelHouse::Create() {
     return new cTSWinProcOptionsPanelHouse;
 }
 
-// The base constructor call, the vtable stores and the member initializer are
-// emitted by the compiler.
-cTSWinProcOptionsPanelHouse::cTSWinProcOptionsPanelHouse() {}  // guess
+cTSWinProcOptionsPanelHouse::cTSWinProcOptionsPanelHouse() {
+    // The game doesn't do anything else here either: the base subpanel constructor runs,
+    // the vtable pointers are installed and the mPanel member is zeroed.
+}
+
+// The constructor is defined out of line in src/TSUI/cTSWinProcOptionsPanelHouse_ctor.cpp:
+// the game's Create calls it out of line, so the body must not be visible here or
+// Create would inline it and stop matching.
 
 bool cTSWinProcOptionsPanelHouse::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
