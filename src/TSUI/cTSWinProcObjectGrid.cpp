@@ -2,13 +2,7 @@
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
 
 class cIGZWin;
 class cITSObject;
@@ -71,7 +65,6 @@ public:
 };
 
 class cITSWinProcGrid : public cIGZUnknown {};   // guess
-class cIGZMessageTarget : public cIGZUnknown {};  // guess
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {  // guess
 public:

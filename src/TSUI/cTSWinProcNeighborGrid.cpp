@@ -4,13 +4,8 @@
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    long data;
-    uint32 type;
-    long data2;
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
 
 class cOffsetC4 {  // guess
 public:
@@ -423,11 +418,6 @@ public:
     virtual void Refresh() = 0;  // guess
 };
 
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
-};
-
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -636,11 +626,6 @@ class cMessageIface : public cIGZUnknown {  // guess
 public:
     virtual void M03();
     virtual void M04();
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZUnknown* message);
 };
 
 class cMessageRegistration {  // guess
@@ -1030,7 +1015,7 @@ bool cTSWinProcNeighborGrid::Shutdown(void* a, void* b) {
 }
 
 bool cTSWinProcNeighborGrid::onCommand(cIGZWin* window, cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData1) {
     case 0x508eb165:
         OnThumbnailClick(message);
         break;
@@ -1090,7 +1075,7 @@ void cTSWinProcNeighborGrid::OnThumbnailClick(cGZMessage& message) {
     if (mGroup == GetCurrentGroupID()) {
         if (mClickTimer.IsRunning()) {
             if (mClickTimer.GetElapsed() < 250) {
-                OpenNeighbor(message.type);
+                OpenNeighbor(message.mData2);
                 mClickTimer.Stop();
             } else {
                 mClickTimer.Restart();
@@ -1102,7 +1087,7 @@ void cTSWinProcNeighborGrid::OnThumbnailClick(cGZMessage& message) {
 }
 
 void cTSWinProcNeighborGrid::OnThumbnailRightClick(cGZMessage& message) {
-    if (mGroup == GetCurrentGroupID()) ShowNeighborInfo(message.type);
+    if (mGroup == GetCurrentGroupID()) ShowNeighborInfo(message.mData2);
 }
 
 bool cTSWinProcNeighborGrid::IsEmpty() {
@@ -1229,7 +1214,7 @@ void cTSWinProcGrid::EnsureIndexVisible(uint32 index) {
 }
 
 bool cTSWinProcGrid::DoWinProcMessage0(cIGZWin* window, cGZMessage& message) {
-    switch (message.m0) {
+    switch (message.mType) {
     case 0x4b42dcc7: {
         if (mViewButtons[mViewMode]) {
             int index = (int)mViewButtons[mViewMode]->Win08();
@@ -1243,7 +1228,7 @@ bool cTSWinProcGrid::DoWinProcMessage0(cIGZWin* window, cGZMessage& message) {
     }
     case 0x71671814:
         if (onThumbnailClicked(window, message)) {
-            int key = message.data;
+            int key = message.mData1;
             cIGZWin* owner = mOwner;
             bool selected = IsSelectedKey(key);
             uint32 tag = owner->Win78();
@@ -1410,7 +1395,7 @@ bool cTSWinProcManageBusiness::Shutdown(void* a, void* b) {
 }
 
 bool cTSWinProcManageBusiness::onCommand(cIGZWin* window, cGZMessage& message) {
-    if (message.data != 0x287259f6) return cRZWinProc4::onCommand(window, message);
+    if (message.mData1 != 0x287259f6) return cRZWinProc4::onCommand(window, message);
     return HandleCommand(window, message);
 }
 
@@ -1443,7 +1428,7 @@ void cTSWinProcBuildBusinessPanel::OnModeChanged() {
 }
 
 bool cTSWinProcBuildBusinessPanel::HandleMessage(cIGZWin* window, cGZMessage& message) {
-    uint32 type = message.type;
+    uint32 type = message.mData2;
     switch (type) {
     case 0xa1:
     case 0xa2:
@@ -1487,9 +1472,9 @@ bool cTSWinProcSimThumbnail::Init(void* a, void* b) {
 }
 
 bool cTSWinProcSimThumbnail::onCommand(cIGZWin* window, cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData1) {
     case 0x287259f0:
-        if (message.type == 0xa4 || message.type == 0xa5) {
+        if (message.mData2 == 0xa4 || message.mData2 == 0xa5) {
             cIGZWin* w = mWindow;
             uint32 sim = mSimID;
             uint32 id = w->Win78();
@@ -1497,7 +1482,7 @@ bool cTSWinProcSimThumbnail::onCommand(cIGZWin* window, cGZMessage& message) {
         }
         break;
     case 0x287259f6:
-        if (message.type == 0xa4 || message.type == 0xa5) {
+        if (message.mData2 == 0xa4 || message.mData2 == 0xa5) {
             cIGZWin* w = mWindow;
             uint32 sim = mSimID;
             uint32 id = w->Win78();
@@ -1590,8 +1575,8 @@ void cTSWinProcEmployeeGrid::OnThumbnailClick(cGZMessage& message) {
     cGZMessage* msg = &message;
     cTSWinProcNeighborGrid::OnThumbnailClick(*msg);
     int count = (int)mItems.size();
-    long type = msg->type;
-    long index = msg->data2;
+    long type = msg->mData2;
+    long index = msg->mData3;
     int simID;
     if (GetResource()) simID = GetResource()->Resource09();
     else simID = -1;
@@ -1756,7 +1741,7 @@ bool cTSWinProcGrid::Select(int index, bool select, bool keep, bool notify) {
 }
 
 bool cTSWinProcGrid::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData2) {
     case 0x1004:
     case 0x2004:
     case 0x3304:
