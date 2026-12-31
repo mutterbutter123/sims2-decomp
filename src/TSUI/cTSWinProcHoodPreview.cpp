@@ -269,7 +269,7 @@ public:
 class cTSWinProcNeighborhoodPreview : public cRZWinProc4, public cITSWinProcNeighborhoodPreview {
 public:
     cTSWinProcNeighborhoodPreview();
-    virtual ~cTSWinProcNeighborhoodPreview();
+    virtual ~cTSWinProcNeighborhoodPreview() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -290,7 +290,8 @@ public:
     cWinPtr<cIGZWin> mDescription;                // guess
     cWinPtr<cIGZWin> mTitle;                      // guess
     cWinPtr<cIGZWinBMP> mBitmap;                  // guess
-    uint32 mUnknown3c[2];                         // guess
+    cWinPtr<cIGZWin> mUnknown3c;  // guess
+    cWinPtr<cIGZWin> mUnknown40;                         // guess
     cWinPtr<cIGZWin> mButton;                     // guess
     cWinPtr<cIGZBuffer> mImage;                   // guess
     cWinPtr<cITSNeighborhoodInfo> mInfo;          // guess
@@ -298,6 +299,8 @@ public:
 };
 
 cTSWinProcNeighborhoodPreview::cTSWinProcNeighborhoodPreview() {}  // guess
+
+cTSWinProcNeighborhoodPreview::~cTSWinProcNeighborhoodPreview() throw() {}
 
 bool cTSWinProcNeighborhoodPreview::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
