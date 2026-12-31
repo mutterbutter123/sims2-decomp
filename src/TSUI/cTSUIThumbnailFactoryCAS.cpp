@@ -1,5 +1,6 @@
 // cTSUIThumbnailFactoryCAS: draws the thumbnails shown in Create-A-Sim.
 #include "cRZAutoRefCount.h"
+#include "cWinPtr.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -20,27 +21,6 @@ public:
     tProductPtr() : mPtr(0) {}
     ~tProductPtr();
     tProductPtr& operator=(T* other);
-    T* mPtr;
-};
-
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return (void**)&mPtr;
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
     T* mPtr;
 };
 

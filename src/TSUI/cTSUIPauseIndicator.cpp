@@ -1,5 +1,6 @@
 // cTSUIPauseIndicator: the frame and button shown around the screen while the game is paused.
 #include "IGZUnknown.h"
+#include "cWinPtr.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -58,28 +59,6 @@ public:
 };
 
 bool LoadWindow(uint32 id, int flags, cIGZUnknown* parent, cIGZUnknown** out, int show);
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 
 class cITSUIPauseIndicator : public cIGZUnknown {  // guess
 public:

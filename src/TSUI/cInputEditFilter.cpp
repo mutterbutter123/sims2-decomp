@@ -1,25 +1,9 @@
 // cInputEditFilter: a window message filter that forwards edit keys to the parent window.
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 // guess: member and method names are inferred from behaviour.
-
-struct cGZMessage {  // guess
-    uint32 mType;    // guess
-    uint32 mData1;   // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cGZMessage& message);  // guess
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-};
 
 class cIGZWinMessageFilter : public cIGZUnknown {
 public:

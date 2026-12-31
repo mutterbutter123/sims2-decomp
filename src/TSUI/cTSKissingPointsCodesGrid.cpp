@@ -2,15 +2,10 @@
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cWinPtr.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    long data;
-    long data2;
-};
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -98,20 +93,6 @@ public:
     virtual void SetVisible(bool visible);  // guess
 };
 
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
-
 // Owning pointer for a local interface reference.
 template <class T>
 class cRefLocal {  // guess
@@ -170,11 +151,6 @@ public:
 class cITSWinProcGrid : public cIGZUnknown {
 public:
     virtual void Refresh() = 0;  // guess
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
 };
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {

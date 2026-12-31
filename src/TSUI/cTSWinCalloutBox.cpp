@@ -1,12 +1,6 @@
 // cTSWinCalloutBox: the speech-bubble style popup window.
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;  // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
 
 struct cRZPoint {  // guess
     long mX;  // guess
