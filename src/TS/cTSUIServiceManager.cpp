@@ -3,6 +3,7 @@
 #include <list>
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -54,11 +55,6 @@ public:
 cIGZServiceManager* GetServiceManager();
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cTSMessageRegistration {
 public:

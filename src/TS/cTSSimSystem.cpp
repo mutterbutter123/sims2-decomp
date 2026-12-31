@@ -3,6 +3,7 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 class cIGZMessage2;
 
@@ -290,11 +291,6 @@ public:
     virtual void Sim78();
 };
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cTSSimSystem : public cRZSystemService, public cITSSimSystem, public cIGZMessageTarget2 {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -365,7 +361,6 @@ public:
     virtual void* GetUnknownGlobal();            // guess
     virtual bool GetUnknownF4();                 // guess
     virtual void SetUnknownF4(bool value);       // guess
-
 
     bool UITextStringAtIndex(long table, long index, cRZAutoRefCount<cIGZString>* out);
 

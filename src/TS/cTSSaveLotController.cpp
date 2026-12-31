@@ -1,12 +1,8 @@
 // cTSSaveLotController: handles the messages that save a lot.
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
 
 class cTSMessageRegistration {
 public:
