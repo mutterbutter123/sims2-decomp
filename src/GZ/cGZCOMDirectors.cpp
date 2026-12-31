@@ -42,6 +42,7 @@ public:
 
 class cRZCOMDllDirector : public cIGZCOMDirector, public cIGZFrameWorkHooks {
 public:
+    cRZCOMDllDirector();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -51,7 +52,16 @@ public:
     virtual void Dll10();
     virtual void Dll11();
     virtual cIGZCOM* GetCOM();  // guess
+    virtual ~cRZCOMDllDirector();
+    void RegisterClassObject(uint32 classID, void (*factory)());  // guess
+
+    unsigned char mUnknown[92];  // guess
 };
+
+cIGZUnknown* CreateUIScriptClassA();
+cIGZUnknown* CreateUIScriptClassB();
+cIGZUnknown* CreateUIScriptClassC();
+cIGZUnknown* CreateUIScriptClassD();
 
 class cServiceHolder : public cRZAutoRefCount<cIGZSystemService> {  // guess
 public:
@@ -75,7 +85,8 @@ public:
 class cGZUIScriptCOMDirector : public cRZCOMDllDirector {
 public:
     cGZUIScriptCOMDirector();
-    ~cGZUIScriptCOMDirector();
+    // Not matching yet
+    virtual ~cGZUIScriptCOMDirector() {}
     virtual bool OnStart(cIGZCOM* com);
 };
 
@@ -94,6 +105,13 @@ bool cFontCOMDirector::OnStart(cIGZCOM*) {
         service->Release();
     }
     return true;
+}
+
+cGZUIScriptCOMDirector::cGZUIScriptCOMDirector() {
+    RegisterClassObject(0xfa3562fb, reinterpret_cast<void (*)()>(CreateUIScriptClassA));
+    RegisterClassObject(0x5a354595, reinterpret_cast<void (*)()>(CreateUIScriptClassB));
+    RegisterClassObject(0xfa450242, reinterpret_cast<void (*)()>(CreateUIScriptClassC));
+    RegisterClassObject(0x478d1e6f, reinterpret_cast<void (*)()>(CreateUIScriptClassD));
 }
 
 bool cGZUIScriptCOMDirector::OnStart(cIGZCOM*) {
