@@ -2,6 +2,8 @@
 #include <map>
 #include <vector>
 #include "cRZString.h"
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
 
 class cIGZPersistResource;
 
@@ -21,33 +23,6 @@ public:
     operator T*() const { return mPtr; }
 
     T* mPtr;
-};
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 struct cGZPersistResourceKey {
@@ -1085,11 +1060,6 @@ public:
     virtual void ContainerUnknown05();
 };
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cNeighborhoodMember {  // guess
 public:

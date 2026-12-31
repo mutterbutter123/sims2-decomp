@@ -1,5 +1,6 @@
 #include "IGZUnknown.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 #include <set>
 #include <map>
 #include <unordered_map>
@@ -396,11 +397,6 @@ public:
     virtual void ContainerUnknown05();
 };
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cNeighborhoodMember {  // guess
 public:

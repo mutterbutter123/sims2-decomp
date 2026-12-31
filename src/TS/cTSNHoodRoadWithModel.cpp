@@ -1,11 +1,8 @@
 // cTSNHoodRoadOccupantWithModel: a neighborhood road tile drawn with its own model (bridges).
 #include "cRZString.h"
+#include "cVector3.h"
 
 typedef unsigned char uint8;
-
-struct cVector3 {  // guess
-    float x, y, z;
-};
 
 struct cQuaternion {  // guess
     float x, y, z, w;

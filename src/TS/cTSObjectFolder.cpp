@@ -4,6 +4,7 @@
 #include <unordered_map>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: class, member and method names here are inferred from behaviour.
 class cITSObjectSelector;
@@ -756,11 +757,6 @@ public:
 };
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cTerrainMessageRegistration {
 public:
