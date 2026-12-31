@@ -8,10 +8,12 @@
 // fields start at 0x20.
 
 #include "cRZString.h"
+#include "cTSPatternEntries.h"
 
 class cTSResourceString : public cRZString {  // guess
 public:
     cTSResourceString();
+    cTSResourceString& operator=(const cTSResourceString& other);
 
     uint32 mType;      // guess: resource type at 0x20
     uint32 mGroup;     // guess: resource group at 0x24
@@ -23,4 +25,19 @@ public:
 
 cTSResourceString::cTSResourceString()
     : mType(0), mGroup(0), mIndices(0), mKey(0), mFlag0(0), mFlag1(0) {
+}
+
+// Not matching yet
+cTSResourceString& cTSResourceString::operator=(const cTSResourceString& other) {
+    if (&other == this) return *this;
+    const std::string& src = static_cast<const std::string&>(other);
+    std::string& dst = static_cast<std::string&>(*this);
+    if (&dst != &src) {
+        // The shared cTSString models the game's string layout.
+        reinterpret_cast<cTSString*>(&dst)->assign(src.data(), src.size());
+    }
+    memcpy(&mType, &other.mType, 16);
+    mFlag0 = other.mFlag0;
+    mFlag1 = other.mFlag1;
+    return *this;
 }
