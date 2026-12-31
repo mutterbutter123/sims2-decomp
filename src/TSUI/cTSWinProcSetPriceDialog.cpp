@@ -341,7 +341,8 @@ public:
     void BtnPressed(int delta);                  // guess
     void SetGUI(uint32 flags);                   // guess
     void ToggleButton(uint32 id, bool state);    // guess
-    void SetPriceLevelButton(int level);         // guess
+    bool SetPriceLevelButton(int level);         // guess
+    void SetLevelPrice(int level);               // guess
     uint32 GetPriceLevel();                      // guess
     bool IsToolPaused();                         // guess
     int GetPrice();                              // guess
@@ -466,6 +467,17 @@ bool cTSWinProcSetPriceDialog::OnButtonClick(cIGZWin* window, const cGZMessage& 
         }
     }
     return false;
+}
+
+bool cTSWinProcSetPriceDialog::SetPriceLevelButton(int level) {
+    if (level < 1 || level > 8) return false;
+    if (level != 8) {
+        mLastLevel = level;
+        SetLevelPrice(level);
+    }
+    mSelection = level;
+    UpdateControls();
+    return true;
 }
 
 void cTSWinProcSetPriceDialog::UpdateControls() {
