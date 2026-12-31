@@ -2,6 +2,7 @@
 
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // cTSConfigTargets: render targets and post processing for the current graphics
 // configuration. The class is spread over two units (cTSConfigTargets.cpp and
@@ -20,11 +21,6 @@ public:
     virtual ~cRZUnknown();
 
     uint32 mRefCount;  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 // guess: a material handle held by the targets; -1 means "no material". It is

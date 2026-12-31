@@ -1,6 +1,7 @@
 #include <unordered_map>
 #include <vector>
 #include "IGZUnknown.h"
+#include "cRZAllocator.h"
 
 struct cGZPersistResourceKey {
     cGZPersistResourceKey() : mType(0), mGroup(0), mInstance(0), mInstanceHigh(0) {}
@@ -17,19 +18,6 @@ struct cGZPersistResourceKey {
 
 struct cGZPersistResourceKeyHash {  // guess
     size_t operator()(const cGZPersistResourceKey& key) const { return key.mInstance; }
-};
-
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> > tKeyList;
