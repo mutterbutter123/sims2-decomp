@@ -350,15 +350,14 @@ bool cTSCustomContentSupport::PackageLot(const cIGZString& source, const cIGZStr
     return result;
 }
 
-// Not matching yet
 uint32 cTSCustomContentSupport::GetUploadLotSize() {
     uint32 size = 0;
-    size_t count = mUploadFiles.size();
-    for (size_t i = 0; i < count; i++) {
+    uint32 count = static_cast<uint32>(mUploadFiles.size());
+    for (uint32 i = 0; i < count; ++i) {
         size += cRZFile::GetLength(mUploadFiles[i]);
     }
     if (mThumbnail.Strlen() && cRZFile::FileExists(mThumbnail)) {
-        return size + cRZFile::GetLength(mThumbnail);
+        size += cRZFile::GetLength(mThumbnail);
     }
     return size;
 }
