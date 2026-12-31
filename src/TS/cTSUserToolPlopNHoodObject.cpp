@@ -635,6 +635,21 @@ public:
     virtual void RemoveNotify(uint32 id);  // guess
 };
 
+class cITSNeighborhoodOccupant : public cIGZUnknown {  // guess
+public:
+    virtual void Occupant03();
+    virtual int GetType();  // guess
+    virtual void SetPosition(const cVector3& position);  // guess
+};
+
+class cITSRotatableOccupant : public cIGZUnknown {  // guess
+public:
+    virtual void Rotatable03();
+    virtual void Rotatable04();
+    virtual void Rotatable05();
+    virtual void SetRotation(float rotation);  // guess
+};
+
 class cTSUserToolPlopNeighborhoodObject : public cTSNHoodUserToolBase {
 public:
     virtual bool DoMessage(cIGZMessage2* message);
@@ -655,6 +670,7 @@ public:
     void MarkOccupantStateChange(cIGZUnknown* occupant, int state);
     void SetOccupantRotation(float rotation, bool notify);
     void UpdateHighlight();
+    void NotifyOccupantChanged();  // guess
 
     bool mInitialized;  // guess
     bool mActive;       // guess
@@ -667,7 +683,8 @@ public:
     bool mHasOccupant;   // guess
     bool mUnknowna9;     // guess
     bool mIsExisting;    // guess
-    uint32 mUnknownac[4];
+    cVector3 mOriginalPosition;  // guess
+    float mOriginalRotation;  // guess
     cTerrainMessageRegistration mRegistration;
     uint32 mUnknownc4;
     uint32 mUnknownc8;
@@ -916,4 +933,25 @@ bool cTSNHoodUserToolBase::GetTerrainPosition(int x, int y, cRZ2DPointFloat32* o
         }
     }
     return false;
+}
+
+void cTSUserToolPlopNeighborhoodObject::RestorePreExistingObjectState() {
+    if (mIsExisting) {
+        if (mOccupant) {
+            static_cast<cITSNeighborhoodOccupant*>(mOccupant.mPtr)->SetPosition(mOriginalPosition);
+            int type = static_cast<cITSNeighborhoodOccupant*>(mOccupant.mPtr)->GetType();
+            if (type == 8) {
+                cRefHolder<cITSRotatableOccupant> object;
+                if (mOccupant->QueryInterface(0x2c0c10c8, object.AsPPVoid()))
+                    object->SetRotation(mOriginalRotation);
+            } else if (type == 1) {
+                cRefHolder<cITSRotatableOccupant> object;
+                if (mOccupant->QueryInterface(0x4bd0e45b, object.AsPPVoid()))
+                    object->SetRotation(mOriginalRotation);
+            }
+            NotifyOccupantChanged();
+            mOccupant = 0;
+        }
+        mIsExisting = false;
+    }
 }
