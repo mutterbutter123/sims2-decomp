@@ -2,13 +2,7 @@
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    long data;
-    long data2;
-};
+#include "cGZMessage.h"
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -214,11 +208,6 @@ public:
 class cITSWinProcGrid : public cIGZUnknown {
 public:
     virtual void Refresh() = 0;  // guess
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
 };
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
@@ -496,9 +485,9 @@ bool cTSWinProcMaterialCatalog::Shutdown(void* a, void* b) {
 }
 
 bool cTSWinProcMaterialCatalog::onCommand(cIGZWin* window, cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData1) {
     case 0xc58bb8c:
-        SetSelection(message.data, false);
+        SetSelection(message.mData2, false);
         break;
     case 0xfb2d407:
         if (mOwner && mOwner->GetSoundID()) {

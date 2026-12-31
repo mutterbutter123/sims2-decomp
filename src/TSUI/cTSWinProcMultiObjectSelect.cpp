@@ -4,103 +4,14 @@
 #include <vector>
 #include "IGZUnknown.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;  // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
+#include "cIGZWin.h"
 
 struct cRZColor {  // guess
     cRZColor() {}
     cRZColor(const cRZColor& other) : mValue(other.mValue) {}
     uint32 mValue;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual cIGZWin* GetChild(int index);  // guess
-    virtual void SetModalState(int state);  // guess
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetWidth();  // guess
-    virtual int GetHeight();  // guess
-    virtual void Win51();
-    virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Move(int x, int y);  // guess
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual void Win78();
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void SetFlag(uint32 flag, int value);  // guess
 };
 
 class cIGZWinButton : public cIGZUnknown {  // guess
@@ -582,19 +493,6 @@ cTSSimulatorMode* GetSimulatorMode();
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);
 void ReleaseManageExtra(cIGZUnknown* window, int flags);  // guess
 
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
-
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
     cRZWinProc4();
@@ -911,7 +809,7 @@ bool cTSWinProcMultiObjectSelectDialog::Show() {
             dialog->SetModalState(0);
             cIGZWin* child = dialog->GetChild(0);
             if (child) {
-                if (child->GetParentWindow()) child->GetParentWindow()->ChildRemove(child);
+                if (child->GetParentWindow()) child->GetParentWindow()->RemoveChild(child);
                 cWinPtr<cITSWantDialog> want;
                 if (child->QueryInterface(0x5386d516, (void**)want.AsPPObj()))
                     want->Attach(static_cast<cRZWinProc4*>(this));
@@ -957,7 +855,7 @@ bool cTSWinProcMultiObjectSelectDialog::Run() {
             mbRunning = true;
             mStatus = 1;
             if (winMgr->GetMainWindow()) {
-                mWindow->Move((winMgr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
+                mWindow->SetPosition((winMgr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
                               (winMgr->GetMainWindow()->GetHeight() - mWindow->GetHeight()) / 2);
             }
             cTSSimulatorMode* mode = GetSimulatorMode();

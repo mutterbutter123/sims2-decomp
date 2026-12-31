@@ -1,15 +1,9 @@
 // cTSWinProcNeighborhoodUCP: the neighborhood control panel.
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;    // guess
-    uint32 mData1;   // guess
-    uint32 mData2;   // guess
-    uint32 mData3;   // guess
-};
-
-class cIGZMessage2 : public cIGZUnknown {};  // guess
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cWinPtr.h"
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
@@ -20,11 +14,6 @@ public:
     virtual void Standard07();
     virtual bool HasValue();  // guess
     virtual int GetData1();   // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message);  // guess
 };
 
 class cTSMessageRegistration {  // guess
@@ -97,33 +86,6 @@ public:
         if (mPtr) mPtr->Release();
     }
     T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    // Not matching yet
-    cWinPtr() : mPtr(0) {}
-    // Not matching yet
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    // Not matching yet
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    // Not matching yet
-    T* operator->() const { return mPtr; }
-    // Not matching yet
     operator T*() const { return mPtr; }
     T* mPtr;
 };
@@ -518,7 +480,6 @@ public:
     virtual void Sub14();  // guess
     virtual cIGZWin* GetWindow15();  // guess
 };
-
 
 class cITSButtonBar : public cIGZUnknown {  // guess
 public:

@@ -1,119 +1,8 @@
 // cTSWinProcNeighborhoodUCPSubPanelCANHObjects: the neighborhood control panel's object page.
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    uint32 data;
-    long data2;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual void Win11();
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void Win20();
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win44();
-    virtual bool GetDescendantAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual void Win49();
-    virtual void Win50();
-    virtual void Win51();
-    virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Win66();
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual void Win78();
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void SetFlag(uint32 flag, bool value);  // guess
-    virtual void ShowWindow(int value);  // guess
-    virtual void HideWindow();           // guess
-    virtual bool IsVisible();            // guess
-    virtual void Win87();
-    virtual void Win88();
-    virtual void Win89();
-    virtual void Win90();
-    virtual void Win91();
-    virtual void Win92();
-    virtual void Win93();
-    virtual void Win94();
-    virtual void Win95();
-    virtual void Win96();
-    virtual void Win97();
-    virtual void Win98();
-    virtual void Win99();
-    virtual void Win100();
-    virtual void Win101();
-    virtual void Win102();
-    virtual void Win103();
-    virtual void Win104();
-    virtual void Win105();
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cIGZWin.h"
 
 class cIGZWinBtn : public cIGZUnknown {  // guess
 public:
@@ -128,17 +17,6 @@ public:
     virtual int Button11();  // guess
     virtual void Button12();  // guess
     virtual void Button13(int value);  // guess
-};
-
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cTSMessageRegistration {
@@ -488,9 +366,9 @@ bool cTSWinProcNeighborhoodUCPSubPanelCANHObjects::Init(cIGZWin* window, cGZMess
         if (mode) mUndoRedo = mode->GetUndoRedo();
         mWindow->GetChildAs(0xa1, 0x8810, mUndoButton.Receive());
         mWindow->GetChildAs(0xa2, 0x8810, mRedoButton.Receive());
-        mWindow->GetDescendantAs(0xb4, 0x22ba0121, mSortButtonA.Receive());
-        mWindow->GetDescendantAs(0xb5, 0x22ba0121, mSortButtonB.Receive());
-        mWindow->GetDescendantAs(0xb1, 0x22ba0121, mSortButtonC.Receive());
+        mWindow->GetChildAsRecursive(0xb4, 0x22ba0121, mSortButtonA.Receive());
+        mWindow->GetChildAsRecursive(0xb5, 0x22ba0121, mSortButtonB.Receive());
+        mWindow->GetChildAsRecursive(0xb1, 0x22ba0121, mSortButtonC.Receive());
         mSelected = -1;
         PrepareBackgroundsAndCatalog();
         RefreshPanel();
@@ -508,7 +386,7 @@ bool cTSWinProcNeighborhoodUCPSubPanelCANHObjects::Shutdown(cIGZWin* window, cGZ
 
 bool cTSWinProcNeighborhoodUCPSubPanelCANHObjects::onCommand(cIGZWin* window,
                                                              const cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData1) {
     case 0x8c73179e:
         RefreshUndoRedoStatus();
         return true;
@@ -524,7 +402,7 @@ bool cTSWinProcNeighborhoodUCPSubPanelCANHObjects::onCommand(cIGZWin* window,
 
 bool cTSWinProcNeighborhoodUCPSubPanelCANHObjects::onBtnClickedID(cIGZWin* window,
                                                                   const cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData2) {
     case 0xa1:
         if (mUndoRedo && mUndoRedo->CanUndo()) mUndoRedo->Undo();
         break;
@@ -642,8 +520,8 @@ void cTSWinProcNeighborhoodUCPSubPanelCANHObjects::SetObjectSort(long sort) {
 
 bool cTSWinProcNeighborhoodUCPSubPanelCANHObjects::OnItemSelected(cIGZWin* window,
                                                                  const cGZMessage& message) {
-    if (message.data) {
-        if (mCollectionList) SelectItem(message.data);
+    if (message.mData2) {
+        if (mCollectionList) SelectItem(message.mData2);
         else SelectTool(0x3f);
     }
     return true;
@@ -660,12 +538,12 @@ void cTSWinProcNeighborhoodUCPSubPanelCANHObjects::ToggleSortButton(unsigned lon
 void cTSWinProcNeighborhoodUCPSubPanelCANHObjects::SetButtonChecked(cIGZWin* window, uint32 id, bool checked) {
     if (!window) return;
     cRZAutoRefCount<cIGZWinBtn> button;
-    if (window->GetDescendantAs(id, 0x8810, (void**)button.AsPPObj())) {
+    if (window->GetChildAsRecursive(id, 0x8810, (void**)button.AsPPObj())) {
         if (button->Button11() != 3) button->Button13(3);
         if (checked)
             button->Button06();
         else
             button->Button07();
-        button->GetWindow()->Win105();
+        button->GetWindow()->Invalidate();
     }
 }

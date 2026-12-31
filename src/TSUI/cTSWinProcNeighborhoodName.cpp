@@ -1,20 +1,9 @@
 // cTSWinProcNeighborhoodName: the neighborhood name banner and its buttons.
 #include <unordered_map>
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cRZRect.h"
 
 class cIGZWin;
 
@@ -442,13 +431,6 @@ public:
     virtual void Msg22();
     virtual bool HasData();  // guess
     virtual long GetData();  // guess
-};
-
-class cIGZMessage2 : public cIGZUnknown {};  // guess
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cTSMessageRegistration {  // guess
