@@ -21619,6 +21619,7 @@
    "?GetLotAt@cTSNHoodUserToolBase@@UAE_NABUcRZ2DPointFloat32@@AAJ@Z": "a079a553",
    "?IsValidCell@cTSNHoodUserToolBase@@UAE_NII@Z": "a0799f4e",
    "?RemoveRectMessage@cTSNHoodUserToolBase@@UAEXXZ": "a079a006",
+   "?RotateOccupant@cTSUserToolPlopNeighborhoodObject@@QAEX_N@Z": "a079ab67",
    "?SendRectMessage@cTSNHoodUserToolBase@@UAEXIABUcCellRect@@I@Z": "a0799c28",
    "?SetHighlight@cTSUserToolPlopNeighborhoodObject@@QAEX_N@Z": "a0799c83",
    "?Shutdown@cTSUserToolPlopNeighborhoodObject@@UAE_NXZ": "a06b2ad1",
