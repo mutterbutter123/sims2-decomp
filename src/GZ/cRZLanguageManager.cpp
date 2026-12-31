@@ -7,6 +7,7 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 extern "C" __declspec(dllimport) uint16 __stdcall GetUserDefaultLangID();
 
@@ -1018,11 +1019,6 @@ struct cGZMessage {  // guess
 };
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message);  // guess
-};
 
 template <class T>
 class cRZAutoPtr : public cRZAutoRefCount<T> {  // guess

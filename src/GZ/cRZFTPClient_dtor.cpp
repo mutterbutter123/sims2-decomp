@@ -3,27 +3,11 @@
 // because the destructor has an EH prolog (members with non-trivial destructors).
 
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 // guess: class, member and method names here are inferred from behaviour.
 
 class cIGZUnknown;
-
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-    virtual void Message05(); virtual void Message06(); virtual void Message07(); virtual void Message08();
-    virtual void Message09(); virtual void Message10(); virtual void Message11(); virtual void Message12();
-    virtual void Message13();
-    virtual uint32 GetData1();  // guess
-    virtual void Message15(); virtual void Message16(); virtual void Message17(); virtual void Message18();
-    virtual uint32 GetData2();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
 
 // guess: cRZNameLookup is deleted through its vtable in the destructor, so it
 // must be a complete polymorphic type. Its scalar deleting destructor sits in
