@@ -1,8 +1,6 @@
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 #include <vector>
-
-class cIGZMessage2 : public cIGZUnknown {
-};
 
 class cTSSimulator;
 class cTerrainMessageRegistration {
@@ -94,11 +92,6 @@ struct cMessageRef {  // guess
     }
     cTSWantMessage* operator->() const { return mPtr; }
     cTSWantMessage* mPtr;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cITSUserToolUndoable : public cIGZUnknown {

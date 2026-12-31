@@ -3,13 +3,11 @@
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 struct cRZColor {  // guess
     int mValue;
-};
-
-struct cVector3 {  // guess
-    float x, y, z;
 };
 
 class cToolPlacementHelper {  // guess
@@ -83,14 +81,6 @@ struct cWaterChange {  // guess
     float mWater2;          // +0x18
     unsigned char mFlags;   // +0x1c
     char mPadding[3];
-};
-
-class cIGZMessage2 : public cIGZUnknown {
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cITSUserToolUndoable : public cIGZUnknown {

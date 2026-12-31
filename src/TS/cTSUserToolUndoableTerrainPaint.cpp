@@ -1,6 +1,7 @@
 // cTSUserToolUndoableTerrainPaint: the undoable step that paints terrain vertices.
 #include <unordered_map>
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 class cIGZMessage2;
 
@@ -20,14 +21,6 @@ public:
 };
 
 typedef std::unordered_map<uint32, cVertexData> tVertexMap;  // guess
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserToolUndoable : public cIGZUnknown {
 public:

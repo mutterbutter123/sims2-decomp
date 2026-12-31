@@ -2,6 +2,7 @@
 #include "IGZUnknown.h"
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 class cITSObject : public cIGZUnknown {  // guess
 public:
@@ -268,14 +269,6 @@ public:
     T* mPtr;
 };
 
-class cIGZMessage2 : public cIGZUnknown {
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cITSUserToolUndoable : public cIGZUnknown {
 public:
     virtual bool Init() = 0;  // guess
@@ -332,7 +325,6 @@ public:
     std::vector<cRefHolder<cTSUserToolUndoableObject>> mLinkedObjects;  // guess
     int mUnknown3C[6];  // guess
 };
-
 
 class cTSUserToolUndoableObject : public cTSUserToolUndoable {
 public:
