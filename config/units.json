@@ -6892,6 +6892,7 @@
    "??_GcHTMLBR@@UAEPAXI@Z": "a097e618",
    "?CalculateWidthThatFitsInLine@cHTMLBR@@UAE_NJAAJ_N@Z": "a0989d88",
    "?GetHeight@cHTMLBR@@UAEXAAJ0@Z": "a098a6d1",
+   "?Layout@cHTMLBR@@UAEXPAVcHTMLLayout@@@Z": "a098a724",
    "?RenderOneLine@cHTMLBR@@UAE_NAAVcHTMLDrawContext@@@Z": "a098b3e7"
   },
   "locals": {},
@@ -18770,6 +18771,7 @@
  "src/TS/cTSProductParserDtors.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSProductPartitionParser@@UAE@XZ": "a0c2156c",
    "??_GcTSProduct32BitGUIDParser@@UAEPAXI@Z": "a0c212c1",
    "??_GcTSProductAwningParser@@UAEPAXI@Z": "a0c1ca98",
    "??_GcTSProductDeckFoundationParser@@UAEPAXI@Z": "a0c1b1f0",
@@ -25128,6 +25130,7 @@
    "??1cTSWinProcAdoptPetDialog@@UAE@XZ": "a06fb11b",
    "??_GcTSWinProcAdoptPetDialog@@UAEPAXI@Z": "a06fb1e6",
    "?DoWinProcMessage@cTSWinProcAdoptPetDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06fb208",
+   "?GetSelectedPet@cTSWinProcAdoptPetDialog@@QAEPAVcITSPet@@XZ": "a06fb27c",
    "?GetUIScriptID@cTSWinProcAdoptPetDialog@@UAEIXZ": "a06fb290",
    "?OnButtonPressed@cTSWinProcAdoptPetDialog@@UAE_NI@Z": "a06fb3c1",
    "?OnOk@cTSWinProcAdoptPetDialog@@UAE_NXZ": "a06fb405",
@@ -25842,6 +25845,7 @@
  "src/TSUI/cTSWinProcCatalogThumb.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcCatalogThumbnail@@UAE@XZ": "a07ce241",
    "??_GcTSWinProcCatalogThumbnail@@UAEPAXI@Z": "a07ce2e4",
    "?GetNotifyData@cTSWinProcCatalogThumbnail@@UAEIXZ": "a07ce316",
    "?QueryInterface@cTSWinProcCatalogThumbnail@@UAE_NIPAPAX@Z": "a07ce31f",
@@ -25853,6 +25857,7 @@
    "?onDetach@cTSWinProcCatalogThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07cec18"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcCatalogThumbnail@@UAE@XZ": "a0d36090",
    "__ehhandler$?onAttach@cTSWinProcCatalogThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d6adaa"
   },
   "profile": "cpp_size"
@@ -26072,6 +26077,7 @@
    "?DoWinProcMessage@cTSWinProcPurchaseCollarDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f9fc2",
    "?GetUIScriptID@cTSWinProcPurchaseCollarDialog@@UAEIXZ": "a06fa02a",
    "?OnOk@cTSWinProcPurchaseCollarDialog@@UAE_NXZ": "a06fa4d0",
+   "?OnSelChange@cTSWinProcPurchaseCollarDialog@@QAEXXZ": "a06fa5b5",
    "?QueryInterface@cTSWinProcPurchaseCollarDialog@@UAE_NIPAPAX@Z": "a06fa5c5",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy@?$vector@UcNeighborRef@@V?$allocator@UcNeighborRef@@@std@@@std@@AAEXXZ": "a022586c",
@@ -28324,7 +28330,8 @@
   "functions": {
    "?DoMessage@cTSWinProcLotIntro@@UAE_NPAVcIGZMessage2@@@Z": "a05be5b5",
    "?DoWinProcMessage@cTSWinProcLotIntro@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a05be74d",
-   "?Release@cTSWinProcLotIntro@@UAEIXZ": "a05beb35"
+   "?Release@cTSWinProcLotIntro@@UAEIXZ": "a05beb35",
+   "?onUserPaint@cTSWinProcLotIntro@@QAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a05c00b3"
   },
   "locals": {
    "__ehhandler$?DoMessage@cTSWinProcLotIntro@@UAE_NPAVcIGZMessage2@@@Z": "a0d4aedb"

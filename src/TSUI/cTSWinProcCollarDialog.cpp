@@ -186,6 +186,8 @@ public:
     virtual bool OnOk();                      // guess
 
     void OnSelChange();                       // guess
+    void UpdatePreview();                     // guess
+    void UpdateButtons();                     // guess
     void OnAddToCart();                       // guess
     void OnRemoveFromCart();                  // guess
     void OnChangeTab(eTab tab);               // guess
@@ -250,6 +252,11 @@ bool cTSWinProcPurchaseCollarDialog::onDetach(cIGZWin* window, const cGZMessage&
 
 uint32 cTSWinProcPurchaseCollarDialog::GetUIScriptID() {
     return 0xfeeda009;
+}
+
+void cTSWinProcPurchaseCollarDialog::OnSelChange() {
+    UpdatePreview();
+    UpdateButtons();
 }
 
 // Not matching yet

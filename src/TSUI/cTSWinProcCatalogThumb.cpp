@@ -156,9 +156,7 @@ template <class T>
 class tProductPtr {
 public:
     tProductPtr() : mPtr(0) {}
-    ~tProductPtr() {
-        if (mPtr) mPtr->Release();
-    }
+    ~tProductPtr();
     tProductPtr& operator=(T* object);
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
@@ -238,7 +236,7 @@ public:
 class cTSWinProcCatalogThumbnail : public cTSWinProcGridThumbnail {
 public:
     cTSWinProcCatalogThumbnail();
-    virtual ~cTSWinProcCatalogThumbnail();
+    virtual ~cTSWinProcCatalogThumbnail() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
@@ -257,7 +255,7 @@ public:
     cWinPtr<cIGZWinBMP> mBackground;               // guess
     cWinPtr<cIGZWinBMP> mOverlay;                  // guess
     cWinPtr<cIGZWinBMP> mLock;                     // guess
-    uint32 mUnknown28;                             // guess
+    cWinPtr<cIGZUnknown> mUnavailableMask;         // guess
     cWinPtr<cIGZUnknown> mPrice;                   // guess
     bool mbUnknown30;                              // guess
     bool mbEnabled;                                // guess
@@ -269,6 +267,8 @@ public:
 
 // Stub: makes the compiler emit the vtable.
 cTSWinProcCatalogThumbnail::cTSWinProcCatalogThumbnail() {}  // guess
+
+cTSWinProcCatalogThumbnail::~cTSWinProcCatalogThumbnail() throw() {}
 
 bool cTSWinProcCatalogThumbnail::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
