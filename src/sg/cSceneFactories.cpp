@@ -222,3 +222,152 @@ cTextureImage* cTextureImage::NewTexture() {
 }
 
 }  // namespace nGZSceneGraph
+
+// Classes whose real declaration is in their own source: only sized here, so that the constructor stays an
+// external call as in the game.
+
+namespace nGZSceneDBAnim {
+
+class cChannelUberQ {
+public:
+    cChannelUberQ();
+    static void* operator new(size_t size);  // allocates from the pool of this class
+    static void operator delete(void* object);
+    static cChannelUberQ* Create();  // guess
+
+    char mUnknown00[0x164];  // guess: only the size is known
+};
+
+cChannelUberQ* cChannelUberQ::Create() {
+    return new cChannelUberQ;
+}
+
+class cChannelUberXYZ {
+public:
+    cChannelUberXYZ();
+    static void* operator new(size_t size);  // allocates from the pool of this class
+    static void operator delete(void* object);
+    static cChannelUberXYZ* Create();  // guess
+
+    char mUnknown00[0xd4];  // guess: only the size is known
+};
+
+cChannelUberXYZ* cChannelUberXYZ::Create() {
+    return new cChannelUberXYZ;
+}
+
+class cChannelUberAttribute {
+public:
+    cChannelUberAttribute();
+    static void* operator new(size_t size);  // allocates from the pool of this class
+    static void operator delete(void* object);
+    static cChannelUberAttribute* Create();  // guess
+
+    char mUnknown00[0xdc];  // guess: only the size is known
+};
+
+cChannelUberAttribute* cChannelUberAttribute::Create() {
+    return new cChannelUberAttribute;
+}
+
+}  // namespace nGZSceneDBAnim
+
+namespace nGZSceneGraph {
+
+class cTransformNode {
+public:
+    cTransformNode();
+    static cTransformNode* Create();  // guess
+
+    char mUnknown00[0x48];  // guess: only the size is known
+};
+
+cTransformNode* cTransformNode::Create() {
+    return new cTransformNode;
+}
+
+class cExplicitBoundNode {
+public:
+    cExplicitBoundNode();
+    static cExplicitBoundNode* Create();  // guess
+
+    char mUnknown00[0x70];  // guess: only the size is known
+};
+
+cExplicitBoundNode* cExplicitBoundNode::Create() {
+    return new cExplicitBoundNode;
+}
+
+class cSceneGraphSystem {
+public:
+    cSceneGraphSystem();
+    static cSceneGraphSystem* Create();  // guess
+
+    char mUnknown00[0x40];  // guess: only the size is known
+};
+
+cSceneGraphSystem* cSceneGraphSystem::Create() {
+    return new cSceneGraphSystem;
+}
+
+class cLooseOctreePartitionNode {
+public:
+    cLooseOctreePartitionNode();
+    static cLooseOctreePartitionNode* Create();  // guess
+
+    char mUnknown00[0xec];  // guess: only the size is known
+};
+
+cLooseOctreePartitionNode* cLooseOctreePartitionNode::Create() {
+    return new cLooseOctreePartitionNode;
+}
+
+class cShapeRefNode {
+public:
+    cShapeRefNode();
+    static cShapeRefNode* Create();  // guess
+
+    char mUnknown00[0xd0];  // guess: only the size is known
+};
+
+cShapeRefNode* cShapeRefNode::Create() {
+    return new cShapeRefNode;
+}
+
+class cLightRefNode {
+public:
+    cLightRefNode();
+    static cLightRefNode* Create();  // guess
+
+    char mUnknown00[0x90];  // guess: only the size is known
+};
+
+cLightRefNode* cLightRefNode::Create() {
+    return new cLightRefNode;
+}
+
+class cViewerRefNode {
+public:
+    cViewerRefNode();
+    static cViewerRefNode* Create();  // guess
+
+    char mUnknown00[0x110];  // guess: only the size is known
+};
+
+cViewerRefNode* cViewerRefNode::Create() {
+    return new cViewerRefNode;
+}
+
+class cViewerRefNodeRecursive {
+public:
+    cViewerRefNodeRecursive();
+    static cViewerRefNodeRecursive* Create();  // guess
+
+    char mUnknown00[0x10c];  // guess: only the size is known
+};
+
+cViewerRefNodeRecursive* cViewerRefNodeRecursive::Create() {
+    return new cViewerRefNodeRecursive;
+}
+
+}  // namespace nGZSceneGraph
