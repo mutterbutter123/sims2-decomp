@@ -44,6 +44,9 @@ public:
 };
 
 template <class T, class Ref>
+cAbstractBehaviorTypeT<T, Ref>::cAbstractBehaviorTypeT() : mRefCount(0) {}
+
+template <class T, class Ref>
 void cAbstractBehaviorTypeT<T, Ref>::Behavior05(uint32 type, uint32 data, const cIEventHeader& header) {
     if (mRefCount < 0) {
         cListenerRange range = GetEventManager()->Listeners(this, type);
