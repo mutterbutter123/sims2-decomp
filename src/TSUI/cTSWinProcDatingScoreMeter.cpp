@@ -1,115 +1,8 @@
 // cTSWinProcDatingScoreMeter: the date score meter shown during a date.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    long data;
-    long data2;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void SetWinProc(cIGZUnknown* proc);  // guess
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void AddChild(cIGZWin* child);  // guess
-    virtual void RemoveChild(cIGZWin* child);  // guess
-    virtual bool DeleteChild(cIGZWin* child);  // guess
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Redraw();  // guess
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual cIGZWin* GetChildByIndex(int index);  // guess
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win44();
-    virtual void Win45();
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetWidth();  // guess
-    virtual int GetHeight();  // guess
-    virtual int GetInset();  // guess
-    virtual int GetTop();  // guess
-    virtual int GetLeft();  // guess
-    virtual int GetBottom();  // guess
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual int* GetArea();  // guess
-    virtual void Win60();
-    virtual void SetHeight(int height);  // guess
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Move(int x, int y);  // guess
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual bool ContainsPoint(int x, int y);  // guess
-    virtual void Win78();
-    virtual void SetID(uint32 id);  // guess
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void SetFlag(uint32 flag, bool value);  // guess
-    virtual void SetVisible(bool visible);  // guess
-    virtual void HideWindow();  // guess
-    virtual bool IsVisible();  // guess
-    virtual void Win87();
-    virtual void Win88();
-    virtual void Win89();
-    virtual void Win90();
-    virtual void Win91();
-    virtual void Win92();
-    virtual void Win93();
-    virtual void Win94();
-    virtual void Win95();
-    virtual void Win96();
-    virtual void Win97();
-    virtual void Win98();
-    virtual void Win99();
-    virtual cIGZUnknown* GetRoot();  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
@@ -543,13 +436,13 @@ bool cTSWinProcDatingScoreMeter::QueryInterface(uint32 id, void** out) {
 }
 
 bool cTSWinProcDatingScoreMeter::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    switch (message.m0) {
+    switch (message.mType) {
     case 0x2d1bd953:
     case 0xfabce39a:
         UpdateWFPanel();
         break;
     case 0x8fce6d74:
-        if (mNeighborID && message.type == mNeighborID) ShowWantsAndFearsPanel(mbPanelShown, true, true);
+        if (mNeighborID && message.mData1 == mNeighborID) ShowWantsAndFearsPanel(mbPanelShown, true, true);
         break;
     }
     return cRZWinProc4::DoWinProcMessage(window, message);
@@ -592,7 +485,7 @@ bool cTSWinProcDatingScoreMeter::onTick(cIGZWin* window) {
     if (mWindow && mbActive && mTimeIsShort) {
         UpdateFlashing();
     } else {
-        if (mFlashOn) mFlashOn->GetWindow()->SetVisible(true);
+        if (mFlashOn) mFlashOn->GetWindow()->ShowWindow(true);
         if (mFlashOff) mFlashOff->GetWindow()->HideWindow();
     }
     if (mWindow && mbActive && mControl88) UpdateBackgrounds();
@@ -602,7 +495,7 @@ bool cTSWinProcDatingScoreMeter::onTick(cIGZWin* window) {
 void cTSWinProcDatingScoreMeter::ShowWantsAndFearsPanel(bool expanded, bool force, bool update) {  // guess
     if (!mControl8c) return;
     if (!force && mbPanelShown == expanded) return;
-    mControl8c->SetVisible(true);
+    mControl8c->ShowWindow(true);
     if (!mbPanelShown) {
         if (GetSound()) GetSound()->PlaySound(1, kPanelOpenSound, 0, 0, 0);
     } else if (!expanded) {
@@ -620,7 +513,7 @@ void cTSWinProcDatingScoreMeter::ShowWantsAndFearsPanel(bool expanded, bool forc
     UpdateWantsPanel(update, false, true);
     if (mControlA0) {
         if (mbPanelShown)
-            mControlA0->SetVisible(true);
+            mControlA0->ShowWindow(true);
         else
             mControlA0->HideWindow();
     }
@@ -640,13 +533,13 @@ void cTSWinProcDatingScoreMeter::UpdateWantsPanel(bool a, bool b, bool c) {  // 
         if (mBars[3]) mBars[3]->SetFlag(0x20, a);
         if (mScoreIsEmpty) {
             if (mBars[0]) mBars[0]->HideWindow();
-            if (mBars[1]) mBars[1]->SetVisible(true);
+            if (mBars[1]) mBars[1]->ShowWindow(true);
             if (mBars[2]) mBars[2]->HideWindow();
-            if (mBars[3]) mBars[3]->SetVisible(true);
+            if (mBars[3]) mBars[3]->ShowWindow(true);
         } else {
-            if (mBars[0]) mBars[0]->SetVisible(true);
+            if (mBars[0]) mBars[0]->ShowWindow(true);
             if (mBars[1]) mBars[1]->HideWindow();
-            if (mBars[2]) mBars[2]->SetVisible(true);
+            if (mBars[2]) mBars[2]->ShowWindow(true);
             if (mBars[3]) mBars[3]->HideWindow();
         }
     }
@@ -662,21 +555,21 @@ void cTSWinProcDatingScoreMeter::UpdateWantsPanel(bool a, bool b, bool c) {  // 
             if (mControl9c) mControl9c->HideWindow();
         } else if (mbFlag) {
             if (mScoreIsEmpty) {
-                if (mControl98) mControl98->SetVisible(true);
+                if (mControl98) mControl98->ShowWindow(true);
                 if (mControl90) mControl90->HideWindow();
             } else {
                 if (mControl98) mControl98->HideWindow();
-                if (mControl90) mControl90->SetVisible(true);
+                if (mControl90) mControl90->ShowWindow(true);
             }
             if (mControl9c) mControl9c->HideWindow();
             if (mControl94) mControl94->HideWindow();
         } else {
             if (mScoreIsEmpty) {
-                if (mControl9c) mControl9c->SetVisible(true);
+                if (mControl9c) mControl9c->ShowWindow(true);
                 if (mControl94) mControl94->HideWindow();
             } else {
                 if (mControl9c) mControl9c->HideWindow();
-                if (mControl94) mControl94->SetVisible(true);
+                if (mControl94) mControl94->ShowWindow(true);
             }
             if (mControl98) mControl98->HideWindow();
             if (mControl90) mControl90->HideWindow();
@@ -692,11 +585,11 @@ void cTSWinProcDatingScoreMeter::UpdateFlashing() {
     mTicks++;
     if (mTicks % 30 == 0) {
         if (!((mTicks / 30) & 1)) {
-            if (mFlashOn) mFlashOn->GetWindow()->SetVisible(true);
+            if (mFlashOn) mFlashOn->GetWindow()->ShowWindow(true);
             if (mFlashOff) mFlashOff->GetWindow()->HideWindow();
         } else {
             if (mFlashOn) mFlashOn->GetWindow()->HideWindow();
-            if (mFlashOff) mFlashOff->GetWindow()->SetVisible(true);
+            if (mFlashOff) mFlashOff->GetWindow()->ShowWindow(true);
         }
     }
 }
@@ -712,7 +605,7 @@ void cTSWinProcDatingScoreMeter::SetTimeLeft(int seconds, bool force) {  // gues
 }
 
 bool cTSWinProcDatingScoreMeter::onBtnClickedID(cIGZWin* window, cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData2) {
     case 0xd001:
     case 0xd002:
     case 0xd003:
@@ -750,7 +643,7 @@ void cTSWinProcDatingScoreMeter::Position() {
         int y = mOffsetY;
         cIGZWin* panel = GetSimulatorMode()->GetPanel(0x30899910);
         if (panel && panel->IsVisible()) y += panel->GetBottom();
-        if (x != mWindow->GetInset() || y != mWindow->GetTop()) mWindow->Move(x, y);
+        if (x != mWindow->GetLeft() || y != mWindow->GetTop()) mWindow->SetPosition(x, y);
     }
 }
 
@@ -764,7 +657,7 @@ void cTSWinProcDatingScoreMeter::SetActive(bool active, bool force) {
         mbActive = active;
         if (mWindow) {
             if (active && mbDating && mbUCPVisible)
-                mWindow->SetVisible(true);
+                mWindow->ShowWindow(true);
             else
                 mWindow->HideWindow();
         }

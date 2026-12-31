@@ -1,15 +1,9 @@
 // cTSWinProcFamilyThumbnail: one family in the family bin.
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
 
 class cIGZString;
 class cIGZBuffer : public cIGZUnknown {};  // guess
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
 
 // Owning pointer whose out-parameter accessor drops the old reference.
 template <class T>
