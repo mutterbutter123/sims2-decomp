@@ -43,6 +43,7 @@ public:
 
 class cCompositionTreeNodeImpl {
 public:
+    ~cCompositionTreeNodeImpl();
     // Not matching yet
     void NotifyListeners(cICompositionTreeNode* node, uint32 type, uint32 data,
                          const nGZEvent::cIEventHeader& header) {  // guess
@@ -160,14 +161,19 @@ template <class I, class Impl>
 class cObjectGraphNodeT : public nGZEvent::cAbstractBehaviorTypeT<I, nGZEvent::cRefSingleThreaded>,
                           public cIGZPersistSerializableReferent {
 public:
+    cObjectGraphNodeT();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+
+    Impl mImpl;  // guess
 };
 
 template <class I, class Impl>
 class cCompositionTreeNodeT : public cObjectGraphNodeT<I, Impl> {
 public:
+    cCompositionTreeNodeT();
+    void SetNodeFlag(uint32 flag, bool value);  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void Behavior05(uint32 type, uint32 data, const nGZEvent::cIEventHeader& header);  // guess
     virtual uint32 NumAttributes();
@@ -175,13 +181,12 @@ public:
     virtual nGZEvent::cAttributeInfo AttributeInfo(unsigned long id);
 
     static nGZEvent::cAttributeInfo sDefaultAttributeInfo;  // guess
-
-    Impl mImpl;  // guess
 };
 
 template <class I, class Impl>
 class cTransformNodeT : public cCompositionTreeNodeT<I, Impl> {
 public:
+    cTransformNodeT();
     virtual uint32 NumAttributes();
     virtual nGZEvent::cAttributeIDList AttributeIDs();
     virtual nGZEvent::cAttributeInfo AttributeInfo(unsigned long id);
@@ -191,20 +196,34 @@ public:
 };
 
 template <class I, class Impl>
-class cBoundedNodeT : public cTransformNodeT<I, Impl> {};
+class cBoundedNodeT : public cTransformNodeT<I, Impl> {
+public:
+    cBoundedNodeT();
+};
+
+template <class I, class Impl>
+class cPartitionNodeT : public cBoundedNodeT<I, Impl> {
+public:
+    cPartitionNodeT();
+};
 
 template <class I, class Impl>
 class cExplicitBoundNodeT : public cBoundedNodeT<I, Impl> {
 public:
+    cExplicitBoundNodeT();
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
 };
 
 template <class I, class Impl>
-class cRenderableNodeT : public cBoundedNodeT<I, Impl> {};
+class cRenderableNodeT : public cBoundedNodeT<I, Impl> {
+public:
+    cRenderableNodeT();
+};
 
 template <class I, class Impl>
 class cShapeRefNodeT : public cRenderableNodeT<I, Impl> {
 public:
+    cShapeRefNodeT();
     virtual uint32 NumAttributes();
     virtual nGZEvent::cAttributeIDList AttributeIDs();
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
@@ -213,13 +232,17 @@ public:
 template <class I, class Impl>
 class cLightRefNodeT : public cRenderableNodeT<I, Impl> {
 public:
+    cLightRefNodeT();
     virtual uint32 NumAttributes();
     virtual nGZEvent::cAttributeIDList AttributeIDs();
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
 };
 
 template <class I, class Impl>
-class cViewerRefNodeBaseT : public cRenderableNodeT<I, Impl> {};
+class cViewerRefNodeBaseT : public cRenderableNodeT<I, Impl> {
+public:
+    cViewerRefNodeBaseT();
+};
 
 template <class I, class Impl>
 class cViewerRefNodeT : public cViewerRefNodeBaseT<I, Impl> {
@@ -451,7 +474,7 @@ cViewerRefNodeBehaviorTraits::tAttributeMap& cViewerRefNodeBehaviorTraits::Attri
 
 template <class I, class Impl>
 void cCompositionTreeNodeT<I, Impl>::Behavior05(uint32 type, uint32 data, const nGZEvent::cIEventHeader& header) {
-    mImpl.NotifyListeners(this, type, data, header);
+    this->mImpl.NotifyListeners(this, type, data, header);
     cObjectGraphNodeT<I, Impl>::Behavior05(type, data, header);
 }
 
@@ -657,6 +680,50 @@ void cViewerRefNodeRecursiveT<I, Impl>::Clone(uint32 mode, uint32 id, void** out
     }
     copy->QueryInterface(id, out);
 }
+
+// Constructors: each level sets its flag bits.
+template <class I, class Impl>
+// Not matching yet
+cTransformNodeT<I, Impl>::cTransformNodeT() {
+    this->SetNodeFlag(0, true);
+}
+
+template <class I, class Impl>
+// Not matching yet
+cPartitionNodeT<I, Impl>::cPartitionNodeT() {
+    this->SetNodeFlag(6, true);
+}
+
+template <class I, class Impl>
+// Not matching yet
+cExplicitBoundNodeT<I, Impl>::cExplicitBoundNodeT() {
+    this->SetNodeFlag(9, true);
+}
+
+template <class I, class Impl>
+// Not matching yet
+cRenderableNodeT<I, Impl>::cRenderableNodeT() {
+    this->SetNodeFlag(5, true);
+    this->SetNodeFlag(10, true);
+}
+
+template cTransformNodeT<cITransformNode, cTransformNodeImpl>::cTransformNodeT();
+template cTransformNodeT<cIExplicitBoundNode, cExplicitBoundNodeImpl>::cTransformNodeT();
+template cExplicitBoundNodeT<cIExplicitBoundNode, cExplicitBoundNodeImpl>::cExplicitBoundNodeT();
+template cTransformNodeT<cISceneNode, cPartitionNodeImpl>::cTransformNodeT();
+template cPartitionNodeT<cISceneNode, cPartitionNodeImpl>::cPartitionNodeT();
+template cTransformNodeT<cILooseOctreePartitionNode, cPartitionNodeImpl>::cTransformNodeT();
+template cPartitionNodeT<cILooseOctreePartitionNode, cPartitionNodeImpl>::cPartitionNodeT();
+template cTransformNodeT<cIRenderableNode, cRenderableNodeImpl>::cTransformNodeT();
+template cRenderableNodeT<cIRenderableNode, cRenderableNodeImpl>::cRenderableNodeT();
+template cTransformNodeT<cIShapeRefNode, cShapeRefNodeImpl>::cTransformNodeT();
+template cRenderableNodeT<cIShapeRefNode, cShapeRefNodeImpl>::cRenderableNodeT();
+template cTransformNodeT<cILightRefNode, cLightRefNodeImpl>::cTransformNodeT();
+template cRenderableNodeT<cILightRefNode, cLightRefNodeImpl>::cRenderableNodeT();
+template cTransformNodeT<cIViewerRefNode, cViewerRefNodeImpl>::cTransformNodeT();
+template cRenderableNodeT<cIViewerRefNode, cViewerRefNodeImpl>::cRenderableNodeT();
+template cTransformNodeT<cIViewerRefNodeRecursive, cViewerRefNodeRecursiveImpl>::cTransformNodeT();
+template cRenderableNodeT<cIViewerRefNodeRecursive, cViewerRefNodeRecursiveImpl>::cRenderableNodeT();
 
 template uint32 cCompositionTreeNodeT<cICompositionTreeNode, cCompositionTreeNodeImpl>::NumAttributes();
 template nGZEvent::cAttributeIDList cCompositionTreeNodeT<cICompositionTreeNode, cCompositionTreeNodeImpl>::AttributeIDs();
