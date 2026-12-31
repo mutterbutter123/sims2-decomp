@@ -317,8 +317,9 @@ public:
 
 cTSVisualEffect::cTSVisualEffect() {}  // guess
 
-// Not matching yet
-cTSVisualEffect::~cTSVisualEffect() {}  // guess
+// The destructor is intentionally not defined here: the scalar deleting
+// destructor must be emitted as a small call into the out-of-line destructor
+// (??1) rather than having the member-destruction body folded into it.
 
 bool cTSVisualEffect::QueryInterface(uint32 id, void** out) {
     switch (id) {
