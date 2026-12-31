@@ -238,7 +238,7 @@ public:
     virtual void SetReady(bool ready);  // guess
     virtual void Catalog48();
     virtual void Catalog49();
-    virtual void Catalog50();
+    virtual void Catalog50(uint16 id);  // guess
     virtual void Catalog51();
     virtual void Catalog52();
     virtual void Catalog53();
@@ -247,8 +247,15 @@ public:
     virtual void Catalog56();
     virtual void Catalog57();
     virtual void SetOwnerID(bool visible, uint16 id);  // guess
-    void SetCurrentOwner(bool visible, uint16 id);  // guess
+    void SetCurrentOwner(bool visible, uint16 id);
     void SelectReward(long id);  // guess
+
+private:
+    void OnOwnerOpen();   // guess: work done when this catalog becomes the owner
+    void OnOwnerClose();  // guess: work done when this catalog stops being the owner
+
+    unsigned char mPadding04[0x174];  // guess: interface fields before the owner flag
+    bool mbCurrentOwner;              // 0x178: whether this catalog is the current owner
 };
 
 class cTSSimulatorListener {  // guess
@@ -564,4 +571,17 @@ void cTSWinProcPanelRewards::SelectTab(long id, bool clearSelection) {
     if (mObjectPanel) mObjectPanel->SelectItem(-1);
     if (mCareerPanel) mCareerPanel->SelectItem(-1);
     if (mRewardsPanel) mRewardsPanel->SelectItem(-1);
+}
+
+void cITSRewardsCatalog::SetCurrentOwner(bool visible, uint16 id) {
+    if (visible != mbCurrentOwner) {
+        mbCurrentOwner = visible;
+        if (visible) {
+            Catalog50(id);
+            OnOwnerOpen();
+        } else {
+            OnOwnerClose();
+            Catalog50(0);
+        }
+    }
 }
