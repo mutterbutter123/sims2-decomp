@@ -2,43 +2,12 @@
 #include <string.h>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cRZRect.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cIGZWin;
-struct cRZRect {  // guess
-    int mLeft;    // guess
-    int mTop;     // guess
-    int mRight;   // guess
-    int mBottom;  // guess
-};
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 
 // Local reference that keeps its object alive for one scope.
 template <class T>
@@ -53,91 +22,6 @@ public:
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
     T* mPtr;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void ZWin03();
-    virtual void ZWin04();
-    virtual void ZWin05();
-    virtual void ZWin06();
-    virtual void ZWin07();
-    virtual void ZWin08();
-    virtual void ZWin09();
-    virtual void ZWin10();
-    virtual cIGZWin* GetParentWin();  // guess
-    virtual void ZWin12();
-    virtual void ZWin13();
-    virtual void ZWin14();
-    virtual void ZWin15();
-    virtual void ZWin16();
-    virtual void ZWin17();
-    virtual void ZWin18();
-    virtual void ZWin19();
-    virtual void ZWin20();
-    virtual void RemoveChild(cIGZWin* child);  // guess
-    virtual void ZWin22();
-    virtual void ZWin23();
-    virtual void ZWin24();
-    virtual void ZWin25();
-    virtual void ZWin26();
-    virtual void ZWin27();
-    virtual void ZWin28();
-    virtual void ZWin29();
-    virtual void ZWin30();
-    virtual void ZWin31();
-    virtual void ZWin32();
-    virtual void ZWin33();
-    virtual void ZWin34();
-    virtual void ZWin35();
-    virtual void ZWin36();
-    virtual void ZWin37();
-    virtual void ZWin38();
-    virtual void ZWin39();
-    virtual void ZWin40();
-    virtual void ZWin41();
-    virtual void ZWin42();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void ZWin44();
-    virtual void ZWin45();
-    virtual void ZWin46();
-    virtual void ZWin47();
-    virtual void ZWin48();
-    virtual int GetWidth();  // guess
-    virtual int GetHeight();  // guess
-    virtual void ZWin51();
-    virtual void ZWin52();
-    virtual void ZWin53();
-    virtual void ZWin54();
-    virtual void ZWin55();
-    virtual void ZWin56();
-    virtual void ZWin57();
-    virtual void ZWin58();
-    virtual void ZWin59();
-    virtual void ZWin60();
-    virtual void ZWin61();
-    virtual void ZWin62();
-    virtual void ZWin63();
-    virtual void ZWin64();
-    virtual void ZWin65();
-    virtual void ZWin66();
-    virtual void ZWin67();
-    virtual void ZWin68();
-    virtual void ZWin69();
-    virtual void ZWin70();
-    virtual void ZWin71();
-    virtual void ZWin72();
-    virtual void ZWin73();
-    virtual void ZWin74();
-    virtual void ZWin75();
-    virtual void ZWin76();
-    virtual void ZWin77();
-    virtual void ZWin78();
-    virtual void ZWin79();
-    virtual void ZWin80();
-    virtual void ZWin81();
-    virtual void ZWin82();
-    virtual void SetFlag(uint32 flag, bool value);  // guess
 };
 
 class cIGZWinTextEdit : public cIGZUnknown {  // guess
@@ -475,7 +359,7 @@ bool cTSWinProcNeighborhoodThumbnail::onAttach(cIGZWin* window, const cGZMessage
 bool cTSWinProcNeighborhoodThumbnail::onDetach(cIGZWin* window, const cGZMessage& message) {
     mWindow = 0;
     if (mMovie) {
-        window->RemoveChild(mMovie->AsIGZWin());
+        window->DeleteChild(mMovie->AsIGZWin());
         mMovie = 0;
     }
     mPictureWin = 0;
@@ -490,7 +374,7 @@ bool cTSWinProcNeighborhoodThumbnail::onCommand(cIGZWin* window, const cGZMessag
     if (message.mData1 != 0x287259f6) return false;
     if (message.mData2 == 0xa2) {
         SetSelected(true);
-        SendNotification(mWindow->GetParentWin(), 3, 0x2cabcdd1, mNotifyData, 0);
+        SendNotification(mWindow->GetParentWindow(), 3, 0x2cabcdd1, mNotifyData, 0);
     }
     return true;
 }
