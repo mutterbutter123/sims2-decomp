@@ -325,7 +325,25 @@
    "?NumAttributes@?$cAbstractBehaviorTypeT@VcITSConfigurationChangeManager@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEIXZ": "a0cd6b40",
    "?NumAttributes@?$cAbstractBehaviorTypeT@VcITSSGSystem@nTSSG@@VcRefMultiThreaded@nGZEvent@@@nGZEvent@@UAEIXZ": "a024be80",
    "?NumAttributes@?$cAbstractBehaviorTypeT@VcITextureManager@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEIXZ": "a0ade370",
-   "?_Xlength@?$vector@KV?$allocator@K@std@@@std@@CAXXZ": "a01443b0"
+   "?_Xlength@?$vector@KV?$allocator@K@std@@@std@@CAXXZ": "a01443b0",
+   "?AttributeInfo@?$cAbstractBehaviorTypeT@VcExtensionV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE?AUcAttributeInfo@2@K@Z": "a0a3b990",
+   "?Behavior03@?$cAbstractBehaviorTypeT@VcIAbstractBehaviorType@nGZEvent@@VcRefMultiThreaded@2@@nGZEvent@@UAEXIIII@Z": "a0147aa0",
+   "?Behavior03@?$cAbstractBehaviorTypeT@VcICanvasW32@nGZGraphic4@@VcRefMultiThreaded@nGZEvent@@@nGZEvent@@UAEXIIII@Z": "a0155e50",
+   "?Behavior03@?$cAbstractBehaviorTypeT@VcIDeviceDX@nGZGraphic4@@VcRefMultiThreaded@nGZEvent@@@nGZEvent@@UAEXIIII@Z": "a0169bb0",
+   "?Behavior03@?$cAbstractBehaviorTypeT@VcIGraphicSystemDX@nGZGraphic4@@VcRefMultiThreaded@nGZEvent@@@nGZEvent@@UAEXIIII@Z": "a0159d50",
+   "?Behavior03@?$cAbstractBehaviorTypeT@VcITSSGSystem@nTSSG@@VcRefMultiThreaded@nGZEvent@@@nGZEvent@@UAEXIIII@Z": "a024abb0",
+   "?Behavior05@?$cAbstractBehaviorTypeT@VcExtensionV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEXIIABUcIEventHeader@2@@Z": "a0a3bfb0",
+   "?Behavior05@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEXIIABUcIEventHeader@2@@Z": "a0b4ab50",
+   "?Behavior05@?$cAbstractBehaviorTypeT@VcIGeometryBuilderV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEXIIABUcIEventHeader@2@@Z": "a0a45540",
+   "?Behavior05@?$cAbstractBehaviorTypeT@VcIObjectV@nTSSG@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEXIIABUcIEventHeader@2@@Z": "a0265430",
+   "?Behavior06@?$cAbstractBehaviorTypeT@VcExtensionV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE_NIII@Z": "a0a3bbc0",
+   "?Behavior06@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE_NIII@Z": "a0b47ec0",
+   "?Behavior06@?$cAbstractBehaviorTypeT@VcIGeometryBuilderV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE_NIII@Z": "a0a450f0",
+   "?Behavior06@?$cAbstractBehaviorTypeT@VcIObjectV@nTSSG@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE_NIII@Z": "a025c520",
+   "?GetEventManager@?$cAbstractBehaviorTypeT@VcExtensionV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@QAEPAVcIEventManager@2@XZ": "a0a3bac0",
+   "?GetEventManager@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@QAEPAVcIEventManager@2@XZ": "a0b46e10",
+   "?GetEventManager@?$cAbstractBehaviorTypeT@VcIGeometryBuilderV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@QAEPAVcIEventManager@2@XZ": "a0a45010",
+   "?GetEventManager@?$cAbstractBehaviorTypeT@VcIObjectV@nTSSG@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@QAEPAVcIEventManager@2@XZ": "a025b090"
   },
   "locals": {
    "__ehhandler$??$RegisterAttributes@UcConfigDeviceSettingsAttributes@nGZEvent@@@nGZEvent@@YAXXZ": "a0d7c280",
@@ -458,7 +476,20 @@
    "__ehhandler$?GetEventManager@?$cAbstractBehaviorTypeT@VcITextureManager@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@QAEPAVcIEventManager@2@XZ": "a0d18bbd",
    "__ehhandler$?GetEventManager@?$cAbstractBehaviorTypeT@VcITransformNode@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@QAEPAVcIEventManager@2@XZ": "a0d18bbd",
    "__ehhandler$?GetEventManager@?$cAbstractBehaviorTypeT@VcIViewerRefNode@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@QAEPAVcIEventManager@2@XZ": "a0d18bbd",
-   "__ehhandler$?GetEventManager@?$cAbstractBehaviorTypeT@VcIViewerRefNodeRecursive@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@QAEPAVcIEventManager@2@XZ": "a0d18bbd"
+   "__ehhandler$?GetEventManager@?$cAbstractBehaviorTypeT@VcIViewerRefNodeRecursive@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@QAEPAVcIEventManager@2@XZ": "a0d18bbd",
+   "__ehhandler$?AttributeIDs@?$cAbstractBehaviorTypeT@VcIObjectV@nTSSG@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE?AUcAttributeIDList@2@XZ": "a0d18b9e",
+   "__ehhandler$?Behavior05@?$cAbstractBehaviorTypeT@VcExtensionV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEXIIABUcIEventHeader@2@@Z": "a0d18bdd",
+   "__ehhandler$?Behavior05@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEXIIABUcIEventHeader@2@@Z": "a0d18bdd",
+   "__ehhandler$?Behavior05@?$cAbstractBehaviorTypeT@VcIGeometryBuilderV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEXIIABUcIEventHeader@2@@Z": "a0d18bdd",
+   "__ehhandler$?Behavior05@?$cAbstractBehaviorTypeT@VcIObjectV@nTSSG@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEXIIABUcIEventHeader@2@@Z": "a0d18bdd",
+   "__ehhandler$?Behavior06@?$cAbstractBehaviorTypeT@VcExtensionV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE_NIII@Z": "a0d18bdd",
+   "__ehhandler$?Behavior06@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE_NIII@Z": "a0d18bdd",
+   "__ehhandler$?Behavior06@?$cAbstractBehaviorTypeT@VcIGeometryBuilderV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE_NIII@Z": "a0d18bdd",
+   "__ehhandler$?Behavior06@?$cAbstractBehaviorTypeT@VcIObjectV@nTSSG@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE_NIII@Z": "a0d18bdd",
+   "__ehhandler$?GetEventManager@?$cAbstractBehaviorTypeT@VcExtensionV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@QAEPAVcIEventManager@2@XZ": "a0d18bbd",
+   "__ehhandler$?GetEventManager@?$cAbstractBehaviorTypeT@VcGenericControllerV@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@QAEPAVcIEventManager@2@XZ": "a0d18bbd",
+   "__ehhandler$?GetEventManager@?$cAbstractBehaviorTypeT@VcIGeometryBuilderV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@QAEPAVcIEventManager@2@XZ": "a0d18bbd",
+   "__ehhandler$?GetEventManager@?$cAbstractBehaviorTypeT@VcIObjectV@nTSSG@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@QAEPAVcIEventManager@2@XZ": "a0d18bbd"
   },
   "profile": "cpp"
  },
@@ -497,7 +528,10 @@
    "?NumAttributes@?$cAbstractBehaviorTypeT@VcITSMainToolbarEventSink@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEIXZ": "a06200b5",
    "?NumAttributes@?$cAbstractBehaviorTypeT@VcITSScreenGrabber@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEIXZ": "a060e47f",
    "?NumAttributes@?$cAbstractBehaviorTypeT@VcITSWinSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEIXZ": "a01a9ff1",
-   "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBKUcAttributeInfo@nGZEvent@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBKUcAttributeInfo@nGZEvent@@@std@@PAX@2@PAU32@@Z": "a014409f"
+   "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBKUcAttributeInfo@nGZEvent@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBKUcAttributeInfo@nGZEvent@@@std@@PAX@2@PAU32@@Z": "a014409f",
+   "?Behavior03@?$cAbstractBehaviorTypeT@VcITSAudioSoundManager@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEXIIII@Z": "a021a4cb",
+   "?Behavior03@?$cAbstractBehaviorTypeT@VcITSScreenGrabber@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEXIIII@Z": "a060e426",
+   "?Behavior03@?$cAbstractBehaviorTypeT@VcITSWinSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAEXIIII@Z": "a05ba6c0"
   },
   "locals": {
    "__ehhandler$?AttributeIDs@?$cAbstractBehaviorTypeT@VcITSAudioSoundManager@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@UAE?AUcAttributeIDList@2@XZ": "a0d20563",

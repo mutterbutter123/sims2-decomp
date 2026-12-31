@@ -31,6 +31,9 @@ class cIGZIterator : public cIGZUnknown {};
 template <class T, class Element>
 class cIGZForwardIterator : public cIGZIterator<T, Element> {
 public:
+    typedef cIGZForwardIterator tForward;         // guess
+    typedef typename Element::tResult tResult;    // guess
+
     virtual cIGZForwardIterator* Clone() = 0;                    // guess
     virtual bool IsEqual(const cIGZForwardIterator& other) = 0;  // guess
     virtual typename Element::tResult Current() = 0;             // guess

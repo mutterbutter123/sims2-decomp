@@ -4,6 +4,8 @@
 #include "cAbstractBehaviorTypeT.h"
 #include "cRZAutoRefCount.h"
 
+extern "C" long __cdecl AtomicAdd(long* value, long amount);  // guess
+
 namespace nGZEvent {
 struct cListener {  // guess
     cIAbstractBehaviorType* mTarget;
@@ -38,7 +40,7 @@ public:
     virtual void Disconnect(cIAbstractBehaviorType* source, uint32 event, cIAbstractBehaviorType* target,
                             uint32 targetEvent) = 0;  // guess
     virtual void Manager05(cIAbstractBehaviorType* source) = 0;  // guess
-    virtual void Manager06() = 0;  // guess
+    virtual bool HasListeners(cIAbstractBehaviorType* source) = 0;  // guess
     virtual void Manager07() = 0;  // guess
     virtual void Manager08() = 0;  // guess
     virtual void Manager09() = 0;  // guess
@@ -95,6 +97,22 @@ void cAbstractBehaviorTypeT<T, Ref>::Disconnect(uint32 event, cIAbstractBehavior
     GetEventManager()->Disconnect(this, event, target, targetEvent);
 }
 
+template <class N>
+inline void cRefSingleThreaded::SetTopBit(N& count, bool set) {
+    if ((count < 0) != set) count -= 0x80000000;
+}
+
+template <class N>
+inline void cRefMultiThreaded::SetTopBit(N& count, bool set) {
+    if ((count < 0) != set) AtomicAdd(reinterpret_cast<long*>(&count), 0x80000000);
+}
+
+// The event manager sends this event when the listeners of a behavior change.
+template <class T, class Ref>
+void cAbstractBehaviorTypeT<T, Ref>::Behavior03(uint32 type, uint32, uint32, uint32) {
+    if (type == 0x5b51e806) Ref::SetTopBit(mRefCount, GetEventManager()->HasListeners(this));
+}
+
 template <class T, class Ref>
 cAbstractBehaviorTypeT<T, Ref>::cAbstractBehaviorTypeT() : mRefCount(0) {}
 
@@ -105,7 +123,7 @@ void cAbstractBehaviorTypeT<T, Ref>::Behavior05(uint32 type, uint32 data, const 
         while (!range.mPosition->IsEqual(range.mEnd)) {
             range.Current().mTarget->Behavior03(
                 range.Current().mType, data, reinterpret_cast<uint32>(&header),
-                reinterpret_cast<uint32>(this));
+                reinterpret_cast<uint32>(static_cast<cIAbstractBehaviorType*>(this)));
             range.mPosition->Next();
         }
     }
