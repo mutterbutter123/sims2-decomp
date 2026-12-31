@@ -338,12 +338,15 @@ void cTSWinProcPurchaseCollarDialog::ShowSpecies(int species) {
     }
 }
 
-// Not matching yet
 bool cTSWinProcPurchaseCollarDialog::CanAddSelected() {
     cIGZUnknown* grid = mCollarGrid;
     if (mTab != 0 || !grid || reinterpret_cast<cGridCounts*>(grid)->mCount <= 0)
         return false;
-    cSelectionInfo info = {};
+    cSelectionInfo info;
+    info.mField0 = 0;
+    info.mField1 = 0;
+    info.mField2 = 0;
+    info.mField3 = 0;
     reinterpret_cast<cGridListSetter*>(grid)->SelectItem(&info);
     return mPreview->Preview14(&info);
 }

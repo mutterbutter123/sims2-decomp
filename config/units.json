@@ -26114,6 +26114,7 @@
    "??_GcNeighborRef@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcPurchaseCollarDialog@@UAEPAXI@Z": "a06f9f35",
    "?AddSelected@cTSWinProcPurchaseCollarDialog@@QAEXXZ": "a06fa389",
+   "?CanAddSelected@cTSWinProcPurchaseCollarDialog@@QAE_NXZ": "a06f9f57",
    "?CanRemoveSelected@cTSWinProcPurchaseCollarDialog@@QAE_NXZ": "a06f9fa4",
    "?DoWinProcMessage@cTSWinProcPurchaseCollarDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f9fc2",
    "?GetUIScriptID@cTSWinProcPurchaseCollarDialog@@UAEIXZ": "a06fa02a",
