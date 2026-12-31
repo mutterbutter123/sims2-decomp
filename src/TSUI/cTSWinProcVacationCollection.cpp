@@ -1,102 +1,10 @@
 // cTSWinProcVacationCollection: the suitcase that shows a Sim's vacation mementos.
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cITSPerson : public cIGZUnknown {};  // guess
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    long data;
-    long data2;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Invalidate();  // guess
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual void Win45();
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetWidth();  // guess
-    virtual int GetHeight();  // guess
-    virtual void Win51();
-    virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Move(int x, int y);  // guess
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual void Win78();
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void SetFlag(uint32 flag, bool value);  // guess
-    virtual void ShowWindow(int value);  // guess
-    virtual void HideWindow();  // guess
-    virtual bool IsVisible();  // guess
-};
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
@@ -236,19 +144,6 @@ cTSSimulatorMode* GetSimulatorMode();
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);
 void ReleaseManageExtra(cIGZUnknown* window, int value);  // guess
 
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
-
 class cITSWinProcVacationCollection : public cIGZUnknown {  // guess
 public:
     virtual bool DoModal();  // guess
@@ -309,7 +204,7 @@ bool cTSWinProcVacationCollection::onDetach(cIGZWin* window, const cGZMessage& m
 // Not matching yet
 bool cTSWinProcVacationCollection::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
     if (window) {
-        switch (message.data) {
+        switch (message.mData2) {
         case 0xaaaa:
             return OnOk();
         case 0x1005:
@@ -355,7 +250,7 @@ bool cTSWinProcVacationCollection::Show() {
             dialog->SetVisible(0);
             cIGZWin* window = dialog->GetChild(0);
             if (window) {
-                if (window->GetParentWindow()) window->GetParentWindow()->ChildRemove(window);
+                if (window->GetParentWindow()) window->GetParentWindow()->RemoveChild(window);
                 cRZAutoRefCount<cIGZWinProcOwner> owner;
                 if (window->QueryInterface(0x5386d516, (void**)owner.AsPPObj())) owner->SetWinProc(this);
             }
@@ -378,13 +273,13 @@ bool cTSWinProcVacationCollection::DoModal() {
         if (winMgr) {
             mbShowing = true;
             if (winMgr->GetMainWindow()) {
-                mDialog->Move((winMgr->GetMainWindow()->GetWidth() - mDialog->GetWidth()) / 2,
+                mDialog->SetPosition((winMgr->GetMainWindow()->GetWidth() - mDialog->GetWidth()) / 2,
                               (winMgr->GetMainWindow()->GetHeight() - mDialog->GetHeight()) / 2);
             }
             cTSSimulatorMode* mode = GetSimulatorMode();
             if (mode) mode->Lock();
             winMgr->DoModal(mDialog);
-            if (mDialog) mDialog->Invalidate();
+            if (mDialog) mDialog->Shutdown();
             if (mode) mode->Unlock();
             return true;
         }

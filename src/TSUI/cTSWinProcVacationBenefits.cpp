@@ -1,153 +1,11 @@
 // cTSWinProcVacationBenefitsDialog: the dialog that assigns vacation benefit points.
 #include <stddef.h>
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    long data;
-    uint32 type;
-    long data2;
-};
-
-struct cRZRect {  // guess
-    int left;
-    int top;
-    int right;
-    int bottom;
-};
+#include "cGZMessage.h"
+#include "cRZRect.h"
+#include "cIGZWin.h"
 
 class cIGZWinMessageFilter;
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual cIGZWin* GetChildAt(uint32 index);  // guess
-    virtual void SetAreaMode(uint32 mode);  // guess
-    virtual void Win10();
-    virtual cIGZWin* GetParentWin();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void AddChild(cIGZWin* child);  // guess
-    virtual void RemoveChild(cIGZWin* child);  // guess
-    virtual void Win21();
-    virtual void Win22();
-    virtual void RemoveAllChildren();  // guess
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual cIGZWin* GetChildByIndex(uint32 index);  // guess
-    virtual cIGZWin* GetChildFromID(uint32 id);  // guess
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual bool GetChildAsID(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win44();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetWidth();  // guess
-    virtual int GetHeight();  // guess
-    virtual void Win51();
-    virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual const cRZRect& GetArea();  // guess
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void SetPosition(int x, int y);  // guess
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual uint32 GetID();  // guess
-    virtual void SetID(uint32 id);  // guess
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void SetFlag(uint32 flag, bool value);  // guess
-    virtual void SetEnabled(bool enabled);  // guess
-    virtual void Win85();
-    virtual void Win86();
-    virtual void Win87();
-    virtual void Win88();
-    virtual void Win89();
-    virtual void SetCaption(const cIGZString& text);  // guess
-    virtual void Win91();
-    virtual void Win92();
-    virtual void Win93();
-    virtual void Win94();
-    virtual void Win95();
-    virtual void Win96();
-    virtual void Win97();
-    virtual void Win98();
-    virtual void Win99();
-    virtual void Win100();
-    virtual void Win101();
-    virtual void Win102();
-    virtual void Win103();
-    virtual void Win104();
-    virtual void Win105();
-    virtual void Win106();
-    virtual void Win107();
-    virtual void Win108();
-    virtual void Win109();
-    virtual void Win110();
-    virtual void Win111();
-    virtual void Win112();
-    virtual void Win113();
-    virtual void Win114();
-    virtual void Win115();
-    virtual void Win116();
-    virtual void Win117();
-    virtual void Win118();
-    virtual void Win119();
-    virtual void Win120();
-    virtual void Win121();
-    virtual void Win122();
-    virtual void Win123();
-    virtual void Win124();
-    virtual void Win125();
-    virtual void Win126();
-    virtual void Win127();
-    virtual void Win128();
-    virtual void SetMessageFilter(cIGZWinMessageFilter* filter);  // guess
-};
 
 struct cRewardItem {  // guess
     ~cRewardItem();
@@ -861,9 +719,9 @@ bool cTSWinProcVacationBenefitsDialog::QueryInterface(uint32 id, void** out) {
 bool cTSWinProcVacationBenefitsDialog::Init(cIGZWin* window, void* b) {
     mWindow = reinterpret_cast<cITSStateRenderer*>(window);
     if (mWindow) {
-        mWindow->GetChildAs(0xaaaa, 0x8810, (void**)mApplyButton.AsPPObj());
-        mWindow->GetChildAs(0xab07, 0x212cdc1f, (void**)mPointsLabel.AsPPObj());
-        mWindow->GetChildAs(0x2000, 0x8810, (void**)mAllButton.AsPPObj());
+        mWindow->GetChildAsRecursive(0xaaaa, 0x8810, (void**)mApplyButton.AsPPObj());
+        mWindow->GetChildAsRecursive(0xab07, 0x212cdc1f, (void**)mPointsLabel.AsPPObj());
+        mWindow->GetChildAsRecursive(0x2000, 0x8810, (void**)mAllButton.AsPPObj());
         if (mParams.Load(mWindow, 0xcccc)) {
             GetUIResource(mParams.GetInt("kListBoxScrollbarThumb", true), 0x20732180, (void**)mHolder30.AsPPObj(), 0x499db772);
             GetUIResource(mParams.GetInt("kListBoxScrollbarArrows", true), 0x20732180, (void**)mHolder2C.AsPPObj(), 0x499db772);
@@ -916,9 +774,9 @@ bool cTSWinProcVacationBenefitsDialog::Shutdown(void* a, void* b) {
 }
 
 bool cTSWinProcVacationBenefitsDialog::onCommand(cIGZWin* window, cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData1) {
         case 0x1949781a:
-            if (mListBox && message.type == 0x5000 && mListBox->GetSelection() != -1) {
+            if (mListBox && message.mData2 == 0x5000 && mListBox->GetSelection() != -1) {
                 ShowSelectedSim();
                 UpdateTrack();
                 return true;
@@ -933,7 +791,7 @@ bool cTSWinProcVacationBenefitsDialog::onCommand(cIGZWin* window, cGZMessage& me
 // Not matching yet
 bool cTSWinProcVacationBenefitsDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (window) {
-        uint32 type = message.type;
+        uint32 type = message.mData2;
         switch (type) {
             default:
                 if (type & 0x10000000) {
@@ -1010,14 +868,14 @@ bool cTSWinProcVacationBenefitsDialog::GetRewardText(long index, cIGZString& nam
 }
 
 void cTSWinProcVacationBenefitsDialog::UpdateTrack() {
-    cIGZWin* track = mWindow->GetChildFromID(0x1359b998);
+    cIGZWin* track = mWindow->FindChildByID(0x1359b998);
     if (track) {
         for (long i = 1; i <= 6; i++) {
-            cIGZWin* child = track->GetChildByIndex((uint16)i);
+            cIGZWin* child = track->GetChildByID((uint16)i);
             ConfigureReward(i, child);
         }
     }
-    cIGZWin* label = mWindow->GetChildFromID(0xab07);
+    cIGZWin* label = mWindow->FindChildByID(0xab07);
     if (label) {
         cRZString text;
         text.Sprintf("%d", mTotalPoints - GetAssignedPoints());
@@ -1052,10 +910,10 @@ bool cTSWinProcVacationBenefitsDialog::Initialize() {
     if (!mWindow) {
         cRefLocal<cIGZWin> window;
         if (LoadWindow(0xacdc6000, 0, 0, reinterpret_cast<cIGZUnknown**>(&window.mPtr), 1) && window) {
-            window->SetAreaMode(0);
-            cIGZWin* child = window->GetChildAt(0);
+            window->SetModalState(0);
+            cIGZWin* child = window->GetChild(0);
             if (child) {
-                if (child->GetParentWin()) child->GetParentWin()->RemoveChild(child);
+                if (child->GetParentWindow()) child->GetParentWindow()->RemoveChild(child);
                 cRefLocal<cIDialogHost> host;
                 if (child->QueryInterface(0x5386d516, reinterpret_cast<void**>(&host.mPtr))) {
                     host->SetHandler(this);
@@ -1069,7 +927,7 @@ bool cTSWinProcVacationBenefitsDialog::Initialize() {
 bool cTSWinProcVacationBenefitsDialog::GetAndConfigureDefaultListBox(uint32 id, uint32 iid, void** out) {
     if (mWindow) {
         cRefLocal<cIListBox> box;
-        if (mWindow->GetChildAs(id, 0xac17ce2e, box.AsPPVoid())) {
+        if (mWindow->GetChildAsRecursive(id, 0xac17ce2e, box.AsPPVoid())) {
             box->SetFont(mHolder24);
             box->SetRowHeight(mRowValue);
             box->SetRowSpacing(box->AsIGZWin()->GetHeight() / box->GetRowCount());
@@ -1092,12 +950,12 @@ void cTSWinProcVacationBenefitsDialog::ShowSelectedSim() {
             mpPoints = item->mPoints;
         }
         cRefLocal<cIGZWin> panel;
-        if (mWindow->GetChildAsID(0x9000, 0x22ba0121, reinterpret_cast<void**>(&panel.mPtr))) {
+        if (mWindow->GetChildAs(0x9000, 0x22ba0121, reinterpret_cast<void**>(&panel.mPtr))) {
             cRefLocal<cIImageSource> image;
-            if (panel->GetChildAsID(0x9001, 0xc12cea13, reinterpret_cast<void**>(&image.mPtr))) {
+            if (panel->GetChildAs(0x9001, 0xc12cea13, reinterpret_cast<void**>(&image.mPtr))) {
                 cRefLocal<cIThumbnailMask> mask;
                 if (image->GetImage(0x20732180, reinterpret_cast<void**>(&mask.mPtr)) &&
-                    panel->GetChildAsID(0x9002, 0xc12cea13, image.AsPPVoid())) {
+                    panel->GetChildAs(0x9002, 0xc12cea13, image.AsPPVoid())) {
                     cModeSourceRef source;
                     if (source.mPtr && source->GetMaker()) {
                         cRefLocal<cIGZBuffer> thumbnail;
@@ -1108,7 +966,7 @@ void cTSWinProcVacationBenefitsDialog::ShowSelectedSim() {
                                 mask->GetImageFormat(0x20732180), thumbnail.AsPPVoid(), 1, 1)) {
                             ApplyThumbnailMask(mask, thumbnail);
                             image->SetImage(thumbnail);
-                            panel->SetEnabled(true);
+                            panel->ShowWindow(true);
                         }
                     }
                 }
@@ -1119,17 +977,17 @@ void cTSWinProcVacationBenefitsDialog::ShowSelectedSim() {
 
 void cTSWinProcVacationBenefitsDialog::ConfigureRewardTrack() {
     if (mWindow) {
-        cIGZWin* track = mWindow->GetChildFromID(0x1359b998);
+        cIGZWin* track = mWindow->FindChildByID(0x1359b998);
         if (track) {
-            track->RemoveAllChildren();
+            track->Window23();
             cRefLocal<cIGZWin> window;
             int y = 0;
             int x = -11;
             for (int i = 1; i <= 6; i++) {
                 LoadWindow(0xacdc6001, 0, 0, reinterpret_cast<cIGZUnknown**>(window.AsPPVoid()), 0);
                 if (window) {
-                    window->SetAreaMode(0);
-                    cIGZWin* child = window->GetChildAt(0);
+                    window->SetModalState(0);
+                    cIGZWin* child = window->GetChild(0);
                     track->AddChild(child);
                     child->SetPosition(x, y);
                     x += child->GetWidth() - 12;
@@ -1150,18 +1008,18 @@ void cTSWinProcVacationBenefitsDialog::ConfigureReward(long index, cIGZWin* wind
     uint32 id = (uint16)index;
     window->SetID(id);
     cRefLocal<cIButton> button;
-    if (window->GetChildAs(0xaa03, 0x8810, button.AsPPVoid()) ||
-        window->GetChildAs(id | 0x10000000, 0x8810, button.AsPPVoid())) {
+    if (window->GetChildAsRecursive(0xaa03, 0x8810, button.AsPPVoid()) ||
+        window->GetChildAsRecursive(id | 0x10000000, 0x8810, button.AsPPVoid())) {
         button->AsIGZWin()->SetID(id | 0x10000000);
         button->SetChecked(selected);
         button->AsIGZWin()->SetFlag(2, enabled);
-        button->AsIGZWin()->SetMessageFilter(this);
+        button->AsIGZWin()->AddMessageFilter(this);
         button->AsIGZWin()->SetFlag(1, true);
     }
     cRefLocal<cIImageSource> picture;
     cRefLocal<cIImageSource> frame;
-    if (window->GetChildAs(0xaa0c, 0xc12cea13, picture.AsPPVoid()) &&
-        window->GetChildAs(0xaa0a, 0xc12cea13, frame.AsPPVoid())) {
+    if (window->GetChildAsRecursive(0xaa0c, 0xc12cea13, picture.AsPPVoid()) &&
+        window->GetChildAsRecursive(0xaa0a, 0xc12cea13, frame.AsPPVoid())) {
         uint32 width = picture->AsIGZWin()->GetWidth();
         uint32 height = picture->AsIGZWin()->GetHeight();
         cRefLocal<cIGZBuffer> mask;
@@ -1180,28 +1038,28 @@ void cTSWinProcVacationBenefitsDialog::ConfigureReward(long index, cIGZWin* wind
         }
         ApplyThumbnailMask(mask, image);
         picture->SetImage(image);
-        picture->AsIGZWin()->SetEnabled(true);
+        picture->AsIGZWin()->ShowWindow(true);
     }
     UpdateThumbnailButton(window, 0xaa10, selected, false);
     UpdateThumbnailButton(window, 0xaa0b, !enabled, false);
 }
 
 bool cTSWinProcVacationBenefitsDialog::DoMessage(cIGZWin* window, cGZMessage& message) {
-    if (message.m0 == 0x13 || message.m0 == 0x14) {
+    if (message.mType == 0x13 || message.mType == 0x14) {
         cRefLocal<cIGZUnknown> button;
         if (window && window->QueryInterface(0x8810, reinterpret_cast<void**>(&button.mPtr))) {
             if (!mPopup.mPtr) {
                 mPopup = static_cast<cITSRewardPopupBase*>(new cTSRewardPopup);
                 mPopup.mPtr->Init();
             }
-            if (message.m0 == 0x13) {
+            if (message.mType == 0x13) {
                 long index = (uint16)window->GetID();
                 cRefLocal<cIGZUnknown> image;
                 GetRewardThumbnail(index, 0x20732180, reinterpret_cast<int>(&image.mPtr));
                 cRZString name;
                 cRZString text;
                 GetRewardText(index + 1, name, text);
-                cRZRect area = window->GetArea();
+                cRZRect area = window->GetScreenArea();
                 mPopup.mPtr->SetContent(image, name, text);
                 mPopup.mPtr->SetAnchor(area);
                 mPopup.mPtr->SetPlacement(1, 0x10);

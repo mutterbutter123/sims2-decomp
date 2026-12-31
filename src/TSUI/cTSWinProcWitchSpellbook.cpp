@@ -2,103 +2,11 @@
 #include <vector>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cRZWinProc4;
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    long data;
-    long data2;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual void Win45();
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual void Win49();
-    virtual void Win50();
-    virtual void Win51();
-    virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Win66();
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual void Win78();
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void Win83();
-    virtual void Win84();
-    virtual void Win85();
-    virtual void Win86();
-};
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
@@ -128,27 +36,6 @@ public:
     virtual void Proc23();
     virtual void Proc24();
     uint32 mRefCount;  // guess
-};
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    T** AsPPObj() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return &mPtr;
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
 };
 
 class cIGZDialogWindow : public cIGZUnknown {  // guess
@@ -385,11 +272,11 @@ bool cTSWinProcWitchSpellbook::QueryInterface(uint32 id, void** out) {
 }
 
 bool cTSWinProcWitchSpellbook::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    switch (message.m0) {
+    switch (message.mType) {
     case 0x11:
         return true;
     case 5:
-        if (message.type == 0x1b) return OnCancel();
+        if (message.mData1 == 0x1b) return OnCancel();
         break;
     }
     return cRZWinProc4::DoWinProcMessage(window, message);
@@ -427,11 +314,11 @@ bool cTSWinProcWitchSpellbook::onDetach(cIGZWin* window, const cGZMessage& messa
 }
 
 bool cTSWinProcWitchSpellbook::onCommand(cIGZWin* window, const cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData1) {
     case 0x287259f6:
         return onBtnClickedID(window, message);
     case 0x1949781a:
-        if (message.data == 0x7000) CastSpell();
+        if (message.mData2 == 0x7000) CastSpell();
         break;
     }
     return false;
@@ -439,7 +326,7 @@ bool cTSWinProcWitchSpellbook::onCommand(cIGZWin* window, const cGZMessage& mess
 
 bool cTSWinProcWitchSpellbook::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
     if (window) {
-        switch (message.data) {
+        switch (message.mData2) {
         case 0xaaaa:
             return OnCancel();
         case 4:
@@ -502,7 +389,7 @@ bool cTSWinProcWitchSpellbook::Show() {
             dialog->SetVisible(0);
             cIGZWin* window = dialog->GetChild(0);
             if (window) {
-                if (window->GetParentWindow()) window->GetParentWindow()->ChildRemove(window);
+                if (window->GetParentWindow()) window->GetParentWindow()->RemoveChild(window);
                 cRZAutoRefCount<cIGZWinProcOwner> owner;
                 if (window->QueryInterface(0x5386d516, (void**)owner.AsPPObj())) owner->SetWinProc(this);
             }

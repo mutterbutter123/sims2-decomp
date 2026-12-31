@@ -1,5 +1,6 @@
 // cTSWinSceneGraph: the window that shows the 3D scene.
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 struct cRZRect {  // guess
     long left, top, right, bottom;
@@ -521,8 +522,6 @@ public:
     virtual void GetCursorPosition(long& x, long& y);
 };
 
-class cIGZMessageTarget2 : public cIGZUnknown {};  // guess
-
 class cTSWinSceneGraph : public cGZWin,
                          public nGZEvent::cAbstractBehaviorTypeT<cITSWinSceneGraph, nGZEvent::cRefSingleThreaded>,
                          public cIGZMessageTarget2 {
@@ -618,7 +617,6 @@ void cTSWinSceneGraph::GetCursorPosition(long& x, long& y) {
     y = mCursor.y;
 }
 
-
 long cTSWinSceneGraph::PickSurfaceOrWall(long a, long b, long c) {
     return PickSurfaceOrWallHelper(a, b, 0, c);
 }
@@ -669,7 +667,6 @@ long cTSWinSceneGraph::PickFence(long a, long b, long c) {
 long cTSWinSceneGraph::PickAwning(long a, long b, long c) {
     return PickAwningHelper(a, b, c, 0);
 }
-
 
 void cTSWinSceneGraph::Win120(long a, long b, long c) {
     cGZWin::Win120(a, b, c);
