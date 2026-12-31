@@ -71,6 +71,15 @@ cAttributeIDList cAbstractBehaviorTypeT<T, Ref>::AttributeIDs() {
 }
 
 template <class T, class Ref>
+cAttributeInfo cAbstractBehaviorTypeT<T, Ref>::sDefaultAttributeInfo;
+
+template <class T, class Ref>
+cAttributeInfo cAbstractBehaviorTypeT<T, Ref>::AttributeInfo(unsigned long id) {
+    typename tAttributeMap::iterator it = Attributes().find(id);
+    return it != Attributes().end() ? it->second : sDefaultAttributeInfo;
+}
+
+template <class T, class Ref>
 bool cAbstractBehaviorTypeT<T, Ref>::Behavior06(uint32 type, uint32 data, uint32 header) {
     bool asked = false;
     bool result = true;

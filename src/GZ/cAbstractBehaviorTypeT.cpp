@@ -16,6 +16,7 @@ namespace nGZSceneGraph {
 class cILight : public nGZEvent::cIAbstractBehaviorType {};
 class cIStandardLight : public nGZEvent::cIAbstractBehaviorType {};
 class cIGeometryNode : public nGZEvent::cIAbstractBehaviorType {};
+class cIGeometryBuilderV : public nGZEvent::cIAbstractBehaviorType {};
 class cIDrawStateLight : public nGZEvent::cIAbstractBehaviorType {};
 class cILinearFogLight : public nGZEvent::cIAbstractBehaviorType {};
 class cITextureLight : public nGZEvent::cIAbstractBehaviorType {};
@@ -29,6 +30,61 @@ class cITSCameraSmoothFirstPersonController : public nGZEvent::cIAbstractBehavio
 class cITSConfigDeviceSettings : public nGZEvent::cIAbstractBehaviorType {};
 class cITSCameraControllerManager : public nGZEvent::cIAbstractBehaviorType {};
 class cITSConfigurationChangeManager : public nGZEvent::cIAbstractBehaviorType {};
+
+namespace nGZEvent {
+
+// The attributes that every behavior type has; each entry registers one when it is constructed.
+template <class Behavior>
+struct cConnectionChangedEntry {  // guess
+    // Not matching yet
+    cConnectionChangedEntry() {
+        cAttributeInfo info(0x5b51e806, "ConnectionChanged", 1, 0xdb27d6d4, 2, 4);
+        Behavior::Attributes(0x5b51e806, info);
+    }
+};
+
+template <class Behavior>
+struct cAttributeInfosUpdatedEntry {  // guess
+    cAttributeInfosUpdatedEntry() {
+        cAttributeInfo info(0xe9dd42cf, "AttributeInfosUpdated", 1, 0x7b256782, 2, 0xc);
+        Behavior::Attributes(0xe9dd42cf, info);
+    }
+};
+
+template <class Behavior>
+struct cBehaviorAttributes {  // guess
+    cConnectionChangedEntry<Behavior> mConnectionChanged;          // guess
+    cAttributeInfosUpdatedEntry<Behavior> mAttributeInfosUpdated;  // guess
+};
+
+// Creates the entries of a behavior type once; their constructors fill its attribute map.
+template <class Entries>
+// Not matching yet
+void RegisterAttributes() {  // guess
+    static bool sbRegistered = false;
+    if (!sbRegistered) {
+        sbRegistered = true;
+        static Entries* sEntries = new Entries();
+    }
+}
+
+// Not matching yet
+inline std::map<unsigned long, cAttributeInfo>& InheritedEventAttributes() {  // guess
+    static std::map<unsigned long, cAttributeInfo> sAttributes;
+    return sAttributes;
+}
+
+template <class T, class Ref>
+// Not matching yet
+typename cAbstractBehaviorTypeT<T, Ref>::tAttributeMap& cAbstractBehaviorTypeT<T, Ref>::Attributes(
+    unsigned long id, const cAttributeInfo& info) {
+    RegisterAttributes<cBehaviorAttributes<cAbstractBehaviorTypeT<T, Ref> > >();
+    static tAttributeMap sAttributes(InheritedEventAttributes());
+    if (id) sAttributes[id] = cAttributeInfo(info);
+    return sAttributes;
+}
+
+}
 
 template void nGZEvent::cAbstractBehaviorTypeT<nGZEvent::cIAbstractBehaviorType, nGZEvent::cRefMultiThreaded>::Behavior05(
     uint32, uint32, const nGZEvent::cIEventHeader&);
@@ -158,3 +214,66 @@ template void nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, nGZEven
     uint32, uint32, const nGZEvent::cIEventHeader&);
 template void nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, nGZEvent::cRefMultiThreaded>::Behavior05(
     uint32, uint32, const nGZEvent::cIEventHeader&);
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZEvent::cIAbstractBehaviorType, nGZEvent::cRefMultiThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIDraw2D, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, nGZEvent::cRefMultiThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, nGZEvent::cRefMultiThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIDeviceDX, nGZEvent::cRefMultiThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nTSSG::cITSSGSystem, nGZEvent::cRefMultiThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nTSSG::cICameraEffectsSupport, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cILight, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryNode, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryBuilderV, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIStandardLight, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIShape, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIObjectGraphNode, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIDisplayList, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIMaterialManager, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cITextureManager, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<cITSConfigDeviceSettings, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<cITSCameraControllerManager, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<cITSConfigurationChangeManager, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZEvent::cIAbstractBehaviorType, nGZEvent::cRefMultiThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZEvent::cIAbstractBehaviorType, nGZEvent::cRefMultiThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIDraw2D, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIDraw2D, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, nGZEvent::cRefMultiThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, nGZEvent::cRefMultiThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, nGZEvent::cRefMultiThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, nGZEvent::cRefMultiThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIDeviceDX, nGZEvent::cRefMultiThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIDeviceDX, nGZEvent::cRefMultiThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nTSSG::cITSSGSystem, nGZEvent::cRefMultiThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nTSSG::cITSSGSystem, nGZEvent::cRefMultiThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nTSSG::cICameraEffectsSupport, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nTSSG::cICameraEffectsSupport, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cILight, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cILight, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryNode, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryNode, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryBuilderV, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryBuilderV, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIStandardLight, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIStandardLight, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIShape, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIShape, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIObjectGraphNode, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIObjectGraphNode, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIDisplayList, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIDisplayList, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIMaterialManager, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIMaterialManager, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cITextureManager, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cITextureManager, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<cITSConfigDeviceSettings, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<cITSConfigDeviceSettings, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<cITSCameraControllerManager, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<cITSCameraControllerManager, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<cITSConfigurationChangeManager, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template uint32 nGZEvent::cAbstractBehaviorTypeT<cITSConfigurationChangeManager, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cICompositionTreeNode, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIResourceNode, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIShapeRefNode, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cILightRefNode, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIViewerRefNode, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIDrawStateLight, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);

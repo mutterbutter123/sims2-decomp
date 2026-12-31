@@ -32,3 +32,7 @@ template uint32 nGZEvent::cAbstractBehaviorTypeT<cITSScreenGrabber, nGZEvent::cR
 template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<cITSScreenGrabber, nGZEvent::cRefSingleThreaded>::AttributeIDs();
 template uint32 nGZEvent::cAbstractBehaviorTypeT<cITSMainToolbarEventSink, nGZEvent::cRefSingleThreaded>::NumAttributes();
 template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<cITSMainToolbarEventSink, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<cITSAudioSoundManager, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<cITSWinSceneGraph, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<cITSScreenGrabber, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<cITSMainToolbarEventSink, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);

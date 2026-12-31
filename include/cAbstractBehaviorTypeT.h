@@ -37,8 +37,11 @@ public:
     virtual cAttributeInfo AttributeInfo(unsigned long id);
 
     typedef std::map<unsigned long, cAttributeInfo> tAttributeMap;  // guess
-    static tAttributeMap& Attributes();                                             // guess
+    static tAttributeMap& Attributes(unsigned long id, const cAttributeInfo& info);  // guess
+    static tAttributeMap& Attributes() { return Attributes(0, cAttributeInfo()); }  // guess
     static cIEventManager* GetEventManager();  // guess
+
+    static cAttributeInfo sDefaultAttributeInfo;  // guess
 
     int mRefCount;  // guess
 };
