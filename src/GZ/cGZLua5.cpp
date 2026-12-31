@@ -212,7 +212,7 @@ public:
     virtual int Load(lua_Reader reader, void* data, const char* name);  // guess
     virtual int LoadFile(char* fileName);  // guess
     virtual int LoadString(char* text);  // guess
-    virtual void LuaThread79();  // guess
+    virtual int LoadBuffer(char* text, uint32 size, char* chunkName);  // guess
     virtual bool GetFunctionInfo(int index, void* out);  // guess
     virtual void Error(char* message);  // guess
     virtual int Next(int index);  // guess
@@ -224,7 +224,7 @@ public:
     virtual int Ref();  // guess
     virtual void GetRef(int reference);  // guess
     virtual void Unref(int reference);  // guess
-    virtual void LuaThread91();  // guess
+    virtual int GetTag(int index);  // guess
     virtual void GetTagMethod(int tag, char* event);  // guess
     virtual void SetTagMethod(int tag, char* event);  // guess
     virtual int NewTag();  // guess
@@ -313,7 +313,9 @@ public:
     virtual void NewTable();  // guess
     virtual int LoadFile(char* fileName);  // guess
     virtual int LoadString(char* text);  // guess
+    virtual int LoadBuffer(char* text, uint32 size, char* chunkName);  // guess
     virtual void Unref(int reference);  // guess
+    virtual int GetTag(int index);  // guess
     virtual void* ToPointer(int index);  // guess
     virtual char* ToString(int index);  // guess
     virtual void* ToThread(int index);  // guess
@@ -438,6 +440,7 @@ public:
 int TagCopyCallback(lua_State*);  // guess
 int TagSetCallback(lua_State*);  // guess
 int TagGetCallback(lua_State*);  // guess
+int LuaGetTagCallback(lua_State*);  // guess
 
 int cGZLua5Thread::UpvalueIndex(int upvalue) {
     cGZLuaAutoLock lock;
@@ -1034,6 +1037,39 @@ int cGZLua5Thread::LoadFile(char* fileName) {
 int cGZLua5Thread::LoadString(char* text) {
     cGZLuaAutoLock lock;
     int status = luaL_loadbuffer(mState, text, strlen(text), text);
+    if (status && Type(-1) == 4) {
+        const char* description = ToString(-1);
+        cIGZLua5* lua = LuaThread3();
+        if (lua) {
+            tLuaErrorReporter reporter = lua->GetErrorReporter();
+            if (reporter)
+                reporter(this, status, description);
+        }
+    }
+    return status;
+}
+
+int cGZLua5Thread::GetTag(int index) {
+    cGZLuaAutoLock lock;
+    lua_pushvalue(mState, index);
+    lua_pushvalue(mState, -1);
+    PushCClosure(LuaGetTagCallback, 0);
+    lua_replace(mState, -3);
+    int tag = LuaThread72(1, 1, 0, 1);
+    if (tag == 0) {
+        tag = static_cast<int>(lua_tonumber(mState, -1));
+        lua_settop(mState, -2);
+        if (tag == 0)
+            tag = -1;
+    } else {
+        tag = -1;
+    }
+    return tag;
+}
+
+int cGZLua5Thread::LoadBuffer(char* text, uint32 size, char* chunkName) {
+    cGZLuaAutoLock lock;
+    int status = luaL_loadbuffer(mState, text, size, chunkName);
     if (status && Type(-1) == 4) {
         const char* description = ToString(-1);
         cIGZLua5* lua = LuaThread3();

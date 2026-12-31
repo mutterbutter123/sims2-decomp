@@ -195,7 +195,6 @@ bool cTSWinProcAspirationDescription::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-// Not matching yet
 bool cTSWinProcAspirationDescription::onAttach(cIGZWin* window, const cGZMessage& message) {
     if (cTSWinProcPopup::onAttach(window, message)) {
         mHeight = mWindow->GetHeight();
@@ -203,8 +202,8 @@ bool cTSWinProcAspirationDescription::onAttach(cIGZWin* window, const cGZMessage
         if (mList) {
             AttachCollectionList(mWindow, 0xa3, mList);
             mMargin = mHeight - mList->AsIGZWin()->GetBottom();
-            return true;
         }
+        return true;
     }
     return false;
 }

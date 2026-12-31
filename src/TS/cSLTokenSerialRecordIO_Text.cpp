@@ -255,6 +255,22 @@ bool cSLTokenSerialRecordIO_Text::ReadUint32(uint32& value) {
     return ReadNumber(value, ',');
 }
 
+bool cSLTokenSerialRecordIO_Text::ReadNumber(uint32& value, char delimiter) {
+    cRZString token;
+    bool ok = GetToken(token, delimiter);
+    if (ok) {
+        switch (sscanf(token.c_str(), "%u", &value)) {
+        case 1:
+            break;
+        case EOF:
+        default:
+            ok = false;
+            value = 0;
+        }
+    }
+    return ok;
+}
+
 bool cSLTokenSerialRecordIO_Text::WriteKey(const cIGZString& name, const SLKey& value) {
     cRZString token;
     token.Sprintf("%c%c%s[ %d, %d, %d ]= ", 13, 10, name.ToChar(), value.mId, value.mPart1, value.mPart2);

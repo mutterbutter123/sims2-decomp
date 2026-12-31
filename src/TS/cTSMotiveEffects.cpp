@@ -23,6 +23,8 @@ class cITSMotiveCurve : public cIGZUnknown {  // guess
 public:
     virtual cITSPiecewiseFunction* AsITSPiecewiseFunction();
     virtual void SetMotiveNumber(long number);
+    virtual void CurveUnknown05();                 // guess
+    virtual float Evaluate(float value);           // guess
 };
 
 class cITSMotiveCurveSet : public cIGZUnknown {
@@ -33,7 +35,7 @@ public:
     virtual void SetUnknown06() = 0;
     virtual void SetUnknown07() = 0;
     virtual long GetCurveCount() = 0;
-    virtual void SetUnknown09() = 0;
+    virtual cITSMotiveCurve* GetCurveSlot09(long index) = 0;  // guess
     virtual cITSMotiveCurve* GetCurve(long index) = 0;
 };
 
@@ -48,7 +50,7 @@ public:
     virtual void SetUnknown06();
     virtual void SetUnknown07();
     virtual long GetCurveCount();
-    virtual void SetUnknown09();
+    virtual cITSMotiveCurve* GetCurveSlot09(long index);  // guess
     virtual cITSMotiveCurve* GetCurve(long index);
     virtual ~cTSMotiveCurveSet();
 
@@ -63,6 +65,27 @@ public:
 };
 
 class cITSMotives : public cIGZUnknown {  // guess
+public:
+    virtual void MotiveUnknown03();                // guess
+    virtual void MotiveUnknown04();                // guess
+    virtual void MotiveUnknown05();                // guess
+    virtual void MotiveUnknown06();                // guess
+    virtual void MotiveUnknown07();                // guess
+    virtual void MotiveUnknown08();                // guess
+    virtual float GetMotiveWeight(long index);     // guess
+};
+
+class cITSMotiveTarget : public cIGZUnknown {  // guess
+public:
+    virtual void TargetUnknown03();                // guess
+    virtual void TargetUnknown04();                // guess
+    virtual void TargetUnknown05();                // guess
+    virtual bool ShouldCompute(long index);        // guess
+    virtual void TargetUnknown07();                // guess
+    virtual void TargetUnknown08();                // guess
+    virtual void TargetUnknown09();                // guess
+    virtual void TargetUnknown10();                // guess
+    virtual void SetMotiveDerivative(long index, float value);  // guess
 };
 
 class cITSPerson : public cIGZUnknown {
@@ -111,6 +134,10 @@ public:
     virtual void EffectsUnknown03() = 0;
     virtual bool Init(cITSPerson* person) = 0;
     virtual bool Shutdown() = 0;
+    virtual void EffectsUnknown06() = 0;
+    virtual void EffectsUnknown07() = 0;
+    virtual void EffectsUnknown08() = 0;
+    virtual void ComputeMotiveDerivatives(void* out) = 0;
 };
 
 class cTSMotiveEffects : public cTSMotiveCurveArray<16>, public cITSMotiveEffects {
@@ -122,6 +149,10 @@ public:
     virtual void EffectsUnknown03();
     virtual bool Init(cITSPerson* person);
     virtual bool Shutdown();
+    virtual void EffectsUnknown06();
+    virtual void EffectsUnknown07();
+    virtual void EffectsUnknown08();
+    virtual void ComputeMotiveDerivatives(void* out);
     virtual ~cTSMotiveEffects() {}
 
     cRefHolder<cITSPerson> mPerson;    // guess
@@ -156,4 +187,17 @@ bool cTSMotiveEffects::Shutdown() {
     mPerson = 0;
     mMotives = 0;
     return true;
+}
+
+void cTSMotiveEffects::ComputeMotiveDerivatives(void* out) {
+    cITSMotiveTarget* target = static_cast<cITSMotiveTarget*>(out);
+    long count = GetCurveCount();
+    for (long i = 0; i < count; i++) {
+        if (!target->ShouldCompute(i)) continue;
+        if (i == 4) continue;
+        if (i == 3) continue;
+        cITSMotiveCurve* curve = GetCurveSlot09(i);
+        float base = mMotives->GetMotiveWeight(i);
+        target->SetMotiveDerivative(i, curve->Evaluate(base + 1.0f) - curve->Evaluate(base));
+    }
 }
