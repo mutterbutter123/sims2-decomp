@@ -265,6 +265,7 @@ bool cTSSkinCatalog::RemoveResource(cITSSkinResource* resource) {
     cSkinEntryRef<cITSSkinResource> hold(resource);
     cGZPersistResourceKey key = resource->GetKey();
     if (!key.mInstance || !key.mGroup) return false;
+    if (resource->GetType() == 1) return false;
     cITSStateRegistry* registry = GetStateRegistry();
     cIStateRecord* record = 0;
     registry->GetStore()->FindRecord(key, &record);
