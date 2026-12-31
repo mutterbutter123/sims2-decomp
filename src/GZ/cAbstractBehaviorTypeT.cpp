@@ -934,3 +934,17 @@ template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIDeviceDX, nGZEve
 template uint32 nGZEvent::cAbstractBehaviorTypeT<nTSSG::cITSSGSystem, nGZEvent::cRefMultiThreaded>::Release();
 template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cExtensionV, nGZEvent::cRefSingleThreaded>::Release();
 template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryBuilderV, nGZEvent::cRefSingleThreaded>::Release();
+template nGZEvent::cAbstractBehaviorTypeT<nTSSG::cITSSGSystem,nGZEvent::cRefMultiThreaded>::cAbstractBehaviorTypeT();
+template nGZEvent::cAbstractBehaviorTypeT<nTSSG::cICameraEffectsSupport,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryNode,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIExplicitBoundNode,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIObjectGraphNode,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIDisplayList,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIMaterialManager,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cITextureManager,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template nGZEvent::cAbstractBehaviorTypeT<cITSCameraSmoothFirstPersonController,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template nGZEvent::cAbstractBehaviorTypeT<cITSConfigDeviceSettings,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template nGZEvent::cAbstractBehaviorTypeT<cITSCameraControllerManager,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template nGZEvent::cAbstractBehaviorTypeT<cGenericControllerV,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cExtensionV,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryBuilderV,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
