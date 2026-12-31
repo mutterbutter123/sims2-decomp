@@ -13,6 +13,14 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual void SetType(uint32 type);
+    virtual void SetData1(uint32 data);
+    virtual void SetData2(uint32 data);
+    virtual void SetData3(uint32 data);
+    virtual void SetData4(uint32 data);
+    // guess: the real base class lives in cRZMessage2Standard.cpp; only its
+    // layout and out-of-line destructor matter here.
+    virtual ~cRZMessage2Standard();
 
     char mUnknown04[0x28];  // guess
 };
@@ -24,22 +32,61 @@ public:
     virtual void SetValue(uint32 value) = 0;  // guess
 };
 
+// guess: the sound event objects are carved out of a fixed-size block pool that
+// is guarded by a critical section; both globals are unnamed in the game.
+class cRZCriticalSection {  // guess
+public:
+    virtual void Unknown00();
+    virtual void Lock();  // guess
+    virtual void Unlock();  // guess
+};
+
+class cSoundInstancePool {  // guess
+public:
+    void* Alloc();
+    void Free(void* block);
+};
+
+extern cRZCriticalSection gSndEventLock;  // guess
+extern cSoundInstancePool gSndEventPool;  // guess
+
+class cRZAutoLock {  // guess
+public:
+    cRZAutoLock(cRZCriticalSection* lock) : mpLock(lock) { mpLock->Lock(); }
+    ~cRZAutoLock() { mpLock->Unlock(); }
+
+    cRZCriticalSection* mpLock;
+};
+
 class cGZSndEventStd : public cRZMessage2Standard, public cIGZSndEventStd {
 public:
-    cGZSndEventStd();
+    // The game's symbols.json records the constructors and operator new under
+    // the name cGZSndEvent (a different class), so they cannot be defined here.
+    static void operator delete(void* ptr, size_t size);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual ~cGZSndEventStd();
     virtual void SetValue(uint32 value);
-    static void operator delete(void* ptr, size_t size);
 
     uint32 mValue;    // guess
     bool mbHasValue;  // guess
 };
 
-// guess: stands in for the constructor, so the vtables are emitted here
-cGZSndEventStd::cGZSndEventStd() {}
+void cGZSndEventStd::operator delete(void* ptr, size_t size) {
+    if (!ptr)
+        return;
+    if (size == sizeof(cGZSndEventStd)) {
+        cRZAutoLock lock(&gSndEventLock);
+        gSndEventPool.Free(ptr);
+    } else {
+        ::operator delete(ptr);
+    }
+}
+
+// The game's destructor only resets the two vftables and tail-calls the base
+// destructor, so it has no body of its own.
+cGZSndEventStd::~cGZSndEventStd() {}
 
 bool cGZSndEventStd::QueryInterface(uint32 id, void** out) {
     if (id == 0x5b523ba4) {  // guess: cIGZSndEventStd id
