@@ -25292,11 +25292,13 @@
  "src/TSUI/cTSWinProcBaseUIDialog.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcBaseUIDialog@@QAE@XZ": "a07baa07",
    "??1cTSWinProcBaseUIDialog@@UAE@XZ": "a06c969d",
    "??_GcTSWinProcBaseUIDialog@@UAEPAXI@Z": "a07baa3d",
    "?Display@cTSWinProcBaseUIDialog@@QAEJI@Z": "a07baa5c"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcBaseUIDialog@@QAE@XZ": "a0d69721",
    "__ehhandler$??1cTSWinProcBaseUIDialog@@UAE@XZ": "a0d18e90"
   },
   "profile": "cpp_size"
