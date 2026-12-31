@@ -154,6 +154,16 @@ public:
     cITSObjectDialog* mPtr;  // guess
 };
 
+class cVariantRef {  // guess
+public:
+    // Not matching yet
+    ~cVariantRef() {
+        if (mPtr) mPtr->Release();
+    }
+    cVariantRef& operator=(cIGZUnknown* other);
+    cIGZUnknown* mPtr;
+};
+
 class cTSObjectDialog : public cITSObjectDialog {
 public:
     cTSObjectDialog();
@@ -174,9 +184,15 @@ public:
     uint32 mRefCount;                                  // +0x04 // guess
     cITSObject* mObject;                               // +0x08 // guess
     cITSObjectSelector* mSelector;                     // +0x0c // guess
-    char mUnknown10[0xa4];                             // +0x10 // guess
-    std::string mResultText;                           // +0xb4 // guess
-    char mUnknownCC[0x1c];                             // +0xcc // guess
+    cRZString mUnknown10;                              // +0x10 // guess
+    cRZString mUnknown30;                              // +0x30 // guess
+    cRZString mUnknown50;                              // +0x50 // guess
+    cRZString mUnknown70;                              // +0x70 // guess
+    cRZString mUnknown90;                              // +0x90 // guess
+    cRZString mResultText;                             // +0xb0 // guess
+    char mUnknownD0[4];                                // +0xd0 // guess
+    cVariantRef mUnknownD4;                            // +0xd4 // guess
+    char mUnknownD8[0x10];                             // +0xd8 // guess
     bool mbUseButtonFive;                              // +0xe8 // guess
     bool mbModeless;                                   // +0xe9 // guess
     uint32 mUnknownEC;                                 // +0xec // guess
@@ -187,10 +203,10 @@ public:
 // guess: stands in for the constructor, so the vtable is emitted here
 cTSObjectDialog::cTSObjectDialog() {}
 
-// Defining the destructor emits the deleting destructor matched here; the
-// destructor body itself is not matched yet.
-// Not matching yet
-cTSObjectDialog::~cTSObjectDialog() {}
+cTSObjectDialog::~cTSObjectDialog() {
+    mUnknownD4 = 0;
+    mDialog = 0;
+}
 
 bool cTSObjectDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

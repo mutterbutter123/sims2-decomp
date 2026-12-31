@@ -195,6 +195,9 @@ public:
     void ResetDocument();                        // guess
     void SetParseState(long state);              // guess
     bool ParseSGMLDocument();                    // guess
+    void ParseHead();                            // guess
+    void ParseBody();                            // guess
+    void Unload();                               // guess
     void BuildLayout(cRZString& url, cHTMLLayoutRoot* root);  // guess
     void InitTagList();                          // guess
     void FinishLayout();                         // guess
@@ -302,6 +305,21 @@ bool cHTMLDocument::Reparse() {
 void cHTMLDocument::SetOriginalBaseURL(const cRZString& url) {
     SetBaseURL(url);
     Reparse();
+}
+
+bool cHTMLDocument::ParseSGMLDocument() {
+    mRoot = new cHTMLLayoutRoot(sColor21, sColor22, sColor23);
+    AbortAllImageRequests();
+    if (mDocumentType == 4)
+        SetParseState(0);
+    ParseHead();
+    AbortAllImageRequests();
+    SetParseState(0);
+    ParseBody();
+    SetParseState(1);
+    if (mDocumentType != 5)
+        Unload();
+    return true;
 }
 
 bool cHTMLDocument::ParseHTMLDocument() {

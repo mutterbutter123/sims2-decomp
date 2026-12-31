@@ -227,6 +227,8 @@ public:
 class cIGZWinBMP : public cIGZUnknown {  // guess
 public:
     virtual cIGZWin* AsIGZWin();  // guess
+    virtual void Bmp04();
+    virtual void SetFlag(uint32 flag, bool value);  // guess
 };
 
 class cIGZBuffer : public cIGZUnknown {};  // guess
@@ -509,4 +511,13 @@ void cTSWinProcNeighborhoodThumbnail::SetNeighborhoodInfo(cITSNeighborhoodInfo* 
         mWindow->SetFlag(1, mInfo != 0);
         Refresh();
     }
+}
+
+void cTSWinProcNeighborhoodThumbnail::SetSelected(bool selected) {
+    if (mWindow) {
+        cWinMgrRef winMgr;
+        if (winMgr.mPtr) winMgr->SetFocus(mWindow);
+    }
+    if (mPictureWin) mPictureWin->SetFlag(1, selected);
+    if (!selected && mNameEdit) mNameEdit->SetSelection(0, 0);
 }
