@@ -1,5 +1,13 @@
 """Offline checks for the lookup, diff and jump stub parts of tools/ts2.py."""
+import inspect
+import json
+import os
+import re
+import sys
+import tempfile
+import types
 import unittest
+from unittest.mock import MagicMock, patch
 
 import claim
 import ts2
@@ -41,6 +49,18 @@ class Tools(unittest.TestCase):
         self.assertTrue(skip and skip <= set(ts2.project.load_index()))
         self.assertFalse(skip & set(ts2.recorded_at()))
         self.assertFalse({f"{a:08x}" for a in skip} & set(claim.remaining()))
+
+    def test_integrate_passes_every_option_add_reads(self):
+        needed = set(re.findall(r"\bargs\.(\w+)", inspect.getsource(ts2.cmd_add)))
+        # GitHub's runner has no capstone, and this command does not use it.
+        with patch.dict(sys.modules, capstone=MagicMock()):
+            import work
+        with tempfile.TemporaryDirectory() as folder, patch.object(ts2, "cmd_add") as add:
+            path = os.path.join(folder, "m.json")
+            with open(path, "w") as f:
+                json.dump([dict(source="src/a.cpp", profile="cpp", functions={"?f@@YAXXZ": "a0001000"})], f)
+            work.cmd_integrate(types.SimpleNamespace(manifests=[path]))
+        self.assertLessEqual(needed, set(vars(add.call_args.args[0])))
 
     def test_two_places_are_never_guessed(self):
         func = Func("?F@A@@W3AEXXZ", b"\xe9" + bytes(4), [Ref(1, 0x14, "k", False, None, 0)], None)
