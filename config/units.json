@@ -26376,6 +26376,7 @@
    "??$_Freenode@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@PAX@std@@@1@PAU01@@Z": "a0213e70",
    "??$_Lower_bound_duplicate@VcRZString@@@?$_Tree@V?$_Tmap_traits@VcRZString@@IUcRZStringLessNoCase@@V?$allocator@U?$pair@$$CBVcRZString@@I@std@@@std@@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@U?$pair@$$CBVcRZString@@I@std@@PAX@1@ABVcRZString@@@Z": "a0725490",
    "??0?$allocator@D@std@@QAE@XZ": "a01413e0",
+   "??0cTSUIService@@QAE@XZ": "a075f30d",
    "??1?$_List_node_emplace_op2@V?$allocator@U?$_List_node@VcTSUIThumbCacheEntry@@PAX@std@@@std@@@std@@QAE@XZ": "a0725724",
    "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ": "a014147b",
    "??1cTSUIThumbnailService@@UAE@XZ": "a0725791",
@@ -32003,6 +32004,7 @@
    "?QueryInterface@cTSWinProcPanelRewards@@WBE@AE_NIPAPAX@Z": "a066b7d5",
    "?QueryInterface@cTSWinProcPanelRewards@@WBI@AE_NIPAPAX@Z": "a066b7dd",
    "?RefreshButtons@cTSWinProcPanelRewards@@UAEXXZ": "a0668ac4",
+   "?RefreshUndoRedoStatus@cTSWinProcPanelRewards@@QAEXXZ": "a066c11e",
    "?SelectTab@cTSWinProcPanelRewards@@QAEXJ_N@Z": "a066c662",
    "?SetCurrentOwner@cITSRewardsCatalog@@QAEX_NG@Z": "a066d76a",
    "?SetEnabled@cTSWinProcPanelRewards@@UAEX_N@Z": "a066d09d",
@@ -32014,6 +32016,7 @@
   },
   "locals": {
    "__ehhandler$??1cTSWinProcPanelRewards@@UAE@XZ": "a0d20530",
+   "__ehhandler$?RefreshUndoRedoStatus@cTSWinProcPanelRewards@@QAEXXZ": "a0d1fdfd",
    "__ehhandler$?SetExpanded@cTSWinProcPanelRewards@@UAEX_N@Z": "a0d56585",
    "__ehhandler$?onCommand@cTSWinProcPanelRewards@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d1ff9d"
   },
