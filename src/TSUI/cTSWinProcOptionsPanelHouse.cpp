@@ -237,10 +237,6 @@ cTSWinProcOptionsPanelHouse::cTSWinProcOptionsPanelHouse() {
     // the vtable pointers are installed and the mPanel member is zeroed.
 }
 
-// The constructor is defined out of line in src/TSUI/cTSWinProcOptionsPanelHouse_ctor.cpp:
-// the game's Create calls it out of line, so the body must not be visible here or
-// Create would inline it and stop matching.
-
 bool cTSWinProcOptionsPanelHouse::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id != 0xecc70aa2) return cTSWinProcOptionsSubPanel::QueryInterface(id, out);

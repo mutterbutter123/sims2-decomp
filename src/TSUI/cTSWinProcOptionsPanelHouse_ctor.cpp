@@ -89,5 +89,5 @@ public:
 
 cTSWinProcOptionsPanelHouse::cTSWinProcOptionsPanelHouse() {  // guess
     // The game doesn't do anything else here either: the base subpanel constructor runs,
-    // the vtable pointers are installed and the mPanel member is zeroed.
+    // the vtable pointers are installed and the mPanel member is zeroed. (probe)
 }
