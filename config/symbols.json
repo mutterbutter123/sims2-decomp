@@ -9717,6 +9717,7 @@
  "?SomeMethod@cTSPrimaryExt@@QAEX_N@Z": "a06206fc",
  "?SortRows@cTSWinListBox@@QAEXXZ": "a0b6ab00",
  "?SortUnknownHelper@@YAXPAX0JPAPAX@Z": "a09620f9",
+ "?SpeciesCodeToFlags@@YAII@Z": "a0267350",
  "?SpeciesFlagsToCode@@YAII@Z": "a0b5b700",
  "?Splat@cTerrainPaintSurface@nTSSG@@QAEXIIM@Z": "a03b9140",
  "?SplitPath@@YAXABVcRZString@@PAV1@111@Z": "a01c39bc",
