@@ -3,14 +3,14 @@ import inspect
 import json
 import os
 import re
+import sys
 import tempfile
 import types
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import claim
 import ts2
-import work
 from coff import Func, Ref
 
 
@@ -52,6 +52,9 @@ class Tools(unittest.TestCase):
 
     def test_integrate_passes_every_option_add_reads(self):
         needed = set(re.findall(r"\bargs\.(\w+)", inspect.getsource(ts2.cmd_add)))
+        # GitHub's runner has no capstone, and this command does not use it.
+        with patch.dict(sys.modules, capstone=MagicMock()):
+            import work
         with tempfile.TemporaryDirectory() as folder, patch.object(ts2, "cmd_add") as add:
             path = os.path.join(folder, "m.json")
             with open(path, "w") as f:
