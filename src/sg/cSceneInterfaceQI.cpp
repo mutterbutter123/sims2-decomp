@@ -1,4 +1,5 @@
 #include "IGZUnknown.h"
+#include "cSGStream.h"
 
 // QueryInterface of scene graph and scene animation classes.
 // Each class adds one interface to a base with the shared layout.
@@ -14,6 +15,8 @@ namespace nGZSceneGraph {
 class cGeometryBuilder : public virtual cIGZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();   // guess
+    virtual bool Write(cSGStream& stream);     // guess
     virtual void GeometryBuilder00();  // guess
 
     int mUnknown08;  // guess
@@ -24,6 +27,8 @@ namespace nGZSceneGraph {
 class cExtension : public virtual cIGZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();   // guess
+    virtual bool Write(cSGStream& stream);     // guess
     virtual void Extension00();  // guess
 
     int mUnknown08;  // guess
@@ -73,6 +78,8 @@ class cICompactorBuilder : public virtual cIGZUnknown {};  // guess
 class cCompactorBuilder : public cGeometryBuilder, public virtual cICompactorBuilder {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
 };
 
 bool cCompactorBuilder::QueryInterface(uint32 id, void** out) {
@@ -92,6 +99,8 @@ class cIAnimManager : public virtual cIGZUnknown {};  // guess
 class cAnimManager : public nGZSceneGraph::cExtension, public virtual cIAnimManager {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
 };
 
 bool cAnimManager::QueryInterface(uint32 id, void** out) {
@@ -313,3 +322,132 @@ bool cSkinExtension::QueryInterface(uint32 id, void** out) {
     return true;
 }
 }
+
+// Write methods: each writes the class record, then the base class data.
+namespace nGZSceneGraph {
+
+class cStandardLightBase {  // guess
+public:
+    virtual cResourceTypeInfo GetTypeInfo();   // guess
+    virtual bool Write(cSGStream& stream);     // guess
+};
+
+class cLightBaseT {  // guess
+public:
+    virtual cResourceTypeInfo GetTypeInfo();   // guess
+    virtual bool Write(cSGStream& stream);     // guess
+};
+
+class cPartitionNodeImpl {  // guess
+public:
+    virtual cResourceTypeInfo GetTypeInfo();   // guess
+    virtual bool Write(cSGStream& stream);     // guess
+};
+
+class cProcessDeformationsBuilder : public cGeometryBuilder {  // guess: other bases unknown
+public:
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
+};
+
+class cAmbientLight : public cStandardLightBase {  // guess: other bases unknown
+public:
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
+};
+
+class cDirectionalLight : public cStandardLightBase {  // guess: other bases unknown
+public:
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
+};
+
+class cDrawStateLight : public cLightBaseT {  // guess: other bases unknown
+public:
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
+};
+
+class cLinearFogLight : public cLightBaseT {  // guess: other bases unknown
+public:
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
+};
+
+class cLooseOctreePartitionNode : public cPartitionNodeImpl {  // guess: other bases unknown
+public:
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
+};
+
+bool cProcessDeformationsBuilder::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cProcessDeformationsBuilder::GetTypeInfo());
+    return cGeometryBuilder::Write(stream);
+}
+
+bool cAmbientLight::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cAmbientLight::GetTypeInfo());
+    return cStandardLightBase::Write(stream);
+}
+
+bool cDirectionalLight::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cDirectionalLight::GetTypeInfo());
+    return cStandardLightBase::Write(stream);
+}
+
+bool cDrawStateLight::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cDrawStateLight::GetTypeInfo());
+    return cLightBaseT::Write(stream);
+}
+
+bool cLinearFogLight::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cLinearFogLight::GetTypeInfo());
+    return cLightBaseT::Write(stream);
+}
+
+bool cLooseOctreePartitionNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cLooseOctreePartitionNode::GetTypeInfo());
+    return cPartitionNodeImpl::Write(stream);
+}
+
+bool cCompactorBuilder::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cCompactorBuilder::GetTypeInfo());
+    return cGeometryBuilder::Write(stream);
+}
+
+}  // namespace nGZSceneGraph
+
+namespace nGZSceneDBAnim {
+
+bool cAnimManager::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cAnimManager::GetTypeInfo());
+    return nGZSceneGraph::cExtension::Write(stream);
+}
+
+}  // namespace nGZSceneDBAnim
+
+namespace nTSSG {
+
+class cWaterGeometryBuilder : public nGZSceneGraph::cGeometryBuilder {  // guess: other bases unknown
+public:
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
+};
+
+class cNHoodTerrainGeometryBuilder : public nGZSceneGraph::cGeometryBuilder {  // guess: other bases unknown
+public:
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
+};
+
+bool cWaterGeometryBuilder::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cWaterGeometryBuilder::GetTypeInfo());
+    return nGZSceneGraph::cGeometryBuilder::Write(stream);
+}
+
+bool cNHoodTerrainGeometryBuilder::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cNHoodTerrainGeometryBuilder::GetTypeInfo());
+    return nGZSceneGraph::cGeometryBuilder::Write(stream);
+}
+
+}  // namespace nTSSG

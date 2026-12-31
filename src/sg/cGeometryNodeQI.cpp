@@ -1,5 +1,6 @@
 // QueryInterface of the scene graph geometry node classes.
 #include "IGZUnknown.h"
+#include "cSGStream.h"
 
 // guess: class layouts and interface names are inferred from behaviour.
 
@@ -10,6 +11,8 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();   // guess
+    virtual bool Write(cSGStream& stream);     // guess
     char mData04[0x2c];  // guess
 };
 
@@ -30,6 +33,8 @@ class cTerrainSnowGeometryNode : public nGZSceneGraph::cGeometryNode,
                                  public virtual cITSTerrainSnowGeometryNode {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
 };
 
 class cLightSnowGeometryNode : public nGZSceneGraph::cGeometryNode,
@@ -37,6 +42,8 @@ class cLightSnowGeometryNode : public nGZSceneGraph::cGeometryNode,
                                public virtual cITSLightSnowGeometryNode {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
 };
 
 class cITSFenceGeometryNode : public cIGZUnknown {};  // guess
@@ -46,6 +53,8 @@ class cFenceGeometryNode : public nGZSceneGraph::cGeometryNode,
     public virtual cITSFenceGeometryNode {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
 };
 
 class cITSNHoodFloraGeometryNode : public cIGZUnknown {};  // guess
@@ -55,6 +64,8 @@ class cNHoodFloraGeometryNode : public nGZSceneGraph::cGeometryNode,
     public virtual cITSNHoodFloraGeometryNode {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
 };
 
 class cITSFloorGeometryNode : public cIGZUnknown {};  // guess
@@ -64,6 +75,8 @@ class cFloorGeometryNode : public nGZSceneGraph::cGeometryNode,
     public virtual cITSFloorGeometryNode {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
 };
 
 class cITSMergedGeometryNode : public cIGZUnknown {};  // guess
@@ -73,6 +86,8 @@ class cMergedGeometryNode : public nGZSceneGraph::cGeometryNode,
     public virtual cITSMergedGeometryNode {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
 };
 
 class cITSPoolGeometryNode : public cIGZUnknown {};  // guess
@@ -82,6 +97,8 @@ class cPoolGeometryNode : public nGZSceneGraph::cGeometryNode,
     public virtual cITSPoolGeometryNode {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
 };
 
 class cITSFloorThicknessGeometryNode : public cIGZUnknown {};  // guess
@@ -91,6 +108,8 @@ class cFloorThicknessGeometryNode : public nGZSceneGraph::cGeometryNode,
     public virtual cITSFloorThicknessGeometryNode {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
 };
 
 class cITSWallGeometryNode : public cIGZUnknown {};  // guess
@@ -100,6 +119,32 @@ class cWallGeometryNode : public nGZSceneGraph::cGeometryNode,
     public virtual cITSWallGeometryNode {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
+};
+
+class cRugGeometryNode : public nGZSceneGraph::cGeometryNode {  // guess: other bases unknown
+public:
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
+};
+
+class cCurvedPoolGeometryNode : public nGZSceneGraph::cGeometryNode {  // guess: other bases unknown
+public:
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
+};
+
+class cTerrainCutoutObjectGeometryNode : public nGZSceneGraph::cGeometryNode {  // guess: other bases unknown
+public:
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
+};
+
+class cAwningGeometryNode : public nGZSceneGraph::cGeometryNode {  // guess: other bases unknown
+public:
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
 };
 
 bool cTerrainSnowGeometryNode::QueryInterface(uint32 id, void** out) {
@@ -190,6 +235,71 @@ bool cWallGeometryNode::QueryInterface(uint32 id, void** out) {
     *out = static_cast<cITSWallGeometryNode*>(this);
     static_cast<cITSWallGeometryNode&>(*this).AddRef();
     return true;
+}
+
+bool cFloorGeometryNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cFloorGeometryNode::GetTypeInfo());
+    return nGZSceneGraph::cGeometryNode::Write(stream);
+}
+
+bool cFloorThicknessGeometryNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cFloorThicknessGeometryNode::GetTypeInfo());
+    return nGZSceneGraph::cGeometryNode::Write(stream);
+}
+
+bool cTerrainSnowGeometryNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cTerrainSnowGeometryNode::GetTypeInfo());
+    return nGZSceneGraph::cGeometryNode::Write(stream);
+}
+
+bool cLightSnowGeometryNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cLightSnowGeometryNode::GetTypeInfo());
+    return nGZSceneGraph::cGeometryNode::Write(stream);
+}
+
+bool cWallGeometryNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cWallGeometryNode::GetTypeInfo());
+    return nGZSceneGraph::cGeometryNode::Write(stream);
+}
+
+bool cFenceGeometryNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cFenceGeometryNode::GetTypeInfo());
+    return nGZSceneGraph::cGeometryNode::Write(stream);
+}
+
+bool cNHoodFloraGeometryNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cNHoodFloraGeometryNode::GetTypeInfo());
+    return nGZSceneGraph::cGeometryNode::Write(stream);
+}
+
+bool cMergedGeometryNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cMergedGeometryNode::GetTypeInfo());
+    return nGZSceneGraph::cGeometryNode::Write(stream);
+}
+
+bool cPoolGeometryNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cPoolGeometryNode::GetTypeInfo());
+    return nGZSceneGraph::cGeometryNode::Write(stream);
+}
+
+bool cRugGeometryNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cRugGeometryNode::GetTypeInfo());
+    return nGZSceneGraph::cGeometryNode::Write(stream);
+}
+
+bool cCurvedPoolGeometryNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cCurvedPoolGeometryNode::GetTypeInfo());
+    return nGZSceneGraph::cGeometryNode::Write(stream);
+}
+
+bool cTerrainCutoutObjectGeometryNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cTerrainCutoutObjectGeometryNode::GetTypeInfo());
+    return nGZSceneGraph::cGeometryNode::Write(stream);
+}
+
+bool cAwningGeometryNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cAwningGeometryNode::GetTypeInfo());
+    return nGZSceneGraph::cGeometryNode::Write(stream);
 }
 
 }  // namespace nTSSG

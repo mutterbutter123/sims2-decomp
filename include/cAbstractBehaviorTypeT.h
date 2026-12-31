@@ -38,6 +38,7 @@ public:
 namespace nGZSceneGraph {
 class cIObjectGraphNode : public nGZEvent::cIAbstractBehaviorType {};
 class cICompositionTreeNode : public cIObjectGraphNode {};
+class cIResourceNode : public cICompositionTreeNode {};
 class cITransformNode : public cICompositionTreeNode {};
 class cIBoundedNode : public cITransformNode {};
 class cIExplicitBoundNode : public cIBoundedNode {};
