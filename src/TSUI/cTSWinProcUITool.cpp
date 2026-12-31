@@ -136,10 +136,16 @@ public:
     virtual void Tree44();
     virtual void Tree45();
     virtual void Tree46();
-    virtual void Tree47();
+    virtual void Tree47(uint32 node);  // guess
     virtual void Tree48();
     virtual void Tree49();
     virtual bool GetNodeData(uint32 node, cIGZString& name, void** data);  // guess
+    virtual void Tree50();  // guess
+    virtual void Tree51();  // guess
+    virtual void Tree52();  // guess
+    virtual void Tree53();  // guess
+    virtual void Tree54();  // guess
+    virtual void Tree55(uint32 node, bool value);  // guess
 };
 
 class cIGZWinButton : public cIGZUnknown {  // guess
@@ -266,6 +272,7 @@ public:
     void OpenTreeToWindow(cIGZWin* window);  // guess
     void SetCurrentWindow(cIGZWin* window);  // guess
     void Refresh();                          // guess
+    int FindNode(cIGZWin* window, uint32 flag);  // guess
 
     cIGZWin* mRoot;                                  // guess
     cIGZWin* mCurrentWindow;                         // guess
@@ -404,3 +411,7 @@ bool cTSWinProcUITool::onTick(cIGZWin* window) {
     }
     return true;
 }
+
+// OpenTreeToWindow lives in cTSWinProcUITool_OpenTreeToWindow.cpp: defining it
+// here lets the compiler inline it into onCommand/onTick, which changes those
+// functions' bytes (the game calls it out of line).
