@@ -157,3 +157,11 @@ template uint32 nGZEvent::cAbstractBehaviorTypeT<cITSWinSceneGraph, nGZEvent::cR
 template uint32 nGZEvent::cAbstractBehaviorTypeT<cITSScreenGrabber, nGZEvent::cRefSingleThreaded>::Release();
 template uint32 nGZEvent::cAbstractBehaviorTypeT<cITSMainToolbarEventSink, nGZEvent::cRefSingleThreaded>::Release();
 template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZEvent::cIAbstractBehaviorType, nGZEvent::cRefSingleThreaded>::AddRef();
+template void nGZEvent::cAbstractBehaviorTypeT<cITSAudioSoundManager, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<cITSWinSceneGraph, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<cITSScreenGrabber, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<cITSMainToolbarEventSink, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);

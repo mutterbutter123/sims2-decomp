@@ -5,6 +5,7 @@
 #include "cAbstractBehaviorTypeTEntries.h"
 #include "cAttributeIDList.h"
 #include "cRZAutoRefCount.h"
+#include "cSGResource.h"
 
 template <class T>
 // Not matching yet
@@ -18,16 +19,8 @@ cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
     return *this;
 }
 
-class cIGZPersistSerializableReferent : public cIGZUnknown {};
-
 namespace nGZSceneGraph {
 
-class cILight : public nGZEvent::cIAbstractBehaviorType {};
-class cIDrawStateLight : public nGZEvent::cIAbstractBehaviorType {};
-class cILinearFogLight : public nGZEvent::cIAbstractBehaviorType {};
-class cIStandardLight : public nGZEvent::cIAbstractBehaviorType {};
-class cITextureLight : public nGZEvent::cIAbstractBehaviorType {};
-class cIShape : public nGZEvent::cIAbstractBehaviorType {};
 
 // Makes the copies when a whole graph is cloned.
 class cICloneContext : public cIGZUnknown {  // guess
@@ -46,13 +39,6 @@ public:
     virtual void Unknown08();  // guess
     virtual void Notify(uint32 type, uint32 data, const nGZEvent::cIEventHeader& header,
                         cICompositionTreeNode* node);  // guess
-};
-
-class cReferentNodeImpl {
-public:
-    cReferentNodeImpl();
-
-    char mUnknown00[4];  // guess
 };
 
 class cCompositionTreeNodeImpl {
@@ -181,18 +167,6 @@ public:
     typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
     static tAttributeMap& Attributes(unsigned long id = 0,
                                      const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
-};
-
-template <class I, class Impl>
-class cObjectGraphNodeT : public nGZEvent::cAbstractBehaviorTypeT<I, nGZEvent::cRefSingleThreaded>,
-                          public cIGZPersistSerializableReferent {
-public:
-    cObjectGraphNodeT();
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-
-    Impl mImpl;  // guess
 };
 
 template <class I, class Impl>

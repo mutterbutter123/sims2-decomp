@@ -30,12 +30,16 @@ public:
 
 class cIEventManager;  // guess
 
-// How a behavior changes its reference count. Both add an amount and return the new count.
+// How a behavior changes the top bit of its reference count, which marks that it has listeners.
 class cRefSingleThreaded {
 public:
+    template <class N>
+    static void SetTopBit(N& count, bool set);  // guess
 };
 class cRefMultiThreaded {
 public:
+    template <class N>
+    static void SetTopBit(N& count, bool set);  // guess
 };
 
 // Slot 5 passes an event to every listener, slot 6 asks every listener.
@@ -75,9 +79,11 @@ public:
 
 // guess: the numbered methods of these interfaces are placeholders. Their counts come from the game's virtual tables.
 namespace nGZSceneGraph {
+class cICloneContext;
+
 class cIObjectGraphNode : public nGZEvent::cIAbstractBehaviorType {
 public:
-    virtual void ObjectGraphNode15();
+    virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     virtual void ObjectGraphNode16();
     virtual void ObjectGraphNode17();
     virtual void ObjectGraphNode18();
@@ -91,6 +97,96 @@ public:
     virtual void ObjectGraphNode26();
     virtual void ObjectGraphNode27();
     virtual void ObjectGraphNode28();
+};
+// guess: which of the slots after 28 belong to this class is not known, they are declared in the classes below.
+class cIReferentNode : public cIObjectGraphNode {};
+class cILight : public cIReferentNode {
+public:
+    virtual void Light29();
+    virtual void Light30();
+    virtual void Light31();
+    virtual void Light32();
+    virtual void Light33();
+    virtual void Light34();
+    virtual void Light35();
+    virtual void Light36();
+    virtual void Light37();
+    virtual void Light38();
+    virtual void Light39();
+};
+class cIStandardLight : public cILight {
+public:
+    virtual void StandardLight40();
+    virtual void StandardLight41();
+    virtual void StandardLight42();
+    virtual void StandardLight43();
+    virtual void StandardLight44();
+    virtual void StandardLight45();
+    virtual void StandardLight46();
+    virtual void StandardLight47();
+    virtual void StandardLight48();
+    virtual void StandardLight49();
+    virtual void StandardLight50();
+    virtual void StandardLight51();
+    virtual void StandardLight52();
+    virtual void StandardLight53();
+    virtual void StandardLight54();
+    virtual void StandardLight55();
+    virtual void StandardLight56();
+    virtual void StandardLight57();
+};
+class cIDrawStateLight : public cILight {
+public:
+    virtual void DrawStateLight40();
+    virtual void DrawStateLight41();
+    virtual void DrawStateLight42();
+};
+class cILinearFogLight : public cILight {
+public:
+    virtual void LinearFogLight40();
+    virtual void LinearFogLight41();
+    virtual void LinearFogLight42();
+};
+class cITextureLight : public cILight {
+public:
+    virtual void TextureLight40();
+    virtual void TextureLight41();
+    virtual void TextureLight42();
+};
+class cIShape : public cIReferentNode {
+public:
+    virtual void Shape29();
+    virtual void Shape30();
+    virtual void Shape31();
+    virtual void Shape32();
+    virtual void Shape33();
+    virtual void Shape34();
+    virtual void Shape35();
+    virtual void Shape36();
+    virtual void Shape37();
+    virtual void Shape38();
+    virtual void Shape39();
+    virtual void Shape40();
+    virtual void Shape41();
+    virtual void Shape42();
+    virtual void Shape43();
+    virtual void Shape44();
+    virtual void Shape45();
+    virtual void Shape46();
+    virtual void Shape47();
+    virtual void Shape48();
+    virtual void Shape49();
+    virtual void Shape50();
+    virtual void Shape51();
+    virtual void Shape52();
+    virtual void Shape53();
+    virtual void Shape54();
+    virtual void Shape55();
+    virtual void Shape56();
+    virtual void Shape57();
+    virtual void Shape58();
+    virtual void Shape59();
+    virtual void Shape60();
 };
 class cICompositionTreeNode : public cIObjectGraphNode {
 public:
