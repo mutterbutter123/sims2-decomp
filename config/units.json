@@ -18795,6 +18795,7 @@
  "src/TS/cTSProductParserDtors.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSProduct32BitGUIDParser@@UAE@XZ": "a0c21269",
    "??1cTSProductPartitionParser@@UAE@XZ": "a0c2156c",
    "??1cTSProductStringIDParser@@UAE@XZ": "a0c18846",
    "??_GcTSProduct32BitGUIDParser@@UAEPAXI@Z": "a0c212c1",
