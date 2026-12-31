@@ -313,7 +313,6 @@ bool cTSWinProcSeasonSequenceUIDialog::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-// Not matching yet
 bool cTSWinProcSeasonSequenceUIDialog::onAttach(cIGZWin* window, const cGZMessage& message) {
     if (!cTSWinProcBaseDialog::onAttach(window, message)) return false;
     cWinRef<cIGZWin> owner(GetOwner());
@@ -321,9 +320,9 @@ bool cTSWinProcSeasonSequenceUIDialog::onAttach(cIGZWin* window, const cGZMessag
     for (uint32 i = 0; i < 4; i++) {
         cWinRef<cIGZWin> button(owner->GetChildWindowFromID(0x40000 + (1 << i)));
         if (!button) return false;
-        uint32 first = 1 << (i * 4);
-        uint32 last = 8 << (i * 4);
-        mButtons[i].Init(button, first + 0x10000, last + 0x10000, 0);
+        uint32 first = (1 << (i * 4)) + 0x10000;
+        uint32 last = (8 << (i * 4)) + 0x10000;
+        mButtons[i].Init(button, first, last, 0);
         cWinRef<cIGZWin> popout(owner->GetChildWindowFromID(0x80000 + (1 << i)));
         if (!popout) return false;
         mPopouts[i] = popout;

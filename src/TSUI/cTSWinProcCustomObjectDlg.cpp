@@ -33,6 +33,12 @@ public:
     T* mPtr;
 };
 
+struct cRZColor {  // guess
+    // Not matching yet
+    cRZColor(const cRZColor& other) : mValue(other.mValue) {}
+    uint32 mValue;  // guess
+};
+
 class cIGZWin : public cIGZUnknown {  // guess
 public:
     virtual void Win03();
@@ -77,7 +83,7 @@ public:
     virtual void Win42();
     virtual void Win43();
     virtual void Win44();
-    virtual void Win45();
+    virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
     virtual void Win46();
     virtual void Win47();
     virtual void Win48();
@@ -122,22 +128,22 @@ public:
 
 class cIListBox : public cIGZUnknown {  // guess
 public:
-    virtual void List03();
-    virtual void List04();
-    virtual void List05();
-    virtual void List06();
-    virtual void List07();
+    virtual cIGZWin* AsIGZWin();  // guess
+    virtual void SetRowSpacing(uint32 value);  // guess
+    virtual void SetRowHeight(uint32 value);  // guess
+    virtual void SetFont(cIGZUnknown* font);  // guess
+    virtual void SetMultiSelect(bool value);  // guess
     virtual void List08();
     virtual void List09();
     virtual void List10();
     virtual void List11();
-    virtual void List12();
-    virtual void List13();
+    virtual uint32 GetRowCount();  // guess
+    virtual void SetColumnWidth(int width);  // guess
     virtual void List14();
     virtual void List15();
     virtual void List16();
     virtual void List17();
-    virtual void List18();
+    virtual void SetSelectionMode(int a, int b);  // guess
     virtual void List19();
     virtual void List20();
     virtual void List21();
@@ -163,6 +169,25 @@ public:
     virtual void List41();
     virtual void List42();
     virtual int GetSelection();  // guess
+    virtual void List44();
+    virtual void List45();
+    virtual void List46();
+    virtual void List47();
+    virtual void SetSelectedColor(cRZColor color, bool redraw);  // guess
+    virtual void SetHighlightColor(cRZColor color, bool redraw);  // guess
+    virtual void SetNormalColor(cRZColor color, bool redraw);  // guess
+    virtual void SetDisabledColor(cRZColor color, bool redraw);  // guess
+    virtual void SetScrollbar(bool a, bool b, cIGZUnknown* arrows, cIGZUnknown* container, cIGZUnknown* thumb, int c);  // guess
+    virtual void List53();
+    virtual void List54();
+    virtual void List55();
+    virtual void List56();
+    virtual void List57();
+    virtual void List58();
+    virtual void List59();
+    virtual void List60();
+    virtual void List61();
+    virtual void SetSortFunction(int column, bool ascending, char (*compare)(uint32, uint32, uint32, uint32, bool));  // guess
 };
 
 class cIGZWinProcOwner : public cIGZUnknown {  // guess
@@ -295,11 +320,48 @@ public:
     char mData[0xa0];      // guess
 };
 
+class cITSWinFactory : public cIGZUnknown {  // guess
+public:
+    virtual void Factory03();
+    virtual void Factory04();
+    virtual cIGZUnknown* GetFont(int id);  // guess
+};
+
+class cWinFactoryRef : public cServiceRef {  // guess
+public:
+    cWinFactoryRef();
+    ~cWinFactoryRef();
+    // Not matching yet
+    cITSWinFactory* operator->() const { return mPtr; }
+    // Not matching yet
+    operator cITSWinFactory*() const { return mPtr; }
+    cITSWinFactory* mPtr;  // guess
+};
+
 class cUIParams {  // guess
 public:
+    bool Load(cIGZWin* window, uint32 id);             // guess
+    int GetInt(const char* name, bool required);       // guess
+    bool GetUint(const char* name, uint32* value);     // guess
+    void GetColor(const char* name, cRZColor& color);  // guess
     ~cUIParams();
-    uint32 mData[9];  // guess
+    uint32 mUnknown00[9];                              // guess
 };
+
+bool GetUIResource(uint32 type, uint32 group, void** out, uint32 iid);  // guess
+
+class cIGZBuffer : public cIGZUnknown {  // guess
+public:
+    virtual void Buffer03();
+    virtual void Buffer04();
+    virtual void Buffer05();
+    virtual void Buffer06();
+    virtual void Buffer07();
+    virtual void Buffer08();
+    virtual uint32 GetWidth();   // guess
+    virtual uint32 GetHeight();  // guess
+};
+bool DrawThumbnailImage(cIGZBuffer* buffer, int width, int height, uint32 iid, cIGZBuffer** out, int flags);  // guess
 
 struct cCustomObjectEntry {  // guess
     std::string mPath;              // guess
@@ -323,7 +385,7 @@ public:
     virtual bool DoWinProcMessage(cIGZWin* window, cGZMessage& message);  // guess
     virtual void Proc04();
     virtual ~cRZWinProc4();
-    virtual bool Init(void* a, void* b);      // guess
+    virtual bool Init(cIGZWin* window, void* b);  // guess
     virtual bool Shutdown(void* a, void* b);  // guess
     virtual void Proc08();
     virtual void Proc09();
@@ -348,6 +410,7 @@ public:
 class cTSWinProcCustomObjectDialog : public cRZWinProc4 {
 public:
     virtual ~cTSWinProcCustomObjectDialog() throw();
+    virtual bool Init(cIGZWin* window, void* b);  // guess
     virtual bool Shutdown(void* a, void* b);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);
@@ -357,14 +420,22 @@ public:
 
     void SelectItem(uint32 id);  // guess
     bool HasEntries();           // guess
+    bool SetUpListBox(uint32 id, uint32 iid, void** out);  // guess
+    static char CompareRows(uint32 a, uint32 b, uint32 keyA, uint32 keyB, bool ascending);  // guess
 
     bool mShowing;                                // guess
     cWinPtr<cIGZWin> mWindow;                     // guess
     cWinPtr<cIGZWin> mContainer;                  // guess
     std::vector<cCustomObjectEntry> mEntries;     // guess
     cWinPtr<cIListBox> mList;                     // guess
-    uint32 mUnknown24[10];                        // guess
-    cWinPtr<cIGZUnknown> mHolder4C;               // guess
+    uint32 mRowHeight;                            // guess
+    int mColumnWidth;                             // guess
+    cRZColor mSelectedRowColor;                   // guess
+    cRZColor mTextColors[4];                      // guess
+    cRZColor mBgColorNormal;                      // guess
+    cRZColor mBgColorHighlighted;                 // guess
+    cRZColor mBgColorDisabled;                    // guess
+    cWinPtr<cIGZBuffer> mHolder4C;                // guess
     cWinPtr<cIGZUnknown> mHolder50;               // guess
     cWinPtr<cIGZUnknown> mHolder54;               // guess
     cWinPtr<cIGZUnknown> mHolder58;               // guess
@@ -374,6 +445,50 @@ public:
 
 // Not matching yet
 cTSWinProcCustomObjectDialog::~cTSWinProcCustomObjectDialog() throw() {}
+
+// Not matching yet
+bool cTSWinProcCustomObjectDialog::Init(cIGZWin* window, void* b) {
+    mWindow = window;
+    if (mWindow) {
+        if (mParams.Load(mWindow, 0xcccc)) {
+            GetUIResource(mParams.GetInt("kListBoxScrollbarThumb", true), 0x20732180, mHolder5C.AsPPVoid(), 0x499db772);
+            GetUIResource(mParams.GetInt("kListBoxScrollbarArrows", true), 0x20732180, mHolder58.AsPPVoid(), 0x499db772);
+            GetUIResource(mParams.GetInt("kListBoxScrollbarContainer", true), 0x20732180, mHolder54.AsPPVoid(), 0x499db772);
+            mParams.GetColor("kListBoxTextColorNormal", mTextColors[0]);
+            mParams.GetColor("kListBoxTextColorSelected", mTextColors[1]);
+            mParams.GetColor("kListBoxTextColorHighlited", mTextColors[2]);
+            mParams.GetColor("kListBoxTextColorDisabled", mTextColors[3]);
+            mParams.GetColor("kListBoxSelectedRowColor", mSelectedRowColor);
+            mParams.GetColor("kListBoxBgColorNormal", mBgColorNormal);
+            mParams.GetColor("kListBoxBgColorHighlited", mBgColorHighlighted);
+            mParams.GetColor("kListBoxBgColorDisabled", mBgColorDisabled);
+            mRowHeight = mParams.GetInt("kListBoxRowHeight", false);
+            mColumnWidth = 5;
+            cWinPtr<cIGZBuffer> icon;
+            GetUIResource(mParams.GetInt("kListBoxWarningIcon", true), 0x20732180, icon.AsPPVoid(), 0x499db772);
+            if (icon) {
+                uint32 height = mRowHeight - 5;
+                float scale = static_cast<float>(height) / static_cast<float>(icon->GetHeight());
+                DrawThumbnailImage(icon, static_cast<uint32>(static_cast<float>(icon->GetWidth()) * scale), height,
+                                   0x20732180, mHolder4C.AsPPObj(), 0);
+                if (mHolder4C) mColumnWidth += mHolder4C->GetWidth();
+            }
+            cWinFactoryRef factory;
+            if (factory) {
+                mHolder50 = factory->GetFont(mParams.GetInt("kListBoxFont", true));
+                if (!mHolder50) mHolder50 = factory->GetFont(0x6c17c8f0);
+            }
+            if (SetUpListBox(0x4000, 0xac17ce2e, mList.AsPPVoid())) {
+                mList->SetColumnWidth(mColumnWidth);
+                mList->SetSelectionMode(0, 2);
+                mList->SetColumnWidth(mList->AsIGZWin()->GetWidth() - mColumnWidth);
+                mList->SetSortFunction(1, true, CompareRows);
+            }
+        }
+        return true;
+    }
+    return false;
+}
 
 bool cTSWinProcCustomObjectDialog::Shutdown(void* a, void* b) {
     mWindow = 0;
@@ -479,4 +594,23 @@ void cTSWinProcCustomObjectDialog::GetCustomObjectInfo(uint32 index, cRZString& 
                           (!entry.mMissing3.empty() || !entry.mMissing1.empty() || !entry.mMissing2.empty());
         if (!entry.mCustom.empty() || entry.mIsCustom || incomplete) custom = true;
     }
+}
+
+bool cTSWinProcCustomObjectDialog::SetUpListBox(uint32 id, uint32 iid, void** out) {
+    if (mWindow) {
+        cWinPtr<cIListBox> box;
+        if (mWindow->GetChildAsRecursive(id, 0xac17ce2e, box.AsPPVoid())) {
+            box->SetFont(mHolder50);
+            box->SetRowHeight(mRowHeight);
+            box->SetRowSpacing(box->AsIGZWin()->GetHeight() / box->GetRowCount());
+            box->SetMultiSelect(true);
+            box->SetScrollbar(true, false, 0, mHolder54, mHolder5C, 3);
+            box->SetSelectedColor(mSelectedRowColor, true);
+            box->SetHighlightColor(mBgColorHighlighted, true);
+            box->SetNormalColor(mBgColorNormal, true);
+            box->SetDisabledColor(mBgColorDisabled, true);
+            return box->QueryInterface(iid, out);
+        }
+    }
+    return false;
 }

@@ -1,4 +1,5 @@
 // cTSWinProcSetMajorDialog: the dialog for choosing a student's major.
+#include <algorithm>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
@@ -609,17 +610,17 @@ bool cTSWinProcSetMajorDialog::onDetach(cIGZWin* window, const cGZMessage& messa
     return true;
 }
 
-// Not matching yet
 bool cTSWinProcSetMajorDialog::onTick(cIGZWin* window) {
     if (mClock && mWindow && mPanel && mbSliding) {
         uint32 now = mClock->GetTime();
         mSlide.Update(now - mLastTime);
+        cIGZWin* panel = mPanel;
         float value = mSlide.mValue;
         mLastTime = now;
-        mPanel->Move((int)value, mPanel->GetTop());
-        cIGZWin* panel = mPanel;
+        panel->Move((int)value, panel->GetTop());
+        panel = mPanel;
         uint32 width = panel->GetParentWindow()->GetLeft() + panel->GetBounds().mRight;
-        if (width < mMinWidth) width = mMinWidth;
+        width = std::max(width, mMinWidth);
         if (width != mWindow->GetWidth()) mWindow->SetWidth(width);
         mbSliding = mSlide.mValue != mSlide.mTarget;
     }

@@ -57,7 +57,7 @@ public:
     virtual void Win42();
     virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
     virtual void Win44();
-    virtual void Win45();
+    virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
     virtual void Win46();
     virtual void Win47();
     virtual void Win48();
@@ -143,7 +143,7 @@ public:
     virtual bool DoWinProcMessage(cIGZWin* window, cGZMessage& message);
     virtual void Proc04();
     virtual ~cRZWinProc4();
-    virtual bool Init(cIGZWin* window, const cGZMessage& message);      // guess
+    virtual bool onAttach(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);  // guess
     virtual void Proc08();
     virtual void Proc09();
@@ -322,6 +322,66 @@ public:
 };
 cTSSimulatorMode* GetSimulatorMode();
 
+struct cRZColor {  // guess
+    uint32 mValue;  // guess
+};
+
+// Owning pointer whose out-parameter accessor drops the old reference.
+template <class T>
+class cWinPtr {  // guess
+public:
+    // Not matching yet
+    cWinPtr() : mPtr(0) {}
+    // Not matching yet
+    ~cWinPtr() {
+        if (mPtr) mPtr->Release();
+    }
+    cWinPtr& operator=(T* other);
+    // Not matching yet
+    void** AsPPVoid() {
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+        return reinterpret_cast<void**>(&mPtr);
+    }
+    // Not matching yet
+    T* operator->() const { return mPtr; }
+    // Not matching yet
+    operator T*() const { return mPtr; }
+    T* mPtr;
+};
+
+class cITSWinFactory : public cIGZUnknown {  // guess
+public:
+    virtual void Factory03();
+    virtual void Factory04();
+    virtual cIGZUnknown* GetFont(int id);  // guess
+};
+
+class cWinFactoryRef : public cServiceRef {  // guess
+public:
+    cWinFactoryRef();
+    ~cWinFactoryRef();
+    // Not matching yet
+    cITSWinFactory* operator->() const { return mPtr; }
+    // Not matching yet
+    operator cITSWinFactory*() const { return mPtr; }
+    cITSWinFactory* mPtr;  // guess
+};
+
+class cUIParams {  // guess
+public:
+    bool Load(cIGZWin* window, uint32 id);             // guess
+    int GetInt(const char* name, bool required);       // guess
+    bool GetUint(const char* name, uint32* value);     // guess
+    void GetColor(const char* name, cRZColor& color);  // guess
+    uint32 mUnknown00[9];                              // guess
+};
+
+bool GetUIResource(uint32 type, uint32 group, void** out, uint32 iid);  // guess
+
 void ReleaseManageExtra(cIGZUnknown* window, int value);  // guess
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* proc, cIGZUnknown** out, int flags);  // guess
 
@@ -348,6 +408,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual bool onAttach(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual void Book25();
     virtual bool OnOk();      // guess
@@ -369,10 +430,13 @@ public:
     virtual const cRZString& GetName();
 
     cRZAutoRefCount<cIGZWin> mWindow;          // guess
-    cRZAutoRefCount<cIGZUnknown> mControls[11];  // guess
+    cWinPtr<cIGZUnknown> mControls[11];          // guess
     bool mbRunning;                            // guess
     uint32 mWindowID;                          // guess
-    uint32 mUnknown48[15];                     // guess
+    cUIParams mParams;                         // guess
+    cRZColor mTextColors[4];                   // guess
+    cRZColor mSelectedRowColor;                // guess
+    int mRowHeight;                            // guess
     std::vector<cNeighborRef> mNeighbors;      // guess
     cRZString mTitle;  // guess
     cRZString mMessage;  // guess
@@ -400,6 +464,39 @@ bool cTSWinProcPhoneBookDialog::QueryInterface(uint32 id, void** out) {
     }
     static_cast<cRZWinProc4*>(this)->AddRef();
     return true;
+}
+
+bool cTSWinProcPhoneBookDialog::onAttach(cIGZWin* window, const cGZMessage& message) {
+    mWindow = window;
+    if (mWindow) {
+        mWindow->GetChildAsRecursive(0xaaaa, 0x8810, mControls[0].AsPPVoid());
+        mWindow->GetChildAsRecursive(0xbbbb, 0x8810, mControls[1].AsPPVoid());
+        if (mParams.Load(mWindow, 0xcccc)) {
+            GetUIResource(mParams.GetInt("kListBoxScrollbarThumb", true), 0x20732180, mControls[5].AsPPVoid(), 0x499db772);
+            GetUIResource(mParams.GetInt("kListBoxScrollbarArrows", true), 0x20732180, mControls[4].AsPPVoid(), 0x499db772);
+            GetUIResource(mParams.GetInt("kListBoxScrollbarContainer", true), 0x20732180, mControls[3].AsPPVoid(), 0x499db772);
+            GetUIResource(mParams.GetInt("kListBoxIconEnemy", true), 0x20732180, mControls[6].AsPPVoid(), 0x499db772);
+            GetUIResource(mParams.GetInt("kListBoxIconFriend", true), 0x20732180, mControls[7].AsPPVoid(), 0x499db772);
+            GetUIResource(mParams.GetInt("kListBoxIconLove", true), 0x20732180, mControls[8].AsPPVoid(), 0x499db772);
+            GetUIResource(mParams.GetInt("kListBoxIconCrush", true), 0x20732180, mControls[9].AsPPVoid(), 0x499db772);
+            uint32 icon;
+            if (mParams.GetUint("kListBoxIconPetFriend", &icon))
+                GetUIResource(icon, 0x20732180, mControls[10].AsPPVoid(), 0x499db772);
+            mParams.GetColor("kListBoxTextColorNormal", mTextColors[0]);
+            mParams.GetColor("kListBoxTextColorSelected", mTextColors[1]);
+            mParams.GetColor("kListBoxTextColorHighlited", mTextColors[2]);
+            mParams.GetColor("kListBoxTextColorDisabled", mTextColors[3]);
+            mParams.GetColor("kListBoxSelectedRowColor", mSelectedRowColor);
+            cWinFactoryRef factory;
+            if (factory) {
+                mControls[2] = factory->GetFont(mParams.GetInt("kListBoxFont", true));
+                if (!mControls[2]) mControls[2] = factory->GetFont(0x6c17c8f0);
+            }
+            mRowHeight = mParams.GetInt("kListBoxRowHeight", false);
+        }
+        return true;
+    }
+    return false;
 }
 
 bool cTSWinProcPhoneBookDialog::onDetach(cIGZWin* window, const cGZMessage& message) {
