@@ -3492,6 +3492,7 @@
  "src/GZ/cGZSndEventStd.cpp": {
   "category": "game",
   "functions": {
+   "??3cGZSndEventStd@@SAXPAXI@Z": "a0b287c6",
    "??_GcGZSndEventStd@@UAEPAXI@Z": "a0b28808",
    "?QueryInterface@cGZSndEventStd@@UAE_NIPAPAX@Z": "a0b2889d",
    "?SetValue@cGZSndEventStd@@UAEXI@Z": "a0b288dc"
