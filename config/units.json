@@ -24366,6 +24366,7 @@
    "?RemoveSim@cTSUISimEditorLite@@UAEXJ@Z": "a05eb346",
    "?SetCurrentSim@cTSUISimEditorLite@@UAEXPAX@Z": "a05eb58b",
    "?SetHairColor@cTSUISimEditorLite@@UAEXI@Z": "a05eba0e",
+   "?SetSpecies@cITSUISimEditor@@UAEXI@Z": "a07555a6",
    "?SetSpecies@cTSUISimEditorLite@@UAEXI@Z": "a05eba1b",
    "?UpdateModel@cTSUISimEditorLite@@UAEX_N0@Z": "a05ebad9",
    "?WearsPart@cTSUISimEditorLite@@UAE_NABUcRZRect@@II@Z": "a05eb529"
