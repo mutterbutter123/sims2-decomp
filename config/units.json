@@ -16596,6 +16596,8 @@
    "?CopyAll@cTSNeighborDataImportExportContext@@UAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z": "a046fd80",
    "?CopyObjects@cTSNeighborDataImportExportContext@@UAEXAAV?$vector@PBVcITSTerrainPaintEntry@@V?$allocator@PBVcITSTerrainPaintEntry@@@std@@@std@@@Z": "a046fd00",
    "?CopyResolved@cTSNeighborDataImportExportContext@@UAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z": "a046fde0",
+   "?GetRemappedGUID@cTSNeighborDataImportExportContext@@UAE_NJAAJ@Z": "a046fec0",
+   "?GetRemappedId@cTSNeighborDataImportExportContext@@UAEJJ@Z": "a046fe30",
    "?HasExportId@cTSNeighborDataImportExportContext@@UAE_NJ@Z": "a0470090",
    "?IsResolved@cTSNeighborDataImportExportContext@@UAE_NJ@Z": "a0470110",
    "?QueryContext@cTSNeighborDataImportExportContext@@UAE_NIPAPAX@Z": "a046fd40",
@@ -16603,6 +16605,7 @@
    "?Release@cTSNeighborDataImportExportContext@@UAEIXZ": "a0470500",
    "?RemapGUID@cTSNeighborDataImportExportContext@@UAE_NJJ@Z": "a0470530",
    "?RemoveId@cTSNeighborDataImportExportContext@@UAEXJ@Z": "a04706a0",
+   "?RemoveObject@cTSNeighborDataImportExportContext@@UAEXPBVcITSTerrainPaintEntry@@@Z": "a0470610",
    "?SetContext@cTSNeighborDataImportExportContext@@UAEXPAVcIGZUnknown@@@Z": "a04706d0",
    "?SetKey@cTSNeighborDataImportExportContext@@UAE_NABUcGZPersistResourceKey@@@Z": "a01f5260",
    "?_Extract@?$_Tree_val@U?$_Tree_simple_types@J@std@@@std@@QAEPAU?$_Tree_node@JPAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@J@std@@@std@@U_Iterator_base0@2@@2@@Z": "a015feb0",
@@ -16613,7 +16616,8 @@
   "locals": {
    "__ehhandler$??$_Free_non_head@V?$allocator@U?$_List_node@VcTSOverlayRef@@PAX@std@@@std@@@?$_List_node@VcTSOverlayRef@@PAX@std@@SAXAAV?$allocator@U?$_List_node@VcTSOverlayRef@@PAX@std@@@1@PAU01@@Z": "a0d18e90",
    "__ehhandler$??$_Try_emplace@ABJ$$V@?$_Hash@V?$_Umap_traits@JJV?$_Uhash_compare@JU?$hash@J@std@@U?$equal_to@J@2@@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_List_node@U?$pair@$$CBJJ@std@@PAX@std@@_N@1@ABJ@Z": "a0d198d5",
-   "__ehhandler$?AddObject@cTSNeighborDataImportExportContext@@UAEXPBVcITSTerrainPaintEntry@@@Z": "a0d3ccb5"
+   "__ehhandler$?AddObject@cTSNeighborDataImportExportContext@@UAEXPBVcITSTerrainPaintEntry@@@Z": "a0d3ccb5",
+   "__ehhandler$?RemoveObject@cTSNeighborDataImportExportContext@@UAEXPBVcITSTerrainPaintEntry@@@Z": "a0d18d70"
   },
   "profile": "cpp"
  },
