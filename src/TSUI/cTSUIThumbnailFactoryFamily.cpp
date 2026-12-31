@@ -2,6 +2,7 @@
 #include <deque>
 #include <list>
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -18,7 +19,7 @@ public:
 };
 
 class cICompositionTreeNode;
-class cIGZMessage2 : public cIGZUnknown {};  // guess
+
 class cTSUITabGroup;  // guess
 class cTSUIFamilyEntryA;  // guess
 class cTSUIFamilyEntryB;  // guess
@@ -36,11 +37,6 @@ public:
     virtual void Standard07();
     virtual bool HasData1();    // guess
     virtual uint32 GetData1();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cTSMessageRegistration {

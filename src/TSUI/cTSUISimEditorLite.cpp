@@ -1,24 +1,14 @@
 // cTSUISimEditorLite: a Sim editor without the full dialog.
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 // guess: member and method names are inferred from behaviour and the Mac version.
 
 struct cRZRect {  // guess
     long left, top, right, bottom;
     bool operator==(const cRZRect& other) const;
-};
-
-struct cGZMessage {
-    uint32 mType;
-    uint32 mData1;
-    uint32 mData2;
-    uint32 mData3;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void DoMessage(cGZMessage& message);  // guess
 };
 
 template <class T>
@@ -571,7 +561,6 @@ void cTSUISimEditorLite::HoldOutfit(cITSSimView* view) {
         mBaseView->View29(view, 1, 1, 1, 1, 1, 1);
     }
 }
-
 
 void cTSUISimEditorLite::RemoveSim(long simId) {
     cRZAutoRefCount<cITSPerson> person(LookupSimHandle(simId));
