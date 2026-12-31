@@ -280,7 +280,7 @@ def cmd_integrate(args):
     for m in args.manifests:
         for u in json.load(open(m)):
             ts2.cmd_add(types.SimpleNamespace(source=u["source"], names=[f"{n}={a}" for n, a in u["functions"].items()],
-                                              profile=u["profile"], include=None, category="game", locate=False))
+                                              profile=u["profile"], include=None, category="game", locate=False, no_stubs=True))
 
 
 def main():
