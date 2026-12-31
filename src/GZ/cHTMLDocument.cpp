@@ -204,7 +204,7 @@ public:
     void ParseA05679(long value);                // guess
     void ParseA059ec();                          // guess
     void ParseA060e1();                          // guess
-    void ParseA067f9();                          // guess
+    bool ParseTitle();                           // guess
     void BuildLayout(cRZString& url, cHTMLLayoutRoot* root);  // guess
     void InitTagList();                          // guess
     void FinishLayout();                         // guess
@@ -227,7 +227,9 @@ public:
     unsigned long mVariableFontSize;         // guess
     cRZString mFixedFontName;                // guess
     unsigned long mFixedFontSize;            // guess
-    char mUnknown88[0x80];                   // guess
+    char mUnknown88[0x44];                   // guess
+    std::string mTitle;                      // guess
+    char mUnknownE4[0x24];                   // guess
     std::vector<cHTMLAnchor*> mAnchors;      // guess
     char mUnknown114[0x20];                  // guess
     long mDocumentType;                      // guess
@@ -322,7 +324,7 @@ bool cHTMLDocument::ParseHead() {
         case 7:
             return true;
         case 10:
-            ParseA067f9();
+            ParseTitle();
             break;
         case 12:
             ParseA03c24();
@@ -350,6 +352,14 @@ bool cHTMLDocument::ParseHead() {
         }
         SetParseState(1);
     }
+}
+
+bool cHTMLDocument::ParseTitle() {
+    SetParseState(0);
+    if (mDocumentType == 3)
+        mTitle = mText;
+    SetParseState(1);
+    return mDocumentType == 11;
 }
 
 bool cHTMLDocument::ParseSGMLDocument() {
