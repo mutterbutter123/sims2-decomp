@@ -1,13 +1,7 @@
 #include "IGZUnknown.h"
+#include "cRZRect.h"
 
 typedef unsigned char uint8;
-
-struct cRZRect {  // guess
-    long mLeft;    // guess
-    long mTop;     // guess
-    long mRight;   // guess
-    long mBottom;  // guess
-};
 
 struct cGZBufferColorType {  // guess
     cGZBufferColorType() {}

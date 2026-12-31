@@ -1,6 +1,7 @@
 // cTSUserToolFloorLevel: the build tool that changes the level of floor tiles.
 #include "IGZUnknown.h"
 #include "cTSUserTool.h"
+#include "cVector3.h"
 
 class cIGZMessage2;
 class cIGZVariant;
@@ -11,8 +12,6 @@ struct cTSLocation { float x, y; int level; };  // guess
 struct cTSTileLocation {  // guess
     int x, y, level;
 };
-
-struct cVector3 { float x, y, z; };  // guess
 
 cTSTileLocation* LocationToTile(cTSTileLocation* out, const cTSLocation& location);
 
