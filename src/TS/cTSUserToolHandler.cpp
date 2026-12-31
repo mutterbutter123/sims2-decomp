@@ -321,6 +321,11 @@ void cTSUserToolHandler::RemoveToolsInDeleteQueue() {
     }
 }
 
+sToolBinding* cTSUserToolHandler::FindToolBinding(uint32 key) {
+    tToolMap::iterator it = mTools.find(key);
+    return it == mTools.end() ? 0 : &it->second;
+}
+
 cITSUserTool* cTSUserToolHandler::FindTool(uint32 time, uint32* view) {
     sToolBinding* binding = FindToolBinding(time | 1);
     if (!binding) binding = FindToolBinding(time | 2);
