@@ -574,6 +574,7 @@
    "?RealShutdown@cGZCOM@@UAEXXZ": "a0145be4",
    "?Release@cGZCOM@@UAEIXZ": "a0145bfc",
    "?SetServiceRunning@cGZCOM@@UAEX_N@Z": "a0145c1c",
+   "?UpdateClassRegistry@cGZCOM@@QAE_NAAVcGZCOMLibrary@@@Z": "a0145c2c",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
    "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@VcGZCOMLibrary@@@std@@@std@@QAEPAU?$_Tree_node@VcGZCOMLibrary@@PAX@2@U?$_Tree_id@PAU?$_Tree_node@VcGZCOMLibrary@@PAX@std@@@2@QAU32@@Z": "a0143f5f",
