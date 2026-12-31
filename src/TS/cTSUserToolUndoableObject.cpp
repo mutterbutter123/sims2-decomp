@@ -33,8 +33,8 @@ public:
     virtual void Object28();
     virtual void Object29();
     virtual void Object30();
-    virtual void Object31();
-    virtual void Object32();
+    virtual void Object31(long value);  // guess
+    virtual long Object32();  // guess
     virtual void Object33();
     virtual void Object34();
     virtual void Object35();
@@ -68,7 +68,7 @@ public:
     virtual void Object93(); virtual void Object94(); virtual void Object95();
     virtual void Object96(); virtual void Object97(); virtual void Object98();
     virtual void Object99(); virtual void Object100(); virtual void Object101();
-    virtual void Object102(); virtual void Object103(); virtual void Object104();
+    virtual void Object102(); virtual void Object103(); virtual bool Object104();  // guess
     virtual void Object105(); virtual void Object106(); virtual void Object107();
     virtual void Object108(); virtual void Object109(); virtual void Object110();
     virtual void Object111(); virtual void Object112(); virtual void Object113();
@@ -96,6 +96,37 @@ public:
     virtual void Object177(); virtual void Object178(); virtual void Object179();
     virtual void OnCreate();  // guess
 };
+
+class cITSSimView : public cIGZUnknown {  // guess
+public:
+    virtual void View03();
+    virtual void View04();
+    virtual void View05();
+    virtual cITSSimView* View06();  // guess
+    virtual cITSSimView* View07();  // guess
+    virtual void View08();
+    virtual void View09();
+    virtual void View10();
+    virtual cITSObject* View11();  // guess
+};
+
+class cViewHolder {  // guess
+public:
+    // Not matching yet
+    cViewHolder() : mPtr(0) {}
+    // Not matching yet
+    ~cViewHolder() {
+        if (mPtr) mPtr->Release();
+    }
+    // Not matching yet
+    cViewHolder& operator=(cITSSimView* other);
+    // Not matching yet
+    cITSSimView* operator->() const { return mPtr; }
+    // Not matching yet
+    operator cITSSimView*() const { return mPtr; }
+    cITSSimView* mPtr;
+};
+
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
     virtual void Message03();
@@ -216,6 +247,7 @@ void UpdatePlacedLighting(cITSObject* object);        // guess
 template <class T>
 class cRefHolder {  // guess
 public:
+    // Not matching yet
     cRefHolder(T* p = 0) : mPtr(p) {
         if (mPtr) mPtr->AddRef();
     }
@@ -223,11 +255,15 @@ public:
     cRefHolder(const cRefHolder& other) : mPtr(other.mPtr) {
         if (mPtr) mPtr->AddRef();
     }
+    // Not matching yet
     ~cRefHolder() {
         if (mPtr) mPtr->Release();
     }
+    // Not matching yet
     T* operator->() const { return mPtr; }
+    // Not matching yet
     operator T*() const { return mPtr; }
+    // Not matching yet
     void** AsPPVoid() { return (void**)&mPtr; }
     T* mPtr;
 };
@@ -339,6 +375,25 @@ cTSUserToolUndoableObject::cTSUserToolUndoableObject() {  // guess
 bool cTSUserToolUndoableObject::Shutdown() {
     if (mMode == 2) RemoveHeldObject();
     return cTSUserToolUndoable::Shutdown();
+}
+
+void cTSUserToolUndoableObject::SetHideWhenWallDown(cITSObject* object, bool value) {
+    if (object) {
+        long flag = value ? 1 : -2;
+        if (object->Object104()) {
+            cViewHolder holder;
+            object->QueryInterface(0x5a6216f6, (void**)&holder.mPtr);
+            holder = holder->View06();
+            while (holder) {
+                cITSObject* first = holder->View11();
+                cITSObject* second = holder->View11();
+                second->Object31(first->Object32() | flag);
+                holder = holder->View07();
+            }
+        } else {
+            object->Object31(object->Object32() | flag);
+        }
+    }
 }
 
 void cTSUserToolUndoableObject::UpdateLighting() {
