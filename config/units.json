@@ -19250,6 +19250,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSResourceString.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSResourceString@@QAE@XZ": "a01d0fb0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSRoute.cpp": {
   "category": "game",
   "functions": {
