@@ -1,100 +1,8 @@
 // cTSWinProcGroupNameDialog: the dialog in which a neighborhood group is named.
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual void Win11();
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void Win20();
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Invalidate();  // guess
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetW();  // guess
-    virtual int GetH();  // guess
-    virtual int GetX();  // guess
-    virtual int GetY();  // guess
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Move(int x, int y);  // guess
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual void Win78();
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void Win83();
-    virtual void SetShown(int value);  // guess
-    virtual void HideWindow();  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cIGZWinTextEdit : public cIGZUnknown {  // guess
 public:
@@ -303,21 +211,21 @@ bool cTSWinProcGroupNameDialog::onAttach(cIGZWin* window, const cGZMessage& mess
             mOkButton.mPtr = 0;
             old->Release();
         }
-        dialog->GetChildAs(0xa000, 0x8810, (void**)&mOkButton.mPtr);
+        dialog->GetChildAsRecursive(0xa000, 0x8810, (void**)&mOkButton.mPtr);
         dialog = mWindow;
         if (mCancelButton) {
             cIGZWinButton* old = mCancelButton;
             mCancelButton.mPtr = 0;
             old->Release();
         }
-        dialog->GetChildAs(0xa001, 0x8810, (void**)&mCancelButton.mPtr);
+        dialog->GetChildAsRecursive(0xa001, 0x8810, (void**)&mCancelButton.mPtr);
         dialog = mWindow;
         if (mTextEdit) {
             cIGZWinTextEdit* old = mTextEdit;
             mTextEdit.mPtr = 0;
             old->Release();
         }
-        dialog->GetChildAs(1, 0x231a1c57, (void**)&mTextEdit.mPtr);
+        dialog->GetChildAsRecursive(1, 0x231a1c57, (void**)&mTextEdit.mPtr);
     }
     return cRZWinProc4::onAttach(window, message);
 }
@@ -358,12 +266,12 @@ bool cTSWinProcGroupNameDialog::Show(const cIGZString& name) {
         if (mTextEdit) mTextEdit->SetText(name, 0);
         cTSWinProcManageGroups* owner = mOwner;
         if (owner && owner->GetWindow()) {
-            int x = (owner->GetWindow()->GetW() - mWindow->GetW()) / 2;
-            int y = (mOwner->GetWindow()->GetH() - mWindow->GetH()) / 2;
-            if (x != mWindow->GetX() || y != mWindow->GetY()) mWindow->Move(x, y);
+            int x = (owner->GetWindow()->GetWidth() - mWindow->GetWidth()) / 2;
+            int y = (mOwner->GetWindow()->GetHeight() - mWindow->GetHeight()) / 2;
+            if (x != mWindow->GetLeft() || y != mWindow->GetTop()) mWindow->SetPosition(x, y);
         }
-        mWindow->SetShown(1);
-        mWindow->Invalidate();
+        mWindow->ShowWindow(1);
+        mWindow->BringToFront();
         if (mTextEdit) {
             mTextEdit->SetSelection(0, name.Strlen());
             GetGZMessageSink()->SetFocus(mTextEdit->AsIGZWin());
