@@ -401,6 +401,19 @@ public:
     void HandleRequest53(bool value);  // guess
     void ForgetSound(cIGZSnd* sound);    // guess
 
+    uint32 GetServicePriority();         // guess
+    unsigned char Get2C1();              // guess
+    float Get2B8();                      // guess
+    float Get2C4();                      // guess
+    float Get2D4();                      // guess
+    float Get2D8();                      // guess
+    bool Get209();                       // guess
+    unsigned char Get20A();              // guess
+    bool Get20B();                       // guess
+    float Get33C();                      // guess
+    float Get340();                      // guess
+    uint32 Get344();                     // guess
+
     uint32 mUnknown1c[2];            // guess
     long mTime;                      // guess
     long mUpdateDepth;               // 0x28, guess
@@ -705,4 +718,64 @@ bool cTSAudioSoundManager::HandleRequest33(uint32 value) {
     sound->Snd05();
     sound->Release();
     return true;
+}
+
+void cTSAudioSoundManager::ForgetSound(cIGZSnd* sound) {
+    mUpdateDepth++;
+    for (std::list<cIGZSnd*>::iterator it = mSounds.begin(); it != mSounds.end(); ++it) {
+        if (*it == sound) {
+            mSounds.erase(it);
+            mUpdateDepth--;
+            return;
+        }
+    }
+    mUpdateDepth--;
+}
+
+uint32 cTSAudioSoundManager::GetServicePriority() {
+    return 0xffd23940;  // guess
+}
+
+unsigned char cTSAudioSoundManager::Get2C1() {
+    return mUnknown2c0[1];  // guess
+}
+
+float cTSAudioSoundManager::Get2B8() {
+    return *reinterpret_cast<float*>(&mQueueVolumes[3]);  // guess
+}
+
+float cTSAudioSoundManager::Get2C4() {
+    return *reinterpret_cast<float*>(&mUnknown2c0[4]);  // guess
+}
+
+float cTSAudioSoundManager::Get2D4() {
+    return *reinterpret_cast<float*>(&mUnknown2c0[0x14]);  // guess
+}
+
+float cTSAudioSoundManager::Get2D8() {
+    return *reinterpret_cast<float*>(&mUnknown2c0[0x18]);  // guess
+}
+
+bool cTSAudioSoundManager::Get209() {
+    return mUnknown209;  // guess
+}
+
+unsigned char cTSAudioSoundManager::Get20A() {
+    return mUnknown20a;  // guess
+}
+
+bool cTSAudioSoundManager::Get20B() {
+    return mUnknown20b;  // guess
+}
+
+float cTSAudioSoundManager::Get33C() {
+    return *reinterpret_cast<float*>(&mUnknown33c[0]);  // guess
+}
+
+float cTSAudioSoundManager::Get340() {
+    return *reinterpret_cast<float*>(&mUnknown33c[1]);  // guess
+}
+
+uint32 cTSAudioSoundManager::Get344() {
+    return mUnknown33c[2];  // guess
 }
