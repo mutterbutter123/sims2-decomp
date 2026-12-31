@@ -619,6 +619,13 @@ void cTSUserToolWater::ApplyAt(const cTSLocation& location) {
     }
 }
 
+void cTSUserToolWater::SetInvalid(bool invalid) {
+    if (mbDragging != invalid) {
+        mbDragging = invalid;
+        UpdateTerrainDisplay();
+    }
+}
+
 void cTSUserToolWater::OnClick(const cTSLocation& location) {
     if (location.level) {
         mErrors.Clear();
