@@ -1,171 +1,13 @@
 // cTSWinProcNeighborhoodImportNameAndDescr: the name and description dialog for an imported neighborhood.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cIGZWin;
 class cRZWinProc4;
 class cIGZWinMessageFilter : public cIGZUnknown {};  // guess
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void ZWin03();
-    virtual void ZWin04();
-    virtual void ZWin05();
-    virtual void ZWin06();
-    virtual void ZWin07();
-    virtual void ZWin08();
-    virtual void ZWin09();
-    virtual void ZWin10();
-    virtual cIGZWin* GetParentWin();  // guess
-    virtual void ZWin12();
-    virtual void ZWin13();
-    virtual void ZWin14();
-    virtual void ZWin15();
-    virtual void ZWin16();
-    virtual void ZWin17();
-    virtual void ZWin18();
-    virtual void ZWin19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
-    virtual void ZWin21();
-    virtual void ZWin22();
-    virtual void ZWin23();
-    virtual void ZWin24();
-    virtual void ZWin25();
-    virtual void ZWin26();
-    virtual void ZWin27();
-    virtual void ZWin28();
-    virtual void ZWin29();
-    virtual void ZWin30();
-    virtual void ZWin31();
-    virtual void ZWin32();
-    virtual void ZWin33();
-    virtual void ZWin34();
-    virtual void ZWin35();
-    virtual void ZWin36();
-    virtual void ZWin37();
-    virtual void ZWin38();
-    virtual void ZWin39();
-    virtual void ZWin40();
-    virtual void ZWin41();
-    virtual void ZWin42();
-    virtual void ZWin43();
-    virtual void ZWin44();
-    virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
-    virtual void ZWin46();
-    virtual void ZWin47();
-    virtual void ZWin48();
-    virtual int GetWidth();  // guess
-    virtual int GetHeight();  // guess
-    virtual void ZWin51();
-    virtual void ZWin52();
-    virtual void ZWin53();
-    virtual void ZWin54();
-    virtual void ZWin55();
-    virtual void ZWin56();
-    virtual void ZWin57();
-    virtual void ZWin58();
-    virtual void ZWin59();
-    virtual void ZWin60();
-    virtual void ZWin61();
-    virtual void ZWin62();
-    virtual void ZWin63();
-    virtual void ZWin64();
-    virtual void ZWin65();
-    virtual void SetPosition(int x, int y);  // guess
-    virtual void ZWin67();
-    virtual void ZWin68();
-    virtual void ZWin69();
-    virtual void ZWin70();
-    virtual void ZWin71();
-    virtual void ZWin72();
-    virtual void ZWin73();
-    virtual void ZWin74();
-    virtual void ZWin75();
-    virtual void ZWin76();
-    virtual void ZWin77();
-    virtual void ZWin78();
-    virtual void ZWin79();
-    virtual void ZWin80();
-    virtual void ZWin81();
-    virtual void ZWin82();
-    virtual void SetFlag(uint32 flag, int value);  // guess
-    virtual void ZWin84();
-    virtual void ZWin85();
-    virtual void ZWin86();
-    virtual void ZWin87();
-    virtual void ZWin88();
-    virtual void ZWin89();
-    virtual void ZWin90();
-    virtual void ZWin91();
-    virtual void ZWin92();
-    virtual void ZWin93();
-    virtual void ZWin94();
-    virtual void ZWin95();
-    virtual void ZWin96();
-    virtual void ZWin97();
-    virtual void ZWin98();
-    virtual void ZWin99();
-    virtual void ZWin100();
-    virtual void ZWin101();
-    virtual void ZWin102();
-    virtual void ZWin103();
-    virtual void ZWin104();
-    virtual void ZWin105();
-    virtual void ZWin106();
-    virtual void ZWin107();
-    virtual void ZWin108();
-    virtual void ZWin109();
-    virtual void ZWin110();
-    virtual void ZWin111();
-    virtual void ZWin112();
-    virtual void ZWin113();
-    virtual void ZWin114();
-    virtual void ZWin115();
-    virtual void ZWin116();
-    virtual void ZWin117();
-    virtual void ZWin118();
-    virtual void ZWin119();
-    virtual void ZWin120();
-    virtual void ZWin121();
-    virtual void ZWin122();
-    virtual void ZWin123();
-    virtual void ZWin124();
-    virtual void ZWin125();
-    virtual void ZWin126();
-    virtual void ZWin127();
-    virtual void ZWin128();
-    virtual void AddMessageFilter(cIGZWinMessageFilter* filter);  // guess
-    virtual void RemoveMessageFilter(cIGZWinMessageFilter* filter);  // guess
-};
 
 class cIGZWinTextEdit : public cIGZUnknown {  // guess
 public:
@@ -594,7 +436,7 @@ bool cTSWinProcNeighborhoodImportNameAndDescr::Initialize(cIGZScriptableControlS
     if (controls && LoadWindow(0x49001024, 0, 0, reinterpret_cast<cIGZUnknown**>(controls), 1) && *controls) {
         cIGZWin* window = (*controls)->GetWindow(0);
         if (window) {
-            if (window->GetParentWin()) window->GetParentWin()->ChildRemove(window);
+            if (window->GetParentWindow()) window->GetParentWindow()->RemoveChild(window);
             cWinPtr<cIGZWinCustom> custom;
             if (window->QueryInterface(0x5386d516, custom.AsPPVoid())) return custom->SetWinProc(this);
         }

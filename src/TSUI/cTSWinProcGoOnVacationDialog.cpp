@@ -5,87 +5,14 @@
 #include "cRZString.h"
 #include "cTSObjectDialogText.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;  // guess
-    long data;  // guess
-    uint32 type;  // guess
-    long data2;  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cRZWinProc4;
 class cIGZWin;
 
 struct cRZColor {  // guess
     uint32 mValue;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void IGZWin_3();
-    virtual void IGZWin_4();
-    virtual void IGZWin_5();
-    virtual void IGZWin_6();
-    virtual void IGZWin_7();
-    virtual void IGZWin_8();
-    virtual void IGZWin_9();
-    virtual void IGZWin_10();
-    virtual void IGZWin_11();
-    virtual void IGZWin_12();
-    virtual void IGZWin_13();
-    virtual void IGZWin_14();
-    virtual void IGZWin_15();
-    virtual void IGZWin_16();
-    virtual void IGZWin_17();
-    virtual void IGZWin_18();
-    virtual void IGZWin_19();
-    virtual void IGZWin_20();
-    virtual void IGZWin_21();
-    virtual void IGZWin_22();
-    virtual void IGZWin_23();
-    virtual void IGZWin_24();
-    virtual void IGZWin_25();
-    virtual void IGZWin_26();
-    virtual void IGZWin_27();
-    virtual void IGZWin_28();
-    virtual void IGZWin_29();
-    virtual void IGZWin_30();
-    virtual void IGZWin_31();
-    virtual void IGZWin_32();
-    virtual void IGZWin_33();
-    virtual void IGZWin_34();
-    virtual void IGZWin_35();
-    virtual void IGZWin_36();
-    virtual void IGZWin_37();
-    virtual void IGZWin_38();
-    virtual void IGZWin_39();
-    virtual void IGZWin_40();
-    virtual void IGZWin_41();
-    virtual void IGZWin_42();
-    virtual void IGZWin_43();
-    virtual void IGZWin_44();
-    virtual void IGZWin_45();
-    virtual void IGZWin_46();
-    virtual void IGZWin_47();
-    virtual void IGZWin_48();
-    virtual int GetWidth();  // guess
-    virtual int GetHeight();  // guess
-    virtual void IGZWin_51();
-    virtual void IGZWin_52();
-    virtual void IGZWin_53();
-    virtual void IGZWin_54();
-    virtual void IGZWin_55();
-    virtual void IGZWin_56();
-    virtual void IGZWin_57();
-    virtual void IGZWin_58();
-    virtual void IGZWin_59();
-    virtual void IGZWin_60();
-    virtual void IGZWin_61();
-    virtual void IGZWin_62();
-    virtual void IGZWin_63();
-    virtual void IGZWin_64();
-    virtual void IGZWin_65();
-    virtual void Move(int x, int y);  // guess
 };
 
 class cIListBox : public cIGZUnknown {  // guess
@@ -815,17 +742,17 @@ bool cTSWinProcGoOnVacationDialog::Shutdown(void* a, void* b) {
 }
 
 bool cTSWinProcGoOnVacationDialog::onCommand(cIGZWin* window, cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData1) {
         case 0x1949781a:
-            if (message.type == 0x8000) UpdateVacationCost();
-            if (mAvailableBox && message.type == 0x5000 && mAvailableBox->GetSelection() != -1) {
+            if (message.mData2 == 0x8000) UpdateVacationCost();
+            if (mAvailableBox && message.mData2 == 0x5000 && mAvailableBox->GetSelection() != -1) {
                 SetWindowVisible(mWindow, 0x2000, mChosen.size() < 8);
                 SetWindowVisible(mWindow, 0x1000, false);
                 mChosenBox->SetSelection(-1, true, true, false);
                 ShowSelectedSim();
                 return true;
             }
-            if (mChosenBox && message.type == 0x6000 && mChosenBox->GetSelection() != -1) {
+            if (mChosenBox && message.mData2 == 0x6000 && mChosenBox->GetSelection() != -1) {
                 SetWindowVisible(mWindow, 0x2000, false);
                 SetWindowVisible(mWindow, 0x1000, true);
                 mAvailableBox->SetSelection(-1, true, true, false);
@@ -841,7 +768,7 @@ bool cTSWinProcGoOnVacationDialog::onCommand(cIGZWin* window, cGZMessage& messag
 
 bool cTSWinProcGoOnVacationDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (window) {
-        switch (message.type) {
+        switch (message.mData2) {
             case 0xb3000:
                 SetMode(2, -1, false);
                 return true;
@@ -1095,7 +1022,7 @@ bool cTSWinProcGoOnVacationDialog::Run() {
             mbRunning = true;
             mStatus = 1;
             if (winMgr->GetMainWindow()) {
-                mWindow->Move((winMgr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
+                mWindow->SetPosition((winMgr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
                               (winMgr->GetMainWindow()->GetHeight() - mWindow->GetHeight()) / 2);
             }
             cTSSimulatorMode* mode = GetSimulatorMode();
