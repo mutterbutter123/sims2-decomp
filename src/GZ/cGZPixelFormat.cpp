@@ -36,7 +36,9 @@ class cIPixelFormatYUV {
 template <class T, int kID>
 class cPixelFormatBaseT : public T {
 public:
+    // Not matching yet
     cPixelFormatBaseT() {}
+    // Not matching yet
     virtual ~cPixelFormatBaseT() {}
 
     uint32 mUnknown04;  // guess
@@ -54,7 +56,8 @@ public:
     char mUnknown20[0x10];  // guess
 };
 
-// guess
+// guess: placeholder constructor
+// Not matching yet
 cPixelFormatABGRFloat::cPixelFormatABGRFloat() {}
 
 class cPixelFormatARGB : public cPixelFormatBaseT<cIPixelFormatARGB, -1698461295> {
@@ -64,7 +67,8 @@ public:
     char mUnknown20[0x14];  // guess
 };
 
-// guess
+// guess: placeholder constructor
+// Not matching yet
 cPixelFormatARGB::cPixelFormatARGB() {}
 
 class cPixelFormatAlphaLuminance : public cPixelFormatBaseT<cIPixelFormatAlphaLuminance, 750043285> {
@@ -74,7 +78,8 @@ public:
     char mUnknown20[0xc];  // guess
 };
 
-// guess
+// guess: placeholder constructor
+// Not matching yet
 cPixelFormatAlphaLuminance::cPixelFormatAlphaLuminance() {}
 
 class cPixelFormatDXT : public cPixelFormatBaseT<cIPixelFormatDXT, -1161563569> {
@@ -84,7 +89,8 @@ public:
     char mUnknown20[0xc];  // guess
 };
 
-// guess
+// guess: placeholder constructor
+// Not matching yet
 cPixelFormatDXT::cPixelFormatDXT() {}
 
 class cPixelFormatDepthStencil : public cPixelFormatBaseT<cIPixelFormatDepthStencil, 1522764214> {
@@ -94,7 +100,8 @@ public:
     char mUnknown20[0x10];  // guess
 };
 
-// guess
+// guess: placeholder constructor
+// Not matching yet
 cPixelFormatDepthStencil::cPixelFormatDepthStencil() {}
 
 class cPixelFormatYUV : public cPixelFormatBaseT<cIPixelFormatYUV, -1698461282> {
@@ -104,7 +111,8 @@ public:
     char mUnknown20[0x8];  // guess
 };
 
-// guess
+// guess: placeholder constructor
+// Not matching yet
 cPixelFormatYUV::cPixelFormatYUV() {}
 
 }  // namespace nGZGraphic4
