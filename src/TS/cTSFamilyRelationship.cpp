@@ -8,7 +8,7 @@
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
 struct cGZPersistResourceKey {
-    cGZPersistResourceKey() {}
+    cGZPersistResourceKey() : mType(0), mGroup(0), mInstance(0), mInstanceHigh(0) {}
     uint32 mType;
     uint32 mGroup;
     uint32 mInstance;
@@ -87,7 +87,7 @@ class cTSFamilyRelationship : public cITSFamilyRelationship,
 public:
     typedef std::multimap<long, uint16> tMemberMap;  // guess
 
-    cTSFamilyRelationship() : mRefCount(0) {}
+    cTSFamilyRelationship();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -110,6 +110,12 @@ public:
     cGZPersistResourceKey mKey;   // guess
     tMemberMap mMembers;          // guess
 };
+
+cTSFamilyRelationship::cTSFamilyRelationship() : mRefCount(0), mKey(), mMembers() {
+    mKey.mInstance = 0;
+    mKey.mGroup = 0;
+    mKey.mType = 0x8c870733;
+}
 
 bool cTSFamilyRelationship::QueryInterface(uint32 id, void** out) {
     switch (id) {

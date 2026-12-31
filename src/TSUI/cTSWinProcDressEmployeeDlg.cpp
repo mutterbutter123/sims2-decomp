@@ -244,7 +244,7 @@ struct cGZPersistResourceKey {  // guess
 class cITSResourceCollection : public cIGZUnknown {  // guess
 public:
     virtual cGZPersistResourceKey GetKey();  // guess
-    virtual void Unknown04(void* key);       // guess
+    virtual void Unknown04(const cGZPersistResourceKey& key);  // guess
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
@@ -252,7 +252,8 @@ public:
     virtual void Unknown09();
     virtual void Unknown10();
     virtual void Unknown11();
-    virtual uint32 GetCollectionType();      // guess
+    virtual void Unknown12();
+    virtual uint32 GetCollectionType(uint32 value);  // guess
     virtual void Unknown13(uint32 value);    // guess
     virtual void Unknown14();
     virtual void Unknown15();
@@ -265,7 +266,7 @@ public:
     virtual void Unknown22();
     virtual void Unknown23();
     virtual void Unknown24();
-    virtual void Unknown25();
+    virtual void Unknown25(uint32 value);
     virtual void Unknown26(uint32 value);    // guess
 };
 
@@ -539,6 +540,9 @@ public:
     virtual void SetObject(cITSObject* object, uint32 flags);  // guess
     void LoadEmployee();  // guess
     void LoadOutfits();  // guess
+    void CommitOutfits();  // guess
+    bool FindBin();  // guess
+    cGZPersistResourceKey BinKey();  // guess
     bool OnPrevious();  // guess
     bool OnNext();  // guess
     bool OnReset();  // guess
@@ -774,6 +778,17 @@ void cTSWinProcDressEmployeeDialog::AttachSimViewWin() {
 }
 
 uint32 GetOutfitGroup();  // guess
+
+void cTSWinProcDressEmployeeDialog::LoadOutfits() {
+    if (mGroup58) return;
+    if (FindBin()) return;
+    cITSResourceFactory* factory = GetResourceFactory();
+    factory->Create(0x6c4f359d, 0x6c4f3599, mGroup58.AsPPVoid());
+    mGroup58->Unknown04(BinKey());
+    mGroup58->GetCollectionType(1);
+    mGroup58->Unknown25(0x1d);
+    CommitOutfits();
+}
 
 void cTSWinProcDressEmployeeDialog::SetObject(cITSObject* object, uint32 flags) {
     cTSWinProcBaseObjectDialog::SetObject(object, flags);
