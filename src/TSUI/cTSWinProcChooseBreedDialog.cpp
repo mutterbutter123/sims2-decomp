@@ -10,6 +10,34 @@ struct cGZMessage {  // guess
     uint32 mData3;  // guess
 };
 
+struct cGZPersistResourceKey {  // guess
+    uint32 mType;
+    uint32 mGroup;
+    uint32 mInstance;
+    uint32 mExtra;
+};
+
+class cTSCASPage : public cIGZUnknown {  // guess
+public:
+    virtual void Page03();
+    virtual void Page04();
+    virtual void SetState(int state);
+    virtual void Page06();
+    virtual void Page07();
+    virtual void Page08(int value);
+    virtual void Page09();
+    virtual void Page10();
+    virtual void Page11();
+    virtual void Page12();
+    virtual bool GetSelection(cGZPersistResourceKey& key);
+    virtual void SetSelection(const cGZPersistResourceKey& key);
+};
+
+class cCASTabs {  // guess
+public:
+    cTSCASPage* GetSelectedPage();
+};
+
 // Owning pointer whose out-parameter accessor drops the old reference.
 template <class T>
 class cWinPtr {  // guess
@@ -180,7 +208,7 @@ public:
     virtual void Editor25();
     virtual void Editor26();
     virtual void Editor27();
-    virtual void Editor28();
+    virtual int Editor28();  // guess
     virtual void Editor29();
     virtual void Editor30();
     virtual void Editor31();
@@ -260,6 +288,8 @@ class cTSUISimEditorBase : public cITSUISimEditor {};  // guess
 
 class cTSUISimEditorLite : public cRZUnknown, public cTSUISimEditorBase {
 public:
+    // Not matching yet
+    cTSUISimEditorBase& AsEditorBase() { return *this; }  // guess
     virtual uint32 GetExitMessageID();                    // guess
     virtual bool Close();                                 // guess
     virtual void Lite05();                                // guess
@@ -312,6 +342,8 @@ public:
     virtual bool OnOk();                      // guess
     virtual bool OnCancel();                  // guess
     void SetButtonState(uint32 id, bool value);  // guess
+    void SetButtonChecked(uint32 id, bool checked);  // guess
+    bool EnableButton(uint32 id, bool enabled);  // guess
 
     cWinPtr<cIGZWin> mDialog;  // guess
 };
@@ -419,6 +451,21 @@ bool cTSWinProcChooseBreedDialog::OnButtonPressed(uint32 id) {
     OnChangeSpecies(species);
     return result;
 }
+
+void cTSWinProcChooseBreedDialog::UpdateButtons() {
+    int species = AsEditorBase().Editor28();
+    SetButtonChecked(0xecc70000, species == 1);
+    SetButtonChecked(0xecc70001, species == 2);
+    SetButtonChecked(0xecc70002, species == 3);
+    bool enabled = false;
+    cTSCASPage* page = reinterpret_cast<cCASTabs*>(mUnknown340)->GetSelectedPage();
+    if (page) {
+        cGZPersistResourceKey key = {0, 0, 0, 0};
+        enabled = page->GetSelection(key);
+    }
+    EnableButton(0x11111111, enabled);
+}
+
 
 bool cTSWinProcChooseBreedDialog::OnOk() {
     SaveSim();

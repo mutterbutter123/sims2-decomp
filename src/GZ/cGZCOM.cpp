@@ -55,6 +55,9 @@ public:
     void* mpHandle;               // 0x30  guess
 };
 
+cGZCOMLibrary::cGZCOMLibrary(const cIGZString& path)
+    : mbLoaded(false), mUnknown08(0), mpDirector(0), mPath(path), mpHandle(0) {}
+
 typedef bool (*tLibraryIterator)(cIGZCOMLibrary* library, void* context);  // guess
 
 class cIGZCOM : public cIGZUnknown {

@@ -30,11 +30,17 @@ public:
 
 class cTSMainToolbarEventSink : public cAbstractBehaviorTypeBase {
 public:
+    cTSMainToolbarEventSink();  // guess: stub, emits the vtable and deleting destructor
     virtual bool HandleRequest(uint32 id, uint32 sender, uint32 header);
+    virtual ~cTSMainToolbarEventSink();
 
     uint32 mRefCount;          // guess
     cITSMainToolbar* mTarget;  // guess
 };
+
+// guess
+// Not matching yet
+cTSMainToolbarEventSink::cTSMainToolbarEventSink() {}
 
 bool cTSMainToolbarEventSink::HandleRequest(uint32 id, uint32 sender, uint32 header) {
     if (mTarget) {

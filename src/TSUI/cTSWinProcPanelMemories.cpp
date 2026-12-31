@@ -1,4 +1,5 @@
 // cTSWinProcPanelMemories: the memories sub-panel of the control panel.
+#include <set>
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
@@ -176,8 +177,10 @@ public:
     virtual bool DoMessage(cGZMessage& message);
 };
 
+namespace BadgeGridDetail {
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
 public:
+    virtual ~cTSWinProcGrid();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool DoWinProcMessage0(cIGZWin* window, cGZMessage& message);
     virtual uint32 AddRef();
@@ -230,6 +233,8 @@ public:
     cIGZWin* mInfoWindow;   // guess
     char pad78[0xe8];       // guess
 };
+}
+using BadgeGridDetail::cTSWinProcGrid;
 
 // Owning pointer constructed from an existing object.
 template <class T>
@@ -332,11 +337,21 @@ public:
     char pad0c[0x4c];  // guess
 };
 
-class cUIDragHelper {  // guess
+class cUIDragHelperBase {  // guess
 public:
+    cUIDragHelperBase();
     virtual void Attach(int flags, cIGZWin* window);  // guess
     virtual void Detach(int flags, cIGZWin* window);  // guess
-    uint32 mData[2];
+    std::set<std::pair<short, short> > mMap;  // guess
+};
+
+class cUIDragHelper : public cUIDragHelperBase {  // guess
+public:
+// Not matching yet
+    cUIDragHelper() {}  // guess
+    virtual void Attach(int flags, cIGZWin* window);  // guess
+    virtual void Detach(int flags, cIGZWin* window);  // guess
+    void ListenForWindowMessage(uint32 id);  // guess
 };
 
 class cITSWinProcUCPSubPanel : public cIGZUnknown {  // guess
@@ -364,7 +379,6 @@ class cTSWinProcPanelMemories : public cTSWinProcGrid,
                                 public cITSWinProcPanelMemories {
 public:
     cTSWinProcPanelMemories();
-    virtual ~cTSWinProcPanelMemories();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -388,7 +402,22 @@ public:
     cRZAutoRefCount<cTSWinProcMemoryTree> mTree;                // guess
 };
 
-cTSWinProcPanelMemories::cTSWinProcPanelMemories() {}  // guess
+cTSWinProcPanelMemories::cTSWinProcPanelMemories() : mSelected(0xffffffff) {
+    mDragHelper.ListenForWindowMessage(0xeddeaf8d);
+}
+
+void cTSWinProcPanelMemories::LoadMemories() {
+    if (!mDescription) return;
+    mDescription->GetWindow()->Description05();
+    mSelected = 0xffffffff;
+    for (uint32 i = 0; i < mItemsPerPage; i++) {
+        cIGZUnknown* item = mItems[i].second;
+        if (!item) continue;
+        cRZAutoRefCount<cITSWinProcMemoryThumbnail> thumbnail;
+        if (item->QueryInterface(0xec703b8f, (void**)thumbnail.AsPPObj()))
+            thumbnail->SetSelected(false);
+    }
+}
 
 bool cTSWinProcPanelMemories::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
