@@ -173,3 +173,392 @@ cProxyManager* cProxyManager::Create() {
 }
 
 }  // namespace nTSWorld
+
+// Classes whose real declaration is in their own source: only sized here, so that the constructor stays an
+// external call as in the game.
+
+class cTSStringSet {
+public:
+    cTSStringSet();
+    static cTSStringSet* Create();  // guess
+
+    char mUnknown00[0x7c];  // guess: only the size is known
+};
+
+cTSStringSet* cTSStringSet::Create() {
+    return new cTSStringSet;
+}
+
+class cEdithObjectModule {
+public:
+    cEdithObjectModule();
+    static cEdithObjectModule* Create();  // guess
+
+    char mUnknown00[0x1b34];  // guess: only the size is known
+};
+
+cEdithObjectModule* cEdithObjectModule::Create() {
+    return new cEdithObjectModule;
+}
+
+class cTSNeighborhood {
+public:
+    cTSNeighborhood();
+    static cTSNeighborhood* Create();  // guess
+
+    char mUnknown00[0xcc];  // guess: only the size is known
+};
+
+cTSNeighborhood* cTSNeighborhood::Create() {
+    return new cTSNeighborhood;
+}
+
+class cTSObjectSelector {
+public:
+    cTSObjectSelector();
+    static cTSObjectSelector* Create();  // guess
+
+    char mUnknown00[0xc8];  // guess: only the size is known
+};
+
+cTSObjectSelector* cTSObjectSelector::Create() {
+    return new cTSObjectSelector;
+}
+
+class cTSInventory {
+public:
+    cTSInventory();
+    static cTSInventory* Create();  // guess
+
+    char mUnknown00[0x30];  // guess: only the size is known
+};
+
+cTSInventory* cTSInventory::Create() {
+    return new cTSInventory;
+}
+
+class cTSSimulatorLuaScriptParser {
+public:
+    cTSSimulatorLuaScriptParser();
+    static cTSSimulatorLuaScriptParser* Create();  // guess
+
+    char mUnknown00[0xc8];  // guess: only the size is known
+};
+
+cTSSimulatorLuaScriptParser* cTSSimulatorLuaScriptParser::Create() {
+    return new cTSSimulatorLuaScriptParser;
+}
+
+class cTSNeighborGeneticDataTable {
+public:
+    cTSNeighborGeneticDataTable();
+    static cTSNeighborGeneticDataTable* Create();  // guess
+
+    char mUnknown00[0x2c];  // guess: only the size is known
+};
+
+cTSNeighborGeneticDataTable* cTSNeighborGeneticDataTable::Create() {
+    return new cTSNeighborGeneticDataTable;
+}
+
+class cTSFamilyRelationship {
+public:
+    cTSFamilyRelationship();
+    static cTSFamilyRelationship* Create();  // guess
+
+    char mUnknown00[0x28];  // guess: only the size is known
+};
+
+cTSFamilyRelationship* cTSFamilyRelationship::Create() {
+    return new cTSFamilyRelationship;
+}
+
+class cTSFamilyRelationshipArray {
+public:
+    cTSFamilyRelationshipArray();
+    static cTSFamilyRelationshipArray* Create();  // guess
+
+    char mUnknown00[0x30];  // guess: only the size is known
+};
+
+cTSFamilyRelationshipArray* cTSFamilyRelationshipArray::Create() {
+    return new cTSFamilyRelationshipArray;
+}
+
+class cTSDataTables {
+public:
+    cTSDataTables();
+    static cTSDataTables* Create();  // guess
+
+    char mUnknown00[0x44];  // guess: only the size is known
+};
+
+cTSDataTables* cTSDataTables::Create() {
+    return new cTSDataTables;
+}
+
+class cTSWinListBox {
+public:
+    cTSWinListBox();
+    static cTSWinListBox* Create();  // guess
+
+    char mUnknown00[0x1a4];  // guess: only the size is known
+};
+
+cTSWinListBox* cTSWinListBox::Create() {
+    return new cTSWinListBox;
+}
+
+class cTSWinCalloutBox {
+public:
+    cTSWinCalloutBox();
+    static cTSWinCalloutBox* Create();  // guess
+
+    char mUnknown00[0x214];  // guess: only the size is known
+};
+
+cTSWinCalloutBox* cTSWinCalloutBox::Create() {
+    return new cTSWinCalloutBox;
+}
+
+class cTSEffectsResource {
+public:
+    cTSEffectsResource();
+    static cTSEffectsResource* Create();  // guess
+
+    char mUnknown00[0xb8];  // guess: only the size is known
+};
+
+cTSEffectsResource* cTSEffectsResource::Create() {
+    return new cTSEffectsResource;
+}
+
+class cTSEffectsResourceFactory {
+public:
+    cTSEffectsResourceFactory();
+    static cTSEffectsResourceFactory* Create();  // guess
+
+    char mUnknown00[0x10];  // guess: only the size is known
+};
+
+cTSEffectsResourceFactory* cTSEffectsResourceFactory::Create() {
+    return new cTSEffectsResourceFactory;
+}
+
+class cTSEffectsCollection {
+public:
+    cTSEffectsCollection();
+    static cTSEffectsCollection* Create();  // guess
+
+    char mUnknown00[0x74];  // guess: only the size is known
+};
+
+cTSEffectsCollection* cTSEffectsCollection::Create() {
+    return new cTSEffectsCollection;
+}
+
+class cTSEffectsMaps {
+public:
+    cTSEffectsMaps();
+    static cTSEffectsMaps* Create();  // guess
+
+    char mUnknown00[0x1c];  // guess: only the size is known
+};
+
+cTSEffectsMaps* cTSEffectsMaps::Create() {
+    return new cTSEffectsMaps;
+}
+
+class cTSOverlayManager {
+public:
+    cTSOverlayManager();
+    static cTSOverlayManager* Create();  // guess
+
+    char mUnknown00[0x78];  // guess: only the size is known
+};
+
+cTSOverlayManager* cTSOverlayManager::Create() {
+    return new cTSOverlayManager;
+}
+
+class cTSPatternCatalog {
+public:
+    cTSPatternCatalog();
+    static cTSPatternCatalog* Create();  // guess
+
+    char mUnknown00[0x5c];  // guess: only the size is known
+};
+
+cTSPatternCatalog* cTSPatternCatalog::Create() {
+    return new cTSPatternCatalog;
+}
+
+class cTSGameTipService {
+public:
+    cTSGameTipService();
+    static cTSGameTipService* Create();  // guess
+
+    char mUnknown00[0x30];  // guess: only the size is known
+};
+
+cTSGameTipService* cTSGameTipService::Create() {
+    return new cTSGameTipService;
+}
+
+class cTSTradeableRewardsService {
+public:
+    cTSTradeableRewardsService();
+    static cTSTradeableRewardsService* Create();  // guess
+
+    char mUnknown00[0x3c];  // guess: only the size is known
+};
+
+cTSTradeableRewardsService* cTSTradeableRewardsService::Create() {
+    return new cTSTradeableRewardsService;
+}
+
+class cTSCommonSystem {
+public:
+    cTSCommonSystem();
+    static cTSCommonSystem* Create();  // guess
+
+    char mUnknown00[0x3c];  // guess: only the size is known
+};
+
+cTSCommonSystem* cTSCommonSystem::Create() {
+    return new cTSCommonSystem;
+}
+
+class cTSCommonPoolWater {
+public:
+    cTSCommonPoolWater();
+    static cTSCommonPoolWater* Create();  // guess
+
+    char mUnknown00[0x60];  // guess: only the size is known
+};
+
+cTSCommonPoolWater* cTSCommonPoolWater::Create() {
+    return new cTSCommonPoolWater;
+}
+
+class cTSRenderTargetTextureManager {
+public:
+    cTSRenderTargetTextureManager();
+    static cTSRenderTargetTextureManager* Create();  // guess
+
+    char mUnknown00[0x28];  // guess: only the size is known
+};
+
+cTSRenderTargetTextureManager* cTSRenderTargetTextureManager::Create() {
+    return new cTSRenderTargetTextureManager;
+}
+
+class cTSCameraControllerManager {
+public:
+    cTSCameraControllerManager();
+    static cTSCameraControllerManager* Create();  // guess
+
+    char mUnknown00[0x34];  // guess: only the size is known
+};
+
+cTSCameraControllerManager* cTSCameraControllerManager::Create() {
+    return new cTSCameraControllerManager;
+}
+
+class cTSArchiveReader {
+public:
+    cTSArchiveReader();
+    static cTSArchiveReader* Create();  // guess
+
+    char mUnknown00[0x14c];  // guess: only the size is known
+};
+
+cTSArchiveReader* cTSArchiveReader::Create() {
+    return new cTSArchiveReader;
+}
+
+class cTSConfigurationManager {
+public:
+    cTSConfigurationManager();
+    static cTSConfigurationManager* Create();  // guess
+
+    char mUnknown00[0x190];  // guess: only the size is known
+};
+
+cTSConfigurationManager* cTSConfigurationManager::Create() {
+    return new cTSConfigurationManager;
+}
+
+class cTSConfigurationChangeManager {
+public:
+    cTSConfigurationChangeManager();
+    static cTSConfigurationChangeManager* Create();  // guess
+
+    char mUnknown00[0x60];  // guess: only the size is known
+};
+
+cTSConfigurationChangeManager* cTSConfigurationChangeManager::Create() {
+    return new cTSConfigurationChangeManager;
+}
+
+class cTSSaveGameInfo {
+public:
+    cTSSaveGameInfo();
+    static cTSSaveGameInfo* Create();  // guess
+
+    char mUnknown00[0xc];  // guess: only the size is known
+};
+
+cTSSaveGameInfo* cTSSaveGameInfo::Create() {
+    return new cTSSaveGameInfo;
+}
+
+class cTSStringPool {
+public:
+    cTSStringPool();
+    static cTSStringPool* Create();  // guess
+
+    char mUnknown00[0x30];  // guess: only the size is known
+};
+
+cTSStringPool* cTSStringPool::Create() {
+    return new cTSStringPool;
+}
+
+class cTSMaterialCatalog {
+public:
+    cTSMaterialCatalog();
+    static cTSMaterialCatalog* Create();  // guess
+
+    char mUnknown00[0x44];  // guess: only the size is known
+};
+
+cTSMaterialCatalog* cTSMaterialCatalog::Create() {
+    return new cTSMaterialCatalog;
+}
+
+struct cTSModelDescription {
+    char mUnknown00[0x34];  // guess: only the size is known
+};
+
+struct cTSWaterDescription {
+    char mUnknown00[0x28];  // guess: only the size is known
+};
+
+struct cTSLightDescription {
+    char mUnknown00[0x3c];  // guess: only the size is known
+};
+
+template <class Description, int kType>
+class cTSCompDescriptionBaseT {
+public:
+    cTSCompDescriptionBaseT();
+    static cTSCompDescriptionBaseT* Create() { return new cTSCompDescriptionBaseT; }  // guess
+
+    char mUnknown00[0xc];      // guess
+    Description mDescription;  // guess
+};
+
+template cTSCompDescriptionBaseT<cTSModelDescription, 10>* cTSCompDescriptionBaseT<cTSModelDescription, 10>::Create();
+template cTSCompDescriptionBaseT<cTSWaterDescription, 12>* cTSCompDescriptionBaseT<cTSWaterDescription, 12>::Create();
+template cTSCompDescriptionBaseT<cTSLightDescription, 13>* cTSCompDescriptionBaseT<cTSLightDescription, 13>::Create();

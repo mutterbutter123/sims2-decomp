@@ -335,3 +335,22 @@ cCameraCreateASimController* cCameraCreateASimController::Create() {
 }
 
 }  // namespace nTSSG
+
+// Classes whose real declaration is in their own source: only sized here, so that the constructor stays an
+// external call as in the game.
+
+namespace nTSSG {
+
+class cTerrain {
+public:
+    cTerrain();
+    static cTerrain* Create();  // guess
+
+    char mUnknown00[0x114];  // guess: only the size is known
+};
+
+cTerrain* cTerrain::Create() {
+    return new cTerrain;
+}
+
+}  // namespace nTSSG
