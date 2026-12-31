@@ -265,7 +265,8 @@ public:
     unsigned long mFixedFontSize;            // guess
     char mUnknown88[0x44];                   // guess
     std::string mTitle;                      // guess
-    char mUnknownE4[0x14];                   // guess
+    char mUnknownE4[0x10];                   // guess
+    cRZString* mParsedBaseURL;               // guess
     cRZString* mURL;                         // guess
     char mUnknownFC[0xc];                    // guess
     std::vector<cHTMLAnchor*> mAnchors;      // guess
@@ -327,6 +328,15 @@ void cHTMLDocument::SetURL(const cRZString& url) {
         mURL = new cRZString(url);
     }
     SetBaseURLInternal(url);
+}
+
+bool cHTMLDocument::SetBaseURLInternal(const cRZString& url) {
+    if (mParsedBaseURL) {
+        static_cast<std::string&>(*mParsedBaseURL) = url;
+    } else {
+        mParsedBaseURL = new cRZString(url);
+    }
+    return true;
 }
 
 int cHTMLDocument::GetFontSizeTable(unsigned long* sizes, int count) {
