@@ -369,6 +369,7 @@ struct cViewerRefNodeAttributes : public cTransformNodeAttributes {  // guess
 
 // Creates the entries of a node type once; their constructors fill its attribute map.
 template <class Entries>
+// Not matching yet
 void RegisterAttributes() {  // guess
     static bool sbRegistered = false;
     if (!sbRegistered) {
