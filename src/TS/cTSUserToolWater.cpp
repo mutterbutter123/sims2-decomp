@@ -1,6 +1,7 @@
 // cTSUserToolWater: the build tool that adds and removes water with a terrain brush.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 class cIGZString;
 struct cVector3 { float x, y, z; };  // guess
@@ -501,6 +502,22 @@ float cTSUserToolWater::LimitHeight(float height) {
 }
 
 extern const float kWaterCursorSizes[3];  // guess
+extern const char* kWaterCursorImages[3];  // guess
+
+void cTSUserToolWater::UpdateTerrainDisplay() {
+    cRZString name;
+    if (mbRaising) {
+        if (mbDragging) {
+            name.assign(kWaterCursorImages[2]);
+        } else {
+            name.assign(kWaterCursorImages[1]);
+        }
+    } else {
+        name.assign(kWaterCursorImages[0]);
+    }
+    SetCursorImage(reinterpret_cast<uint32>(name.ToChar()));
+    SetCursorSize(kWaterCursorSizes[mWidthChoice]);
+}
 
 void cTSUserToolWater::SetWidthChoice(int choice) {
     mWidthChoice = choice;
