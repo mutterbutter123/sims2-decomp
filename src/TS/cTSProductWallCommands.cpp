@@ -1,96 +1,11 @@
 // Catalog product text commands: each one sets one property of the product read last.
 #include "IGZUnknown.h"
+#include "cTSProductCommands.h"
 #include "cRZString.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the command strings.
 
 uint32 ParseSndDataSourceDef(const char* text);
-
-namespace nGZCommandParser {
-class cICommandArguments {  // guess
-public:
-    virtual void Arguments00(); virtual void Arguments01(); virtual void Arguments02(); virtual void Arguments03();
-    virtual void Arguments04(); virtual void Arguments05(); virtual void Arguments06(); virtual void Arguments07();
-    virtual void Arguments08(); virtual void Arguments09();
-    virtual char** GetOptionalValues(int& count, int minimum, int maximum);  // guess
-    virtual char** GetValues(int count);                                     // guess
-};
-class cState {
-public:
-    virtual void State00();
-};
-class cParserIsState : public cState {};
-class cIBaseParser : public virtual cIGZUnknown {
-public:
-    virtual void Parser00();
-    virtual void Parser01();
-    virtual void Parser02();
-    virtual void Parser03();
-    virtual void Parser04();
-    virtual void Parser05();
-    virtual void Parser06();
-    virtual void Parser07();
-    virtual void Parser08();
-    virtual void Parser09();
-    virtual void Parser10();
-    virtual void Parser11();
-    virtual void Parser12();
-    virtual void Parser13();
-    virtual void Parser14();
-    virtual void Parser15();
-    virtual void Parser16();
-    virtual void Parser17();
-    virtual void Parser18();
-    virtual void Parser19();
-    virtual void Parser20();
-    virtual void Parser21();
-    virtual void Parser22();
-    virtual void Parser23();
-    virtual void Parser24();
-    virtual void Parser25();
-    virtual void Parser26();
-    virtual void Parser27();
-    virtual void Parser28();
-    virtual void Parser29();
-    virtual bool ParseBool(const char* text);  // guess
-    virtual float ParseFloat(const char* text);  // guess
-    virtual void Parser32();
-    virtual long ParseLong(const char* text);  // guess
-    virtual void Parser34();
-    virtual void Parser35();
-    virtual void Parser36();
-    virtual void Parser37();
-    virtual void Parser38();
-    virtual void Parser39();
-    virtual void Parser40();
-    virtual void Parser41();
-    virtual void Parser42();
-    virtual void Parser43();
-    virtual void Parser44();
-    virtual long GetVersion();  // guess
-};
-class cICommand : public cIGZUnknown {
-public:
-    virtual void Init(void* name, void* parser);  // guess
-    virtual void Execute(cICommandArguments* arguments);  // guess
-    virtual const char* GetName();                        // guess
-};
-class cCommand : public cICommand {
-public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    uint32 mData[2];  // guess
-};
-template <class T>
-class cCommandT : public cCommand {
-public:
-    T* mParser;  // guess
-};
-}  // namespace nGZCommandParser
-
-using nGZCommandParser::cCommandT;
-using nGZCommandParser::cICommandArguments;
 
 class cBaseParser {  // guess
 public:
@@ -220,12 +135,6 @@ public:
     T* mPtr;
 };
 
-class cDefaultPatternNameCommand : public cCommandT<cTSProductWallParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cDefaultPatternNameCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
     long index = mParser->NumProducts() - 1;
@@ -237,12 +146,6 @@ void cDefaultPatternNameCommand::Execute(cICommandArguments* arguments) {
 const char* cDefaultPatternNameCommand::GetName() {
     return "defaultPattern";
 }
-
-class cWallThicknessCommand : public cCommandT<cTSProductWallParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
 
 void cWallThicknessCommand::Execute(cICommandArguments* arguments) {
     cRZString value(arguments->GetValues(1)[0]);
@@ -258,12 +161,6 @@ const char* cWallThicknessCommand::GetName() {
     return "wallThickness";
 }
 
-class cWallTypeInvisibleCommand : public cCommandT<cTSProductWallParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cWallTypeInvisibleCommand::Execute(cICommandArguments* arguments) {
     long index = mParser->NumProducts() - 1;
     cRefHolder<cITSWallProduct> product;
@@ -275,12 +172,6 @@ void cWallTypeInvisibleCommand::Execute(cICommandArguments* arguments) {
 const char* cWallTypeInvisibleCommand::GetName() {
     return "invisibleLightBlocking";
 }
-
-class cWallTypeStageCommand : public cCommandT<cTSProductWallParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
 
 void cWallTypeStageCommand::Execute(cICommandArguments* arguments) {
     long index = mParser->NumProducts() - 1;
@@ -295,12 +186,6 @@ const char* cWallTypeStageCommand::GetName() {
     return "stageWall";
 }
 
-class cDiagRailModelNameCommand : public cCommandT<cTSProductFenceParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cDiagRailModelNameCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
     long index = mParser->NumProducts() - 1;
@@ -312,12 +197,6 @@ void cDiagRailModelNameCommand::Execute(cICommandArguments* arguments) {
 const char* cDiagRailModelNameCommand::GetName() {
     return "diagRailModel";
 }
-
-class cPostModelNameCommand : public cCommandT<cTSProductFenceParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
 
 void cPostModelNameCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
@@ -331,12 +210,6 @@ const char* cPostModelNameCommand::GetName() {
     return "postModel";
 }
 
-class cRailModelNameCommand : public cCommandT<cTSProductFenceParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cRailModelNameCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
     long index = mParser->NumProducts() - 1;
@@ -348,12 +221,6 @@ void cRailModelNameCommand::Execute(cICommandArguments* arguments) {
 const char* cRailModelNameCommand::GetName() {
     return "railModel";
 }
-
-class cArchPostModelNameCommand : public cCommandT<cTSProductFenceArchParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
 
 void cArchPostModelNameCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
@@ -367,12 +234,6 @@ const char* cArchPostModelNameCommand::GetName() {
     return "archPostModel";
 }
 
-class cCenterModelNameCommand : public cCommandT<cTSProductFenceArchParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cCenterModelNameCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
     long index = mParser->NumProducts() - 1;
@@ -384,12 +245,6 @@ void cCenterModelNameCommand::Execute(cICommandArguments* arguments) {
 const char* cCenterModelNameCommand::GetName() {
     return "archCenterModel";
 }
-
-class cEastModelNameCommand : public cCommandT<cTSProductFenceArchParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
 
 void cEastModelNameCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
@@ -403,12 +258,6 @@ const char* cEastModelNameCommand::GetName() {
     return "archEastModel";
 }
 
-class cWestModelNameCommand : public cCommandT<cTSProductFenceArchParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cWestModelNameCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
     long index = mParser->NumProducts() - 1;
@@ -421,12 +270,6 @@ const char* cWestModelNameCommand::GetName() {
     return "archWestModel";
 }
 
-class cDFFloorPatternNameCommand : public cCommandT<cTSProductDeckFoundationParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cDFFloorPatternNameCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
     long index = mParser->NumProducts() - 1;
@@ -438,12 +281,6 @@ void cDFFloorPatternNameCommand::Execute(cICommandArguments* arguments) {
 const char* cDFFloorPatternNameCommand::GetName() {
     return "floorPattern";
 }
-
-class cSupportObjectNameCommand : public cCommandT<cTSProductDeckFoundationParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
 
 void cSupportObjectNameCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
@@ -462,12 +299,6 @@ const char* cSupportObjectNameCommand::GetName() {
     return "supportObject";
 }
 
-class cSupportObjectUpperLevelNameCommand : public cCommandT<cTSProductDeckFoundationParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cSupportObjectUpperLevelNameCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
     long index = mParser->NumProducts() - 1;
@@ -485,12 +316,6 @@ const char* cSupportObjectUpperLevelNameCommand::GetName() {
     return "supportObjectUpperLevel";
 }
 
-class cWallStyleIDCommand : public cCommandT<cTSProductDeckFoundationParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cWallStyleIDCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
     long index = mParser->NumProducts() - 1;
@@ -503,12 +328,6 @@ void cWallStyleIDCommand::Execute(cICommandArguments* arguments) {
 const char* cWallStyleIDCommand::GetName() {
     return "wallStyle";
 }
-
-class cModularStairsObjectIDCommand : public cCommandT<cTSProductModularStairsParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
 
 void cModularStairsObjectIDCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(2);
