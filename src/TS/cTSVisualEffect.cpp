@@ -40,6 +40,12 @@ struct cTSEffectsTransform {  // guess
     float mData[14];
 };
 
+class cSceneHandle {  // guess
+public:
+    ~cSceneHandle();
+    uint32 mHandle;  // guess
+};
+
 struct cTSEffectStats {  // guess
     int mEffects;  // guess
     int mComponents;  // guess
@@ -150,6 +156,7 @@ public:
     virtual bool SetUnknownParam(int type, cIGZUnknown* param) = 0;
     virtual void SetIsVisible(bool visible) = 0;  // guess
     virtual bool IsActive() = 0;  // guess
+    virtual void Method11(void* param) { }  // guess, vtable slot 11
 };
 
 class cRZRefCount {
@@ -207,8 +214,19 @@ struct cTSEffectComponent {  // guess
     cITSComponentEffect* mEffect;
     int mUnknown3c;
     float mTimeScale;
-    uint32 mbUnknownBits : 5;  // guess
-    uint32 mbIgnoreParams : 1;  // guess
+    union {
+        uint32 mFlags;  // guess
+        struct {
+            uint32 mbUnknown01 : 1;  // guess
+            uint32 mbUnknown02 : 1;  // guess
+            uint32 mbUnknown04 : 1;  // guess
+            uint32 mbUnknown08 : 1;  // guess
+            uint32 mbUnknown10 : 1;  // guess
+            uint32 mbIgnoreParams : 1;  // guess
+            uint32 mbUnknown40 : 1;  // guess
+            uint32 mbUnknown80 : 1;  // guess
+        };
+    };
     bool IgnoresParams() const { return mbIgnoreParams; }  // guess
     std::vector<float> mParams;  // guess
 };
@@ -222,6 +240,7 @@ struct cTSParamInfo {  // guess
 class cTSVisualEffect : public cITSVisualEffect, public cTSEffectBase {
 public:
     cTSVisualEffect();
+    ~cTSVisualEffect();  // guess
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -259,6 +278,9 @@ public:
     bool IsRestartPending() const { return mbRestartPending; }  // guess
     void SetRandomSeed(int seed);  // guess
     void SetUserParams(const float* data, int count);  // guess
+    void Describe(void* desc);  // guess
+    bool IsDone();  // guess
+    void ReplayEvents();  // guess
 
     bool mbUnknown38;  // guess
     bool mbUnknown39;  // guess
@@ -284,7 +306,7 @@ public:
     std::vector<cTSParamInfo> mParamInfo;  // guess
     std::vector<float> mFloatParams;  // guess
     std::vector<cAutoPtr<cIGZUnknown> > mUnknownParams;  // guess
-    cAutoPtr<cIGZUnknown> mFamily;  // guess
+    cSceneHandle mFamily;  // guess
     cAutoPtr<cIGZUnknown> mUnknown164;  // guess
     float mBounds[6];  // guess
     float mUnknown180;  // guess
@@ -294,6 +316,9 @@ public:
 };
 
 cTSVisualEffect::cTSVisualEffect() {}  // guess
+
+// Not matching yet
+cTSVisualEffect::~cTSVisualEffect() {}  // guess
 
 bool cTSVisualEffect::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -426,17 +451,16 @@ void cTSVisualEffect::SetIsVisible(bool visible) {
         it->mEffect->SetIsVisible(visible);
 }
 
-// Not matching yet
+// The game reads the param-info entry through a byte-offset pointer; the odd
+// cast keeps the old MSVC addressing-mode choice (offset register as base).
 float* cTSVisualEffect::GetFloatParams(int type, float* data, int* count) {
-    if (type <= 0x11u && !mParamInfo.empty()) {
-        uint16 n = mParamInfo[type].mCount;
-        if (n) {
-            if (count) *count = n;
-            uint16 start = (mParamInfo.begin() + type)->mStart;
-            return &mFloatParams[start];
-        }
-    }
-    return 0;
+    if (type > 0x11u) return 0;
+    if (mParamInfo.empty()) return 0;
+    uint16 n = mParamInfo[type].mCount;
+    if (n == 0) return 0;
+    if (count) *count = n;
+    const uint16* start = (const uint16*)((const char*)&*mParamInfo.begin() + type * 4);
+    return &mFloatParams[*start];
 }
 
 float* cTSVisualEffect::GetVectorParams(int type, float* data, int* count) {
@@ -501,6 +525,40 @@ void cTSVisualEffect::SetUserParams(const float* data, int count) {
     mUnknown188 = data[4];
 }
 
+// Not matching yet
+void cTSVisualEffect::Describe(void* desc) {
+    uint32* d = (uint32*)desc;
+    mDescription = (cTSVisualEffectDescription*)desc;
+    mNotifyMessage = d[3];   // desc+0x0c
+    mNotifyData = d[4];      // desc+0x10
+    if ((d[0] >> 2) & 1) {
+        // The game calls a manager vtable method at +0xac to get the family.
+        cITSEffectsManager* manager = mManager;
+        uint32* vtable = *(uint32**)manager;
+        uint32 result = ((uint32(__thiscall*)(void*))vtable[0xac])(manager);
+        cIGZUnknown* family = (cIGZUnknown*)result;
+        cAutoPtr<cIGZUnknown> newFamily(family);
+        mUnknown164 = newFamily;
+    }
+}
+
+// Not matching yet
+void cTSVisualEffect::Update(float time, cTSEffectStats& stats) {
+    stats.mEffects++;
+    mbUnknown3a = false;
+    // The game reads the flags dword, shifts and tests bit 1 (mbHidden) through
+    // an unsigned-char cast, which keeps the old MSVC mov/shr/test-al encoding.
+    if (((unsigned char)(mFlags >> 1) & 1) == 0)
+        Restart();
+    for (std::vector<cTSEffectComponent>::iterator it = mComponents.begin(), end = mComponents.end(); it != end; ++it) {
+        if (it->mEffect->IsStarted()) {
+            it->mEffect->Update(time * it->mTimeScale, stats);
+            stats.mComponents++;
+        }
+    }
+}
+
+// Not matching yet
 void cTSVisualEffect::Shutdown() {
     if (mbStarted) Stop(1);
     mManager = 0;
@@ -517,4 +575,91 @@ void cTSVisualEffect::Shutdown() {
         if (mComponents[i].mEffect) mComponents[i].mEffect->Shutdown();
     }
     mComponents.clear();
+}
+
+// The manager object keeps, per effect type, a table of event lists; the game
+// walks the components and re-seeds the component effect that owns the seed
+// param. Member and struct names here are guesses.
+struct cTSEffectEvent {  // guess
+    int mUnknown00[6];     // 0x00
+    int mEventIndex;       // 0x18: indexes the manager's second table
+    int mUnknown1c[26];    // 0x1c
+    void* mUnknown84;      // 0x84: indexes the table below
+};  // size 0x88
+
+struct cTSEffectsManagerData {  // guess
+    char mPad00[0x30];
+    char* mTypeTable;  // 0x30: 40-byte entries indexed by the effect type
+    char mPad34[8];
+    void** mEventTable;  // 0x3c: entries of 0x2c bytes, offset -0xc
+};
+
+void cTSVisualEffect::SetRandomSeed(int seed) {
+    for (std::vector<cTSEffectComponent>::iterator it = mComponents.begin(), end = mComponents.end(); it != end; ++it) {
+        cTSEffectComponent& comp = *it;
+        if (!comp.mEffect) continue;
+        if (((unsigned char)(comp.mFlags >> 3) & 1) == 0) continue;
+        if (seed < 0) continue;
+        if (seed >= comp.mParams.size()) continue;
+        if (seed > 0) mbRestartPending = 1;
+        // The game reads the param as a raw int event index.
+        int eventIndex = *(const int*)&comp.mParams[seed];
+        cTSEffectsManagerData* manager = (cTSEffectsManagerData*)(cITSEffectsManager*)mManager;
+        cTSEffectEvent* event = (cTSEffectEvent*)((char*)(*(void**)(manager->mTypeTable + mUnknown34 * 40 + 0x1c)) + eventIndex * 0x88);
+        void** table = manager->mEventTable;
+        void* entry = *(void***)((char*)table + event->mEventIndex * 0x2c - 0xc);
+        void* param = *(void**)((char*)entry + (int)event->mUnknown84 * 4);
+        if (param) comp.mEffect->Method11(param);
+    }
+}
+
+// Not matching yet
+bool cTSVisualEffect::IsDone() {
+    if (!mbStarted) return true;
+    if (mUnknown34 < 0) return true;
+    // The game reads the description's first flags dword directly and tests bit 3.
+    if (!mbStopping && ((*(uint32*)mDescription >> 3) & 1)) return false;
+    for (std::vector<cTSEffectComponent>::iterator it = mComponents.begin(), end = mComponents.end(); it != end; ++it) {
+        // The game tests bit 0 of the component flags directly.
+        if (((*(uint32*)&it->mFlags) & 1) == 0) {
+            if (it->mEffect->IsStarted()) return false;
+        }
+    }
+    Stop(1);
+    if (mNotifyMessage) {
+        cTSMessageServer* server = GetMessageServer();
+        if (server) {
+            cAutoPtr<cTSWantMessage> message(new cTSWantMessage);
+            message->SetType(mNotifyMessage);
+            message->SetData(mNotifyData);
+            message->SetPersist(0);
+            server->Post(message, 0);
+        }
+    }
+    return true;
+}
+
+// Not matching yet
+void cTSVisualEffect::ReplayEvents() {
+    for (size_t i = 0; i < mParamInfo.size(); i++) {
+        if (mParamInfo[i].mCount <= 0) continue;
+        for (std::vector<cTSEffectComponent>::iterator it = mComponents.begin(), end = mComponents.end(); it != end; ++it) {
+            if (!it->IgnoresParams())
+                it->mEffect->SetFloatParams((int)i, &mFloatParams[mParamInfo[i].mStart], mParamInfo[i].mCount);
+        }
+        if (i == 0xf) {
+            // The game converts the seed param to an int by adding the float
+            // magic constant 12582912.0f and re-reading the low bits.
+            float value = mFloatParams[mParamInfo[0xf].mStart];
+            value += 12582912.0f;
+            SetRandomSeed(*(int*)&value);
+        }
+    }
+    for (size_t j = 0; j < mUnknownParams.size(); j++) {
+        if (!mUnknownParams[j]) continue;
+        for (std::vector<cTSEffectComponent>::iterator it = mComponents.begin(), end = mComponents.end(); it != end; ++it) {
+            if (!it->IgnoresParams())
+                it->mEffect->SetUnknownParam((int)j, mUnknownParams[j]);
+        }
+    }
 }
