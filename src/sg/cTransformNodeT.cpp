@@ -783,3 +783,4 @@ template nGZEvent::cAttributeInfo cCompositionTreeNodeT<cIViewerRefNodeRecursive
 template nGZEvent::cAttributeInfo cCompositionTreeNodeT<cIRenderableNode, cRenderableNodeImpl>::AttributeInfo(unsigned long);
 
 }  // namespace nGZSceneGraph
+template nGZSceneGraph::cObjectGraphNodeT<nGZSceneGraph::cIObjectGraphNode,nGZSceneGraph::cObjectGraphNodeImpl>::cObjectGraphNodeT();
