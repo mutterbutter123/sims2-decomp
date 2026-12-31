@@ -35,7 +35,7 @@ public:
     virtual void Win24();
     virtual void Win25();
     virtual void Win26();
-    virtual void Win27();
+    virtual void Win27(int a, int b);  // guess
     virtual void Win28();
     virtual void Win29();
     virtual void Win30();
@@ -183,7 +183,7 @@ class cITSRewardSubPanel : public cIGZUnknown {  // guess
 public:
     virtual void Child03();
     virtual void SetExpanded(bool expanded);  // guess
-    virtual void Child05();
+    virtual void Child05(int value);  // guess
     virtual void SelectItem(int index);  // guess
     virtual bool IsChecked();  // guess
     virtual bool IsActive();  // guess
@@ -404,7 +404,7 @@ public:
     cRZAutoRefCount<cITSRewardSubPanel> mCareerPanel;  // guess
     cRZAutoRefCount<cITSRewardSubPanel> mRewardsPanel;  // guess
     cRZAutoRefCount<cITSRewardSubPanel> mInventoryPanel;  // guess
-    cRZAutoRefCount<cIGZUnknown> mButtonPanel;  // guess
+    cRZAutoRefCount<cIGZWin> mButtonPanel;  // guess
 };
 
 cTSWinProcPanelRewards::cTSWinProcPanelRewards() {}  // guess
@@ -589,6 +589,17 @@ void cTSWinProcPanelRewards::UpdateButtons(bool expanded, bool force) {
 
 void cTSWinProcPanelRewards::RefreshButtons() {
     if (GetWin()) Rewards().UpdateButtons(mExpanded, true);
+}
+
+void cTSWinProcPanelRewards::ShowAddToInventory(int a, int b) {
+    if (mMode != 3 || !IsReady()) return;
+    if (mObjectPanel) mObjectPanel->Child05(0);
+    if (mCareerPanel) mCareerPanel->Child05(0);
+    if (mRewardsPanel) mRewardsPanel->Child05(0);
+    if (!mButtonPanel) return;
+    mButtonPanel->Win27(a, b);
+    Rewards().UpdateButtons(mExpanded, false);
+    UpdateThumbnailButton(GetWin(), 0x16000000, true, false);
 }
 
 void cTSWinProcPanelRewards::SelectTab(long id, bool clearSelection) {
