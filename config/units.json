@@ -21739,6 +21739,7 @@
    "?GetID@cTSUserToolPlopNeighborhoodObject@@UAEIXZ": "a06b1aca",
    "?GetLotAt@cTSNHoodUserToolBase@@UAE_NABUcRZ2DPointFloat32@@AAJ@Z": "a079a553",
    "?IsValidCell@cTSNHoodUserToolBase@@UAE_NII@Z": "a0799f4e",
+   "?NotifyOccupantChanged@cTSUserToolPlopNeighborhoodObject@@QAEXXZ": "a06b21a9",
    "?RemoveRectMessage@cTSNHoodUserToolBase@@UAEXXZ": "a079a006",
    "?RestorePreExistingObjectState@cTSUserToolPlopNeighborhoodObject@@QAEXXZ": "a06b263c",
    "?RotateOccupant@cTSUserToolPlopNeighborhoodObject@@QAEX_N@Z": "a079ab67",
@@ -21753,6 +21754,7 @@
   "locals": {
    "__ehhandler$?DoMessage@cTSUserToolPlopNeighborhoodObject@@UAE_NPAVcIGZMessage2@@@Z": "a0d27d0d",
    "__ehhandler$?GetLotAt@cTSNHoodUserToolBase@@UAE_NABUcRZ2DPointFloat32@@AAJ@Z": "a0d1967d",
+   "__ehhandler$?NotifyOccupantChanged@cTSUserToolPlopNeighborhoodObject@@QAEXXZ": "a0d1b5b4",
    "__ehhandler$?RestorePreExistingObjectState@cTSUserToolPlopNeighborhoodObject@@QAEXXZ": "a0d318f5"
   },
   "profile": "cpp_size"
@@ -22422,6 +22424,7 @@
    "?OnDrag@cTSUserToolWater@@UAEXABUcTSLocation@@@Z": "a06915d0",
    "?OnRelease@cTSUserToolWater@@UAEXABUcTSLocation@@@Z": "a069162f",
    "?SetBrushWidthChoice@cTSUserToolWater@@UAEXI@Z": "a069148b",
+   "?SetInvalid@cTSUserToolWater@@QAEX_N@Z": "a0691743",
    "?SetWidthChoice@cTSUserToolWater@@QAEXH@Z": "a06916d7",
    "?Shutdown@cTSUserToolWater@@UAE_NXZ": "a069175d",
    "?Tool13@cTSUserToolWater@@UAEXXZ": "a0691699",
@@ -26501,6 +26504,7 @@
    "?CommitDraft@cTSWinProcCustomDraftDialog@@QAE_NXZ": "a06f86c8",
    "?DoWinProcMessage@cTSWinProcCustomDraftDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f959c",
    "?DrawPicture@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f99a4",
+   "?GetFitMode@cTSWinProcCustomDraftDialog@@QAEIXZ": "a06f88d3",
    "?GetUIScriptID@cTSWinProcCustomDraftDialog@@UAEIXZ": "a06f9602",
    "?HidePreview@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f879b",
    "?InitGrid@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f8dd4",
