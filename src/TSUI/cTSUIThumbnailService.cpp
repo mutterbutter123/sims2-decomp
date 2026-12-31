@@ -3,7 +3,7 @@
 #include <unordered_map>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
+#include "cIGZMessage2.h"
 
 struct cRZStringLessNoCase {  // guess: compares without case, like the game's copy at a0725865
     bool operator()(const cRZString& a, const cRZString& b) const { return _stricmp(a.c_str(), b.c_str()) < 0; }
@@ -385,11 +385,6 @@ public:
 };
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSDataContainer : public cIGZUnknown {
 public:
