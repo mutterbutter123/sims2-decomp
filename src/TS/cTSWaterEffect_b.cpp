@@ -185,23 +185,30 @@ public:
 
 class cTSWaterDropMessage : public cIGZMessage2Standard {  // guess: the water drop message
 public:
-    cTSWaterDropMessage();
     static void* operator new(size_t size);  // guess: the game allocates messages through the class allocator
+    static void operator delete(void* ptr);
+    cTSWaterDropMessage();
+    uint32 mData[10];  // guess: the game allocates 0x2c bytes for the message
 };
 
-class cITSMessageServer : public cIGZUnknown {  // guess
+class cTSMessageServer {  // guess
 public:
-    virtual void Server03();
+    virtual void Server00();
+    virtual void Server04();
+    virtual void Server08();
+    virtual void Server0c();
     virtual void Send(cTSWaterDropMessage* message, int priority);  // 0x10  // guess
 };
 
-cITSMessageServer* GetMessageServer();  // guess
+cTSMessageServer* GetMessageServer();  // guess
 
 class cTSWaterEffect : public cTSEffectBase {
 public:
+    cTSWaterEffect(cTSWaterEffectDescription* description);  // guess
     virtual void Start(int transition);  // guess
     virtual void Stop(int transition);  // guess
     virtual void Update(float time, cTSEffectStats& stats);  // guess
+    virtual ~cTSWaterEffect() throw();  // guess
     void AddPoolWater();                              // guess
     void RemovePoolWater();                           // guess
     void AddWaterDrop(float strength, float size);    // guess
@@ -213,6 +220,17 @@ public:
     cITSWaterBody* mBody;                     // guess
     cITSWaterSurface* mWater;                 // guess
 };
+
+// Not matching yet: the game's constructor uses an old-style EH frame that MSVC 14.40 cannot emit.
+cTSWaterEffect::cTSWaterEffect(cTSWaterEffectDescription* description)
+    : mDescription(description), mbStarted(false), mTime(0.0f), mBody(0), mWater(0) {}
+
+// Not matching yet: the game's destructor uses an old-style EH frame that MSVC 14.40 cannot emit.
+cTSWaterEffect::~cTSWaterEffect() throw() {
+    if (mWater) RemovePoolWater();
+    if (mWater) mWater->Release();
+    if (mBody) mBody->Release();
+}
 
 void cTSWaterEffect::AddPoolWater() {
     cITSWaterPoolSurface* surface = mBody->GetSurface();
@@ -255,7 +273,6 @@ void cTSWaterEffect::RemovePoolWater() {
     }
 }
 
-// Not matching yet
 void cTSWaterEffect::AddWaterDrop(float strength, float size) {
     cRZAutoRefCount<cTSWaterDropMessage> message(new cTSWaterDropMessage);
     message->SetType(0x4c8edbe5);
