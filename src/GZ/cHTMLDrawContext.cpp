@@ -1,8 +1,5 @@
 #include <vector>
-
-struct cRZRect {  // guess
-    long mLeft, mTop, mRight, mBottom;
-};
+#include "cRZRect.h"
 
 class cHTMLDrawContext {
 public:

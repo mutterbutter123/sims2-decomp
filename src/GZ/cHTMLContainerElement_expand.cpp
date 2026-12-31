@@ -5,18 +5,12 @@
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cRZRect.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
 class cHTMLDrawContext;
 class cHTMLElement;
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
 
 class cHTMLDrawContext {  // guess
 public:

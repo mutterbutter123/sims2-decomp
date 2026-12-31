@@ -1,14 +1,8 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZRect.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
 
 class cHTMLDrawContext {  // guess
 public:

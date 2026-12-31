@@ -4,6 +4,7 @@
 
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: member and method names here are inferred from behaviour and from the Mac version.
 
@@ -80,11 +81,6 @@ public:
     virtual ~cGZFramework();
     void MakeSystemServiceListCopy(tServiceList& list, bool reverse);  // guess
     char mUnknown08[0x178];  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cIGZMessageFilter {  // guess

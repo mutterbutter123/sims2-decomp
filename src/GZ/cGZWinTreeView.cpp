@@ -1,5 +1,6 @@
 #include "IGZUnknown.h"
 #include "cRZString.h"
+#include "cGZMessage.h"
 #include <algorithm>
 #include <cmath>
 #include <list>
@@ -21,12 +22,6 @@ struct cRZRect {  // guess
     long mTop;
     long mRight;
     long mBottom;
-};
-
-struct cGZMessage {  // guess
-    uint32 mUnknown00;  // guess
-    uint32 mUnknown04;  // guess
-    uint32 mUnknown08;  // guess
 };
 
 struct cGZGimexPixelType {  // guess
@@ -1764,11 +1759,11 @@ bool cGZWinTreeView::OnMouseDownR(long x, long y, uint32 keys) {
 }
 
 bool cGZWinTreeView::DoMessage(cGZMessage& message) {
-    if (message.mUnknown00 == 3) {
-        if (message.mUnknown04 == 0x887113a3 && message.mUnknown08 == 0x1756bac7) {
+    if (message.mType == 3) {
+        if (message.mData1 == 0x887113a3 && message.mData2 == 0x1756bac7) {
             mScrollX = mUnknown16C->GetPosition();
         }
-        if (message.mUnknown04 == 0x887113a3 && message.mUnknown08 == 0x1756bac6) {
+        if (message.mData1 == 0x887113a3 && message.mData2 == 0x1756bac6) {
             uint32 position = mpVerticalScrollbar->GetPosition();
             mScrollPosition = position;
             mUnknown178 = position + mUnknown17C[1] - 1;
