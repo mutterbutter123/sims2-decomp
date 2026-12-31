@@ -5,6 +5,13 @@
 struct cGZMessage;
 class cIGZWin;
 
+struct cRZRect {  // guess
+    long mLeft;
+    long mTop;
+    long mRight;
+    long mBottom;
+};
+
 class cIGZWinMgr : public cIGZUnknown {  // guess
 public:
     virtual void Manager03();
@@ -48,7 +55,9 @@ public:
     virtual void SetCaption(const cIGZString& caption);  // guess
     virtual void Win091(); virtual void Win092(); virtual void Win093(); virtual void Win094();
     virtual void Win095(); virtual void Win096(); virtual void Win097(); virtual void Win098();
-    virtual void Win099(); virtual void Win100(); virtual void Win101(); virtual void Win102();
+    virtual void Win099(); virtual void Win100();
+    virtual bool Draw();  // guess: vtable index 101
+    virtual void Win102();
     virtual void Win103(); virtual void Win104(); virtual void Win105(); virtual void Win106();
     virtual void Win107(); virtual void Win108(); virtual void Win109(); virtual void Win110();
     virtual void Win111(); virtual void Win112();
@@ -61,7 +70,8 @@ public:
     virtual void Win130(); virtual void Win131(); virtual void Win132(); virtual void Win133();
     virtual void Win134(); virtual void Win135(); virtual void Win136(); virtual void Win137();
     virtual void Win138(); virtual void Win139(); virtual void Win140(); virtual void Win141();
-    virtual void Win142(); virtual void Win143(); virtual void Win144(); virtual void Win145();
+    virtual long GetBackgroundColor();  // guess: vtable index 142, the game's cGZWin::GetBackgroundColor
+    virtual void Win143(); virtual void Win144(); virtual void Win145();
     virtual void Win146(); virtual void Win147(); virtual void Win148(); virtual void Win149();
     virtual void Win150();
     virtual bool OnKeyDown(uint32 key, uint32 modifiers);  // guess
@@ -77,6 +87,37 @@ public:
     virtual bool Win165(uint32 id, uint32 value);  // guess
     virtual void Win166(); virtual void Win167(); virtual void Win168(); virtual void Win169();
     virtual void Win170(); virtual void Win171(); virtual void Win172();
+};
+
+class cIGZGraphics : public cIGZUnknown {  // guess
+public:
+    virtual void G3(); virtual void G4(); virtual void G5(); virtual void G6();
+    virtual void G7(); virtual void G8(); virtual void G9(); virtual void G10();
+    virtual void G11(); virtual void G12(); virtual void G13(); virtual void G14();
+    virtual void G15(); virtual void G16(); virtual void G17(); virtual void G18();
+    virtual void G19(); virtual void G20();
+    virtual void Graphics21(long color);                              // guess
+    virtual void G22(); virtual void G23(); virtual void G24(); virtual void G25();
+    virtual void G26(); virtual void G27(); virtual void G28(); virtual void G29();
+    virtual void G30(); virtual void G31(); virtual void G32(); virtual void G33();
+    virtual void G34(); virtual void G35();
+    virtual void Graphics36(const cRZRect* area);                     // guess
+    virtual void G37(); virtual void G38(); virtual void G39();
+    virtual void Graphics40(void* helper, long value);                // guess
+};
+
+// guess: the game's bevel-drawing helper, reached from cGZWinMsgBox::Draw.
+void DrawHelper(cIGZGraphics* graphics, const cRZRect* area, long color0, long color1);
+
+// guess: the message box draws through this helper interface when one is set
+// at this+0x138; only the vtable slot 12 (offset 0x30) call is known from the
+// game's cGZWinMsgBox::Draw.
+class cGZWinMsgBoxHelper : public cIGZUnknown {  // guess
+public:
+    virtual void Helper03() = 0; virtual void Helper04() = 0; virtual void Helper05() = 0;
+    virtual void Helper06() = 0; virtual void Helper07() = 0; virtual void Helper08() = 0;
+    virtual void Helper09() = 0; virtual void Helper10() = 0; virtual void Helper11() = 0;
+    virtual long Helper12(const cRZRect* area, long a, long b) = 0;  // guess: vtable offset 0x30
 };
 
 class cGZWin : public cIGZWin {
@@ -95,10 +136,14 @@ public:
     void BringToTop();
     void SendToBottom();
 
-    char mUnknown04[0xbc];  // guess
-    long mDragX;          // guess
-    long mDragY;          // guess
-    char mUnknownC8[0x30];  // guess
+    char mUnknown04[0x30];    // guess
+    cRZRect mArea;            // guess: the window's area at this+0x34
+    char mUnknown44[0x44];    // guess
+    cIGZGraphics* mGraphics;  // guess: the window's graphics interface at this+0x88
+    char mUnknown8C[0x34];    // guess
+    long mDragX;              // guess
+    long mDragY;              // guess
+    char mUnknownC8[0x30];    // guess
 };
 
 class cIGZWinDlg : public cIGZUnknown {  // guess
@@ -116,6 +161,7 @@ cGZWinDlg::cGZWinDlg() {
 
 class cIGZWinMsgBox : public cIGZUnknown {  // guess
 public:
+    virtual bool QueryInterface(uint32 id, void** out);                                   // guess
     virtual cIGZWin* AsIGZWin();                                                             // guess
     virtual bool CreateDlg(const cIGZString& text, uint32 style);                            // guess
     virtual bool CreateMessageDlg(const cIGZString& title, const cIGZString& text, uint32 style);  // guess
@@ -141,7 +187,12 @@ public:
     virtual bool OnMouseMove(long x, long y, uint32 modifiers);  // guess
     virtual bool OnKeyDown(uint32 key, uint32 modifiers);  // guess
     virtual bool Win165(uint32 id, uint32 value);  // guess
+    virtual bool Draw();  // guess: overrides cIGZWin's vtable index 101
     virtual ~cGZWinMsgBox();
+
+    // The game reaches the cIGZWinMsgBox subobject through this accessor; a
+    // reference avoids the null-check a pointer static_cast would add.
+    cIGZWinMsgBox& AsMsgBox() { return *this; }  // guess
 
     cRZString mText;          // guess
     uint32 mStyle;            // guess
@@ -150,7 +201,7 @@ public:
     cIGZUnknown* mpButton1;   // guess
     cIGZUnknown* mpButton2;   // guess
     cIGZUnknown* mpButton3;   // guess
-    long mUnknown138;         // guess
+    cGZWinMsgBoxHelper* mUnknown138;  // guess
     uint32 mUnknown13c[2];  // guess
 };
 
@@ -280,5 +331,24 @@ bool cGZWinMsgBox::OnKeyDown(uint32 key, uint32 modifiers) {
 }
 
 cGZWinMsgBox::~cGZWinMsgBox() {
-    DestroyDlg();
+    // The game calls DestroyDlg through the cIGZWinMsgBox subobject.
+    AsMsgBox().cIGZWinMsgBox::DestroyDlg();
+}
+
+// The game hoists the graphics vtable into edi before the Helper12 call and
+// reuses it across that call (an old-MSVC codegen idiom); MSVC 14.40 reloads
+// the vtable after every virtual call, and it picks a different callee-saved
+// register assignment, so this function's exact codegen cannot be reproduced.
+// Not matching yet
+bool cGZWinMsgBox::Draw() {
+    if (mUnknown138) {
+        long value = mUnknown138->Helper12(&mArea, 0, 0);
+        mGraphics->Graphics40(mUnknown138, value);
+    } else {
+        long color = GetBackgroundColor();
+        mGraphics->Graphics21(color);
+        mGraphics->Graphics36(&mArea);
+    }
+    DrawHelper(mGraphics, &mArea, mUnknown13c[0], mUnknown13c[1]);
+    return true;
 }
