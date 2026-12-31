@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "cRZString.h"
+#include "cRZRect.h"
 
 // A named variable in the game, not a literal zero.
 extern const float kUnsetHeightOffset;  // guess
@@ -14,13 +15,6 @@ public:
     virtual ~cRZUnknown();
 
     int mUnknown04;
-};
-
-struct cRZRect {
-    int left;
-    int top;
-    int right;
-    int bottom;
 };
 
 class cIGZIStream;
@@ -269,10 +263,10 @@ void cTSLotInfo::GetBoundingRect(cRZRect& rect) {
     int width;
     int height;
     GetCurrentSize(width, height);
-    rect.left = mLocationX;
-    rect.top = mLocationY;
-    rect.right = mLocationX + width;
-    rect.bottom = mLocationY + height;
+    rect.mLeft = mLocationX;
+    rect.mTop = mLocationY;
+    rect.mRight = mLocationX + width;
+    rect.mBottom = mLocationY + height;
 }
 
 void cTSLotInfo::GetBoundingRectExcludingRoads(cRZRect& rect) {
@@ -282,16 +276,16 @@ void cTSLotInfo::GetBoundingRectExcludingRoads(cRZRect& rect) {
         if (mLot->HasRoad(side)) {
             switch ((side + edge) % 4) {
             case 0:
-                rect.left++;
+                rect.mLeft++;
                 break;
             case 2:
-                rect.right--;
+                rect.mRight--;
                 break;
             case 3:
-                rect.top++;
+                rect.mTop++;
                 break;
             case 1:
-                rect.bottom--;
+                rect.mBottom--;
                 break;
             }
         }
