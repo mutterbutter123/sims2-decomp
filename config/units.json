@@ -27732,6 +27732,7 @@
    "??_GcTSWinProcCustomObjectDialog@@UAEPAXI@Z": "a0769edc",
    "?Configure@cTSWinProcCustomObjectDialog@@UAE_NXZ": "a076adbc",
    "?GetCustomObjectInfo@cTSWinProcCustomObjectDialog@@UAEXIAAVcRZString@@AA_N@Z": "a076acbf",
+   "?SetUpListBox@cTSWinProcCustomObjectDialog@@QAE_NIIPAPAX@Z": "a076a37d",
    "?Shutdown@cTSWinProcCustomObjectDialog@@UAE_NPAX0@Z": "a076b6bf",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
@@ -27744,7 +27745,8 @@
   "locals": {
    "__ehhandler$??1cTSWinProcCustomObjectDialog@@UAE@XZ": "a0d58b71",
    "__ehhandler$?Configure@cTSWinProcCustomObjectDialog@@UAE_NXZ": "a0d1fe37",
-   "__ehhandler$?GetCustomObjectInfo@cTSWinProcCustomObjectDialog@@UAEXIAAVcRZString@@AA_N@Z": "a0d64fdb"
+   "__ehhandler$?GetCustomObjectInfo@cTSWinProcCustomObjectDialog@@UAEXIAAVcRZString@@AA_N@Z": "a0d64fdb",
+   "__ehhandler$?SetUpListBox@cTSWinProcCustomObjectDialog@@QAE_NIIPAPAX@Z": "a0d1fe37"
   },
   "profile": "cpp_size"
  },
@@ -30169,21 +30171,32 @@
  "src/TSUI/cTSWinProcNameLotDialog.cpp": {
   "category": "game",
   "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
    "??1cTSWinProcNameLotDialog@@UAE@XZ": "a07b188e",
    "??_GcTSWinProcNameLotDialog@@UAEPAXI@Z": "a07b1906",
    "?Initialize@cTSWinProcNameLotDialog@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a07b1b1e",
    "?LotName@cTSWinProcNameLotDialog@@UAEXAAVcIGZString@@@Z": "a07b1c1e",
    "?QueryInterface@cTSWinProcNameLotDialog@@UAE_NIPAPAX@Z": "a07b1c30",
+   "?QueryInterface@cTSWinProcNameLotDialog@@W7AE_NIPAPAX@Z": "a07b1c6d",
    "?Show@cTSWinProcNameLotDialog@@UAE_NXZ": "a07b1c7d",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?onAttach@cTSWinProcNameLotDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b1eb3",
    "?onDetach@cTSWinProcNameLotDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07b2451"
   },
   "locals": {
    "__ehhandler$??1cTSWinProcNameLotDialog@@UAE@XZ": "a0d1a890",
    "__ehhandler$?Initialize@cTSWinProcNameLotDialog@@UAE_NPAPAVcIGZScriptableControlSet@@@Z": "a0d2077d",
    "__ehhandler$?Show@cTSWinProcNameLotDialog@@UAE_NXZ": "a0d68dcb",
+   "__ehhandler$?onAttach@cTSWinProcNameLotDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d68e24",
    "__ehhandler$?onDetach@cTSWinProcNameLotDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d1bd7d"
   },
   "profile": "cpp_size"
@@ -30513,13 +30526,19 @@
    "??1cTSWinProcNeighborhoodUCP@@UAE@XZ": "a0749b5f",
    "??_GcTSWinProcNeighborhoodUCP@@UAEPAXI@Z": "a0749c10",
    "?HideWindow@cTSWinProcNeighborhoodUCP@@UAEXXZ": "a074a545",
+   "?Init@cTSWinProcNeighborhoodUCP@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a074b9f8",
    "?QueryInterface@cTSWinProcNeighborhoodUCP@@UAE_NIPAPAX@Z": "a074b272",
+   "?QueryInterface@cTSWinProcNeighborhoodUCP@@W7AE_NIPAPAX@Z": "a074b2af",
+   "?QueryInterface@cTSWinProcNeighborhoodUCP@@WM@AE_NIPAPAX@Z": "a074b2b7",
    "?ShowWindow@cTSWinProcNeighborhoodUCP@@UAEXXZ": "a074b8a6",
+   "?Shutdown@cTSWinProcNeighborhoodUCP@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a074c0b2",
    "?onCommand@cTSWinProcNeighborhoodUCP@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a074c071",
    "?onUserAreaChanged@cTSWinProcNeighborhoodUCP@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a074c1e6"
   },
   "locals": {
    "__ehhandler$??1cTSWinProcNeighborhoodUCP@@UAE@XZ": "a0d36090",
+   "__ehhandler$?Init@cTSWinProcNeighborhoodUCP@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d62c13",
+   "__ehhandler$?Shutdown@cTSWinProcNeighborhoodUCP@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d62ca7",
    "__ehhandler$?onUserAreaChanged@cTSWinProcNeighborhoodUCP@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d62cd2"
   },
   "profile": "cpp_size"
@@ -31342,6 +31361,7 @@
    "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402",
    "?clear@?$_Tree@V?$_Tmap_traits@IPAVcIGZUnknown@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVcIGZUnknown@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a0217ec1",
    "?clear@?$vector@VcNeighborRef@@V?$allocator@VcNeighborRef@@@std@@@std@@QAEXXZ": "a0225aac",
+   "?onAttach@cTSWinProcPhoneBookDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c1d96",
    "?onDetach@cTSWinProcPhoneBookDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c20a3"
   },
   "locals": {
@@ -31351,7 +31371,8 @@
    "__ehhandler$??_GcNeighborRef@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?Bind@cTSWinProcPhoneBookDialog@@UAEXPAVcBindTarget@@PAUXPrimParam@@@Z": "a0d5da8f",
    "__ehhandler$?Run@cTSWinProcPhoneBookDialog@@UAE_NXZ": "a0d1bd7d",
-   "__ehhandler$?Show@cTSWinProcPhoneBookDialog@@UAE_NXZ": "a0d54167"
+   "__ehhandler$?Show@cTSWinProcPhoneBookDialog@@UAE_NXZ": "a0d54167",
+   "__ehhandler$?onAttach@cTSWinProcPhoneBookDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d228ad"
   },
   "profile": "cpp_size"
  },
@@ -31962,16 +31983,20 @@
    "?OnButtonPressed@cTSWinProcSeasonSequenceUIDialog@@UAE_NI@Z": "a07d8261",
    "?OnQuadrantButtonPressed@cTSWinProcSeasonSequenceUIDialog@@QAE_NI@Z": "a07d8320",
    "?QueryInterface@cTSWinProcSeasonSequenceUIDialog@@UAE_NIPAPAX@Z": "a07d8448",
+   "?QueryInterface@cTSWinProcSeasonSequenceUIDialog@@WBE@AE_NIPAPAX@Z": "a07d8494",
+   "?QueryInterface@cTSWinProcSeasonSequenceUIDialog@@WBI@AE_NIPAPAX@Z": "a07d849c",
    "?Select@cTSSeasonButtons@@QAE_NI@Z": "a07dc8f5",
    "?SetPopoutVisible@cTSWinProcSeasonSequenceUIDialog@@QAE_NH_N@Z": "a07d84a4",
    "?SetQuadrantSeason@cTSWinProcSeasonSequenceUIDialog@@QAE_NHI@Z": "a07d84cd",
    "?Show@cTSWinProcSeasonSequenceUIDialog@@UAEX_N0@Z": "a07d84fc",
+   "?onAttach@cTSWinProcSeasonSequenceUIDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d8517",
    "?onDetach@cTSWinProcSeasonSequenceUIDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d8687"
   },
   "locals": {
    "__ehhandler$??1?$cWinRef@VcIGZWin@@@@QAE@XZ": "a0d18a50",
    "__ehhandler$??1cTSWinProcSeasonSequenceUIDialog@@UAE@XZ": "a0d18a50",
-   "__ehhandler$?GetNeighborhoodInfo@cTSWinProcSeasonSequenceUIDialog@@QAEPAVcITSNeighborhoodInfo@@XZ": "a0d190bd"
+   "__ehhandler$?GetNeighborhoodInfo@cTSWinProcSeasonSequenceUIDialog@@QAEPAVcITSNeighborhoodInfo@@XZ": "a0d190bd",
+   "__ehhandler$?onAttach@cTSWinProcSeasonSequenceUIDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d6ba6a"
   },
   "profile": "cpp_size"
  },
@@ -32109,10 +32134,13 @@
    "?OnCancel@cTSWinProcSetMajorDialog@@UAE_NXZ": "a06de31c",
    "?OnOk@cTSWinProcSetMajorDialog@@UAE_NXZ": "a06de340",
    "?QueryInterface@cTSWinProcSetMajorDialog@@UAE_NIPAPAX@Z": "a06de896",
+   "?QueryInterface@cTSWinProcSetMajorDialog@@W7AE_NIPAPAX@Z": "a06de8e2",
+   "?QueryInterface@cTSWinProcSetMajorDialog@@WM@AE_NIPAPAX@Z": "a06de8ea",
    "?Run@cTSWinProcSetMajorDialog@@UAE_NXZ": "a06def01",
    "?Show@cTSWinProcSetMajorDialog@@UAE_NXZ": "a06de250",
    "?onBtnClickedID@cTSWinProcSetMajorDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06df183",
-   "?onDetach@cTSWinProcSetMajorDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06df1cd"
+   "?onDetach@cTSWinProcSetMajorDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06df1cd",
+   "?onTick@cTSWinProcSetMajorDialog@@UAE_NPAVcIGZWin@@@Z": "a06df207"
   },
   "locals": {
    "?$TSS0@?1??GetName@cTSWinProcSetMajorDialog@@UAEABVcRZString@@XZ@4HA": "a10dd94c",
@@ -32141,6 +32169,7 @@
    "?SetGUI@cTSWinProcSetPriceDialog@@QAEXI@Z": "a06ee681",
    "?SetLevelPrice@cTSWinProcSetPriceDialog@@QAEXH@Z": "a06ee8a6",
    "?SetPriceLevelButton@cTSWinProcSetPriceDialog@@QAE_NH@Z": "a06ee7df",
+   "?Show@cTSWinProcSetPriceDialog@@UAE_NXZ": "a06ee2f5",
    "?ToggleButton@cTSWinProcSetPriceDialog@@QAEXI_N@Z": "a06eeabb",
    "?UpdateControls@cTSWinProcSetPriceDialog@@UAEXXZ": "a06ee709",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
@@ -32155,6 +32184,7 @@
    "__ehhandler$??1cTSWinProcSetPriceDialog@@UAE@XZ": "a0d36090",
    "__ehhandler$?AdjustPrice@cTSWinProcSetPriceDialog@@QAEXH@Z": "a0d1967d",
    "__ehhandler$?DoWinProcMessage@cTSWinProcSetPriceDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d1967d",
+   "__ehhandler$?Show@cTSWinProcSetPriceDialog@@UAE_NXZ": "a0d5ce1e",
    "__ehhandler$?ToggleButton@cTSWinProcSetPriceDialog@@QAEXI_N@Z": "a0d1fdfd"
   },
   "profile": "cpp_size"
@@ -33246,13 +33276,20 @@
    "?AsITSObjectDialog@cTSWinProcVacationBenefitsDialog@@UAEPAVcITSObjectDialog@@XZ": "a070cc49",
    "?Bind@cTSWinProcVacationBenefitsDialog@@UAEXPAX0@Z": "a070e274",
    "?ConfigureListBox@cTSWinProcVacationBenefitsDialog@@UAEXXZ": "a070cc55",
+   "?ConfigureReward@cTSWinProcVacationBenefitsDialog@@UAEXJPAVcIGZWin@@@Z": "a070ccb3",
+   "?ConfigureRewardTrack@cTSWinProcVacationBenefitsDialog@@UAEXXZ": "a070d03a",
    "?DoMessage@cTSWinProcVacationBenefitsDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a070d148",
+   "?GetAndConfigureDefaultListBox@cTSWinProcVacationBenefitsDialog@@UAE_NIIPAPAX@Z": "a070d330",
    "?GetName@cTSWinProcVacationBenefitsDialog@@UAEABVcRZString@@XZ": "a070d43c",
    "?GetRewardText@cTSWinProcVacationBenefitsDialog@@UAE_NJAAVcIGZString@@0@Z": "a070d496",
    "?GetRewardThumbnail@cTSWinProcVacationBenefitsDialog@@UAE_NHHH@Z": "a070d542",
+   "?Init@cTSWinProcVacationBenefitsDialog@@UAE_NPAVcIGZWin@@PAX@Z": "a070e729",
    "?Initialize@cTSWinProcVacationBenefitsDialog@@UAE_NXZ": "a070d577",
    "?OnApplyToAll@cTSWinProcVacationBenefitsDialog@@UAE_NXZ": "a070d643",
    "?QueryInterface@cTSWinProcVacationBenefitsDialog@@UAE_NIPAPAX@Z": "a070dd55",
+   "?QueryInterface@cTSWinProcVacationBenefitsDialog@@W7AE_NIPAPAX@Z": "a070dda1",
+   "?QueryInterface@cTSWinProcVacationBenefitsDialog@@WBA@AE_NIPAPAX@Z": "a070dda9",
+   "?QueryInterface@cTSWinProcVacationBenefitsDialog@@WM@AE_NIPAPAX@Z": "a070ddb1",
    "?RewardButtonClicked@cTSWinProcVacationBenefitsDialog@@UAE_NJ_N@Z": "a070ddb9",
    "?RewardEnabled@cTSWinProcVacationBenefitsDialog@@UAE_NJ@Z": "a070dee3",
    "?RewardSelected@cTSWinProcVacationBenefitsDialog@@UAE_NJ@Z": "a070df23",
@@ -33267,8 +33304,12 @@
    "?$TSS0@?1??GetName@cTSWinProcVacationBenefitsDialog@@UAEABVcRZString@@XZ@4HA": "a10ddeec",
    "??__Fname@?1??GetName@cTSWinProcVacationBenefitsDialog@@UAEABVcRZString@@XZ@YAXXZ": "a0d94b71",
    "?name@?1??GetName@cTSWinProcVacationBenefitsDialog@@UAEABVcRZString@@XZ@4V3@A": "a10ddecc",
+   "__ehhandler$?ConfigureReward@cTSWinProcVacationBenefitsDialog@@UAEXJPAVcIGZWin@@@Z": "a0d5ef3b",
+   "__ehhandler$?ConfigureRewardTrack@cTSWinProcVacationBenefitsDialog@@UAEXXZ": "a0d1fdfd",
    "__ehhandler$?DoMessage@cTSWinProcVacationBenefitsDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d5ef7c",
+   "__ehhandler$?GetAndConfigureDefaultListBox@cTSWinProcVacationBenefitsDialog@@UAE_NIIPAPAX@Z": "a0d1fe37",
    "__ehhandler$?GetRewardText@cTSWinProcVacationBenefitsDialog@@UAE_NJAAVcIGZString@@0@Z": "a0d5efa5",
+   "__ehhandler$?Init@cTSWinProcVacationBenefitsDialog@@UAE_NPAVcIGZWin@@PAX@Z": "a0d5f051",
    "__ehhandler$?Initialize@cTSWinProcVacationBenefitsDialog@@UAE_NXZ": "a0d54167",
    "__ehhandler$?OnApplyToAll@cTSWinProcVacationBenefitsDialog@@UAE_NXZ": "a0d23aad",
    "__ehhandler$?RewardButtonClicked@cTSWinProcVacationBenefitsDialog@@UAE_NJ_N@Z": "a0d517d5",

@@ -543,15 +543,10 @@ bool cTSWinProcAlbumShotsBin::Init(void* a, void* b) {
     mLayout[4] = 4;
     mLayout[5] = 4;
     int size;
-    switch (mAlbumType) {
-    case 1:
+    if (mAlbumType != 0 && mAlbumType == 1)
         size = 3;
-        break;
-    case 0:
-    default:
+    else
         size = 5;
-        break;
-    }
     mLayout[6] = size;
     mLayout[7] = size;
     if (cTSWinProcGrid::Init(a, b)) {
