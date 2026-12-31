@@ -17605,6 +17605,15 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSPatternEntries_SetEffectName.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetEffectName@cTSTerrainPaintEntry@@QAEXPBD@Z": "a0bd4190",
+   "?SetTextureName@cTSTerrainPaintEntry@@QAEXPBD@Z": "a0ca48d0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSPersistCacheGen.cpp": {
   "category": "game",
   "copies": {
