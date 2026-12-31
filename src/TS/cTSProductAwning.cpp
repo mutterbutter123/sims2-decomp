@@ -140,7 +140,7 @@ public:
 class cTSProductAwning : public cTSProduct32BitGUID, public virtual cITSProductAwning {
 public:
     cTSProductAwning();
-    virtual ~cTSProductAwning();
+    virtual ~cTSProductAwning() throw();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void AwningUnknown00(long value);
     virtual void AwningUnknown01(const char* text);
@@ -155,7 +155,7 @@ public:
 };
 
 cTSProductAwning::cTSProductAwning() : mUnknown108(-1) {}
-cTSProductAwning::~cTSProductAwning() {}
+cTSProductAwning::~cTSProductAwning() throw() {}
 
 bool cTSProductAwning::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

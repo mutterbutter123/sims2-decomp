@@ -1,4 +1,5 @@
 #include "IGZUnknown.h"
+#include "cRZString.h"
 
 // guess: class, member and method names here are inferred from behaviour.
 
@@ -45,11 +46,14 @@ public:
     virtual ~cHitSem();
 
     uint32 mRefCount;    // guess
-    char mData[0x24];    // guess
+    cRZString mData;     // guess
+    uint32 mUnknown28;   // guess
 };
 
 // guess: stands in for the constructor, so the vtable is emitted here
 cHitSem::cHitSem() {}
+
+cHitSem::~cHitSem() {}
 
 bool cHitSem::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -74,6 +78,6 @@ uint32 cHitSem::Release() {
 }
 
 bool cHitSem::GetData(cHitSemReceiver* receiver) {
-    receiver->Receive(mData);
+    receiver->Receive(&mData);
     return true;
 }

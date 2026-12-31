@@ -141,6 +141,7 @@ public:
     void RefreshActiveTool();        // guess
     void DispatchQueuedMessage(uint32 time, cIGZMessage2* message);  // guess
     void DispatchMouseEvent(uint32 buttons, uint32 type, uint32* position);  // guess
+    sToolBinding* FindToolBinding(uint32 key);  // guess
     cITSUserTool* FindTool(uint32 time, uint32* view);  // guess
 
     tToolMap mTools;                           // guess
@@ -318,4 +319,19 @@ void cTSUserToolHandler::RemoveToolsInDeleteQueue() {
         DispatchQueuedMessage(queued.mTime, queued.mpMessage);
         queued.mpMessage->Release();
     }
+}
+
+sToolBinding* cTSUserToolHandler::FindToolBinding(uint32 key) {
+    tToolMap::iterator it = mTools.find(key);
+    return it == mTools.end() ? 0 : &it->second;
+}
+
+cITSUserTool* cTSUserToolHandler::FindTool(uint32 time, uint32* view) {
+    sToolBinding* binding = FindToolBinding(time | 1);
+    if (!binding) binding = FindToolBinding(time | 2);
+    if (!binding) binding = FindToolBinding(time | 4);
+    if (!binding) binding = FindToolBinding(time);
+    if (!binding) return 0;
+    *view = binding->mToolID;
+    return binding->mTool.mPtr;
 }
