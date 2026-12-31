@@ -1,5 +1,6 @@
 // cTSUserToolGroundCursor: a build tool that shows an effect as its cursor on the ground.
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: layouts and member names mirror include/cTSUserTool.h.
 struct cQuaternion;
@@ -37,17 +38,6 @@ public:
     virtual void GetTransform(cTransform& transform);  // guess
     virtual void Effect20();
     virtual bool IsLoaded();  // guess
-};
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cIGZWindow {  // guess

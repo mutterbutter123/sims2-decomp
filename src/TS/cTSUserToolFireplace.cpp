@@ -5,6 +5,8 @@
 #include <unordered_map>
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 template <class T>
 class cRefHolder {  // guess
@@ -71,9 +73,6 @@ struct cMessageRef {  // guess
     cTSWantMessage* mPtr;
 };
 
-struct cVector3 {  // guess
-    float x, y, z;
-};
 struct cRZPoint { int x, y; };
 struct cTSLocation;  // guess
 class cTSUserToolHost : public cIGZUnknown {  // guess
@@ -289,11 +288,6 @@ class cComposite : public cIGZUnknown {  // guess
 public:
     virtual void C03(); virtual void C04(); virtual void C05();
     virtual cCompositePart* GetRoot();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cITSUserTool : public cIGZMessageTarget2 {

@@ -3,6 +3,7 @@
 
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 class cIGZMessage2;
 class cIGZVariant;
@@ -18,11 +19,6 @@ public:
     ~tProductPtr();
     tProductPtr& operator=(T* other);
     T* mPtr;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cITSUserTool : public cIGZMessageTarget2 {

@@ -2,6 +2,8 @@
 #include <set>
 
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 template <class T>
 class cRefHolder {  // guess
@@ -16,9 +18,6 @@ public:
     T* mPtr;
 };
 
-struct cVector3 {  // guess
-    float x, y, z;
-};
 struct cRZPoint { int x, y; };
 struct cTSLocation {  // guess
     int mX;
@@ -41,11 +40,7 @@ class cTSUserToolHost : public cIGZUnknown {  // guess
 struct cKeySet {  // guess
     std::set<uint32> mSet;
 };
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
+
 class cIGZMessage2Standard : public cIGZMessage2 {  // guess
 public:
     virtual void Standard05(); virtual void Standard06(); virtual void Standard07(); virtual void Standard08();
@@ -179,11 +174,6 @@ void GetFloorRect(const cFloorCell& start, const cFloorCell& end, bool upper, cT
 void FillFloorRect(cFloorTool* tool, const cTSLocation& first, const cTSLocation& last, float height);  // guess
 void FillFloorRoom(cFloorTool* tool, const cFloorCell& start, float height);                 // guess
 bool IsToolPaused();  // guess
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserTool : public cIGZMessageTarget2 {
 public:

@@ -2,6 +2,7 @@
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 class cIGZString;
 typedef unsigned char uint8;
@@ -20,12 +21,6 @@ struct cCellRect {  // guess
 
 // guess
 bool __stdcall GetDraggedFrontEdge(const cLotPoint& start, const cLotPoint& end, long& edge);
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
@@ -116,11 +111,6 @@ public:
     virtual void Variant76();
     virtual void Variant77();
     virtual uint32* GetValue();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cITSUserTool : public cIGZMessageTarget2 {

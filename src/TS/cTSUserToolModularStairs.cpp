@@ -1,6 +1,7 @@
 #include <set>
 
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 template <class T>
 class cRefHolder {  // guess
@@ -75,11 +76,7 @@ class cIWallTool;  // guess
 struct cKeySet {  // guess
     std::set<uint32> mSet;
 };
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();  // guess
-    virtual uint32 GetType();  // guess
-};
+
 bool IsToolPaused();  // guess
 class cTSSound {  // guess
 public:
@@ -189,10 +186,6 @@ class cTSStairsTimer : public cRZCallbackTimer {  // guess
 };
 
 class cIWallTool;
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserTool : public cIGZMessageTarget2 {
 public:

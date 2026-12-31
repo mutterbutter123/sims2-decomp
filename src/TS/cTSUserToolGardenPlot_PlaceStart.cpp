@@ -4,11 +4,9 @@
 // OnClick's bytes. The game's OnClick calls PlaceStart out of line.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
-struct cVector3 {  // guess
-    cVector3() {}
-    float x, y, z;
-};
 struct cRZPoint { int x, y; };
 class cIGZString;
 class cTSUserToolHost;  // guess
@@ -47,11 +45,6 @@ public:
         return reinterpret_cast<void**>(&mPtr);
     }
     T* mPtr;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cITSUserTool : public cIGZMessageTarget2 {

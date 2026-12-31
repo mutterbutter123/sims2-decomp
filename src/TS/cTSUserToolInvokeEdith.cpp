@@ -1,14 +1,8 @@
 // cTSUserToolInvokeEdith: the user tool that invokes the Edith object editor.
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 class cIGZVariant;
-class cIGZMessage2 : public cIGZUnknown {
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserTool : public cIGZMessageTarget2 {
 public:
