@@ -321,6 +321,8 @@ public:
     bool SetValueFromString(const cIGZString& str, unsigned long type);
 };
 
+void ConvertVariantToString(const cRZVariant& variant, cRZString& out, unsigned long flags, char delimiter);  // guess
+
 cRZVariant::cRZVariant(const cRZVariant& that) {
     mValue.words[0] = 0;
     mValue.words[1] = 0;
@@ -824,6 +826,27 @@ bool cRZVariant::GetValVoidPtr(void*& val) const {
         result = true;
     }
     return result;
+}
+
+bool cRZVariant::get_val_String(cIGZString& str, unsigned long flags, char delimiter) const {
+    if (mType == 0x800e) {
+        str.FromChar(static_cast<const char*>(mValue.p), mCount);
+        return true;
+    }
+    if (mType == 0x10) {
+        cIGZUnknown* value = static_cast<cIGZUnknown*>(mValue.p);
+        void* result;
+        if (value->QueryInterface(0x089b7dc8, &result)) {
+            str.FromChar(static_cast<cIGZString*>(result)->Data(),
+                         static_cast<cIGZString*>(result)->Strlen());
+            static_cast<cIGZString*>(result)->Release();
+            return true;
+        }
+    }
+    cRZString temp;
+    ConvertVariantToString(*this, temp, flags, delimiter);
+    str.FromChar(temp.c_str(), temp.length());
+    return false;
 }
 
 bool cRZVariant::CreateValString(cIGZString** out, unsigned long flags, char delimiter) const {
