@@ -359,8 +359,12 @@ public:
 };
 
 // The cTSWinProcGrid constructor is only declared (see the class above); it is provided by the
-// engine library, so this translation unit must not emit its own definition.
+// engine library, so this translation unit must not emit its own definition. Note that
+// symbols.json maps ??0cTSWinProcGrid@@QAE@XZ to the address of ??0cTSWinProcSimGrid@@QAE@XZ;
+// the real cTSWinProcGrid constructor lives elsewhere and is not recorded under this name.
 
+// The game's constructor initializes mSelectedID to -1 and leaves the mTraits vector empty;
+// the vector's begin/end/capacity pointers are zeroed, matching the game byte for byte.
 cTSWinProcSelectTurnOnOffDialog::cTSWinProcSelectTurnOnOffDialog() : mSelectedID(-1) {}
 
 cTSWinProcSelectTurnOnOffDialog::~cTSWinProcSelectTurnOnOffDialog() {}
