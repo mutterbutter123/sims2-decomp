@@ -6,7 +6,16 @@
 // Zeroes or fills memory through the engine's wrapper around memset.
 void* RZMemset(void* data, unsigned char value, uint32 size);  // guess
 
-class cIGZIStream : public cIGZUnknown {};
+class cIGZIStream : public cIGZUnknown {
+public:
+    virtual void InUnknown03();                  // guess: slot 3
+    virtual bool ReadSint8(char* value);         // guess: slot 4
+    virtual bool ReadUint8(unsigned char* value); // guess: slot 5
+    virtual bool ReadSint16(short* value);       // guess: slot 6
+    virtual bool ReadUint16(unsigned short* value); // guess: slot 7
+    virtual bool ReadSint32(long* value);        // guess: slot 8
+    virtual bool ReadUint32(uint32* value);      // guess: slot 9
+};
 class cIGZOStream : public cIGZUnknown {
 public:
     virtual void Flush();                        // guess: slot 3
@@ -16,6 +25,14 @@ public:
     virtual unsigned char SetUint16(uint16 value); // guess: slot 7; game normalizes this bool return
     virtual bool SetSint32(long value);          // guess: slot 8
     virtual bool SetUint32(unsigned long value); // guess: slot 9
+    virtual void OutUnknown10();                 // guess: slot 10
+    virtual void OutUnknown11();                 // guess: slot 11
+    virtual void OutUnknown12();                 // guess: slot 12
+    virtual void OutUnknown13();                 // guess: slot 13
+    virtual void OutUnknown14();                 // guess: slot 14
+    virtual void OutUnknown15();                 // guess: slot 15
+    virtual void OutUnknown16();                 // guess: slot 16
+    virtual bool Write(const void* data, uint32 size); // guess: slot 17
 };
 
 class cIGZStreamedRecord : public cIGZUnknown {  // guess
@@ -76,6 +93,10 @@ void* speex_decoder_init(const SpeexMode* mode);             // guess
 void speex_decoder_destroy(void* state);                     // guess
 void speex_bits_init(SpeexBits* bits);                       // guess
 void speex_bits_destroy(SpeexBits* bits);                    // guess
+void speex_bits_reset(SpeexBits* bits);                      // guess
+int speex_bits_nbytes(SpeexBits* bits);                      // guess
+int speex_bits_write(SpeexBits* bits, char* data, int size); // guess
+int speex_encode(void* state, float* samples, SpeexBits* bits); // guess
 }
 
 struct cGZWaveFormat {  // guess
@@ -307,9 +328,12 @@ bool cGZSpeexCodec::Read(cIGZIStream* stream, short* samples, uint32& count) {
     if (mbDecoding) {
         if (!remaining)
             return true;
+        uint32 length = 0;
         do {
             if (mSampleCount) {
-                uint32 length = mSampleCount < remaining ? mSampleCount : remaining;
+                length = remaining;
+                if (mSampleCount < length)
+                    length = mSampleCount;
                 memmove(samples + count, &mOutput[mReadPosition], length * 2);
                 count += length;
                 mReadPosition += length;
@@ -412,4 +436,57 @@ bool cGZSpeexCodec::WriteHeader(cIGZOStream* stream) {
     if (!stream->SetSint32(mMode->modeID))
         return false;
     return stream->SetUint16(mFrameSize);
+}
+
+bool cGZSpeexCodec::ReadHeader(cIGZIStream* stream) {
+    uint32 magic;
+    if (!stream->ReadUint32(&magic))
+        return false;
+    if (magic != 0x31585053)
+        return false;
+    unsigned char version;
+    if (!stream->ReadUint8(&version))
+        return false;
+    if (version != 1)
+        return false;
+    if (!stream->ReadUint32(&mDataSize))
+        return false;
+    long mode;
+    if (!stream->ReadSint32(&mode))
+        return false;
+    switch (mode) {
+    case 0:
+        mMode = &speex_nb_mode;
+        break;
+    case 1:
+        mMode = &speex_wb_mode;
+        break;
+    case 2:
+        mMode = &speex_uwb_mode;
+        break;
+    }
+    unsigned short frameSize;
+    if (!stream->ReadUint16(&frameSize))
+        return false;
+    mFrameSize = frameSize;
+    return true;
+}
+
+bool cGZSpeexCodec::WriteFrame(cIGZOStream* stream) {
+    if (!mbEncoding)
+        return false;
+    for (int i = (int)mSampleCount; i < mFrameSize; i++)
+        mInput[i] = 0.0f;
+    speex_bits_reset(&mBits);
+    speex_encode(mEncoder, mInput.data(), &mBits);
+    int bytes = speex_bits_nbytes(&mBits);
+    if (mEncoded.size() < (size_t)bytes)
+        mEncoded.resize(bytes);
+    int written = speex_bits_write(&mBits, mEncoded.data(), mEncoded.size());
+    mEncodedSize += bytes;
+    if (written != bytes)
+        return false;
+    if (!stream->SetUint8((unsigned char)bytes))
+        return false;
+    return stream->Write(mEncoded.data(), bytes) != 0;
 }
