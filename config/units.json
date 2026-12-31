@@ -18796,6 +18796,7 @@
   "category": "game",
   "functions": {
    "??1cTSProductPartitionParser@@UAE@XZ": "a0c2156c",
+   "??1cTSProductStringIDParser@@UAE@XZ": "a0c18846",
    "??_GcTSProduct32BitGUIDParser@@UAEPAXI@Z": "a0c212c1",
    "??_GcTSProductAwningParser@@UAEPAXI@Z": "a0c1ca98",
    "??_GcTSProductDeckFoundationParser@@UAEPAXI@Z": "a0c1b1f0",
