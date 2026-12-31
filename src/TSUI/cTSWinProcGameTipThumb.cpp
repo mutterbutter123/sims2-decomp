@@ -1,11 +1,7 @@
 // cTSWinProcGameTipThumbnail: one game tip in the grid of game tips.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual cIGZWin* GetParentWindow();  // guess
-};
+#include "cIGZWin.h"
 
 class cIGZWinBtn : public cIGZUnknown {  // guess
 public:

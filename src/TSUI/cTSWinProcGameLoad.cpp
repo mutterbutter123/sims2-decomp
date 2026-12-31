@@ -1,12 +1,12 @@
 // cTSWinProcGameLoad: the loading screen shown while a lot or neighborhood loads.
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
 
 class cITSWinProcTransitionScreen : public cIGZUnknown {};  // guess
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
-class cIGZMessageTarget2 : public cIGZUnknown {};  // guess
 
 class cTSWinProcGameLoad : public cITSWinProcTransitionScreen, public cIGZWinProc, public cIGZMessageTarget2 {
 public:
