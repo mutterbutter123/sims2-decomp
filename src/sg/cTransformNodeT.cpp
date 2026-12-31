@@ -484,11 +484,13 @@ nGZEvent::cAttributeIDList cCompositionTreeNodeT<I, Impl>::AttributeIDs() {
 }
 
 template <class I, class Impl>
+// Not matching yet
 uint32 cTransformNodeT<I, Impl>::NumAttributes() {
     return cTransformNodeBehaviorTraits::Attributes().size();
 }
 
 template <class I, class Impl>
+// Not matching yet
 nGZEvent::cAttributeIDList cTransformNodeT<I, Impl>::AttributeIDs() {
     typedef cTransformNodeBehaviorTraits tTraits;
     cRZAutoRefCount<nGZEvent::tAttributeIDs> ids(new nGZEvent::tAttributeIDs);
