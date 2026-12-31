@@ -33,15 +33,67 @@ struct cListenerRange {  // guess
 
 class cIEventManager : public cIGZUnknown {  // guess
 public:
-    virtual void Manager03() = 0;  // guess
-    virtual void Manager04() = 0;  // guess
-    virtual void Manager05() = 0;  // guess
+    virtual void Connect(cIAbstractBehaviorType* source, uint32 event, cIAbstractBehaviorType* target,
+                         uint32 targetEvent) = 0;  // guess
+    virtual void Disconnect(cIAbstractBehaviorType* source, uint32 event, cIAbstractBehaviorType* target,
+                            uint32 targetEvent) = 0;  // guess
+    virtual void Manager05(cIAbstractBehaviorType* source) = 0;  // guess
     virtual void Manager06() = 0;  // guess
     virtual void Manager07() = 0;  // guess
     virtual void Manager08() = 0;  // guess
     virtual void Manager09() = 0;  // guess
     virtual cListenerRange Listeners(cIAbstractBehaviorType* source, uint32 type) = 0;  // guess
 };
+
+class cIGZEventSystemService : public cIGZUnknown {  // guess
+public:
+    virtual cIEventManager* GetEventManager() = 0;  // guess
+};
+}
+
+class cIGZServiceManager : public cIGZUnknown {
+public:
+    virtual void Manager03();  // guess
+    virtual void Manager04();  // guess
+    virtual bool GetService(uint32 serviceId, uint32 riid, void** out);  // guess
+};
+
+cIGZServiceManager* GetServiceManager();
+
+namespace nGZEvent {
+// The event system service while its event manager is read.
+class cEventSystemServiceRef {  // guess
+public:
+    // Not matching yet
+    cEventSystemServiceRef() : mPtr(0) {
+        if (cIGZServiceManager* manager = GetServiceManager()) {
+            manager->GetService(0x5b1e896f, 0x1b1e895a, reinterpret_cast<void**>(&mPtr));
+        }
+    }
+    ~cEventSystemServiceRef();
+
+    cIGZEventSystemService* mPtr;  // guess
+};
+
+template <class T, class Ref>
+inline cIEventManager* cAbstractBehaviorTypeT<T, Ref>::GetEventManager() {
+    static cIEventManager* sEventManager = 0;  // guess
+    if (!sEventManager) {
+        cEventSystemServiceRef service;
+        if (service.mPtr) sEventManager = service.mPtr->GetEventManager();
+    }
+    return sEventManager;
+}
+
+template <class T, class Ref>
+void cAbstractBehaviorTypeT<T, Ref>::Connect(uint32 event, cIAbstractBehaviorType* target, uint32 targetEvent) {
+    GetEventManager()->Connect(this, event, target, targetEvent);
+}
+
+template <class T, class Ref>
+void cAbstractBehaviorTypeT<T, Ref>::Disconnect(uint32 event, cIAbstractBehaviorType* target, uint32 targetEvent) {
+    GetEventManager()->Disconnect(this, event, target, targetEvent);
+}
 
 template <class T, class Ref>
 cAbstractBehaviorTypeT<T, Ref>::cAbstractBehaviorTypeT() : mRefCount(0) {}
