@@ -1,13 +1,8 @@
 // cTSWinProcPanelRewards: the rewards sub-panel of the control panel.
 #include <set>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    long data;
-    long data2;
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -156,11 +151,6 @@ public:
     virtual bool Shutdown(cIGZWin* window, cGZMessage& message);
     virtual void SetVisible(bool visible);
     uint32 mUnknown0c[2];  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZUnknown* message);
 };
 
 class cTSSimulator;
@@ -509,7 +499,7 @@ bool cTSWinProcPanelRewards::QueryInterface(uint32 id, void** out) {
 // Not matching yet
 bool cTSWinProcPanelRewards::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (CheckOwnerTree((cITSCatalogOwner*)window) && IsReady()) {
-        switch (message.m0) {
+        switch (message.mType) {
         case 0xcdb87338:
             if (mObjectPanel) {
                 bool checked = mObjectPanel->IsChecked();
@@ -546,12 +536,12 @@ bool cTSWinProcPanelRewards::Shutdown(cIGZWin* window, cGZMessage& message) {
 }
 
 bool cTSWinProcPanelRewards::onCommand(cIGZWin* window, cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData1) {
     case 0xef792723:
         if (mMode == 3) ShowAddToInventory(0, 0);
         break;
     case 0x8dacdcaf:
-        SelectTab(message.data2 ? message.data : 0, message.data2 != 0);
+        SelectTab(message.mData3 ? message.mData2 : 0, message.mData3 != 0);
         break;
     case 0x708d9e24:
         if (mMode == 4) RefreshUndoRedoStatus();
@@ -560,7 +550,7 @@ bool cTSWinProcPanelRewards::onCommand(cIGZWin* window, cGZMessage& message) {
         if (mMode == 3 && CheckWindowChild(GetWin(), 0x16000000)) {
             cRZAutoRefCount<cITSRewardsCatalog> catalog;
             if (mRewardsPanel && mRewardsPanel->QueryInterface(0xd25193b6, (void**)catalog.AsPPObj()))
-                catalog->SelectReward(message.data);
+                catalog->SelectReward(message.mData2);
             ShowRewards(mMode, false);
         }
         break;
