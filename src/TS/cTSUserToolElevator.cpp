@@ -1227,6 +1227,11 @@ bool CheckPlacementValid(cITSObject* object, int value);  // guess
 extern void* gStatusRendererA;  // guess
 extern void* gStatusRendererB;  // guess
 
+class cTSUserToolFireplace {  // guess
+public:
+    void UpdateTileOutlines();  // guess
+};
+
 class cTSUserToolObject : public cTSUserToolGroundBased {  // guess
 public:
     virtual bool Init(cIGZVariant* args);
@@ -1268,7 +1273,7 @@ public:
     virtual void Tool90(cTSDirectionPicker* picker);  // guess
     virtual cVector3* Tool91(cVector3* out, const cPosition* pos);  // guess
     virtual bool Tool92(cITSObject* object);  // guess
-    virtual void Tool93();
+    virtual void Tool93(cITSObject* object);  // guess
     virtual void Tool94();
     virtual void Tool95(cITSObject* object);  // guess
     virtual void Tool96();
@@ -1364,6 +1369,7 @@ public:
     virtual void Cancel();
     virtual bool Grabbable(cIObject* object);  // guess
     virtual bool Tool92(cITSObject* object);  // guess
+    virtual void Tool93(cITSObject* object);  // guess
     virtual void Tool95(cITSObject* object);  // guess
 
     void CreatePlacementMarkers();  // guess
@@ -1632,6 +1638,11 @@ bool cTSUserToolElevator::Tool92(cITSObject* object) {
     if (IsElevatorObject(object))
         return false;
     return true;
+}
+
+void cTSUserToolElevator::Tool93(cITSObject* object) {
+    Cancel();
+    reinterpret_cast<cTSUserToolFireplace*>(this)->UpdateTileOutlines();
 }
 
 bool cTSUserToolObject::Tool101(cITSObject* object) {
