@@ -16,6 +16,7 @@ struct cRZRect {  // guess
     int mTop;  // guess
     int mRight;  // guess
     int mBottom;  // guess
+    bool operator==(const cRZRect& other) const;  // guess: defined out-of-line elsewhere in the game
 };
 
 struct cRZColor {  // guess
@@ -41,6 +42,7 @@ public:
 };
 
 class cIGZWin;
+class cTSWinPictureDialog;  // guess: forward declaration for the IGZWin_168 signature
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -65,7 +67,7 @@ public:
     virtual void IGZWin_21();
     virtual void IGZWin_22();
     virtual void IGZWin_23();
-    virtual void IGZWin_24();
+    virtual bool IGZWin_24(uint32 id);  // guess: button visibility check used by OnKeyDown/PressButton
     virtual void IGZWin_25();
     virtual void IGZWin_26();
     virtual void IGZWin_27();
@@ -97,10 +99,10 @@ public:
     virtual void IGZWin_53();
     virtual void IGZWin_54();
     virtual void IGZWin_55();
-    virtual void IGZWin_56();
+    virtual cRZRect* IGZWin_56();  // guess: returns the current area rectangle
     virtual void IGZWin_57();
     virtual void IGZWin_58();
-    virtual void IGZWin_59();
+    virtual bool IGZWin_59(int value);  // guess: slot 0x148, focus handling used by OnFocusGained
     virtual void IGZWin_60();
     virtual void IGZWin_61();
     virtual void IGZWin_62();
@@ -206,10 +208,10 @@ public:
     virtual void IGZWin_162();
     virtual void IGZWin_163();
     virtual void IGZWin_164();
-    virtual void IGZWin_165();
+    virtual bool IGZWin_165(uint32 id, uint32 value);  // guess: slot 0x294, command dispatch used by OnKeyDown
     virtual void IGZWin_166();
     virtual void IGZWin_167();
-    virtual void IGZWin_168();
+    virtual void IGZWin_168(cTSWinPictureDialog* self, int kind, uint32 commandId, int result, int unused);  // guess: called by OnTimeout
     virtual void IGZWin_169();
     virtual void IGZWin_170();
     virtual void IGZWin_171();
@@ -217,6 +219,10 @@ public:
     virtual void IGZWin_173();
     virtual void IGZWin_174();
     virtual class cIGZWinTextEdit* GetEditBox(int index);  // guess
+    virtual void IGZWin_176();  // guess
+    virtual void IGZWin_177();  // guess
+    virtual void IGZWin_178();  // guess
+    virtual bool IGZWin_179(uint32 buttonId);  // guess: the slot at vtable+0x2cc that handles a button id
 };
 class cIGZWinBtn : public cIGZUnknown {  // guess
 public:
@@ -434,8 +440,49 @@ public:
     virtual void Timer_6();
     virtual void Stop();  // guess
 };
+
+class cITSUIRoot : public cIGZUnknown {  // guess
+public:
+    virtual void UIRoot_3();
+    virtual void UIRoot_4();
+    virtual void UIRoot_5();
+    virtual void UIRoot_6();
+    virtual void UIRoot_7();
+    virtual void UIRoot_8();
+    virtual void UIRoot_9();
+    virtual void UIRoot_10();
+    virtual void UIRoot_11();
+    virtual void UIRoot_12();
+    virtual void UIRoot_13();
+    virtual void UIRoot_14();
+    virtual void UIRoot_15();
+    virtual void UIRoot_16();
+    virtual void UIRoot_17();
+    virtual void UIRoot_18();
+    virtual void UIRoot_19();
+    virtual void UIRoot_20();
+    virtual void UIRoot_21();
+    virtual void UIRoot_22();
+    virtual void UIRoot_23();
+    virtual void UIRoot_24();
+    virtual void UIRoot_25();
+    virtual void UIRoot_26();
+    virtual void UIRoot_27();
+    virtual void UIRoot_28();
+    virtual void UIRoot_29();
+    virtual void UIRoot_30();
+    virtual void UIRoot_31();
+    virtual void UIRoot_32();
+    virtual void UIRoot_33();
+    virtual void UIRoot_34();
+    virtual void UIRoot_35();
+    virtual void UIRoot_36();
+    virtual void UIRoot_37();
+    virtual void UIRoot_38(cIGZWin* win);  // guess: slot 0x98 (38), focus handling
+};
 class cITSDialogSource;
 cITSDialogSource* GetDialogSource();
+cITSUIRoot* GetUIRoot();  // guess: returns the UI root, used by OnFocusGained
 cIGZWinFactory* GetWinFactory();  // guess
 void SetWindowVisible(cIGZWin* window, uint32 id, bool visible);
 extern const uint32 kButtonFont;  // guess
@@ -463,6 +510,8 @@ public:
     T* mPtr;
 };
 
+class cITSUIRoot;  // guess: forward declaration for GetUIRoot()
+
 class cGZWin : public cIGZWin {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -470,6 +519,8 @@ public:
     virtual uint32 Release();
     virtual bool Shutdown();
     bool IsVisible();
+    bool Win153(cIGZWin* win);  // guess: used by OnFocusGained (called directly, not via vtable)
+    void SetAreaRect(const cRZRect& rect);  // guess: base-class helper that calls the virtual SetArea
 
     char mWinData[0xf8 - 4];  // guess
 };
@@ -523,6 +574,17 @@ public:
     virtual void SetTitle(const cIGZString& title);
     virtual bool CreateDlg(const cIGZString& message, uint32 flags);
 
+    virtual bool OnCommand(uint32 commandId, uint32 buttonId);  // guess
+    virtual bool OnKeyDown(uint32 key, uint32 modifiers);  // guess
+
+    cIGZWinTextEdit* GetTextEdit(int unused);  // guess: the game's ret 4 shows one stack argument, unused
+    void CancelTimeout();  // guess
+    static void OnTimeout(cTSWinPictureDialog* dialog);  // guess
+    void SetUnidentified19c(float value);  // guess
+    void SetAreaRect(const cRZRect& rect);  // guess
+    void SetPlacement(int type, const float* placement);  // guess
+    bool OnFocusGained(cIGZWin* previous);  // guess
+
     cDlgPtr<cIGZWinText> mTitle;  // guess
     cRZAutoRefCount<cIGZWinBtn> mText104;  // guess
     cRZAutoRefCount<cIGZWinBtn> mText108;  // guess
@@ -543,7 +605,10 @@ public:
     cITSTimer mTimer;  // guess
     char mUnknown160[0x184 - 0x160];  // guess
     bool mUnknown184;  // guess
-    char mUnknown188[0x1a4 - 0x188];  // guess
+    int mPlacementType;  // guess: placement mode (0 = free, 1/2 = anchored)
+    float mPlacement[4];  // guess: placement position
+    float mUnidentified19c;  // guess
+    int mPressCount;  // guess: number of button presses
     cRZAutoRefCount<cITSSpeaker> mSpeaker;  // guess
 };
 
@@ -777,3 +842,58 @@ void cTSWinPictureDialog::SetTitle(const cIGZString& title) {
 bool cTSWinPictureDialog::CreateDlg(const cIGZString& message, uint32 flags) {
     return CreateTitledDlg(message, cRZString(), flags);
 }
+
+bool cTSWinPictureDialog::OnCommand(uint32 commandId, uint32 buttonId) {
+    if (commandId != 0x287259f6) return false;
+    return IGZWin_179(buttonId);
+}
+
+cIGZWinTextEdit* cTSWinPictureDialog::GetTextEdit(int unused) {  // guess
+    return mEdit;
+}
+
+void cTSWinPictureDialog::CancelTimeout() {  // guess
+    mTimer.Stop();
+}
+
+void cTSWinPictureDialog::OnTimeout(cTSWinPictureDialog* dialog) {  // guess
+    if (dialog) dialog->IGZWin_168(dialog, 3, 0x287259f6, dialog->mTimeoutResult, 0);
+}
+
+void cTSWinPictureDialog::SetUnidentified19c(float value) {  // guess
+    mUnidentified19c = value;
+}
+
+void cTSWinPictureDialog::SetAreaRect(const cRZRect& rect) {  // guess
+    if (!(rect == *IGZWin_56())) {
+        cGZWin::SetAreaRect(rect);
+    }
+}
+
+bool cTSWinPictureDialog::OnFocusGained(cIGZWin* previous) {  // guess
+    if (mEdit) {
+        cITSUIRoot* root = GetUIRoot();
+        root->UIRoot_38(mEdit->AsIGZWin());
+    }
+    return cGZWin::Win153(previous);
+}
+
+void cTSWinPictureDialog::SetPlacement(int type, const float* placement) {  // guess
+    mPlacementType = type;
+    if (placement) {
+        memcpy(mPlacement, placement, 16);
+    }
+    if ((type == 1 || type == 2) && !placement) {
+        mPlacementType = 0;
+    }
+}
+
+bool cTSWinPictureDialog::OnKeyDown(uint32 key, uint32 modifiers) {  // guess
+    if (modifiers) return false;
+    std::map<uint32, int>::iterator it = mKeys.find(key);
+    if (it == mKeys.end()) return false;
+    int buttonId = it->second;
+    if (!IGZWin_24(buttonId)) return false;
+    return IGZWin_165(0x287259f6, buttonId);
+}
+
