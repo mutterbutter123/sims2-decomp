@@ -2,18 +2,10 @@
 #include <list>
 #include <vector>
 #include "IGZUnknown.h"
+#include "cWinPtr.h"
 
 class cITSObject;
 class cITSPerson : public cIGZUnknown {};  // guess
-
-template <class T>
-class cWinPtr {  // guess
-public:
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    T* mPtr;
-};
 
 cWinPtr<cITSPerson> QueryPerson(cITSObject* object, uint32 iid, int unknown);
 

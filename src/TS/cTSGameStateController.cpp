@@ -2,30 +2,10 @@
 #include <map>
 #include <vector>
 #include "cRZString.h"
-
-// Engine allocator (see src/TS/cTSFamily_b.cpp).
-class cIGZAllocator {
-public:
-    virtual void Unknown00();
-    virtual void* Allocate(uint32 size);
-    virtual void Unknown02();
-    virtual void Free(void* ptr);
-};
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
 
 cIGZAllocator* Allocator();
-
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count, int extra = 0) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
 
 template <class T>
 class cRefHolder {  // guess
@@ -299,11 +279,6 @@ public:
 };
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cTSMessageRegistration {
 public:

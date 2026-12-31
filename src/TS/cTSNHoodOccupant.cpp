@@ -2,6 +2,7 @@
 #include <float.h>
 
 #include "IGZUnknown.h"
+#include "cRZRect.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -32,10 +33,6 @@ struct cVector3 {  // guess
         return !AlmostEqual(x, o.x) || !AlmostEqual(y, o.y) || !AlmostEqual(z, o.z);
     }
     float x, y, z;
-};
-
-struct cRZRect {  // guess
-    long mLeft, mTop, mRight, mBottom;
 };
 
 inline int FloorToInt(float value) {  // guess

@@ -1,5 +1,6 @@
 // Classes whose only function here is the deleting destructor the compiler builds for them.
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 // guess: class layouts are inferred from the object sizes; member names are placeholders.
 // guess: the constructors are stubs that only make the compiler emit each vtable.
@@ -12,11 +13,6 @@ public:
     virtual ~cRZUnknown();
 
     long mRefCount;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(void* message) = 0;  // guess
 };
 
 class cTSConfigMaterialSettings : public cRZUnknown, public cIGZMessageTarget2 {

@@ -3,6 +3,8 @@
 #include <vector>
 
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
+#include "cWinPtr.h"
 
 class cITSFamily : public cIGZUnknown {};  // guess
 class cITSSelectThumbnail;
@@ -16,25 +18,6 @@ public:
     }
 
     T* mPtr;
-};
-
-template <class T>
-class cWinPtr {  // guess
-public:
-    // Not matching yet
-    cWinPtr() : mPtr(0) {}
-    // Not matching yet
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-
-    T* mPtr;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cTerrainMessageRegistration {
