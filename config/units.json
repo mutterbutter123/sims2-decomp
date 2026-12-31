@@ -12996,6 +12996,8 @@
   "functions": {
    "?AddRef@cTSAudioTSObjectUpdateDemon@@UAEIXZ": "a02239ab",
    "?ClearAll@cTSAudioTSObjectUpdateDemon@@QAE_NXZ": "a0229d02",
+   "?ClearMonitors@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a0229b64",
+   "?ClearSounds@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a0229bd3",
    "?DoNextRayCast@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a022995a",
    "?FindMonitor@cTSAudioTSObjectUpdateDemon@@QAEPAVcTSAudioTSObjectUpdateSound@@G@Z": "a0229aff",
    "?FindSound@cTSAudioTSObjectUpdateDemon@@QAEPAVcTSAudioTSObjectUpdateSound@@I@Z": "a0229b2c",
@@ -13010,6 +13012,8 @@
    "?UpdatePlayingSounds@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a022a593"
   },
   "locals": {
+   "__ehhandler$?ClearMonitors@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a0d1fdfd",
+   "__ehhandler$?ClearSounds@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a0d1fdfd",
    "__ehhandler$?DoNextRayCast@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a0d1fdfd"
   },
   "profile": "cpp_size"
