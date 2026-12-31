@@ -6985,6 +6985,7 @@
    "?Release@cHTMLDocument@@UAEIXZ": "a0986bce",
    "?Reparse@cHTMLDocument@@UAE_NXZ": "a0985c33",
    "?SetBaseURL@cHTMLDocument@@UAEXABVcRZString@@@Z": "a0986f8f",
+   "?SetBaseURLInternal@cHTMLDocument@@QAE_NABVcRZString@@@Z": "a0986f0d",
    "?SetFontSizeTable@cHTMLDocument@@UAEXPBKH@Z": "a0986fa8",
    "?SetLayoutValid@cHTMLDocument@@UAEX_N@Z": "a0983617",
    "?SetOriginalBaseURL@cHTMLDocument@@UAEXABVcRZString@@@Z": "a0985c19",
