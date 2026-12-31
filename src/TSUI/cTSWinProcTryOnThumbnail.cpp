@@ -1,45 +1,13 @@
 // cTSWinProcClothingTryOnThumbnail: a clothing thumbnail in the try-on dialog.
 #include "IGZUnknown.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cIGZWin;
 class cITSObject;
 
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-};
-
 void SendNotification(cIGZWin* window, uint32 code, uint32 a, uint32 b, uint32 c);
-
-// Owning pointer to a window interface.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    T* operator->() const { return mPtr; }
-    T* mPtr;
-};
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
 

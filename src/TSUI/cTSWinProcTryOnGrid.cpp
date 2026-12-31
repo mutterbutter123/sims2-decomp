@@ -4,40 +4,9 @@
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    uint32 data;
-    uint32 data2;
-};
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
+#include "cIGZWin.h"
 
 struct cGZPersistResourceKey {  // guess
     bool operator==(const cGZPersistResourceKey& other) const;  // guess
@@ -55,11 +24,6 @@ public:
     virtual void Thumb03();
 };
 
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-};
-
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -74,11 +38,6 @@ public:
 class cITSWinProcGrid : public cIGZUnknown {
 public:
     virtual void Grid03() = 0;
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual void Target03() = 0;
 };
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {

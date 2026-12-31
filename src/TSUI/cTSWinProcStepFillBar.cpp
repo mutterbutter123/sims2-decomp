@@ -1,35 +1,9 @@
 // cTSWinProcStepFillBar: a fill bar that moves in fixed steps, with a follow button.
 #include "IGZUnknown.h"
-
-struct cGZMessage {  // guess
-    uint32 type;  // guess
-    uint32 data;  // guess
-    uint32 data2;  // guess
-    uint32 data3;  // guess
-};
+#include "cGZMessage.h"
+#include "cWinPtr.h"
 
 class cIGZWin;
-
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -319,9 +293,9 @@ bool cTSWinProcStepFillBar::QueryInterface(uint32 id, void** out) {
 }
 
 bool cTSWinProcStepFillBar::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    if (message.type == 3 && message.data == 0x287259f6) {
+    if (message.mType == 3 && message.mData1 == 0x287259f6) {
         float step = 0.0f;
-        uint32 key = message.data2;
+        uint32 key = message.mData2;
         long value = mValue;
         if ((key | 1) == 1) {
             step = -(mMaxValue / mNumSteps);
@@ -544,10 +518,10 @@ void cTSWinProcStepFillBar::ResetFollowButton() {
 void cTSWinProcStepFillBar::SendMsg(cIGZWin* target, uint32 type, uint32 data1, cITSWinProcFillBar* data2,
                                     uint32 data3) {
     cGZMessage message;
-    message.type = type;
-    message.data = data1;
-    message.data2 = reinterpret_cast<uint32>(data2);
-    message.data3 = data3;
+    message.mType = type;
+    message.mData1 = data1;
+    message.mData2 = reinterpret_cast<uint32>(data2);
+    message.mData3 = data3;
     SendMsg(target, message);
 }
 
