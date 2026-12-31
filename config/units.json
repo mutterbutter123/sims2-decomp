@@ -29869,6 +29869,7 @@
    "?QueryInterface@cTSWinProcPanelRewards@@UAE_NIPAPAX@Z": "a066b790",
    "?RefreshButtons@cTSWinProcPanelRewards@@UAEXXZ": "a0668ac4",
    "?SelectTab@cTSWinProcPanelRewards@@QAEXJ_N@Z": "a066c662",
+   "?SetCurrentOwner@cITSRewardsCatalog@@QAEX_NG@Z": "a066d76a",
    "?SetEnabled@cTSWinProcPanelRewards@@UAEX_N@Z": "a066d09d",
    "?SetExpanded@cTSWinProcPanelRewards@@UAEX_N@Z": "a066d107",
    "?Shutdown@cTSWinProcPanelRewards@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a066feb7",

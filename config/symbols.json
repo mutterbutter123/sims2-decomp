@@ -8434,6 +8434,8 @@
  "?OnOk@cTSWinProcPhoneBookDialog@@UAE_NXZ": "a07c1728",
  "?OnOk@cTSWinProcSendSimsToCollege@@QAE_NXZ": "a07bed1c",
  "?OnOtherKey@cTSWinProcEditCustomPlaylistDialog@@QAEXABUcGZMessage@@@Z": "a0718347",
+ "?OnOwnerClose@cITSRewardsCatalog@@AAEXXZ": "a066ae68",
+ "?OnOwnerOpen@cITSRewardsCatalog@@AAEXXZ": "a066af2e",
  "?OnPersonChanged@cTSWinProcMotiveBar@@QAEXXZ": "a0622cd1",
  "?OnPersonalStringButtonPressed@cTSKissingPointsCodeThumbnail@@QAEXXZ": "a07d99aa",
  "?OnPersonalStringButtonPressed@cTSKissingPointsCodeThumbnail@@QAE_NXZ": "a07d99aa",
