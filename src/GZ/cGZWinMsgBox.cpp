@@ -153,10 +153,19 @@ class cGZWinDlg : public cGZWin, public cIGZWinDlg {  // guess
 public:
     cGZWinDlg();  // guess: the game builds the base part out of line
     virtual bool QueryInterface(uint32 id, void** out);
+    // The game's cGZWinMsgBox destructor tail-jumps into this destructor, so
+    // the intermediate base's destructor must exist here (its body is empty;
+    // the base class destructor chain is emitted automatically).
+    virtual ~cGZWinDlg();
 };
 
 // guess: the base part is built by its own constructor, as the game does
 cGZWinDlg::cGZWinDlg() {
+}
+
+// The game's cGZWinMsgBox destructor tail-jumps into this destructor, so the
+// intermediate base's destructor must exist; its body is empty.
+cGZWinDlg::~cGZWinDlg() {
 }
 
 class cIGZWinMsgBox : public cIGZUnknown {  // guess
