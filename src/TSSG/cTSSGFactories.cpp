@@ -1,6 +1,8 @@
 // Factory functions of classes that are only constructed here: allocate and construct one object.
 // Class names come from the vtable each constructor writes, sizes from the operator new argument.
 
+#include "IGZUnknown.h"
+
 namespace nTSSG {
 
 class cFloor {
@@ -281,6 +283,55 @@ c3DUIManager* c3DUIManager::Create() {
 
 cAnimationRecorder* cAnimationRecorder::Create() {
     return new cAnimationRecorder;
+}
+
+}  // namespace nTSSG
+
+namespace nTSSG {
+
+class cCameraFirstPersonController : public virtual cIGZUnknown {  // guess: other bases not declared
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    cCameraFirstPersonController();
+    static cCameraFirstPersonController* Create();  // guess
+
+    char mUnknown00[0x2ec];  // guess: only the size is known
+};
+
+cCameraFirstPersonController* cCameraFirstPersonController::Create() {
+    return new cCameraFirstPersonController;
+}
+
+class cCameraCameraManController : public virtual cIGZUnknown {  // guess: other bases not declared
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    cCameraCameraManController();
+    static cCameraCameraManController* Create();  // guess
+
+    char mUnknown00[0x350];  // guess: only the size is known
+};
+
+cCameraCameraManController* cCameraCameraManController::Create() {
+    return new cCameraCameraManController;
+}
+
+class cCameraCreateASimController : public virtual cIGZUnknown {  // guess: other bases not declared
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    cCameraCreateASimController();
+    static cCameraCreateASimController* Create();  // guess
+
+    char mUnknown00[0x388];  // guess: only the size is known
+};
+
+cCameraCreateASimController* cCameraCreateASimController::Create() {
+    return new cCameraCreateASimController;
 }
 
 }  // namespace nTSSG

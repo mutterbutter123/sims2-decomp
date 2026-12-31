@@ -23,6 +23,15 @@ public:
     virtual void Shared00();  // guess
 };
 
+namespace nGZSceneGraph {
+
+class cISGResource {  // guess: only that it is a virtual base here
+public:
+    virtual void Resource00();  // guess
+};
+
+}  // namespace nGZSceneGraph
+
 namespace nTSSG {
 
 class cITSTerrainSnowGeometryNode : public cIGZUnknown {};  // guess
@@ -123,28 +132,52 @@ public:
     virtual bool Write(cSGStream& stream);
 };
 
-class cRugGeometryNode : public nGZSceneGraph::cGeometryNode {  // guess: other bases unknown
+class cRugGeometryNode : public nGZSceneGraph::cGeometryNode,  // guess: other bases unknown
+    public virtual nGZSceneGraph::cISGResource {
 public:
     virtual cResourceTypeInfo GetTypeInfo();
     virtual bool Write(cSGStream& stream);
+
+    cRugGeometryNode();
+    static cRugGeometryNode* Create();  // guess
+
+    char mUnknown30[0x11c];  // guess: only the size is known
 };
 
-class cCurvedPoolGeometryNode : public nGZSceneGraph::cGeometryNode {  // guess: other bases unknown
+class cCurvedPoolGeometryNode : public nGZSceneGraph::cGeometryNode,  // guess: other bases unknown
+    public virtual nGZSceneGraph::cISGResource {
 public:
     virtual cResourceTypeInfo GetTypeInfo();
     virtual bool Write(cSGStream& stream);
+
+    cCurvedPoolGeometryNode();
+    static cCurvedPoolGeometryNode* Create();  // guess
+
+    char mUnknown30[0x12c];  // guess: only the size is known
 };
 
-class cTerrainCutoutObjectGeometryNode : public nGZSceneGraph::cGeometryNode {  // guess: other bases unknown
+class cTerrainCutoutObjectGeometryNode : public nGZSceneGraph::cGeometryNode,  // guess: other bases unknown
+    public virtual nGZSceneGraph::cISGResource {
 public:
     virtual cResourceTypeInfo GetTypeInfo();
     virtual bool Write(cSGStream& stream);
+
+    cTerrainCutoutObjectGeometryNode();
+    static cTerrainCutoutObjectGeometryNode* Create();  // guess
+
+    char mUnknown30[0x11c];  // guess: only the size is known
 };
 
-class cAwningGeometryNode : public nGZSceneGraph::cGeometryNode {  // guess: other bases unknown
+class cAwningGeometryNode : public nGZSceneGraph::cGeometryNode,  // guess: other bases unknown
+    public virtual nGZSceneGraph::cISGResource {
 public:
     virtual cResourceTypeInfo GetTypeInfo();
     virtual bool Write(cSGStream& stream);
+
+    cAwningGeometryNode();
+    static cAwningGeometryNode* Create();  // guess
+
+    char mUnknown30[0x128];  // guess: only the size is known
 };
 
 bool cTerrainSnowGeometryNode::QueryInterface(uint32 id, void** out) {
@@ -300,6 +333,22 @@ bool cTerrainCutoutObjectGeometryNode::Write(cSGStream& stream) {
 bool cAwningGeometryNode::Write(cSGStream& stream) {
     stream.WriteTypeInfo(cAwningGeometryNode::GetTypeInfo());
     return nGZSceneGraph::cGeometryNode::Write(stream);
+}
+
+cRugGeometryNode* cRugGeometryNode::Create() {
+    return new cRugGeometryNode;
+}
+
+cCurvedPoolGeometryNode* cCurvedPoolGeometryNode::Create() {
+    return new cCurvedPoolGeometryNode;
+}
+
+cTerrainCutoutObjectGeometryNode* cTerrainCutoutObjectGeometryNode::Create() {
+    return new cTerrainCutoutObjectGeometryNode;
+}
+
+cAwningGeometryNode* cAwningGeometryNode::Create() {
+    return new cAwningGeometryNode;
 }
 
 }  // namespace nTSSG
