@@ -2,15 +2,12 @@
 #include <float.h>
 
 #include "cRZString.h"
+#include "cVector3.h"
 
 typedef unsigned char uint8;
 
 struct cVector2 {  // guess
     float x, y;
-};
-
-struct cVector3 {  // guess
-    float x, y, z;
 };
 
 struct cBox3 {  // guess

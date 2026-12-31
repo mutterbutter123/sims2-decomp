@@ -4,6 +4,8 @@
 #include <vector>
 
 #include "cRZString.h"
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
 
 struct cPersistKey {  // guess
     uint32 mType;
@@ -16,33 +18,6 @@ struct cPersistKey {  // guess
 };
 struct cGZPersistResourceKey {
     uint32 mParts[4];
-};
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {  // guess
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> > tKeyList;
@@ -386,22 +361,11 @@ public:
     uint32 mData[2];
 };
 
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual void M03();
-    virtual uint32 GetType();  // guess
-};
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
-
 typedef std::vector<cRefHolder<cITSModelMaterialEntry>, cRZAllocator<cRefHolder<cITSModelMaterialEntry> > > tMaterials;
 struct cLessStringNoCase {  // guess
     bool operator()(const std::string& a, const std::string& b) const { return _stricmp(a.c_str(), b.c_str()) < 0; }
 };
 typedef std::map<std::string, tMaterials*, cLessStringNoCase> tNameMap;
-
 
 class cITSMaterialCatalog : public cIGZUnknown {
 public:

@@ -4,15 +4,11 @@
 
 #include "IGZUnknown.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
 
 class cTSMessageRegistration {  // guess
 public:

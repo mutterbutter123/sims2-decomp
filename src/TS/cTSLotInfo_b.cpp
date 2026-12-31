@@ -3,33 +3,8 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
+#include "cRZAllocator.h"
+#include "cRZRect.h"
 
 template <class T>
 class cLotPtr {  // guess
@@ -205,13 +180,6 @@ public:
     virtual long GetObjectValue(short objectId);  // guess
     virtual void SetObjectValue(short objectId, short value);  // guess
     virtual cITSLotInfo* GetParentLotInfo();  // guess
-};
-
-struct cRZRect {
-    int left;
-    int top;
-    int right;
-    int bottom;
 };
 
 class cRZUnknown : public cIGZUnknown {
@@ -509,16 +477,16 @@ void cTSLotInfo::GetBoundingRectForRoads(cRZRect& rect) {
         if (mLot->HasRoadAlongEdge(side)) {
             switch ((side + rotation) % 4) {
             case 0:
-                rect.right = rect.left + 1;
+                rect.mRight = rect.mLeft + 1;
                 break;
             case 2:
-                rect.left = rect.right - 1;
+                rect.mLeft = rect.mRight - 1;
                 break;
             case 3:
-                rect.bottom = rect.top + 1;
+                rect.mBottom = rect.mTop + 1;
                 break;
             case 1:
-                rect.top = rect.bottom - 1;
+                rect.mTop = rect.mBottom - 1;
                 break;
             }
         }
