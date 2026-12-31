@@ -36480,6 +36480,7 @@
  "src/TS/cTSAudioAmbiencePrimFactories.cpp": {
   "category": "game",
   "functions": {
+   "??_GcTSAudioAmbienceGlobalPrimitiveIsHailingLight@@UAEPAXI@Z": "a0234e00",
    "?Create@cTSAudioAmbienceGlobalPrimitiveInCAS@@SAPAV1@XZ": "a02351e1",
    "?Create@cTSAudioAmbienceGlobalPrimitiveInLot@@SAPAV1@XZ": "a0235227",
    "?Create@cTSAudioAmbienceGlobalPrimitiveInNeighborhood@@SAPAV1@XZ": "a023526d",
