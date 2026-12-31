@@ -8,12 +8,18 @@
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
 class cIGZCOM;
+class cGZCOM;
+
+// The director calls this back for every class a library exports, so that the com
+// can add them to its registry.  // guess
+typedef void (*tClassRegistryCallback)(uint32 classID, uint32 version, cGZCOM* com);
+void ClassRegistryCallback(uint32 classID, uint32 version, cGZCOM* com);  // guess
 
 class cIGZCOMDirector : public cIGZUnknown {  // guess
 public:
     virtual void Director3();
     virtual bool OnStart(cIGZCOM* com);  // guess
-    virtual void Director5();
+    virtual void Director5(tClassRegistryCallback callback, cGZCOM* com);  // guess
     virtual bool GetClassObject(uint32 classID, uint32 interfaceID, void** out);  // guess
     virtual bool CanUnloadNow();                                                 // guess
 };
@@ -24,6 +30,7 @@ public:
     virtual cIGZCOMDirector* GetDirector() = 0;  // guess
     virtual const char* GetPath() = 0;           // guess
     virtual bool IsLoaded() = 0;                 // guess
+    bool Check();  // guess: the game's Check belongs to a base class (cIGZUnknownSource)
 };
 
 class cGZCOMLibrary : public cIGZCOMLibrary {  // guess
@@ -249,6 +256,18 @@ bool cGZCOM::AddLibrary(const cIGZString& path) {
 bool cGZCOM::CanUnloadLibrary(cGZCOMLibrary& library) {
     if (library.IsLoaded()) return library.GetDirector()->CanUnloadNow();
     return true;
+}
+
+bool cGZCOM::UpdateClassRegistry(cGZCOMLibrary& library) {
+    if (library.Check()) {
+        cIGZCOMDirector* director = library.GetDirector();
+        mLock.Lock();
+        mpRegistering = &library;
+        director->Director5(ClassRegistryCallback, this);
+        mLock.Unlock();
+        return true;
+    }
+    return false;
 }
 
 void cGZCOM::FreeUnusedLibraries() {
