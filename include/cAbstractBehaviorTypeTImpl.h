@@ -98,13 +98,41 @@ void cAbstractBehaviorTypeT<T, Ref>::Disconnect(uint32 event, cIAbstractBehavior
 }
 
 template <class N>
+inline int cRefSingleThreaded::Add(N& count, int amount) {
+    return count += amount;
+}
+
+template <class N>
+inline int cRefMultiThreaded::Add(N& count, int amount) {
+    return AtomicAdd(reinterpret_cast<long*>(const_cast<int*>(&count)), amount);
+}
+
+// The top bit marks a behavior that has listeners.
+template <class T, class Ref>
+uint32 cAbstractBehaviorTypeT<T, Ref>::AddRef() {
+    Ref::Add(mRefCount, 1);
+    return mRefCount & 0x7fffffff;
+}
+
+template <class T, class Ref>
+uint32 cAbstractBehaviorTypeT<T, Ref>::Release() {
+    if ((mRefCount & 0x7fffffff) == 1) {
+        if (GetEventManager()) GetEventManager()->Manager05(this);
+        delete this;
+        return 0;
+    }
+    Ref::Add(mRefCount, -1);
+    return mRefCount & 0x7fffffff;
+}
+
+template <class N>
 inline void cRefSingleThreaded::SetTopBit(N& count, bool set) {
     if ((count < 0) != set) count -= 0x80000000;
 }
 
 template <class N>
 inline void cRefMultiThreaded::SetTopBit(N& count, bool set) {
-    if ((count < 0) != set) AtomicAdd(reinterpret_cast<long*>(&count), 0x80000000);
+    if ((count < 0) != set) Add(count, 0x80000000);
 }
 
 // The event manager sends this event when the listeners of a behavior change.

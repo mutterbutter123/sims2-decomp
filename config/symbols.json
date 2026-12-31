@@ -140,6 +140,7 @@
  "??$QueryResource@VcIGZOStream@@@@YA?AV?$cRefHolder@VcIGZOStream@@@@PAVcIGZUnknown@@IPAX@Z": "a01d4ab0",
  "??$RemoveSingularTokensIf@UMarkedForDeletion@@@cTSInventory@@QAEHUMarkedForDeletion@@@Z": "a04e83c0",
  "??$RemoveSingularTokensIf@UMatchesGuidAndFlags@@@cTSInventory@@QAEHUMatchesGuidAndFlags@@@Z": "a04e8650",
+ "??$SetTopBit@$$CCH@cRefSingleThreaded@nGZEvent@@SAXACH_N@Z": "a01aa148",
  "??$SetTopBit@H@cRefSingleThreaded@nGZEvent@@SAXAAH_N@Z": "a01aa148",
  "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
  "??$_Allocate_at_least_helper@V?$allocator@F@std@@@std@@YAPAFAAV?$allocator@F@0@AAI@Z": "a041d690",
