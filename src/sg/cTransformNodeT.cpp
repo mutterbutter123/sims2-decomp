@@ -45,12 +45,35 @@ enum eCloneMode {  // guess
     kCloneEmpty = 2  // guess
 };
 
-class cTransformNodeImpl {
+class cICompositionTreeObserver {  // guess
+public:
+    virtual void Unknown00();  // guess
+    virtual void Unknown04();  // guess
+    virtual void Unknown08();  // guess
+    virtual void Notify(uint32 type, uint32 data, const nGZEvent::cIEventHeader& header,
+                        cICompositionTreeNode* node);  // guess
+};
+
+class cCompositionTreeNodeImpl {
+public:
+    // Not matching yet
+    void NotifyListeners(cICompositionTreeNode* node, uint32 type, uint32 data,
+                         const nGZEvent::cIEventHeader& header) {  // guess
+        if (mObserver) mObserver->Notify(type, data, header, node);
+        Propagate(node, type, data, header);
+    }
+    void Propagate(cICompositionTreeNode* node, uint32 type, uint32 data, const nGZEvent::cIEventHeader& header);  // guess
+
+    char mUnknown00[8];
+    cICompositionTreeObserver* mObserver;  // guess
+};
+
+class cTransformNodeImpl : public cCompositionTreeNodeImpl {
 public:
     void CloneInto(cITransformNode* source, cITransformNode* copy, cTransformNodeImpl* copyImpl, uint32 mode,
                    cICloneContext* context) const;  // guess
 
-    char mUnknown00[0x3c];
+    char mUnknown0c[0x30];
 };
 
 class cExplicitBoundNodeImpl : public cTransformNodeImpl {
@@ -118,6 +141,9 @@ public:
 template <class I, class Impl>
 class cCompositionTreeNodeT : public cObjectGraphNodeT<I, Impl> {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual void Behavior05(uint32 type, uint32 data, const nGZEvent::cIEventHeader& header);  // guess
+
     Impl mImpl;  // guess
 };
 
@@ -210,6 +236,27 @@ cTransformNodeBehaviorTraits::tAttributeMap& cTransformNodeBehaviorTraits::Attri
     static tAttributeMap sAttributes(InheritedNodeAttributes());
     if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
     return sAttributes;
+}
+
+template <class I, class Impl>
+void cCompositionTreeNodeT<I, Impl>::Behavior05(uint32 type, uint32 data, const nGZEvent::cIEventHeader& header) {
+    mImpl.NotifyListeners(this, type, data, header);
+    cObjectGraphNodeT<I, Impl>::Behavior05(type, data, header);
+}
+
+template <>
+bool cCompositionTreeNodeT<cICompositionTreeNode, cCompositionTreeNodeImpl>::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 0x4512dd13:
+            *out = this;
+            AddRef();
+            return true;
+        case 0xdb01d4b2:
+            *out = this;
+            return true;
+    }
+    return cObjectGraphNodeT<cICompositionTreeNode, cCompositionTreeNodeImpl>::QueryInterface(id, out);
 }
 
 template <class I, class Impl>
@@ -323,5 +370,17 @@ template void cShapeRefNodeT<cIShapeRefNode, cShapeRefNodeImpl>::Clone(uint32, u
 template void cLightRefNodeT<cILightRefNode, cLightRefNodeImpl>::Clone(uint32, uint32, void**, cICloneContext*);
 template void cViewerRefNodeT<cIViewerRefNode, cViewerRefNodeImpl>::Clone(uint32, uint32, void**, cICloneContext*);
 template void cViewerRefNodeRecursiveT<cIViewerRefNodeRecursive, cViewerRefNodeRecursiveImpl>::Clone(uint32, uint32, void**, cICloneContext*);
+
+template void cCompositionTreeNodeT<cICompositionTreeNode, cCompositionTreeNodeImpl>::Behavior05(uint32, uint32, const nGZEvent::cIEventHeader&);
+template void cCompositionTreeNodeT<cITransformNode, cTransformNodeImpl>::Behavior05(uint32, uint32, const nGZEvent::cIEventHeader&);
+template void cCompositionTreeNodeT<cIExplicitBoundNode, cExplicitBoundNodeImpl>::Behavior05(uint32, uint32, const nGZEvent::cIEventHeader&);
+template void cCompositionTreeNodeT<cISceneNode, cPartitionNodeImpl>::Behavior05(uint32, uint32, const nGZEvent::cIEventHeader&);
+template void cCompositionTreeNodeT<cIResourceNode, cCompositionTreeNodeImpl>::Behavior05(uint32, uint32, const nGZEvent::cIEventHeader&);
+template void cCompositionTreeNodeT<cILooseOctreePartitionNode, cPartitionNodeImpl>::Behavior05(uint32, uint32, const nGZEvent::cIEventHeader&);
+template void cCompositionTreeNodeT<cIShapeRefNode, cShapeRefNodeImpl>::Behavior05(uint32, uint32, const nGZEvent::cIEventHeader&);
+template void cCompositionTreeNodeT<cILightRefNode, cLightRefNodeImpl>::Behavior05(uint32, uint32, const nGZEvent::cIEventHeader&);
+template void cCompositionTreeNodeT<cIViewerRefNode, cViewerRefNodeImpl>::Behavior05(uint32, uint32, const nGZEvent::cIEventHeader&);
+template void cCompositionTreeNodeT<cIViewerRefNodeRecursive, cViewerRefNodeRecursiveImpl>::Behavior05(uint32, uint32, const nGZEvent::cIEventHeader&);
+template void cCompositionTreeNodeT<cIRenderableNode, cRenderableNodeImpl>::Behavior05(uint32, uint32, const nGZEvent::cIEventHeader&);
 
 }  // namespace nGZSceneGraph
