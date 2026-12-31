@@ -2,12 +2,10 @@
 #include <string>
 
 #include "IGZUnknown.h"
+#include "cVector3.h"
+#include "cWinPtr.h"
 
 // guess: interface, member and method names here are inferred from behaviour and from the Mac version.
-
-struct cVector3 {  // guess
-    float x, y, z;
-};
 
 class cITSObject;
 class cITSPerson : public cIGZUnknown {  // guess
@@ -21,21 +19,6 @@ public:
     virtual void Person09();
     virtual void Person10();
     virtual bool RegisterAttachment(class cITSAttachments* attachments, int flags);  // guess
-};
-
-template <class T>
-class cWinPtr {
-public:
-    cWinPtr(const cWinPtr& other) : mPtr(other.mPtr) {
-        if (mPtr) mPtr->AddRef();
-    }
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-
-    T* mPtr;
 };
 
 cWinPtr<cITSPerson> QueryPerson(cITSObject* object, uint32 id, int flags);

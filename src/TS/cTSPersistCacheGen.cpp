@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cRZAllocator.h"
 
 struct cGZPersistResourceKey {
     bool operator==(const cGZPersistResourceKey& other) const {
@@ -22,19 +23,6 @@ struct cGZPersistResourceKeyHash {  // guess
     size_t operator()(const cGZPersistResourceKey& key) const {
         return key.mType + key.mGroup + key.mInstance + key.mInstanceHigh;
     }
-};
-
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> > tKeyList;
