@@ -19259,7 +19259,8 @@
  "src/TS/cTSResourceString.cpp": {
   "category": "game",
   "functions": {
-   "??0cTSResourceString@@QAE@XZ": "a01d0fb0"
+   "??0cTSResourceString@@QAE@XZ": "a01d0fb0",
+   "??4cTSResourceString@@QAEAAV0@ABV0@@Z": "a01d1000"
   },
   "locals": {},
   "profile": "cpp"
@@ -25493,6 +25494,7 @@
  "src/TSUI/cTSWinProcBaseObjectDialog.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcBaseObjectDialog@@QAE@XZ": "a07c37dc",
    "??1cTSWinProcBaseDialog@@UAE@XZ": "a06c9659",
    "??1cTSWinProcBaseObjectDialog@@UAE@XZ": "a07c3826",
    "??_GcTSWinProcBaseObjectDialog@@UAEPAXI@Z": "a07c3838",
@@ -25520,6 +25522,7 @@
    "?$TSS0@?1??GetName@cTSWinProcBaseObjectDialog@@UAEPAVcRZString@@XZ@4HA": "a10df164",
    "??__Fname@?1??GetName@cTSWinProcBaseObjectDialog@@UAEPAVcRZString@@XZ@YAXXZ": "a0d94e57",
    "?name@?1??GetName@cTSWinProcBaseObjectDialog@@UAEPAVcRZString@@XZ@4V3@A": "a10df144",
+   "__ehhandler$??0cTSWinProcBaseObjectDialog@@QAE@XZ": "a0d4bc59",
    "__ehhandler$??1cTSWinProcBaseDialog@@UAE@XZ": "a0d18e90",
    "__ehhandler$?Show@cTSWinProcBaseObjectDialog@@UAE_NXZ": "a0d5d05b"
   },
@@ -29927,6 +29930,7 @@
    "?SetCurrentOwner@cITSRewardsCatalog@@QAEX_NG@Z": "a066d76a",
    "?SetEnabled@cTSWinProcPanelRewards@@UAEX_N@Z": "a066d09d",
    "?SetExpanded@cTSWinProcPanelRewards@@UAEX_N@Z": "a066d107",
+   "?ShowAddToInventory@cTSWinProcPanelRewards@@QAEXHH@Z": "a066e8c5",
    "?Shutdown@cTSWinProcPanelRewards@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a066feb7",
    "?UpdateButtons@cTSWinProcPanelRewards@@UAEX_N0@Z": "a066c239",
    "?onCommand@cTSWinProcPanelRewards@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a066fbaa"
@@ -30497,6 +30501,7 @@
   "category": "game",
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSWinProcRegisterPetDialog@@UAE@XZ": "a06fcca9",
    "??_GcTSWinProcRegisterPetDialog@@UAEPAXI@Z": "a06fcd23",
    "?DoWinProcMessage@cTSWinProcRegisterPetDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06fcd42",
    "?GetUIScriptID@cTSWinProcRegisterPetDialog@@UAEIXZ": "a06fce05",
@@ -30509,6 +30514,7 @@
    "?onAttach@cTSWinProcRegisterPetDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06fd09f"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcRegisterPetDialog@@UAE@XZ": "a0d18b50",
    "__ehhandler$?DoWinProcMessage@cTSWinProcRegisterPetDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d1967d",
    "__ehhandler$?OnOk@cTSWinProcRegisterPetDialog@@UAE_NXZ": "a0d5df75",
    "__ehhandler$?OnShow@cTSWinProcRegisterPetDialog@@UAEXXZ": "a0d1967d"
