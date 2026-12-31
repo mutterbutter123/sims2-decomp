@@ -41,14 +41,16 @@ public:
     virtual void Unlock();  // guess
 };
 
-class cSoundInstancePool {  // guess
+// guess: the game's symbols have no name for this pool; cGZSndEventPool is a
+// guess (the real cSoundInstancePool is a different pool used by other code).
+class cGZSndEventPool {  // guess
 public:
     void* Alloc();
     void Free(void* block);
 };
 
 extern cRZCriticalSection gSndEventLock;  // guess
-extern cSoundInstancePool gSndEventPool;  // guess
+extern cGZSndEventPool gSndEventPool;  // guess
 
 class cRZAutoLock {  // guess
 public:
@@ -73,6 +75,8 @@ public:
     bool mbHasValue;  // guess
 };
 
+// Matches ??3cGZSndEventStd@@SAXPAXI@Z: frees the block back to the pool when
+// the size matches the object, otherwise falls through to the global operator delete.
 void cGZSndEventStd::operator delete(void* ptr, size_t size) {
     if (!ptr)
         return;
