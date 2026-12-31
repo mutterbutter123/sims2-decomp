@@ -140,6 +140,7 @@ public:
 
 class cTSWinProcBaseUIDialog : public cTSWinProcBaseDialog {  // guess
 public:
+    cTSWinProcBaseUIDialog();
     virtual ~cTSWinProcBaseUIDialog();
     long Display(uint32 flags);  // guess
 
@@ -207,7 +208,8 @@ public:
     cRZAutoRefCount<cITSTradeableRewardInfo> mRewardInfo;  // guess
 };
 
-cTSKissingPointsPersonalStringDialog::cTSKissingPointsPersonalStringDialog() {}
+cTSKissingPointsPersonalStringDialog::cTSKissingPointsPersonalStringDialog()
+    : mRewardInfo(0) {}
 
 cTSKissingPointsPersonalStringDialog::~cTSKissingPointsPersonalStringDialog() {}
 

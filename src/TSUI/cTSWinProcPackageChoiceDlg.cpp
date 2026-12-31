@@ -252,7 +252,7 @@ class cTSWinProcPackageChoiceDialog : public cRZWinProc4,
                                       public cIGZWinMessageFilter {
 public:
     cTSWinProcPackageChoiceDialog();
-    virtual ~cTSWinProcPackageChoiceDialog();
+    virtual ~cTSWinProcPackageChoiceDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -261,17 +261,19 @@ public:
     virtual int Show();
     virtual bool DoMessage(cIGZWin* window, cGZMessage& message);
 
-    cWinPtr<cIGZWin> mWindow;          // guess
+    cIGZWin* mWindow;                  // guess
     bool mbShowing;                    // guess
     cWinPtr<cIGZWinButton> mFirst;     // guess
     cWinPtr<cIGZWinButton> mSecond;    // guess
     cWinPtr<cIGZWinButton> mAccept;    // guess
-    uint32 mUnknown24;                 // guess
+    cWinPtr<cIGZUnknown> mUnknown24;   // guess
     cWinPtr<cIGZDialog> mDialog;       // guess
 };
 
 // Not matching yet (guess: stands in for the constructor, so the vtables are emitted here)
 cTSWinProcPackageChoiceDialog::cTSWinProcPackageChoiceDialog() {}
+
+cTSWinProcPackageChoiceDialog::~cTSWinProcPackageChoiceDialog() throw() {}
 
 bool cTSWinProcPackageChoiceDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

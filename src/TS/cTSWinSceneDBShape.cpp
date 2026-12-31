@@ -5,7 +5,7 @@
 struct cGZMessage;
 class cIGZWinMgr;
 class cITSStateRenderer;
-class cITSAnimManager;
+
 
 struct cRZRect {  // guess
     long mLeft;  // guess
@@ -834,6 +834,27 @@ inline cRendererHolder::~cRendererHolder() {
     if (mPtr) mPtr->Release();
 }
 
+class cITSAnimTarget;
+
+class cITSThumbnailAnimator {  // guess
+public:
+    virtual void Anim00(int flag);
+    virtual void Animator01();
+    virtual void Animate(int first, int second);  // guess
+    virtual void Animator03();
+    virtual void Animator04();
+    virtual void Animator05();
+    virtual void Animator06();
+    virtual void Animator07();
+    virtual void Animator08();
+    virtual void Animator09();
+    virtual void Animator10();
+    virtual void RemoveAllAnimations();  // guess
+    virtual void Animator12();
+    virtual void Animator13();
+    virtual cITSAnimTarget* GetTarget();  // guess
+};
+
 class cITSAnimManager {  // guess
 public:
     virtual void Anim00(int flag);
@@ -848,6 +869,11 @@ public:
     virtual void Anim09();
     virtual void Anim10();
     virtual void RemoveAllAnimations();  // guess
+};
+
+class cITSProductWall {  // guess
+public:
+    virtual void Wall00();
 };
 
 class cITSAnimTarget {  // guess
@@ -1100,7 +1126,7 @@ public:
 class cTSWinSceneDBShape : public cITSWinSceneDBShape, public cGZWin {
 public:
     cTSWinSceneDBShape();
-    virtual ~cTSWinSceneDBShape();
+    virtual ~cTSWinSceneDBShape() throw();
 
     virtual bool DoMessage(cGZMessage& message);
     virtual bool QueryInterface(uint32 id, void** out);
@@ -1152,9 +1178,9 @@ public:
     float mCenter[3];  // guess
     cRendererHolder mRenderer;  // guess
     cAutoPtr<cITSViewer> mViewer;  // guess
-    tProductPtr<cITSAnimator> mAnimator;  // guess
-    tProductPtr<cIGZUnknown> mUnknown124;  // guess
-    tProductPtr<cITSAnimManager> mAnimManager;  // guess
+    tProductPtr<cITSThumbnailAnimator> mAnimator;  // guess
+    tProductPtr<cITSProductWall> mUnknown124;  // guess
+    tProductPtr<cITSThumbnailAnimator> mAnimManager;  // guess
     bool mbAnimUpdateOnPaint;  // guess
     float mFieldOfView;  // guess
     uint32 mUnknown134;  // guess
@@ -1210,7 +1236,7 @@ void cTSWinSceneDBShape::AddLightsFromTree(cITSSceneGroup* tree) {
 }
 
 cITSAnimManager* cTSWinSceneDBShape::Shape16() {
-    return mAnimManager;
+    return reinterpret_cast<cITSAnimManager*>(mAnimManager.mPtr);
 }
 
 bool cTSWinSceneDBShape::SetShapeRefNode(cITSShapeNode* node, const void* bound) {
@@ -1549,9 +1575,9 @@ bool cTSWinSceneDBShape::Shutdown() {
 
 // Not matching yet
 cTSWinSceneDBShape::cTSWinSceneDBShape()
-    : mAnimator((cITSAnimator*)0),
-      mUnknown124((cIGZUnknown*)0),
-      mAnimManager((cITSAnimManager*)0) {
+    : mAnimator((cITSThumbnailAnimator*)0),
+      mUnknown124((cITSProductWall*)0),
+      mAnimManager((cITSThumbnailAnimator*)0) {
     mGutterLeft = 0;
     mGutterTop = 0;
     mGutterRight = 0;
@@ -1565,5 +1591,4 @@ cTSWinSceneDBShape::cTSWinSceneDBShape()
     mFieldOfView = 0.34906584f;
 }
 
-// Not matching yet
-cTSWinSceneDBShape::~cTSWinSceneDBShape() {}
+cTSWinSceneDBShape::~cTSWinSceneDBShape() throw() {}

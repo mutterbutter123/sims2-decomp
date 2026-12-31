@@ -16,6 +16,7 @@ typedef cKeyUint32TraitsT<unsigned long, -0x144ef323, 0x6bb22f3c> cHitPropertyTr
 template <class Traits>
 class cGZPropertySetT : public cIGZPropertySetT<Traits> {
 public:
+    cGZPropertySetT();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -92,6 +93,10 @@ public:
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cHitPropertySetResource::cHitPropertySetResource() {}
+
+cHitPropertySetResource::cHitPropertySetResource(const cGZPersistResourceKey& key) {
+    mKey = key;
+}
 
 bool cHitPropertySetResource::Write_Binary(cIGZOStream& stream, unsigned long version, cIGZUnknown* unknown) {
     cPropertySetStreamer streamer;

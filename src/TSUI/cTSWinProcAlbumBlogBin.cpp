@@ -419,10 +419,17 @@ public:
 
 class cITSWinProcAlbumBlogBin : public cIGZUnknown {
 public:
+    virtual void Bin00() = 0;  // guess
+    virtual void Bin01() = 0;  // guess
+    virtual void Bin02() = 0;  // guess
     virtual void UpdateAlbumBlogBin() = 0;  // guess
     virtual void Show() = 0;
     virtual void Hide() = 0;
     virtual bool IsVisible() = 0;
+    virtual void Bin07() = 0;  // guess
+    virtual void Bin08() = 0;  // guess
+    virtual void Bin09() = 0;  // guess
+    virtual void Select(int index) = 0;  // guess
 };
 
 class cTSWinProcAlbumBlogBin : public cTSWinProcGrid, public cITSWinProcAlbumBlogBin, public cIGZMessageTarget2 {
@@ -440,6 +447,7 @@ public:
     virtual bool CreateThumbnail(cIGZWin* parent, cThumbnailItem& item);
     virtual void SetThumbnailID(cThumbnailItem& item, uint32 id);
 
+    virtual void Select(int index);  // guess
     virtual void UpdateAlbumBlogBin();
     virtual void Show();
     virtual void Hide();
@@ -565,6 +573,14 @@ bool cTSWinProcAlbumBlogBin::CreateThumbnail(cIGZWin* parent, cThumbnailItem& it
         }
     }
     return false;
+}
+
+void cTSWinProcAlbumBlogBin::Select(int index) {
+    uint32 perPage = mItemsPerPage;
+    mSelected = index;
+    if (perPage) mPageNumber = index / perPage;
+    static_cast<cITSWinProcGrid&>(*this).Refresh();
+    SetSelectedEntryIndex(mSelected);
 }
 
 void cTSWinProcAlbumBlogBin::UpdateAlbumBlogBin() {
