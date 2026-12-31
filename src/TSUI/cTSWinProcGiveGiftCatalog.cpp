@@ -3,96 +3,10 @@
 #include <vector>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cITSStateRenderer;
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 data;
-    uint32 type;
-    long data2;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win_3();
-    virtual void Win_4();
-    virtual void Win_5();
-    virtual cIGZUnknown* GetRoot();  // guess
-    virtual void Win_7();
-    virtual void Win_8();
-    virtual void Win_9();
-    virtual void Win_10();
-    virtual void Win_11();
-    virtual void Win_12();
-    virtual void Win_13();
-    virtual void Win_14();
-    virtual void Win_15();
-    virtual void Win_16();
-    virtual void Win_17();
-    virtual void Win_18();
-    virtual void Win_19();
-    virtual void Win_20();
-    virtual void Win_21();
-    virtual void Win_22();
-    virtual void Win_23();
-    virtual void Win_24();
-    virtual void Win_25();
-    virtual void Win_26();
-    virtual void Win_27();
-    virtual void Win_28();
-    virtual void Win_29();
-    virtual void Win_30();
-    virtual void Win_31();
-    virtual void Win_32();
-    virtual void Win_33();
-    virtual void Win_34();
-    virtual void Win_35();
-    virtual void Win_36();
-    virtual void Win_37();
-    virtual void Win_38();
-    virtual void Win_39();
-    virtual void Win_40();
-    virtual void Win_41();
-    virtual void Win_42();
-    virtual void Win_43();
-    virtual void Win_44();
-    virtual void Win_45();
-    virtual void Win_46();
-    virtual void Win_47();
-    virtual void Win_48();
-    virtual void Win_49();
-    virtual void Win_50();
-    virtual void Win_51();
-    virtual void Win_52();
-    virtual void Win_53();
-    virtual void Win_54();
-    virtual void Win_55();
-    virtual void Win_56();
-    virtual void Win_57();
-    virtual void Win_58();
-    virtual void Win_59();
-    virtual void Win_60();
-    virtual void Win_61();
-    virtual void Win_62();
-    virtual void Win_63();
-    virtual void Win_64();
-    virtual void Win_65();
-    virtual void Win_66();
-    virtual void Win_67();
-    virtual void Win_68();
-    virtual void Win_69();
-    virtual void Win_70();
-    virtual void Win_71();
-    virtual void Win_72();
-    virtual void Win_73();
-    virtual void Win_74();
-    virtual void Win_75();
-    virtual void Win_76();
-    virtual void Win_77();
-    virtual void Win_78();
-    virtual void SetID(uint32 id);  // guess
-};
 
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);
 
@@ -159,11 +73,6 @@ public:
 class cITSWinProcGrid : public cIGZUnknown {
 public:
     virtual void Refresh() = 0;  // guess
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
 };
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
@@ -993,7 +902,6 @@ public:
     cITSObject* GetCurrentInventoryOwner();  // guess
 };
 
-
 cTSWinProcGiveGiftCatalog::cTSWinProcGiveGiftCatalog() {}  // guess
 
 cTSWinProcGiveGiftCatalog::~cTSWinProcGiveGiftCatalog() {}  // guess
@@ -1029,8 +937,8 @@ bool cTSWinProcGiveGiftCatalog::Shutdown(void* a, void* b) {
 }
 
 bool cTSWinProcGiveGiftCatalog::onCommand(cIGZWin* window, cGZMessage& message) {
-    if (message.data != 0x12264e5f) return cTSWinProcGrid::onCommand(window, message);
-    OnThumbnailClicked(message.type, message.data2);
+    if (message.mData1 != 0x12264e5f) return cTSWinProcGrid::onCommand(window, message);
+    OnThumbnailClicked(message.mData2, message.mData3);
     return true;
 }
 

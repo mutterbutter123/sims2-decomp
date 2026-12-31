@@ -2,13 +2,8 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 struct cRZColor {  // guess
     cRZColor() {}
@@ -17,93 +12,6 @@ struct cRZColor {  // guess
 };
 
 class cIGZBuffer;
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual cIGZWin* GetChild(int index);  // guess
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetWidth();  // guess
-    virtual int GetHeight();  // guess
-    virtual void Win51();
-    virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Move(int x, int y);  // guess
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual uint32 GetID();  // guess
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void SetFlag(uint32 flag, int value);  // guess
-    virtual void ShowWindow(int value);  // guess
-    virtual void HideWindow();           // guess
-};
 
 class cIGZWinBMP : public cIGZUnknown {  // guess
 public:
@@ -599,7 +507,7 @@ bool cTSWinProcNeighborhoodLearn::onBtnClickedID(cIGZWin* window, const cGZMessa
 bool cTSWinProcNeighborhoodLearn::GetAndConfigureDefaultListBox(uint32 id, uint32 iid, void** out) {
     if (mWindow) {
         cWinPtr<cIGZWinListBox> list;
-        if (mWindow->GetChildAs(id, 0xac17ce2e, (void**)list.AsPPObj())) {
+        if (mWindow->GetChildAsRecursive(id, 0xac17ce2e, (void**)list.AsPPObj())) {
             list->SetFont(mFont);
             list->SetStyle(mListStyle);
             list->SetVisibleRows(list->AsIGZWin()->GetHeight() / list->GetRowHeight());
@@ -620,7 +528,7 @@ bool cTSWinProcNeighborhoodLearn::Initialize(cIGZWin** window) {
         *window) {
         cIGZWin* child = (*window)->GetChild(0);
         if (child) {
-            if (child->GetParentWindow()) child->GetParentWindow()->ChildRemove(child);
+            if (child->GetParentWindow()) child->GetParentWindow()->RemoveChild(child);
             cRZAutoRefCount<cITSWantDialog> dialog;
             if (child->QueryInterface(0x5386d516, reinterpret_cast<void**>(dialog.AsPPObj())))
                 return dialog->Attach(static_cast<cRZWinProc4*>(this));
@@ -636,7 +544,7 @@ int cTSWinProcNeighborhoodLearn::Show() {
             mbShowing = true;
             LoadTutorialsAndFillListBoxes();
             if (winMgr->GetMainWindow()) {
-                mWindow->Move((winMgr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
+                mWindow->SetPosition((winMgr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
                               (winMgr->GetMainWindow()->GetHeight() - mWindow->GetHeight()) / 2);
             }
             int result = winMgr->DoModal(mWindow);
@@ -652,7 +560,7 @@ void cTSWinProcNeighborhoodLearn::RecalcLayout() {
     if (mbShowing) {
         cWinMgrRef winMgr;
         if (winMgr) {
-            if (winMgr->GetMainWindow()) mWindow->Move((winMgr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
+            if (winMgr->GetMainWindow()) mWindow->SetPosition((winMgr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
                           (winMgr->GetMainWindow()->GetHeight() - mWindow->GetHeight()) / 2);
         }
     }
