@@ -55,7 +55,7 @@ public:
 class cTSProductStringIDParser : public cTSProductParser {
 public:
     cTSProductStringIDParser();
-    virtual ~cTSProductStringIDParser();
+    virtual ~cTSProductStringIDParser() throw();
 };
 
 class cTSProductRoofParser : public cTSProduct32BitGUIDParser {
@@ -153,6 +153,10 @@ cTSProductPartitionParser::~cTSProductPartitionParser() throw() {
 cTSProduct32BitGUIDParser::cTSProduct32BitGUIDParser() {}
 
 cTSProductStringIDParser::cTSProductStringIDParser() {}
+
+cTSProductStringIDParser::~cTSProductStringIDParser() throw() {
+    mServiceData.Shutdown();
+}
 
 cTSProductRoofParser::cTSProductRoofParser() {}
 

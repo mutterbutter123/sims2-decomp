@@ -202,7 +202,8 @@ public:
     void ParseA05303();                          // guess
     void ParseA055a5();                          // guess
     void ParseA05679(long value);                // guess
-    void ParseA059ec();                          // guess
+    bool SkipScript();                           // guess
+    bool SkipTo(long token);                     // guess
     void ParseA060e1();                          // guess
     bool ParseTitle();                           // guess
     void BuildLayout(cRZString& url, cHTMLLayoutRoot* root);  // guess
@@ -344,7 +345,7 @@ bool cHTMLDocument::ParseHead() {
             ParseA05679(0);
             break;
         case 0x3c:
-            ParseA059ec();
+            SkipScript();
             break;
         default:
             Unload();
@@ -352,6 +353,11 @@ bool cHTMLDocument::ParseHead() {
         }
         SetParseState(1);
     }
+}
+
+bool cHTMLDocument::SkipScript() {
+    cRZString token;
+    return SkipTo(0x3d);
 }
 
 bool cHTMLDocument::ParseTitle() {

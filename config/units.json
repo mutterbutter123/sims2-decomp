@@ -6954,6 +6954,7 @@
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
    "??0cHTMLTag@@QAE@ABU0@@Z": "a097e31a",
    "??0cRZString@@QAE@ABV0@II@Z": "a0141eb3",
+   "??0cRZString@@QAE@XZ": "a0144f5b",
    "??_GcHTMLDocument@@UAEPAXI@Z": "a097e63b",
    "??_GcHTMLTag@@QAEPAXI@Z": "a097e683",
    "?AbortAllImageRequests@cHTMLDocument@@QAEXXZ": "a09872ef",
@@ -6984,6 +6985,7 @@
    "?SetFontSizeTable@cHTMLDocument@@UAEXPBKH@Z": "a0986fa8",
    "?SetLayoutValid@cHTMLDocument@@UAEX_N@Z": "a0983617",
    "?SetOriginalBaseURL@cHTMLDocument@@UAEXABVcRZString@@@Z": "a0985c19",
+   "?SkipScript@cHTMLDocument@@QAE_NXZ": "a09859ec",
    "?_Calculate_growth@?$vector@UcHTMLTag@@V?$allocator@UcHTMLTag@@@std@@@std@@ABEII@Z": "a0987506",
    "?_Change_array@?$vector@UcHTMLTag@@V?$allocator@UcHTMLTag@@@std@@@std@@AAEXQAUcHTMLTag@@II@Z": "a0987570",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
@@ -12996,6 +12998,8 @@
   "functions": {
    "?AddRef@cTSAudioTSObjectUpdateDemon@@UAEIXZ": "a02239ab",
    "?ClearAll@cTSAudioTSObjectUpdateDemon@@QAE_NXZ": "a0229d02",
+   "?ClearMonitors@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a0229b64",
+   "?ClearSounds@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a0229bd3",
    "?DoNextRayCast@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a022995a",
    "?FindMonitor@cTSAudioTSObjectUpdateDemon@@QAEPAVcTSAudioTSObjectUpdateSound@@G@Z": "a0229aff",
    "?FindSound@cTSAudioTSObjectUpdateDemon@@QAEPAVcTSAudioTSObjectUpdateSound@@I@Z": "a0229b2c",
@@ -13010,6 +13014,8 @@
    "?UpdatePlayingSounds@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a022a593"
   },
   "locals": {
+   "__ehhandler$?ClearMonitors@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a0d1fdfd",
+   "__ehhandler$?ClearSounds@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a0d1fdfd",
    "__ehhandler$?DoNextRayCast@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a0d1fdfd"
   },
   "profile": "cpp_size"
@@ -18790,6 +18796,7 @@
   "category": "game",
   "functions": {
    "??1cTSProductPartitionParser@@UAE@XZ": "a0c2156c",
+   "??1cTSProductStringIDParser@@UAE@XZ": "a0c18846",
    "??_GcTSProduct32BitGUIDParser@@UAEPAXI@Z": "a0c212c1",
    "??_GcTSProductAwningParser@@UAEPAXI@Z": "a0c1ca98",
    "??_GcTSProductDeckFoundationParser@@UAEPAXI@Z": "a0c1b1f0",
@@ -23889,9 +23896,13 @@
  "src/TSUI/cTSUIBridgeRelationInfo.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cTSUIBridgeRelationshipInfo@@UAE@XZ": "a06167ed",
    "??_GcTSUIBridgeRelationshipInfo@@UAEPAXI@Z": "a061683e",
    "?QueryInterface@cTSUIBridgeRelationshipInfo@@UAE_NIPAPAX@Z": "a061811d",
-   "?Release@cTSUIBridgeRelationshipInfo@@UAEIXZ": "a0618166"
+   "?Release@cTSUIBridgeRelationshipInfo@@UAEIXZ": "a0618166",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -26112,11 +26123,18 @@
    "??1cTSWinProcPurchaseCollarDialog@@UAE@XZ": "a06f9e00",
    "??_GcNeighborRef@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcPurchaseCollarDialog@@UAEPAXI@Z": "a06f9f35",
+   "?AddSelected@cTSWinProcPurchaseCollarDialog@@QAEXXZ": "a06fa389",
+   "?CanAddSelected@cTSWinProcPurchaseCollarDialog@@QAE_NXZ": "a06f9f57",
+   "?CanRemoveSelected@cTSWinProcPurchaseCollarDialog@@QAE_NXZ": "a06f9fa4",
    "?DoWinProcMessage@cTSWinProcPurchaseCollarDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f9fc2",
    "?GetUIScriptID@cTSWinProcPurchaseCollarDialog@@UAEIXZ": "a06fa02a",
+   "?HasStockLimit@cTSWinProcPurchaseCollarDialog@@QAE_NXZ": "a06fa37e",
    "?OnOk@cTSWinProcPurchaseCollarDialog@@UAE_NXZ": "a06fa4d0",
    "?OnSelChange@cTSWinProcPurchaseCollarDialog@@QAEXXZ": "a06fa5b5",
    "?QueryInterface@cTSWinProcPurchaseCollarDialog@@UAE_NIPAPAX@Z": "a06fa5c5",
+   "?ShowPage@cTSWinProcPurchaseCollarDialog@@QAEXH@Z": "a06fa4af",
+   "?ShowSpecies@cTSWinProcPurchaseCollarDialog@@QAEXH@Z": "a06fa471",
+   "?SwitchPageButtons@cTSWinProcPurchaseCollarDialog@@QAEXXZ": "a06fab4d",
    "?UpdateButtons@cTSWinProcPurchaseCollarDialog@@QAEXXZ": "a06fa802",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy@?$vector@UcNeighborRef@@V?$allocator@UcNeighborRef@@@std@@@std@@AAEXXZ": "a022586c",

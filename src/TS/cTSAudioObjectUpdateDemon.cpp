@@ -116,6 +116,8 @@ public:
     void Update();                                       // guess
     void UpdateMonitor();                                // guess
     void DoRayCast();                                   // guess
+    void Detach();                                      // guess
+    void DetachMonitor();                               // guess
 };
 
 class cTSAudioTSObjectUpdateDemon : public cITSAudioTSObjectUpdateDemon,
@@ -279,6 +281,22 @@ bool cTSAudioTSObjectUpdateDemon::ClearAll() {
     ClearMonitors();
     ClearSounds();
     return true;
+}
+
+void cTSAudioTSObjectUpdateDemon::ClearMonitors() {
+    while (!mPlayingSounds.empty()) {
+        cRZAutoRefCount<cTSAudioTSObjectUpdateSound> monitor(mPlayingSounds.front());
+        mPlayingSounds.pop_front();
+        monitor->DetachMonitor();
+    }
+}
+
+void cTSAudioTSObjectUpdateDemon::ClearSounds() {
+    while (!mSoundList.empty()) {
+        cRZAutoRefCount<cTSAudioTSObjectUpdateSound> sound(mSoundList.front());
+        mSoundList.pop_front();
+        sound->Detach();
+    }
 }
 
 cTSAudioTSObjectUpdateSound* cTSAudioTSObjectUpdateDemon::FindMonitor(uint16 object) {
