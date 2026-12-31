@@ -30,7 +30,7 @@ public:
 class cIGZWin : public cIGZUnknown {  // guess
 public:
     virtual void Win03();
-    virtual void Win04();
+    virtual void Win04(cIGZString* text);  // guess
     virtual void Win05();
     virtual void Win06();
     virtual void SetWinProc(cIGZUnknown* proc);  // guess
@@ -306,6 +306,7 @@ bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, i
 void ReleaseManageExtra(cIGZUnknown* window, int flags);                          // guess
 void UpdateThumbnailButton(cIGZWin* window, uint32 id, bool state, uint32 flags);  // guess
 bool IsPriceText(cRZString& text);                                                // guess
+cIGZString* GetSpeciesName(uint32 species);                                       // guess
 
 class cITSObjectDialog : public cIGZUnknown {  // guess
 public:
@@ -520,6 +521,16 @@ void cTSWinProcSetPriceDialog::AdjustPrice(int delta) {
     SetNewPrice(std::max(price, 0));
     text.Sprintf("%d", GetPrice());
     mPriceEdit->SetText(text, false);
+}
+
+void cTSWinProcSetPriceDialog::SetLevelPrice(int level) {
+    union {
+        float f;
+        uint32 i;
+    } bits;
+    bits.f = static_cast<float>(mBasePrice) * mMultipliers[level - 1] + 12582912.0f;
+    SetNewPrice(bits.i + 0xb4c00000);
+    if (mPriceText) mPriceText->Win04(GetSpeciesName(GetPrice()));
 }
 
 void cTSWinProcSetPriceDialog::Bind(cBindTarget* target, cBindInfo* info) {
