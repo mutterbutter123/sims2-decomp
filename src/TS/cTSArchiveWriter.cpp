@@ -1,4 +1,5 @@
 // cTSArchiveWriter: writes an archive package.
+#include <vector>
 #include "IGZUnknown.h"
 #include "cRZString.h"
 
@@ -32,7 +33,7 @@ public:
     virtual bool AddFile(void* type, void* fileName, uint32* guid, void* version, void* description);  // guess
     virtual bool Writer08(cPackageInfo& info);  // guess
     virtual void Writer09();  // guess
-    virtual void Writer10();  // guess
+    virtual bool AddRequiredPack(const cIGZString& pack);  // guess
     virtual void Writer11();  // guess
     virtual void Writer12();  // guess
 };
@@ -44,9 +45,12 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual ~cTSArchiveWriter();
+    virtual bool AddRequiredPack(const cIGZString& pack);  // guess
     virtual bool AddFile(void* type, void* fileName, uint32* guid, void* version, void* description);
 
-    uint32 mData[31];  // guess
+    uint32 mData[20];  // guess
+    std::vector<cRZString> mRequiredPacks;  // guess
+    uint32 mUnknown60[8];  // guess
 };
 
 // guess
@@ -60,5 +64,14 @@ bool cTSArchiveWriter::AddFile(void* type, void* fileName, uint32* guid, void* v
     info.mUnknown10 = *static_cast<cIGZString*>(version);
     info.mUnknown90 = *static_cast<cIGZString*>(description);
     bool result = Writer08(info);
+    return result;
+}
+
+bool cTSArchiveWriter::AddRequiredPack(const cIGZString& pack) {
+    bool result = false;
+    if (pack.Strlen()) {
+        mRequiredPacks.push_back(cRZString(pack));
+        result = true;
+    }
     return result;
 }
