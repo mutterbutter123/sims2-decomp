@@ -1,15 +1,9 @@
 // cTSWinProcSeasonSequenceUIDialog: chooses the season for each quarter of a neighborhood's year.
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
 #include <vector>
 
 typedef unsigned char uint8;
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
 
 // Owning pointer to a window.
 template <class T>
