@@ -2974,6 +2974,27 @@
   },
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZPixelFormat.cpp": {
+  "category": "game",
+  "functions": {
+   "??_G?$cPixelFormatBaseT@VcIPixelFormat@nGZGraphic4@@$0?EFDMHGJB@@nGZGraphic4@@UAEPAXI@Z": "a015dcb0",
+   "??_G?$cPixelFormatBaseT@VcIPixelFormatABGRFloat@nGZGraphic4@@$0CLDPDEFH@@nGZGraphic4@@UAEPAXI@Z": "a015dd20",
+   "??_G?$cPixelFormatBaseT@VcIPixelFormatARGB@nGZGraphic4@@$0?GFDMHGGP@@nGZGraphic4@@UAEPAXI@Z": "a015dd90",
+   "??_G?$cPixelFormatBaseT@VcIPixelFormatAlphaLuminance@nGZGraphic4@@$0CMLEMAJF@@nGZGraphic4@@UAEPAXI@Z": "a015de00",
+   "??_G?$cPixelFormatBaseT@VcIPixelFormatDXT@nGZGraphic4@@$0?EFDMANLB@@nGZGraphic4@@UAEPAXI@Z": "a015de70",
+   "??_G?$cPixelFormatBaseT@VcIPixelFormatDepthStencil@nGZGraphic4@@$0FKMDIJLG@@nGZGraphic4@@UAEPAXI@Z": "a015dee0",
+   "??_G?$cPixelFormatBaseT@VcIPixelFormatUnknown@nGZGraphic4@@$0FLGHCHDG@@nGZGraphic4@@UAEPAXI@Z": "a015df50",
+   "??_G?$cPixelFormatBaseT@VcIPixelFormatYUV@nGZGraphic4@@$0?GFDMHGGC@@nGZGraphic4@@UAEPAXI@Z": "a015dfc0",
+   "??_GcPixelFormatABGRFloat@nGZGraphic4@@UAEPAXI@Z": "a015e060",
+   "??_GcPixelFormatARGB@nGZGraphic4@@UAEPAXI@Z": "a015e0d0",
+   "??_GcPixelFormatAlphaLuminance@nGZGraphic4@@UAEPAXI@Z": "a015e140",
+   "??_GcPixelFormatDXT@nGZGraphic4@@UAEPAXI@Z": "a015e1b0",
+   "??_GcPixelFormatDepthStencil@nGZGraphic4@@UAEPAXI@Z": "a015e220",
+   "??_GcPixelFormatYUV@nGZGraphic4@@UAEPAXI@Z": "a015e360"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cGZPropertySetFactory.cpp": {
   "category": "game",
   "functions": {
@@ -32660,6 +32681,27 @@
   "category": "game",
   "functions": {
    "?FindObject@@YAPAVcITSObject@@H@Z": "a03abe70"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/sg/cSceneInterfaceQI.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cAlphaSortBuilder@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0a92630",
+   "?QueryInterface@cAnimManager@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a0a25dd0",
+   "?QueryInterface@cBoundingVolumeBuilder@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0a85f30",
+   "?QueryInterface@cChannelUberOutletAttributePersistFace@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a09ee8b0",
+   "?QueryInterface@cChannelUberOutletPersistFace@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a0a27910",
+   "?QueryInterface@cChannelUberOutletQPersistFace@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a09eccb0",
+   "?QueryInterface@cChannelUberOutletXYZPersistFace@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a09ed630",
+   "?QueryInterface@cChoreoQueue@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a09d40a0",
+   "?QueryInterface@cCompactorBuilder@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0a83a00",
+   "?QueryInterface@cIndexedMeshBuilder@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0a80c30",
+   "?QueryInterface@cOptimizedGeometryBuilder@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0a959e0",
+   "?QueryInterface@cSkinExtension@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0a97af0",
+   "?QueryInterface@cTagExtension@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0a96550",
+   "?QueryInterface@cTangentSpaceBuilder@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0a88230"
   },
   "locals": {},
   "profile": "cpp"
