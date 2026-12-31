@@ -11083,6 +11083,7 @@
  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@QAEAAV12@QBDI@Z": "a01bf7ef",
  "?assign@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QAEAAV12@QB_WI@Z": "a01c3ce0",
  "?assign@?$vector@FV?$allocator@F@std@@@std@@QAEXIABF@Z": "a04362d0",
+ "?assign@cTSString@@QAEAAV1@PBDK@Z": "a0144402",
  "?at@?$vector@EV?$allocator@E@std@@@std@@QAEAAEI@Z": "a0222385",
  "?at@?$vector@PAVcITSFragment@@V?$allocator@PAVcITSFragment@@@std@@@std@@QAEAAPAVcITSFragment@@I@Z": "a060d971",
  "?at@?$vector@PAVcITSGameTip@@V?$allocator@PAVcITSGameTip@@@std@@@std@@QBEABQAVcITSGameTip@@I@Z": "a060d971",
