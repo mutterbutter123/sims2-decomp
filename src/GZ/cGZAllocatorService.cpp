@@ -1,17 +1,11 @@
 // cGZAllocatorService: exposes the fast allocator as a system service.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cRZAllocator.h"
 
 void* FastAllocate(uint32 size);
 void FastFree(void* data);
 void* FastReallocate(void* data, uint32 size);  // guess
-
-class cIGZAllocator : public cIGZUnknown {
-public:
-    virtual void* Allocate(uint32 size);
-    virtual void Deallocate(void* data);
-    virtual void* Reallocate(void* data, uint32 size);
-};
 
 class cIGZServiceManager : public cIGZUnknown {
 public:

@@ -1,5 +1,6 @@
 #include <list>
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
 
 typedef unsigned char uint8;
 
@@ -80,11 +81,6 @@ public:
     virtual void Convert28();
     virtual void Convert29();
     virtual uint32 MakeColor(int r, int g, int b);  // guess: vtable offset 0x78
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);  // guess
 };
 
 class cIGZWin : public cIGZMessageTarget {

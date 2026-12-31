@@ -4,17 +4,11 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cGZMessage.h"
 
 class cIGZWin;
 struct cGZIMECompositionStringData;
 struct cGZIMECandidateListData;
-
-struct cGZMessage {  // guess
-    uint32 mType;
-    long mData1;
-    long mData2;
-    uint32 mData3;
-};
 
 class cIGZFont : public cIGZUnknown {  // guess
 public:

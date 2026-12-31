@@ -1,4 +1,5 @@
 #include "cRZString.h"
+#include "cRZRect.h"
 
 struct cGZBufferColorType {
     enum eColorType { kColorTypeUnknown1 = 1 };  // guess: enumerator name
@@ -10,10 +11,6 @@ struct cGZColorFormat {  // guess
 
     cGZBufferColorType::eColorType mType;  // guess
     long mBits;                            // guess
-};
-
-struct cRZRect {  // guess
-    long left, top, right, bottom;
 };
 
 class cRZCriticalSection {

@@ -6,13 +6,8 @@
 
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -164,11 +159,6 @@ public:
 };
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message);  // guess
-};
 
 class cTSMessageRegistration {  // guess
 public:
