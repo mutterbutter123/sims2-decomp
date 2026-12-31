@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -82,12 +83,6 @@ public:
 
 class cITSDataContainer : public cIGZUnknown {};
 
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();
-};
-
 class cIGZMessage2Standard : public cIGZUnknown {
 public:
     virtual void Standard03();
@@ -97,11 +92,6 @@ public:
     virtual void Standard07();
     virtual bool HasObjectID();
     virtual uint32 GetObjectID();
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cIGZPersistDBSegment : public cIGZUnknown {

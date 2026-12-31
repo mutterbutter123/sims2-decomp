@@ -2,6 +2,7 @@
 #include <math.h>
 
 #include "IGZUnknown.h"
+#include "cVector3.h"
 
 struct cTSRectFloat {
     float mLeft, mTop, mRight, mBottom;  // guess
@@ -13,10 +14,6 @@ struct cMatrix4 {  // guess (nGZNumerics::cSqMatrix<4>)
 
 struct cVector2 {  // guess (nGZNumerics::cVector<2>)
     float v[2];
-};
-
-struct cVector3 {  // guess (nGZNumerics::cVector<3>)
-    float v[3];
 };
 
 void SetOverlayTexCoords(cMatrix4* matrix);                        // guess
