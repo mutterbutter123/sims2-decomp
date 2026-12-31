@@ -1,4 +1,6 @@
 // cTSWinProcFoodJudgingTableDialog: the dialog of the food judging table.
+#include <map>
+
 #include "cRZAutoRefCount.h"
 
 struct cGZMessage {  // guess
@@ -367,12 +369,28 @@ public:
     uint32 mUnknown10[4];  // guess
 };
 
+struct UProductPriceRange {  // guess: 12-byte value type of the price map
+public:
+    uint32 mPrice1;  // guess
+    uint32 mPrice2;  // guess
+    uint32 mPrice3;  // guess
+};
+
 class cJudgingList {  // guess
 public:
     cJudgingList(cITSObject* object);  // guess
     ~cJudgingList();
-    uint32 mData[6];  // guess
+
+    void* mUnknown00;  // guess: the constructor stores a pointer to a static blob here; the destructor ignores it
+    cRZAutoRefCount<cITSObject> mObject;  // guess
+    std::map<unsigned int, UProductPriceRange> mPrices;  // guess
+    std::map<int, int> mJudgings;  // guess
 };
+
+// Not matching yet
+cJudgingList::cJudgingList(cITSObject* object) {}  // guess
+
+cJudgingList::~cJudgingList() {}
 
 class cTSWinProcJudgingGrid {  // guess
 public:

@@ -27134,7 +27134,14 @@
  },
  "src/TSUI/cTSWinProcFoodJudgingDlg.cpp": {
   "category": "game",
+  "copies": {
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHH@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@1@@Z": "a05b4550",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHH@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBHH@std@@PAX@1@@Z": "a05b4570"
+  },
   "functions": {
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHH@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@1@@Z": "a05b4550",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHH@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBHH@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBHH@std@@PAX@1@@Z": "a05b4570",
+   "??1cJudgingList@@QAE@XZ": "a0715009",
    "??1cTSWinProcFoodJudgingTableDialog@@UAE@XZ": "a0715058",
    "??_GcTSWinProcFoodJudgingTableDialog@@UAEPAXI@Z": "a07150b0",
    "?Bind@cTSWinProcFoodJudgingTableDialog@@UAEXPAX0@Z": "a071520a",
@@ -27148,6 +27155,7 @@
    "?onDetach@cTSWinProcFoodJudgingTableDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f529b"
   },
   "locals": {
+   "__ehhandler$??1cJudgingList@@QAE@XZ": "a0d18e90",
    "__ehhandler$??1cTSWinProcFoodJudgingTableDialog@@UAE@XZ": "a0d18e90",
    "__ehhandler$?UpdateDialog@cTSWinProcFoodJudgingTableDialog@@UAEXXZ": "a0d5f5ef",
    "__ehhandler$?onAttach@cTSWinProcFoodJudgingTableDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5e2ad"
