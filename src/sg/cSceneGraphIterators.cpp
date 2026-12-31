@@ -1,58 +1,10 @@
 // The Clone member of the scene graph's iterator classes.
 #include <stddef.h>
 
-#include "IGZUnknown.h"
+#include "cIndexedIterator.h"
 #include "cRZAutoRefCount.h"
 
-namespace nGZNumerics {
-template <class T>
-struct cTypeTraits {};
-
-template <int N, class Traits>
-class cVector {
-public:
-    float mValues[N];  // guess
-};
-}
-
-template <class T>
-struct cGZElementByValue {};
-
-template <class T, class Element>
-class cIGZRandomAccessIterator : public cIGZUnknown {
-public:
-    virtual cIGZRandomAccessIterator* Clone() = 0;  // guess
-};
-
-template <class T, class Element>
-class cIGZForwardIterator : public cIGZUnknown {
-public:
-    virtual cIGZForwardIterator* Clone() = 0;  // guess
-};
-
 namespace nGZSceneGraph {
-
-class cICompositionTreeNode;
-
-// Walks a container in the order given by a second iterator over indices.
-template <class Base>
-class cIndexedIterator : public Base {
-public:
-    typedef cIGZRandomAccessIterator<unsigned long, cGZElementByValue<unsigned long> > tIndexIterator;  // guess
-
-    // Not matching yet
-    cIndexedIterator(cIGZUnknown* container, tIndexIterator* indices)
-        : mRefCount(0), mContainer(container), mIndices(indices) {}
-
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    virtual Base* Clone();
-
-    uint32 mRefCount;                       // guess
-    cRZAutoRefCount<cIGZUnknown> mContainer;  // guess
-    cRZAutoRefCount<tIndexIterator> mIndices;  // guess
-};
 
 template <class Base>
 Base* cIndexedIterator<Base>::Clone() {
@@ -67,6 +19,9 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual Base* Clone();
+    virtual bool IsEqual(const typename Base::tForward& other);  // guess
+    virtual typename Base::tResult Current();                    // guess
+    virtual void Next();                                         // guess
 
     char mUnknown04[0x98];
 };
@@ -84,6 +39,9 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual Base* Clone();
+    virtual bool IsEqual(const typename Base::tForward& other);  // guess
+    virtual typename Base::tResult Current();                    // guess
+    virtual void Next();                                         // guess
 
     char mUnknown04[0x98];
 };
@@ -116,9 +74,6 @@ cIShapeRefAttributeNameIterator* cShapeRefAttributeNameIterator::Clone() {
     return new cShapeRefAttributeNameIterator(*this);
 }
 
-typedef nGZNumerics::cVector<2, nGZNumerics::cTypeTraits<float> > tVector2;  // guess
-typedef nGZNumerics::cVector<3, nGZNumerics::cTypeTraits<float> > tVector3;  // guess
-typedef nGZNumerics::cVector<4, nGZNumerics::cTypeTraits<float> > tVector4;  // guess
 
 template cIGZRandomAccessIterator<unsigned long, cGZElementByValue<unsigned long> >*
 cIndexedIterator<cIGZRandomAccessIterator<unsigned long, cGZElementByValue<unsigned long> > >::Clone();

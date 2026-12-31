@@ -33,6 +33,16 @@ public:
     ~cRefHolder() {
         if (mPtr) mPtr->Release();
     }
+    // Not matching yet
+    cRefHolder& operator=(T* p) {
+        if (p != mPtr) {
+            T* old = mPtr;
+            if (p) p->AddRef();
+            mPtr = p;
+            if (old) old->Release();
+        }
+        return *this;
+    }
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
     T* mPtr;
@@ -143,7 +153,7 @@ public:
 
 class cITSPatternEntryBase : public cIGZUnknown {  // guess
 public:
-    virtual void GetKey(cPersistKey& key);  // guess
+    virtual cPersistKey& GetKey(cPersistKey& key);  // guess
     virtual void SetKey(const cPersistKey& key);  // guess
     virtual void Entry05();
     virtual void Entry06();
@@ -157,10 +167,22 @@ public:
 };
 
 class cITSProductPatternEntry : public cIGZUnknown {};  // guess
-class cITSFenceEntry : public cIGZUnknown {};  // guess
-class cITSCANHEntry : public cIGZUnknown {};  // guess
-class cITSRoofPatternEntry : public cIGZUnknown {};  // guess
-class cITSTerrainPaintEntry : public cIGZUnknown {};  // guess
+class cITSFenceEntry : public cIGZUnknown {  // guess
+public:
+    virtual cITSPatternEntryBase* AsPatternEntry();  // guess
+};
+class cITSCANHEntry : public cIGZUnknown {  // guess
+public:
+    virtual cITSPatternEntryBase* AsPatternEntry();  // guess
+};
+class cITSRoofPatternEntry : public cIGZUnknown {  // guess
+public:
+    virtual cITSPatternEntryBase* AsPatternEntry();  // guess
+};
+class cITSTerrainPaintEntry : public cIGZUnknown {  // guess
+public:
+    virtual cITSPatternEntryBase* AsPatternEntry();  // guess
+};
 
 class cIGZResourceFactoryBase : public cIGZUnknown {};  // guess
 
@@ -278,6 +300,10 @@ public:
     virtual void QueryTerrainPaints(std::vector<const cITSTerrainPaintEntry*>& out);
 
     void ParseIfNeeded();  // guess
+    void InsertFence(cITSFenceEntry* entry);  // guess
+    void InsertCANHProduct(cITSCANHEntry* entry);  // guess
+    void InsertRoofPattern(cITSRoofPatternEntry* entry);  // guess
+    void InsertTerrainPaint(cITSTerrainPaintEntry* entry);  // guess
 
     typedef std::map<uint32, cRefHolder<cITSProductPatternEntry> > tProductMap;
     typedef std::map<uint32, cRefHolder<cITSFenceEntry> > tFenceMap;
@@ -466,4 +492,32 @@ void cTSPatternCatalog::QueryTerrainPaints(std::vector<const cITSTerrainPaintEnt
     ParseIfNeeded();
     if (!mTerrainPaints.empty())
         for (tPaintMap::iterator it = mTerrainPaints.begin(); it != mTerrainPaints.end(); ++it) out.push_back(it->second);
+}
+
+void cTSPatternCatalog::InsertFence(cITSFenceEntry* entry) {
+    cPersistKey key;
+    uint32 instance = entry->AsPatternEntry()->GetKey(key).mInstance;
+    mFences[instance] = entry;
+    ++mCount;
+}
+
+void cTSPatternCatalog::InsertCANHProduct(cITSCANHEntry* entry) {
+    cPersistKey key;
+    uint32 instance = entry->AsPatternEntry()->GetKey(key).mInstance;
+    mCANHProducts[instance] = entry;
+    ++mCount;
+}
+
+void cTSPatternCatalog::InsertRoofPattern(cITSRoofPatternEntry* entry) {
+    cPersistKey key;
+    uint32 instance = entry->AsPatternEntry()->GetKey(key).mInstance;
+    mRoofPatterns[instance] = entry;
+    ++mCount;
+}
+
+void cTSPatternCatalog::InsertTerrainPaint(cITSTerrainPaintEntry* entry) {
+    cPersistKey key;
+    uint32 instance = entry->AsPatternEntry()->GetKey(key).mInstance;
+    mTerrainPaints[instance] = entry;
+    ++mCount;
 }
