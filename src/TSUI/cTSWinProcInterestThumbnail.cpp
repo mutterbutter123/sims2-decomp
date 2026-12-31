@@ -1,14 +1,8 @@
 // cTSWinProcInterestThumbnail: one interest and its bar in the control panel.
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
 
 class cIGZString;
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
 
 class cIGZWin;
 class cRZWinProc4;

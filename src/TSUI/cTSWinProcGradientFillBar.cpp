@@ -1,12 +1,6 @@
 // cTSWinProcGradientFillBar: a slider-like fill bar drawn with a gradient image.
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 type;  // guess
-    uint32 data;  // guess
-    uint32 data2;  // guess
-    uint32 data3;  // guess
-};
+#include "cGZMessage.h"
 
 class cUIParams {  // guess
 public:
@@ -357,8 +351,8 @@ bool cTSWinProcGradientFillBar::QueryInterface(uint32 id, void** out) {
 }
 
 bool cTSWinProcGradientFillBar::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    if (message.type == 3 && message.data == 0x287259f6) {
-        uint32 key = message.data2;
+    if (message.mType == 3 && message.mData1 == 0x287259f6) {
+        uint32 key = message.mData2;
         if ((key | 1) == 1) {
             Step(-1);
         } else if ((key | 2) == 2) {
@@ -535,7 +529,7 @@ bool cTSWinProcGradientFillBar::GetIsAnimating() {
 }
 
 bool cTSWinProcGradientFillBar::DoMessage(cIGZWin* window, cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mType) {
         case 0xa:
             mRepeatTimer.Stop();
             break;

@@ -3,13 +3,8 @@
 #include <unordered_map>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cRZRect.h"
 
 class cIGZWin;
 
@@ -25,13 +20,6 @@ struct cFamilyTreeEvent {  // guess
 struct cFamilyTreeMessage {  // guess
     uint32 mType;
     cFamilyTreeEvent* mEvent;  // guess
-};
-
-struct cRZRect {  // guess
-    int mLeft;    // guess
-    int mTop;     // guess
-    int mRight;   // guess
-    int mBottom;  // guess
 };
 
 class cIGZWin : public cIGZUnknown {  // guess

@@ -2,6 +2,7 @@
 #include <vector>
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
 
 class cIGZString : public cIGZUnknown {
 public:
@@ -123,11 +124,6 @@ public:
 };
 
 class cGZMessage;
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
-};
 
 class cTSWinProcGridThumbnail : public cRZWinProc4 {  // guess
 public:

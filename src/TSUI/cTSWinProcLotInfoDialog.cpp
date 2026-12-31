@@ -1,39 +1,14 @@
 // cTSWinProcLotInfoDialog: the neighborhood popup that describes a lot.
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cWinPtr.h"
 
 class cITSSimDescription : public cIGZUnknown {};  // guess
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
 
 class cIGZWin;
 class cRZWinProc4;
 
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 class cIGZWin : public cIGZUnknown {  // guess
 public:
     virtual void Win03();
@@ -236,8 +211,6 @@ public:
     virtual cITSLotSelector* GetLotSelector();  // guess
 };
 
-class cIGZMessage2 : public cIGZUnknown {};  // guess
-
 class cIGZMessage2Standard : public cIGZMessage2 {  // guess
 public:
     virtual void Message03();
@@ -247,11 +220,6 @@ public:
     virtual void Message07();
     virtual bool IsCommand();  // guess
     virtual uint32 GetCommand();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message);  // guess
 };
 
 class cTSMessageServer {  // guess

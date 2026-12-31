@@ -2,15 +2,10 @@
 #include <map>
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {  // guess
-public:
-    typedef T value_type;
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t);
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 namespace nTSCASCore {
 class CASItem {  // guess
@@ -21,137 +16,7 @@ public:
 };
 }
 
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
 class cIGZWin;
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void ZWin03();
-    virtual void ZWin04();
-    virtual void ZWin05();
-    virtual void ZWin06();
-    virtual void ZWin07();
-    virtual void ZWin08();
-    virtual void ZWin09();
-    virtual void ZWin10();
-    virtual void ZWin11();
-    virtual void ZWin12();
-    virtual void ZWin13();
-    virtual void ZWin14();
-    virtual void ZWin15();
-    virtual void ZWin16();
-    virtual void ZWin17();
-    virtual void ZWin18();
-    virtual void ZWin19();
-    virtual void ZWin20();
-    virtual void ZWin21();
-    virtual void ZWin22();
-    virtual void ZWin23();
-    virtual void ZWin24();
-    virtual void ZWin25();
-    virtual void ZWin26();
-    virtual void ZWin27();
-    virtual void ZWin28();
-    virtual void ZWin29();
-    virtual void ZWin30();
-    virtual void ZWin31();
-    virtual void ZWin32();
-    virtual void ZWin33();
-    virtual void ZWin34();
-    virtual void ZWin35();
-    virtual void ZWin36();
-    virtual void ZWin37();
-    virtual void ZWin38();
-    virtual void ZWin39();
-    virtual void ZWin40();
-    virtual void ZWin41();
-    virtual void ZWin42();
-    virtual void ZWin43();
-    virtual void ZWin44();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void ZWin46();
-    virtual void ZWin47();
-    virtual void ZWin48();
-    virtual void ZWin49();
-    virtual void ZWin50();
-    virtual void ZWin51();
-    virtual void ZWin52();
-    virtual void ZWin53();
-    virtual void ZWin54();
-    virtual void ZWin55();
-    virtual void ZWin56();
-    virtual void ZWin57();
-    virtual void ZWin58();
-    virtual void ZWin59();
-    virtual void ZWin60();
-    virtual void ZWin61();
-    virtual void ZWin62();
-    virtual void ZWin63();
-    virtual void ZWin64();
-    virtual void ZWin65();
-    virtual void ZWin66();
-    virtual void ZWin67();
-    virtual void ZWin68();
-    virtual void ZWin69();
-    virtual void ZWin70();
-    virtual void ZWin71();
-    virtual void ZWin72();
-    virtual void ZWin73();
-    virtual void ZWin74();
-    virtual void ZWin75();
-    virtual void ZWin76();
-    virtual void ZWin77();
-    virtual void ZWin78();
-    virtual void ZWin79();
-    virtual void ZWin80();
-    virtual void ZWin81();
-    virtual void ZWin82();
-    virtual void SetFlag(uint32 flag, int value);  // guess
-    virtual void ZWin84();
-    virtual void ZWin85();
-    virtual void ZWin86();
-    virtual void ZWin87();
-    virtual void ZWin88();
-    virtual void ZWin89();
-    virtual void ZWin90();
-    virtual void ZWin91();
-    virtual void ZWin92();
-    virtual void ZWin93();
-    virtual void ZWin94();
-    virtual void ZWin95();
-    virtual void ZWin96();
-    virtual void ZWin97();
-    virtual void ZWin98();
-    virtual void SetOwner(cIGZWin* owner);  // guess
-};
 
 class cITSCursor : public cIGZUnknown {  // guess
 public:
@@ -732,8 +597,8 @@ bool cTSWinProcDressEmployeeDialog::onBtnClickedID(cIGZWin* window, const cGZMes
 }
 
 bool cTSWinProcDressEmployeeDialog::AttachCategoryTabs() {
-    if (!mDialog->GetChildAs(0x200000a, 0x8810, mGroup34.AsPPVoid())) return false;
-    mGroup34->GetWindow()->SetOwner(mDialog);
+    if (!mDialog->GetChildAsRecursive(0x200000a, 0x8810, mGroup34.AsPPVoid())) return false;
+    mGroup34->GetWindow()->SetNotificationTarget(mDialog);
     return true;
 }
 

@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -367,11 +369,6 @@ public:
     virtual uint32 GetCollection();  // guess
 };
 
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(class cIGZMessage2* message);  // guess
-};
-
 class cManageRegistration {  // guess
 public:
     ~cManageRegistration();
@@ -383,13 +380,6 @@ public:
 cTSSimulatorMode* GetSimulatorMode();
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 void SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:

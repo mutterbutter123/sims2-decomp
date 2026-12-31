@@ -1,54 +1,10 @@
 // cTSWinProcLotDescription: popup describing the lot under the cursor.
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
+#include "cRZRect.h"
+#include "cIGZWin.h"
 
 class cIGZBuffer : public cIGZUnknown {};  // guess
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void WinUnknown03();
-    virtual void WinUnknown04();
-    virtual void WinUnknown05();
-    virtual void WinUnknown06();
-    virtual void WinUnknown07();
-    virtual void WinUnknown08();
-    virtual void WinUnknown09();
-    virtual void WinUnknown10();
-    virtual void WinUnknown11();
-    virtual void WinUnknown12();
-    virtual void WinUnknown13();
-    virtual void WinUnknown14();
-    virtual void WinUnknown15();
-    virtual void WinUnknown16();
-    virtual void WinUnknown17();
-    virtual void WinUnknown18();
-    virtual void WinUnknown19();
-    virtual void WinUnknown20();
-    virtual void WinUnknown21();
-    virtual void WinUnknown22();
-    virtual void WinUnknown23();
-    virtual void WinUnknown24();
-    virtual void WinUnknown25();
-    virtual void WinUnknown26();
-    virtual void WinUnknown27();
-    virtual void WinUnknown28();
-    virtual void WinUnknown29();
-    virtual void WinUnknown30();
-    virtual void WinUnknown31();
-    virtual void WinUnknown32();
-    virtual void WinUnknown33();
-    virtual void WinUnknown34();
-    virtual void WinUnknown35();
-    virtual void WinUnknown36();
-    virtual void WinUnknown37();
-    virtual void WinUnknown38();
-    virtual void WinUnknown39();
-    virtual void WinUnknown40();
-    virtual void WinUnknown41();
-    virtual void WinUnknown42();
-    virtual void WinUnknown43();
-    virtual void WinUnknown44();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-};
 
 class cIGZWinBMP : public cIGZUnknown {  // guess
 public:
@@ -82,13 +38,6 @@ public:
     virtual void LotCatalogEntryUnknown10();
     virtual cITSBaseLotInfo* GetLotInfo();  // guess
     virtual uint32 GetOccupant();  // guess
-};
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
 };
 
 // Owning pointer whose out-parameter accessor drops the old reference.
@@ -147,12 +96,6 @@ public:
     virtual void Proc23();
     virtual void Proc24();
     uint32 mRefCount;  // guess
-};
-struct cRZRect {  // guess
-    int left;
-    int top;
-    int right;
-    int bottom;
 };
 
 class cITSWinProcPopup : public cIGZUnknown {  // guess
@@ -238,7 +181,7 @@ bool cTSWinProcLotDescription::QueryInterface(uint32 id, void** out) {
 bool cTSWinProcLotDescription::onAttach(cIGZWin* window, const cGZMessage& message) {
     if (cTSWinProcPopup::onAttach(window, message)) {
         cWinPtr<cIGZWinBMP> bitmap;
-        window->GetChildAs(0xb004, 0xc12cea13, bitmap.AsPPVoid());
+        window->GetChildAsRecursive(0xb004, 0xc12cea13, bitmap.AsPPVoid());
         if (bitmap) bitmap->GetImage(0x20732180, mThumbnail.AsPPVoid());
         return true;
     }
