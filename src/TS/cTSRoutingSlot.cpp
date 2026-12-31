@@ -1,6 +1,7 @@
 #include <vector>
 #include "IGZUnknown.h"
 #include "cRZString.h"
+#include "cRZAllocator.h"
 
 class cIGZPersistDBReader;  // guess
 class cRZVariant;  // guess
@@ -360,19 +361,6 @@ public:
         return reinterpret_cast<void**>(&mPtr);
     }
     T* mPtr;
-};
-
-template <class T>
-class cRZAllocator {  // guess
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 class cITSStringList : public cIGZUnknown {  // guess

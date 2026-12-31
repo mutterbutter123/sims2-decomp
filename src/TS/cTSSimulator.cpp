@@ -3,6 +3,8 @@
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
 
 extern "C" __declspec(dllimport) void ImportedFree(void* block);  // guess
 
@@ -305,32 +307,6 @@ public:
     ~cPropertyUint32() {}
     uint32 mValue;
 };
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
 
 // The engine's string with its own allocator.
 typedef std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > cSimString;  // guess
@@ -380,11 +356,6 @@ cIGZEffectsSystem* EffectsSystem();  // guess
 uint32 GetGameVersion();  // guess
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSSimulator : public cIGZSerializable {  // guess
 public:

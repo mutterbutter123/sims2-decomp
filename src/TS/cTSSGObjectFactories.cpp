@@ -2,6 +2,7 @@
 // allocates its class and returns the interface. Class and interface names are
 // from RTTI; the members are only sized.
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 class cRZUnknown : public cIGZUnknown {
 public:
@@ -135,8 +136,6 @@ cISeasonManager* cSeasonManager::Create() {
 }
 
 }  // namespace nTSSG
-
-class cIGZMessageTarget2 : public cIGZUnknown {};  // guess: methods not declared
 
 namespace nTSSG {
 

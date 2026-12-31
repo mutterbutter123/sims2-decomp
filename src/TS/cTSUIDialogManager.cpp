@@ -1,6 +1,7 @@
 #include <new>
 
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 class cTSSimulator;
 
@@ -30,9 +31,6 @@ public:
     T* mPtr;
 };
 
-class cIGZMessage2 : public cIGZUnknown {
-};
-
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
     virtual void Msg03();
@@ -47,11 +45,6 @@ public:
     virtual void Msg12();
     virtual void Msg13();
     virtual uint32 GetData3();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cTerrainMessageRegistration {

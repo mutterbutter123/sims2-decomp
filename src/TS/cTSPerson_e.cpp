@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "cRZString.h"
+#include "cRZAllocator.h"
 
 class cTSPersonObject;
 class cTSInteraction;
@@ -453,33 +454,6 @@ struct cTSFixedPosition {  // guess
 inline float FixedToFloat(int value) { return value * (1.0f / 65536.0f); }
 
 float DirectionToRadians(uint16 direction);  // guess
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
 
 extern const float kClosePersonLeaveDistance;   // guess
 extern const float kClosePersonEnterDistance;   // guess
