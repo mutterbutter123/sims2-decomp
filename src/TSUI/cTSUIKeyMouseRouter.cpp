@@ -1,14 +1,8 @@
 // cTSUIKeyboardAndMouseRouter: turns mouse button messages of attached windows into UI input.
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
 
 // guess: member and method names are inferred from behaviour and the Mac version.
-
-struct cGZMessage {
-    uint32 mType;
-    uint32 mData1;
-    uint32 mData2;
-    uint32 mData3;
-};
 
 class cIGZMessageQueueTarget : public cIGZUnknown {  // guess
 public:

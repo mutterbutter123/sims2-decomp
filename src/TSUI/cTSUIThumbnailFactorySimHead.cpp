@@ -1,5 +1,6 @@
 // cTSUIThumbnailFactorySimHead: draws the head thumbnail of a sim.
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -335,8 +336,6 @@ public:
     cITSModeSource* mPtr;
 };
 
-class cIGZMessage2 : public cIGZUnknown {};  // guess
-
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
     virtual void Standard03();
@@ -346,11 +345,6 @@ public:
     virtual void Standard07();
     virtual bool HasData1();  // guess
     virtual uint32 GetData1();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cTSMessageRegistration {

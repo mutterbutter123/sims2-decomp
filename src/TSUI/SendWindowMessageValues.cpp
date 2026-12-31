@@ -2,18 +2,8 @@
 // Kept in its own translation unit so the caller (PlayCatalogSound) keeps its
 // out-of-line call to this helper.
 #include "IGZUnknown.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;    // guess
-    uint32 mData1;   // guess
-    uint32 mData2;   // guess
-    uint32 mData3;   // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cGZMessage& message);  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 bool SendWindowMessageValues(cIGZWin* window, cGZMessage& message) {
     if (!window) {

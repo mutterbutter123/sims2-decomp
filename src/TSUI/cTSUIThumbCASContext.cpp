@@ -1,18 +1,8 @@
 // cTSUIThumbnailFactoryCASContext: reference counting for the CAS thumbnail settings.
 #include "IGZUnknown.h"
+#include "cWinPtr.h"
 
 // guess: member and method names are inferred from behaviour and the Mac version.
-
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr();
-    ~cWinPtr();
-    cWinPtr& operator=(T* other);
-    T* operator->() const;
-    operator T*() const;
-    T* mPtr;
-};
 
 class cITSFamily : public cIGZUnknown {  // guess
 public:
