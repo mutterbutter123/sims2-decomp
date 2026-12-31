@@ -93,7 +93,7 @@ public:
     WIN_V(245) WIN_V(246) WIN_V(247) WIN_V(248) WIN_V(249) WIN_V(250) WIN_V(251) WIN_V(252)
     WIN_V(253) WIN_V(254) WIN_V(255) WIN_V(256) WIN_V(257) WIN_V(258) WIN_V(259) WIN_V(260)
     WIN_V(261) WIN_V(262) WIN_V(263) WIN_V(264)
-    virtual void Call424(uint32 value);
+    virtual std::vector<uint16>* Call424(uint32 value);  // guess
 };
 #undef WIN_V
 
@@ -261,7 +261,7 @@ public:
     void SetupColumn(cIGZWin* window, uint32 id, int column);  // guess
     bool CreateControls();                                     // guess
     bool FindCandidates();                                     // guess
-    void ResetList();  // guess
+    void LoadCandidates();  // guess
     void UpdateButtons();                                      // guess
     void UpdateList();                                         // guess
     void ShowSim(uint32 id);                                   // guess
@@ -291,6 +291,15 @@ public:
     cRZAutoRefCount<cITSSimDescription> mDescription;    // guess
     uint32 mUnknownb0;                                   // guess
 };
+
+void cTSWinProcFindRoommateDialog::LoadCandidates() {
+    mCandidates.clear();
+    if (!mSelected) return;
+    std::vector<uint16>* list = mSelected->Call424(0);
+    if (!list) return;
+    if (list->empty()) return;
+    mCandidates.assign(list->begin(), list->end());
+}
 
 // The original destructor uses the shared exception prologue.
 cTSWinProcFindRoommateDialog::~cTSWinProcFindRoommateDialog() throw() {}
@@ -567,7 +576,7 @@ void cTSWinProcFindRoommateDialog::ShowInfo() {
 
 void cTSWinProcFindRoommateDialog::UpdateButtons() {
     if (!mList) return;
-    ResetList();
+    LoadCandidates();
     mList->ClearRows(true);
     cIGZSimManager2* mgr = GetSimManager()->GetSimManager2();
     if (!mgr) return;

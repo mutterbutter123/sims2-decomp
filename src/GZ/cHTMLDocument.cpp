@@ -215,6 +215,7 @@ public:
     bool Init(cGZWinHTML* window, cIGZWWWSystem* www, const cRZString& url,
               const cRZString& variable, const cRZString& fixed);  // guess
     void SetURL(const cRZString& url);  // guess
+    bool SetBaseURLInternal(const cRZString& url);  // guess
     static uint32 sDefaultColor;  // guess
     void ResetDocument();                        // guess
     void SetParseState(long state);              // guess
@@ -264,7 +265,10 @@ public:
     unsigned long mFixedFontSize;            // guess
     char mUnknown88[0x44];                   // guess
     std::string mTitle;                      // guess
-    char mUnknownE4[0x24];                   // guess
+    char mUnknownE4[0x10];                   // guess
+    cRZString* mParsedBaseURL;               // guess
+    cRZString* mURL;                         // guess
+    char mUnknownFC[0xc];                    // guess
     std::vector<cHTMLAnchor*> mAnchors;      // guess
     char mUnknown114[0x20];                  // guess
     long mDocumentType;                      // guess
@@ -315,6 +319,24 @@ cRZString& cHTMLDocument::GetBaseURL() {
 
 void cHTMLDocument::SetBaseURL(const cRZString& url) {
     static_cast<std::string&>(mBaseURL) = url;
+}
+
+void cHTMLDocument::SetURL(const cRZString& url) {
+    if (mURL) {
+        *mURL = url;
+    } else {
+        mURL = new cRZString(url);
+    }
+    SetBaseURLInternal(url);
+}
+
+bool cHTMLDocument::SetBaseURLInternal(const cRZString& url) {
+    if (mParsedBaseURL) {
+        static_cast<std::string&>(*mParsedBaseURL) = url;
+    } else {
+        mParsedBaseURL = new cRZString(url);
+    }
+    return true;
 }
 
 int cHTMLDocument::GetFontSizeTable(unsigned long* sizes, int count) {
