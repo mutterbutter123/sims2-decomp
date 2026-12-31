@@ -1,95 +1,10 @@
 // Catalog product text commands: each one sets one property of the product read last.
 #include "IGZUnknown.h"
+#include "cTSProductCommands.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the command strings.
 
 uint32 ParseSndDataSourceDef(const char* text);
-
-namespace nGZCommandParser {
-class cICommandArguments {  // guess
-public:
-    virtual void Arguments00(); virtual void Arguments01(); virtual void Arguments02(); virtual void Arguments03();
-    virtual void Arguments04(); virtual void Arguments05(); virtual void Arguments06(); virtual void Arguments07();
-    virtual void Arguments08(); virtual void Arguments09();
-    virtual char** GetOptionalValues(int& count, int minimum, int maximum);  // guess
-    virtual char** GetValues(int count);                                     // guess
-};
-class cState {
-public:
-    virtual void State00();
-};
-class cParserIsState : public cState {};
-class cIBaseParser : public virtual cIGZUnknown {
-public:
-    virtual void Parser00();
-    virtual void Parser01();
-    virtual void Parser02();
-    virtual void Parser03();
-    virtual void Parser04();
-    virtual void Parser05();
-    virtual void Parser06();
-    virtual void Parser07();
-    virtual void Parser08();
-    virtual void Parser09();
-    virtual void Parser10();
-    virtual void Parser11();
-    virtual void Parser12();
-    virtual void Parser13();
-    virtual void Parser14();
-    virtual void Parser15();
-    virtual void Parser16();
-    virtual void Parser17();
-    virtual void Parser18();
-    virtual void Parser19();
-    virtual void Parser20();
-    virtual void Parser21();
-    virtual void Parser22();
-    virtual void Parser23();
-    virtual void Parser24();
-    virtual void Parser25();
-    virtual void Parser26();
-    virtual void Parser27();
-    virtual void Parser28();
-    virtual void Parser29();
-    virtual bool ParseBool(const char* text);  // guess
-    virtual float ParseFloat(const char* text);  // guess
-    virtual void Parser32();
-    virtual long ParseLong(const char* text);  // guess
-    virtual void Parser34();
-    virtual void Parser35();
-    virtual void Parser36();
-    virtual void Parser37();
-    virtual void Parser38();
-    virtual void Parser39();
-    virtual void Parser40();
-    virtual void Parser41();
-    virtual void Parser42();
-    virtual void Parser43();
-    virtual void Parser44();
-    virtual long GetVersion();  // guess
-};
-class cICommand : public cIGZUnknown {
-public:
-    virtual void Init(void* name, void* parser);  // guess
-    virtual void Execute(cICommandArguments* arguments);  // guess
-    virtual const char* GetName();                        // guess
-};
-class cCommand : public cICommand {
-public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    uint32 mData[2];  // guess
-};
-template <class T>
-class cCommandT : public cCommand {
-public:
-    T* mParser;  // guess
-};
-}  // namespace nGZCommandParser
-
-using nGZCommandParser::cCommandT;
-using nGZCommandParser::cICommandArguments;
 
 class cBaseParser {  // guess
 public:
@@ -183,12 +98,6 @@ public:
     T* mPtr;
 };
 
-class cCrapScoreCommand : public cCommandT<cTSProductPatternParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cCrapScoreCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
     long index = mParser->NumProducts() - 1;
@@ -202,12 +111,6 @@ const char* cCrapScoreCommand::GetName() {
     return "crapScore";
 }
 
-class cMaterialNameCommand : public cCommandT<cTSProductPatternParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cMaterialNameCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
     long index = mParser->NumProducts() - 1;
@@ -215,12 +118,6 @@ void cMaterialNameCommand::Execute(cICommandArguments* arguments) {
     mParser->Product(index, 0xe9da450e, reinterpret_cast<void**>(&product.mPtr));
     product.mPtr->SetMaterialName(values[0]);
 }
-
-class cRoutingCostCommand : public cCommandT<cTSProductPatternParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
 
 void cRoutingCostCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
@@ -235,12 +132,6 @@ const char* cRoutingCostCommand::GetName() {
     return "routingCost";
 }
 
-class cSurfaceTypeCommand : public cCommandT<cTSProductPatternParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cSurfaceTypeCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
     long index = mParser->NumProducts() - 1;
@@ -252,12 +143,6 @@ void cSurfaceTypeCommand::Execute(cICommandArguments* arguments) {
 const char* cSurfaceTypeCommand::GetName() {
     return "surfaceType";
 }
-
-class cCursorNameCommand : public cCommandT<cTSProductTerrainSculptBrushParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
 
 void cCursorNameCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
@@ -271,12 +156,6 @@ const char* cCursorNameCommand::GetName() {
     return "cursorName";
 }
 
-class cOperationNameCommand : public cCommandT<cTSProductTerrainSculptBrushParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cOperationNameCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
     long index = mParser->NumProducts() - 1;
@@ -288,12 +167,6 @@ void cOperationNameCommand::Execute(cICommandArguments* arguments) {
 const char* cOperationNameCommand::GetName() {
     return "operationName";
 }
-
-class cProfileTextureIDCommand : public cCommandT<cTSProductTerrainSculptBrushParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
 
 void cProfileTextureIDCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
@@ -308,12 +181,6 @@ const char* cProfileTextureIDCommand::GetName() {
     return "profileTextureID";
 }
 
-class cSculptBrushStrengthCommand : public cCommandT<cTSProductTerrainSculptBrushParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cSculptBrushStrengthCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
     long index = mParser->NumProducts() - 1;
@@ -326,12 +193,6 @@ void cSculptBrushStrengthCommand::Execute(cICommandArguments* arguments) {
 const char* cSculptBrushStrengthCommand::GetName() {
     return "sculptBrushStrength";
 }
-
-class cSculptBrushWidthCommand : public cCommandT<cTSProductTerrainSculptBrushParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
 
 void cSculptBrushWidthCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
@@ -346,12 +207,6 @@ const char* cSculptBrushWidthCommand::GetName() {
     return "sculptBrushWidth";
 }
 
-class cBrushWidthCommand : public cCommandT<cTSProductTerrainPaintParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cBrushWidthCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
     long index = mParser->NumProducts() - 1;
@@ -365,12 +220,6 @@ const char* cBrushWidthCommand::GetName() {
     return "brushWidth";
 }
 
-class cIsWildSurfaceTypeCommand : public cCommandT<cTSProductTerrainPaintParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
-
 void cIsWildSurfaceTypeCommand::Execute(cICommandArguments* arguments) {
     long index = mParser->NumProducts() - 1;
     cRefHolder<cITSTerrainPaintProduct> product;
@@ -381,12 +230,6 @@ void cIsWildSurfaceTypeCommand::Execute(cICommandArguments* arguments) {
 const char* cIsWildSurfaceTypeCommand::GetName() {
     return "isWildSurfaceType";
 }
-
-class cTerrainTypeSoundSuffixCommand : public cCommandT<cTSProductTerrainPaintParser> {
-public:
-    virtual void Execute(cICommandArguments* arguments);
-    virtual const char* GetName();
-};
 
 void cTerrainTypeSoundSuffixCommand::Execute(cICommandArguments* arguments) {
     char** values = arguments->GetValues(1);
