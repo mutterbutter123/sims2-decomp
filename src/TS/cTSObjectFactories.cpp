@@ -1,5 +1,6 @@
 // Factory functions of classes that are only constructed here: allocate and construct one object.
 // Class names come from the vtable each constructor writes, sizes from the operator new argument.
+#include "cTSSkinCatalog.h"
 
 class cTSPortalPointFilter {
 public:
@@ -29,14 +30,6 @@ public:
     static cTSCASSystem* Create();  // guess
 
     char mUnknown00[0x140];  // guess: only the size is known
-};
-
-class cTSSkinCatalog {
-public:
-    cTSSkinCatalog();
-    static cTSSkinCatalog* Create();  // guess
-
-    char mUnknown00[0xc8];  // guess: only the size is known
 };
 
 class cTSBinCatalog {
