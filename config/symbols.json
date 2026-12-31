@@ -7233,6 +7233,7 @@
  "?FindKeyWithLegacySupport@cGZDBSegmentDirectoryFiles@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcDirectoryFileInfo@@@std@@@std@@@std@@@std@@ABUcGZPersistResourceKey@@@Z": "a09a0f00",
  "?FindNext@cTSDirectoryIterator@@QAE_NXZ": "a01f61e0",
  "?FindNode@cGZWinTreeView@@QAEPAUGZWinTreeView_TreeNode@@J@Z": "a093d6eb",
+ "?FindNode@cTSWinProcUITool@@QAEHPAVcIGZWin@@I@Z": "a0675d68",
  "?FindObject@@YAPAVcITSObject@@H@Z": "a03abe70",
  "?FindObjectInCollection@cTSUICollectionsSupport@@QAEHPAVcITSBinInfo@@ABUcGZPersistResourceKey@@@Z": "a07210b4",
  "?FindPartitionContainingNode@cTSAudioAmbienceSceneCache@@QAEPAVcITSAudioAmbienceScenePartition@@PAVcITSAudioAmbienceSceneNode@@@Z": "a023ecce",

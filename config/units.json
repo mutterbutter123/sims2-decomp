@@ -31598,6 +31598,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcUITool_OpenTreeToWindow.cpp": {
+  "category": "game",
+  "functions": {
+   "?OpenTreeToWindow@cTSWinProcUITool@@QAEXPAVcIGZWin@@@Z": "a0676c89"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcUITool_SetCurrentWindow.cpp": {
   "category": "game",
   "functions": {
