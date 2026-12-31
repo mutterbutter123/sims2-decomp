@@ -82,7 +82,7 @@ public:
     virtual void Context14();  // guess
     virtual void Context15();  // guess
     virtual void AddObject(const cITSTerrainPaintEntry* object);  // guess
-    virtual void Context17();  // guess
+    virtual void RemoveObject(const cITSTerrainPaintEntry* object);  // guess
     virtual void ClearObjects();
     virtual void CopyObjects(std::vector<const cITSTerrainPaintEntry*>& objects);
     virtual void Context20();  // guess
@@ -98,10 +98,10 @@ public:
     virtual void CopyAll(std::vector<long>& ids);  // guess
     virtual void Context31();  // guess
     virtual void Context32();  // guess
-    virtual void Context33();  // guess
+    virtual long GetRemappedId(long id);  // guess
     virtual void Context34();  // guess
     virtual bool RemapGUID(long original, long replacement);  // guess
-    virtual void Context36();  // guess
+    virtual bool GetRemappedGUID(long guid, long& replacement);  // guess
 };
 
 class cITSNeighborDataImportExportContext : public cITSDataImportExportContext {};
@@ -134,7 +134,10 @@ public:
     virtual bool HasExportId(long id);  // guess
     virtual void CopyResolved(std::vector<long>& ids);  // guess
     virtual void CopyAll(std::vector<long>& ids);  // guess
+    virtual long GetRemappedId(long id);  // guess
     virtual bool RemapGUID(long original, long replacement);  // guess
+    virtual void RemoveObject(const cITSTerrainPaintEntry* object);  // guess
+    virtual bool GetRemappedGUID(long guid, long& replacement);  // guess
     virtual ~cTSNeighborDataImportExportContext();
 
     uint32 mRefCount;                                  // guess
@@ -294,5 +297,30 @@ void cTSNeighborDataImportExportContext::SetContext(cIGZUnknown* context) {
         if (context) context->AddRef();
         mContext = context;
         if (old) old->Release();
+    }
+}
+
+long cTSNeighborDataImportExportContext::GetRemappedId(long id) {
+    auto it = mRemappedIds.find(id);
+    if (it != mRemappedIds.end())
+        return it->second;
+    return -1;
+}
+
+bool cTSNeighborDataImportExportContext::GetRemappedGUID(long guid, long& replacement) {
+    auto it = mRemappedGUIDs.find(guid);
+    if (it != mRemappedGUIDs.end()) {
+        replacement = it->second;
+        return true;
+    }
+    return false;
+}
+
+void cTSNeighborDataImportExportContext::RemoveObject(const cITSTerrainPaintEntry* object) {
+    for (auto it = mObjects.begin(); it != mObjects.end(); ++it) {
+        if (*it == object) {
+            mObjects.erase(it);
+            return;
+        }
     }
 }
