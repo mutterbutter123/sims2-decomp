@@ -860,6 +860,7 @@ public:
 class cTSWinProcManageGroups : public cRZWinProc4, public cITSWinProcManageGroups,
                                public cITSObjectDialog {
 public:
+    cTSWinProcManageGroups();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -957,8 +958,10 @@ public:
     cITSPerson* mPerson;  // guess
 };
 
-// Not matching yet (guess: stands in for the constructor, so the vtables are emitted here)
-cTSWinProcPhoneGroupDialog::cTSWinProcPhoneGroupDialog() {}
+cTSWinProcPhoneGroupDialog::cTSWinProcPhoneGroupDialog() : mPerson(0) {
+    mUnknown10 = 0xcafe0056;
+    mUnknown34 = false;
+}
 
 cTSWinProcPhoneGroupDialog::~cTSWinProcPhoneGroupDialog() {}
 
