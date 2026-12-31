@@ -546,6 +546,7 @@ public:
     virtual void LoadUIScaleSetting();  // guess
     virtual bool Init();  // guess
     virtual bool Shutdown();  // guess
+    virtual long RunModalLoop(uint32 a1, cIGZWin* window, uint32 a3, long a4);  // guess
 
     char mUnknown1e4[0x10];                 // guess
     cGZWinMgrMessageTarget mKeyTarget;      // 0x1f4  guess
@@ -783,4 +784,27 @@ bool cGZWinMgrW32::Shutdown() {
         mInitialized = false;
     }
     return true;
+}
+
+long cGZWinMgrW32::RunModalLoop(uint32 a1, cIGZWin* window, uint32 a3, long a4) {
+    uint32 type = ConvertMessageType(0xf);
+    uint32 frame = 0;
+    MSG msg;
+    while (true) {
+        if (window) window->Win16();
+        if ((frame++ & 3) == 0) Sleep(0);
+        while (PeekMessageA(&msg, 0, 0, 0, PM_REMOVE)) {
+            if (msg.message == WM_QUIT) {
+                PostMessageA(msg.hwnd, WM_QUIT, msg.wParam, msg.lParam);
+                return a4;
+            }
+            if (msg.message == type) {
+                if (msg.wParam == a1) return msg.lParam;
+                Mgr72(msg.wParam, msg.lParam);
+                continue;
+            }
+            TranslateMessage(&msg);
+            DispatchMessageA(&msg);
+        }
+    }
 }
