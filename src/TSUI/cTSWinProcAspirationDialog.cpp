@@ -5,45 +5,13 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    long data;
-    long data2;
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
 
 struct cRZRect {  // guess
     cRZRect(long l, long t, long r, long b) : left(l), top(t), right(r), bottom(b) {}
     bool operator==(const cRZRect& other) const;
     long left, top, right, bottom;
-};
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {  // guess
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 typedef std::vector<uint32, cRZAllocator<uint32> > tValueList;
@@ -776,9 +744,9 @@ bool cTSWinProcSetAspirationDialog::Shutdown(cIGZWin* window, cGZMessage* messag
 }
 
 bool cTSWinProcSetAspirationDialog::onCommand(cIGZWin* window, cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData1) {
     case 0xafa46eb4:
-        return OnChangeTurnOnOff(message.data);
+        return OnChangeTurnOnOff(message.mData2);
     case 0x287259f6:
         return onBtnClickedID(window, message);
     }
@@ -846,7 +814,7 @@ bool cTSWinProcSetAspirationDialog::onTick(cIGZWin* window) {
 
 bool cTSWinProcSetAspirationDialog::onBtnClickedID(cIGZWin* window, cGZMessage& message) {
     if (window) {
-        switch (message.data) {
+        switch (message.mData2) {
         case 0x8002:
             return OnChangeTurnOnOff(0);
         case 0x9002:
@@ -858,8 +826,8 @@ bool cTSWinProcSetAspirationDialog::onBtnClickedID(cIGZWin* window, cGZMessage& 
         case 0xa001:
             return OnCancel();
         default:
-            if ((message.data & 0xcdc0000) == 0xcdc0000) {
-                int aspiration = 1 << (message.data - 1);
+            if ((message.mData2 & 0xcdc0000) == 0xcdc0000) {
+                int aspiration = 1 << (message.mData2 - 1);
                 if (mPerson) {
                     if (mSelected != aspiration) {
                         mSelected = aspiration;
@@ -872,7 +840,7 @@ bool cTSWinProcSetAspirationDialog::onBtnClickedID(cIGZWin* window, cGZMessage& 
                     }
                     Validate();
                 }
-                SetRadioButtons(mWindow, 0xcdc0001, 9, message.data);
+                SetRadioButtons(mWindow, 0xcdc0001, 9, message.mData2);
             }
             break;
         }
