@@ -355,6 +355,91 @@ public:
 };
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
+class cIGZWinMgr : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* GetMainWindow();  // guess
+    virtual void WinMgr04();
+    virtual void WinMgr05();
+    virtual void WinMgr06();
+    virtual void WinMgr07();
+    virtual void WinMgr08();
+    virtual void WinMgr09();
+    virtual void WinMgr10();
+    virtual void WinMgr11();
+    virtual void WinMgr12();
+    virtual void WinMgr13();
+    virtual void WinMgr14();
+    virtual void WinMgr15();
+    virtual void WinMgr16();
+    virtual void WinMgr17();
+    virtual void WinMgr18();
+    virtual void WinMgr19();
+    virtual void WinMgr20();
+    virtual void WinMgr21();
+    virtual void WinMgr22();
+    virtual void WinMgr23();
+    virtual void WinMgr24();
+    virtual void WinMgr25();
+    virtual void WinMgr26();
+    virtual void WinMgr27();
+    virtual void WinMgr28();
+    virtual void WinMgr29();
+    virtual void WinMgr30();
+    virtual void WinMgr31();
+    virtual void WinMgr32();
+    virtual void WinMgr33();
+    virtual void WinMgr34();
+    virtual void WinMgr35();
+    virtual void WinMgr36();
+    virtual void WinMgr37();
+    virtual void WinMgr38();
+    virtual void WinMgr39();
+    virtual void WinMgr40();
+    virtual void WinMgr41();
+    virtual int DoModal(cIGZWin* window);  // guess
+};
+
+class cServiceRef {  // guess
+public:
+    void Release();
+};
+
+class cWinMgrRef : public cServiceRef {  // guess
+public:
+    cWinMgrRef();
+    ~cWinMgrRef();
+    // Not matching yet
+    cIGZWinMgr* operator->() const { return mPtr; }
+    // Not matching yet
+    operator cIGZWinMgr*() const { return mPtr; }
+    cIGZWinMgr* mPtr;  // guess
+};
+
+class cTSSimulatorMode {  // guess
+public:
+    virtual void Mode00();
+    virtual void Mode01();
+    virtual void Mode02();
+    virtual void Mode03();
+    virtual void Mode04();
+    virtual void Mode05();
+    virtual void Mode06();
+    virtual void Mode07();
+    virtual void Mode08();
+    virtual void Mode09();
+    virtual void Mode10();
+    virtual void Mode11();
+    virtual void Mode12();
+    virtual void Mode13();
+    virtual void Mode14();
+    virtual void Mode15();
+    virtual void Mode16();
+    virtual void Mode17();
+    virtual void Pause();   // guess
+    virtual void Resume();  // guess
+};
+cTSSimulatorMode* GetSimulatorMode();
+
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);
 void ReleaseManageExtra(cIGZUnknown* window, int flags);  // guess
 void CenterDialog(cIGZWin* window);                       // guess
@@ -417,7 +502,7 @@ public:
     virtual void Dialog05();
     virtual void Bind(cBindTarget* target, cBindInfo* info);  // guess
     virtual void Dialog07();
-    virtual void Dialog08();
+    virtual bool Run();  // guess
     virtual void Accept();  // guess
     virtual void Dialog10();
     virtual const cRZString& GetName();  // guess
@@ -431,6 +516,7 @@ public:
     virtual ~cTSWinProcSetMajorDialog() throw();
     virtual void Bind(cBindTarget* target, cBindInfo* info);  // guess
     virtual const cRZString& GetName();  // guess
+    virtual bool Run();  // guess
     virtual void Accept();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -630,6 +716,30 @@ void cTSWinProcSetMajorDialog::Bind(cBindTarget* target, cBindInfo*) {
     cFamilyLookup* lookup = sim->GetLookup();
     if (!lookup) return;
     mSim = lookup->GetObject(target->GetIndex(1));
+}
+
+bool cTSWinProcSetMajorDialog::Run() {
+    if (Show() && mWindow && !mbUnknown10) {
+        cWinMgrRef winMgr;
+        if (winMgr) {
+            mbUnknown10 = true;
+            mStatus = 1;
+            if (winMgr->GetMainWindow()) {
+                mWindow->Move((winMgr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
+                              (winMgr->GetMainWindow()->GetHeight() - mWindow->GetHeight()) / 2);
+            }
+            cTSSimulatorMode* mode = GetSimulatorMode();
+            if (mode) mode->Pause();
+            Proc28();
+            winMgr->DoModal(mWindow);
+            Abort();
+            if (mode) mode->Resume();
+            mbUnknown10 = false;
+            return true;
+        }
+    }
+    mbUnknown10 = false;
+    return false;
 }
 
 void cTSWinProcSetMajorDialog::Accept() {

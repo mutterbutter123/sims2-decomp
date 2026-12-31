@@ -66,7 +66,7 @@ public:
     virtual void Win46();
     virtual void Win47();
     virtual void Win48();
-    virtual void Win49();
+    virtual int GetWidth();  // guess
     virtual int GetHeight();  // guess
     virtual void Win51();
     virtual void Win52();
@@ -83,7 +83,7 @@ public:
     virtual void Win63();
     virtual void Win64();
     virtual void Win65();
-    virtual void Win66();
+    virtual void Move(int x, int y);  // guess
     virtual void Win67();
     virtual void Win68();
     virtual void Win69();
@@ -495,6 +495,90 @@ public:
 
 cIGZUnitProvider* GZUnitProvider();
 
+class cIGZWinMgr : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* GetMainWindow();  // guess
+    virtual void WinMgr04();
+    virtual void WinMgr05();
+    virtual void WinMgr06();
+    virtual void WinMgr07();
+    virtual void WinMgr08();
+    virtual void WinMgr09();
+    virtual void WinMgr10();
+    virtual void WinMgr11();
+    virtual void WinMgr12();
+    virtual void WinMgr13();
+    virtual void WinMgr14();
+    virtual void WinMgr15();
+    virtual void WinMgr16();
+    virtual void WinMgr17();
+    virtual void WinMgr18();
+    virtual void WinMgr19();
+    virtual void WinMgr20();
+    virtual void WinMgr21();
+    virtual void WinMgr22();
+    virtual void WinMgr23();
+    virtual void WinMgr24();
+    virtual void WinMgr25();
+    virtual void WinMgr26();
+    virtual void WinMgr27();
+    virtual void WinMgr28();
+    virtual void WinMgr29();
+    virtual void WinMgr30();
+    virtual void WinMgr31();
+    virtual void WinMgr32();
+    virtual void WinMgr33();
+    virtual void WinMgr34();
+    virtual void WinMgr35();
+    virtual void WinMgr36();
+    virtual void WinMgr37();
+    virtual void WinMgr38();
+    virtual void WinMgr39();
+    virtual void WinMgr40();
+    virtual void WinMgr41();
+    virtual int DoModal(cIGZWin* window);  // guess
+};
+
+class cServiceRef {  // guess
+public:
+    void Release();
+};
+
+class cWinMgrRef : public cServiceRef {  // guess
+public:
+    cWinMgrRef();
+    ~cWinMgrRef();
+    cIGZWinMgr* operator->() const { return mPtr; }
+    // Not matching yet
+    operator cIGZWinMgr*() const { return mPtr; }
+    cIGZWinMgr* mPtr;  // guess
+};
+
+class cTSSimulatorMode {  // guess
+public:
+    virtual void Mode00();
+    virtual void Mode01();
+    virtual void Mode02();
+    virtual void Mode03();
+    virtual void Mode04();
+    virtual void Mode05();
+    virtual void Mode06();
+    virtual void Mode07();
+    virtual void Mode08();
+    virtual void Mode09();
+    virtual void Mode10();
+    virtual void Mode11();
+    virtual void Mode12();
+    virtual void Mode13();
+    virtual void Mode14();
+    virtual void Mode15();
+    virtual void Mode16();
+    virtual void Mode17();
+    virtual void Pause();   // guess
+    virtual void Resume();  // guess
+};
+cTSSimulatorMode* GetSimulatorMode();
+
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);
 void ReleaseManageExtra(cIGZUnknown* window, int flags);  // guess
 
@@ -560,6 +644,7 @@ public:
         }
         return &mPtr;
     }
+    // Not matching yet
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
     T* mPtr;
@@ -589,7 +674,7 @@ public:
     virtual void SetTarget(void* target);  // guess
     virtual void Dialog06();
     virtual void Dialog07();
-    virtual void Dialog08();
+    virtual bool Run();
     virtual void Accept();  // guess
     virtual void Dialog10();
     virtual const cRZString& GetName();  // guess
@@ -610,6 +695,7 @@ public:
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);
     virtual bool OnOk();
     virtual bool OnCancel();
+    virtual bool Run();  // guess
     virtual void Accept();  // guess
     virtual const cRZString& GetName();  // guess
     virtual void SetTarget(void* target);  // guess
@@ -644,7 +730,7 @@ public:
     cWinPtr<cIGZWin> mUnknown48;            // guess
     cWinPtr<cIGZWin> mUnknown4c;            // guess
     cWinPtr<cIGZWin> mUnknown50;            // guess
-    uint32 mUnknown54;                      // guess
+    bool mbRunning;                         // guess
     uint32 mScriptID;                       // guess
     uint32 mUnknown5c[13];                  // guess
     cRZColor mTextColor;                    // guess
@@ -862,6 +948,30 @@ cObjectEntry* cTSWinProcMultiObjectSelectDialog::GetObjectEntryByGUID(uint32 gui
     std::map<uint32, cObjectEntry*>::iterator it = mEntries.find(guid);
     if (it != mEntries.end()) return it->second;
     return 0;
+}
+
+bool cTSWinProcMultiObjectSelectDialog::Run() {
+    if (Show() && mWindow && !mbRunning) {
+        cWinMgrRef winMgr;
+        if (winMgr) {
+            mbRunning = true;
+            mStatus = 1;
+            if (winMgr->GetMainWindow()) {
+                mWindow->Move((winMgr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
+                              (winMgr->GetMainWindow()->GetHeight() - mWindow->GetHeight()) / 2);
+            }
+            cTSSimulatorMode* mode = GetSimulatorMode();
+            if (mode) mode->Pause();
+            Dialog28();
+            winMgr->DoModal(mWindow);
+            Dialog29();
+            if (mode) mode->Resume();
+            mbRunning = false;
+            return true;
+        }
+    }
+    mbRunning = false;
+    return false;
 }
 
 void cTSWinProcMultiObjectSelectDialog::Accept() {
