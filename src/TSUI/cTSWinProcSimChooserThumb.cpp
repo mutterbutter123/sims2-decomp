@@ -1,13 +1,8 @@
 // cTSWinProcSimChooserThumbnail: one sim in the sim chooser.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;  // guess
-    uint32 data;  // guess
-    uint32 data2;  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -662,13 +657,6 @@ public:
     uint32 mRefCount;
 };
 
-class cIGZMessage2 : public cIGZUnknown {};  // guess
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;  // guess
-};
-
 class cTerrainMessageRegistration {  // guess
 public:
     ~cTerrainMessageRegistration();
@@ -750,7 +738,7 @@ bool cTSWinProcSimChooserThumbnail::QueryInterface(uint32 id, void** out) {
 }
 
 bool cTSWinProcSimChooserThumbnail::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    if (message.m0 != 0x7ab56431) return cRZWinProc4::DoWinProcMessage(window, message);
+    if (message.mType != 0x7ab56431) return cRZWinProc4::DoWinProcMessage(window, message);
     if (CheckOwnerTree((cITSCatalogOwner*)mWindow.mPtr)) UpdateMood();
     return true;
 }
@@ -792,7 +780,7 @@ bool cTSWinProcSimChooserThumbnail::Shutdown(void* a, void* b) {
 }
 
 bool cTSWinProcSimChooserThumbnail::onCommand(cIGZWin* window, cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData1) {
     case 0x287259f6:
         return onBtnClicked(window, message);
     case 0x287259f0:
@@ -824,7 +812,7 @@ bool cTSWinProcSimChooserThumbnail::onTick(cIGZWin* window) {
 }
 
 bool cTSWinProcSimChooserThumbnail::onBtnClicked(cIGZWin* window, cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData2) {
     case 0x2000:
     case 0x3000:
         if (!mbSelected) {
@@ -847,7 +835,7 @@ bool cTSWinProcSimChooserThumbnail::onBtnClicked(cIGZWin* window, cGZMessage& me
 }
 
 bool cTSWinProcSimChooserThumbnail::onBtnRightClicked(cIGZWin* window, cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData2) {
     case 0x2000:
     case 0x3000: {
         cTSSimulatorMode* mode = GetSimulatorMode();

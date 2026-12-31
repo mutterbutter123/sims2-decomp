@@ -1,14 +1,8 @@
 // cTSWinProcSewClothingThumbnail: one piece of clothing in the sewing dialog.
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {};     // guess
 class cIGZWinBtn : public cIGZUnknown {};  // guess
 
 struct cGZPersistResourceKey {  // guess

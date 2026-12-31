@@ -5,101 +5,11 @@
 #include <vector>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;  // guess
-    long data;  // guess
-    uint32 type;  // guess
-    long data2;  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cRZWinProc4;
 class cIGZWin;
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void IGZWin_3();
-    virtual void Close();  // guess
-    virtual void IGZWin_5();
-    virtual void IGZWin_6();
-    virtual void IGZWin_7();
-    virtual void IGZWin_8();
-    virtual void IGZWin_9();
-    virtual void IGZWin_10();
-    virtual cIGZWin* GetParentWin();  // guess
-    virtual void IGZWin_12();
-    virtual void IGZWin_13();
-    virtual void IGZWin_14();
-    virtual void IGZWin_15();
-    virtual void IGZWin_16();
-    virtual void IGZWin_17();
-    virtual void IGZWin_18();
-    virtual void IGZWin_19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
-    virtual void IGZWin_21();
-    virtual void IGZWin_22();
-    virtual void IGZWin_23();
-    virtual void IGZWin_24();
-    virtual void IGZWin_25();
-    virtual void IGZWin_26();
-    virtual void IGZWin_27();
-    virtual void IGZWin_28();
-    virtual void IGZWin_29();
-    virtual void IGZWin_30();
-    virtual void IGZWin_31();
-    virtual void IGZWin_32();
-    virtual void IGZWin_33();
-    virtual void IGZWin_34();
-    virtual void IGZWin_35();
-    virtual void IGZWin_36();
-    virtual void IGZWin_37();
-    virtual void IGZWin_38();
-    virtual void IGZWin_39();
-    virtual void IGZWin_40();
-    virtual void IGZWin_41();
-    virtual void IGZWin_42();
-    virtual void IGZWin_43();
-    virtual void IGZWin_44();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void IGZWin_46();
-    virtual void IGZWin_47();
-    virtual void IGZWin_48();
-    virtual void IGZWin_49();
-    virtual void IGZWin_50();
-    virtual void IGZWin_51();
-    virtual void IGZWin_52();
-    virtual void IGZWin_53();
-    virtual void IGZWin_54();
-    virtual void IGZWin_55();
-    virtual void IGZWin_56();
-    virtual void IGZWin_57();
-    virtual void IGZWin_58();
-    virtual void IGZWin_59();
-    virtual void IGZWin_60();
-    virtual void IGZWin_61();
-    virtual void IGZWin_62();
-    virtual void IGZWin_63();
-    virtual void IGZWin_64();
-    virtual void IGZWin_65();
-    virtual void IGZWin_66();
-    virtual void IGZWin_67();
-    virtual void IGZWin_68();
-    virtual void IGZWin_69();
-    virtual void IGZWin_70();
-    virtual void IGZWin_71();
-    virtual void IGZWin_72();
-    virtual void IGZWin_73();
-    virtual void IGZWin_74();
-    virtual void IGZWin_75();
-    virtual void IGZWin_76();
-    virtual void IGZWin_77();
-    virtual uint32 GetID();  // guess
-    virtual void IGZWin_79();
-    virtual void IGZWin_80();
-    virtual void IGZWin_81();
-    virtual void IGZWin_82();
-    virtual void SetFlag(uint32 flag, bool value);  // guess
-};
 
 class cIGZDialogWindow : public cIGZUnknown {  // guess
 public:
@@ -612,11 +522,6 @@ public:
     virtual void Grid03() = 0;
 };
 
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual void Target03() = 0;
-};
-
 typedef std::pair<cDialogPtr<cIGZWin>, cDialogPtr<cIGZUnknown> > cThumbnailPair;  // guess
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
@@ -758,10 +663,10 @@ bool cTSWinProcSelectItemsDialog::QueryInterface(uint32 id, void** out) {
 bool cTSWinProcSelectItemsDialog::Init(void* a, void* b) {
     bool result = cTSWinProcGrid::Init(a, b);
     if (mWindow) {
-        mWindow->GetChildAs(0xa000, 0x8810, (void**)mOkButton.AsPPObj());
-        mWindow->GetChildAs(0xa001, 0x8810, (void**)mCancelButton.AsPPObj());
+        mWindow->GetChildAsRecursive(0xa000, 0x8810, (void**)mOkButton.AsPPObj());
+        mWindow->GetChildAsRecursive(0xa001, 0x8810, (void**)mCancelButton.AsPPObj());
         cRZAutoRefCount<cIDescriptionPane> pane;
-        if (mWindow->GetChildAs(0x507f4b5f, 0x5386d516, (void**)pane.AsPPObj())) {
+        if (mWindow->GetChildAsRecursive(0x507f4b5f, 0x5386d516, (void**)pane.AsPPObj())) {
             cITSResourceFactory* factory = GetResourceFactory();
             if (factory->CreateObject(0x4bdf049e, 0x8cb60e2d, (void**)mStockView.AsPPObj())) {
                 mStockView->SetUnknown10(0);
@@ -794,7 +699,7 @@ bool cTSWinProcSelectItemsDialog::Shutdown(void* a, void* b) {
     mOkButton = 0;
     mCancelButton = 0;
     mStockView = 0;
-    if (mDescription) mDescription->AsIGZWin()->Close();
+    if (mDescription) mDescription->AsIGZWin()->Init();
     mDescription = 0;
     mSelected.clear();
     mThumbnails.clear();
@@ -804,11 +709,11 @@ bool cTSWinProcSelectItemsDialog::Shutdown(void* a, void* b) {
 
 // Not matching yet
 bool cTSWinProcSelectItemsDialog::onCommand(cIGZWin* window, cGZMessage& message) {
-    if (message.data != 0xcb38ba4) return cTSWinProcGrid::onCommand(window, message);
-    bool selected = message.data2 == 1;
+    if (message.mData1 != 0xcb38ba4) return cTSWinProcGrid::onCommand(window, message);
+    bool selected = message.mData3 == 1;
     bool cleared = false;
     bool full = false;
-    int id = message.type;
+    int id = message.mData2;
     if (selected) {
         if (!mbAllowMultiple) {
             if (mbObeyPrice) {
@@ -900,7 +805,7 @@ bool cTSWinProcSelectItemsDialog::CreateThumbnail(cIGZWin* parent, cThumbnailPai
 
 bool cTSWinProcSelectItemsDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (window) {
-        switch (message.type) {
+        switch (message.mData2) {
             case 0xa000:
                 return OnOk();
             case 0xa001:
@@ -918,7 +823,7 @@ bool cTSWinProcSelectItemsDialog::Show() {
             window->SetVisible(0);
             cIGZWin* child = window->GetChild(0);
             if (child) {
-                if (child->GetParentWin()) child->GetParentWin()->ChildRemove(child);
+                if (child->GetParentWindow()) child->GetParentWindow()->RemoveChild(child);
                 cRZAutoRefCount<cIGZWinProcOwner> owner;
                 if (child->QueryInterface(0x5386d516, (void**)owner.AsPPObj())) {
                     result = owner->SetWinProc(this);

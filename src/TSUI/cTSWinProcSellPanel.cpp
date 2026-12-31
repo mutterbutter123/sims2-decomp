@@ -1,7 +1,7 @@
 // cTSWinProcSellPanel: the control panel used to sell the family's home.
 #include "cRZAutoRefCount.h"
-
-class cIGZWin : public cIGZUnknown {};  // guess
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 template <class T>
 class cRefHolder {  // guess
@@ -15,13 +15,6 @@ public:
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
     T* mPtr;
-};
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
 };
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
