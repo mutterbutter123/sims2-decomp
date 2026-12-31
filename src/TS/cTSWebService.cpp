@@ -452,6 +452,7 @@ class cTSWebService : public cRZSystemService, public cIGZMessageTarget2, public
 public:
     cTSWebService();
     ~cTSWebService();  // guess
+    static cITSWebService* Create();  // guess
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -484,6 +485,11 @@ public:
     virtual void SetMessageTarget(void* target);
     virtual void* GetMessageTarget();
     virtual void SetLoginDialogGZCLSID(uint32 clsid);
+    virtual void Web09();  // guess
+    virtual void Web11();  // guess
+    virtual void Web12();  // guess
+    virtual void AppendSessionData(cIGZString& url, bool first);  // guess
+    virtual void Web23();  // guess
 
     void SetLastError(tWebResult result);
     bool StateTransition(bool value);
@@ -527,6 +533,7 @@ public:
     uint32 mLoginDialogCLSID;  // guess
     cRZString mPendingUserName;  // guess
     cRZString mPendingPassword;  // guess
+    uint32 mUnknown18C;  // guess: only the size is known
 };
 
 // Not matching yet
@@ -1011,4 +1018,8 @@ uint32 cTSWebService::cCheckIfFilesExistOnServerList::Release() {
     if (--mRefCount != 0) return mRefCount;
     delete this;
     return 0;
+}
+
+cITSWebService* cTSWebService::Create() {
+    return new cTSWebService;
 }
