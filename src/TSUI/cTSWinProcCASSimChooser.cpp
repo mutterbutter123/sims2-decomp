@@ -2,6 +2,8 @@
 #include <list>
 #include <utility>
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
+#include "cWinPtr.h"
 
 struct cGZMessage {  // guess
     cGZMessage(const cGZMessage& other)
@@ -12,34 +14,6 @@ struct cGZMessage {  // guess
     uint32 mData3;  // guess
 };
 class cIGZWin;
-struct cRZRect {  // guess
-    int mLeft;    // guess
-    int mTop;     // guess
-    int mRight;   // guess
-    int mBottom;  // guess
-};
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 
 // Local reference that keeps its object alive for one scope.
 template <class T>

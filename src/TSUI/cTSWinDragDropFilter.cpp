@@ -1,6 +1,7 @@
 // cTSWinDragAndDropMessageFilter: turns window messages into drag and drop events.
 #include <unordered_map>
 #include "IGZUnknown.h"
+#include "cIGZWin.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
 
@@ -11,11 +12,6 @@ struct cGZMessage {  // guess
     void* mData1;    // guess
     uint32 mData2;   // guess
     uint32 mData3;   // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cGZMessage& message);  // guess
 };
 
 struct cDragInfo {  // guess
