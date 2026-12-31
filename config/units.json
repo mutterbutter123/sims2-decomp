@@ -19250,6 +19250,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSResourceString.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSResourceString@@QAE@XZ": "a01d0fb0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSRoute.cpp": {
   "category": "game",
   "functions": {
@@ -24344,6 +24352,7 @@
    "??_GcTSUISimEditor@@UAEPAXI@Z": "a05de6e2",
    "?ApplyOverlay@cTSUISimEditor@@UAEXIIIIII@Z": "a05e77dc",
    "?ClearChanged@cTSUISimEditor@@UAEXXZ": "a05e6514",
+   "?Editor25@cITSUISimEditor@@UAEXI@Z": "a0754d8e",
    "?ForgetHistory@cTSUISimEditor@@QAEXPAVSimEditorData@@@Z": "a05dec52",
    "?ForgetUndoSteps@cTSUISimEditor@@UAEXXZ": "a05dec39",
    "?GetAgeAt@cTSUISimEditor@@UAEII@Z": "a05e0489",
