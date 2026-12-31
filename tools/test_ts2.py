@@ -1,6 +1,7 @@
 """Offline checks for the lookup, diff and jump stub parts of tools/ts2.py."""
 import unittest
 
+import claim
 import ts2
 from coff import Func, Ref
 
@@ -34,6 +35,12 @@ class Tools(unittest.TestCase):
         plain = func._replace(name="?F@A@@UAEXXZ")
         self.assertEqual(ts2.find_thunks(stubs, {plain.name: plain}, lambda k: target), [])
         self.assertEqual(ts2.jump_stubs(FakeGame(base, stub), {base: (len(stub), "", "")}, {base}), {})
+
+    def test_skipped_functions_are_known_open_and_hidden(self):
+        skip = ts2.project.skipped()
+        self.assertTrue(skip and skip <= set(ts2.project.load_index()))
+        self.assertFalse(skip & set(ts2.recorded_at()))
+        self.assertFalse({f"{a:08x}" for a in skip} & set(claim.remaining()))
 
     def test_two_places_are_never_guessed(self):
         func = Func("?F@A@@W3AEXXZ", b"\xe9" + bytes(4), [Ref(1, 0x14, "k", False, None, 0)], None)

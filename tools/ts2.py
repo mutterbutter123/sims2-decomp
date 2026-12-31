@@ -48,7 +48,11 @@ def cmd_show(args):
     a = int(args.address, 16)
     names = {v: k for k, v in project.load("symbols.json").items()}
     code = game.read(a, a + index[a][0])
-    same = twins(index, a)
+    skip = project.skipped()
+    if a in skip:
+        print("This project leaves this function alone (config/skipped.txt). Pick another one.")
+        return
+    same = [t for t in twins(index, a) if t not in skip]
     solved = recorded_at()
     for t in [t for t in same if t in solved][:3]:
         print("Same shape, already matched: %08x %s in %s" % ((t,) + solved[t]))
@@ -72,12 +76,12 @@ def twins(index, a):
 
 def cmd_repeats(args):
     """Works offline: shapes that occur more than once, most open bytes first."""
-    solved, shapes = recorded_at(), {}
+    solved, shapes, skip = recorded_at(), {}, project.skipped()
     for a, v in project.load_index().items():
         shapes.setdefault(v[:2], []).append(a)
     rows = []
     for (size, _), group in shapes.items():
-        open_ = sorted(a for a in group if a not in solved)
+        open_ = sorted(a for a in group if a not in solved and a not in skip)
         example = next((solved[a] for a in group if a in solved and not project.library_name(solved[a][0])), None)
         library = any(a in solved and project.library_name(solved[a][0]) for a in group)
         if size >= args.min and open_ and len(group) > 1 and not library and bool(example) == args.solved:
@@ -91,7 +95,7 @@ def cmd_repeats(args):
 
 
 def cmd_next(args):
-    done = {int(a, 16) for u in project.load("units.json").values() for a in u["functions"].values()}
+    done = {int(a, 16) for u in project.load("units.json").values() for a in u["functions"].values()} | project.skipped()
     rows = [(v[0], a) for a, v in project.load_index().items() if a not in done and args.min <= v[0] <= args.max]
     for size, a in sorted(rows)[:args.count]:
         print(f"{a:08x}  {size} bytes")
