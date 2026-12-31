@@ -21424,6 +21424,7 @@
    "??_GcTSUserToolHandler@@UAEPAXI@Z": "a076bb77",
    "?CloneToolBinding@cTSUserToolHandler@@UAE_NIII@Z": "a076bb96",
    "?CreateAndBindTool@cTSUserToolHandler@@UAE_NIIPAVcIGZVariant@@I@Z": "a076bc91",
+   "?DispatchMouseEvent@cTSUserToolHandler@@QAE_NIIPAI@Z": "a076c453",
    "?DoMessage@cTSUserToolHandler@@UAE_NPAVcIGZMessage2@@@Z": "a076c00c",
    "?FindTool@cTSUserToolHandler@@QAEPAVcITSUserTool@@IPAI@Z": "a076c0b8",
    "?FindToolBinding@cTSUserToolHandler@@QAEPAUsToolBinding@@I@Z": "a076c1d7",
@@ -21431,6 +21432,7 @@
    "?FlushMouseEvents@cTSUserToolHandler@@QAEXXZ": "a076c179",
    "?Init@cTSUserToolHandler@@UAE_NPAVcIGZWin@@@Z": "a076c5eb",
    "?QueryInterface@cTSUserToolHandler@@UAE_NIPAPAX@Z": "a076c707",
+   "?RefreshActiveTool@cTSUserToolHandler@@QAEXXZ": "a076c9ab",
    "?RemoveTool@cTSUserToolHandler@@UAE_NII@Z": "a076c8fe",
    "?RemoveToolsInDeleteQueue@cTSUserToolHandler@@QAEXXZ": "a076c117",
    "?UpdateActiveTool@cTSUserToolHandler@@QAEXXZ": "a076c85a",
@@ -21451,16 +21453,20 @@
    "?_Tidy@?$deque@UsQueuedMessage@@V?$allocator@UsQueuedMessage@@@std@@@std@@AAEXXZ": "a0666a22",
    "?_Tidy@?$list@PAVcITSUserTool@@V?$allocator@PAVcITSUserTool@@@std@@@std@@AAEXXZ": "a01b2cb6",
    "?_Xlen@?$deque@UsQueuedMessage@@V?$allocator@UsQueuedMessage@@@std@@@std@@CAXXZ": "a01ac030",
-   "?allocate@?$allocator@PAUsQueuedMessage@@@std@@QAEPAPAUsQueuedMessage@@I@Z": "a01443c6"
+   "?allocate@?$allocator@PAUsQueuedMessage@@@std@@QAEPAPAUsQueuedMessage@@I@Z": "a01443c6",
+   "?clear@?$list@PAVcITSUserTool@@V?$allocator@PAVcITSUserTool@@@std@@@std@@QAEXXZ": "a0232e3b"
   },
   "locals": {
    "?piecewise_construct@std@@3Upiecewise_construct_t@1@B": "a0df9749",
+   "?removing@?1??RefreshActiveTool@cTSUserToolHandler@@QAEXXZ@4_NA": "a10de924",
    "__ehhandler$??$?0ABUpiecewise_construct_t@std@@V?$tuple@ABI@1@V?$tuple@$$V@1@@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBIUsToolBinding@@@std@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_Tree_node@U?$pair@$$CBIUsToolBinding@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIUsToolBinding@@@std@@PAX@1@ABUpiecewise_construct_t@1@$$QAV?$tuple@ABI@1@$$QAV?$tuple@$$V@1@@Z": "a0d4e609",
    "__ehhandler$??$?0PAVcITSUserTool@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@PAVcITSUserTool@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@PAVcITSUserTool@@PAX@std@@@1@$$QAPAVcITSUserTool@@@Z": "a0d1b9ad",
    "__ehhandler$??_G?$pair@$$CBIUsToolBinding@@@std@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?CloneToolBinding@cTSUserToolHandler@@UAE_NIII@Z": "a0d650e7",
    "__ehhandler$?CreateAndBindTool@cTSUserToolHandler@@UAE_NIIPAVcIGZVariant@@I@Z": "a0d65118",
-   "__ehhandler$?FlushEvents@cTSUserToolHandler@@UAEXXZ": "a0d1fdfd"
+   "__ehhandler$?DispatchMouseEvent@cTSUserToolHandler@@QAE_NIIPAI@Z": "a0d65139",
+   "__ehhandler$?FlushEvents@cTSUserToolHandler@@UAEXXZ": "a0d1fdfd",
+   "__ehhandler$?RefreshActiveTool@cTSUserToolHandler@@QAEXXZ": "a0d52651"
   },
   "profile": "cpp_size"
  },
@@ -26562,6 +26568,7 @@
    "?DoMessage@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZMessage2@@@Z": "a077b60e",
    "?FetchPlaylists@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a077b845",
    "?FillList@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a077b9b6",
+   "?GetAndConfigureDefaultListBox@cTSWinProcCustomPlaylistDialog@@QAE_NIIPAPAX@Z": "a077b739",
    "?HideWindow@cTSWinProcCustomPlaylistDialog@@QAE_NXZ": "a077b8dc",
    "?OnAddTrack@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a077b677",
    "?OnButton@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a077bec7",
@@ -26580,6 +26587,7 @@
    "__ehhandler$?DoMessage@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZMessage2@@@Z": "a0d1f6bd",
    "__ehhandler$?FetchPlaylists@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a0d1bd7d",
    "__ehhandler$?FillList@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a0d1ba9d",
+   "__ehhandler$?GetAndConfigureDefaultListBox@cTSWinProcCustomPlaylistDialog@@QAE_NIIPAPAX@Z": "a0d1fe37",
    "__ehhandler$?OnAddTrack@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a0d66269",
    "__ehhandler$?Show@cTSWinProcCustomPlaylistDialog@@UAE_NPAPAVcIGZDialogWindow@@@Z": "a0d2077d",
    "__ehhandler$?UpdateList@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a0d66269",
