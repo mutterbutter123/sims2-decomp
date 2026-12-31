@@ -18859,6 +18859,23 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSProductParserDtorsNoEH.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSProductAwningParser@@UAE@XZ": "a0c1ca40",
+   "??1cTSProductDeckFoundationParser@@UAE@XZ": "a0c1b198",
+   "??1cTSProductFenceArchParser@@UAE@XZ": "a0c1abf0",
+   "??1cTSProductFenceParser@@UAE@XZ": "a0c1a4cb",
+   "??1cTSProductFireplaceParser@@UAE@XZ": "a0c1c3e8",
+   "??1cTSProductPatternParser@@UAE@XZ": "a0c18b24",
+   "??1cTSProductRoofParser@@UAE@XZ": "a0c1d5d9",
+   "??1cTSProductRoofPatternParser@@UAE@XZ": "a0c1dad6",
+   "??1cTSProductTerrainPaintParser@@UAE@XZ": "a0c19779",
+   "??1cTSProductTerrainSculptBrushParser@@UAE@XZ": "a0c191b5"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/TS/cTSProductParserIDs.cpp": {
   "category": "game",
   "functions": {
@@ -19901,6 +19918,36 @@
    "__ehhandler$?SetSpeedGlobal@cTSSimulator@@UAEXH@Z": "a0d39178",
    "__ehhandler$?Shutdown@cTSSimulator@@UAEXXZ": "a0d18d70",
    "__ehhandler$?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@AAEXXZ": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
+ "src/TS/cTSSimulatorLuaWrappers.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSLuaBusinessInfo@nTSSimulatorLua@@UAEPAXI@Z": "a055e190",
+   "??_GcTSLuaCustomerData@cTSLuaBusinessInfo@nTSSimulatorLua@@UAEPAXI@Z": "a055e200",
+   "??_GcTSLuaEmployeeData@cTSLuaBusinessInfo@nTSSimulatorLua@@UAEPAXI@Z": "a055e270",
+   "??_GcTSLuaFamily@nTSSimulatorLua@@UAEPAXI@Z": "a055e2e0",
+   "??_GcTSLuaInventoryToken@cTSLuaInventory@nTSSimulatorLua@@UAEPAXI@Z": "a055e3d0",
+   "??_GcTSLuaLightingManager@nTSSimulatorLua@@UAEPAXI@Z": "a055e440",
+   "??_GcTSLuaNeighbor@nTSSimulatorLua@@UAEPAXI@Z": "a055e4b0",
+   "??_GcTSLuaObjectDefinition@nTSSimulatorLua@@UAEPAXI@Z": "a055e7b0",
+   "??_GcTSLuaPerson@nTSSimulatorLua@@UAEPAXI@Z": "a055e850",
+   "??_GcTSLuaProfitandLossData@cTSLuaBusinessInfo@nTSSimulatorLua@@UAEPAXI@Z": "a055e8c0",
+   "??_GcTSLuaWeatherInfo@nTSSimulatorLua@@UAEPAXI@Z": "a055e930"
+  },
+  "locals": {
+   "__ehhandler$??_GcTSLuaBusinessInfo@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
+   "__ehhandler$??_GcTSLuaCustomerData@cTSLuaBusinessInfo@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
+   "__ehhandler$??_GcTSLuaEmployeeData@cTSLuaBusinessInfo@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
+   "__ehhandler$??_GcTSLuaFamily@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
+   "__ehhandler$??_GcTSLuaInventoryToken@cTSLuaInventory@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
+   "__ehhandler$??_GcTSLuaLightingManager@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
+   "__ehhandler$??_GcTSLuaNeighbor@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
+   "__ehhandler$??_GcTSLuaObjectDefinition@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
+   "__ehhandler$??_GcTSLuaPerson@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
+   "__ehhandler$??_GcTSLuaProfitandLossData@cTSLuaBusinessInfo@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
+   "__ehhandler$??_GcTSLuaWeatherInfo@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90"
   },
   "profile": "cpp"
  },
@@ -23179,6 +23226,16 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cWorldMessageDataQI.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cRoofAddSpec@nTSWorld@@UAE_NIPAPAX@Z": "a080f2b0",
+   "?QueryInterface@cRoofRemoveSpec@nTSWorld@@UAE_NIPAPAX@Z": "a080f2f0",
+   "?QueryInterface@cWaterElevationChange@nTSWorld@@UAE_NIPAPAX@Z": "a08032a0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSSG/TerrainPaintStrategy.cpp": {
   "category": "game",
   "functions": {
@@ -23986,6 +24043,14 @@
    "?Release@cTSUIBridgeRelationshipInfo@@UAEIXZ": "a0618166",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSUICASComponentBin.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSUICASComponentBin@nTSUICAS@@UAE_NIPAPAX@Z": "a05fcc7a"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -32681,6 +32746,30 @@
   "category": "game",
   "functions": {
    "?FindObject@@YAPAVcITSObject@@H@Z": "a03abe70"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/sg/cGeometryNodeQI.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cFenceGeometryNode@nTSSG@@UAE_NIPAPAX@Z": "a0348240",
+   "?QueryInterface@cFloorGeometryNode@nTSSG@@UAE_NIPAPAX@Z": "a02ef820",
+   "?QueryInterface@cFloorThicknessGeometryNode@nTSSG@@UAE_NIPAPAX@Z": "a02f4280",
+   "?QueryInterface@cLightSnowGeometryNode@nTSSG@@UAE_NIPAPAX@Z": "a0325f70",
+   "?QueryInterface@cMergedGeometryNode@nTSSG@@UAE_NIPAPAX@Z": "a034ff60",
+   "?QueryInterface@cNHoodFloraGeometryNode@nTSSG@@UAE_NIPAPAX@Z": "a034d2e0",
+   "?QueryInterface@cPoolGeometryNode@nTSSG@@UAE_NIPAPAX@Z": "a0353d10",
+   "?QueryInterface@cTerrainSnowGeometryNode@nTSSG@@UAE_NIPAPAX@Z": "a0321b60",
+   "?QueryInterface@cWallGeometryNode@nTSSG@@UAE_NIPAPAX@Z": "a033e720"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/sg/cSceneGraphFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cSceneGraphFactory@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0a4d700"
   },
   "locals": {},
   "profile": "cpp"
