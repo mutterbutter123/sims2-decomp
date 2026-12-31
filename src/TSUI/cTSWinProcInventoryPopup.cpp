@@ -95,6 +95,7 @@ class cITSWinProcPopup : public cIGZUnknown {};  // guess
 
 class cTSWinProcPopup : public cRZWinProc4, public cITSWinProcPopup {
 public:
+    virtual ~cTSWinProcPopup();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -229,9 +230,7 @@ template <class T>
 class tProductPtr {  // guess
 public:
     tProductPtr() : mPtr(0) {}
-    ~tProductPtr() {
-        if (mPtr) mPtr->Release();
-    }
+    ~tProductPtr();
     tProductPtr& operator=(T* other);
     operator T*() const { return mPtr; }
     T* mPtr;
@@ -250,7 +249,7 @@ public:
 class cTSWinProcInventoryPopup : public cTSWinProcPopup, public cITSWinProcInventoryPopup {
 public:
     cTSWinProcInventoryPopup();
-    virtual ~cTSWinProcInventoryPopup();
+    virtual ~cTSWinProcInventoryPopup() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
@@ -271,6 +270,8 @@ public:
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinProcInventoryPopup::cTSWinProcInventoryPopup() {}
+
+cTSWinProcInventoryPopup::~cTSWinProcInventoryPopup() throw() {}  // guess
 
 bool cTSWinProcInventoryPopup::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

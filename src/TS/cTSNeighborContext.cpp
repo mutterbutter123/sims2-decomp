@@ -9,18 +9,23 @@
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
-class cITSTerrainPaintEntry {  // guess
-public:
-    void Release() const;
+class cITSTerrainPaintEntry : public cIGZUnknown {  // guess
 };
 
 class cTSOverlayRef {  // guess
 public:
     // Not matching yet
-    ~cTSOverlayRef() {
-        if (mObject) mObject->Release();
+    cTSOverlayRef(const cITSTerrainPaintEntry* object) : mObject(object) {
+        if (mObject) const_cast<cITSTerrainPaintEntry*>(mObject)->AddRef();
     }
     // Not matching yet
+    cTSOverlayRef(const cTSOverlayRef& other) : mObject(other.mObject) {
+        if (mObject) const_cast<cITSTerrainPaintEntry*>(mObject)->AddRef();
+    }
+    // Not matching yet
+    ~cTSOverlayRef() {
+        if (mObject) const_cast<cITSTerrainPaintEntry*>(mObject)->Release();
+    }
     operator const cITSTerrainPaintEntry*() const { return mObject; }
     const cITSTerrainPaintEntry* mObject;
 };
@@ -76,7 +81,7 @@ public:
     virtual void SetContext(cIGZUnknown* context);  // guess
     virtual void Context14();  // guess
     virtual void Context15();  // guess
-    virtual void Context16();  // guess
+    virtual void AddObject(const cITSTerrainPaintEntry* object);  // guess
     virtual void Context17();  // guess
     virtual void ClearObjects();
     virtual void CopyObjects(std::vector<const cITSTerrainPaintEntry*>& objects);
@@ -118,6 +123,7 @@ public:
     virtual bool Write(cIGZOStream& stream);
     virtual bool QueryContext(uint32 id, void** out);  // guess
     virtual void SetContext(cIGZUnknown* context);  // guess
+    virtual void AddObject(const cITSTerrainPaintEntry* object);  // guess
     virtual void ClearObjects();
     virtual void CopyObjects(std::vector<const cITSTerrainPaintEntry*>& objects);
     virtual void AddListedId(unsigned int id);
@@ -184,6 +190,10 @@ uint32 cTSNeighborDataImportExportContext::Release() {
 bool cTSNeighborDataImportExportContext::SetKey(const cGZPersistResourceKey& key) {
     mKey = key;
     return true;
+}
+
+void cTSNeighborDataImportExportContext::AddObject(const cITSTerrainPaintEntry* object) {
+    mObjects.push_back(cTSOverlayRef(object));
 }
 
 void cTSNeighborDataImportExportContext::ClearObjects() {
