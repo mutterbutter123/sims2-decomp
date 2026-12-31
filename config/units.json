@@ -5920,6 +5920,7 @@
    "?LoadUIScaleSetting@cGZWinMgrW32@@UAEXXZ": "a09719de",
    "?MainToUnscaled@cGZWinMgrW32@@UAEXAAJ0@Z": "a097163c",
    "?ResizeMainWindow@cGZWinMgrW32@@UAEXXZ": "a0971a55",
+   "?RunModalLoop@cGZWinMgrW32@@UAEJIPAVcIGZWin@@IJ@Z": "a09716fc",
    "?ScaleRect@cGZWinMgrW32@@UAEXAAUcRect@@@Z": "a0971035",
    "?ScreenToMain@cGZWinMgrW32@@UAEXAAJ0@Z": "a0971694",
    "?SetCursorPosition@cGZWinMgrW32@@UAEXJJ@Z": "a0971823",
@@ -14973,6 +14974,7 @@
   "functions": {
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBJG@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJG@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBJG@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBJG@std@@PAX@1@@Z": "a01d1480",
    "??$insert@U?$pair@JG@std@@$0A@@?$multimap@JGU?$less@J@std@@V?$allocator@U?$pair@$$CBJG@std@@@2@@std@@QAE?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJG@std@@@std@@@std@@@1@$$QAU?$pair@JG@1@@Z": "a04f1f00",
+   "??0cTSFamilyRelationship@@QAE@XZ": "a04f1fd0",
    "??1?$_Tree@V?$_Tmap_traits@JGU?$less@J@std@@V?$allocator@U?$pair@$$CBJG@std@@@2@$00@std@@@std@@QAE@XZ": "a01d1fd0",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJG@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
    "?GetChildIDs@cTSFamilyRelationship@@UAE_NPAV?$vector@GV?$allocator@G@std@@@std@@@Z": "a04f2e10",
@@ -21068,6 +21070,7 @@
    "?Tool101@cTSUserToolObject@@UAE_NPAVcITSObject@@@Z": "a067beaf",
    "?Tool92@cTSUserToolElevator@@UAE_NPAVcITSObject@@@Z": "a06a0511",
    "?Tool92@cTSUserToolObject@@UAE_NPAVcITSObject@@@Z": "a067b508",
+   "?Tool93@cTSUserToolElevator@@UAEXPAVcITSObject@@@Z": "a069bca2",
    "?Tool95@cTSUserToolElevator@@UAEXPAVcITSObject@@@Z": "a06a08cd",
    "?TryDirection@cTSUserToolObject@@UAE_NABH@Z": "a0681513",
    "?UpdateDirection@cTSUserToolObject@@QAEXABUcTSLocation@@@Z": "a067d1bd",
@@ -26476,6 +26479,7 @@
    "?DoWinProcMessage@cTSWinProcDressEmployeeDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06ef49c",
    "?GetUIScriptID@cTSWinProcDressEmployeeDialog@@UAEIXZ": "a06ef688",
    "?InitCASComponents@cTSWinProcDressEmployeeDialog@@QAE_NXZ": "a06ef3e3",
+   "?LoadOutfits@cTSWinProcDressEmployeeDialog@@QAEXXZ": "a06ef41f",
    "?OnOk@cTSWinProcDressEmployeeDialog@@UAE_NXZ": "a06ef7c4",
    "?OnPrevious@cTSWinProcDressEmployeeDialog@@QAE_NXZ": "a06ef78b",
    "?QueryInterface@cTSWinProcDressEmployeeDialog@@UAE_NIPAPAX@Z": "a06ef836",
@@ -29525,6 +29529,7 @@
   "functions": {
    "??$_Erase_head@V?$allocator@U?$_Tree_node@PAVcIGZWin@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@PAVcIGZWin@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@PAVcIGZWin@@PAX@std@@@1@@Z": "a01c024b",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@PAVcIGZWin@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@PAVcIGZWin@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@PAVcIGZWin@@PAX@std@@@1@PAU?$_Tree_node@PAVcIGZWin@@PAX@1@@Z": "a01c026b",
+   "??0cTSWinProcPanelLearnedBehaviors@@QAE@XZ": "a078c32b",
    "??1cTSWinProcPanelLearnedBehaviors@@UAE@XZ": "a078c3b8",
    "??_GcTSWinProcPanelLearnedBehaviors@@UAEPAXI@Z": "a078c434",
    "?DoMessage@cTSWinProcPanelLearnedBehaviors@@UAE_NPAVcIGZMessage2@@@Z": "a078c453",
@@ -29538,6 +29543,7 @@
    "?onCommand@cTSWinProcPanelLearnedBehaviors@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a078c6bf"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcPanelLearnedBehaviors@@QAE@XZ": "a0d67569",
    "__ehhandler$??1cTSWinProcPanelLearnedBehaviors@@UAE@XZ": "a0d18b50",
    "__ehhandler$?DoMessage@cTSWinProcPanelLearnedBehaviors@@UAE_NPAVcIGZMessage2@@@Z": "a0d2101d",
    "__ehhandler$?Init@cTSWinProcPanelLearnedBehaviors@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d55582"
