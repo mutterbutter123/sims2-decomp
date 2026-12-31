@@ -168,8 +168,9 @@ bool cHitResourceFactory::CreateInstance(cIGZPersistDBRecord& record, uint32 rii
         cRZAutoRefCount<cIGZPersistDBSerialRecord> serial;
         if (record.QueryInterface(0x51b11bd, reinterpret_cast<void**>(serial.AsPPObj())) &&
             resource->QueryInterface(riid, out)) {
-            if (resource->Read(serial, param, unknown))
-                result = true;
+            if (!resource->Read(serial, param, unknown))
+                return false;
+            result = true;
         }
     }
     return result;
