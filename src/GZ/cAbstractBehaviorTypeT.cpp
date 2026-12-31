@@ -1,4 +1,5 @@
 #include "cAbstractBehaviorTypeTImpl.h"
+#include "cIGeometryNode.h"
 
 // guess: the numbered methods below are placeholders. Their counts come from the game's virtual tables.
 #include "cAbstractBehaviorTypeTEntries.h"
@@ -215,261 +216,29 @@ public:
 }
 
 namespace nGZSceneGraph {
-class cILight : public nGZEvent::cIAbstractBehaviorType {
+class cIGeometryBuilder : public nGZEvent::cIAbstractBehaviorType {
 public:
-    virtual void Light15();
-    virtual void Light16();
-    virtual void Light17();
-    virtual void Light18();
-    virtual void Light19();
-    virtual void Light20();
-    virtual void Light21();
-    virtual void Light22();
-    virtual void Light23();
-    virtual void Light24();
-    virtual void Light25();
-    virtual void Light26();
-    virtual void Light27();
-    virtual void Light28();
-    virtual void Light29();
-    virtual void Light30();
-    virtual void Light31();
-    virtual void Light32();
-    virtual void Light33();
-    virtual void Light34();
-    virtual void Light35();
-    virtual void Light36();
-    virtual void Light37();
-    virtual void Light38();
-    virtual void Light39();
+    virtual void GeometryBuilder15();
+    virtual void GeometryBuilder16();
+    virtual void GeometryBuilder17();
 };
-class cIStandardLight : public nGZEvent::cIAbstractBehaviorType {
+class cIGeometryBuilderV : public virtual cIGeometryBuilder {};
+class cIExtension : public nGZEvent::cIAbstractBehaviorType {
 public:
-    virtual void StandardLight15();
-    virtual void StandardLight16();
-    virtual void StandardLight17();
-    virtual void StandardLight18();
-    virtual void StandardLight19();
-    virtual void StandardLight20();
-    virtual void StandardLight21();
-    virtual void StandardLight22();
-    virtual void StandardLight23();
-    virtual void StandardLight24();
-    virtual void StandardLight25();
-    virtual void StandardLight26();
-    virtual void StandardLight27();
-    virtual void StandardLight28();
-    virtual void StandardLight29();
-    virtual void StandardLight30();
-    virtual void StandardLight31();
-    virtual void StandardLight32();
-    virtual void StandardLight33();
-    virtual void StandardLight34();
-    virtual void StandardLight35();
-    virtual void StandardLight36();
-    virtual void StandardLight37();
-    virtual void StandardLight38();
-    virtual void StandardLight39();
-    virtual void StandardLight40();
-    virtual void StandardLight41();
-    virtual void StandardLight42();
-    virtual void StandardLight43();
-    virtual void StandardLight44();
-    virtual void StandardLight45();
-    virtual void StandardLight46();
-    virtual void StandardLight47();
-    virtual void StandardLight48();
-    virtual void StandardLight49();
-    virtual void StandardLight50();
-    virtual void StandardLight51();
-    virtual void StandardLight52();
-    virtual void StandardLight53();
-    virtual void StandardLight54();
-    virtual void StandardLight55();
-    virtual void StandardLight56();
-    virtual void StandardLight57();
+    virtual void Extension15();
+    virtual void Extension16();
+    virtual void Extension17();
+    virtual void Extension18();
+    virtual void Extension19();
+    virtual void Extension20();
+    virtual void Extension21();
+    virtual void Extension22();
+    virtual void Extension23();
+    virtual void Extension24();
+    virtual void Extension25();
+    virtual void Extension26();
 };
-class cIGeometryNode : public nGZEvent::cIAbstractBehaviorType {
-public:
-    virtual void GeometryNode15();
-    virtual void GeometryNode16();
-    virtual void GeometryNode17();
-    virtual void GeometryNode18();
-    virtual void GeometryNode19();
-    virtual void GeometryNode20();
-    virtual void GeometryNode21();
-    virtual void GeometryNode22();
-    virtual void GeometryNode23();
-    virtual void GeometryNode24();
-    virtual void GeometryNode25();
-    virtual void GeometryNode26();
-    virtual void GeometryNode27();
-    virtual void GeometryNode28();
-    virtual void GeometryNode29();
-    virtual void GeometryNode30();
-    virtual void GeometryNode31();
-    virtual void GeometryNode32();
-    virtual void GeometryNode33();
-    virtual void GeometryNode34();
-    virtual void GeometryNode35();
-    virtual void GeometryNode36();
-    virtual void GeometryNode37();
-    virtual void GeometryNode38();
-    virtual void GeometryNode39();
-    virtual void GeometryNode40();
-    virtual void GeometryNode41();
-    virtual void GeometryNode42();
-    virtual void GeometryNode43();
-    virtual void GeometryNode44();
-    virtual void GeometryNode45();
-    virtual void GeometryNode46();
-    virtual void GeometryNode47();
-    virtual void GeometryNode48();
-    virtual void GeometryNode49();
-};
-class cIGeometryBuilderV : public nGZEvent::cIAbstractBehaviorType {};
-class cIDrawStateLight : public nGZEvent::cIAbstractBehaviorType {
-public:
-    virtual void DrawStateLight15();
-    virtual void DrawStateLight16();
-    virtual void DrawStateLight17();
-    virtual void DrawStateLight18();
-    virtual void DrawStateLight19();
-    virtual void DrawStateLight20();
-    virtual void DrawStateLight21();
-    virtual void DrawStateLight22();
-    virtual void DrawStateLight23();
-    virtual void DrawStateLight24();
-    virtual void DrawStateLight25();
-    virtual void DrawStateLight26();
-    virtual void DrawStateLight27();
-    virtual void DrawStateLight28();
-    virtual void DrawStateLight29();
-    virtual void DrawStateLight30();
-    virtual void DrawStateLight31();
-    virtual void DrawStateLight32();
-    virtual void DrawStateLight33();
-    virtual void DrawStateLight34();
-    virtual void DrawStateLight35();
-    virtual void DrawStateLight36();
-    virtual void DrawStateLight37();
-    virtual void DrawStateLight38();
-    virtual void DrawStateLight39();
-    virtual void DrawStateLight40();
-    virtual void DrawStateLight41();
-    virtual void DrawStateLight42();
-};
-class cILinearFogLight : public nGZEvent::cIAbstractBehaviorType {
-public:
-    virtual void LinearFogLight15();
-    virtual void LinearFogLight16();
-    virtual void LinearFogLight17();
-    virtual void LinearFogLight18();
-    virtual void LinearFogLight19();
-    virtual void LinearFogLight20();
-    virtual void LinearFogLight21();
-    virtual void LinearFogLight22();
-    virtual void LinearFogLight23();
-    virtual void LinearFogLight24();
-    virtual void LinearFogLight25();
-    virtual void LinearFogLight26();
-    virtual void LinearFogLight27();
-    virtual void LinearFogLight28();
-    virtual void LinearFogLight29();
-    virtual void LinearFogLight30();
-    virtual void LinearFogLight31();
-    virtual void LinearFogLight32();
-    virtual void LinearFogLight33();
-    virtual void LinearFogLight34();
-    virtual void LinearFogLight35();
-    virtual void LinearFogLight36();
-    virtual void LinearFogLight37();
-    virtual void LinearFogLight38();
-    virtual void LinearFogLight39();
-    virtual void LinearFogLight40();
-    virtual void LinearFogLight41();
-    virtual void LinearFogLight42();
-};
-class cITextureLight : public nGZEvent::cIAbstractBehaviorType {
-public:
-    virtual void TextureLight15();
-    virtual void TextureLight16();
-    virtual void TextureLight17();
-    virtual void TextureLight18();
-    virtual void TextureLight19();
-    virtual void TextureLight20();
-    virtual void TextureLight21();
-    virtual void TextureLight22();
-    virtual void TextureLight23();
-    virtual void TextureLight24();
-    virtual void TextureLight25();
-    virtual void TextureLight26();
-    virtual void TextureLight27();
-    virtual void TextureLight28();
-    virtual void TextureLight29();
-    virtual void TextureLight30();
-    virtual void TextureLight31();
-    virtual void TextureLight32();
-    virtual void TextureLight33();
-    virtual void TextureLight34();
-    virtual void TextureLight35();
-    virtual void TextureLight36();
-    virtual void TextureLight37();
-    virtual void TextureLight38();
-    virtual void TextureLight39();
-    virtual void TextureLight40();
-    virtual void TextureLight41();
-    virtual void TextureLight42();
-};
-class cIShape : public nGZEvent::cIAbstractBehaviorType {
-public:
-    virtual void Shape15();
-    virtual void Shape16();
-    virtual void Shape17();
-    virtual void Shape18();
-    virtual void Shape19();
-    virtual void Shape20();
-    virtual void Shape21();
-    virtual void Shape22();
-    virtual void Shape23();
-    virtual void Shape24();
-    virtual void Shape25();
-    virtual void Shape26();
-    virtual void Shape27();
-    virtual void Shape28();
-    virtual void Shape29();
-    virtual void Shape30();
-    virtual void Shape31();
-    virtual void Shape32();
-    virtual void Shape33();
-    virtual void Shape34();
-    virtual void Shape35();
-    virtual void Shape36();
-    virtual void Shape37();
-    virtual void Shape38();
-    virtual void Shape39();
-    virtual void Shape40();
-    virtual void Shape41();
-    virtual void Shape42();
-    virtual void Shape43();
-    virtual void Shape44();
-    virtual void Shape45();
-    virtual void Shape46();
-    virtual void Shape47();
-    virtual void Shape48();
-    virtual void Shape49();
-    virtual void Shape50();
-    virtual void Shape51();
-    virtual void Shape52();
-    virtual void Shape53();
-    virtual void Shape54();
-    virtual void Shape55();
-    virtual void Shape56();
-    virtual void Shape57();
-    virtual void Shape58();
-    virtual void Shape59();
-    virtual void Shape60();
-};
+class cExtensionV : public virtual cIExtension {};
 class cIDisplayList : public nGZEvent::cIAbstractBehaviorType {
 public:
     virtual void DisplayList15();
@@ -550,6 +319,74 @@ public:
     virtual void TextureManager28();
 };
 }
+
+class cIEdithObjectAggregate : public cIGZUnknown {
+public:
+    virtual void AggUnknown0c();  // guess
+    virtual void AggUnknown10();  // guess
+    virtual void AggUnknown14();  // guess
+    virtual void AggUnknown18();  // guess
+    virtual bool AggUnknown1c(void* ref);  // guess
+    virtual bool AggUnknown20(void* ref);  // guess
+    virtual void AggUnknown24();  // guess
+    virtual void AggUnknown28();  // guess
+    virtual void AggUnknown2c();  // guess
+    virtual void AggUnknown30(uint32 value);  // guess
+    virtual void AggUnknown34();  // guess
+    virtual void AggUnknown38(uint32 value);  // guess
+    virtual bool AggUnknown3c(void* elem, void* node, int& code);  // guess
+    virtual void AggUnknown40(void* elem, void* node);  // guess
+    virtual void AggUnknown44();  // guess
+    virtual void AggUnknown48(uint32 value);  // guess
+    virtual void AggUnknown4c(uint32 value);  // guess
+};
+
+namespace nTSSG {
+// guess: the methods of its own (slots 66 to 134) are left out, nothing here calls them.
+class cIObject : public virtual cIEdithObjectAggregate, public nGZSceneGraph::cIBoundedNode {};
+class cIObjectV : public virtual cIObject {};
+}
+
+class cTSCameraControllerManager;
+struct cTSCameraSpec;
+struct cVector3;
+struct cQuaternion;
+class cIGZIStream;
+class cIGZOStream;
+class cIGZMessage2;
+namespace nGZEvent {
+class cIInputDeviceMap;
+}
+
+class cITSCameraGenericController : public virtual nGZEvent::cIAbstractBehaviorType {
+public:
+    virtual bool Init() = 0;
+    virtual bool Shutdown() = 0;
+    virtual void SetManager(cTSCameraControllerManager* manager) = 0;
+    virtual void SetName(const char* name) = 0;
+    virtual void SetCameraSpec(const cTSCameraSpec& spec) = 0;
+    virtual void SetActive(bool active, const nGZSceneGraph::cIViewerRefNode* viewer) = 0;
+    virtual void SetFocus(bool focus) = 0;
+    virtual void Reset() = 0;
+    virtual void OnUpdateTargetSet(nGZSceneGraph::cIViewerRefNode* viewer) = 0;
+    virtual void Update(unsigned long time, nGZSceneGraph::cIViewerRefNode* viewer) = 0;
+    virtual bool SaveToStream(cIGZOStream* stream) = 0;
+    virtual bool LoadFromStream(cIGZIStream* stream) = 0;
+    virtual const char* Name() = 0;
+    virtual void FillDeviceMap(nGZEvent::cIInputDeviceMap* map) = 0;
+    virtual cVector3 Translation() = 0;
+    virtual cQuaternion Orientation() = 0;
+    virtual bool HasNamedParam(const char* name) = 0;
+    virtual bool GetNamedParam(const char* name, float* value) = 0;
+    virtual float FOV() = 0;
+};
+
+class cIGZMessageTarget2 : public cIGZUnknown {
+public:
+    virtual bool DoMessage(cIGZMessage2* message) = 0;
+};
+
+class cGenericControllerV : public virtual cITSCameraGenericController, public virtual cIGZMessageTarget2 {};
 
 class cITSCameraSmoothFirstPersonController : public nGZEvent::cIAbstractBehaviorType {};
 class cITSConfigDeviceSettings : public nGZEvent::cIAbstractBehaviorType {};
@@ -960,3 +797,104 @@ template bool nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, nGZEven
 template bool nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, nGZEvent::cRefMultiThreaded>::Behavior06(
     uint32, uint32, uint32);
 
+// The bases ending in V inherit their interface virtually.
+template void nGZEvent::cAbstractBehaviorTypeT<nTSSG::cIObjectV, nGZEvent::cRefSingleThreaded>::Behavior05(
+    uint32, uint32, const nGZEvent::cIEventHeader&);
+template bool nGZEvent::cAbstractBehaviorTypeT<nTSSG::cIObjectV, nGZEvent::cRefSingleThreaded>::Behavior06(
+    uint32, uint32, uint32);
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nTSSG::cIObjectV, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nTSSG::cIObjectV, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nTSSG::cIObjectV, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cExtensionV, nGZEvent::cRefSingleThreaded>::Behavior05(
+    uint32, uint32, const nGZEvent::cIEventHeader&);
+template bool nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cExtensionV, nGZEvent::cRefSingleThreaded>::Behavior06(
+    uint32, uint32, uint32);
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cExtensionV, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cExtensionV, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template uint32 nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cExtensionV, nGZEvent::cRefSingleThreaded>::NumAttributes();
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryBuilderV, nGZEvent::cRefSingleThreaded>::Behavior05(
+    uint32, uint32, const nGZEvent::cIEventHeader&);
+template bool nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryBuilderV, nGZEvent::cRefSingleThreaded>::Behavior06(
+    uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<cGenericControllerV, nGZEvent::cRefSingleThreaded>::Behavior05(
+    uint32, uint32, const nGZEvent::cIEventHeader&);
+template bool nGZEvent::cAbstractBehaviorTypeT<cGenericControllerV, nGZEvent::cRefSingleThreaded>::Behavior06(
+    uint32, uint32, uint32);
+template nGZEvent::cAttributeInfo nGZEvent::cAbstractBehaviorTypeT<cGenericControllerV, nGZEvent::cRefSingleThreaded>::AttributeInfo(unsigned long);
+template nGZEvent::cAttributeIDList nGZEvent::cAbstractBehaviorTypeT<cGenericControllerV, nGZEvent::cRefSingleThreaded>::AttributeIDs();
+template uint32 nGZEvent::cAbstractBehaviorTypeT<cGenericControllerV, nGZEvent::cRefSingleThreaded>::NumAttributes();
+
+template void nGZEvent::cAbstractBehaviorTypeT<nGZEvent::cIAbstractBehaviorType, nGZEvent::cRefMultiThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIDraw2D, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, nGZEvent::cRefMultiThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, nGZEvent::cRefMultiThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIDeviceDX, nGZEvent::cRefMultiThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nTSSG::cITSSGSystem, nGZEvent::cRefMultiThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nTSSG::cICameraEffectsSupport, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cILight, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIStandardLight, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cICompositionTreeNode, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cITransformNode, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cExtensionV, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryNode, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryBuilderV, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIDrawStateLight, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cILinearFogLight, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cITextureLight, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIExplicitBoundNode, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cISceneNode, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIResourceNode, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cILooseOctreePartitionNode, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIShapeRefNode, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIShape, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cILightRefNode, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIObjectGraphNode, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIViewerRefNode, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIViewerRefNodeRecursive, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIDisplayList, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIMaterialManager, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cITextureManager, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<cGenericControllerV, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<cITSCameraSmoothFirstPersonController, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<cITSConfigDeviceSettings, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIRenderableNode, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<cITSCameraControllerManager, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<cITSConfigurationChangeManager, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
+template void nGZEvent::cAbstractBehaviorTypeT<nTSSG::cIObjectV, nGZEvent::cRefSingleThreaded>::Behavior03(
+    uint32, uint32, uint32, uint32);
