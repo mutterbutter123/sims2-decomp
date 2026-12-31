@@ -563,7 +563,7 @@ public:
 
     unsigned char InternalSetDocument(const std::string& data, const cRZString& url, bool unknown);
     bool InternalParseNewDocument();  // guess
-    void SetHTMLPaintArea();  // guess
+    bool SetHTMLPaintArea();  // guess
     void NotifyLayoutChanged();  // guess
     void SetScrollBarSizes(bool update);  // guess
     void Refresh();  // guess
@@ -1046,6 +1046,18 @@ void cGZWinHTML::GetGutters(long& left, long& top, long& right, long& bottom) {
     top = mGutterTop;
     right = mGutterRight;
     bottom = mGutterBottom;
+}
+
+bool cGZWinHTML::SetHTMLPaintArea() {
+    cRZRect oldArea = mPaintArea;
+    mPaintArea = mUnknown34;
+    mPaintArea.mLeft += mGutterLeft;
+    mPaintArea.mRight -= mGutterRight;
+    mPaintArea.mTop += mGutterTop;
+    mPaintArea.mBottom -= mGutterBottom;
+    mScrollArea.mRight = mScrollArea.mLeft - mPaintArea.mLeft + mPaintArea.mRight;
+    mScrollArea.mBottom = mScrollArea.mTop - mPaintArea.mTop + mPaintArea.mBottom;
+    return !(oldArea == mPaintArea);
 }
 
 void cGZWinHTML::SetGutters(long left, long top, long right, long bottom) {

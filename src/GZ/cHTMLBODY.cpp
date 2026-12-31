@@ -26,10 +26,19 @@ public:
     long mWidth;          // guess
 };
 
-class cHTMLImageSource;
+class cHTMLBODY;
+class cHTMLImageRequester;
 class cRZString;
 
-class cIGZBuffer : public cIGZUnknown {};  // guess
+class cIGZBuffer : public cIGZUnknown {
+public:
+    virtual void ImageRequesterDone(cHTMLBODY* body);  // guess: the game calls vtable slot 2 on the background buffer
+};
+
+class cHTMLImageSource {  // guess
+public:
+    virtual void DetachRequester(cHTMLImageRequester* requester) = 0;  // guess: vtable slot 0
+};
 
 class cHTMLImageRequester {  // guess
 public:
@@ -68,8 +77,12 @@ public:
     virtual void Layout(cHTMLDrawContext& context);
     virtual void BeginImageDownload(cHTMLImageSource* source);
     virtual bool SetBitmap(cIGZBuffer* buffer, const cRZString* url, void* data);
+    void SetBackgroundColor(uint32* color);  // guess
 
-    uint32 mUnknown2C[4];                      // guess
+    uint32* mpBackgroundColor;                // guess
+    uint32 mLinkColor;                         // guess
+    uint32 mVisitedColor;                      // guess
+    uint32 mActiveColor;                       // guess
     cRZAutoRefCount<cIGZBuffer> mpBackground;  // guess
     cHTMLImageSource* mpImageSource;           // guess
     uint32 mUnknown44;                         // guess
@@ -77,6 +90,15 @@ public:
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cHTMLBODY::cHTMLBODY() {}
+
+cHTMLBODY::~cHTMLBODY() {
+    if (mpImageSource)
+        mpImageSource->DetachRequester(static_cast<cHTMLImageRequester*>(this));  // guess
+    if (mpBackgroundColor) {
+        delete mpBackgroundColor;
+        mpBackgroundColor = 0;
+    }
+}
 
 void cHTMLBODY::Layout(cHTMLDrawContext& context) {
     context.Prepare();
@@ -91,4 +113,15 @@ void cHTMLBODY::BeginImageDownload(cHTMLImageSource* source) {
 bool cHTMLBODY::SetBitmap(cIGZBuffer* buffer, const cRZString* url, void* data) {
     mpBackground = buffer;
     return false;
+}
+
+// The game keeps an if/else diamond here (and moves the new'd pointer through edx)
+// that MSVC 14.40 collapses; the null-check on a throwing new is a constant-true guard.
+// Not matching yet
+void cHTMLBODY::SetBackgroundColor(uint32* color) {
+    uint32* block = new uint32;
+    if (block != 0)
+        *block = 0xff000000;  // guess: default the game writes before overwriting it
+    mpBackgroundColor = block;
+    *mpBackgroundColor = *color;
 }

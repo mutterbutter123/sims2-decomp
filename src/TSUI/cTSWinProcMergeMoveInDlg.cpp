@@ -292,7 +292,7 @@ class cTSWinProcMergeMoveInChoiceDialog : public cRZWinProc4,
                                           public cIGZWinMessageFilter {
 public:
     cTSWinProcMergeMoveInChoiceDialog();
-    virtual ~cTSWinProcMergeMoveInChoiceDialog();
+    virtual ~cTSWinProcMergeMoveInChoiceDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -310,13 +310,13 @@ public:
     cWinPtr<cIGZWinButton> mMergeButton;  // guess
     cWinPtr<cIGZWinButton> mMoveInButton;  // guess
     cWinPtr<cIGZWinButton> mOkButton;     // guess
-    uint32 mUnknown24;                    // guess
+    cWinPtr<cIGZUnknown> mUnknown24;      // guess
     cRZAutoRefCount<cIGZWin> mDialog;     // guess
 };
 
 cTSWinProcMergeMoveInChoiceDialog::cTSWinProcMergeMoveInChoiceDialog() {}  // guess
 
-cTSWinProcMergeMoveInChoiceDialog::~cTSWinProcMergeMoveInChoiceDialog() {}
+cTSWinProcMergeMoveInChoiceDialog::~cTSWinProcMergeMoveInChoiceDialog() throw() {}
 
 bool cTSWinProcMergeMoveInChoiceDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
