@@ -1,18 +1,9 @@
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cRZRect.h"
 
 class cIGZString;
-
-struct cGZMessage {  // guess
-    uint32 mType;
-};
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
 
 struct cRZSize {  // guess
     long mWidth;

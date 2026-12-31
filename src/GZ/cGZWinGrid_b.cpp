@@ -1,15 +1,11 @@
 #include "IGZUnknown.h"
 #include "cRZString.h"
+#include "cGZMessage.h"
 #include <list>
 #include <map>
 #include <cmath>
 #include <string.h>
 
-struct cGZMessage {  // guess
-    uint32 mType;
-    uint32 mData1;
-    uint32 mData2;
-};
 class cIGZBuffer;
 
 template <class T>

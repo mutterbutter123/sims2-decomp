@@ -2,10 +2,7 @@
 
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;
-};
+#include "cGZMessage.h"
 
 struct cRZRect {  // guess
     cRZRect() {}

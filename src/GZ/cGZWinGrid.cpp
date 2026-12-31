@@ -1,16 +1,11 @@
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
 #include <list>
 #include <map>
 #include <string>
 #include <string.h>
 #include <vector>
 
-struct cGZMessage {  // guess
-    long mUnknown00;  // guess
-    long mUnknown04;  // guess
-    long mUnknown08;  // guess
-    long mUnknown0C;  // guess
-};
 void* FastAllocate(uint32 size);  // guess
 
 class cGZWinGridCellPool {  // guess
@@ -1080,10 +1075,10 @@ bool cGZWinGrid::OnMouseWheel(long x, long y, uint32 keys, long delta) {
 bool cGZWinGrid::OnKeyUp(uint32 key, uint32 modifiers) {
     if (key == 0x1b) {
         cGZMessage message;
-        message.mUnknown0C = 0;
-        message.mUnknown00 = 6;
-        message.mUnknown04 = 0x1b;
-        message.mUnknown08 = modifiers;
+        message.mData3 = 0;
+        message.mType = 6;
+        message.mData1 = 0x1b;
+        message.mData2 = modifiers;
         return Win167(mUnknown5C, &message);
     }
     return true;

@@ -1,12 +1,6 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {
-    uint32 mType;
-    uint32 mID;
-    uint32 mData1;
-    uint32 mData2;
-};
+#include "cGZMessage.h"
 
 struct cRZRect {  // guess
     long Width() const { return mRight - mLeft; }
@@ -103,11 +97,6 @@ public:
 };
 
 cIGZMessageSink* GetGZMessageSink();  // guess
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(const cGZMessage& message);  // guess
-};
 
 cIGZMessageTarget* GetMessageTarget();  // guess
 
