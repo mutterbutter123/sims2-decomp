@@ -187,6 +187,18 @@ short cTSUserToolUndoableObjectModelSwap::GetModel(cITSObject* object) {
     return object->Object19(0);
 }
 
+void cTSUserToolUndoableObjectModelSwap::SetModel(cITSObject* object, short model) {
+    struct Local {  // guess
+        short model;
+        int flags;
+        short pad;
+    } local;
+    local.model = model;
+    local.flags = 0;
+    local.pad = 0;
+    object->Object238(0x2f, (short)object->GetID(), 0, 0, 0);
+}
+
 void cTSUserToolUndoableObjectModelSwap::ReverseAll() {
     for (std::vector<cVariantRef>::iterator it = mSwaps.begin(); it != mSwaps.end(); ++it) {
         cITSObject* object = it->mObject;
