@@ -152,7 +152,7 @@ class cITSWinProcAspirationScorePopup : public cIGZUnknown {};  // guess
 
 class cTSWinProcAspirationScorePopup : public cTSWinProcPopup, public cITSWinProcAspirationScorePopup {
 public:
-    cTSWinProcAspirationScorePopup();
+    cTSWinProcAspirationScorePopup(uint32 scriptID);
     virtual ~cTSWinProcAspirationScorePopup();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -174,7 +174,7 @@ public:
 };
 
 // Not matching yet
-cTSWinProcAspirationScorePopup::cTSWinProcAspirationScorePopup() {}  // guess
+cTSWinProcAspirationScorePopup::cTSWinProcAspirationScorePopup(uint32 scriptID) : mScriptID(scriptID) {}
 
 cTSWinProcAspirationScorePopup::~cTSWinProcAspirationScorePopup() {}
 

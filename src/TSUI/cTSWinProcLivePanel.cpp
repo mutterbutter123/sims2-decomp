@@ -58,6 +58,13 @@ public:
     T* mPtr;
 };
 
+struct cRZRect {  // guess
+    int mLeft;    // guess
+    int mTop;     // guess
+    int mRight;   // guess
+    int mBottom;  // guess
+};
+
 class cIGZWin : public cIGZUnknown {  // guess
 public:
     virtual void Win03();
@@ -96,7 +103,7 @@ public:
     virtual void Win36();
     virtual void Win37();
     virtual cIGZWin* GetChildByID(uint32 id);  // guess
-    virtual void Win39();
+    virtual cIGZWin* FindChild(uint32 id);  // guess
     virtual void GetArea(long* area);  // guess
     virtual void Win41();
     virtual void Win42();
@@ -109,14 +116,14 @@ public:
     virtual int GetWidth();  // guess
     virtual int GetHeight();  // guess
     virtual int GetLeft();  // guess
-    virtual void Win52();
+    virtual int GetTop();  // guess
     virtual int GetRight();  // guess
     virtual void Win54();
     virtual void Win55();
     virtual void Win56();
     virtual void Win57();
     virtual void Win58();
-    virtual void Win59();
+    virtual const cRZRect& GetScreenArea();  // guess
     virtual void SetWidth(int width);  // guess
     virtual void SetHeight(int height);  // guess
     virtual void Win62();
@@ -811,16 +818,78 @@ public:
     virtual void SetSim(uint16 id);  // guess
 };
 
-class cITSPopupWindow : public cIGZUnknown {  // guess
+class cITSWinProcPopup : public cIGZUnknown {  // guess
 public:
-    virtual void Popup03();
+    virtual bool Load();  // guess
     virtual void Popup04();
     virtual void Hide();  // guess
+    virtual void Show();  // guess
+    virtual void Popup07();
+    virtual void SetPosition(int left, int top, int width);  // guess
+    virtual void SetOwner(cIGZWin* window);                  // guess
+    virtual void SetTargetArea(const cRZRect& area);         // guess
+    virtual void Popup11();
+    virtual void Popup12();
+    virtual void Popup13();
+    virtual void Popup14();
+    virtual void Popup15();
+    virtual void ShowDelayed(cIGZWin* target, uint32 delay);  // guess
+    virtual void SetOffset(int offset);                       // guess
 };
 
-class cITSPopup : public cIGZUnknown {  // guess
+class cTSWinProcPopup : public cRZWinProc4, public cITSWinProcPopup {
 public:
-    virtual cITSPopupWindow* GetWindow();  // guess
+    cTSWinProcPopup();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual ~cTSWinProcPopup();
+    uint32 mPopupData[33];  // guess
+};
+
+class cITSWinProcAspirationScorePopup : public cIGZUnknown {  // guess
+public:
+    virtual cITSWinProcPopup* AsPopup();  // guess
+};
+
+class cTSWinProcAspirationScorePopup : public cTSWinProcPopup, public cITSWinProcAspirationScorePopup {
+public:
+    cTSWinProcAspirationScorePopup(uint32 scriptID);
+    virtual ~cTSWinProcAspirationScorePopup();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    uint32 mScoreData[11];  // guess
+};
+
+class cITSWinProcInfluenceScorePopup : public cIGZUnknown {  // guess
+public:
+    virtual cITSWinProcPopup* AsPopup();  // guess
+};
+
+class cTSWinProcInfluenceScorePopup : public cTSWinProcPopup, public cITSWinProcInfluenceScorePopup {
+public:
+    cTSWinProcInfluenceScorePopup(uint32 scriptID);
+    virtual ~cTSWinProcInfluenceScorePopup();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    uint32 mScoreData[9];  // guess
+};
+
+class cITSWinProcLTAScorePopup : public cIGZUnknown {  // guess
+public:
+    virtual cITSWinProcPopup* AsPopup();  // guess
+};
+
+class cTSWinProcLTAScorePopup : public cTSWinProcPopup, public cITSWinProcLTAScorePopup {
+public:
+    cTSWinProcLTAScorePopup(uint32 scriptID);
+    virtual ~cTSWinProcLTAScorePopup();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    uint32 mScoreData[11];  // guess
 };
 
 class cITSRewardsSubPanel : public cIGZUnknown {  // guess
@@ -966,14 +1035,14 @@ public:
     void UpdateAgeState();                               // guess
 
     uint32 mUnknownbc[47];                  // guess
-    cITSPopup* mInfluencePopup;             // guess
-    cITSPopup* mMoodPopup;                  // guess
-    cITSPopup* mAspirationPopup;            // guess
+    cWinPtr<cITSWinProcAspirationScorePopup> mInfluencePopup;  // guess
+    cWinPtr<cITSWinProcInfluenceScorePopup> mMoodPopup;        // guess
+    cWinPtr<cITSWinProcLTAScorePopup> mAspirationPopup;        // guess
     uint32 mUnknown184[29];                 // guess
     cIGZWin* mNormalBackground;             // guess
     cIGZWin* mPetBackground;                // guess
-    cIGZWin* mAspirationWindow;             // guess
-    cIGZWin* mRewardsWindow;                // guess
+    cWinPtr<cIGZWin> mAspirationWindow;     // guess
+    cWinPtr<cIGZWin> mRewardsWindow;        // guess
     cIGZWinButton* mRewardsButton;          // guess
     uint32 mUnknown20c[5];                  // guess
     cIGZWin* mScoreWindow;                  // guess
@@ -1357,16 +1426,103 @@ void cTSWinProcLivePanel::ShowPetBackground(bool show) {
     if (mNormalBackground) mNormalBackground->SetFlag(1, !mbPetBackground);
 }
 
+void cTSWinProcLivePanel::ShowInfluencePopup() {
+    if (!GetWin()) return;
+    if (!mInfluencePopup) {
+        mInfluencePopup = new cTSWinProcAspirationScorePopup(0);
+        if (mInfluencePopup && !mInfluencePopup->AsPopup()->Load()) mInfluencePopup = 0;
+    }
+    if (!mInfluencePopup) return;
+    cIGZWin* window = GetWin()->FindChild(0xcd8b8b20);
+    if (window) {
+        int left = window->GetScreenArea().mLeft;
+        int bottom = window->GetScreenArea().mBottom;
+        int width = window->GetWidth();
+        mInfluencePopup->AsPopup()->SetPosition(left, bottom, width);
+    }
+    window = GetWin()->FindChild(0xbb0001);
+    if (window) mInfluencePopup->AsPopup()->SetTargetArea(window->GetScreenArea());
+    mInfluencePopup->AsPopup()->SetOwner(GetWin());
+    int offset = 0;
+    if (mRewardsWindow && mRewardsWindow->IsVisible()) {
+        offset = mAspirationWindow->GetTop() - mRewardsWindow->GetTop();
+    }
+    mInfluencePopup->AsPopup()->SetOffset(offset);
+    if (window) {
+        mInfluencePopup->AsPopup()->ShowDelayed(window, 500);
+    } else {
+        mInfluencePopup->AsPopup()->Show();
+    }
+}
+
+void cTSWinProcLivePanel::ShowMoodPopup() {
+    if (!GetWin()) return;
+    if (!mMoodPopup) {
+        mMoodPopup = new cTSWinProcInfluenceScorePopup(0);
+        if (mMoodPopup && !mMoodPopup->AsPopup()->Load()) mMoodPopup = 0;
+    }
+    if (!mMoodPopup) return;
+    cIGZWin* window = GetWin()->FindChild(0x8e9b1ab7);
+    if (window) {
+        int left = window->GetScreenArea().mLeft;
+        int bottom = window->GetScreenArea().mBottom;
+        int width = window->GetWidth();
+        mMoodPopup->AsPopup()->SetPosition(left, bottom, width);
+    }
+    window = GetWin()->FindChild(0xcc0001);
+    if (window) mMoodPopup->AsPopup()->SetTargetArea(window->GetScreenArea());
+    mMoodPopup->AsPopup()->SetOwner(GetWin());
+    int offset = 0;
+    if (mRewardsWindow && mRewardsWindow->IsVisible()) {
+        offset = mAspirationWindow->GetTop() - mRewardsWindow->GetTop();
+    }
+    mMoodPopup->AsPopup()->SetOffset(offset);
+    if (window) {
+        mMoodPopup->AsPopup()->ShowDelayed(window, 500);
+    } else {
+        mMoodPopup->AsPopup()->Show();
+    }
+}
+
+void cTSWinProcLivePanel::ShowAspirationPopup() {
+    if (!GetWin()) return;
+    if (!mAspirationPopup) {
+        mAspirationPopup = new cTSWinProcLTAScorePopup(0);
+        if (mAspirationPopup && !mAspirationPopup->AsPopup()->Load()) mAspirationPopup = 0;
+    }
+    if (!mAspirationPopup) return;
+    cIGZWin* window = GetWin()->FindChild(0x8e9b1ab8);
+    if (window) {
+        int left = window->GetScreenArea().mLeft;
+        int bottom = window->GetScreenArea().mBottom;
+        int width = window->GetWidth();
+        mAspirationPopup->AsPopup()->SetPosition(left, bottom, width);
+    }
+    window = GetWin()->FindChild(0xaa0001);
+    if (window) mAspirationPopup->AsPopup()->SetTargetArea(window->GetScreenArea());
+    mAspirationPopup->AsPopup()->SetOwner(GetWin());
+    int offset = 0;
+    if (mRewardsWindow && mRewardsWindow->IsVisible()) {
+        offset = mAspirationWindow->GetTop() - mRewardsWindow->GetTop();
+    }
+    mAspirationPopup->AsPopup()->SetOffset(offset);
+    if (window) {
+        mAspirationPopup->AsPopup()->ShowDelayed(window, 500);
+    } else {
+        mAspirationPopup->AsPopup()->Show();
+    }
+}
+
 void cTSWinProcLivePanel::HideAspirationPopup() {
-    if (mAspirationPopup) mAspirationPopup->GetWindow()->Hide();
+    if (mAspirationPopup) mAspirationPopup->AsPopup()->Hide();
 }
 
 void cTSWinProcLivePanel::HideInfluencePopup() {
-    if (mInfluencePopup) mInfluencePopup->GetWindow()->Hide();
+    if (mInfluencePopup) mInfluencePopup->AsPopup()->Hide();
 }
 
 void cTSWinProcLivePanel::HideMoodPopup() {
-    if (mMoodPopup) mMoodPopup->GetWindow()->Hide();
+    if (mMoodPopup) mMoodPopup->AsPopup()->Hide();
 }
 
 uint32 cTSWinProcLivePanel::GetAspirationCount() {
