@@ -2,28 +2,15 @@
 #include <utility>
 
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
-
-struct cGZMessage {  // guess
-    uint32 mType;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {};  // guess
 
 class cIGZWinMessageFilter : public cIGZUnknown {
 public:
     virtual bool DoMessage(cIGZWin* window, cGZMessage& message) = 0;
-};
-
-// Owning pointer whose destructor releases the object.
-template <class T>
-class cWinPtr {  // guess
-public:
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    T* mPtr;
 };
 
 typedef std::pair<cRZAutoRefCount<cIGZWin>, cWinPtr<cIGZUnknown> > cThumbnailItem;  // guess

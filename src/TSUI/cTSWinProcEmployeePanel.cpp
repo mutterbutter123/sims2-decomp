@@ -1,16 +1,9 @@
 // cTSWinProcEmployeePanel: the panel that shows a business owner's employees.
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {};  // guess
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:

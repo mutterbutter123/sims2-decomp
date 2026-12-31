@@ -1,65 +1,15 @@
 // cTSWinProcFileThumbnail: one file in a file thumbnail grid.
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cIGZBuffer : public cIGZUnknown {};  // guess
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void WinUnknown03();
-    virtual void WinUnknown04();
-    virtual void WinUnknown05();
-    virtual void WinUnknown06();
-    virtual void WinUnknown07();
-    virtual void WinUnknown08();
-    virtual void WinUnknown09();
-    virtual void WinUnknown10();
-    virtual void WinUnknown11();
-    virtual void WinUnknown12();
-    virtual void WinUnknown13();
-    virtual void WinUnknown14();
-    virtual void WinUnknown15();
-    virtual void WinUnknown16();
-    virtual void WinUnknown17();
-    virtual void WinUnknown18();
-    virtual void WinUnknown19();
-    virtual void WinUnknown20();
-    virtual void WinUnknown21();
-    virtual void WinUnknown22();
-    virtual void WinUnknown23();
-    virtual void WinUnknown24();
-    virtual void WinUnknown25();
-    virtual void WinUnknown26();
-    virtual void WinUnknown27();
-    virtual void WinUnknown28();
-    virtual void WinUnknown29();
-    virtual void WinUnknown30();
-    virtual void WinUnknown31();
-    virtual void WinUnknown32();
-    virtual void WinUnknown33();
-    virtual void WinUnknown34();
-    virtual void WinUnknown35();
-    virtual void WinUnknown36();
-    virtual void WinUnknown37();
-    virtual void WinUnknown38();
-    virtual void WinUnknown39();
-    virtual void WinUnknown40();
-    virtual void WinUnknown41();
-    virtual void WinUnknown42();
-    virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
-};
 
 class cIGZWinBMP : public cIGZUnknown {  // guess
 public:
     virtual cIGZWin* AsIGZWin();                    // guess
     virtual void SetImage(cIGZBuffer* image);       // guess
     virtual bool GetImage(uint32 iid, void** out);  // guess
-};
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
 };
 
 // Owning pointer whose out-parameter accessor drops the old reference.
@@ -160,8 +110,8 @@ bool cTSWinProcFileThumbnail::QueryInterface(uint32 id, void** out) {
 
 bool cTSWinProcFileThumbnail::onAttach(cIGZWin* window, const cGZMessage& message) {
     if (!cTSWinProcGridThumbnail::onAttach(window, message)) return false;
-    mWindow->GetChildAsRecursive(1, 0xc12cea13, mBitmap.AsPPVoid());
-    mWindow->GetChildAsRecursive(6, 0xc12cea13, mText.AsPPVoid());
+    mWindow->GetChildAs(1, 0xc12cea13, mBitmap.AsPPVoid());
+    mWindow->GetChildAs(6, 0xc12cea13, mText.AsPPVoid());
     if (mBitmap) mBitmap->GetImage(0x20732180, mMask.AsPPVoid());
     return true;
 }

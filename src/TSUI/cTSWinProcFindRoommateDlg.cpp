@@ -2,6 +2,7 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cGZMessage.h"
 
 class cIGZWin;
 class cITSSimDescription : public cIGZUnknown {  // guess
@@ -44,13 +45,6 @@ public:
     virtual void D35();        // guess
     virtual void D36();        // guess
     virtual bool GetName(cIGZString* name);  // guess
-};
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
 };
 
 #define WIN_V(n) virtual void Win##n();
