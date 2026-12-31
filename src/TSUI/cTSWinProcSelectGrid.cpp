@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <vector>
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
 
 class cTSInventory {  // guess
 public:
@@ -11,11 +12,6 @@ public:
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
     virtual void Proc03();
-};
-
-class cIGZMessageTarget : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(void* message);  // guess
 };
 
 class cITSWinProcGrid : public cIGZUnknown {  // guess

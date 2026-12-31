@@ -1,13 +1,8 @@
 // cTSWinProcSimBioPopup: popup with a sim's biography.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cRZRect.h"
 
 class cITSSimulatorMode {  // guess
 public:
@@ -256,13 +251,6 @@ public:
     virtual void Proc23();
     virtual void Proc24();
     uint32 mRefCount;  // guess
-};
-
-struct cRZRect {  // guess
-    int left;
-    int top;
-    int right;
-    int bottom;
 };
 
 class cITSWinProcPopup : public cIGZUnknown {  // guess

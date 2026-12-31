@@ -1,5 +1,6 @@
 // cTSWinProcSceneGraph: the window that holds the game's scene graph views.
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
 
@@ -344,17 +345,6 @@ public:
     virtual cIGZWindowManager* GetWindowManager();  // guess
 };
 cIGZMessageSink* GetGZMessageSink();
-
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual void Message03();  // guess
-    virtual uint32 GetType();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
 
 class cTSMessageRegistration {
 public:
