@@ -31752,6 +31752,7 @@
  "src/TSUI/cTSWinProcUCPSubPanel.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcUCPSubPanel@@QAE@XZ": "a0671ce6",
    "??_GcTSWinProcUCPSubPanel@@UAEPAXI@Z": "a0671f80",
    "?Init@cTSWinProcUCPSubPanel@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a067382b",
    "?IsShown@cTSWinProcUCPSubPanel@@UAE_NXZ": "a06729ec",
@@ -31759,7 +31760,9 @@
    "?SetVisible@cTSWinProcUCPSubPanel@@UAEX_N@Z": "a0672d26",
    "?Shutdown@cTSWinProcUCPSubPanel@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a067434e"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??0cTSWinProcUCPSubPanel@@QAE@XZ": "a0d56a24"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcUITool.cpp": {
