@@ -3,6 +3,7 @@
 #include <vector>
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 struct cGZPersistResourceKey {
     uint32 type;        // guess
@@ -87,12 +88,6 @@ public:
     virtual void Message04();
     virtual void SetType(uint32 type);  // guess
     char mData[0x28];
-};
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
 };
 
 class cTSMessageServer {  // guess
@@ -231,11 +226,6 @@ public:
     virtual bool CreateInstance(uint32 type, uint32 riid, void** out, uint32 param, cIGZUnknown* unknown) = 0;
     virtual bool Read(cIGZPersistResource& resource, cIGZPersistDBRecord& record) = 0;
     virtual bool Write(cIGZPersistResource& resource, cIGZPersistDBRecord& record) = 0;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cTSWantTreeManager : public cITSWantTreeManager,

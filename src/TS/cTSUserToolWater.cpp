@@ -2,9 +2,11 @@
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 class cIGZString;
-struct cVector3 { float x, y, z; };  // guess
+
 struct cRZPoint { int x, y; };
 class cTSUserToolHost;  // guess
 class cIGZVariant;
@@ -32,8 +34,6 @@ public:
     int mData[8];  // guess
 };
 
-class cIGZMessage2 : public cIGZUnknown {  // guess
-};
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
     virtual void Message03();
@@ -219,11 +219,6 @@ public:
     T* mPtr;
 };
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cITSUserTool : public cIGZMessageTarget2 {
 public:
     virtual bool Init(cIGZVariant* args);
@@ -298,7 +293,6 @@ public:
     void ShowSnapErrors(const cTSSnapErrors& errors, bool show);  // guess
     uint32 mUnknown30[8];
 };
-
 
 class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
 public:

@@ -2,13 +2,7 @@
 // The helper that does the null check and the virtual call (a0b6e1d0) is a
 // separate function in the game, so it is only declared here.
 #include "IGZUnknown.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;    // guess
-    uint32 mData1;   // guess
-    uint32 mData2;   // guess
-    uint32 mData3;   // guess
-};
+#include "cGZMessage.h"
 
 class cIGZWin;
 

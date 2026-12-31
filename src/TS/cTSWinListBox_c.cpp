@@ -5,6 +5,7 @@
 
 #include "IGZUnknown.h"
 #include "cRZString.h"
+#include "cGZMessage.h"
 
 class cIGZString;
 class cIGZFont;
@@ -20,13 +21,6 @@ struct cRZColor {
     cRZColor(const cRZColor& other) : mValue(other.mValue) {}
 
     uint32 mValue;
-};
-
-struct cGZMessage {
-    uint32 mType;
-    uint32 mID;
-    uint32 mData1;
-    uint32 mData2;
 };
 
 template <class T>
@@ -70,11 +64,6 @@ public:
 };
 
 class cGZWin;
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
-};
 
 class cIGZWin : public cIGZMessageTarget {
 public:
@@ -896,28 +885,28 @@ bool cTSWinListBox::AddSort(uint32 column, bool ascending, SortFunction compare)
 bool cTSWinListBox::DoMessage(cGZMessage& message) {
     switch (message.mType) {
     case 0x7d850941:
-        if (message.mID == 0x3d850945 || message.mID == 0x6952da1b || message.mID == 0x9d91ee6d) {
-            int row = message.mData1;
+        if (message.mData1 == 0x3d850945 || message.mData1 == 0x6952da1b || message.mData1 == 0x9d91ee6d) {
+            int row = message.mData2;
             bool selected = true;
             if (mMultiSelection == true) {
-                if (!(message.mData2 & 3) && mClearOnPlainClick) {
+                if (!(message.mData3 & 3) && mClearOnPlainClick) {
                     ClearSelectedRows();
                 } else {
                     if (IsSelectedRow(row, 0)) selected = false;
                 }
             }
             SetSelectedRow(row, selected, true, true);
-            if (message.mID == 0x3d850945) {
+            if (message.mData1 == 0x3d850945) {
                 SendNotification(GetNotificationTarget(), 3, 0x4948b334, GetID(), row);
-            } else if (message.mID == 0x9d91ee6d) {
+            } else if (message.mData1 == 0x9d91ee6d) {
                 SendNotification(GetNotificationTarget(), 3, 0x4948b338, GetID(), row);
-            } else if (message.mID == 0x6952da1b) {
+            } else if (message.mData1 == 0x6952da1b) {
                 SendNotification(GetNotificationTarget(), 3, 0x2952d9d6, GetID(), row);
             }
         }
         return true;
     case 0x4b42dcc7:
-        if (message.mData1 == 0x08d2c138) {
+        if (message.mData2 == 0x08d2c138) {
             if (mScrollbar) ScrollTo(mScrollbar->GetValue());
         }
         return true;
