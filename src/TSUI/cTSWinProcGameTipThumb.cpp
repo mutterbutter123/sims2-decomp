@@ -102,7 +102,7 @@ public:
 
     void SetGameTip(cITSGameTip* tip, bool refresh);
     void Update();  // guess
-    bool SetTipText(const cRZString& text);  // guess; defined in another unit
+    bool SetTipText(const cRZString& text);  // guess
 
     cRZAutoRefCount<cITSGameTip> mGameTip;  // guess
 };
@@ -126,6 +126,19 @@ uint32 cTSWinProcGameTipThumbnail::GetID() {
 void cTSWinProcGameTipThumbnail::SetGameTip(cITSGameTip* tip, bool refresh) {
     mGameTip = tip;
     if (refresh) Update();
+}
+
+// The nested if/else shape is deliberate: an early-return form compiles to a
+// different (normalized) result, so this keeps the game's branch-based result.
+bool cTSWinProcGameTipThumbnail::SetTipText(const cRZString& text) {
+    if (mButton) {
+        if (mButton->SetTipText(text)) {
+            return true;
+        }
+    } else {
+        return false;
+    }
+    return false;
 }
 
 void cTSWinProcGameTipThumbnail::Update() {

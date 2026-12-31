@@ -3,6 +3,7 @@
 #include <string>
 
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 template <class T>
 class cRefHolder {  // guess
@@ -41,6 +42,7 @@ class cSculptTool;  // guess
 
 class cPlacementTile {  // guess
 public:
+    ~cPlacementTile();
     void Reset();  // guess
     void Add(const class cPlacementError& error);  // guess
     uint32 mData[8];
@@ -67,11 +69,12 @@ public:
 cTSSound* GetSound();  // guess
 extern const uint32 kTerrainSculptSound;  // guess
 
-class cITSStateRenderer;  // guess
+class cITSStateRenderer : public cIGZUnknown {};  // guess
 class cRendererHolder {  // guess
 public:
     cRendererHolder();
-    ~cRendererHolder();
+    // Not matching yet
+    ~cRendererHolder() { if (mPtr) mPtr->Release(); }
     cRendererHolder& operator=(cITSStateRenderer* renderer);
     cITSStateRenderer* mPtr;
 };
@@ -160,6 +163,7 @@ public:
 class cTSSimulator;
 class cTerrainMessageRegistration {
 public:
+    ~cTerrainMessageRegistration();
     void Attach(cTSSimulator* sim, int flags);
     void RemoveAll(cTSSimulator* sim, int flags);
     uint32 mData[2];
@@ -467,11 +471,13 @@ class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
 
 class cTSUserToolGroundCursor : public cTSUserToolGroundBased {
 public:
+    virtual ~cTSUserToolGroundCursor();
     virtual bool Shutdown();  // guess
     virtual void OnTimer(const cTSLocation& location);  // guess
     virtual void OnClick(const cTSLocation& location);    // guess
     virtual void OnRelease(const cTSLocation& location);  // guess
     virtual void OnDrag(const cTSLocation& location);     // guess
+    void SetCursorImage(const char* name);  // guess
     void SetCursorSize(float size);  // guess
 
     int mUnknown50[6];
@@ -479,9 +485,17 @@ public:
 
 extern const float kSculptCursorSizes[3];  // guess
 
+class cSculptOwnerRef {  // guess
+public:
+    ~cSculptOwnerRef();
+    // Not matching yet
+    cSculptOwner* operator->() const { return mPtr; }
+    cSculptOwner* mPtr;  // guess
+};
+
 class cTSUserToolTerrainSculpt : public cTSUserToolTerrainBrush, public cTSUserToolGroundCursor {
 public:
-    virtual ~cTSUserToolTerrainSculpt();  // guess
+    virtual ~cTSUserToolTerrainSculpt() throw();  // guess
     virtual bool RaiseBrushFn(long x, long y, const cTerrainBrushContext& context);
     virtual bool LowerBrushFn(long x, long y, const cTerrainBrushContext& context);
     virtual bool SmoothenBrushFn(long x, long y, const cTerrainBrushContext& context);
@@ -517,8 +531,8 @@ public:
     bool mbUnknown89;       // guess
     uint32 mInverted;       // guess
     int mOperation;         // guess
-    uint32 mUnknown94;
-    cSculptOwner* mOwner;   // guess
+    uint32 mCurrentOperation;  // guess
+    cSculptOwnerRef mOwner;   // guess
     cTerrainHolder mTerrain;         // guess
     cRendererHolder mTerrainRenderer;  // guess
     cRendererHolder mCamera;           // guess
@@ -539,7 +553,9 @@ static inline void** ReleaseAndGet(cRendererHolder& p) {
     return (void**)&p.mPtr;
 }
 
-cTSUserToolTerrainSculpt::~cTSUserToolTerrainSculpt() {}
+cTSUserToolTerrainSculpt::~cTSUserToolTerrainSculpt() throw() {
+    Shutdown();
+}
 
 bool cTSUserToolTerrainSculpt::RaiseBrushFn(long x, long y, const cTerrainBrushContext& context) {
     if (mbChanged && context.mStrength) {
@@ -783,4 +799,41 @@ void cTSUserToolTerrainSculpt::SetInverted(uint32 inverted) {
         }
         SetCurrentOperation(operation);
     }
+}
+
+// guess: idle, active and alternate cursor effect names
+extern const char* kRaiseCursor;
+extern const char* kRaiseActive;
+extern const char* kRaiseAlternate;
+extern const char* kLowerCursor;
+extern const char* kLowerActive;
+extern const char* kLowerAlternate;
+extern const char* kSmoothCursor;
+extern const char* kSmoothActive;
+
+void cTSUserToolTerrainSculpt::UpdateTerrainDisplay() {
+    cRZString effect;
+    switch (mCurrentOperation) {
+    case 2:
+        if (mbDragging) {
+            if (mbUnknown89) effect.assign(kLowerAlternate);
+            else effect.assign(kLowerActive);
+        } else effect.assign(kLowerCursor);
+        break;
+    case 3:
+        if (mbDragging) effect.assign(kSmoothActive);
+        else effect.assign(kSmoothCursor);
+        break;
+    case 1:
+        if (mbDragging) {
+            if (mbUnknown89) effect.assign(kRaiseAlternate);
+            else effect.assign(kRaiseActive);
+        } else effect.assign(kRaiseCursor);
+        break;
+    default:
+        effect.assign(kRaiseCursor);
+        break;
+    }
+    SetCursorImage(effect.ToChar());
+    SetCursorSize(kSculptCursorSizes[mChoice]);
 }

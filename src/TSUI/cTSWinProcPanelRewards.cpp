@@ -19,7 +19,7 @@ public:
     virtual void Win08();
     virtual void Win09();
     virtual void Win10();
-    virtual void Win11();
+    virtual cIGZWin* Win11();  // guess
     virtual void Win12();
     virtual void Win13();
     virtual void Win14();
@@ -35,7 +35,7 @@ public:
     virtual void Win24();
     virtual void Win25();
     virtual void Win26();
-    virtual void Win27();
+    virtual void Win27(int a, int b);  // guess
     virtual void Win28();
     virtual void Win29();
     virtual void Win30();
@@ -183,11 +183,36 @@ class cITSRewardSubPanel : public cIGZUnknown {  // guess
 public:
     virtual void Child03();
     virtual void SetExpanded(bool expanded);  // guess
-    virtual void Child05();
+    virtual void Child05(int value);  // guess
     virtual void SelectItem(int index);  // guess
     virtual bool IsChecked();  // guess
     virtual bool IsActive();  // guess
 };
+
+class cTSRewardsCatalogPart {  // guess
+public:
+    virtual void Part00();
+    virtual void Part01();
+    virtual void Part02();
+    virtual void Part03();
+    virtual void Part04();
+    virtual void Part05();
+};
+
+class cTSRewardsCatalogView {  // guess
+public:
+    virtual void View00();
+    virtual void View01();
+    virtual void View02();
+    virtual cTSRewardsCatalogPart* GetPart();
+};
+
+class cTSWinProcInventoryPanelBase {  // guess
+public:
+    void ClearItems();
+};
+
+void SendNotification(cIGZWin* window, uint32 a, uint32 b, uint32 c, uint32 d);  // guess
 
 class cITSRewardsCatalog : public cIGZUnknown {  // guess
 public:
@@ -236,9 +261,9 @@ public:
     virtual void Catalog45();
     virtual void Catalog46();
     virtual void SetReady(bool ready);  // guess
-    virtual void Catalog48();
+    virtual bool Catalog48();  // guess
     virtual void Catalog49();
-    virtual void Catalog50();
+    virtual void Catalog50(uint16 id);  // guess
     virtual void Catalog51();
     virtual void Catalog52();
     virtual void Catalog53();
@@ -247,8 +272,22 @@ public:
     virtual void Catalog56();
     virtual void Catalog57();
     virtual void SetOwnerID(bool visible, uint16 id);  // guess
-    void SetCurrentOwner(bool visible, uint16 id);  // guess
+    void SetCurrentOwner(bool visible, uint16 id);
     void SelectReward(long id);  // guess
+
+private:
+    void OnOwnerOpen();   // guess: work done when this catalog becomes the owner
+    void OnOwnerClose();  // guess: work done when this catalog stops being the owner
+
+    void RefreshOwnerState();         // guess
+    unsigned char mPad04[4];          // 0x04
+    cTSRewardsCatalogView mView;      // 0x08
+    unsigned char mPad0c[0x48];       // 0x0c
+    cIGZWin* mpWindow54;              // 0x54
+    unsigned char mPad58[0x120];      // 0x58
+    bool mbCurrentOwner;              // 0x178: whether this catalog is the current owner
+    unsigned char mPad179[0x17];      // 0x179
+    cTSRewardsCatalogView* mpView190; // 0x190
 };
 
 class cTSSimulatorListener {  // guess
@@ -365,7 +404,7 @@ public:
     cRZAutoRefCount<cITSRewardSubPanel> mCareerPanel;  // guess
     cRZAutoRefCount<cITSRewardSubPanel> mRewardsPanel;  // guess
     cRZAutoRefCount<cITSRewardSubPanel> mInventoryPanel;  // guess
-    cRZAutoRefCount<cIGZUnknown> mButtonPanel;  // guess
+    cRZAutoRefCount<cIGZWin> mButtonPanel;  // guess
 };
 
 cTSWinProcPanelRewards::cTSWinProcPanelRewards() {}  // guess
@@ -552,6 +591,17 @@ void cTSWinProcPanelRewards::RefreshButtons() {
     if (GetWin()) Rewards().UpdateButtons(mExpanded, true);
 }
 
+void cTSWinProcPanelRewards::ShowAddToInventory(int a, int b) {
+    if (mMode != 3 || !IsReady()) return;
+    if (mObjectPanel) mObjectPanel->Child05(0);
+    if (mCareerPanel) mCareerPanel->Child05(0);
+    if (mRewardsPanel) mRewardsPanel->Child05(0);
+    if (!mButtonPanel) return;
+    mButtonPanel->Win27(a, b);
+    Rewards().UpdateButtons(mExpanded, false);
+    UpdateThumbnailButton(GetWin(), 0x16000000, true, false);
+}
+
 void cTSWinProcPanelRewards::SelectTab(long id, bool clearSelection) {
     if (IsReady()) {
         SetButtonEnabled(GetWin(), 0x70000000, id == 0);
@@ -564,4 +614,35 @@ void cTSWinProcPanelRewards::SelectTab(long id, bool clearSelection) {
     if (mObjectPanel) mObjectPanel->SelectItem(-1);
     if (mCareerPanel) mCareerPanel->SelectItem(-1);
     if (mRewardsPanel) mRewardsPanel->SelectItem(-1);
+}
+
+void cITSRewardsCatalog::SetCurrentOwner(bool visible, uint16 id) {
+    if (visible != mbCurrentOwner) {
+        mbCurrentOwner = visible;
+        if (visible) {
+            Catalog50(id);
+            OnOwnerOpen();
+        } else {
+            OnOwnerClose();
+            Catalog50(0);
+        }
+    }
+}
+
+void cITSRewardsCatalog::OnOwnerOpen() {
+    if (mpWindow54) {
+        if (mpView190) mpView190->GetPart()->Part05();
+        RefreshOwnerState();
+    }
+    mView.GetPart();
+    if (mpWindow54 && Catalog48()) {
+        SendNotification(mpWindow54->Win11(), 3, 0xef792723, 0, 0);
+    }
+    Catalog57();
+}
+
+void cITSRewardsCatalog::OnOwnerClose() {
+    if (mpView190) mpView190->GetPart()->Part05();
+    reinterpret_cast<cTSWinProcInventoryPanelBase*>(this)->ClearItems();
+    Catalog55();
 }

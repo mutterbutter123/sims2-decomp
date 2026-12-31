@@ -1081,3 +1081,28 @@ bool cTSUIThumbnailService::GetCustomThumbnail(uint32 a, uint32 b, uint32 c) {
     key.mInstanceHigh = 1;
     return GetKeyRecord(key, b, c, 0, a, 1);
 }
+
+bool cTSUIThumbnailService::HasKey(const sResourceKey& key) {
+    cITSStateRegistry* registry = GetStateRegistry();
+    if (!registry) return false;
+    cITSState* state = registry->GetState();
+    uint32 count = key.mInstanceHigh ? 2 : 1;
+    sResourceKey base = key;
+    base.mInstanceHigh = 0;
+    sResourceKey keys[] = {base, key};
+    uint32 type = key.mType;
+    tStateMap::iterator it;
+    it = mStateMap.find(type);
+    if (it == mStateMap.end()) {
+        for (uint32 i = 0; i < count; ++i)
+            if (state->Check(keys[i])) return true;
+    } else {
+        cIGZSystemService* service = it->second;
+        service->U03();
+        for (uint32 i = 0; i < count; ++i) {
+            service->U07(keys[i]);
+            if (state->Check(keys[i])) return true;
+        }
+    }
+    return false;
+}
