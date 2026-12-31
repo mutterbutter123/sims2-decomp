@@ -8,7 +8,7 @@ What we have learned about turning this game's machine code back into C++ that c
 - Overloads with the same name are grouped together in the table, in reverse order of declaration. If that breaks the order, give one a distinct name marked `// guess`.
 - When a derived class adds overloads of an inherited virtual, declare them after the destructor and without `using`.
 - A class reached at offset N is a second base. Take base classes from the game's type information; don't invent them.
-- Tiny `sub ecx, N; jmp` functions are adjustor thunks. They appear only if the override and a constructor are defined in the same file.
+- Tiny `sub ecx, N; jmp` functions are adjustor thunks. They appear only if the override and a constructor are defined in the same file. `ts2.py add` records them for you.
 - `??_G` functions come from a declared virtual destructor. If one stores table pointers, the destructor must also be defined.
 - Virtual call through a second base: `static_cast<Base*>(this)->F()` adds a null check. An inline `Base& AsBase() { return *this; }` doesn't.
 - `return p && p->F();` with `mov eax, [eax+N]; jmp eax` means the function and its target both return `bool`.
@@ -64,6 +64,17 @@ What we have learned about turning this game's machine code back into C++ that c
 - Returning from inside a smart pointer's scope adds an exception state compared with using a result variable.
 - Engine locks match with a guard that has an `mbLocked` flag, plus early returns.
 - `mov [local], eax` right after `operator new`, with no exception frame: the class has a user-written constructor.
+
+## Dialogs and other windows (`src/TSUI`)
+
+- Slot 8 of `cITSObjectDialog` runs the dialog. `Run` in `cTSWinProcSetMajorDialog.cpp` is a solved example. Slots 28, 29 and 30 are the steps before, after and during showing it. Centring is one `Move` call that asks for the main window again each time.
+- Slot 6 binds the controls. `Bind` in `cTSWinProcGoOnVacationDialog.cpp` is a solved example: clear each text, then assign resource strings. Read the index bytes into locals first, in the game's order.
+- In `a->GetTop() - b->GetTop()`, if the left pointer is loaded before the right call, both members are smart pointers.
+- If a smart pointer member is loaded before the arguments of the call, copy it to a raw pointer local first.
+- A register cleared again in the middle of a function is often a local set to 0 that a later call always uses.
+- Two lookups that share one stack slot are one reused local.
+- A clamp done with a conditional move is `std::max` or `std::min`, not an `if`.
+- If a map's `operator[]` should be inlined but its iterator step shouldn't, the class also has a method that erases from that map.
 
 ## Constants, strings and floats
 
