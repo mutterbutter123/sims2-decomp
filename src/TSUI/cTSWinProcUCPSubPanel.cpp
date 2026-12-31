@@ -1,5 +1,5 @@
 // cTSWinProcUCPSubPanel: the base of the control panel's sub-panels.
-#include "cRZAutoRefCount.h"
+#include "IGZUnknown.h"
 
 struct cGZMessage {  // guess
     uint32 m0;
@@ -98,6 +98,7 @@ public:
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
+    cRZWinProc4();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -126,6 +127,27 @@ public:
     uint32 mRefCount;  // guess
 };
 
+// Owning pointer to a reference-counted interface. The constructor's AddRef
+// call makes default construction potentially throwing, which is why the
+// game's constructor carries __EH_prolog even though the zero-initialization
+// folds the AddRef branch away.
+template <class T>
+class cWinPtr {  // guess
+public:
+    // Not matching yet: no separate game symbol exists; the cWinPtr members
+    // are zero-initialized inline in the recorded ??0cTSWinProcUCPSubPanel@@QAE@XZ match.
+    cWinPtr(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
+    ~cWinPtr() {
+        if (mPtr) mPtr->Release();
+    }
+    cWinPtr& operator=(T* other);
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
+    T* mPtr;
+};
+
 class cITSWinProcUCPSubPanel : public cIGZUnknown {  // guess
 public:
     virtual void Panel03();
@@ -140,6 +162,7 @@ public:
 
 class cTSWinProcUCPSubPanel : public cRZWinProc4, public cITSWinProcUCPSubPanel {
 public:
+    cTSWinProcUCPSubPanel();
     virtual ~cTSWinProcUCPSubPanel();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -149,9 +172,12 @@ public:
     virtual void SetVisible(bool visible);
     virtual bool IsShown();
 
-    cRZAutoRefCount<cIGZUnknown> mTarget;  // guess
-    cRZAutoRefCount<cIGZWin> mWindow;      // guess
+    cWinPtr<cIGZUnknown> mTarget;  // guess
+    cWinPtr<cIGZWin> mWindow;      // guess
 };
+
+cTSWinProcUCPSubPanel::cTSWinProcUCPSubPanel() {
+}
 
 cTSWinProcUCPSubPanel::~cTSWinProcUCPSubPanel() {}  // guess
 
