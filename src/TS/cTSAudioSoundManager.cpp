@@ -1,6 +1,7 @@
 // cTSAudioSoundManager: plays sounds and handles the audio events.
 #include <cstddef>
 #include <list>
+#include <unordered_map>
 
 #include "cRZString.h"
 
@@ -248,6 +249,7 @@ public:
     virtual void Snd81();
     virtual void Snd82();
     virtual void Update(long elapsed);  // guess
+    virtual void Snd84(uint32 value);   // guess
 };
 
 class cIGZSndEventHandler : public cIGZUnknown {
@@ -329,6 +331,7 @@ public:
     virtual void Queue49();
     virtual void Queue50();
     virtual uint32 GetThreadID();  // guess
+    virtual void Queue52(uint32 value);  // guess
 };
 
 struct cIEventHeader {  // guess
@@ -393,14 +396,16 @@ public:
 
     void DispatchDelayedEvents();       // guess
     void UpdateAllSounds(long elapsed);  // guess
-    void HandleRequest33(uint32 value);  // guess
+    bool HandleRequest33(uint32 value);  // guess
     void HandleRequest52(uint32 value);  // guess
     void HandleRequest53(bool value);  // guess
+    void ForgetSound(cIGZSnd* sound);    // guess
 
     uint32 mUnknown1c[2];            // guess
     long mTime;                      // guess
     long mUpdateDepth;               // 0x28, guess
-    uint32 mUnknown2c[13];           // 0x2c, guess
+    uint32 mUnknown2c[5];            // 0x2c, guess
+    std::unordered_map<uint32, cIGZSnd*> mSoundMap;  // 0x40, guess
     std::list<cIGZSnd*> mSounds;     // 0x60, guess
     long mUpdateCount;               // 0x68, guess
     long mWaitingCount;              // 0x6c, guess
@@ -421,7 +426,14 @@ public:
     cTSResponseCurve mCurve1b0;      // guess
     uint32 mUnknown1c0[16];          // 0x1c0, guess
     std::list<cRefHolder<cITSAudioEvent> > mPendingEvents;  // 0x200, guess
-    uint32 mUnknown208[53];          // 0x208, guess
+    unsigned char mUnknown208;       // 0x208
+    bool mUnknown209;                // 0x209, guess
+    unsigned char mUnknown20a;       // 0x20a
+    bool mUnknown20b;                // 0x20b, guess
+    unsigned char mUnknown20c[0xa0]; // 0x20c
+    uint32 mQueueVolumes[4];         // 0x2ac, guess
+    uint32 mPerformanceLevel;        // 0x2bc, guess
+    unsigned char mUnknown2c0[0x1c]; // 0x2c0
     float mUnknown2dc;               // guess
     uint32 mUnknown2e0[6];
     bool mbEnabled;                  // guess
@@ -660,4 +672,37 @@ void cTSAudioSoundManager::Request53(bool value) {
             PostEvent(event);
         }
     }
+}
+
+void cTSAudioSoundManager::HandleRequest52(uint32 value) {
+    mPerformanceLevel = value;
+    if (mQueue) {
+        mQueue->Queue52(mQueueVolumes[value]);
+    }
+    switch (value) {
+    case 0:
+        mUnknown209 = false;
+        mUnknown20b = false;
+        break;
+    case 1:
+        mUnknown209 = true;
+        mUnknown20b = false;
+        break;
+    case 2:
+        mUnknown209 = true;
+        mUnknown20b = true;
+        break;
+    }
+}
+
+bool cTSAudioSoundManager::HandleRequest33(uint32 value) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(value);
+    if (it == mSoundMap.end()) return false;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->Snd84(0);
+    ForgetSound(sound);
+    mSoundMap.erase(it);
+    sound->Snd05();
+    sound->Release();
+    return true;
 }

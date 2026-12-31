@@ -222,6 +222,7 @@ public:
 
 class cRZStopwatch {
 public:
+    ~cRZStopwatch();
     bool IsRunning() const;
     void Start();
     void Stop();
@@ -279,6 +280,7 @@ class cTSWinProcOptionsSubPanel : public cRZWinProc4,
                                   public cITSWinProcOptionsSubPanel,
                                   public cIGZMessageTarget2 {  // guess
 public:
+    virtual ~cTSWinProcOptionsSubPanel();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -296,7 +298,7 @@ class cTSWinProcOptionsPanelCredits : public cTSWinProcOptionsSubPanel,
                                       public cITSWinProcOptionsPanelCredits {
 public:
     cTSWinProcOptionsPanelCredits();
-    virtual ~cTSWinProcOptionsPanelCredits();
+    virtual ~cTSWinProcOptionsPanelCredits() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -317,6 +319,8 @@ public:
 };
 
 cTSWinProcOptionsPanelCredits::cTSWinProcOptionsPanelCredits() {}  // guess
+
+cTSWinProcOptionsPanelCredits::~cTSWinProcOptionsPanelCredits() throw() {}
 
 bool cTSWinProcOptionsPanelCredits::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
