@@ -38,6 +38,7 @@ public:
     virtual void R06();
     virtual void R07();
     virtual void Refresh();  // guess
+    void AddSomething(cITSStateRenderer* other);  // guess
 };
 class cRendererHolder {  // guess
 public:
@@ -172,7 +173,7 @@ class cTSUserToolBuyBuild : public cTSUserToolOneButton {
 public:
     virtual bool Init(cIGZVariant* args);
     virtual void Deactivate();  // guess
-    virtual void Build51(); virtual void Build52(); virtual void Build53();
+    virtual void Build51(); virtual void Build52(); virtual void Build53(cITSStateRenderer* renderer);  // guess
     virtual void SetCursorState(int value);  // guess
 
     uint32 mUnknown30[8];
@@ -470,6 +471,20 @@ void cTSUserToolAwning::OnRelease(const cTSLocation& location) {
     PlayToolEffect("build_mode_tool_poof", position);
     if (mbDragging && GetSound()) GetSound()->Play(1, kAwningRemoveSound, 0, 0, 0);
     MoveToLocation(snapped);
+}
+
+void cTSUserToolAwning::UpdatePreview() {
+    if (mbDragging) {
+        mRenderer0->AddSomething(mRenderer1);
+        Build53(mRenderer0);
+    } else {
+        mRenderer0->Shutdown();
+        mRenderer1->Shutdown();
+    }
+    GetService()->CreateInstance(0x303ab8df, mRenderer0.AsPPVoid());
+    GetService()->CreateInstance(0x6c167887, mRenderer1.AsPPVoid());
+    mbUnknown71 = false;
+    ResetPreview();
 }
 
 void cTSUserToolAwning::ResetPreview() {
