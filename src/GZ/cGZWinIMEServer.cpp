@@ -172,3 +172,8 @@ bool cGZWinIMEServer::SetCandidateListActive(bool active) {
 bool cGZWinIMEServer::SetCandidateListSelection(uint32 index) {
     return index < mCandidates.size();
 }
+
+void cGZWinIMEServer::FinalRelease() {
+    Shutdown();
+    delete this;
+}
