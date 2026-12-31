@@ -117,7 +117,9 @@ public:
 // guess: stands in for the constructor, so that the vtable and ??_G are emitted
 cTSEffectsResourceFactory::cTSEffectsResourceFactory() {}
 
-cTSEffectsResourceFactory::~cTSEffectsResourceFactory() {}
+// The destructor is left compiler-generated on purpose: the game's ??_G calls
+// ??_1 instead of inlining it, and a user-defined destructor in this
+// translation unit gets inlined into ??_G by MSVC 14.40.
 
 bool cTSEffectsResourceFactory::CreateInstance(uint32 type, uint32 riid, void** out) {
     if (type == 0xea5118b0) {
