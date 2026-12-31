@@ -55,6 +55,9 @@ public:
     virtual bool OnOk();                      // guess
     virtual bool OnCancel();                  // guess
 
+    bool EnableButton(uint32 id, bool enabled);  // guess
+    void SetButtonChecked(uint32 id, bool checked);  // guess
+
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
 };
 
@@ -128,7 +131,7 @@ public:
     virtual void Preview08();
     virtual void Preview09();
     virtual void Preview10();
-    virtual void Preview11();
+    virtual bool Preview11();
     virtual void Preview12();
     virtual void Preview13();
     virtual void Preview14();
@@ -188,6 +191,8 @@ public:
     void OnSelChange();                       // guess
     void UpdatePreview();                     // guess
     void UpdateButtons();                     // guess
+    bool CanAddSelected();                    // guess
+    bool CanRemoveSelected();                 // guess
     void OnAddToCart();                       // guess
     void OnRemoveFromCart();                  // guess
     void OnChangeTab(eTab tab);               // guess
@@ -257,6 +262,15 @@ uint32 cTSWinProcPurchaseCollarDialog::GetUIScriptID() {
 void cTSWinProcPurchaseCollarDialog::OnSelChange() {
     UpdatePreview();
     UpdateButtons();
+}
+
+void cTSWinProcPurchaseCollarDialog::UpdateButtons() {
+    SetButtonChecked(0xecc70000, mTab == 0);
+    SetButtonChecked(0xecc70001, mTab == 1);
+    SetButtonChecked(0xecc70002, mTab == 2);
+    EnableButton(0xeccdf663, CanAddSelected());
+    EnableButton(0x6ccdf7d7, CanRemoveSelected());
+    EnableButton(0x11111111, mPreview && mPreview->Preview11());
 }
 
 // Not matching yet

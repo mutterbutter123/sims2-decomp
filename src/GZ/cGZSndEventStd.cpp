@@ -29,12 +29,12 @@ extern cSndEventLockDerived gSndEventLock;   // guess: 0xa10fada0
 extern cSndEventPool gSndEventPool;           // guess: 0xa10fad94
 
 // guess: RAII holder that locks on construction and unlocks on destruction.
+// The destructor is deliberately non-virtual: the game's sized operator new/delete
+// keep no object of this type at run time - the guard is fully inlined.
 class cSndEventAutoLock {  // guess
 public:
-    // Not matching yet
     cSndEventAutoLock(cSndEventLockDerived& lock) : mLock(lock) { mLock.Lock(); }
-    // Not matching yet
-    virtual ~cSndEventAutoLock() { mLock.Unlock(); }
+    ~cSndEventAutoLock() { mLock.Unlock(); }
 
     cSndEventLockDerived& mLock;  // guess
 };
@@ -47,13 +47,14 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-
-    // guess: message field setters; the game's constructors call them directly.
-    void SetType(uint32 type);   // guess
-    void SetData1(uint32 data);  // guess
-    void SetData2(uint32 data);  // guess
-    void SetData3(uint32 data);  // guess
-    void SetData4(uint32 data);  // guess
+    virtual void SetType(uint32 type);
+    virtual void SetData1(uint32 data);
+    virtual void SetData2(uint32 data);
+    virtual void SetData3(uint32 data);
+    virtual void SetData4(uint32 data);
+    // guess: the real base class lives in cRZMessage2Standard.cpp; only its
+    // layout and out-of-line destructor matter here.
+    virtual ~cRZMessage2Standard();
 
     char mUnknown04[0x28];  // guess
 };
@@ -71,6 +72,7 @@ public:
     cGZSndEventStd(uint32 value, uint32 data1, uint32 data2, uint32 data3, uint32 data4);  // guess
     static cIGZSndEventStd* Create();  // guess
     static void* operator new(size_t size);
+    static void operator delete(void* ptr, size_t size);
     // guess: placement form so the constructor can be run on pool memory
     // inside Create().
     // Not matching yet
@@ -82,7 +84,6 @@ public:
     virtual void Event03();  // guess
     virtual void Event04();  // guess
     virtual void SetValue(uint32 value);
-    static void operator delete(void* ptr, size_t size);
 
     uint32 mValue;    // guess
     bool mbHasValue;  // guess
@@ -121,6 +122,10 @@ cIGZSndEventStd* cGZSndEventStd::Create() {
     return self != nullptr ? static_cast<cIGZSndEventStd*>(self) : nullptr;
 }
 
+// The game's destructor only resets the two vftables and tail-calls the base
+// destructor, so it has no body of its own.
+cGZSndEventStd::~cGZSndEventStd() {}
+
 bool cGZSndEventStd::QueryInterface(uint32 id, void** out) {
     if (id == 0x5b523ba4) {  // guess: cIGZSndEventStd id
         *out = static_cast<cIGZSndEventStd*>(this);
@@ -135,8 +140,9 @@ void cGZSndEventStd::SetValue(uint32 value) {
     mbHasValue = true;
 }
 
-// The game's sized delete: blocks of exactly this size come from the sound
-// event pool (guarded by the lock), anything else goes to the global delete.
+// Matches ??3cGZSndEventStd@@SAXPAXI@Z: the game's sized delete frees the block
+// back to the pool when the size matches the object (guarded by the lock),
+// otherwise it falls through to the global operator delete.
 void cGZSndEventStd::operator delete(void* ptr, size_t size) {
     if (ptr) {
         if (size == sizeof(cGZSndEventStd)) {
