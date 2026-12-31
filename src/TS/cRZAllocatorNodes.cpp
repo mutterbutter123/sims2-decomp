@@ -12,7 +12,7 @@ public:
 cIGZAllocator* GetAllocator();  // guess
 
 // Not matching yet
-__forceinline cIGZAllocator* Allocator() {  // guess
+inline cIGZAllocator* Allocator() {  // guess
     static cIGZAllocator* sAllocator = GetAllocator();
     return sAllocator;
 }
