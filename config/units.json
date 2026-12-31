@@ -23589,6 +23589,15 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSWaterEffect_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddPoolWater@cTSWaterEffect@@QAEXXZ": "a0c08d20",
+   "?RemovePoolWater@cTSWaterEffect@@QAEXXZ": "a0c09010"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSWeatherInfo.cpp": {
   "category": "game",
   "functions": {

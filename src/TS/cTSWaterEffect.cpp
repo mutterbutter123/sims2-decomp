@@ -1,8 +1,5 @@
 // cTSWaterEffect: the water component of a visual effect.
-#include <new>
-
 #include "IGZUnknown.h"
-#include "cRZAutoRefCount.h"
 
 // guess: interface, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -33,13 +30,6 @@ public:
 
 class cTSEffectBase : public cITSComponentEffect, public cRZRefCount {
 };
-
-class cIGZCOM : public cIGZUnknown {  // guess
-public:
-    virtual bool GetClassObject(uint32 classID, uint32 interfaceID, void** out) = 0;  // guess
-};
-
-cIGZCOM* GetCOM();  // guess
 
 class cITSWaterPoolNode;  // guess
 
@@ -131,69 +121,6 @@ struct cTSWaterEffectDescription {  // guess
     float mUnknown14; // guess
 };
 
-// The four water-blob data values are sent as fixed point: the game rounds the
-// value times 100 with the 12582912.0f magic and re-reads the low bits.
-inline int RoundToInt(float value) {  // guess
-    union {
-        float f;
-        int i;
-    } bits;
-    bits.f = value + 12582912.0f;
-    return bits.i - 0x4b400000;
-}
-
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    virtual bool Create(uint32 id, void** out) const;
-    virtual uint32 GetType() const;
-    virtual void SetType(uint32 type);
-    virtual bool operator==(const cIGZMessage2& other) const;
-    virtual bool operator<(const cIGZMessage2& other) const;
-};
-
-// The game's vtable keeps the three getters of an item before its two setters,
-// so SetData1 lands at 0x2c.
-class cIGZMessage2Standard : public cIGZMessage2 {  // guess
-public:
-    virtual bool GetHasData1() const;
-    virtual uint32 GetData1() const;
-    virtual void* GetVoid1() const;
-    virtual void SetData1(uint32 data);
-    virtual void SetVoid1(void* data);
-    virtual bool GetHasData2() const;
-    virtual uint32 GetData2() const;
-    virtual void* GetVoid2() const;
-    virtual void SetData2(uint32 data);
-    virtual void SetVoid2(void* data);
-    virtual bool GetHasData3() const;
-    virtual uint32 GetData3() const;
-    virtual void* GetVoid3() const;
-    virtual void SetData3(uint32 data);
-    virtual void SetVoid3(void* data);
-    virtual bool GetHasData4() const;
-    virtual uint32 GetData4() const;
-    virtual void* GetVoid4() const;
-    virtual void SetData4(uint32 data);
-    virtual void SetVoid4(void* data);
-};
-
-class cTSWaterDropMessage : public cIGZMessage2Standard {  // guess: the water drop message
-public:
-    cTSWaterDropMessage();
-    static void* operator new(size_t size);  // guess: the game allocates messages through the class allocator
-};
-
-class cITSMessageServer : public cIGZUnknown {  // guess
-public:
-    virtual void Server03();
-    virtual void Send(cTSWaterDropMessage* message, int priority);  // 0x10  // guess
-};
-
-cITSMessageServer* GetMessageServer();  // guess
-
 class cTSWaterEffect : public cTSEffectBase {
 public:
     virtual void Start(int transition);  // guess
@@ -210,6 +137,10 @@ public:
     cITSWaterBody* mBody;                     // guess
     cITSWaterSurface* mWater;                 // guess
 };
+
+// AddPoolWater, RemovePoolWater and AddWaterDrop are defined in cTSWaterEffect_b.cpp:
+// the game calls them out of line instead of inlining them, which only happens when
+// their bodies are not visible in this translation unit.
 
 void cTSWaterEffect::Start(int transition) {
     if (!mbStarted) {
@@ -241,56 +172,4 @@ void cTSWaterEffect::Update(float time, cTSEffectStats& stats) {
             }
         }
     }
-}
-
-void cTSWaterEffect::AddPoolWater() {
-    cITSWaterPoolSurface* surface = mBody->GetSurface();
-    if (surface) {
-        if (!mWater) {
-            cIGZCOM* com = GetCOM();
-            if (mWater) {
-                cITSWaterSurface* old = mWater;
-                mWater = 0;
-                old->Release();
-            }
-            com->GetClassObject(0x4c181525, 0x4c18151d, (void**)&mWater);
-            if (mWater) {
-                mWater->Water03();
-                mWater->Water07(&mDescription->mUnknown14);
-                mWater->Water06((int)*(const short*)((const unsigned char*)mDescription + 0xa));
-                const unsigned char* desc = (const unsigned char*)mDescription;
-                mWater->Water05(desc[8], desc[9]);
-                mWater->Water08();
-                cITSWaterPoolNode* node = mWater->GetNode();
-                node->SetTransform(mUnknown18);
-                surface->Surface45(mWater->GetNode());
-            }
-        }
-    }
-}
-
-void cTSWaterEffect::RemovePoolWater() {
-    if (mWater) {
-        if (mWater->GetNode()->GetSurface()) {
-            cITSWaterSurface* water = mWater;
-            water->GetNode()->GetSurface()->Surface46(water->GetNode());
-        }
-        mWater->Water04();
-        if (mWater) {
-            cITSWaterSurface* old = mWater;
-            mWater = 0;
-            old->Release();
-        }
-    }
-}
-
-// Not matching yet
-void cTSWaterEffect::AddWaterDrop(float strength, float size) {
-    cRZAutoRefCount<cTSWaterDropMessage> message(new cTSWaterDropMessage);
-    message->SetType(0x4c8edbe5);
-    message->SetData1(RoundToInt(mUnknown18[0] * 100.0f));
-    message->SetData2(RoundToInt(mUnknown18[1] * 100.0f));
-    message->SetData3(RoundToInt(strength * 100.0f));
-    message->SetData4(RoundToInt(size * 100.0f));
-    GetMessageServer()->Send(message, 0);
 }
