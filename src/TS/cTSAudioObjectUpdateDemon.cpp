@@ -1,12 +1,7 @@
 #include <list>
 
 #include "cRZAutoRefCount.h"
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
+#include "cIGZMessage2.h"
 
 class cIGZMessage2Standard : public cIGZMessage2 {
 public:
@@ -44,11 +39,6 @@ class cITSAudioTSObjectUpdateDemon : public cIGZUnknown {
 public:
     virtual bool Init() = 0;      // guess
     virtual bool Shutdown() = 0;  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cIGZSystemService : public cIGZUnknown {

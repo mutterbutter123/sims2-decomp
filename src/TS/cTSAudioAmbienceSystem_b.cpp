@@ -6,30 +6,14 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-template <class T>
-class cRZAllocator : public std::allocator<T> {  // guess
-public:
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    template <class U>
-    struct rebind {
-        typedef cRZAllocator<U> other;
-    };
-};
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
 
 class cRZSettingKey {  // guess
 public:
     cRZSettingKey(const char* name);
 
     std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > mName;
-};
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
 };
 
 class cLogStream {  // guess
@@ -124,11 +108,6 @@ public:
     virtual uint32 GetPrimitiveId(const cRZString& name) = 0;
     virtual bool GetPrimitive(uint32 id, uint32 iid, void** out) = 0;
     virtual float GetRoomSize(uint32 id) = 0;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cIGZSystemService : public cIGZUnknown {

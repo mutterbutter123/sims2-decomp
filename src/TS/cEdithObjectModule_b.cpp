@@ -6,6 +6,7 @@
 #include <list>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 // Reference holder with inline construction.
 template <class T>
@@ -995,11 +996,6 @@ public:
 
 class cIGZMessage2;
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cIEdithObjectModuleAggregate : public cIGZUnknown {
 public:
     virtual bool ConstructObject(uint32 clsid, void** out, cITSSelector* selector, cIGZUnknown* unknown);  // guess
@@ -1282,7 +1278,6 @@ public:
     std::unordered_map<uint32, std::unordered_map<int, cRZString> > mSubscribers;  // 0x1b10
     int mIdleState;                                        // 0x1b30
 };
-
 
 void cEdithObjectModule::SendMessage(cITSObject* object, const cIGZString& name, int a, int b, int c, int d) {
     short params[4];
