@@ -136,8 +136,9 @@ public:
     cGZWinDlg();  // guess: the game builds the base part out of line
     virtual bool QueryInterface(uint32 id, void** out);
     // The game's cGZWinMsgBox destructor tail-jumps into this destructor, so
-    // the intermediate base's destructor must exist here (its body is empty;
-    // the base class destructor chain is emitted automatically).
+    // the intermediate base's destructor must exist here; its body calls the
+    // window's Shutdown and then runs the base destructor chain (emitted by
+    // the compiler as a tail call).
     virtual ~cGZWinDlg();
 };
 
