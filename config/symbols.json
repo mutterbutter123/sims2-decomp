@@ -9693,6 +9693,8 @@
  "?ShutdownPreOperations@cTSUserToolUndoable@@QAE_NXZ": "a078f3e6",
  "?ShutdownSSLThreads@@YAXXZ": "a0c64d7a",
  "?ShutdownSharedData@@YAXXZ": "a0cbb610",
+ "?SkipScript@cHTMLDocument@@QAE_NXZ": "a09859ec",
+ "?SkipTo@cHTMLDocument@@QAE_NJ@Z": "a098732c",
  "?SleepMicroseconds@@YAXJ@Z": "a01b9f95",
  "?SlotFacingToDirection@@YAHF@Z": "a07dcf10",
  "?SnapLocation@@YA?AUcTSLocation@@ABU1@@Z": "a07dd870",
