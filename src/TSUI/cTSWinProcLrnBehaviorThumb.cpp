@@ -1,4 +1,4 @@
-// cTSWinProcLearnedBehaviorThumbnail: the thumbnail of one learned behavior.
+// cTSWinProcLearnedBehaviorThumbnail: thumbnail of one learned behavior.
 #include "IGZUnknown.h"
 
 struct cGZMessage {  // guess
