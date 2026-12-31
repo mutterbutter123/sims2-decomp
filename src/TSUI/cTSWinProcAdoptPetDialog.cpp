@@ -11,8 +11,11 @@ struct cGZMessage {  // guess
 };
 
 class cIGZWin;
+class cITSPerson;
 class cITSPet;
 class cRZWinProc4;
+
+cITSPerson* LookupSimHandle(int id);  // guess
 
 // Owning pointer whose out-parameter accessor drops the old reference.
 template <class T>
@@ -680,6 +683,10 @@ public:
 };
 
 cTSWinProcAdoptPetDialog::~cTSWinProcAdoptPetDialog() {}
+
+cITSPet* cTSWinProcAdoptPetDialog::GetSelectedPet() {
+    return reinterpret_cast<cITSPet*>(LookupSimHandle(mSelected[mTab]));
+}
 
 void cTSWinProcAdoptPetDialog::UpdateButtons() {
     cITSPet* pet = GetSelectedPet();

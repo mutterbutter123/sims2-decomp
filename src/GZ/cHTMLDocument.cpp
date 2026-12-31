@@ -195,9 +195,16 @@ public:
     void ResetDocument();                        // guess
     void SetParseState(long state);              // guess
     bool ParseSGMLDocument();                    // guess
-    void ParseHead();                            // guess
+    bool ParseHead();                            // guess
     void ParseBody();                            // guess
     void Unload();                               // guess
+    void ParseA03c24();                          // guess
+    void ParseA05303();                          // guess
+    void ParseA055a5();                          // guess
+    void ParseA05679(long value);                // guess
+    void ParseA059ec();                          // guess
+    void ParseA060e1();                          // guess
+    bool ParseTitle();                           // guess
     void BuildLayout(cRZString& url, cHTMLLayoutRoot* root);  // guess
     void InitTagList();                          // guess
     void FinishLayout();                         // guess
@@ -220,7 +227,9 @@ public:
     unsigned long mVariableFontSize;         // guess
     cRZString mFixedFontName;                // guess
     unsigned long mFixedFontSize;            // guess
-    char mUnknown88[0x80];                   // guess
+    char mUnknown88[0x44];                   // guess
+    std::string mTitle;                      // guess
+    char mUnknownE4[0x24];                   // guess
     std::vector<cHTMLAnchor*> mAnchors;      // guess
     char mUnknown114[0x20];                  // guess
     long mDocumentType;                      // guess
@@ -305,6 +314,52 @@ bool cHTMLDocument::Reparse() {
 void cHTMLDocument::SetOriginalBaseURL(const cRZString& url) {
     SetBaseURL(url);
     Reparse();
+}
+
+bool cHTMLDocument::ParseHead() {
+    if (mDocumentType == 6)
+        SetParseState(1);
+    for (;;) {
+        switch (mDocumentType) {
+        case 7:
+            return true;
+        case 10:
+            ParseTitle();
+            break;
+        case 12:
+            ParseA03c24();
+            break;
+        case 13:
+            ParseA060e1();
+            break;
+        case 15:
+            ParseA055a5();
+            break;
+        case 16:
+            ParseA05303();
+            break;
+        case 17:
+            break;
+        case 0x39:
+            ParseA05679(0);
+            break;
+        case 0x3c:
+            ParseA059ec();
+            break;
+        default:
+            Unload();
+            return true;
+        }
+        SetParseState(1);
+    }
+}
+
+bool cHTMLDocument::ParseTitle() {
+    SetParseState(0);
+    if (mDocumentType == 3)
+        mTitle = mText;
+    SetParseState(1);
+    return mDocumentType == 11;
 }
 
 bool cHTMLDocument::ParseSGMLDocument() {

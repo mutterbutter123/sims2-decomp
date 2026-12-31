@@ -315,11 +315,10 @@ bool cTSPersistSpeculativeLoader::AbortPreload(const cGZPersistResourceKey& key)
     return mWorker.Abort(key);
 }
 
-// Not matching yet
 bool cTSPersistSpeculativeLoader::IsPreloaded(const cGZPersistResourceKey& key) {
-    bool loaded = cResourceManagerPtr(0x656b8efc)->IsResourceLoaded(key);
-    if (!loaded && !mCache.Contains(key)) return false;
-    return true;
+    if (cResourceManagerPtr(0x656b8efc)->IsResourceLoaded(key))
+        return true;
+    return mCache.Contains(key);
 }
 
 // Not matching yet

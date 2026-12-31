@@ -530,6 +530,24 @@ public:
     virtual void RemoveNotification(cIGZMessageTarget2* target);  // guess
 };
 
+class cITSUnlockLookup {  // guess
+public:
+    virtual void Lookup00(); virtual void Lookup01(); virtual void Lookup02(); virtual void Lookup03();
+    virtual void Lookup04(); virtual void Lookup05(); virtual void Lookup06(); virtual void Lookup07();
+    virtual void Lookup08(); virtual void Lookup09(); virtual void Lookup10(); virtual void Lookup11();
+    virtual void Lookup12(); virtual void Lookup13(); virtual void Lookup14(); virtual void Lookup15();
+    virtual void Lookup16(); virtual void Lookup17(); virtual void Lookup18(); virtual void Lookup19();
+    virtual void Lookup20(); virtual void Lookup21(); virtual void Lookup22(); virtual void Lookup23();
+    virtual void Lookup24(); virtual void Lookup25(); virtual void Lookup26(); virtual void Lookup27();
+    virtual void Lookup28(); virtual void Lookup29(); virtual void Lookup30(); virtual void Lookup31();
+    virtual void Lookup32(); virtual void Lookup33(); virtual void Lookup34(); virtual void Lookup35();
+    virtual void Lookup36();
+    virtual void* Lookup37(cITSObjectDefinition** definition, uint32 id, int flag);  // guess
+    virtual void Lookup38(); virtual void Lookup39(); virtual void Lookup40(); virtual void Lookup41();
+    virtual void Lookup42();
+    virtual void* Lookup43(cITSObjectDefinition** definition);  // guess
+};
+
 class cITSProperty {  // guess
 public:
     // Not matching yet
@@ -2199,4 +2217,18 @@ void cTSWinProcCatalog::SetSelectedProduct(cITSProduct* product) {
 void cTSWinProcCatalog::SetCommunityLotMode(bool enabled) {
     SetToolMode(enabled);
     if (!enabled) ShowPage(0, true);
+}
+
+bool cTSWinProcCatalog::IsUnlocked(cITSObjectDefinition* definition) {
+    cITSObjectDefinition* object = definition;
+    if (!object) return false;
+    if (!object->GetValue(0x10)) return true;
+    if (!m190.mPtr) return false;
+    uint32 id = object->GetValue(0xca);
+    uint32 a = *(uint32*)((cITSUnlockLookup*)m190.mPtr)->Lookup37(&definition, id, 1);
+    uint32 b = *(uint32*)((cITSUnlockLookup*)m190.mPtr)->Lookup43(&definition);
+    if (a != b) return true;
+    a = *(uint32*)((cITSUnlockLookup*)mBinInfo.mPtr)->Lookup37(&definition, id, 1);
+    b = *(uint32*)((cITSUnlockLookup*)mBinInfo.mPtr)->Lookup43(&definition);
+    return a != b;
 }
