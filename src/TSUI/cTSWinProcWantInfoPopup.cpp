@@ -1,127 +1,12 @@
 // cTSWinProcWantInfoPopup: the popup that describes a want or fear.
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
+#include "cGZMessage.h"
+#include "cRZRect.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cRZWinProc4;
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Close();  // guess
-    virtual void Win06();
-    virtual bool SetWinProc(cRZWinProc4* proc);  // guess
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void RemoveChild(cIGZWin* child);  // guess
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual cIGZWin* GetChildFromID(uint32 id);  // guess
-    virtual cIGZWin* FindChildByID(uint32 id);  // guess
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win44();
-    virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetWidth();  // guess
-    virtual int GetHeight();  // guess
-    virtual void Win51();
-    virtual int GetTop();  // guess
-    virtual void Win53();
-    virtual int GetBottom();  // guess
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void SetSize(int width, int height);  // guess
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Move(int x, int y);  // guess
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual void Win78();
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void SetFlag(uint32 flag, bool value);  // guess
-    virtual void SetVisible(bool visible);  // guess
-    virtual void HideWindow();  // guess
-    virtual void Win86();
-    virtual void Win87();
-    virtual bool IsEnabled();  // guess
-};
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
 
@@ -153,13 +38,6 @@ public:
     virtual void Proc23();
     virtual bool onTick(cIGZWin* window);  // guess
     uint32 mRefCount;  // guess
-};
-
-struct cRZRect {  // guess
-    int left;
-    int top;
-    int right;
-    int bottom;
 };
 
 class cITSWinProcPopup : public cIGZUnknown {  // guess
@@ -268,26 +146,26 @@ bool cTSWinProcWantInfoPopup::onAttach(cIGZWin* window, const cGZMessage& messag
     SetStubID(0xa0cb);
     SetBackgroundLeaderID(mbUseRedBg ? 0xa02a : 0xa01a, mbUseRedBg);
     if (cTSWinProcPopup::onAttach(window, message)) {
-        cIGZWin* top = mWindow->GetChildFromID(0xa004);
-        cIGZWin* bottom = mWindow->GetChildFromID(0xa005);
+        cIGZWin* top = mWindow->GetChildByID(0xa004);
+        cIGZWin* bottom = mWindow->GetChildByID(0xa005);
         if (top && bottom) {
             mStubHeight = bottom->GetTop() - top->GetBottom();
             mStubWidth = top->GetHeight();
         }
-        cIGZWin* name = mWindow->GetChildFromID(0xa005);
-        cIGZWin* description = mWindow->GetChildFromID(0xa007);
+        cIGZWin* name = mWindow->GetChildByID(0xa005);
+        cIGZWin* description = mWindow->GetChildByID(0xa007);
         if (name && description)
             mNameMargin = description->GetTop() - name->GetBottom();
         else
             mNameMargin = 0;
-        cIGZWin* first = mWindow->GetChildFromID(0xa007);
-        cIGZWin* second = mWindow->GetChildFromID(0xa009);
+        cIGZWin* first = mWindow->GetChildByID(0xa007);
+        cIGZWin* second = mWindow->GetChildByID(0xa009);
         if (first && second)
             mDescriptionMargin = second->GetTop() - first->GetBottom();
         else
             mDescriptionMargin = 0;
-        cIGZWin* score = mWindow->GetChildFromID(0xa009);
-        cIGZWin* icon = mWindow->GetChildFromID(0xa008);
+        cIGZWin* score = mWindow->GetChildByID(0xa009);
+        cIGZWin* icon = mWindow->GetChildByID(0xa008);
         if (score && icon)
             mScoreOffset = icon->GetTop() - score->GetTop();
         else
@@ -320,7 +198,7 @@ void cTSWinProcWantInfoPopup::UpdateBgAndStub() {
         cIGZWin* stub = mWindow->FindChildByID(0xa0ca);
         if (stub) {
             if (mbAnchorAtBottom)
-                stub->SetVisible(true);
+                stub->ShowWindow(true);
             else
                 stub->HideWindow();
         }
@@ -329,22 +207,22 @@ void cTSWinProcWantInfoPopup::UpdateBgAndStub() {
             if (mbAnchorAtBottom)
                 body->HideWindow();
             else
-                body->SetVisible(true);
+                body->ShowWindow(true);
         }
         cIGZWin* red = mWindow->FindChildByID(0xa02a);
         cIGZWin* top = mWindow->FindChildByID(0xa01a);
         cIGZWin* bottom = mWindow->FindChildByID(0xa01b);
         if (mbUseRedBg) {
-            if (red) red->SetVisible(true);
+            if (red) red->ShowWindow(true);
             if (top) top->HideWindow();
             if (bottom) bottom->HideWindow();
         } else if (mbAnchorAtBottom) {
             if (red) red->HideWindow();
             if (top) top->HideWindow();
-            if (bottom) bottom->SetVisible(true);
+            if (bottom) bottom->ShowWindow(true);
         } else {
             if (red) red->HideWindow();
-            if (top) top->SetVisible(true);
+            if (top) top->ShowWindow(true);
             if (bottom) bottom->HideWindow();
         }
     }

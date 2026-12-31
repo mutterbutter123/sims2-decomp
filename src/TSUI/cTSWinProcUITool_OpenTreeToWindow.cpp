@@ -4,94 +4,8 @@
 // bytes (the game calls it out of line). Profile cpp_size (the claim's).
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual cIGZWin* GetMainWindow();  // guess
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual cIGZWin* GetParent();  // guess
-    virtual void Win11();
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void Win20();
-    virtual void Win21();
-    virtual bool IsDescendant(cIGZWin* window);  // guess
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual bool IsChild(cIGZWin* window);  // guess
-    virtual void BringToFront();  // guess
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win46();
-    virtual void Win47();
-    virtual cIGZWin* GetWindowAt(long x, long y);  // guess
-    virtual void Win49();
-    virtual void Win50();
-    virtual long GetLeft();  // guess
-    virtual long GetTop();  // guess
-    virtual long GetWidth();  // guess
-    virtual long GetHeight();  // guess
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Move(long x, long y);  // guess
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual uint32 GetID();  // guess
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual bool GetFlag(uint32 flag);  // guess
-    virtual void SetFlag(uint32 flag, bool value);  // guess
-    virtual void Win84();
-    virtual void Win85();
-    virtual bool IsVisible();  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cIGZWinTreeView : public cIGZUnknown {  // guess
 public:
@@ -213,13 +127,6 @@ public:
     cWinMgrRef();
     cIGZWinMgr* operator->() const { return mPtr; }
     cIGZWinMgr* mPtr;  // guess
-};
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
 };
 
 class cRZWinProc4 : public cIGZUnknown {  // guess

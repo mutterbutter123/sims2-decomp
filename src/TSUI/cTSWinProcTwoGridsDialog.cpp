@@ -1,12 +1,6 @@
 // cTSWinProcTwoGridsDialogBase: the base of the dialogs that move entries between two grids.
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
 
 class cIGZWin;
 

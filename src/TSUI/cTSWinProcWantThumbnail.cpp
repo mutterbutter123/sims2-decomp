@@ -1,102 +1,9 @@
 // cTSWinProcWantThumbnail: one want or fear in the control panel.
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cITSCatalogOwner;
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    long data;
-    long data2;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void SendMessage(cGZMessage& message);  // guess
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void Win20();
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual void Win49();
-    virtual void Win50();
-    virtual void Win51();
-    virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Win66();
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual void Win78();
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void Win83();
-    virtual void ShowWindow(int value);  // guess
-    virtual void HideWindow();  // guess
-    virtual void Win86();
-};
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
@@ -409,9 +316,9 @@ bool cTSWinProcWantThumbnail::QueryInterface(uint32 id, void** out) {
 }
 
 bool cTSWinProcWantThumbnail::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    if (CheckOwnerTree((cITSCatalogOwner*)mWindow.mPtr) && message.m0 == 0xad9ddd08) {
+    if (CheckOwnerTree((cITSCatalogOwner*)mWindow.mPtr) && message.mType == 0xad9ddd08) {
         StopAnimations();
-        switch (message.type) {
+        switch (message.mData1) {
         case 0x6000:
         case 0x7000:
         case 0x8000:
@@ -443,14 +350,14 @@ bool cTSWinProcWantThumbnail::DoWinProcMessage(cIGZWin* window, cGZMessage& mess
 bool cTSWinProcWantThumbnail::onAttach(cIGZWin* window, const cGZMessage& message) {
     mWindow = window;
     if (mWindow) {
-        mWindow->GetChildAs(0x1000, 0x22ba0121, (void**)mThumbnail.AsPPObj());
-        mWindow->GetChildAs(0xa000, 0x22ba0121, (void**)mButton.AsPPObj());
-        mWindow->GetChildAs(0x8000, 0x4d9ccdad, (void**)mWantAnimation.AsPPObj());
-        mWindow->GetChildAs(0x9000, 0x4d9ccdad, (void**)mFearAnimation.AsPPObj());
-        mWindow->GetChildAs(0x4000, 0x4d9ccdad, (void**)mGlow.AsPPObj());
-        mWindow->GetChildAs(0x5000, 0x4d9ccdad, (void**)mFulfilledGlow.AsPPObj());
-        mWindow->GetChildAs(0x6000, 0x4d9ccdad, (void**)mWantClick.AsPPObj());
-        mWindow->GetChildAs(0x7000, 0x4d9ccdad, (void**)mFearClick.AsPPObj());
+        mWindow->GetChildAsRecursive(0x1000, 0x22ba0121, (void**)mThumbnail.AsPPObj());
+        mWindow->GetChildAsRecursive(0xa000, 0x22ba0121, (void**)mButton.AsPPObj());
+        mWindow->GetChildAsRecursive(0x8000, 0x4d9ccdad, (void**)mWantAnimation.AsPPObj());
+        mWindow->GetChildAsRecursive(0x9000, 0x4d9ccdad, (void**)mFearAnimation.AsPPObj());
+        mWindow->GetChildAsRecursive(0x4000, 0x4d9ccdad, (void**)mGlow.AsPPObj());
+        mWindow->GetChildAsRecursive(0x5000, 0x4d9ccdad, (void**)mFulfilledGlow.AsPPObj());
+        mWindow->GetChildAsRecursive(0x6000, 0x4d9ccdad, (void**)mWantClick.AsPPObj());
+        mWindow->GetChildAsRecursive(0x7000, 0x4d9ccdad, (void**)mFearClick.AsPPObj());
         return true;
     }
     return false;
@@ -472,7 +379,7 @@ bool cTSWinProcWantThumbnail::onDetach(cIGZWin* window, const cGZMessage& messag
 
 // Not matching yet
 bool cTSWinProcWantThumbnail::onCommand(cIGZWin* window, const cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData1) {
     case 0x287259f6:
         if (IsFeatureEnabled(0x11) && GetNeighborhoodSystem()->IsLoaded()) {
             if (mWant && GetNeighborhoodSystem() && mNeighborID > 0) {
@@ -491,11 +398,11 @@ bool cTSWinProcWantThumbnail::onCommand(cIGZWin* window, const cGZMessage& messa
             }
         } else if (mWant && mWindow && mWindow->GetParentWindow()) {
             cGZMessage notification;
-            notification.m0 = 0x2dd55ce1;
-            notification.data = 0;
-            notification.data2 = 0;
-            notification.type = (uint32)mWant.mPtr;
-            mWindow->GetParentWindow()->SendMessage(notification);
+            notification.mType = 0x2dd55ce1;
+            notification.mData2 = 0;
+            notification.mData3 = 0;
+            notification.mData1 = (uint32)mWant.mPtr;
+            mWindow->GetParentWindow()->DoMessage(notification);
         }
         return true;
     case 0x287259f0:
@@ -505,19 +412,19 @@ bool cTSWinProcWantThumbnail::onCommand(cIGZWin* window, const cGZMessage& messa
                 if (locked) {
                     if (mWindow->GetParentWindow()) {
                         cGZMessage notification;
-                        notification.m0 = 0x2ea8b9be;
-                        notification.data = 0;
-                        notification.data2 = 0;
-                        notification.type = (uint32)mWant.mPtr;
-                        mWindow->GetParentWindow()->SendMessage(notification);
+                        notification.mType = 0x2ea8b9be;
+                        notification.mData2 = 0;
+                        notification.mData3 = 0;
+                        notification.mData1 = (uint32)mWant.mPtr;
+                        mWindow->GetParentWindow()->DoMessage(notification);
                     }
                 } else if (mWindow->GetParentWindow()) {
                     cGZMessage notification;
-                    notification.m0 = 0x4dc314af;
-                    notification.data = 0;
-                    notification.data2 = 0;
-                    notification.type = (uint32)mWant.mPtr;
-                    mWindow->GetParentWindow()->SendMessage(notification);
+                    notification.mType = 0x4dc314af;
+                    notification.mData2 = 0;
+                    notification.mData3 = 0;
+                    notification.mData1 = (uint32)mWant.mPtr;
+                    mWindow->GetParentWindow()->DoMessage(notification);
                 }
             }
         }
