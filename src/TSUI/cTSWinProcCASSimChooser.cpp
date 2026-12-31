@@ -207,7 +207,6 @@ class cITSWinProcCASSimChooser : public cITSWinProcSimChooser {};  // guess
 class cTSWinProcCASSimChooser : public cRZWinProc4, public cITSWinProcCASSimChooser {
 public:
     cTSWinProcCASSimChooser();
-    virtual ~cTSWinProcCASSimChooser();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -232,7 +231,9 @@ public:
     cWinPtr<cIGZWin> mBottomWin;         // guess
 };
 
-cTSWinProcCASSimChooser::~cTSWinProcCASSimChooser() {}
+// guess: stands in for the constructor, so the vtables are emitted here
+// Not matching yet
+cTSWinProcCASSimChooser::cTSWinProcCASSimChooser() {}
 
 bool cTSWinProcCASSimChooser::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
