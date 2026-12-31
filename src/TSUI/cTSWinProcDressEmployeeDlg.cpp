@@ -240,6 +240,21 @@ struct cGZPersistResourceKey {  // guess
     uint32 mInstanceHigh;  // guess
 };
 
+class cITSStateRegistryOwner {  // guess
+public:
+    virtual void Registry00(); virtual void Registry01(); virtual void Registry02(); virtual void Registry03();  // guess
+    virtual void Registry04(); virtual void Registry05(); virtual void Registry06(); virtual void Registry07();  // guess
+    virtual void Registry08(); virtual void Registry09(); virtual void Registry10(); virtual void Registry11();  // guess
+    virtual void Registry12(); virtual void Registry13(); virtual void Registry14(); virtual void Registry15();  // guess
+    virtual void Registry16(); virtual void Registry17(); virtual void Registry18(); virtual void Registry19();  // guess
+    virtual void Registry20(); virtual void Registry21(); virtual void Registry22(); virtual void Registry23();  // guess
+    virtual void Registry24(); virtual void Registry25(); virtual void Registry26(); virtual void Registry27();  // guess
+    virtual void Registry28(); virtual void Registry29(); virtual void Registry30(); virtual void Registry31();  // guess
+    virtual void Registry32(); virtual void Registry33();  // guess
+    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 iid, void** out);  // guess
+};
+cITSStateRegistryOwner* GetStateRegistry();  // guess
+
 // Resource collection, IID 0x6c4f3599.  // guess
 class cITSResourceCollection : public cIGZUnknown {  // guess
 public:
@@ -269,6 +284,17 @@ public:
     virtual void Unknown25(uint32 value);
     virtual void Unknown26(uint32 value);    // guess
 };
+
+class cITSCollectionManager : public cIGZUnknown {  // guess
+public:
+    virtual void Manager03();  // guess
+    virtual void Manager04();  // guess
+    virtual void Manager05();  // guess
+    virtual void Manager06();  // guess
+    virtual void Manager07();  // guess
+    virtual bool Manager08(cITSResourceCollection* bin, cIGZUnknown* resource);  // guess
+};
+cITSCollectionManager* GetCollectionManager();  // guess
 
 class cTSCASPage : public cIGZUnknown {  // guess
 public:
@@ -567,7 +593,7 @@ public:
     uint32 mUnknown4c;                              // guess
     std::map<uint32, uint32> mOutfits;              // guess
     cWinPtr<cITSResourceCollection> mGroup58;       // guess
-    uint32 mUnknown5c;                              // guess
+    bool mIsBinFiled;                               // guess: +0x5c
     cUIParams mParams;                              // guess
     bool mUnknown84;  // guess
     cGZPersistResourceKey mOutfitKey;               // guess
@@ -788,6 +814,20 @@ void cTSWinProcDressEmployeeDialog::LoadOutfits() {
     mGroup58->GetCollectionType(1);
     mGroup58->Unknown25(0x1d);
     CommitOutfits();
+}
+
+cGZPersistResourceKey cTSWinProcDressEmployeeDialog::BinKey() {
+    cGZPersistResourceKey key = mOutfitKey;
+    key.mType = 0x6c4f359d;
+    key.mInstance = 0xb08ef162;
+    return key;
+}
+
+void cTSWinProcDressEmployeeDialog::CommitOutfits() {
+    if (mIsBinFiled) return;
+    cWinPtr<cIGZUnknown> resource;  // guess
+    GetStateRegistry()->GetResource(BinKey(), 0x656b8f0c, resource.AsPPVoid());
+    mIsBinFiled = GetCollectionManager()->Manager08(mGroup58, resource);
 }
 
 void cTSWinProcDressEmployeeDialog::SetObject(cITSObject* object, uint32 flags) {
