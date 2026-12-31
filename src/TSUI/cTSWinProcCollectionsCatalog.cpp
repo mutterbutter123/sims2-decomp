@@ -3,6 +3,9 @@
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cWinPtr.h"
 
 class cITSStateRenderer : public cIGZUnknown {  // guess
 public:
@@ -19,13 +22,6 @@ public:
     virtual void SetState(uint32 a, bool b);  // guess
 };
 class cTSSimulator;
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    long data;
-    uint32 type;
-    long data2;
-};
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -139,28 +135,6 @@ struct cGZPersistResourceKey {
     uint32 mInstanceHigh;
 };
 
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    T** AsPPObj() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return &mPtr;
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
-
-class cIGZMessage2 : public cIGZUnknown {};
 class cIGZMessage2Standard : public cIGZMessage2 {  // guess
 public:
     virtual void Message03();
@@ -207,11 +181,6 @@ public:
 class cITSWinProcGrid : public cIGZUnknown {
 public:
     virtual void Refresh() = 0;  // guess
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
 };
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
@@ -383,11 +352,6 @@ public:
     virtual cITSCollection* GetSelectedCollection() = 0;
 };
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cITSCatalogOwner;
 bool CheckOwnerTree(cITSCatalogOwner* owner);
 void SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);    // guess
@@ -502,7 +466,7 @@ void cTSWinProcCollectionsCatalog::DestroyThumbnail(cThumbnailItem& item) {
 }
 
 bool cTSWinProcCollectionsCatalog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData2) {
         case 0xf004:
             UpdateButtons();
             break;

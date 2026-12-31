@@ -1,93 +1,9 @@
 // cTSWinProcCreatePhotoAlbum: the dialog that names and fills a new photo album.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void WinUnknown03();
-    virtual void WinUnknown04();
-    virtual void WinUnknown05();
-    virtual void WinUnknown06();
-    virtual void WinUnknown07();
-    virtual void WinUnknown08();
-    virtual void WinUnknown09();
-    virtual void WinUnknown10();
-    virtual void WinUnknown11();
-    virtual void WinUnknown12();
-    virtual void WinUnknown13();
-    virtual void WinUnknown14();
-    virtual void WinUnknown15();
-    virtual void WinUnknown16();
-    virtual void WinUnknown17();
-    virtual void WinUnknown18();
-    virtual void WinUnknown19();
-    virtual void WinUnknown20();
-    virtual bool DeleteChild(cIGZWin* child);  // guess
-    virtual void WinUnknown22();
-    virtual void WinUnknown23();
-    virtual void WinUnknown24();
-    virtual void WinUnknown25();
-    virtual void WinUnknown26();
-    virtual void WinUnknown27();
-    virtual void WinUnknown28();
-    virtual void WinUnknown29();
-    virtual void WinUnknown30();
-    virtual void WinUnknown31();
-    virtual void WinUnknown32();
-    virtual void WinUnknown33();
-    virtual void WinUnknown34();
-    virtual void WinUnknown35();
-    virtual void WinUnknown36();
-    virtual void WinUnknown37();
-    virtual void WinUnknown38();
-    virtual void WinUnknown39();
-    virtual void WinUnknown40();
-    virtual void WinUnknown41();
-    virtual void WinUnknown42();
-    virtual void WinUnknown43();
-    virtual void WinUnknown44();
-    virtual void WinUnknown45();
-    virtual void WinUnknown46();
-    virtual void WinUnknown47();
-    virtual void WinUnknown48();
-    virtual void WinUnknown49();
-    virtual void WinUnknown50();
-    virtual void WinUnknown51();
-    virtual void WinUnknown52();
-    virtual void WinUnknown53();
-    virtual void WinUnknown54();
-    virtual void WinUnknown55();
-    virtual void WinUnknown56();
-    virtual void WinUnknown57();
-    virtual void WinUnknown58();
-    virtual void WinUnknown59();
-    virtual void WinUnknown60();
-    virtual void WinUnknown61();
-    virtual void WinUnknown62();
-    virtual void WinUnknown63();
-    virtual void WinUnknown64();
-    virtual void WinUnknown65();
-    virtual void WinUnknown66();
-    virtual void WinUnknown67();
-    virtual void WinUnknown68();
-    virtual void WinUnknown69();
-    virtual void WinUnknown70();
-    virtual void WinUnknown71();
-    virtual void WinUnknown72();
-    virtual void WinUnknown73();
-    virtual void WinUnknown74();
-    virtual void WinUnknown75();
-    virtual void WinUnknown76();
-    virtual void WinUnknown77();
-    virtual void WinUnknown78();
-    virtual void WinUnknown79();
-    virtual void WinUnknown80();
-    virtual void WinUnknown81();
-    virtual void WinUnknown82();
-    virtual void WinUnknown83();
-    virtual void WinUnknown84();
-    virtual void HideWindow();  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cIGZWin.h"
 
 class cIGZWinTarget : public cIGZUnknown {  // guess
 public:
@@ -139,11 +55,6 @@ class cITSAlbumBin : public cIGZUnknown {  // guess
 public:
     virtual void AlbumBinUnknown03();
     virtual uint32 GetSelection();  // guess
-};
-
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual void MessageUnknown();  // guess
 };
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
@@ -226,11 +137,6 @@ public:
 };
 cIGZMessageSink* GetGZMessageSink();
 
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
-
 class cTSMessageRegistration {  // guess
 public:
     cTSMessageRegistration();
@@ -270,13 +176,6 @@ bool LoadPictureFile(const cRZString& picture, cIGZUnknown* painting, uint32 typ
 bool SaveTexture(cIGZUnknown* painting, const cRZString& pictureName,
                  cIGZUnknown* segment);  // guess
 }
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
 
 // Owning pointer whose out-parameter accessor drops the old reference.
 template <class T>

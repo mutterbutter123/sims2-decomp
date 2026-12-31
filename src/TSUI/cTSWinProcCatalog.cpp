@@ -6,33 +6,8 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
 
 typedef std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > cRZAllocString;  // guess
 
@@ -126,13 +101,6 @@ public:
     virtual void Win87();  // guess
     virtual void Win88();  // guess
     virtual void Win89(cIGZString& text);  // guess
-};
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    long data;
-    uint32 type;
-    long data2;
 };
 
 class cITSProduct : public virtual cIGZUnknown {  // guess
@@ -492,11 +460,6 @@ public:
     virtual cITSCollectionManager* GetCollections();  // guess
 };
 cITSDialogSource* GetDialogSource();
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
-};
 
 class cIGZMessageTarget2 : public cIGZUnknown {
 public:
@@ -1248,7 +1211,7 @@ void cTSWinProcCatalog::HideThumbnail(cThumbnailItem& item) {
 }
 
 bool cTSWinProcCatalog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData2) {
     case 0x8003:
         return OnHover();
     case 0x3001:
@@ -1262,7 +1225,7 @@ bool cTSWinProcCatalog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
 
 bool cTSWinProcCatalog::onThumbnailClicked(cIGZWin* window, cGZMessage& message) {
     cTSWinProcGrid::onThumbnailClicked(window, message);
-    SelectProduct(message.data, message.data2 == 0, true);
+    SelectProduct(message.mData1, message.mData3 == 0, true);
     return false;
 }
 
@@ -1321,7 +1284,7 @@ uint32 cTSWinProcCatalog::GetSliderContainerImageID() {
 }
 
 bool cTSWinProcCatalog::DoMessage(cGZMessage& message) {
-    if (message.m0 != 0x5ab4fe71) return false;
+    if (message.mType != 0x5ab4fe71) return false;
     if ((GetSimulatorMode()->GetMode() == 4 || GetSimulatorMode()->GetMode() == 3) && mOwner && mOwner->IsShown()) {
         for (uint32 i = 0; i < mItemCount; i++) {
             if (mItems[i].second) {

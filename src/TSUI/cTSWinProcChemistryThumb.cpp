@@ -1,124 +1,14 @@
 // cTSWinProcChemistryThumbnail: one sim's chemistry in the chemistry panel.
 #include "cRZString.h"
+#include "cGZMessage.h"
+#include "cRZRect.h"
+#include "cIGZWin.h"
 
 class cIGZBuffer;
-struct cRZRect {  // guess
-    int left;
-    int top;
-    int right;
-    int bottom;
-};
 
 struct cGZPoint {  // guess
     int x;
     int y;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void WinUnknown03();
-    virtual void WinUnknown04();
-    virtual void WinUnknown05();
-    virtual void WinUnknown06();
-    virtual void WinUnknown07();
-    virtual void WinUnknown08();
-    virtual void WinUnknown09();
-    virtual void WinUnknown10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void WinUnknown12();
-    virtual void WinUnknown13();
-    virtual void WinUnknown14();
-    virtual void WinUnknown15();
-    virtual void WinUnknown16();
-    virtual void WinUnknown17();
-    virtual void WinUnknown18();
-    virtual void WinUnknown19();
-    virtual void WinUnknown20();
-    virtual void WinUnknown21();
-    virtual void WinUnknown22();
-    virtual void WinUnknown23();
-    virtual void WinUnknown24();
-    virtual void WinUnknown25();
-    virtual void WinUnknown26();
-    virtual void WinUnknown27();
-    virtual void WinUnknown28();
-    virtual void WinUnknown29();
-    virtual void WinUnknown30();
-    virtual void WinUnknown31();
-    virtual void WinUnknown32();
-    virtual void WinUnknown33();
-    virtual void WinUnknown34();
-    virtual void WinUnknown35();
-    virtual void WinUnknown36();
-    virtual void WinUnknown37();
-    virtual void WinUnknown38();
-    virtual void WinUnknown39();
-    virtual void WinUnknown40();
-    virtual void WinUnknown41();
-    virtual void WinUnknown42();
-    virtual void WinUnknown43();
-    virtual void WinUnknown44();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void WinUnknown46();
-    virtual void WinUnknown47();
-    virtual void WinUnknown48();
-    virtual void WinUnknown49();
-    virtual void WinUnknown50();
-    virtual void WinUnknown51();
-    virtual void WinUnknown52();
-    virtual void WinUnknown53();
-    virtual void WinUnknown54();
-    virtual void WinUnknown55();
-    virtual void WinUnknown56();
-    virtual void WinUnknown57();
-    virtual void WinUnknown58();
-    virtual void WinUnknown59();
-    virtual void WinUnknown60();
-    virtual void WinUnknown61();
-    virtual void WinUnknown62();
-    virtual void WinUnknown63();
-    virtual void WinUnknown64();
-    virtual void WinUnknown65();
-    virtual void WinUnknown66();
-    virtual void WinUnknown67();
-    virtual void WinUnknown68();
-    virtual void WinUnknown69();
-    virtual void WinUnknown70();
-    virtual void WinUnknown71();
-    virtual void WinUnknown72();
-    virtual void WinUnknown73();
-    virtual void WinUnknown74();
-    virtual void WinUnknown75();
-    virtual void WinUnknown76();
-    virtual void WinUnknown77();
-    virtual uint32 GetID();  // guess
-    virtual void WinUnknown79();
-    virtual void WinUnknown80();
-    virtual void WinUnknown81();
-    virtual void WinUnknown82();
-    virtual void SetFlag(uint32 flag, bool value);  // guess
-    virtual void ShowWindow(int show);  // guess
-    virtual void HideWindow();  // guess
-    virtual void WinUnknown86();
-    virtual void WinUnknown87();
-    virtual void WinUnknown88();
-    virtual void WinUnknown89();
-    virtual void WinUnknown90();
-    virtual void WinUnknown91();
-    virtual void WinUnknown92();
-    virtual void WinUnknown93();
-    virtual void WinUnknown94();
-    virtual void WinUnknown95();
-    virtual void WinUnknown96();
-    virtual void WinUnknown97();
-    virtual void WinUnknown98();
-    virtual void WinUnknown99();
-    virtual void WinUnknown100();
-    virtual void WinUnknown101();
-    virtual void WinUnknown102();
-    virtual void WinUnknown103();
-    virtual void WinUnknown104();
-    virtual void Invalidate();  // guess
 };
 
 class cIGZWinBMP : public cIGZUnknown {  // guess
@@ -223,13 +113,6 @@ public:
     uint32 mKey[5];  // guess
 };
 
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
 // Owning pointer whose out-parameter accessor drops the old reference.
 template <class T>
 class cWinPtr {  // guess
@@ -318,8 +201,8 @@ bool cTSWinProcChemistryThumbnail::QueryInterface(uint32 id, void** out) {
 bool cTSWinProcChemistryThumbnail::onAttach(cIGZWin* window, const cGZMessage& message) {
     mWindow = window;
     if (mWindow) {
-        mWindow->GetChildAs(6, 0xc12cea13, mBitmap.AsPPVoid());
-        mWindow->GetChildAs(5, 0x8810, mButton.AsPPVoid());
+        mWindow->GetChildAsRecursive(6, 0xc12cea13, mBitmap.AsPPVoid());
+        mWindow->GetChildAsRecursive(5, 0x8810, mButton.AsPPVoid());
         if (mBitmap) {
             cWinPtr<cIGZBuffer> buffer;
             GetResourceFactory()->GetResource(0xc470d325, 0x20732180, buffer.AsPPVoid());
@@ -329,8 +212,8 @@ bool cTSWinProcChemistryThumbnail::onAttach(cIGZWin* window, const cGZMessage& m
                 mBitmap->GetImage(0x20732180, image.AsPPVoid());
                 cRZRect bounds;
                 image->GetBounds(bounds);
-                int height = bounds.bottom - bounds.top;
-                int width = bounds.right - bounds.left;
+                int height = bounds.mBottom - bounds.mTop;
+                int width = bounds.mRight - bounds.mLeft;
                 buffer->Init(width, height, image->GetPixelFormat());
                 buffer->Lock(0x8010);
                 buffer->Blit(image, bounds, bounds, 0);
