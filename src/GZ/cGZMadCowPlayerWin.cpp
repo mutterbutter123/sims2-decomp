@@ -19,7 +19,7 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
     virtual void Video05(); virtual void Video06(); virtual void Video07(); virtual void Video08();
-    virtual void Video09(); virtual void Video10(); virtual void Video11(); virtual void Video12();
+    virtual void Video09(); virtual void Video10(); virtual void SetMaxSize(long width, long height); virtual void Video12();
     virtual void Video13(); virtual void Video14(); virtual void Video15();
 };
 
@@ -50,7 +50,7 @@ public:
     virtual void Win48(); virtual void Win49(); virtual void Win50(); virtual void Win51(); virtual void Win52();
     virtual void Win53(); virtual void Win54(); virtual void Win55(); virtual void Win56(); virtual void Win57();
     virtual void Win58(); virtual void Win59(); virtual void Win60(); virtual void Win61(); virtual void Win62();
-    virtual void Win63(); virtual void Win64(); virtual void Win65(); virtual void Win66(); virtual void Win67();
+    virtual void Win63(); virtual void SetArea(long left, long top, long right, long bottom); virtual void Win65(); virtual void Win66(); virtual void Win67();
     virtual void Win68(); virtual void Win69(); virtual void Win70(); virtual void Win71(); virtual void Win72();
     virtual void Win73(); virtual void Win74(); virtual void Win75(); virtual void Win76(); virtual void Win77();
     virtual void Win78(); virtual void Win79(); virtual void Win80(); virtual void Win81(); virtual void Win82();
@@ -78,6 +78,7 @@ public:
     virtual uint32 Release();
     virtual bool Init();
     virtual bool Shutdown();
+    virtual void SetArea(long left, long top, long right, long bottom);
     virtual ~cGZMadCowPlayerWin() {}
 
     cRZAutoRefCount<cIGZUnknown> mUnknown260;  // guess
@@ -122,4 +123,9 @@ bool cGZMadCowPlayerWin::Shutdown() {
     mUnknownF0 = 0;
     mUnknownF4 = 0;
     return cGZWin::Shutdown();
+}
+
+void cGZMadCowPlayerWin::SetArea(long left, long top, long right, long bottom) {
+    SetMaxSize(right - left, bottom - top);
+    cIGZWin::SetArea(left, top, right, bottom);
 }

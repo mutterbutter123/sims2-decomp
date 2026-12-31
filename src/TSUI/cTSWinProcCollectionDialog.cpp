@@ -126,6 +126,7 @@ public:
 };
 
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);
+bool SetWindowVisible(cIGZWin* window, uint32 id, bool visible);  // guess
 void ReleaseManageExtra(cIGZUnknown* obj, int value);  // guess
 void UpdateThumbnailButton(cIGZWin* window, uint32 id, bool value, uint32 extra);  // guess
 
@@ -328,8 +329,8 @@ cITSResourceFactory* GetResourceFactory();
 
 class cITSModeHandler : public cIGZUnknown {  // guess
 public:
-    virtual void ModeHandler_3();
-    virtual void ModeHandler_4();
+    virtual bool ModeHandler_3();
+    virtual uint32 ModeHandler_4();
     virtual void ModeHandler_5();
     virtual bool Apply(int index, uint32 value);  // guess
 };
@@ -690,4 +691,19 @@ uint32 cTSWinProcCollectionDialog::GetFlags() {
         if (mButtonB) mButtonB->IsChecked();
     }
     return mFlags;
+}
+
+void cTSWinProcCollectionDialog::LoadIcons() {
+    mIconCount = 0;
+    mSelected = -1;
+    EnableOkButton();
+    cModeSourceRef source;
+    if (source && source->GetHandler() && source->GetHandler()->ModeHandler_3()) {
+        mIconCount = source->GetHandler()->ModeHandler_4();
+    }
+    Refresh();
+    if (mNameDialog && !mNameDialog->IsValid()) {
+        mNameDialog->NameDialog_4();
+        mNameDialog->NameDialog_10();
+    }
 }
