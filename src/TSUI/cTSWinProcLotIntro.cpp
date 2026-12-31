@@ -1,22 +1,11 @@
 // cTSWinProcLotIntro: the loading screen shown while a lot is entered.
 #include <algorithm>
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
+#include "cRZRect.h"
+#include "cWinPtr.h"
 
 class cRZString;
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
 
 class cGZRenderTarget {  // guess
 public:
@@ -150,28 +139,6 @@ public:
 
 cTSMessageServer* GetMessageServer();
 bool LoadWindow(uint32 id, int instance, cIGZUnknown* parent, cIGZUnknown** out, int flags);  // guess
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return (void**)&mPtr;
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 
 class cITSWinProcTransitionScreen : public cIGZUnknown {};  // guess
 class cIGZWinProc : public cIGZUnknown {                    // guess

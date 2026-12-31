@@ -1,12 +1,7 @@
 // cTSWinProcMain: the window procedure of the game's main window.
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
 
 struct cRZRect;
 
@@ -186,11 +181,6 @@ public:
 };
 
 extern const uint32 kMainNotificationIds[27];  // guess
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(class cIGZMessage2* message);  // guess
-};
 
 class cIGZWinMgr : public cIGZUnknown {  // guess
 public:
