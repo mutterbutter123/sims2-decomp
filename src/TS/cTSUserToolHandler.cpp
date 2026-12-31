@@ -32,7 +32,7 @@ public:
     virtual void Tool08();
     virtual void Tool09();
     virtual void Tool10();
-    virtual void Tool11();
+    virtual void Tool11(uint32 view);  // guess
     virtual void UpdateWorldState();  // guess
     virtual void FlushKeyEvents();    // guess
     virtual void Tool14();
@@ -141,6 +141,8 @@ public:
     void RefreshActiveTool();        // guess
     void DispatchQueuedMessage(uint32 time, cIGZMessage2* message);  // guess
     void DispatchMouseEvent(uint32 buttons, uint32 type, uint32* position);  // guess
+    sToolBinding* FindToolBinding(uint32 key);  // guess
+    cITSUserTool* FindTool(uint32 time, uint32* view);  // guess
 
     tToolMap mTools;                           // guess
     std::list<cITSUserTool*> mDeleteQueue;     // guess
@@ -203,6 +205,30 @@ bool cTSUserToolHandler::Shutdown() {
     }
     mpWindow = 0;
     return true;
+}
+
+void cTSUserToolHandler::UpdateActiveTool() {
+    uint32 time = GetMessageTime();
+    uint32 view = 0;
+    cITSUserTool* tool = FindTool(time, &view);
+    if (tool != mpActiveTool) {
+        if (mpActiveTool) mpActiveTool->SetActive(false);
+        mpActiveTool = tool;
+        if (tool) tool->SetActive(true);
+        mUnknown30 = 0;
+    }
+    if (mpActiveTool) {
+        if (mUnknown30 != view) {
+            mUnknown30 = view;
+            mpActiveTool->Tool11(view);
+        }
+    }
+    cITSUserTool* overrideTool = FindTool(time | 0x80000000, &view);
+    if (overrideTool != mpOverrideTool) {
+        if (mpOverrideTool) mpOverrideTool->SetActive(false);
+        mpOverrideTool = overrideTool;
+        if (overrideTool) overrideTool->SetActive(true);
+    }
 }
 
 bool cTSUserToolHandler::CreateAndBindTool(uint32 key, uint32 classID, cIGZVariant* args, uint32 toolID) {
@@ -293,4 +319,14 @@ void cTSUserToolHandler::RemoveToolsInDeleteQueue() {
         DispatchQueuedMessage(queued.mTime, queued.mpMessage);
         queued.mpMessage->Release();
     }
+}
+
+cITSUserTool* cTSUserToolHandler::FindTool(uint32 time, uint32* view) {
+    sToolBinding* binding = FindToolBinding(time | 1);
+    if (!binding) binding = FindToolBinding(time | 2);
+    if (!binding) binding = FindToolBinding(time | 4);
+    if (!binding) binding = FindToolBinding(time);
+    if (!binding) return 0;
+    *view = binding->mToolID;
+    return binding->mTool.mPtr;
 }

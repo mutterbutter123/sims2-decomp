@@ -427,7 +427,7 @@ public:
     virtual void Person35();
     virtual void Person36();
     virtual void Person37();
-    virtual void Person38();
+    virtual bool Person38();  // guess
     virtual void Person39();
     virtual void Person40();
     virtual void Person41();
@@ -538,6 +538,38 @@ public:
     virtual void SetSelectedPersonID(long id);  // guess
     virtual cITSPerson* GetSelectedPerson();    // guess
 };
+
+class cIGZHousehold : public cIGZUnknown {  // guess
+public:
+    virtual void Household03();
+    virtual void Household04();
+    virtual void Household05();
+    virtual void Household06();
+    virtual void Household07();
+    virtual void Household08();
+    virtual void Household09();
+    virtual void Household10();
+    virtual void Household11();
+    virtual int GetAspirationLevel(cITSPerson* person, bool flag);  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void SimManager03();
+    virtual cIGZHousehold* GetActiveHousehold();  // guess
+    virtual void SimManager05();
+    virtual void SimManager06();
+    virtual void SimManager07();
+    virtual void SimManager08();
+    virtual void SimManager09();
+    virtual void SimManager10();
+    virtual void SimManager11();
+    virtual void SimManager12();
+    virtual void SimManager13();
+    virtual void SimManager14();
+    virtual cITSFamily* GetActiveFamily();  // guess
+};
+cIGZSimManager* GetSimManager();  // guess
 
 class cITSImageLibrary {  // guess
 public:
@@ -860,6 +892,36 @@ void cTSWinProcSimChooserThumbnail::SetSelected(bool selected) {
                 mIconButton->Select();
             else
                 mIconButton->Deselect();
+        }
+    }
+}
+
+void cTSWinProcSimChooserThumbnail::UpdateIcons(bool force) {
+    if (mPerson && mPerson->Person38()) {
+        if (!GetSimManager()) return;
+        if (!GetSimManager()->GetActiveHousehold()) return;
+        bool high = GetSimManager()->GetActiveHousehold()->GetAspirationLevel(mPerson, true) >= 0x4b;
+        if (high != mbHighAspiration || force) {
+            mbHighAspiration = high;
+            if (mMoodMeter) {
+                mMoodMeter->SetFlag(0x20, !force);
+                mMoodMeter->SetFlag(1, mbHighAspiration);
+            }
+            UpdateMood();
+        }
+    } else if (mPerson && mPerson->GetGender()) {
+        mMoodMeter->SetFlag(1, false);
+        UpdateMood();
+    }
+}
+
+void cTSWinProcSimChooserThumbnail::UpdateSelection() {
+    if (mPerson && GetSimManager() && GetSimManager()->GetActiveFamily()) {
+        cRZAutoRefCount<cITSPerson> selected(GetSimManager()->GetActiveFamily()->GetSelectedPerson());
+        if (selected) {
+            SetSelected(selected->GetSimObject()->GetPersonData()->GetInstanceID() == mSimID);
+        } else {
+            SetSelected(false);
         }
     }
 }

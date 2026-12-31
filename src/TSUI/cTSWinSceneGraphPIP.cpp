@@ -137,24 +137,23 @@ public:
     float mOffsetY;                  // guess
 };
 
-// Not matching yet
 // guess: stands in for the constructor, so the vtables are emitted here
-cTSWinSceneGraphPIP::cTSWinSceneGraphPIP() {
-    mViewer.mPtr = 0;
-    mScene.mPtr = 0;
-    mFlags = 0;
-    mFieldOfView = 0.4f;
-    mOffsetX = 0.1f;
-    mOffsetY = 500.0f;
-
+cTSWinSceneGraphPIP::cTSWinSceneGraphPIP()
+    : mViewer(),
+      mScene(),
+      mFlags(0),
+      mFieldOfView(0.4f),
+      mOffsetX(0.1f),
+      mOffsetY(500.0f) {
     // The game creates a viewer-style object straight into the scene member
     // and configures it. The game doesn't check the create result either.
+    cITSResourceFactory* factory = GetResourceFactory();
     if (mScene.mPtr) {
         cIGZUnknown* old = mScene.mPtr;
         mScene.mPtr = 0;
         old->Release();
     }
-    GetResourceFactory()->CreateInstance(0xdca76dbb, 0x5ca76db6, reinterpret_cast<void**>(&mScene.mPtr));
+    factory->CreateInstance(0xdca76dbb, 0x5ca76db6, reinterpret_cast<void**>(&mScene.mPtr));
     static_cast<cITSViewer*>(mScene.mPtr)->SetProjection(0xb);
     static_cast<cITSViewer*>(mScene.mPtr)->SetEnabled(true);
 }
