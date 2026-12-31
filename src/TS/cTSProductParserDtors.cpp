@@ -49,7 +49,7 @@ public:
 class cTSProduct32BitGUIDParser : public cTSProductParser {
 public:
     cTSProduct32BitGUIDParser();
-    virtual ~cTSProduct32BitGUIDParser();
+    virtual ~cTSProduct32BitGUIDParser() throw();
 };
 
 class cTSProductStringIDParser : public cTSProductParser {
@@ -151,6 +151,10 @@ cTSProductPartitionParser::~cTSProductPartitionParser() throw() {
 
 // guess: empty, only so that the compiler emits the vtables and ??_G
 cTSProduct32BitGUIDParser::cTSProduct32BitGUIDParser() {}
+
+cTSProduct32BitGUIDParser::~cTSProduct32BitGUIDParser() throw() {
+    mServiceData.Shutdown();
+}
 
 cTSProductStringIDParser::cTSProductStringIDParser() {}
 
