@@ -495,3 +495,6 @@ cTSAudioAmbienceGlobalPrimitiveTimeOfDay* cTSAudioAmbienceGlobalPrimitiveTimeOfD
 cTSAudioAmbienceGlobalPrimitiveZoom* cTSAudioAmbienceGlobalPrimitiveZoom::Create() {
     return new cTSAudioAmbienceGlobalPrimitiveZoom;
 }
+
+// Not matching yet
+cTSAudioAmbienceGlobalPrimitiveIsHailingLight::~cTSAudioAmbienceGlobalPrimitiveIsHailingLight() {}
