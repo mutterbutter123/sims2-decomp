@@ -94,7 +94,7 @@ public:
     virtual void IGZWin_80();
     virtual void IGZWin_81();
     virtual void IGZWin_82();
-    virtual void IGZWin_83();
+    virtual void SetFlag(uint32 flag, bool value);  // guess
     virtual void Enable(bool enable);  // guess
     virtual void Disable();  // guess
 };
@@ -177,7 +177,7 @@ public:
 
 class cIGZWinButton : public cIGZUnknown {  // guess
 public:
-    virtual void IGZWinButton_3();
+    virtual cIGZWin* AsIGZWin();  // guess
     virtual void IGZWinButton_4();
     virtual void IGZWinButton_5();
     virtual void IGZWinButton_6();
@@ -479,7 +479,10 @@ public:
     bool mShowing;  // guess
     bool mNeedsUpdate;  // guess
     uint32 mStatus;  // guess
-    char mUnknown9C[0xb8 - 0x9c];  // guess
+    char mUnknown9C[0xa8 - 0x9c];  // guess
+    uint32 mSelectedSim;  // guess
+    bool mEligibleSelected;  // guess
+    char mUnknownAD[0xb8 - 0xad];  // guess
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
     cRZAutoRefCount<cITSGroupDialog> mNameDialog;  // guess
     cRZAutoRefCount<cIGZUnknown> mObject;  // guess
@@ -771,4 +774,21 @@ bool cTSWinProcManageGroups::OnAddSim() {
     }
     cTSResourceString text(0xd5, 0xc, 0x7f96c284, 0x2026960b);
     return mNameDialog->SetName(text);
+}
+
+void cTSWinProcManageGroups::UpdateAddAndRemoveButtons() {
+    if (mGroupsList->GetRowCount() == 0) {
+        if (mButton80) mButton80->AsIGZWin()->SetFlag(2, false);
+        if (mButton84) mButton84->AsIGZWin()->SetFlag(2, false);
+    } else {
+        if (mButton80) {
+            bool canAdd = mSelectedSim && mEligibleSelected && mCurrentGroup &&
+                          mCurrentGroup.mPtr->GetMembers().size() < mMaxMembers;
+            mButton80->AsIGZWin()->SetFlag(2, canAdd);
+        }
+        if (mButton84) {
+            bool canRemove = mSelectedSim && !mEligibleSelected;
+            mButton84->AsIGZWin()->SetFlag(2, canRemove);
+        }
+    }
 }

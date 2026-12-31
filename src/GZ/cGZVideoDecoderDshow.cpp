@@ -143,6 +143,16 @@ public:
     virtual bool Video15();  // guess
 };
 
+struct IGZSampleGrabber : public IUnknown {  // guess
+    virtual void __stdcall Grabber03();
+    virtual void __stdcall Grabber04();
+    virtual void __stdcall Grabber05();
+    virtual void __stdcall Grabber06();
+    virtual void __stdcall Grabber07();
+    virtual void __stdcall Grabber08();
+    virtual HRESULT __stdcall SetCallback(IUnknown* callback, long method);  // guess
+};
+
 class cGZVideoDecoderDshow : public cIGZVideoDecoder, public cIGZSndDataSource {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -194,11 +204,16 @@ public:
     uint32 mUnknownC0[5];                         // 0xc0  guess
     bool mStopped;                                // 0xd4  guess
     bool mHasAudio;                               // 0xd5  guess
-    uint32 mUnknownD8;                            // 0xd8  guess
+    IUnknown* mGraph;                            // 0xd8  guess
     IUnknown* mMediaEvent;                        // 0xdc  guess
-    uint32 mUnknownE0;                            // 0xe0  guess
+    IUnknown* mMediaSeeking;                            // 0xe0  guess
     IUnknown* mMediaControl;                      // 0xe4  guess
-    uint32 mUnknownE8[6];                         // 0xe8  guess
+    IGZSampleGrabber* mVideoGrabber;               // 0xe8  guess
+    IGZSampleGrabber* mAudioGrabber;               // 0xec  guess
+    IUnknown* mVideoFilter;                        // 0xf0  guess
+    IUnknown* mAudioFilter;                        // 0xf4  guess
+    IUnknown* mSourceFilter;                       // 0xf8  guess
+    uint32 mUnknownFC;                             // 0xfc  guess
 };
 
 // The two DirectShow methods the decoder polls.
@@ -381,4 +396,49 @@ bool cGZVideoDecoderDshow::SetMaxFrameRate(uint32 rate) {
     else
         mMinFrameTime = 0.0f;
     return true;
+}
+
+void cGZVideoDecoderDshow::ShutdownGraph() {
+    mStopped = true;
+    if (mMediaControl) {
+        mGraphLock.Lock();
+        static_cast<IGZMediaControl*>(mMediaControl)->StopGraph();
+        mGraphLock.Unlock();
+        mMediaControl->Release();
+        mMediaControl = 0;
+    }
+    if (mVideoFilter) {
+        mVideoFilter->Release();
+        mVideoFilter = 0;
+    }
+    if (mVideoGrabber) {
+        mVideoGrabber->SetCallback(0, 1);
+        mVideoGrabber->Release();
+        mVideoGrabber = 0;
+    }
+    if (mAudioFilter) {
+        mAudioFilter->Release();
+        mAudioFilter = 0;
+    }
+    if (mAudioGrabber) {
+        mAudioGrabber->SetCallback(0, 1);
+        mAudioGrabber->Release();
+        mAudioGrabber = 0;
+    }
+    if (mGraph) {
+        mGraph->Release();
+        mGraph = 0;
+    }
+    if (mMediaEvent) {
+        mMediaEvent->Release();
+        mMediaEvent = 0;
+    }
+    if (mMediaSeeking) {
+        mMediaSeeking->Release();
+        mMediaSeeking = 0;
+    }
+    if (mSourceFilter) {
+        mSourceFilter->Release();
+        mSourceFilter = 0;
+    }
 }
