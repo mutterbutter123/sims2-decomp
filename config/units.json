@@ -6938,6 +6938,7 @@
    "?IsSpaceAt@@YA_NABVcRZString@@K@Z": "a0987f1b",
    "?NextPosition@@YAKABVcRZString@@K@Z": "a0987ec2",
    "?ParseHTMLDocument@cHTMLDocument@@UAE_NXZ": "a0984c98",
+   "?ParseHead@cHTMLDocument@@QAE_NXZ": "a0984b05",
    "?ParseSGMLDocument@cHTMLDocument@@QAE_NXZ": "a0984cc5",
    "?ParseTextDocument@cHTMLDocument@@UAE_NXZ": "a09869c4",
    "?QueryInterface@cHTMLDocument@@UAE_NIPAPAX@Z": "a0986b73",
@@ -11023,10 +11024,14 @@
  "src/TS/cHitSem.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??1cHitSem@@UAE@XZ": "a0b2d191",
    "??_GcHitSem@@UAEPAXI@Z": "a0b2d2ba",
    "?GetData@cHitSem@@UAE_NPAVcHitSemReceiver@@@Z": "a0b2d992",
    "?QueryInterface@cHitSem@@UAE_NIPAPAX@Z": "a0b2e266",
-   "?Release@cHitSem@@UAEIXZ": "a0b2e3d0"
+   "?Release@cHitSem@@UAEIXZ": "a0b2e3d0",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -19499,11 +19504,13 @@
   "category": "game",
   "functions": {
    "??_GcTSSaveGameInfo@@UAEPAXI@Z": "a0cd7a80",
+   "?InitPropertySet@cTSSaveGameInfo@@QAE_NXZ": "a0cd7e30",
    "?Load@cTSSaveGameInfo@@UAE_NII@Z": "a0cd7ed0",
    "?Release@cTSSaveGameInfo@@UAEIXZ": "a0cd8750",
    "?Save@cTSSaveGameInfo@@UAE_NII@Z": "a0cd8770"
   },
   "locals": {
+   "__ehhandler$?InitPropertySet@cTSSaveGameInfo@@QAE_NXZ": "a0d29974",
    "__ehhandler$?Load@cTSSaveGameInfo@@UAE_NII@Z": "a0d18bbd",
    "__ehhandler$?Save@cTSSaveGameInfo@@UAE_NII@Z": "a0d8b6a5"
   },
@@ -20902,7 +20909,8 @@
    "?PlaceAwning@cTSUserToolAwning@@QAEXABUcTSLocation@@@Z": "a0699787",
    "?ResetPreview@cTSUserToolAwning@@QAEXXZ": "a0699a0d",
    "?Shutdown@cTSUserToolAwning@@UAE_NXZ": "a0699721",
-   "?StateChange@cTSUserToolAwning@@UAEXI@Z": "a06997b8"
+   "?StateChange@cTSUserToolAwning@@UAEXI@Z": "a06997b8",
+   "?UpdatePreview@cTSUserToolAwning@@QAEXXZ": "a0698253"
   },
   "locals": {
    "__ehhandler$??1cTSUserToolAwning@@UAE@XZ": "a0d2b4f0"
@@ -22146,6 +22154,7 @@
    "?RedoChanges@cTSUserToolUndoableWallpaper@@QAEXXZ": "a06bc2c6",
    "?RedoSelf@cTSUserToolUndoableWallpaper@@UAEJXZ": "a06bc2f7",
    "?ResetSelf@cTSUserToolUndoableWallpaper@@UAEJXZ": "a06bc30c",
+   "?SwapPattern@cTSUserToolUndoableWallpaper@@QAEXPBUcWallLocator@@@Z": "a06bc320",
    "?UndoChanges@cTSUserToolUndoableWallpaper@@QAEXXZ": "a06bc34f",
    "?UndoSelf@cTSUserToolUndoableWallpaper@@UAEJXZ": "a06bc38f",
    "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBUcWallLocator@@UcWallPatternChangeEntry@@@std@@PAX@2@PAU32@@Z": "a014409f",
