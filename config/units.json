@@ -21914,6 +21914,8 @@
    "?DoMessage@cTSUserToolUndoableObjectModelSwap@@UAE_NPAVcIGZMessage2@@@Z": "a06bfb2c",
    "?GetModel@cTSUserToolUndoableObjectModelSwap@@QAEFPAVcITSObject@@@Z": "a06bfc18",
    "?ReverseAll@cTSUserToolUndoableObjectModelSwap@@QAEXXZ": "a06bfcaa",
+   "?SetModel@cTSUserToolUndoableObjectModelSwap@@QAEXPAVcITSObject@@F@Z": "a06bfc66",
+   "?UndoSelf@cTSUserToolUndoableObjectModelSwap@@UAEJXZ": "a06bfc4a",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy@?$vector@VcVariantRef@@V?$allocator@VcVariantRef@@@std@@@std@@AAEXXZ": "a06bfdca",
    "?clear@?$vector@VcVariantRef@@V?$allocator@VcVariantRef@@@std@@@std@@QAEXXZ": "a06bfdfc",
