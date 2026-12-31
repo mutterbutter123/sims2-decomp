@@ -17760,6 +17760,7 @@
    "??$_Reallocate@$0A@@?$vector@PAUcTSResourceInfo@@V?$allocator@PAUcTSResourceInfo@@@std@@@std@@AAEXAAI@Z": "a0171f20",
    "??$erase@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@std@@$0A@@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcTSResourceInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@4@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@1@V21@@Z": "a01fa500",
    "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
+   "?AddResource@cTSPersistContext@@UAE_NPAVcIGZPersistResource@@_NJI@Z": "a01fa720",
    "?ClearResources@cTSPersistContext@@UAE_NXZ": "a01fa7f0",
    "?GetAppFlags@cTSPersistContext@@UAE_NABUcGZPersistResourceKey@@AAI@Z": "a01fa940",
    "?GetDirtyFlag@cTSPersistContext@@UAE_NABUcGZPersistResourceKey@@AA_N@Z": "a01fa990",

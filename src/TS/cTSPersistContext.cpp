@@ -8,6 +8,18 @@
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
+template <class T>
+// Not matching yet
+cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
+    if (other != mPtr) {
+        T* old = mPtr;
+        if (other) other->AddRef();
+        mPtr = other;
+        if (old) old->Release();
+    }
+    return *this;
+}
+
 struct cGZPersistResourceKey {
     uint32 mType;
     uint32 mGroup;
@@ -177,7 +189,6 @@ bool cTSPersistContext::LoadResource(const cGZPersistResourceKey& key, uint32 ii
     return false;
 }
 
-// Not matching yet.
 bool cTSPersistContext::AddResource(cIGZPersistResource* resource, bool dirty, long type, uint32 appFlags) {
     if (!resource) return false;
     cGZPersistResourceKey key;
@@ -187,17 +198,8 @@ bool cTSPersistContext::AddResource(cIGZPersistResource* resource, bool dirty, l
     info.mDirty = dirty;
     info.mType = type;
     info.mAppFlags = appFlags;
-    if (resource != info.mResource.mPtr) {
-        cIGZPersistResource* previous = info.mResource.mPtr;
-        resource->AddRef();
-        info.mResource.mPtr = resource;
-        if (previous) previous->Release();
-    }
-    if (info.mDirtyResource.mPtr) {
-        cITSDirtyResource* old = info.mDirtyResource.mPtr;
-        info.mDirtyResource.mPtr = 0;
-        old->Release();
-    }
+    info.mResource = resource;
+    info.mDirtyResource = 0;
     if (resource->QueryInterface(0x456b8543, reinterpret_cast<void**>(&info.mDirtyResource.mPtr)))
         info.mDirty |= info.mDirtyResource->IsDirty();
     return true;
