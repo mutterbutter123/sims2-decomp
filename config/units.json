@@ -23997,9 +23997,12 @@
   "category": "game",
   "functions": {
    "?AddPoolWater@cTSWaterEffect@@QAEXXZ": "a0c08d20",
+   "?AddWaterDrop@cTSWaterEffect@@QAEXMM@Z": "a0c08df0",
    "?RemovePoolWater@cTSWaterEffect@@QAEXXZ": "a0c09010"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?AddWaterDrop@cTSWaterEffect@@QAEXMM@Z": "a0d82c58"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSWeatherInfo.cpp": {
