@@ -431,3 +431,7 @@ void cTSWinProcPOVFamilyTree::Initialize(cIGZWin* window, long id) {
     }
     mSimID = id;
 }
+
+cITSWinProcPOVFamilyTree* CreateTSWinProcPOVFamilyTree() {  // guess
+    return new cTSWinProcPOVFamilyTree;
+}

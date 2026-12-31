@@ -1,10 +1,37 @@
 #include <windows.h>
+#include <list>
+#include <set>
 
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: member and method names here are inferred from behaviour and from the Mac version.
 
 class cIGZMessage2;
+
+class cIGZSystemService : public cIGZUnknown {
+public:
+    virtual uint32 GetServiceID();                 // guess
+    virtual void SetServiceID(uint32 id);          // guess
+    virtual long GetServicePriority();             // guess
+    virtual bool IsServiceRunning();               // guess
+    virtual void SetServiceRunning(bool running);  // guess
+    virtual bool Init();                           // guess
+    virtual bool Shutdown();                       // guess
+    virtual bool OnTick(uint32 time);              // guess
+    virtual bool OnIdle(uint32 count);             // guess
+    virtual long GetServiceTickPriority();         // guess
+};
+
+typedef cRZAutoRefCount<cIGZSystemService> tServiceRef;  // guess
+typedef std::list<tServiceRef> tServiceList;            // guess
+
+class cTerrainMessageRegistration {  // guess
+public:
+    ~cTerrainMessageRegistration();
+    char mUnknown[8];  // guess
+};
 
 class cIGZFrameWork : public cIGZUnknown {
 public:
@@ -51,12 +78,9 @@ class cIGZFrameWorkW32 : public cIGZUnknown {};
 
 class cGZFramework : public cIGZFrameWork, public cIGZFrameWorkW32 {
 public:
+    virtual ~cGZFramework();
+    void MakeSystemServiceListCopy(tServiceList& list, bool reverse);  // guess
     char mUnknown08[0x178];  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cIGZMessageFilter {  // guess
@@ -82,8 +106,8 @@ public:
     virtual ~cCTGFramework();
     virtual void Unknown41();  // guess
     virtual void Unknown42();  // guess
-    virtual void Unknown43();  // guess
-    virtual void Unknown44();  // guess
+    virtual bool InitLowPriorityServices();
+    virtual bool ShutdownLowPriorityServices();
     virtual void Unknown45();  // guess
     virtual void Unknown46();  // guess
     virtual void Unknown47();  // guess
@@ -91,13 +115,52 @@ public:
 
     static cTSApp* mpApp;
 
-    char mUnknown184[0x14];  // guess
+    cTerrainMessageRegistration mMessageIds;  // guess
+    std::set<uint32> mManualServiceIds;       // guess
+    char mUnknown194[4];                      // guess
 };
 
 extern long sReturnCode;
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cCTGFramework::cCTGFramework() {}
+
+cCTGFramework::~cCTGFramework() {}
+
+bool cCTGFramework::InitLowPriorityServices() {
+    tServiceList services;
+    MakeSystemServiceListCopy(services, false);
+    for (tServiceRef& ref : services) {
+        cIGZSystemService* service = ref;
+        if (service->GetServicePriority() < -2999999) {
+            if (service->Init()) {
+                uint32 id = service->GetServiceID();
+                if (mManualServiceIds.end() == mManualServiceIds.find(id))
+                    service->SetServiceRunning(true);
+            }
+        }
+    }
+    return true;
+}
+
+bool cCTGFramework::ShutdownLowPriorityServices() {
+    bool result = true;
+    tServiceList services;
+    MakeSystemServiceListCopy(services, true);
+    for (tServiceRef& ref : services) {
+        cIGZSystemService* service = ref;
+        if (service->GetServicePriority() >= -2999999)
+            break;
+        if (service->Shutdown()) {
+            uint32 id = service->GetServiceID();
+            if (mManualServiceIds.end() == mManualServiceIds.find(id))
+                service->SetServiceRunning(false);
+        } else {
+            result = false;
+        }
+    }
+    return result;
+}
 
 void cCTGFramework::Run() {
     MSG message;

@@ -216,7 +216,9 @@ public:
 template <class T>
 class cWinPtr {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
+    cWinPtr(T* other = 0) : mPtr(other) {  // guess
+        if (mPtr) mPtr->AddRef();
+    }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -314,8 +316,7 @@ public:
     cWinPtr<cITSPerson> mPerson;          // guess
 };
 
-// Not matching yet (guess: stands in for the constructor, so the vtables are emitted here)
-cTSWinProcSimBioPopup::cTSWinProcSimBioPopup() {}
+cTSWinProcSimBioPopup::cTSWinProcSimBioPopup() : mBioWindow(0), mPerson(0) {}
 
 // Not matching yet
 cTSWinProcSimBioPopup::~cTSWinProcSimBioPopup() throw() {}

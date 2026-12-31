@@ -1,17 +1,6 @@
 #include "IGZUnknown.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;
-    long mData1;
-    long mData2;
-};
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
+#include "cGZMessage.h"
+#include "cRZRect.h"
 
 class cIGZBuffer : public cIGZUnknown {
 public:

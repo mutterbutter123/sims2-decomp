@@ -1,18 +1,17 @@
 // cTSUserToolFloorLevel: the build tool that changes the level of floor tiles.
 #include "IGZUnknown.h"
 #include "cTSUserTool.h"
+#include "cVector3.h"
 
 class cIGZMessage2;
 class cIGZVariant;
 class cIGZString;
 struct cRZPoint;
-struct cTSLocation;
+struct cTSLocation { float x, y; int level; };  // guess
 
 struct cTSTileLocation {  // guess
     int x, y, level;
 };
-
-struct cVector3 { float x, y, z; };  // guess
 
 cTSTileLocation* LocationToTile(cTSTileLocation* out, const cTSLocation& location);
 
@@ -117,6 +116,9 @@ extern const uint32 gFloorLevelCursorState;  // guess
 extern const uint32 gFloorLevelPatternSound;  // guess
 extern const uint32 gFloorLevelSoundId;  // guess
 
+cTSLocation* TileToLocation(cTSLocation* out, const cTSTileLocation& tile);  // guess
+cVector3* WithGroundHeight(cVector3* out, const cTSLocation& location);  // guess
+
 class cTSUserToolFloorElevation {  // guess
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
@@ -127,7 +129,9 @@ public:
     virtual ~cTSUserToolFloorElevation();
     virtual void V17(); virtual void V18(); virtual void V19();
     virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
+    virtual void V24(); virtual void V25(); virtual void PlaceEffect(const cVector3& position, cIGZEffect* effect);  // guess
+    virtual void V27();
+    void PlaceCursor(const cTSLocation& location);  // guess
     virtual void InitMember(uint32 id, void* out);  // guess
     virtual void V29(); virtual void V30(); virtual void V31();
     virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
@@ -177,7 +181,7 @@ public:
     cRZAutoRefCount<cIGZEffect> mCursor;  // guess
     cTSTileLocation mTile1;  // guess
     cTSTileLocation mTile2;  // guess
-    uint32 mUnknown8c;  // guess
+    float mGroundHeight;  // guess
     uint32 mUnknown90;  // guess
 };
 
@@ -266,4 +270,31 @@ void cTSUserToolFloorLevel::ShowEffects() {
         mCursor->SetHidden(false);
     }
     StartCursor();
+}
+
+void cTSUserToolFloorLevel::UpdateLocation(const cTSLocation& location) {
+    cTSLocation start, end;
+    cTSTileLocation tile;
+    TileToLocation(&start, mTile1);
+    LocationToTile(&tile, location);
+    TileToLocation(&end, tile);
+    if (location.x > start.x) {
+        start.x -= 0.5f;
+        end.x += 0.5f;
+    } else {
+        start.x += 0.5f;
+        end.x -= 0.5f;
+    }
+    if (location.y > start.y) {
+        start.y -= 0.5f;
+        end.y += 0.5f;
+    } else {
+        start.y += 0.5f;
+        end.y -= 0.5f;
+    }
+    cVector3 position;
+    WithGroundHeight(&position, start);
+    PlaceEffect(position, mCursor);
+    PlaceCursor(end);
+    mGroundHeight = position.z;
 }

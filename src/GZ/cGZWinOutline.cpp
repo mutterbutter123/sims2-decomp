@@ -1,20 +1,9 @@
 #include <limits.h>
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
+#include "cRZRect.h"
 
 typedef unsigned char uint8;
-
-struct cGZMessage {  // guess
-    uint32 mType;
-    long mData1;
-    long mData2;
-};
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
 
 struct cRZPoint {  // guess
     long mX;

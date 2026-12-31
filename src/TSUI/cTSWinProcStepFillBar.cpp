@@ -560,3 +560,7 @@ void cTSWinProcStepFillBar::SetFlags(long flags) {
     mFlags = flags;
     if (mButton) mButton->AsIGZWin()->SetFlag(1, mFlags & 1);
 }
+
+cITSWinProcStepFillBar* CreateTSWinProcStepFillBar() {  // guess
+    return new cTSWinProcStepFillBar;
+}

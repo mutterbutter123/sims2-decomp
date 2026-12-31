@@ -55,6 +55,8 @@ Without it, stop and ask before the first public step.
    contributor must have allowed it, for example with the README's starter prompt. Otherwise ask once and continue without it.
    Take [facts only](CONTRIBUTING.md#look-up-facts-in-ts2decomp) from it: never copy its code, comments or helpers.
    Write natural C++ in src/. Use the guide's try, add and check commands. Do not script variants.
+   `show` names matched functions of the same shape: follow that source instead of starting from nothing.
+   When a try is close, use `ts2.py try ... --diff` instead of writing your own comparison script.
    Check sibling source files before adding a method. Keep one definition per signature, including
    table-emission stubs and defaulted destructors. Share declarations. Never split files to prevent
    inlining. Remove unused files and address preflight warnings before pushing.

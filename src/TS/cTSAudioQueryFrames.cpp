@@ -1,5 +1,6 @@
 // QueryInterface of audio classes that were built with frame pointers.
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 // guess: member names here are inferred from behaviour.
 
@@ -11,7 +12,6 @@ public:
 };
 
 class cITSAudioEventModManager : public cIGZUnknown {};
-class cIGZMessageTarget2 : public cIGZUnknown {};
 
 class cTSAudioEventModManager : public cITSAudioEventModManager, public cIGZMessageTarget2 {
 public:

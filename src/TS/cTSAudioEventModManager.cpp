@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "cSndRef.h"
+#include "cIGZMessage2.h"
 
 // guess: member and most method names here are inferred from behaviour and from the Mac version.
 
@@ -16,17 +17,6 @@ public:
 };
 typedef cSndRef<cITSAudioEventModifier> ModifierRef;  // guess
 template void std::vector<ModifierRef>::resize(size_t);
-
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
 
 class cTSMessageRegistration {
 public:

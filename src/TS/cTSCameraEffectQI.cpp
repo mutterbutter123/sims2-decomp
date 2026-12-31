@@ -1,5 +1,6 @@
 // cTSCameraEffect: interface lookup and request check.
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 // guess: member and method names here are inferred from behaviour.
 
@@ -21,8 +22,6 @@ public:
 
     uint32 mData[2];  // guess
 };
-
-class cIGZMessageTarget2 : public cIGZUnknown {};
 
 class cTSCameraEffect : public cTSEffectBase, public cIGZMessageTarget2 {
 public:

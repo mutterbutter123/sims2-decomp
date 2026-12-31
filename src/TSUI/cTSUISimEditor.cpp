@@ -1,5 +1,6 @@
 // cTSUISimEditor: the Create A Sim editor window.
 #include <list>
+#include <unordered_map>
 #include "IGZUnknown.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
@@ -57,6 +58,7 @@ class cOutfit;  // guess
 class SimEditorData {  // guess
 public:
     cOutfit* OutfitFor(uint32 age, uint32 gender, uint32 flag);  // guess
+    bool SetGenderCode(uint32 code);  // guess: the gender-set helper called by Editor25
 
     unsigned char mPad00[0x244];  // guess
     uint32 mField244;  // guess
@@ -67,6 +69,24 @@ public:
     uint32 mPad0;
     uint32 mPad4;
 };
+
+// guess: the per-Sim history the editor keeps. Each entry holds two refcounted
+// snapshot lists; their Clear() is out-of-line in the game, so it is only
+// declared here.
+class cHistoryList {  // guess
+public:
+    void Clear();  // guess
+
+    cHistoryList* mHead;  // guess: +0
+    uint32* mCount;  // guess: +4
+};
+
+struct cHistoryEntry {  // guess: the map value, keyed by SimEditorData
+    cHistoryList mUndoList;  // guess: +0
+    cHistoryList mRedoList;  // guess: +8
+};
+
+typedef std::unordered_map<uint32, cHistoryEntry> cHistoryMap;  // guess
 
 class cITSUISimEditor : public cIGZUnknown {  // guess
 public:
@@ -92,7 +112,7 @@ public:
     virtual void Editor22();
     virtual void Editor23();
     virtual uint32 GetAge();  // guess
-    virtual void Editor25();
+    virtual void Editor25(uint32 code);  // guess: SetGenderCode
     virtual uint32 GetGender();  // guess
     virtual void Editor27();
     virtual void* Editor28();  // guess
@@ -132,8 +152,8 @@ public:
     unsigned char mPad08[0x138 - 8];  // guess
     uint32 mField138;  // guess: +0x138
     unsigned char mPad13c[0x17c - 0x13c];  // guess
-    char mCache[8];  // guess: +0x17c
-    unsigned char mPad184[0x1d8 - 0x184];  // guess
+    cHistoryMap mHistory;  // guess: +0x17c (absolute +0x2e4)
+    unsigned char mPad184[0x1d8 - 0x17c - sizeof(cHistoryMap)];  // guess
     unsigned char mField340;  // guess: +0x1d8
     unsigned char mPad1d9[0x1dc - 0x1d9];  // guess
     uint16 mChangedMask;  // guess: +0x1dc
@@ -195,6 +215,14 @@ void cTSUISimEditor::UpdateModel(bool a, bool b) {
     cTSUISimEditorBase::UpdateModel(a, b);
 }
 
+// guess: the game's name for this is SetGenderCode; it forwards the gender code
+// to the sim data and marks the editor dirty when the data changed.
+void cITSUISimEditor::Editor25(uint32 code) {
+    SimEditorData* data = GetSimEditorData();
+    if (data != 0 && data->SetGenderCode(code))
+        Editor10(4);
+}
+
 const cSimAppearanceKey& cTSUISimEditor::GetAppearanceKey() {
     gAppearanceKey = MakeAppearanceKey(ConvertAge(GetAge()), ConvertGender(GetGender()), GetSpecies());
     return gAppearanceKey;
@@ -228,6 +256,18 @@ void cTSUISimEditor::ForgetUndoSteps() {
     ForgetHistory(GetSimEditorData());
 }
 
+void cTSUISimEditor::ForgetHistory(SimEditorData* data) {
+    if (data != 0) {
+        uint32 key = data->mField244;
+        cHistoryMap::iterator it = mHistory.find(key);
+        if (it != mHistory.end()) {
+            cHistoryEntry& entry = it->second;
+            entry.mUndoList.Clear();
+            entry.mRedoList.Clear();
+        }
+    }
+}
+
 bool cTSUISimEditor::IsBufferPixelTransparent(int x, int y) {
     std::list<cGZWinTextEdit*>& children = GetChildList();
     cGZWinTextEdit* hit = 0;
@@ -245,4 +285,8 @@ bool cTSUISimEditor::IsBufferPixelTransparent(int x, int y) {
     }
     EndChildList(children);
     return hit == 0;
+}
+
+cTSUISimEditorBase* CreateTSUISimEditor() {  // guess
+    return new cTSUISimEditor;
 }

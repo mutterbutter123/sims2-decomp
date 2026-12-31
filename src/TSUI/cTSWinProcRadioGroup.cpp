@@ -20,6 +20,73 @@ public:
     virtual void Win09();
     virtual void Win10();
     virtual cIGZWin* GetParentWindow();  // guess
+    virtual void Win12();  // guess
+    virtual void Win13();  // guess
+    virtual void Win14();  // guess
+    virtual void Win15();  // guess
+    virtual void Win16();  // guess
+    virtual void Win17();  // guess
+    virtual void Win18();  // guess
+    virtual void Win19();  // guess
+    virtual void Win20();  // guess
+    virtual void Win21();  // guess
+    virtual void Win22();  // guess
+    virtual void Win23();  // guess
+    virtual void Win24();  // guess
+    virtual void Win25();  // guess
+    virtual void Win26();  // guess
+    virtual void Win27();  // guess
+    virtual void Win28();  // guess
+    virtual void Win29();  // guess
+    virtual void Win30();  // guess
+    virtual void Win31();  // guess
+    virtual void Win32();  // guess
+    virtual void Win33();  // guess
+    virtual void Win34();  // guess
+    virtual void Win35();  // guess
+    virtual void Win36();  // guess
+    virtual void Win37();  // guess
+    virtual void Win38();  // guess
+    virtual void Win39();  // guess
+    virtual void Win40();  // guess
+    virtual void Win41();  // guess
+    virtual void Win42();  // guess
+    virtual void Win43();  // guess
+    virtual void Win44();  // guess
+    virtual void Win45();  // guess
+    virtual void Win46();  // guess
+    virtual void Win47();  // guess
+    virtual void Win48();  // guess
+    virtual void Win49();  // guess
+    virtual void Win50();  // guess
+    virtual void Win51();  // guess
+    virtual void Win52();  // guess
+    virtual void Win53();  // guess
+    virtual void Win54();  // guess
+    virtual void Win55();  // guess
+    virtual void Win56();  // guess
+    virtual void Win57();  // guess
+    virtual void Win58();  // guess
+    virtual void Win59();  // guess
+    virtual void Win60();  // guess
+    virtual void Win61();  // guess
+    virtual void Win62();  // guess
+    virtual void Win63();  // guess
+    virtual void Win64();  // guess
+    virtual void Win65();  // guess
+    virtual void Win66();  // guess
+    virtual void Win67();  // guess
+    virtual void Win68();  // guess
+    virtual void Win69();  // guess
+    virtual void Win70();  // guess
+    virtual void Win71();  // guess
+    virtual void Win72();  // guess
+    virtual void Win73();  // guess
+    virtual void Win74();  // guess
+    virtual void Win75();  // guess
+    virtual void Win76();  // guess
+    virtual void Win77();  // guess
+    virtual uint32 GetID();  // guess
 };
 
 class cIGZWinButton : public cIGZUnknown {  // guess
@@ -84,7 +151,7 @@ public:
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
     virtual void OnButtonClicked(uint32 id);  // guess
 
-    int FindButton(uint32 id);  // guess
+    int IndexOf(uint32 id);  // guess
 
     cRZAutoRefCount<cIGZWin> mWindow;                   // guess
     std::vector<cRefHolder<cIGZWinButton> > mButtons;  // guess
@@ -116,7 +183,7 @@ bool cTSWinProcRadioGroup::onCommand(cIGZWin* window, const cGZMessage& message)
 }
 
 void cTSWinProcRadioGroup::OnButtonClicked(uint32 id) {
-    int index = FindButton(id);
+    int index = IndexOf(id);
     if (index != -1) {
         cIGZWinButton* button = mButtons[index];
         if (button->IsChecked()) {
@@ -134,4 +201,18 @@ void cTSWinProcRadioGroup::OnButtonClicked(uint32 id) {
             button->Check();
         }
     }
+}
+
+int cTSWinProcRadioGroup::IndexOf(uint32 id) {
+    if (mButtons.empty()) return -1;
+    uint32 first = mButtons[0]->AsIGZWin()->GetID();
+    if (id < first) return -1;
+    uint32 index = id - first;
+    if (mButtons[index]->AsIGZWin()->GetID() == id) return index;
+    for (uint32 i = 0; i < mButtons.size(); i++) {
+        uint32 buttonId = mButtons[i]->AsIGZWin()->GetID();
+        if (buttonId == id) return i;
+        if (buttonId > id) return -1;
+    }
+    return -1;
 }

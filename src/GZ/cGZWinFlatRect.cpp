@@ -1,20 +1,8 @@
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
+#include "cRZRect.h"
 
 typedef unsigned char uint8;
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    long mData1;    // guess
-    long mData2;    // guess
-    uint32 mData3;  // guess
-};
-
-struct cRZRect {  // guess
-    long mLeft;    // guess
-    long mTop;     // guess
-    long mRight;   // guess
-    long mBottom;  // guess
-};
 
 class cIGZWin : public cIGZUnknown {
 public:

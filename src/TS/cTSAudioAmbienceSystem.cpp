@@ -6,10 +6,9 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cVector3 {  // guess
-    float x, y, z;
-};
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 struct cGZPersistResourceKey {  // guess
     uint32 mType;
@@ -20,29 +19,11 @@ struct cGZPersistResourceKey {  // guess
     };
 };
 
-template <class T>
-class cRZAllocator : public std::allocator<T> {  // guess
-public:
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    template <class U>
-    struct rebind {
-        typedef cRZAllocator<U> other;
-    };
-};
-
 class cRZSettingKey {  // guess
 public:
     cRZSettingKey(const char* name);
 
     std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > mName;
-};
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
 };
 
 class cIGZMessage2Standard : public cIGZMessage2 {  // guess
@@ -190,11 +171,6 @@ public:
     virtual long LookAtLevel() = 0;
 };
 cITSAudioListener* GetAudioListener();  // guess
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
 
 class cIGZSystemService : public cIGZUnknown {
 public:

@@ -5,6 +5,7 @@
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZRect.h"
 
 class cIGZBuffer;
 class cIGZFont;
@@ -17,13 +18,6 @@ union cRZColor {  // guess
         unsigned char r;
         unsigned char a;
     } channel;
-};
-
-struct cRZRect {
-    long left;
-    long top;
-    long right;
-    long bottom;
 };
 
 class cIGZBuffer : public cIGZUnknown {
@@ -642,7 +636,6 @@ public:
 // guess: stands in for the constructor
 cGZWinCtrlMgr::cGZWinCtrlMgr() {}
 
-
 bool cGZWinCtrlMgr::Init() {
     if (!mInitialized) {
         mInitialized = true;
@@ -848,13 +841,13 @@ cIGZWinOptGrp* cGZWinCtrlMgr::CreateOptGrp(uint32 id, const cIGZString& caption,
     window->SetID(id);
     window->SetCaption(caption);
     if (area)
-        window->SetArea(area->left, area->right, area->top, area->bottom);
+        window->SetArea(area->mLeft, area->mRight, area->mTop, area->mBottom);
     control->SetFlag(1, true);
     control->SetFlag(4, false);
     control->SetFlag(8, true);
     control->SetColors(DefaultColor(0xa8963fad), DefaultColor(0xa8963fad), DefaultColor(0x8963faf),
                        DefaultColor(0xa8963fad));
-    control->SetItemSize(0, area ? area->bottom - area->top : 0x80);
+    control->SetItemSize(0, area ? area->mBottom - area->mTop : 0x80);
     return control;
 }
 

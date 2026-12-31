@@ -44,10 +44,11 @@ public:
     cRZThreadSignalData* mpData;  // 0x04  guess
 };
 
-// Not matching yet
 cRZThreadSignal::~cRZThreadSignal() {
-    CloseHandle(mpData->mHandle);
-    delete mpData;
+    cRZThreadSignalData* data = mpData;
+    CloseHandle(data->mHandle);
+    data->~cRZThreadSignalData();
+    ::operator delete(data, sizeof(cRZThreadSignalData));
 }
 
 uint32 cRZThreadSignal::Release() {

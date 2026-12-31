@@ -372,6 +372,58 @@ public:
 };
 cIGZMessageTarget* GetMessageTarget();
 
+class cTSWantMessage : public cIGZUnknown {  // guess
+public:
+    static void* operator new(size_t size);
+    cTSWantMessage();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Want03();
+    virtual void Want04();
+    virtual void SetType(uint32 type);  // guess
+    virtual void Want06();
+    virtual void Want07();
+    virtual void Want08();
+    virtual void Want09();
+    virtual void Want10();
+    virtual void Want11();
+    virtual void Want12();
+    virtual void Want13();
+    virtual void Want14();
+    virtual void Want15();
+    virtual void Want16();
+    virtual void Want17();
+    virtual void Want18();
+    virtual void Want19();
+    virtual void Want20();
+    virtual void Want21();
+    virtual void Want22();
+    virtual void Want23();
+    virtual void Want24();
+    virtual void Want25();
+    virtual void Want26();
+    virtual void Want27();
+    virtual void Want28();
+    virtual void Want29();
+    virtual void Want30();
+    virtual void Want31();
+    virtual void Want32();
+    virtual void SetOccupant(cIGZUnknown* occupant);  // guess
+
+    char mUnknown04[0x28];
+};
+
+class cTSMessageServer {  // guess
+public:
+    virtual void Server00();
+    virtual void Server01();
+    virtual void Server02();
+    virtual void Server03();
+    virtual void Send(cTSWantMessage* message, int flags);  // guess
+};
+cTSMessageServer* GetMessageServer();
+
 struct cNHoodMessage {  // guess
     uint32 mType;
     void* mData;
@@ -458,6 +510,8 @@ public:
     virtual void Lot05();
     virtual void Lot06();
     virtual void RemoveOccupant(cIGZUnknown* occupant);  // guess
+    virtual void Lot08();
+    virtual void NotifyOccupant(cIGZUnknown* occupant);  // guess
 };
 
 class cITSNeighborhoodSystem {  // guess
@@ -566,6 +620,8 @@ public:
     virtual uint32 GetID() = 0;
 };
 
+class cIGZNotificationSink;  // guess
+
 class cTSNHoodUserToolBase : public cITSUserTool {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -587,8 +643,13 @@ public:
     virtual void SendRectMessage(uint32 id, const cCellRect& rect, uint32 value);       // guess
     virtual void RemoveRectMessage();                                                // guess
     virtual bool GetTerrainPosition(int x, int y, cRZ2DPointFloat32* out);           // guess
+    virtual void Base74();  // guess
+    virtual void Base78();  // guess
+    virtual void Base7c();  // guess
+    virtual void Base80();  // guess
+    virtual void Base84();  // guess
+    virtual void ClearSelectedObject();  // guess
 
-    void OnMouseDown(const cRZ2DPointFloat32& position);
     void OnMouseUp(const cRZ2DPointFloat32& position);
     void OnMouseMove(const cRZPoint& point, const cRZ2DPointFloat32& position);
 
@@ -599,16 +660,48 @@ public:
     uint32 mMaxVertexX;  // guess
     uint32 mMaxVertexY;  // guess
     float mCellSize;     // guess
-    uint32 mUnknown24[5];
-    uint32 mRectMessage;  // guess
-    cIGZUnknown* mLotManager3c;  // guess
-    char mUnknown40[0x11];
+    uint32 mUnknown24;                 // guess
+    cIGZUnknown* mSelectedObject28;    // guess
+    uint32 mUnknown2c[3];              // guess
+    uint32 mRectMessage;               // guess
+    cIGZUnknown* mLotManager3c;        // guess
+    cIGZNotificationSink* mNotify40;   // guess
+    char mUnknown44[0xd];              // guess
     bool mHighlight;  // guess
     char mUnknown52[2];
     uint32 mUnknown54[9];
 };
 
 class cITSLot : public cIGZUnknown {  // guess
+};
+
+class cIGZNotificationSink : public cIGZUnknown {  // guess
+public:
+    virtual void Notify03();
+    virtual void Notify04();
+    virtual void Notify05();
+    virtual void Notify06();
+    virtual void Notify07();
+    virtual void Notify08();
+    virtual void Notify09();
+    virtual void Notify10();
+    virtual void Notify11();
+    virtual void RemoveNotify(uint32 id);  // guess
+};
+
+class cITSNeighborhoodOccupant : public cIGZUnknown {  // guess
+public:
+    virtual void Occupant03();
+    virtual int GetType();  // guess
+    virtual void SetPosition(const cVector3& position);  // guess
+};
+
+class cITSRotatableOccupant : public cIGZUnknown {  // guess
+public:
+    virtual void Rotatable03();
+    virtual void Rotatable04();
+    virtual void Rotatable05();
+    virtual void SetRotation(float rotation);  // guess
 };
 
 class cTSUserToolPlopNeighborhoodObject : public cTSNHoodUserToolBase {
@@ -631,6 +724,7 @@ public:
     void MarkOccupantStateChange(cIGZUnknown* occupant, int state);
     void SetOccupantRotation(float rotation, bool notify);
     void UpdateHighlight();
+    void NotifyOccupantChanged();  // guess
 
     bool mInitialized;  // guess
     bool mActive;       // guess
@@ -643,7 +737,8 @@ public:
     bool mHasOccupant;   // guess
     bool mUnknowna9;     // guess
     bool mIsExisting;    // guess
-    uint32 mUnknownac[4];
+    cVector3 mOriginalPosition;  // guess
+    float mOriginalRotation;  // guess
     cTerrainMessageRegistration mRegistration;
     uint32 mUnknownc4;
     uint32 mUnknownc8;
@@ -664,6 +759,15 @@ void cTSUserToolPlopNeighborhoodObject::SetHighlight(bool highlight) {
         else
             mNeighborhood->NHood46(0);
         mHighlight = highlight;
+    }
+}
+
+void cTSUserToolPlopNeighborhoodObject::RotateOccupant(bool clockwise) {
+    // Game code: when not rotating clockwise, clear the base "selected object"
+    // flag (base offset 0x52) and call the base ClearSelectedObject vtable slot (index 34).
+    if (!clockwise) {
+        mUnknown52[0] = 0;
+        ClearSelectedObject();
     }
 }
 
@@ -785,24 +889,14 @@ uint32 cTSUserToolPlopNeighborhoodObject::GetID() {
     return 0x8c6582d2;
 }
 
-cTSUserToolPlopNeighborhoodObject::~cTSUserToolPlopNeighborhoodObject() {}
+// Not matching yet
+cTSUserToolPlopNeighborhoodObject::~cTSUserToolPlopNeighborhoodObject() {
+    if (mInitialized)
+        Shutdown();
+}
 
 // Not matching yet
 bool cTSNHoodUserToolBase::MouseEvent(uint32 flags, uint32 type, const cRZPoint& point) {
-    cRZ2DPointFloat32 position;
-    if (GetTerrainPosition(point.x, point.y, &position)) {
-        switch (type) {
-        case 5:
-            OnMouseUp(position);
-            return true;
-        case 4:
-            OnMouseDown(position);
-            return true;
-        case 3:
-            OnMouseMove(point, position);
-            return true;
-        }
-    }
     return false;
 }
 
@@ -893,4 +987,35 @@ bool cTSNHoodUserToolBase::GetTerrainPosition(int x, int y, cRZ2DPointFloat32* o
         }
     }
     return false;
+}
+
+void cTSUserToolPlopNeighborhoodObject::RestorePreExistingObjectState() {
+    if (mIsExisting) {
+        if (mOccupant) {
+            static_cast<cITSNeighborhoodOccupant*>(mOccupant.mPtr)->SetPosition(mOriginalPosition);
+            int type = static_cast<cITSNeighborhoodOccupant*>(mOccupant.mPtr)->GetType();
+            if (type == 8) {
+                cRefHolder<cITSRotatableOccupant> object;
+                if (mOccupant->QueryInterface(0x2c0c10c8, object.AsPPVoid()))
+                    object->SetRotation(mOriginalRotation);
+            } else if (type == 1) {
+                cRefHolder<cITSRotatableOccupant> object;
+                if (mOccupant->QueryInterface(0x4bd0e45b, object.AsPPVoid()))
+                    object->SetRotation(mOriginalRotation);
+            }
+            NotifyOccupantChanged();
+            mOccupant = 0;
+        }
+        mIsExisting = false;
+    }
+}
+
+void cTSUserToolPlopNeighborhoodObject::NotifyOccupantChanged() {
+    if (mOccupant) {
+        mLotManager->NotifyOccupant(mOccupant);
+        cRefHolder<cTSWantMessage> message(new cTSWantMessage);
+        message->SetType(0x4c095286);
+        message->SetOccupant(mOccupant);
+        GetMessageServer()->Send(message, 0);
+    }
 }

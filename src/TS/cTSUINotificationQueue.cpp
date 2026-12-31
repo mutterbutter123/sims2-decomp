@@ -301,3 +301,7 @@ short cTSUINotificationQueue::GetNewId() {
     }
     return mNextId;
 }
+
+cITSUINotificationQueue* CreateTSUINotificationQueue() {  // guess
+    return new cTSUINotificationQueue;
+}

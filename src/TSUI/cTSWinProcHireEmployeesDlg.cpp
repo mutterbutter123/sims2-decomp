@@ -767,3 +767,7 @@ void cTSWinProcHireEmployeesDialog::UpdateSelCandidateName() {
 }
 
 
+
+cITSWinProcHireEmployeesDialog* CreateTSWinProcHireEmployeesDialog() {  // guess
+    return new cTSWinProcHireEmployeesDialog;
+}

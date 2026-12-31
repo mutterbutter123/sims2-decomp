@@ -1,8 +1,10 @@
-#include "IGZUnknown.h"
+#include <map>
 
-struct cVector3 {  // guess
-    float x, y, z;
-};
+#include "cAttributeIDList.h"
+#include "IGZUnknown.h"
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 struct cQuaternion {  // guess
     cQuaternion() {}
@@ -81,19 +83,13 @@ struct cQuaternionEventHeader : cIEventHeader {  // guess
 struct cPositionEventHeader : cIEventHeader {  // guess
     cVector3 mPosition;
 };
-struct cAttributeIDList {  // guess
-    uint32 mUnknown[3];
-};
-struct cAttributeInfo {  // guess
-    uint32 mUnknown[4];
-};
 
 class cIAbstractBehaviorType : public cIGZUnknown {
 public:
     virtual void HandleNotification(unsigned long, unsigned long, const cIEventHeader&, cIAbstractBehaviorType*) = 0;
     virtual bool HandleRequest(unsigned long, unsigned long, const cIEventHeader&) = 0;
     virtual void Behavior05(uint32, uint32, uint32) = 0;  // guess
-    virtual void Behavior06(uint32, uint32, uint32) = 0;  // guess
+    virtual bool Behavior06(uint32, uint32, uint32) = 0;  // guess
     virtual void Behavior07() = 0;                        // guess
     virtual void Behavior08(uint32, uint32, uint32) = 0;  // guess
     virtual void Behavior09(uint32, uint32, uint32) = 0;  // guess
@@ -135,11 +131,6 @@ public:
 struct cGZMessage;
 class cIGZMessage2;
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
-
 class cGenericControllerV : public virtual cITSCameraGenericController, public virtual cIGZMessageTarget2 {};
 
 namespace nGZEvent {
@@ -152,7 +143,7 @@ public:
     virtual uint32 Release();
     virtual void HandleNotification(unsigned long, unsigned long, const cIEventHeader&, cIAbstractBehaviorType*);
     virtual void Behavior05(uint32, uint32, uint32);
-    virtual void Behavior06(uint32, uint32, uint32);
+    virtual bool Behavior06(uint32, uint32, uint32);
     virtual void Behavior07();
     virtual void Behavior08(uint32, uint32, uint32);
     virtual void Behavior09(uint32, uint32, uint32);
@@ -222,18 +213,6 @@ public:
     virtual void SetVelocitySensitivity(float value) = 0;  // guess
 };
 
-struct cGZMessage {
-    uint32 mType;
-    uint32 mData1;
-    uint32 mData2;
-    uint32 mData3;
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message) = 0;
-};
-
 class cTSCameraSmoothFirstPersonController
     : public nGZEvent::cAbstractBehaviorTypeT<cITSCameraSmoothFirstPersonController, nGZEvent::cRefSingleThreaded>,
       public cTSCameraGenericController,
@@ -261,6 +240,10 @@ public:
     virtual void SetPitch(float pitch);
     virtual void SetPlaced(bool placed);
     virtual void SetVelocitySensitivity(float value);
+
+    typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes(unsigned long id = 0,
+                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
 
     tSavedCameraBookmark mBookmarks[7];  // 0x64, guess
     uint32 mUnknown198[5];               // guess
@@ -299,6 +282,38 @@ public:
 
 // Not matching yet
 cTSCameraSmoothFirstPersonController::~cTSCameraSmoothFirstPersonController() {}
+
+nGZEvent::cAttributeInfo gDefaultSmoothFPAttributeInfo;  // guess
+
+void RegisterSmoothFPAttributes();  // guess
+cTSCameraSmoothFirstPersonController::tAttributeMap& InheritedSmoothFPAttributes();  // guess
+
+// Not matching yet
+cTSCameraSmoothFirstPersonController::tAttributeMap& cTSCameraSmoothFirstPersonController::Attributes(
+    unsigned long id, const nGZEvent::cAttributeInfo& info) {
+    RegisterSmoothFPAttributes();
+    static tAttributeMap sAttributes(InheritedSmoothFPAttributes());
+    if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
+    return sAttributes;
+}
+
+uint32 cTSCameraSmoothFirstPersonController::NumAttributes() {
+    return Attributes().size();
+}
+
+nGZEvent::cAttributeIDList cTSCameraSmoothFirstPersonController::AttributeIDs() {
+    cRZAutoRefCount<nGZEvent::tAttributeIDs> ids(new nGZEvent::tAttributeIDs);
+    for (tAttributeMap::iterator it = Attributes().begin(); it != Attributes().end(); ++it) {
+        ids->push_back(it->first);
+    }
+    return nGZEvent::cAttributeIDList(new nGZEvent::cAttributeIDIterator(ids, ids->begin()),
+                                      new nGZEvent::cAttributeIDIterator(ids, ids->end()));
+}
+
+nGZEvent::cAttributeInfo cTSCameraSmoothFirstPersonController::AttributeInfo(unsigned long id) {
+    tAttributeMap::iterator it = Attributes().find(id);
+    return it != Attributes().end() ? it->second : gDefaultSmoothFPAttributeInfo;
+}
 
 bool cTSCameraSmoothFirstPersonController::QueryInterface(uint32 id, void** out) {
     switch (id) {

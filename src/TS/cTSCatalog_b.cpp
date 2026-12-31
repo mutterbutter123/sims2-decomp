@@ -5,6 +5,7 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZAllocator.h"
 
 // Owning pointer that can also be copied and built from a plain pointer.
 template <class T>
@@ -49,20 +50,6 @@ tProductPtr<T>& tProductPtr<T>::operator=(T* other) {
     }
     return *this;
 }
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {  // guess
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
 
 struct cPersistKey {
     uint32 mParts[4];

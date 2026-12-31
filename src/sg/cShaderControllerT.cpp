@@ -1,0 +1,274 @@
+// The members that every shader controller shares: QueryInterface and IsEquivalent.
+#include "IGZUnknown.h"
+
+namespace nGZSceneGraph {
+
+// Method counts come from the game's vtables; the methods not used here are unnamed.
+class cIShaderController : public cIGZUnknown {  // guess
+public:
+    enum { kIID = 0x2d2df503 };  // guess
+
+    virtual void Method03() = 0;  // guess
+    virtual void Method04() = 0;  // guess
+    virtual void Method05() = 0;  // guess
+    virtual uint32 GetKind() = 0;  // guess
+    virtual bool IsEquivalent(cIShaderController* other) = 0;  // guess
+    virtual void Method08() = 0;  // guess
+    virtual void Method09() = 0;  // guess
+    virtual void Method10() = 0;  // guess
+    virtual void Method11() = 0;  // guess
+    virtual void Method12() = 0;  // guess
+    virtual void Method13() = 0;  // guess
+    virtual void Method14() = 0;  // guess
+    virtual void Method15() = 0;  // guess
+};
+
+}  // namespace nGZSceneGraph
+
+namespace {
+
+class cIAttributeEdithShapeColor : public nGZSceneGraph::cIShaderController {
+public:
+    enum { kControllerID = 0x8f8de076 };  // guess
+};
+
+}  // namespace
+
+namespace nTSSG {
+
+class cIApplyUserLightState : public nGZSceneGraph::cIShaderController {
+public:
+    enum { kControllerID = 0x6d59b79a };  // guess
+};
+
+}  // namespace nTSSG
+
+namespace nGZSceneGraph {
+
+class cIAnimColorScalarAlpha : public cIShaderController {
+public:
+    enum { kControllerID = 0xfcb89ab3 };  // guess
+    virtual void Method16() = 0;  // guess
+    virtual void Method17() = 0;  // guess
+};
+
+class cIAnimatedTextureMatrix : public cIShaderController {
+public:
+    enum { kControllerID = 0xbc992c0b };  // guess
+    virtual void Method16() = 0;  // guess
+    virtual void Method17() = 0;  // guess
+    virtual void Method18() = 0;  // guess
+    virtual void Method19() = 0;  // guess
+    virtual void Method20() = 0;  // guess
+};
+
+class cIAnimatedTiledTexture : public cIShaderController {
+public:
+    enum { kControllerID = 0xfca91c0d };  // guess
+    virtual void Method16() = 0;  // guess
+    virtual void Method17() = 0;  // guess
+    virtual void Method18() = 0;  // guess
+};
+
+class cIApplyColorScalarRadiance : public cIShaderController {
+public:
+    enum { kControllerID = 0x0ba655df };  // guess
+    virtual void Method16() = 0;  // guess
+};
+
+class cIApplyFFLightStates : public cIShaderController {
+public:
+    enum { kControllerID = 0x4a0b687b };  // guess
+};
+
+class cIApplyForceDepthTestFailCondition : public cIShaderController {
+public:
+    enum { kControllerID = 0x4d0817c2 };  // guess
+    virtual void Method16() = 0;  // guess
+    virtual void Method17() = 0;  // guess
+};
+
+class cIApplyNonStandardLightState : public cIShaderController {
+public:
+    enum { kControllerID = 0x4c168bff };  // guess
+    virtual void Method16() = 0;  // guess
+};
+
+class cIApplyRenderTarget : public cIShaderController {
+public:
+    enum { kControllerID = 0xec181824 };  // guess
+    virtual void Method16() = 0;  // guess
+    virtual void Method17() = 0;  // guess
+    virtual void Method18() = 0;  // guess
+    virtual void Method19() = 0;  // guess
+    virtual void Method20() = 0;  // guess
+    virtual void Method21() = 0;  // guess
+};
+
+class cIApplyShaderProgramConstants : public cIShaderController {
+public:
+    enum { kControllerID = 0x8a60ffec };  // guess
+    virtual void Method16() = 0;  // guess
+};
+
+class cIApplyStencilStateForOverlappingReflections : public cIShaderController {
+public:
+    enum { kControllerID = 0x6df17b7a };  // guess
+};
+
+class cIAttributeColorScalar : public cIShaderController {
+public:
+    enum { kControllerID = 0x2a8b1e98 };  // guess
+    virtual void Method16() = 0;  // guess
+    virtual void Method17() = 0;  // guess
+    virtual void Method18() = 0;  // guess
+    virtual void Method19() = 0;  // guess
+};
+
+class cIAttributeFFMaterial : public cIShaderController {
+public:
+    enum { kControllerID = 0x69ff7546 };  // guess
+    virtual void Method16() = 0;  // guess
+    virtual void Method17() = 0;  // guess
+    virtual void Method18() = 0;  // guess
+    virtual void Method19() = 0;  // guess
+    virtual void Method20() = 0;  // guess
+    virtual void Method21() = 0;  // guess
+    virtual void Method22() = 0;  // guess
+    virtual void Method23() = 0;  // guess
+    virtual void Method24() = 0;  // guess
+    virtual void Method25() = 0;  // guess
+};
+
+class cIAttributeFFScaleModelToViewTransform : public cIShaderController {
+public:
+    enum { kControllerID = 0x8b944240 };  // guess
+    virtual void Method16() = 0;  // guess
+};
+
+class cIAttributeFFTextureMatrix : public cIShaderController {
+public:
+    enum { kControllerID = 0x8aa6d941 };  // guess
+    virtual void Method16() = 0;  // guess
+    virtual void Method17() = 0;  // guess
+    virtual void Method18() = 0;  // guess
+    virtual void Method19() = 0;  // guess
+    virtual void Method20() = 0;  // guess
+    virtual void Method21() = 0;  // guess
+    virtual void Method22() = 0;  // guess
+    virtual void Method23() = 0;  // guess
+    virtual void Method24() = 0;  // guess
+    virtual void Method25() = 0;  // guess
+};
+
+class cIFFApplyTransforms : public cIShaderController {
+public:
+    enum { kControllerID = 0xca0ca1d5 };  // guess
+    virtual void Method16() = 0;  // guess
+};
+
+class cIFFDepthOffset : public cIShaderController {
+public:
+    enum { kControllerID = 0xad30a7b7 };  // guess
+    virtual void Method16() = 0;  // guess
+};
+
+class cIShaderControllerNotify : public cIShaderController {
+public:
+    enum { kControllerID = 0x2c4cc947 };  // guess
+    virtual void Method16() = 0;  // guess
+};
+
+class cIValidateRenderShaderContext : public cIShaderController {
+public:
+    enum { kControllerID = 0x2d2f66a9 };  // guess
+    virtual void Method16() = 0;  // guess
+    virtual void Method17() = 0;  // guess
+    virtual void Method18() = 0;  // guess
+    virtual void Method19() = 0;  // guess
+    virtual void Method20() = 0;  // guess
+    virtual void Method21() = 0;  // guess
+};
+
+template <class I>
+class cShaderComponentT : public I {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+
+    uint32 mUnknown04;
+    uint32 mUnknown08;
+    uint32 mKind;  // guess
+};
+
+template <class I>
+class cShaderControllerT : public cShaderComponentT<I> {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual bool IsEquivalent(cIShaderController* other);
+    virtual bool HasSameParameters(cShaderControllerT* other) = 0;  // guess
+};
+
+template <class I>
+bool cShaderControllerT<I>::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case I::kControllerID:
+            *out = this;
+            return true;
+        case cIShaderController::kIID:
+            *out = this;
+            this->AddRef();
+            return true;
+    }
+    return cShaderComponentT<I>::QueryInterface(id, out);
+}
+
+template <class I>
+bool cShaderControllerT<I>::IsEquivalent(cIShaderController* other) {
+    cShaderControllerT* same;
+    if (other->QueryInterface(I::kControllerID, reinterpret_cast<void**>(&same))) {
+        if (same == this) return true;
+        return this->mKind == other->GetKind() && this->HasSameParameters(same);
+    }
+    return false;
+}
+
+template bool cShaderControllerT<cIAttributeEdithShapeColor>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<nTSSG::cIApplyUserLightState>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIAnimColorScalarAlpha>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIAnimatedTextureMatrix>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIAnimatedTiledTexture>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIApplyFFLightStates>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIApplyForceDepthTestFailCondition>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIApplyNonStandardLightState>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIApplyRenderTarget>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIApplyShaderProgramConstants>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIApplyStencilStateForOverlappingReflections>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIAttributeFFMaterial>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIAttributeFFScaleModelToViewTransform>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIAttributeFFTextureMatrix>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIFFApplyTransforms>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIFFDepthOffset>::QueryInterface(uint32, void**);
+template bool cShaderControllerT<cIValidateRenderShaderContext>::QueryInterface(uint32, void**);
+
+template bool cShaderControllerT<cIAttributeEdithShapeColor>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIAnimColorScalarAlpha>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIAnimatedTextureMatrix>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIAnimatedTiledTexture>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIApplyColorScalarRadiance>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIApplyFFLightStates>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIApplyForceDepthTestFailCondition>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIApplyNonStandardLightState>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIApplyRenderTarget>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIApplyShaderProgramConstants>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIApplyStencilStateForOverlappingReflections>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIAttributeColorScalar>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIAttributeFFMaterial>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIAttributeFFScaleModelToViewTransform>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIAttributeFFTextureMatrix>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIFFApplyTransforms>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIFFDepthOffset>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIShaderControllerNotify>::IsEquivalent(cIShaderController*);
+template bool cShaderControllerT<cIValidateRenderShaderContext>::IsEquivalent(cIShaderController*);
+
+}  // namespace nGZSceneGraph

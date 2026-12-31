@@ -425,6 +425,7 @@ public:
     virtual void GetNewNeighborhoodName(cIGZString& name) = 0;                 // guess
     virtual void GetNewNeighborhoodDescription(cIGZString& description) = 0;   // guess
     virtual void GetNewNeighborhoodTerrainType(cIGZString& type) = 0;          // guess
+    virtual void Center() = 0;
 };
 
 class cTSWinProcNeighborhoodImportNameAndDescr : public cRZWinProc4,
@@ -445,6 +446,7 @@ public:
     virtual void GetNewNeighborhoodName(cIGZString& name);              // guess
     virtual void GetNewNeighborhoodDescription(cIGZString& description);  // guess
     virtual void GetNewNeighborhoodTerrainType(cIGZString& type);       // guess
+    virtual void Center();
 
     void UpdateNameString();                               // guess
     void UpdateDescriptionString();                        // guess
@@ -655,4 +657,14 @@ void cTSWinProcNeighborhoodImportNameAndDescr::GetNewNeighborhoodDescription(cIG
 
 void cTSWinProcNeighborhoodImportNameAndDescr::GetNewNeighborhoodTerrainType(cIGZString& type) {
     type = mTerrain;
+}
+
+void cTSWinProcNeighborhoodImportNameAndDescr::Center() {
+    if (mShowing) {
+        cWinMgrRef winMgr;
+        if (winMgr->GetMainWindow()) {
+            mWindow->SetPosition((winMgr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
+                                 (winMgr->GetMainWindow()->GetHeight() - mWindow->GetHeight()) / 2);
+        }
+    }
 }

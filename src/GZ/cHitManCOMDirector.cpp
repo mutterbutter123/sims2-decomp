@@ -40,6 +40,10 @@ public:
 
 class cRZCOMDllDirector : public cIGZCOMDirector, public cIGZFrameWorkHooks {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+public:
     virtual void Dll08();
     virtual void Dll09();
     virtual void Dll10();
@@ -140,6 +144,8 @@ public:
 
 class cHitManCOMDirector : public cRZCOMDllDirector {
 public:
+    cHitManCOMDirector();
+    ~cHitManCOMDirector();
     virtual bool OnStart(cIGZCOM* com);
     virtual bool PreAppInit();
     virtual bool PreAppShutdown();
@@ -183,4 +189,9 @@ bool cHitManCOMDirector::PreAppShutdown() {
     if (parser.mPtr)
         parser.mPtr->Shutdown();
     return true;
+}
+
+cIGZCOMDirector* GetAudioDirector2() {  // guess
+    static cHitManCOMDirector sDirector;
+    return &sDirector;
 }

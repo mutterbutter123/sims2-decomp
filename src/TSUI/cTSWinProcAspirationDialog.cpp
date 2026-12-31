@@ -715,6 +715,7 @@ public:
     virtual bool Validate();                    // guess
     virtual void InitTurnOnOffPanel();          // guess
     virtual void RefreshInfoPanel();            // guess
+    virtual const cRZString& GetName();         // guess
 
     cRZAutoRefCount<cIGZWin> mWindow;                 // guess
     cRZAutoRefCount<cITSWinToggle> mOkButton;         // guess
@@ -1027,4 +1028,9 @@ void cTSWinProcSetAspirationDialog::RefreshInfoPanel() {
             }
         }
     }
+}
+
+const cRZString& cTSWinProcSetAspirationDialog::GetName() {  // guess
+    static cRZString name;
+    return name;
 }

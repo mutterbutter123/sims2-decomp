@@ -1,14 +1,8 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
 #include <algorithm>
 #include <vector>
-
-struct cGZMessage {  // guess
-    uint32 mType;
-    long mData1;
-    long mData2;
-    uint32 mData3;
-};
 
 class cIGZMessageSink : public cIGZUnknown {  // guess
 public:

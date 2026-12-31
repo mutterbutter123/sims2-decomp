@@ -1,8 +1,16 @@
 // cTSWinProcClothingTryOnDialog: the dialog for trying on clothing.
+#include <list>
 #include <set>
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+
+struct cRZRect {  // guess
+    int left;    // guess
+    int top;     // guess
+    int right;   // guess
+    int bottom;  // guess
+};
 
 struct cGZMessage {  // guess
     uint32 m0;  // guess
@@ -310,6 +318,7 @@ void UpdateThumbnailButton(cIGZWin* window, uint32 id, bool value, uint32 extra)
 
 class cUIParams {  // guess
 public:
+    ~cUIParams();  // guess
     void Reset();  // guess
     int GetInt(const char* name, int defaultValue);  // guess
     uint32 mUnknown00[9];  // guess
@@ -406,7 +415,7 @@ class cTSWinProcClothingTryOnDialog : public cRZWinProc4,
                                       public cITSObjectDialog {
 public:
     cTSWinProcClothingTryOnDialog();
-    virtual ~cTSWinProcClothingTryOnDialog();
+    virtual ~cTSWinProcClothingTryOnDialog() throw();
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -432,7 +441,9 @@ public:
     uint32 mCategory;                               // guess
     bool mbAllowSeparates;                          // guess
     cUIParams mParams;                              // guess
-    uint32 mUnknown50[6];                           // guess
+    std::list<cRZRect> mSelectedTops;               // guess
+    std::list<cRZRect> mSelectedBottoms;            // guess
+    std::list<cRZRect> mSelectedBodies;             // guess
     std::set<cGZPersistResourceKey> mFamilyKeys;    // guess
     uint32 mStatus;                                 // guess
     uint32 mUnknown74[2];                           // guess
@@ -440,7 +451,7 @@ public:
 
 cTSWinProcClothingTryOnDialog::cTSWinProcClothingTryOnDialog() {}  // guess
 
-cTSWinProcClothingTryOnDialog::~cTSWinProcClothingTryOnDialog() {}  // guess
+cTSWinProcClothingTryOnDialog::~cTSWinProcClothingTryOnDialog() throw() {}  // guess
 
 bool cTSWinProcClothingTryOnDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

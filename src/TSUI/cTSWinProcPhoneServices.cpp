@@ -459,3 +459,7 @@ void cTSWinProcPhoneServices::AddAvailableServices() {
         }
     }
 }
+
+cITSWinProcPhoneServices* CreateTSWinProcPhoneServices() {  // guess
+    return new cTSWinProcPhoneServices;
+}

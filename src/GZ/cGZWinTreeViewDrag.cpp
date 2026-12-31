@@ -349,7 +349,6 @@ public:
     long mOffsetY;       // guess
 };
 
-// Not matching yet
 bool cGZWinTreeViewDrag::Init() {
     if (!cGZWin::Init()) return false;
     cRZRect area = mTree->GetArea();
@@ -357,7 +356,9 @@ bool cGZWinTreeViewDrag::Init() {
     long cursorX;
     GetWindowManager()->GetCursorPosition(cursorX, cursorY);
     GetParentWindow()->ScreenToWindow(cursorX, cursorY);
-    area.MoveTo(cursorX - mOffsetX, cursorY - mOffsetY);
+    long dx = cursorX - mOffsetX - area.mLeft;
+    long dy = cursorY - mOffsetY - area.mTop;
+    area.Offset(dx, dy);
     SetArea(area);
     BringToTop();
     return true;

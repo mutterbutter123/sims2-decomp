@@ -94,7 +94,9 @@ public:
 template <class T>
 class cWinPtr {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
+    cWinPtr(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -183,6 +185,7 @@ class cIGZWinProc : public cIGZUnknown {};  // guess
 
 class cRZWinProc4 : public cIGZWinProc {  // guess
 public:
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -260,7 +263,7 @@ public:
     cIGZWin* GetControl(uint32 id, bool value);  // guess
     bool ShowNotice(uint32 set, uint32 index, uint32 group, int a, int b, int c);  // guess
 
-    cRZAutoRefCount<cIGZWin> mDialog;  // guess
+    cWinPtr<cIGZWin> mDialog;  // guess
 };
 
 bool cTSWinProcBaseDialog::ShowNotice(uint32 set, uint32 index, uint32 group, int a, int b, int c) {
@@ -329,6 +332,9 @@ public:
     uint32 mUnknown18;  // guess
     uint32 mUnknown1c;  // guess
 };
+
+cTSWinProcBaseObjectDialog::cTSWinProcBaseObjectDialog()
+    : mUnknown10(false), mStatus(0), mUnknown18(0), mUnknown1c(0) {}
 
 cTSWinProcBaseObjectDialog::~cTSWinProcBaseObjectDialog() {}
 

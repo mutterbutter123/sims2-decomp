@@ -1,8 +1,9 @@
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 // QueryInterface keeps a frame pointer, unlike the rest of the class, so it is built on its own.
 class cITSAudioEvent : public cIGZUnknown {};
-class cIGZMessage2 : public cIGZUnknown {};
+
 class cIGZMessage2Standard : public cIGZMessage2 {};
 
 template <class T, long A, long B>

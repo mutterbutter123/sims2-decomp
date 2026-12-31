@@ -3,6 +3,7 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 // OpenSSL.
 struct SSL;
@@ -36,11 +37,6 @@ extern BIO_METHOD kSocketBIOMethod;  // guess
 long CheckPeerCertificate(SSL* ssl, const char* host);  // guess
 
 class cTSWantMessage;  // guess
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual void SendMessage(cTSWantMessage* message) = 0;  // guess
-};
 
 struct cRZSocketAddress {
     cRZSocketAddress();

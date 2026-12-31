@@ -101,6 +101,7 @@ public:
 // The bases are declared only as far as the vtable slots and the sizes need.
 class cGZWin : public cIGZUnknown {  // guess
 public:
+    cGZWin();
     virtual void Win03();
     virtual void Win04();
     virtual void Win05();
@@ -144,7 +145,7 @@ public:
     cRZAutoRefCount<cIGZUnknown> mIcon;       // guess
     cRZAutoRefCount<cIGZWinText> mTitle;      // guess
     cRZAutoRefCount<cIGZWinText> mText;       // guess
-    cRZAutoRefCount<cIGZUnknown> mImages[8];  // guess
+    cRZAutoRefCount<cIGZUnknown> mImages[8] = {0, 0, 0, 0, 0, 0, 0, 0};  // guess
 };
 
 // Stub: makes the compiler emit the vtables.
@@ -190,4 +191,8 @@ void cTSWinTextNotification::GetText(cIGZString& text) {
 
 // Not matching yet
 cTSWinTextNotification::~cTSWinTextNotification() {
+}
+
+cITSWinTextNotification* CreateTSWinTextNotification() {  // guess
+    return new cTSWinTextNotification;
 }

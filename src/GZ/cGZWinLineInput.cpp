@@ -1,14 +1,8 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 struct cGZMessage;
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
 
 class cRZColor {
 public:

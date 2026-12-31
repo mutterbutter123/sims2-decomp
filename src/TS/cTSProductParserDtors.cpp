@@ -3,47 +3,62 @@
 
 // guess: class member and method names here are inferred from behaviour and from the Mac version.
 
+struct cKeywordEntry;  // guess
+
 class cKeywordTable {  // guess: size
 public:
+    cKeywordTable(const cKeywordEntry* entries);  // guess
+    ~cKeywordTable();  // guess
     int Find(const char* name);
     uint32 mData[3];
+};
+
+struct cRZServiceData {  // guess
+    bool Shutdown();
+    uint32 mData[5];  // guess
 };
 
 namespace nGZCommandParser {
 class cState {
 public:
-    virtual void State00();
+    uint32 mData;  // guess
 };
 class cParserIsState : public cState {};
 class cIBaseParser : public virtual cIGZUnknown {
 public:
     virtual void Parser00();
-    uint32 mUnknown[2];  // guess
 };
-class cBaseParser : public cParserIsState, public virtual cIBaseParser {
+class cBaseParser {
 public:
     cBaseParser();
     virtual ~cBaseParser();
 };
 }  // namespace nGZCommandParser
 
-class cTSProductParser : public nGZCommandParser::cBaseParser {
+class cTSProductParser : public nGZCommandParser::cBaseParser,
+                         public nGZCommandParser::cParserIsState,
+                         public virtual nGZCommandParser::cIBaseParser {
 public:
     cTSProductParser();
     virtual ~cTSProductParser();
-    uint32 mUnknown[113];  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Parser00();
+    uint32 mUnknown[107];  // guess
+    cRZServiceData mServiceData;  // guess
 };
 
 class cTSProduct32BitGUIDParser : public cTSProductParser {
 public:
     cTSProduct32BitGUIDParser();
-    virtual ~cTSProduct32BitGUIDParser();
+    virtual ~cTSProduct32BitGUIDParser() throw();
 };
 
 class cTSProductStringIDParser : public cTSProductParser {
 public:
     cTSProductStringIDParser();
-    virtual ~cTSProductStringIDParser();
+    virtual ~cTSProductStringIDParser() throw();
 };
 
 class cTSProductRoofParser : public cTSProduct32BitGUIDParser {
@@ -79,14 +94,14 @@ public:
 class cTSProductModularStairsParser : public cTSProduct32BitGUIDParser {
 public:
     cTSProductModularStairsParser();
-    virtual ~cTSProductModularStairsParser();
-    uint32 mUnknown[3];  // guess
+    virtual ~cTSProductModularStairsParser() throw();
+    cKeywordTable mStairsTable;  // guess
 };
 
 class cTSProductPartitionParser : public cTSProduct32BitGUIDParser {
 public:
     cTSProductPartitionParser();
-    virtual ~cTSProductPartitionParser();
+    virtual ~cTSProductPartitionParser() throw();
     virtual int ParseUserToolEnum(const char* name);
     virtual int ParseVerticalSpanEnum(const char* name);
     cKeywordTable mUserToolTable;      // guess
@@ -111,6 +126,12 @@ public:
     virtual ~cTSProductTerrainSculptBrushParser();
 };
 
+class cTSProductUserToolProxyParser : public cTSProductParser {
+public:
+    cTSProductUserToolProxyParser();
+    virtual ~cTSProductUserToolProxyParser();
+};
+
 class cTSProductWallParser : public cTSProductPartitionParser {
 public:
     cTSProductWallParser();
@@ -131,10 +152,21 @@ public:
     virtual ~cTSProductFenceArchParser();
 };
 
-// guess: empty, only so that the compiler emits the vtables and ??_G
+cTSProductPartitionParser::~cTSProductPartitionParser() throw() {
+    mServiceData.Shutdown();
+}
+
 cTSProduct32BitGUIDParser::cTSProduct32BitGUIDParser() {}
 
+cTSProduct32BitGUIDParser::~cTSProduct32BitGUIDParser() throw() {
+    mServiceData.Shutdown();
+}
+
 cTSProductStringIDParser::cTSProductStringIDParser() {}
+
+cTSProductStringIDParser::~cTSProductStringIDParser() throw() {
+    mServiceData.Shutdown();
+}
 
 cTSProductRoofParser::cTSProductRoofParser() {}
 
@@ -146,9 +178,19 @@ cTSProductDeckFoundationParser::cTSProductDeckFoundationParser() {}
 
 cTSProductAwningParser::cTSProductAwningParser() {}
 
-cTSProductModularStairsParser::cTSProductModularStairsParser() {}
+extern const cKeywordEntry kStairsKeywords[];        // guess
+extern const cKeywordEntry kUserToolKeywords[];      // guess
+extern const cKeywordEntry kVerticalSpanKeywords[];  // guess
+extern const cKeywordEntry kWallKeywords[];          // guess
 
-cTSProductPartitionParser::cTSProductPartitionParser() {}
+cTSProductModularStairsParser::cTSProductModularStairsParser() : mStairsTable(kStairsKeywords) {}
+
+cTSProductModularStairsParser::~cTSProductModularStairsParser() throw() {
+    mServiceData.Shutdown();
+}
+
+cTSProductPartitionParser::cTSProductPartitionParser()
+    : mUserToolTable(kUserToolKeywords), mVerticalSpanTable(kVerticalSpanKeywords) {}
 
 cTSProductPatternParser::cTSProductPatternParser() {}
 
@@ -156,7 +198,9 @@ cTSProductTerrainPaintParser::cTSProductTerrainPaintParser() {}
 
 cTSProductTerrainSculptBrushParser::cTSProductTerrainSculptBrushParser() {}
 
-cTSProductWallParser::cTSProductWallParser() {}
+cTSProductUserToolProxyParser::cTSProductUserToolProxyParser() {}
+
+cTSProductWallParser::cTSProductWallParser() : mWallTable(kWallKeywords) {}
 
 cTSProductFenceParser::cTSProductFenceParser() {}
 

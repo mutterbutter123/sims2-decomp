@@ -1,4 +1,6 @@
 // cTSUIThumbnailFactoryFamily: draws the portrait of a family.
+#include <deque>
+#include <list>
 #include "cRZAutoRefCount.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
@@ -17,6 +19,13 @@ public:
 
 class cICompositionTreeNode;
 class cIGZMessage2 : public cIGZUnknown {};  // guess
+class cTSUITabGroup;  // guess
+class cTSUIFamilyEntryA;  // guess
+class cTSUIFamilyEntryB;  // guess
+class cTSUIFamilyEntryC;  // guess
+struct sQueuedMessage {  // guess
+    uint32 mData[4];
+};
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
@@ -147,10 +156,27 @@ public:
 
     cRZAutoRefCount<cIGZUnknown> mObject74;  // guess
     cTSMessageRegistration mRegistration;    // guess
-    char mFamilyData[0x1b0 - 0x80];          // guess
+    std::list<cTSUIFamilyEntryA*> mList80;     // guess
+    char mFamilyPad88[0x18];                   // guess
+    std::list<cTSUITabGroup*> mByAge[14];      // guess
+    std::list<unsigned long long> mCouples;    // guess
+    std::list<cTSUIFamilyEntryB*> mUnits118;   // guess
+    std::list<cTSUIFamilyEntryC*> mUnits120;   // guess
+    char mFamilyPad128[0x18];                // guess
+    std::deque<sQueuedMessage> mQueues[4];   // guess
+    char mFamilyPad190[0x20];                // guess
 };
 
 cTSUIThumbnailFactoryFamily::cTSUIThumbnailFactoryFamily() {}  // guess
+
+void cTSUIThumbnailFactoryFamily::Clear() {
+    mList80.clear();
+    mUnits118.clear();
+    mUnits120.clear();
+    mCouples.clear();
+    for (int i = 0; i < 14; ++i) mByAge[i].clear();
+    for (int i = 0; i < 4; ++i) mQueues[i].clear();
+}
 
 bool cTSUIThumbnailFactoryFamily::Animate() {
     bool result = cTSUIThumbnailFactorySceneBased::Animate();
@@ -206,4 +232,8 @@ bool cTSUIThumbnailFactoryFamily::DoMessage(cIGZMessage2* message) {
         }
     }
     return false;
+}
+
+cITSUIThumbnailFactory* CreateTSUIThumbnailFactoryFamily() {  // guess
+    return new cTSUIThumbnailFactoryFamily;
 }

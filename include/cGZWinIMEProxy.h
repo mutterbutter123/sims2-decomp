@@ -1,16 +1,12 @@
 #pragma once
 
 #include "cGZWinIMEWindows.h"
+#include "cGZMessage.h"
 
 template <class T>
 cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other);
 
 // guess: member and method names here are inferred from behaviour and from the Mac version.
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
-};
 
 class cIGZSystemService : public cIGZUnknown {
 public:

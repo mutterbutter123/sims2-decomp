@@ -1,12 +1,9 @@
 #include <list>
 
 #include "cRZString.h"
+#include "cGZMessage.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
-
-struct cGZMessage {
-    uint32 mType;  // guess
-};
 
 class cIGZWin : public cIGZUnknown {
 public:

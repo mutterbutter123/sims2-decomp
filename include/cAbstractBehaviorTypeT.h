@@ -1,0 +1,368 @@
+// Event behavior template and the scene graph node interfaces that use it. The base classes of the
+// interfaces come from the game's type information.
+#pragma once
+
+#include <map>
+
+#include "IGZUnknown.h"
+#include "cAttributeIDList.h"
+
+namespace nGZEvent {
+struct cIEventHeader {
+    virtual ~cIEventHeader() {}
+};
+
+class cIAbstractBehaviorType : public cIGZUnknown {
+public:
+    virtual void Behavior03(uint32, uint32, uint32, uint32) = 0;  // guess
+    virtual bool HandleRequest(unsigned long, unsigned long, const cIEventHeader&) = 0;
+    virtual void Behavior05(uint32 type, uint32 data, const cIEventHeader& header) = 0;  // guess
+    virtual bool Behavior06(uint32 type, uint32 data, uint32 header) = 0;  // guess
+    virtual void Behavior07() = 0;  // guess
+    virtual void Connect(uint32 event, cIAbstractBehaviorType* target, uint32 targetEvent) = 0;  // guess
+    virtual void Disconnect(uint32 event, cIAbstractBehaviorType* target, uint32 targetEvent) = 0;  // guess
+    virtual void Behavior10() = 0;  // guess
+    virtual void Behavior11() = 0;  // guess
+    virtual uint32 NumAttributes() = 0;
+    virtual cAttributeIDList AttributeIDs() = 0;
+    virtual cAttributeInfo AttributeInfo(unsigned long id) = 0;
+};
+
+class cIEventManager;  // guess
+
+// How a behavior changes its reference count. Both add an amount and return the new count.
+class cRefSingleThreaded {
+public:
+};
+class cRefMultiThreaded {
+public:
+};
+
+// Slot 5 passes an event to every listener, slot 6 asks every listener.
+template <class T, class Ref>
+class cAbstractBehaviorTypeT : public T {
+public:
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    cAbstractBehaviorTypeT();
+
+    virtual void Behavior03(uint32, uint32, uint32, uint32);  // guess
+    virtual bool HandleRequest(unsigned long, unsigned long, const cIEventHeader&);
+    virtual void Behavior05(uint32 type, uint32 data, const cIEventHeader& header);  // guess
+    virtual bool Behavior06(uint32 type, uint32 data, uint32 header);               // guess
+    virtual void Behavior07();  // guess
+    virtual void Connect(uint32 event, cIAbstractBehaviorType* target, uint32 targetEvent);     // guess
+    virtual void Disconnect(uint32 event, cIAbstractBehaviorType* target, uint32 targetEvent);  // guess
+    virtual void Behavior10();  // guess
+    virtual void Behavior11();  // guess
+
+    virtual uint32 NumAttributes();
+    virtual cAttributeIDList AttributeIDs();
+    virtual cAttributeInfo AttributeInfo(unsigned long id);
+
+    virtual ~cAbstractBehaviorTypeT();  // comes after the methods of T
+
+    typedef std::map<unsigned long, cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes(unsigned long id, const cAttributeInfo& info);  // guess
+    static tAttributeMap& Attributes() { return Attributes(0, cAttributeInfo()); }  // guess
+    cIEventManager* GetEventManager();  // guess
+
+    static cAttributeInfo sDefaultAttributeInfo;  // guess
+
+    int mRefCount;  // guess
+};
+}
+
+// guess: the numbered methods of these interfaces are placeholders. Their counts come from the game's virtual tables.
+namespace nGZSceneGraph {
+class cIObjectGraphNode : public nGZEvent::cIAbstractBehaviorType {
+public:
+    virtual void ObjectGraphNode15();
+    virtual void ObjectGraphNode16();
+    virtual void ObjectGraphNode17();
+    virtual void ObjectGraphNode18();
+    virtual void ObjectGraphNode19();
+    virtual void ObjectGraphNode20();
+    virtual void ObjectGraphNode21();
+    virtual void ObjectGraphNode22();
+    virtual void ObjectGraphNode23();
+    virtual void ObjectGraphNode24();
+    virtual void ObjectGraphNode25();
+    virtual void ObjectGraphNode26();
+    virtual void ObjectGraphNode27();
+    virtual void ObjectGraphNode28();
+};
+class cICompositionTreeNode : public cIObjectGraphNode {
+public:
+    virtual void CompositionTreeNode29();
+    virtual void CompositionTreeNode30();
+    virtual void CompositionTreeNode31();
+    virtual void CompositionTreeNode32();
+    virtual void CompositionTreeNode33();
+    virtual void CompositionTreeNode34();
+    virtual void CompositionTreeNode35();
+    virtual void CompositionTreeNode36();
+    virtual void CompositionTreeNode37();
+    virtual void CompositionTreeNode38();
+    virtual void CompositionTreeNode39();
+    virtual void CompositionTreeNode40();
+    virtual void CompositionTreeNode41();
+    virtual void CompositionTreeNode42();
+    virtual void CompositionTreeNode43();
+    virtual void CompositionTreeNode44();
+    virtual void CompositionTreeNode45();
+    virtual void CompositionTreeNode46();
+    virtual void CompositionTreeNode47();
+    virtual void CompositionTreeNode48();
+    virtual void CompositionTreeNode49();
+    virtual void CompositionTreeNode50();
+    virtual void CompositionTreeNode51();
+    virtual void CompositionTreeNode52();
+    virtual void CompositionTreeNode53();
+    virtual void CompositionTreeNode54();
+    virtual void CompositionTreeNode55();
+    virtual void CompositionTreeNode56();
+    virtual void CompositionTreeNode57();
+    virtual void CompositionTreeNode58();
+    virtual void CompositionTreeNode59();
+    virtual void CompositionTreeNode60();
+};
+class cIResourceNode : public cICompositionTreeNode {
+public:
+    virtual void ResourceNode61();
+    virtual void ResourceNode62();
+    virtual void ResourceNode63();
+    virtual void ResourceNode64();
+};
+class cITransformNode : public cICompositionTreeNode {
+public:
+    virtual void TransformNode61();
+    virtual void TransformNode62();
+    virtual void TransformNode63();
+    virtual void TransformNode64();
+    virtual void TransformNode65();
+};
+class cIBoundedNode : public cITransformNode {};
+class cIExplicitBoundNode : public cIBoundedNode {
+public:
+    virtual void ExplicitBoundNode66();
+    virtual void ExplicitBoundNode67();
+    virtual void ExplicitBoundNode68();
+    virtual void ExplicitBoundNode69();
+    virtual void ExplicitBoundNode70();
+    virtual void ExplicitBoundNode71();
+    virtual void ExplicitBoundNode72();
+    virtual void ExplicitBoundNode73();
+    virtual void ExplicitBoundNode74();
+    virtual void ExplicitBoundNode75();
+    virtual void ExplicitBoundNode76();
+    virtual void ExplicitBoundNode77();
+    virtual void ExplicitBoundNode78();
+};
+class cISceneNode : public cIBoundedNode {
+public:
+    virtual void SceneNode66();
+    virtual void SceneNode67();
+    virtual void SceneNode68();
+    virtual void SceneNode69();
+    virtual void SceneNode70();
+    virtual void SceneNode71();
+    virtual void SceneNode72();
+    virtual void SceneNode73();
+    virtual void SceneNode74();
+    virtual void SceneNode75();
+    virtual void SceneNode76();
+    virtual void SceneNode77();
+    virtual void SceneNode78();
+    virtual void SceneNode79();
+    virtual void SceneNode80();
+    virtual void SceneNode81();
+    virtual void SceneNode82();
+    virtual void SceneNode83();
+    virtual void SceneNode84();
+    virtual void SceneNode85();
+    virtual void SceneNode86();
+    virtual void SceneNode87();
+    virtual void SceneNode88();
+    virtual void SceneNode89();
+    virtual void SceneNode90();
+    virtual void SceneNode91();
+    virtual void SceneNode92();
+    virtual void SceneNode93();
+    virtual void SceneNode94();
+    virtual void SceneNode95();
+    virtual void SceneNode96();
+};
+class cILooseOctreePartitionNode : public cIBoundedNode {
+public:
+    virtual void LooseOctreePartitionNode66();
+    virtual void LooseOctreePartitionNode67();
+    virtual void LooseOctreePartitionNode68();
+    virtual void LooseOctreePartitionNode69();
+    virtual void LooseOctreePartitionNode70();
+    virtual void LooseOctreePartitionNode71();
+    virtual void LooseOctreePartitionNode72();
+    virtual void LooseOctreePartitionNode73();
+    virtual void LooseOctreePartitionNode74();
+    virtual void LooseOctreePartitionNode75();
+    virtual void LooseOctreePartitionNode76();
+    virtual void LooseOctreePartitionNode77();
+    virtual void LooseOctreePartitionNode78();
+    virtual void LooseOctreePartitionNode79();
+    virtual void LooseOctreePartitionNode80();
+    virtual void LooseOctreePartitionNode81();
+    virtual void LooseOctreePartitionNode82();
+    virtual void LooseOctreePartitionNode83();
+    virtual void LooseOctreePartitionNode84();
+    virtual void LooseOctreePartitionNode85();
+    virtual void LooseOctreePartitionNode86();
+    virtual void LooseOctreePartitionNode87();
+    virtual void LooseOctreePartitionNode88();
+};
+class cIRenderableNode : public cIBoundedNode {
+public:
+    virtual void RenderableNode66();
+    virtual void RenderableNode67();
+    virtual void RenderableNode68();
+    virtual void RenderableNode69();
+    virtual void RenderableNode70();
+    virtual void RenderableNode71();
+    virtual void RenderableNode72();
+    virtual void RenderableNode73();
+    virtual void RenderableNode74();
+    virtual void RenderableNode75();
+    virtual void RenderableNode76();
+    virtual void RenderableNode77();
+    virtual void RenderableNode78();
+    virtual void RenderableNode79();
+    virtual void RenderableNode80();
+    virtual void RenderableNode81();
+    virtual void RenderableNode82();
+    virtual void RenderableNode83();
+    virtual void RenderableNode84();
+    virtual void RenderableNode85();
+    virtual void RenderableNode86();
+    virtual void RenderableNode87();
+    virtual void RenderableNode88();
+    virtual void RenderableNode89();
+    virtual void RenderableNode90();
+};
+class cIShapeRefNode : public cIRenderableNode {
+public:
+    virtual void ShapeRefNode91();
+    virtual void ShapeRefNode92();
+    virtual void ShapeRefNode93();
+    virtual void ShapeRefNode94();
+    virtual void ShapeRefNode95();
+    virtual void ShapeRefNode96();
+    virtual void ShapeRefNode97();
+    virtual void ShapeRefNode98();
+    virtual void ShapeRefNode99();
+};
+class cILightRefNode : public cIRenderableNode {
+public:
+    virtual void LightRefNode91();
+    virtual void LightRefNode92();
+    virtual void LightRefNode93();
+    virtual void LightRefNode94();
+    virtual void LightRefNode95();
+    virtual void LightRefNode96();
+    virtual void LightRefNode97();
+};
+class cIViewerRefNodeBase : public cIRenderableNode {};
+class cIViewerRefNode : public cIViewerRefNodeBase {
+public:
+    virtual void ViewerRefNode91();
+    virtual void ViewerRefNode92();
+    virtual void ViewerRefNode93();
+    virtual void ViewerRefNode94();
+    virtual void ViewerRefNode95();
+    virtual void ViewerRefNode96();
+    virtual void ViewerRefNode97();
+    virtual void ViewerRefNode98();
+    virtual void ViewerRefNode99();
+    virtual void ViewerRefNode100();
+    virtual void ViewerRefNode101();
+    virtual void ViewerRefNode102();
+    virtual void ViewerRefNode103();
+    virtual void ViewerRefNode104();
+    virtual void ViewerRefNode105();
+    virtual void ViewerRefNode106();
+    virtual void ViewerRefNode107();
+    virtual void ViewerRefNode108();
+    virtual void ViewerRefNode109();
+    virtual void ViewerRefNode110();
+    virtual void ViewerRefNode111();
+    virtual void ViewerRefNode112();
+    virtual void ViewerRefNode113();
+    virtual void ViewerRefNode114();
+    virtual void ViewerRefNode115();
+    virtual void ViewerRefNode116();
+    virtual void ViewerRefNode117();
+    virtual void ViewerRefNode118();
+    virtual void ViewerRefNode119();
+    virtual void ViewerRefNode120();
+    virtual void ViewerRefNode121();
+    virtual void ViewerRefNode122();
+    virtual void ViewerRefNode123();
+    virtual void ViewerRefNode124();
+    virtual void ViewerRefNode125();
+    virtual void ViewerRefNode126();
+    virtual void ViewerRefNode127();
+    virtual void ViewerRefNode128();
+    virtual void ViewerRefNode129();
+    virtual void ViewerRefNode130();
+    virtual void ViewerRefNode131();
+    virtual void ViewerRefNode132();
+    virtual void ViewerRefNode133();
+    virtual void ViewerRefNode134();
+    virtual void ViewerRefNode135();
+    virtual void ViewerRefNode136();
+    virtual void ViewerRefNode137();
+    virtual void ViewerRefNode138();
+    virtual void ViewerRefNode139();
+    virtual void ViewerRefNode140();
+    virtual void ViewerRefNode141();
+    virtual void ViewerRefNode142();
+    virtual void ViewerRefNode143();
+    virtual void ViewerRefNode144();
+    virtual void ViewerRefNode145();
+};
+class cIViewerRefNodeRecursive : public cIViewerRefNodeBase {
+public:
+    virtual void ViewerRefNodeRecursive91();
+    virtual void ViewerRefNodeRecursive92();
+    virtual void ViewerRefNodeRecursive93();
+    virtual void ViewerRefNodeRecursive94();
+    virtual void ViewerRefNodeRecursive95();
+    virtual void ViewerRefNodeRecursive96();
+    virtual void ViewerRefNodeRecursive97();
+    virtual void ViewerRefNodeRecursive98();
+    virtual void ViewerRefNodeRecursive99();
+    virtual void ViewerRefNodeRecursive100();
+    virtual void ViewerRefNodeRecursive101();
+    virtual void ViewerRefNodeRecursive102();
+    virtual void ViewerRefNodeRecursive103();
+    virtual void ViewerRefNodeRecursive104();
+    virtual void ViewerRefNodeRecursive105();
+    virtual void ViewerRefNodeRecursive106();
+    virtual void ViewerRefNodeRecursive107();
+    virtual void ViewerRefNodeRecursive108();
+    virtual void ViewerRefNodeRecursive109();
+    virtual void ViewerRefNodeRecursive110();
+    virtual void ViewerRefNodeRecursive111();
+    virtual void ViewerRefNodeRecursive112();
+    virtual void ViewerRefNodeRecursive113();
+    virtual void ViewerRefNodeRecursive114();
+    virtual void ViewerRefNodeRecursive115();
+    virtual void ViewerRefNodeRecursive116();
+    virtual void ViewerRefNodeRecursive117();
+    virtual void ViewerRefNodeRecursive118();
+    virtual void ViewerRefNodeRecursive119();
+    virtual void ViewerRefNodeRecursive120();
+    virtual void ViewerRefNodeRecursive121();
+    virtual void ViewerRefNodeRecursive122();
+    virtual void ViewerRefNodeRecursive123();
+    virtual void ViewerRefNodeRecursive124();
+};
+}

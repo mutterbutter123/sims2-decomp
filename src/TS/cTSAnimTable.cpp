@@ -213,3 +213,7 @@ uint32 cTSAnimTable::GetInstance() const {
 cTSAnimTable::cTSAnimTable() : mRefCount(0), mbNamesLower(false) {
     GetResourceFactory()->GetClassObject(0xdb4cb0f9, 0xfb4cb0de, mResource.AsPPVoid());
 }
+
+cTSAnimTable* CreateTSAnimTable() {  // guess
+    return new cTSAnimTable;
+}

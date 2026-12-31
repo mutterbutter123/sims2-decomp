@@ -1,32 +1,15 @@
 #include <math.h>
+#include <map>
 #include <set>
 #include <string>
 #include <vector>
+#include "cAttributeIDList.h"
 #include "IGZUnknown.h"
-
-// Engine allocator (see src/TS/cTSFamily_b.cpp).
-class cIGZAllocator {
-public:
-    virtual void Unknown00();
-    virtual void* Allocate(uint32 size);
-    virtual void Unknown02();
-    virtual void Free(void* ptr);
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
 
 cIGZAllocator* Allocator();
-
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count, int extra = 0) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
 
 inline float MaxOf(float a, float b) { return a > b ? a : b; }  // guess
 inline float MinOf(float a, float b) { return a < b ? a : b; }  // guess
@@ -418,19 +401,13 @@ class cICompositionTreeNode : public cIGZUnknown {};
 namespace nGZEvent {
 struct cIEventHeader;
 class cIInputDeviceMap;
-struct cAttributeIDList {  // guess
-    uint32 mUnknown[3];
-};
-struct cAttributeInfo {  // guess
-    uint32 mUnknown[4];
-};
 
 class cIAbstractBehaviorType : public cIGZUnknown {
 public:
     virtual void Behavior03(uint32, uint32, uint32, uint32) = 0;  // guess
     virtual bool HandleRequest(unsigned long, unsigned long, const cIEventHeader&) = 0;
     virtual void Behavior05(uint32, uint32, uint32) = 0;  // guess
-    virtual void Behavior06(uint32, uint32, uint32) = 0;  // guess
+    virtual bool Behavior06(uint32, uint32, uint32) = 0;  // guess
     virtual void Behavior07() = 0;                        // guess
     virtual void Behavior08(uint32, uint32, uint32) = 0;  // guess
     virtual void Behavior09(uint32, uint32, uint32) = 0;  // guess
@@ -471,11 +448,6 @@ public:
 
 class cIGZMessage2;
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
-
 class cGenericControllerV : public virtual cITSCameraGenericController, public virtual cIGZMessageTarget2 {};
 
 namespace nGZEvent {
@@ -488,7 +460,7 @@ public:
     virtual uint32 Release();
     virtual void Behavior03(uint32, uint32, uint32, uint32);
     virtual void Behavior05(uint32, uint32, uint32);
-    virtual void Behavior06(uint32, uint32, uint32);
+    virtual bool Behavior06(uint32, uint32, uint32);
     virtual void Behavior07();
     virtual void Behavior08(uint32, uint32, uint32);
     virtual void Behavior09(uint32, uint32, uint32);
@@ -597,15 +569,6 @@ public:
     virtual void SetSavedCamera(const tSavedCameraPosition& saved) = 0;
 };
 
-struct cGZMessage {
-    uint32 mType;
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message) = 0;
-};
-
 class cIGZMessageServer : public cIGZUnknown {  // guess
 public:
     virtual void Server03();
@@ -692,6 +655,10 @@ public:
     virtual void ViewerPositionAndOrientationFromDistanceAlongCurve(cVector3* position, cQuaternion* orientation,
                                                                     float distance, bool current);
 
+    typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes(unsigned long id = 0,
+                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
+
     cRZFloatVector mEdgeConstraints;  // 0x5c
     uint32 mMode;                         // 0x68, the current zoom level
     float mDistance;                      // 0x6c, guess
@@ -777,6 +744,39 @@ uint32 cTSCameraSmoothSims1Controller::AddRef() {
 
 uint32 cTSCameraSmoothSims1Controller::Release() {
     return cTSCameraGenericController::Release();
+}
+
+nGZEvent::cAttributeInfo gDefaultSmoothSims1AttributeInfo;  // guess
+
+void RegisterSmoothSims1Attributes();                        // guess
+cTSCameraSmoothSims1Controller::tAttributeMap& InheritedSmoothSims1Attributes();  // guess
+
+// Not matching yet
+cTSCameraSmoothSims1Controller::tAttributeMap& cTSCameraSmoothSims1Controller::Attributes(
+    unsigned long id, const nGZEvent::cAttributeInfo& info) {
+    RegisterSmoothSims1Attributes();
+    static tAttributeMap sAttributes(InheritedSmoothSims1Attributes());
+    if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
+    return sAttributes;
+}
+
+// Not matching yet
+uint32 cTSCameraSmoothSims1Controller::NumAttributes() {
+    return Attributes().size();
+}
+
+nGZEvent::cAttributeIDList cTSCameraSmoothSims1Controller::AttributeIDs() {
+    cRZAutoRefCount<nGZEvent::tAttributeIDs> ids(new nGZEvent::tAttributeIDs);
+    for (tAttributeMap::iterator it = Attributes().begin(); it != Attributes().end(); ++it) {
+        ids->push_back(it->first);
+    }
+    return nGZEvent::cAttributeIDList(new nGZEvent::cAttributeIDIterator(ids, ids->begin()),
+                                      new nGZEvent::cAttributeIDIterator(ids, ids->end()));
+}
+
+nGZEvent::cAttributeInfo cTSCameraSmoothSims1Controller::AttributeInfo(unsigned long id) {
+    tAttributeMap::iterator it = Attributes().find(id);
+    return it != Attributes().end() ? it->second : gDefaultSmoothSims1AttributeInfo;
 }
 
 void cTSCameraSmoothSims1Controller::SetTracking(bool tracking) {

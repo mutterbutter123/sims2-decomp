@@ -2,6 +2,7 @@
 #include <map>
 #include "IGZUnknown.h"
 #include "cRZString.h"
+#include "cRZAllocator.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the cheat strings.
 
@@ -92,20 +93,6 @@ public:
     void Release();
 
     void* mPtr;
-};
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {  // guess
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 class cRZSettingKey {  // guess

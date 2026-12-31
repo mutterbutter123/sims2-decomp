@@ -1,3 +1,4 @@
+#include "cRZFixedPool.h"
 #include <list>
 #include <vector>
 #include "IGZUnknown.h"
@@ -108,7 +109,14 @@ public:
 struct cTSMetaParticle {  // guess
     char mUnknown00[0x70];
     cITSVisualEffect* mEffect;  // guess
+
+    static void* Allocate();    // guess
+    static cRZFixedPool sPool;  // guess
 };
+
+void* cTSMetaParticle::Allocate() {
+    return sPool.Allocate();
+}
 
 class cTSMetaParticlesEffect {
 public:

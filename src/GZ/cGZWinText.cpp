@@ -1,12 +1,6 @@
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;
-    long mData1;
-    long mData2;
-    uint32 mData3;
-};
+#include "cGZMessage.h"
 
 class cRZColor {
 public:

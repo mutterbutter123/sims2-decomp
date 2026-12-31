@@ -257,6 +257,8 @@ public:
 // Not matching yet
 cTSWinProcRegisterPetDialog::cTSWinProcRegisterPetDialog() {}  // guess
 
+cTSWinProcRegisterPetDialog::~cTSWinProcRegisterPetDialog() {}
+
 bool cTSWinProcRegisterPetDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id != 0x11a66bf9) return cTSWinProcBaseObjectDialog::QueryInterface(id, out);

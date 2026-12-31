@@ -126,6 +126,25 @@ bool cTSUserToolUndoableRoofPattern::SetPattern(uint32 pattern) {
     return true;
 }
 
+void cTSUserToolUndoableRoofPattern::ReverseAll() {
+    cITSWorld* world = GetCurrentLot()->GetRoofWorld();
+    cRZAutoRefCount<cITSWorld> holder(world);
+    int count = (int)(mChanges.end() - mChanges.begin());
+    for (int i = 0; i < count; ++i) {
+        if (mState == 2) {
+            holder->SetRoofPattern(mChanges[i].second);
+            ShowPattern(mChanges[i].second);
+        } else if (mState == 1) {
+            holder->SetRoofPattern(mChanges[i].first);
+            ShowPattern(mChanges[i].first);
+        }
+    }
+    if (mState == 1)
+        mState = 2;
+    else if (mState == 2)
+        mState = 1;
+}
+
 long cTSUserToolUndoableRoofPattern::CommitSelf() {
     ReverseAll();
     mChanges.clear();

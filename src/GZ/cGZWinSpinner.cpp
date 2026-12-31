@@ -1,5 +1,6 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 struct cGZMessage;
 
@@ -11,13 +12,6 @@ public:
     uint32 mUnits;  // guess
     unsigned __int64 mStart;  // guess
     unsigned __int64 mTotal;  // guess
-};
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
 };
 
 class cRZColor {
@@ -320,6 +314,68 @@ public:
     virtual bool GetOutlineColor(long index, cRZColor& color) = 0;
 };
 
+class cIGZUnit : public cIGZUnknown {  // guess
+public:
+    virtual void Unit3();
+    virtual void Unit4();
+    virtual void Unit5();
+    virtual void Unit6();
+    virtual void Unit7();
+    virtual void Unit8();
+    virtual void Unit9();
+    virtual void Unit10();
+    virtual void Unit11();
+    virtual void Unit12();
+    virtual void Unit13();
+    virtual void Unit14();
+    virtual void Unit15();
+    virtual void Format16(__int64 value, cIGZString& text, int flags);
+    virtual void Unit17();
+    virtual void Format18(__int64 value, cIGZString& text);
+};
+
+class cIGZUnitProvider : public cIGZUnknown {  // guess
+public:
+    virtual void Provider3();
+    virtual void Provider4();
+    virtual void Provider5();
+    virtual void Provider6();
+    virtual void Provider7();
+    virtual void Provider8();
+    virtual void Provider9();
+    virtual void Provider10();
+    virtual void Provider11();
+    virtual void Provider12();
+    virtual void Provider13();
+    virtual void Provider14();
+    virtual void Provider15();
+    virtual void Provider16();
+    virtual void Provider17();
+    virtual void Provider18();
+    virtual void Provider19();
+    virtual void Provider20();
+    virtual void Provider21();
+    virtual void Provider22();
+    virtual void Provider23();
+    virtual void Provider24();
+    virtual void Provider25();
+    virtual void Provider26();
+    virtual void Provider27();
+    virtual void Provider28();
+    virtual void Provider29();
+    virtual void Provider30();
+    virtual void Provider31();
+    virtual void Provider32();
+    virtual void Provider33();
+    virtual void Provider34();
+    virtual void Provider35();
+    virtual void Provider36();
+    virtual void Provider37();
+    virtual cIGZUnit* GetUnit(long index);
+};
+
+cIGZUnitProvider* GZUnitProvider();  // guess
+
 class cGZWinSpinner : public cGZWin, public cIGZWinSpinner {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -362,7 +418,7 @@ public:
     virtual bool GetOutlineColor(long index, cRZColor& color);
 
     bool set_spinner_flag(long flag, bool value);
-    void set_caption_from_value();
+    bool set_caption_from_value();
     void calc_image_area();
     void requery_area();
     void HitTestPart(long& part, long x, long y);  // guess
@@ -402,6 +458,35 @@ bool cGZWinSpinner::QueryInterface(uint32 id, void** out) {
         return true;
     }
     return cGZWin::QueryInterface(id, out);
+}
+
+bool cGZWinSpinner::set_caption_from_value() {
+    if (mFlags & 0x1000) {
+        bool handled = false;
+        if (mFlags & 0x2000) {
+            cIGZUnitProvider* provider = GZUnitProvider();
+            if (provider) {
+                cIGZUnit* unit = provider->GetUnit(0);
+                if (unit) {
+                    unit->Format18(mValue, *reinterpret_cast<cIGZString*>(mUnknown60));
+                    handled = true;
+                }
+            }
+        } else if (mFlags & 0x4000) {
+            cIGZUnitProvider* provider = GZUnitProvider();
+            if (provider) {
+                cIGZUnit* unit = provider->GetUnit(0);
+                if (unit) {
+                    unit->Format16(mValue, *reinterpret_cast<cIGZString*>(mUnknown60), 0);
+                    handled = true;
+                }
+            }
+        }
+        if (!handled)
+            reinterpret_cast<cIGZString*>(mUnknown60)->Sprintf("%d", mValue);
+    }
+    Invalidate();
+    return true;
 }
 
 bool cGZWinSpinner::Init() {

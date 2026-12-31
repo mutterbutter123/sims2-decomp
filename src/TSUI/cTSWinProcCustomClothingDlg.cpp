@@ -315,3 +315,7 @@ void cTSWinProcCustomClothingDialog::SetTarget(void* target) {
     mStatus = 0;
     mTarget = target;
 }
+
+cITSWinProcCustomClothingDialog* CreateTSWinProcCustomClothingDialog() {  // guess
+    return new cTSWinProcCustomClothingDialog;
+}

@@ -1,11 +1,10 @@
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 // Camera controller declarations as in cTSCameraMouseController.cpp.
 struct cVector3 {  // guess
     cVector3() {}
     cVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-
-
 
     cVector3 operator+(const cVector3& o) const { return cVector3(x + o.x, y + o.y, z + o.z); }
     cVector3 operator-(const cVector3& o) const { return cVector3(x - o.x, y - o.y, z - o.z); }
@@ -87,7 +86,7 @@ public:
     virtual void Behavior03(uint32, uint32, uint32, uint32) = 0;  // guess
     virtual bool HandleRequest(unsigned long, unsigned long, const cIEventHeader&) = 0;
     virtual void Behavior05(uint32, uint32, uint32) = 0;  // guess
-    virtual void Behavior06(uint32, uint32, uint32) = 0;  // guess
+    virtual bool Behavior06(uint32, uint32, uint32) = 0;  // guess
     virtual void Behavior07() = 0;                        // guess
     virtual void Behavior08(uint32, uint32, uint32) = 0;  // guess
     virtual void Behavior09(uint32, uint32, uint32) = 0;  // guess
@@ -128,11 +127,6 @@ public:
 
 class cGZMessage;
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage* message, void* context) = 0;  // guess
-};
-
 class cGenericControllerV : public virtual cITSCameraGenericController, public virtual cIGZMessageTarget2 {};
 
 namespace nGZEvent {
@@ -145,7 +139,7 @@ public:
     virtual uint32 Release();
     virtual void Behavior03(uint32, uint32, uint32, uint32);
     virtual void Behavior05(uint32, uint32, uint32);
-    virtual void Behavior06(uint32, uint32, uint32);
+    virtual bool Behavior06(uint32, uint32, uint32);
     virtual void Behavior07();
     virtual void Behavior08(uint32, uint32, uint32);
     virtual void Behavior09(uint32, uint32, uint32);

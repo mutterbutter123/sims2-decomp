@@ -29,13 +29,13 @@ public:
     virtual bool Shutdown();               // guess
     virtual bool BindWindow(cIGZWin* win);  // guess
     virtual void SetActive(bool active);    // guess
-    virtual void Tool08();
+    virtual bool OnMouseEvent(uint32 buttons, uint32 type, uint32* position, bool handled);  // guess
     virtual void Tool09();
     virtual void Tool10();
-    virtual void Tool11();
+    virtual void Tool11(uint32 view);  // guess
     virtual void UpdateWorldState();  // guess
     virtual void FlushKeyEvents();    // guess
-    virtual void Tool14();
+    virtual bool IsDone();  // guess
     virtual uint32 GetID();  // guess
 };
 
@@ -140,7 +140,9 @@ public:
     void UpdateActiveTool();         // guess
     void RefreshActiveTool();        // guess
     void DispatchQueuedMessage(uint32 time, cIGZMessage2* message);  // guess
-    void DispatchMouseEvent(uint32 buttons, uint32 type, uint32* position);  // guess
+    bool DispatchMouseEvent(uint32 buttons, uint32 type, uint32* position);  // guess
+    sToolBinding* FindToolBinding(uint32 key);  // guess
+    cITSUserTool* FindTool(uint32 time, uint32* view);  // guess
 
     tToolMap mTools;                           // guess
     std::list<cITSUserTool*> mDeleteQueue;     // guess
@@ -203,6 +205,30 @@ bool cTSUserToolHandler::Shutdown() {
     }
     mpWindow = 0;
     return true;
+}
+
+void cTSUserToolHandler::UpdateActiveTool() {
+    uint32 time = GetMessageTime();
+    uint32 view = 0;
+    cITSUserTool* tool = FindTool(time, &view);
+    if (tool != mpActiveTool) {
+        if (mpActiveTool) mpActiveTool->SetActive(false);
+        mpActiveTool = tool;
+        if (tool) tool->SetActive(true);
+        mUnknown30 = 0;
+    }
+    if (mpActiveTool) {
+        if (mUnknown30 != view) {
+            mUnknown30 = view;
+            mpActiveTool->Tool11(view);
+        }
+    }
+    cITSUserTool* overrideTool = FindTool(time | 0x80000000, &view);
+    if (overrideTool != mpOverrideTool) {
+        if (mpOverrideTool) mpOverrideTool->SetActive(false);
+        mpOverrideTool = overrideTool;
+        if (overrideTool) overrideTool->SetActive(true);
+    }
 }
 
 bool cTSUserToolHandler::CreateAndBindTool(uint32 key, uint32 classID, cIGZVariant* args, uint32 toolID) {
@@ -293,4 +319,63 @@ void cTSUserToolHandler::RemoveToolsInDeleteQueue() {
         DispatchQueuedMessage(queued.mTime, queued.mpMessage);
         queued.mpMessage->Release();
     }
+}
+
+sToolBinding* cTSUserToolHandler::FindToolBinding(uint32 key) {
+    tToolMap::iterator it = mTools.find(key);
+    return it == mTools.end() ? 0 : &it->second;
+}
+
+cITSUserTool* cTSUserToolHandler::FindTool(uint32 time, uint32* view) {
+    sToolBinding* binding = FindToolBinding(time | 1);
+    if (!binding) binding = FindToolBinding(time | 2);
+    if (!binding) binding = FindToolBinding(time | 4);
+    if (!binding) binding = FindToolBinding(time);
+    if (!binding) return 0;
+    *view = binding->mToolID;
+    return binding->mTool.mPtr;
+}
+
+void cTSUserToolHandler::RefreshActiveTool() {
+    static bool removing = false;
+    if (removing || mDeleteQueue.empty()) return;
+    removing = true;
+    for (std::list<cITSUserTool*>::iterator item = mDeleteQueue.begin(), last = mDeleteQueue.end(); item != last; ++item) {
+        for (tToolMap::iterator it = mTools.begin(), end = mTools.end(); it != end; ++it) {
+            cRefHolder<cITSUserTool> tool = it->second.mTool;
+            if (tool == *item) {
+                if (mpActiveTool == tool) {
+                    mpActiveTool->SetActive(false);
+                    mpActiveTool = 0;
+                }
+                if (mpOverrideTool == tool) {
+                    mpOverrideTool->SetActive(false);
+                    mpOverrideTool = 0;
+                }
+                mTools.erase(it);
+                tool->Shutdown();
+                break;
+            }
+        }
+    }
+    mDeleteQueue.clear();
+    removing = false;
+}
+
+bool cTSUserToolHandler::DispatchMouseEvent(uint32 buttons, uint32 type, uint32* position) {
+    bool handled = false;
+    tToolMap::iterator end = mTools.end();
+    tToolMap::iterator it = mTools.find(buttons);
+    if (it != end) {
+        cRefHolder<cITSUserTool> tool = it->second.mTool;
+        if (!tool->IsDone()) handled = tool->OnMouseEvent(buttons, type, position, handled);
+        if (tool->IsDone()) mDeleteQueue.push_front(tool);
+    }
+    it = mTools.find(buttons | 0x80000000);
+    if (it != end) {
+        cRefHolder<cITSUserTool> tool = it->second.mTool;
+        if (!tool->IsDone()) handled |= tool->OnMouseEvent(buttons, type, position, handled);
+        if (tool->IsDone()) mDeleteQueue.push_front(tool);
+    }
+    return handled;
 }
