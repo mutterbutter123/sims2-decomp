@@ -29,12 +29,34 @@ public:
     cRefHolder<cIGZUnknown> mFilter;  // guess
 };
 
+class cIGZWin;
+
+class cTSUIPropertyTable {  // guess
+public:
+    cTSUIPropertyTable();
+    ~cTSUIPropertyTable();
+    void Load(cIGZWin* window, uint32 id);
+    bool IsEmpty() const;
+    void GetInt(const char* key, uint32& value);
+    uint32 mData[9];  // guess
+};
+
 class cDraftGrid : public cIGZUnknown {  // guess
 public:
+    cDraftGrid();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    void Attach(cIGZWin* window);  // guess
+    void SetImageList(cIGZUnknown* list);  // guess
+    void SetMaxFileSize(uint32 size);  // guess
+    void SetMaxImageWidth(uint32 width);  // guess
+    void SetMaxImageHeight(uint32 height);  // guess
     bool GetSelection(cRZString& name, bool& locked);  // guess
     void SetDirectory(const cRZString& directory, bool append, cTSImgFileFilter* filter);  // guess
     uint32 mUnknown04[40];  // guess
     int mSelectionCount;  // guess
+    char mUnknownA8[0xf8];  // guess
 };
 
 struct cGZMessage {  // guess
@@ -161,6 +183,12 @@ public:
     virtual void Buffer10();
     virtual void Buffer11();
     virtual const cRZRect& GetArea();  // guess
+    virtual void Buffer13();
+    virtual void Buffer14();
+    virtual void Buffer15();
+    virtual void Buffer16();
+    virtual void Buffer17();
+    virtual void Fill(uint32 color, const cRZRect* area);  // guess
 };
 
 class cIGZWinBMP : public cIGZUnknown {  // guess
@@ -342,6 +370,8 @@ public:
     bool ValidateDraft();  // guess
     bool PrepareDraft();  // guess
     bool CommitDraft();  // guess
+    bool GetSelectedPicture(cRZString& name, bool& locked);  // guess
+    uint32 GetFitMode();  // guess
     void DrawPicture();  // guess
     void HidePreview();  // guess
     void Apply();          // guess
@@ -580,4 +610,46 @@ bool cTSWinProcCustomDraftDialog::OnListCommand(cIGZWin* window, const cGZMessag
     if (message.mData2 >= 0xb1 && message.mData2 <= 0xb3)
         return SetFitMode(message.mData2 - 0xb1);
     return false;
+}
+
+void LoadPicture(const cRZString& name, cIGZUnknown* image, uint32 fitMode, uint32 color);  // guess
+namespace nTSUI {
+void ApplySketchEffect(cIGZUnknown* image);  // guess
+}
+
+void cTSWinProcCustomDraftDialog::DrawPicture() {
+    if (mText) static_cast<cIGZWinBMP*>(mText.mPtr)->AsIGZWin()->Win85();
+    if (mUnknown28) {
+        cRZString name;
+        bool locked = false;
+        if (GetSelectedPicture(name, locked) && !locked) {
+            LoadPicture(name, mUnknown28.mPtr, GetFitMode(), mUnknown34);
+            nTSUI::ApplySketchEffect(mUnknown28);
+        } else {
+            if (mText && locked) static_cast<cIGZWinBMP*>(mText.mPtr)->AsIGZWin()->Win84(true);
+            static_cast<cIGZBuffer*>(mUnknown28.mPtr)->Fill(mUnknown34, 0);
+        }
+    }
+}
+
+void cTSWinProcCustomDraftDialog::UpdateGrid() {
+    cWinPtr<cIGZWin> window;
+    if (mDialog->GetChildAsRecursive(0xa000, 0x5386d516, window.AsPPVoid())) {
+        mGrid = new cDraftGrid;
+        mGrid->Attach(window);
+        mGrid->SetImageList(mList);
+        cTSUIPropertyTable params;
+        params.Load(mDialog, 0x3001);
+        if (!params.IsEmpty()) {
+            uint32 size = 0;
+            params.GetInt("kMaxFileSizeInKB", size);
+            if (size) mGrid->SetMaxFileSize(size * 1024);
+            uint32 width = 0;
+            params.GetInt("kMaxImageWidth", width);
+            if (width) mGrid->SetMaxImageWidth(width);
+            uint32 height = 0;
+            params.GetInt("kMaxImageHeight", height);
+            if (height) mGrid->SetMaxImageHeight(height);
+        }
+    }
 }

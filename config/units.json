@@ -21304,7 +21304,8 @@
    "?ShowEffects@cTSUserToolFloorLevel@@QAEXXZ": "a068eb0a",
    "?UnidentifiedSlot55@cTSUserToolFloorLevel@@UAEXABUcTSLocation@@@Z": "a068e8dc",
    "?UnidentifiedSlot56@cTSUserToolFloorLevel@@UAEXABUcTSLocation@@@Z": "a068e714",
-   "?UnidentifiedSlot60@cTSUserToolFloorLevel@@UAEXXZ": "a068e8ae"
+   "?UnidentifiedSlot60@cTSUserToolFloorLevel@@UAEXXZ": "a068e8ae",
+   "?UpdateLocation@cTSUserToolFloorLevel@@QAEXABUcTSLocation@@@Z": "a068ecd4"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -21425,6 +21426,7 @@
    "??_GcTSUserToolHandler@@UAEPAXI@Z": "a076bb77",
    "?CloneToolBinding@cTSUserToolHandler@@UAE_NIII@Z": "a076bb96",
    "?CreateAndBindTool@cTSUserToolHandler@@UAE_NIIPAVcIGZVariant@@I@Z": "a076bc91",
+   "?DispatchMouseEvent@cTSUserToolHandler@@QAE_NIIPAI@Z": "a076c453",
    "?DoMessage@cTSUserToolHandler@@UAE_NPAVcIGZMessage2@@@Z": "a076c00c",
    "?FindTool@cTSUserToolHandler@@QAEPAVcITSUserTool@@IPAI@Z": "a076c0b8",
    "?FindToolBinding@cTSUserToolHandler@@QAEPAUsToolBinding@@I@Z": "a076c1d7",
@@ -21432,6 +21434,7 @@
    "?FlushMouseEvents@cTSUserToolHandler@@QAEXXZ": "a076c179",
    "?Init@cTSUserToolHandler@@UAE_NPAVcIGZWin@@@Z": "a076c5eb",
    "?QueryInterface@cTSUserToolHandler@@UAE_NIPAPAX@Z": "a076c707",
+   "?RefreshActiveTool@cTSUserToolHandler@@QAEXXZ": "a076c9ab",
    "?RemoveTool@cTSUserToolHandler@@UAE_NII@Z": "a076c8fe",
    "?RemoveToolsInDeleteQueue@cTSUserToolHandler@@QAEXXZ": "a076c117",
    "?UpdateActiveTool@cTSUserToolHandler@@QAEXXZ": "a076c85a",
@@ -21452,16 +21455,20 @@
    "?_Tidy@?$deque@UsQueuedMessage@@V?$allocator@UsQueuedMessage@@@std@@@std@@AAEXXZ": "a0666a22",
    "?_Tidy@?$list@PAVcITSUserTool@@V?$allocator@PAVcITSUserTool@@@std@@@std@@AAEXXZ": "a01b2cb6",
    "?_Xlen@?$deque@UsQueuedMessage@@V?$allocator@UsQueuedMessage@@@std@@@std@@CAXXZ": "a01ac030",
-   "?allocate@?$allocator@PAUsQueuedMessage@@@std@@QAEPAPAUsQueuedMessage@@I@Z": "a01443c6"
+   "?allocate@?$allocator@PAUsQueuedMessage@@@std@@QAEPAPAUsQueuedMessage@@I@Z": "a01443c6",
+   "?clear@?$list@PAVcITSUserTool@@V?$allocator@PAVcITSUserTool@@@std@@@std@@QAEXXZ": "a0232e3b"
   },
   "locals": {
    "?piecewise_construct@std@@3Upiecewise_construct_t@1@B": "a0df9749",
+   "?removing@?1??RefreshActiveTool@cTSUserToolHandler@@QAEXXZ@4_NA": "a10de924",
    "__ehhandler$??$?0ABUpiecewise_construct_t@std@@V?$tuple@ABI@1@V?$tuple@$$V@1@@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBIUsToolBinding@@@std@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_Tree_node@U?$pair@$$CBIUsToolBinding@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIUsToolBinding@@@std@@PAX@1@ABUpiecewise_construct_t@1@$$QAV?$tuple@ABI@1@$$QAV?$tuple@$$V@1@@Z": "a0d4e609",
    "__ehhandler$??$?0PAVcITSUserTool@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@PAVcITSUserTool@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@PAVcITSUserTool@@PAX@std@@@1@$$QAPAVcITSUserTool@@@Z": "a0d1b9ad",
    "__ehhandler$??_G?$pair@$$CBIUsToolBinding@@@std@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?CloneToolBinding@cTSUserToolHandler@@UAE_NIII@Z": "a0d650e7",
    "__ehhandler$?CreateAndBindTool@cTSUserToolHandler@@UAE_NIIPAVcIGZVariant@@I@Z": "a0d65118",
-   "__ehhandler$?FlushEvents@cTSUserToolHandler@@UAEXXZ": "a0d1fdfd"
+   "__ehhandler$?DispatchMouseEvent@cTSUserToolHandler@@QAE_NIIPAI@Z": "a0d65139",
+   "__ehhandler$?FlushEvents@cTSUserToolHandler@@UAEXXZ": "a0d1fdfd",
+   "__ehhandler$?RefreshActiveTool@cTSUserToolHandler@@QAEXXZ": "a0d52651"
   },
   "profile": "cpp_size"
  },
@@ -21732,6 +21739,7 @@
    "?GetLotAt@cTSNHoodUserToolBase@@UAE_NABUcRZ2DPointFloat32@@AAJ@Z": "a079a553",
    "?IsValidCell@cTSNHoodUserToolBase@@UAE_NII@Z": "a0799f4e",
    "?RemoveRectMessage@cTSNHoodUserToolBase@@UAEXXZ": "a079a006",
+   "?RestorePreExistingObjectState@cTSUserToolPlopNeighborhoodObject@@QAEXXZ": "a06b263c",
    "?RotateOccupant@cTSUserToolPlopNeighborhoodObject@@QAEX_N@Z": "a079ab67",
    "?SendRectMessage@cTSNHoodUserToolBase@@UAEXIABUcCellRect@@I@Z": "a0799c28",
    "?SetHighlight@cTSUserToolPlopNeighborhoodObject@@QAEX_N@Z": "a0799c83",
@@ -21743,7 +21751,8 @@
   },
   "locals": {
    "__ehhandler$?DoMessage@cTSUserToolPlopNeighborhoodObject@@UAE_NPAVcIGZMessage2@@@Z": "a0d27d0d",
-   "__ehhandler$?GetLotAt@cTSNHoodUserToolBase@@UAE_NABUcRZ2DPointFloat32@@AAJ@Z": "a0d1967d"
+   "__ehhandler$?GetLotAt@cTSNHoodUserToolBase@@UAE_NABUcRZ2DPointFloat32@@AAJ@Z": "a0d1967d",
+   "__ehhandler$?RestorePreExistingObjectState@cTSUserToolPlopNeighborhoodObject@@QAEXXZ": "a0d318f5"
   },
   "profile": "cpp_size"
  },
@@ -22403,10 +22412,12 @@
    "??$_Reallocate_for@V<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@IV<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@Z": "a0141a25",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
    "??_GcTSUserToolWater@@UAEPAXI@Z": "a06910dc",
+   "?ApplyAt@cTSUserToolWater@@QAEXABUcTSLocation@@@Z": "a06910fe",
    "?ApplyBrush@cTSUserToolWater@@UAE_NJJABUtBrushContext@@@Z": "a06918dc",
    "?CanChangeTile@cTSUserToolWater@@QAE_NJJ@Z": "a068f3c9",
    "?DoMessage@cTSUserToolWater@@UAE_NPAVcIGZMessage2@@@Z": "a0691204",
    "?LimitHeight@cTSUserToolWater@@QAEMM@Z": "a06912cc",
+   "?OnClick@cTSUserToolWater@@UAEXABUcTSLocation@@@Z": "a06914d4",
    "?OnDrag@cTSUserToolWater@@UAEXABUcTSLocation@@@Z": "a06915d0",
    "?OnRelease@cTSUserToolWater@@UAEXABUcTSLocation@@@Z": "a069162f",
    "?SetBrushWidthChoice@cTSUserToolWater@@UAEXI@Z": "a069148b",
@@ -22423,7 +22434,9 @@
    "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402"
   },
   "locals": {
+   "__ehhandler$?ApplyAt@cTSUserToolWater@@QAEXABUcTSLocation@@@Z": "a0d5840d",
    "__ehhandler$?DoMessage@cTSUserToolWater@@UAE_NPAVcIGZMessage2@@@Z": "a0d1f6bd",
+   "__ehhandler$?OnClick@cTSUserToolWater@@UAEXABUcTSLocation@@@Z": "a0d5840d",
    "__ehhandler$?UpdateTerrainDisplay@cTSUserToolWater@@QAEXXZ": "a0d1967d"
   },
   "profile": "cpp_size"
@@ -26486,6 +26499,7 @@
    "?Apply@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f9574",
    "?CommitDraft@cTSWinProcCustomDraftDialog@@QAE_NXZ": "a06f86c8",
    "?DoWinProcMessage@cTSWinProcCustomDraftDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f959c",
+   "?DrawPicture@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f99a4",
    "?GetUIScriptID@cTSWinProcCustomDraftDialog@@UAEIXZ": "a06f9602",
    "?HidePreview@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f879b",
    "?InitGrid@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f8dd4",
@@ -26499,6 +26513,7 @@
    "?SetFitMode@cTSWinProcCustomDraftDialog@@QAE_NI@Z": "a06f9927",
    "?ShowHelp@cTSWinProcCustomDraftDialog@@QAE_NXZ": "a06f98d3",
    "?UpdateButtons@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f9004",
+   "?UpdateGrid@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f891b",
    "?UpdatePreview@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f9b3a",
    "?UpdatePrice@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f9a6d",
    "?UpdateText@cTSWinProcCustomDraftDialog@@QAEXXZ": "a06f8fd0",
@@ -26512,10 +26527,12 @@
   "locals": {
    "__ehhandler$??1cTSWinProcCustomDraftDialog@@UAE@XZ": "a0d20530",
    "__ehhandler$?CommitDraft@cTSWinProcCustomDraftDialog@@QAE_NXZ": "a0d36c1d",
+   "__ehhandler$?DrawPicture@cTSWinProcCustomDraftDialog@@QAEXXZ": "a0d1ba9d",
    "__ehhandler$?InitGrid@cTSWinProcCustomDraftDialog@@QAEXXZ": "a0d18d8d",
    "__ehhandler$?InitTabs@cTSWinProcCustomDraftDialog@@QAEXXZ": "a0d22ce5",
    "__ehhandler$?PrepareDraft@cTSWinProcCustomDraftDialog@@QAE_NXZ": "a0d18d8d",
    "__ehhandler$?UpdateButtons@cTSWinProcCustomDraftDialog@@QAEXXZ": "a0d1ba9d",
+   "__ehhandler$?UpdateGrid@cTSWinProcCustomDraftDialog@@QAEXXZ": "a0d5db70",
    "__ehhandler$?UpdatePreview@cTSWinProcCustomDraftDialog@@QAEXXZ": "a0d5dbcb",
    "__ehhandler$?UpdatePrice@cTSWinProcCustomDraftDialog@@QAEXXZ": "a0d18d8d",
    "__ehhandler$?ValidateDraft@cTSWinProcCustomDraftDialog@@QAE_NXZ": "a0d18d8d"
@@ -26561,6 +26578,7 @@
    "?DoMessage@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZMessage2@@@Z": "a077b60e",
    "?FetchPlaylists@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a077b845",
    "?FillList@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a077b9b6",
+   "?GetAndConfigureDefaultListBox@cTSWinProcCustomPlaylistDialog@@QAE_NIIPAPAX@Z": "a077b739",
    "?HideWindow@cTSWinProcCustomPlaylistDialog@@QAE_NXZ": "a077b8dc",
    "?OnAddTrack@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a077b677",
    "?OnButton@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a077bec7",
@@ -26579,6 +26597,7 @@
    "__ehhandler$?DoMessage@cTSWinProcCustomPlaylistDialog@@UAE_NPAVcIGZMessage2@@@Z": "a0d1f6bd",
    "__ehhandler$?FetchPlaylists@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a0d1bd7d",
    "__ehhandler$?FillList@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a0d1ba9d",
+   "__ehhandler$?GetAndConfigureDefaultListBox@cTSWinProcCustomPlaylistDialog@@QAE_NIIPAPAX@Z": "a0d1fe37",
    "__ehhandler$?OnAddTrack@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a0d66269",
    "__ehhandler$?Show@cTSWinProcCustomPlaylistDialog@@UAE_NPAPAVcIGZDialogWindow@@@Z": "a0d2077d",
    "__ehhandler$?UpdateList@cTSWinProcCustomPlaylistDialog@@QAEXXZ": "a0d66269",
