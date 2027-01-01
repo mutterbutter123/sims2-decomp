@@ -1,11 +1,21 @@
 // cTSUserToolUndoableRoofAngle: the undoable step that changes a roof angle.
 #include "IGZUnknown.h"
 
-class cTSUserToolUndoable {
+class cITSUserToolUndoable : public cIGZUnknown {
+public:
+    virtual ~cITSUserToolUndoable();
+};
+
+class cIGZMessageTarget2 : public cIGZUnknown {
+public:
+    virtual ~cIGZMessageTarget2();
+};
+
+class cTSUserToolUndoable : public cITSUserToolUndoable, public cIGZMessageTarget2 {
 public:
     virtual ~cTSUserToolUndoable();
 
-    char mUnknown04[0x50];  // guess
+    char mUnknown04[0x4c];  // guess
 };
 
 class cTSUserToolUndoableRoofAngle : public cTSUserToolUndoable {
@@ -18,3 +28,5 @@ public:
 
 // Not matching yet
 cTSUserToolUndoableRoofAngle::cTSUserToolUndoableRoofAngle() {}
+
+cTSUserToolUndoableRoofAngle::~cTSUserToolUndoableRoofAngle() {}
