@@ -15023,6 +15023,7 @@
  "?SetRoutingCost@cTSProductPatternEntry@@QAEXM@Z": "a041a8b0",
  "?SetSaleObject@cTSWinProcObjectThumbnail@@QAEXPAVcITSObject@@I_N@Z": "a078140c",
  "?SetSavedCamera@cTSCameraSmoothSims1Controller@@UAEXABUtSavedCameraPosition@@@Z": "a0b4b900",
+ "?SetSceneNode@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAEXPAVcIViewerRefNodeBase@2@0@Z": "a0ae1870",
  "?SetScriptTarget@cGZScriptTerp@@UAE_NPAVcIGZScriptTarget@@@Z": "a085ae66",
  "?SetScrollBarValues@cGZWinGrid@@QAEXXZ": "a0945e84",
  "?SetScrollBarValues@cGZWinTextEdit@@QAEX_N@Z": "a0951d68",

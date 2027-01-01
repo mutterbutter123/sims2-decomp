@@ -43687,6 +43687,7 @@
    "?QueryInterface@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@W7AE_NIPAPAX@Z": "a0a68912",
    "?ScreenToWorld@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAE?AUcVector3@@IABU3@@Z": "a0a69820",
    "?SetBoundAndPlane@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAEXIII@Z": "a0a695f0",
+   "?SetBoundAndPlane@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAEXPAVcIViewerRefNodeBase@2@III@Z": "a0ae19b0",
    "?SetDepthRange@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAEXIMM@Z": "a0a69410",
    "?SetDepthRange@cViewerRefNodeImpl@nGZSceneGraph@@QAEXIMM@Z": "a0a67890",
    "?SetNearFar@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAEXIMM@Z": "a0a69460",
