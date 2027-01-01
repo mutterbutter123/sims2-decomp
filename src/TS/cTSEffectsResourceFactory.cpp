@@ -62,6 +62,17 @@ public:
 template <class T>
 cRefHolder<T> QueryResource(cIGZUnknown* object, uint32 iid, void* extra = 0);  // guess
 
+class cRZCriticalSection {  // guess
+public:
+    cRZCriticalSection();
+    virtual ~cRZCriticalSection();
+    virtual void Unknown00();
+    virtual void Lock();    // guess
+    virtual void Unlock();  // guess
+
+    void* mUnknown04;  // guess
+};
+
 class cIGZPersistResourceFactory : public cIGZUnknown {
 public:
     virtual bool CreateInstance(uint32 type, uint32 riid, void** out, uint32 param, cIGZUnknown* unknown) = 0;
@@ -73,6 +84,9 @@ public:
 
 class cGZPersistResourceFactory : public cIGZPersistResourceFactory {
 public:
+    // The definition lives in src/GZ/cGZPersistResourceFactory.cpp; keeping it out of this
+    // translation unit makes the derived constructor call it instead of inlining it.
+    cGZPersistResourceFactory();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -87,7 +101,8 @@ public:
     virtual bool SerialRead(cIGZPersistResource& resource, cIGZPersistDBSerialRecord& record) = 0;
     virtual bool SerialWrite(cIGZPersistResource& resource, cIGZPersistDBSerialRecord& record) = 0;
 
-    uint32 mUnknown04[3];  // guess
+    uint32 mRefCount;                     // 0x04  guess
+    cRZCriticalSection mCriticalSection;  // 0x08  guess
 };
 
 class cTSEffectsResourceFactory : public cGZPersistResourceFactory {
@@ -101,6 +116,10 @@ public:
 
 // guess: stands in for the constructor, so that the vtable and ??_G are emitted
 cTSEffectsResourceFactory::cTSEffectsResourceFactory() {}
+
+// The destructor is left compiler-generated on purpose: the game's ??_G calls
+// ??_1 instead of inlining it, and a user-defined destructor in this
+// translation unit gets inlined into ??_G by MSVC 14.40.
 
 bool cTSEffectsResourceFactory::CreateInstance(uint32 type, uint32 riid, void** out) {
     if (type == 0xea5118b0) {
