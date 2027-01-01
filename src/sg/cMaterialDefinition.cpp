@@ -5,6 +5,7 @@
 #include <vector>
 #include "cSGResource.h"
 #include "cSGStream.h"
+#include "cSceneHandle.h"
 
 class cMaterialName {  // guess
 public:
@@ -19,23 +20,6 @@ public:
     bool operator!=(const cMaterialName& other) const { return mPtr != other.mPtr; }
 
     void* mPtr;  // guess
-};
-
-class cSceneHandle {  // guess
-public:
-    cSceneHandle();
-// Not matching yet
-    cSceneHandle(uint32 id) { Create(id); }  // guess
-    void Create(uint32 id);  // guess
-    ~cSceneHandle();
-    cSceneHandle& operator=(const cSceneHandle& other);
-    void Clear();
-// Not matching yet
-    bool operator==(const cSceneHandle& other) const { return mHandle == other.mHandle; }
-// Not matching yet
-    bool operator!=(const cSceneHandle& other) const { return mHandle != other.mHandle; }
-
-    uint32 mHandle;  // guess
 };
 
 cMaterialName GetMaterialName(const char* name);  // guess

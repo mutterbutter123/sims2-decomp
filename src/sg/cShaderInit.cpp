@@ -5,18 +5,7 @@
 
 #include "IGZUnknown.h"
 #include "cRZAutoRefCountAssign.h"
-
-class cSceneTexture;
-
-class cSceneHandle {  // guess
-public:
-    cSceneHandle(const char* name);
-    ~cSceneHandle();
-    cSceneHandle& operator=(const cSceneHandle& other);
-    cSceneTexture* GetTexture();
-
-    uint32 mHandle;  // guess
-};
+#include "cSceneHandle.h"
 
 namespace nGZSceneGraph {
 
