@@ -2,6 +2,7 @@
 // The classes are only sized here, and the constructors stay external calls as in the game. Where the game goes
 // through the class's own interface to cIGZUnknown, the source has a cast to that interface.
 #include "cSceneClassBases.h"
+#include "cSGStream.h"
 
 namespace nGZSceneGraph {
 
@@ -13,6 +14,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cISGResource* Create();  // guess
 
     char mUnknown[0x4c];  // guess: only the size is known
@@ -24,6 +26,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cISGResource* Create();  // guess
 
     char mUnknown[0x20];  // guess: only the size is known
@@ -40,6 +43,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0x1c0];  // guess: only the size is known
@@ -56,6 +60,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0xc];  // guess: only the size is known
@@ -72,6 +77,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0x14];  // guess: only the size is known
@@ -88,6 +94,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0x10];  // guess: only the size is known
@@ -120,6 +127,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0xc];  // guess: only the size is known
@@ -136,6 +144,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0x14];  // guess: only the size is known
@@ -168,6 +177,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0x2c];  // guess: only the size is known
@@ -220,6 +230,47 @@ cIGZUnknown* cSkinExtension::Create() {
 
 cIGZUnknown* cBoneDataExtension::Create() {
     return static_cast<cIBoneDataExtension*>(new cBoneDataExtension);
+}
+
+}  // namespace nGZSceneGraph
+
+// Type records: each class returns its name, resource ID and version.
+namespace nGZSceneGraph {
+
+cResourceTypeInfo cTagExtension::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cTagExtension"), 0x9a809646, 2);
+}
+
+cResourceTypeInfo cLevelInfo::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cLevelInfo"), 0xed534136, 9);
+}
+
+cResourceTypeInfo cGeometryDataContainer::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cGeometryDataContainer"), 0xac4f8687, 4);
+}
+
+cResourceTypeInfo cIndexedMeshBuilder::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cIndexedMeshBuilder"), 0x9bffc10d, 10);
+}
+
+cResourceTypeInfo cCompactorBuilder::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cCompactorBuilder"), 0xdcdda078, 1);
+}
+
+cResourceTypeInfo cBoundingVolumeBuilder::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cBoundingVolumeBuilder"), 0x1cfeceb8, 2);
+}
+
+cResourceTypeInfo cTangentSpaceBuilder::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cTangentSpaceBuilder"), 0x5d054225, 2);
+}
+
+cResourceTypeInfo cOptimizedGeometryBuilder::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cOptimizedGeometryBuilder"), 0x4d87df09, 1);
+}
+
+cResourceTypeInfo cBoneDataExtension::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cBoneDataExtension"), 0xe9075bc5, 5);
 }
 
 }  // namespace nGZSceneGraph

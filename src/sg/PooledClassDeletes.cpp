@@ -16,6 +16,10 @@ class cRZPagePool {  // guess
 public:
     void FreePage(cRZPage* page);   // guess
     void ReusePage(cRZPage* page);  // guess
+    void* AllocatePage();           // guess
+    virtual void Method00();        // guess
+
+    cRZPage* mAvailable;  // guess
 };
 
 namespace nGZSceneGraph {
@@ -24,8 +28,18 @@ extern cRZPagePool gCompositionTreePostorderIteratorPool;  // guess
 
 class cCompositionTreePostorderIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cCompositionTreePostorderIterator::operator new(uint32 size) {
+    void* ptr = gCompositionTreePostorderIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gCompositionTreePostorderIteratorPool.AllocatePage();
+    gCompositionTreePostorderIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gCompositionTreePostorderIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cCompositionTreePostorderIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -44,8 +58,18 @@ extern cRZPagePool gCompositionTreePreorderIteratorPool;  // guess
 
 class cCompositionTreePreorderIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cCompositionTreePreorderIterator::operator new(uint32 size) {
+    void* ptr = gCompositionTreePreorderIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gCompositionTreePreorderIteratorPool.AllocatePage();
+    gCompositionTreePreorderIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gCompositionTreePreorderIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cCompositionTreePreorderIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -64,8 +88,18 @@ extern cRZPagePool gConstCompositionTreePostorderIteratorPool;  // guess
 
 class cConstCompositionTreePostorderIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cConstCompositionTreePostorderIterator::operator new(uint32 size) {
+    void* ptr = gConstCompositionTreePostorderIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gConstCompositionTreePostorderIteratorPool.AllocatePage();
+    gConstCompositionTreePostorderIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gConstCompositionTreePostorderIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cConstCompositionTreePostorderIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -84,8 +118,18 @@ extern cRZPagePool gConstCompositionTreePreorderIteratorPool;  // guess
 
 class cConstCompositionTreePreorderIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cConstCompositionTreePreorderIterator::operator new(uint32 size) {
+    void* ptr = gConstCompositionTreePreorderIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gConstCompositionTreePreorderIteratorPool.AllocatePage();
+    gConstCompositionTreePreorderIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gConstCompositionTreePreorderIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cConstCompositionTreePreorderIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -104,8 +148,18 @@ extern cRZPagePool gGeometrySubsetNameIteratorPool;  // guess
 
 class cGeometrySubsetNameIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cGeometrySubsetNameIterator::operator new(uint32 size) {
+    void* ptr = gGeometrySubsetNameIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gGeometrySubsetNameIteratorPool.AllocatePage();
+    gGeometrySubsetNameIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gGeometrySubsetNameIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cGeometrySubsetNameIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -124,8 +178,18 @@ extern cRZPagePool gSubsetGeomPartIndexIteratorPool;  // guess
 
 class cSubsetGeomPartIndexIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cSubsetGeomPartIndexIterator::operator new(uint32 size) {
+    void* ptr = gSubsetGeomPartIndexIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gSubsetGeomPartIndexIteratorPool.AllocatePage();
+    gSubsetGeomPartIndexIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gSubsetGeomPartIndexIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cSubsetGeomPartIndexIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -144,8 +208,18 @@ extern cRZPagePool gSceneNodeIteratorPool;  // guess
 
 class cSceneNodeIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cSceneNodeIterator::operator new(uint32 size) {
+    void* ptr = gSceneNodeIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gSceneNodeIteratorPool.AllocatePage();
+    gSceneNodeIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gSceneNodeIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cSceneNodeIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -164,8 +238,18 @@ extern cRZPagePool gShapeRefAttributeNameIteratorPool;  // guess
 
 class cShapeRefAttributeNameIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cShapeRefAttributeNameIterator::operator new(uint32 size) {
+    void* ptr = gShapeRefAttributeNameIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gShapeRefAttributeNameIteratorPool.AllocatePage();
+    gShapeRefAttributeNameIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gShapeRefAttributeNameIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cShapeRefAttributeNameIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -184,8 +268,18 @@ extern cRZPagePool gSubsetBindingIteratorPool;  // guess
 
 class cSubsetBindingIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cSubsetBindingIterator::operator new(uint32 size) {
+    void* ptr = gSubsetBindingIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gSubsetBindingIteratorPool.AllocatePage();
+    gSubsetBindingIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gSubsetBindingIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cSubsetBindingIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -204,8 +298,18 @@ extern cRZPagePool gLightRefAttributeNameIteratorPool;  // guess
 
 class cLightRefAttributeNameIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cLightRefAttributeNameIterator::operator new(uint32 size) {
+    void* ptr = gLightRefAttributeNameIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gLightRefAttributeNameIteratorPool.AllocatePage();
+    gLightRefAttributeNameIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gLightRefAttributeNameIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cLightRefAttributeNameIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -224,8 +328,18 @@ extern cRZPagePool gViewerRefAttributeNameIteratorPool;  // guess
 
 class cViewerRefAttributeNameIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cViewerRefAttributeNameIterator::operator new(uint32 size) {
+    void* ptr = gViewerRefAttributeNameIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gViewerRefAttributeNameIteratorPool.AllocatePage();
+    gViewerRefAttributeNameIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gViewerRefAttributeNameIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cViewerRefAttributeNameIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -264,8 +378,18 @@ extern cRZPagePool gMaterialDefinitionPool;  // guess
 
 class cMaterialDefinition {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cMaterialDefinition::operator new(uint32 size) {
+    void* ptr = gMaterialDefinitionPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gMaterialDefinitionPool.AllocatePage();
+    gMaterialDefinitionPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gMaterialDefinitionPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cMaterialDefinition::operator delete(void* ptr) {
     if (ptr) {
@@ -284,8 +408,18 @@ extern cRZPagePool gMaterialHandleIteratorPool;  // guess
 
 class cMaterialHandleIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cMaterialHandleIterator::operator new(uint32 size) {
+    void* ptr = gMaterialHandleIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gMaterialHandleIteratorPool.AllocatePage();
+    gMaterialHandleIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gMaterialHandleIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cMaterialHandleIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -304,8 +438,18 @@ extern cRZPagePool gRenderShaderContextIteratorPool;  // guess
 
 class cRenderShaderContextIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cRenderShaderContextIterator::operator new(uint32 size) {
+    void* ptr = gRenderShaderContextIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gRenderShaderContextIteratorPool.AllocatePage();
+    gRenderShaderContextIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gRenderShaderContextIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cRenderShaderContextIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -324,8 +468,18 @@ extern cRZPagePool gShaderIteratorPool;  // guess
 
 class cShaderIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cShaderIterator::operator new(uint32 size) {
+    void* ptr = gShaderIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gShaderIteratorPool.AllocatePage();
+    gShaderIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gShaderIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cShaderIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -344,8 +498,18 @@ extern cRZPagePool gTextureHandleIteratorPool;  // guess
 
 class cTextureHandleIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cTextureHandleIterator::operator new(uint32 size) {
+    void* ptr = gTextureHandleIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gTextureHandleIteratorPool.AllocatePage();
+    gTextureHandleIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gTextureHandleIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cTextureHandleIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -364,8 +528,18 @@ extern cRZPagePool gStringHandleIteratorPool;  // guess
 
 class cStringHandleIterator {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cStringHandleIterator::operator new(uint32 size) {
+    void* ptr = gStringHandleIteratorPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gStringHandleIteratorPool.AllocatePage();
+    gStringHandleIteratorPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gStringHandleIteratorPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cStringHandleIterator::operator delete(void* ptr) {
     if (ptr) {
@@ -388,8 +562,18 @@ extern cRZPagePool gQuadTreeCellPool;  // guess
 
 class cQuadTreeCell {
 public:
+    static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cQuadTreeCell::operator new(uint32 size) {
+    void* ptr = gQuadTreeCellPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gQuadTreeCellPool.AllocatePage();
+    gQuadTreeCellPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gQuadTreeCellPool.mAvailable->mUsedCount++;
+    return ptr;
+}
 
 void cQuadTreeCell::operator delete(void* ptr) {
     if (ptr) {
@@ -405,3 +589,37 @@ void cQuadTreeCell::operator delete(void* ptr) {
 }
 
 }  // namespace nPathPlanner
+
+namespace nGZGraphic4 {
+
+extern cRZPagePool gMipSurfaceDXPool;  // guess
+
+class cMipSurfaceDX {
+public:
+    static void* operator new(uint32 size);
+    static void operator delete(void* ptr);
+};
+
+// Pops a block from the pool's current page free list; the size argument is unused.
+void* cMipSurfaceDX::operator new(uint32 size) {
+    void* ptr = gMipSurfaceDXPool.mAvailable->mFreeList;
+    if (!ptr) ptr = gMipSurfaceDXPool.AllocatePage();
+    gMipSurfaceDXPool.mAvailable->mFreeList = *static_cast<void**>(ptr);
+    gMipSurfaceDXPool.mAvailable->mUsedCount++;
+    return ptr;
+}
+
+void cMipSurfaceDX::operator delete(void* ptr) {
+    if (ptr) {
+        cRZPage* page = reinterpret_cast<cRZPage*>(reinterpret_cast<uint32>(ptr) & 0xfffff000);
+        *static_cast<void**>(ptr) = page->mFreeList;
+        page->mFreeList = ptr;
+        page->mUsedCount -= 1;
+        if (page->mUsedCount == 0)
+            gMipSurfaceDXPool.FreePage(page);
+        else if (page->mUsedCount == 0x4000005f)
+            gMipSurfaceDXPool.ReusePage(page);
+    }
+}
+
+}  // namespace nGZGraphic4

@@ -23,8 +23,7 @@ public:
     virtual uint32 Release();
     virtual bool Init(const cIGZString& name, long guid, long flags, short saveType, long proxyGuid,
                       long objectType);
-    // Not matching yet
-    virtual ~cTSMissingObject() {}
+    virtual ~cTSMissingObject();
 
     uint32 mRefCount;    // guess
     cRZString mName;     // guess
@@ -39,6 +38,9 @@ public:
 cITSMissingObject* CreateMissingObject() {  // guess
     return new cTSMissingObject;
 }
+
+// Not matching yet
+cTSMissingObject::~cTSMissingObject() {}
 
 bool cTSMissingObject::QueryInterface(uint32 id, void** out) {
     switch (id) {

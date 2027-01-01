@@ -406,3 +406,5 @@ bool cTSProductUserToolProxy::QueryInterface(uint32 id, void** out) {
     AddRef();
     return true;
 }
+
+cTSProductModularStairs::~cTSProductModularStairs() {}

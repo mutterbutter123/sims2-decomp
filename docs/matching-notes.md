@@ -49,6 +49,7 @@ What we have learned about turning this game's machine code back into C++ that c
 ## Containers
 
 - Use real standard containers. Never copy their classes or imitate them with your own structs.
+- Parts of the game were built with `/Ob1`, where the compiler inlines only functions marked `inline` or written inside the class. Try `--profile cpp_ob1` if the game calls a small function of the same file that yours inlines, or if `new cRZString("more than 15 characters")` has its allocation written out. If a switch loses a recorded match, a small helper in that file may need `inline`.
 - The compiler decides per file whether container helpers are inlined. If the game calls one that yours inlines, another real function using the same container type is probably missing from the file. Write that function; don't invent a stand-in.
 - Range-based `for`, an `it, end` pair and calling `end()` each time give different registers. Choose by where the game keeps the end pointer.
 - `push_back` or map insertion that calls `AddRef` means the elements are smart pointers.

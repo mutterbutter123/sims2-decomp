@@ -1,5 +1,6 @@
 // Factory functions of classes that are only constructed here: allocate and construct one object.
 // Class names come from the vtable each constructor writes, sizes from the operator new argument.
+#include "IGZUnknown.h"
 #include "cTSSkinCatalog.h"
 
 class cTSPortalPointFilter {
@@ -12,12 +13,18 @@ public:
 
 namespace nPathPlanner {
 
-class cPathPlanner {
+class cIPathPlanner : public cIGZUnknown {};  // guess
+class cIPathPlannerEx : public cIPathPlanner {};  // guess
+
+class cPathPlanner : public cIPathPlannerEx {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cPathPlanner();
     static cPathPlanner* Create();  // guess
 
-    char mUnknown00[0x98];  // guess: only the size is known
+    char mUnknown04[0x94];  // guess: only the size is known
 };
 
 }  // namespace nPathPlanner
@@ -48,12 +55,18 @@ public:
     char mUnknown00[0x18c];  // guess: only the size is known
 };
 
-class cTSBodyPartData {
+class cITSBodyPartData : public cIGZUnknown {};  // guess
+class cITSBodyPartDataEx : public cITSBodyPartData {};  // guess
+
+class cTSBodyPartData : public cITSBodyPartDataEx {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cTSBodyPartData();
     static cTSBodyPartData* Create();  // guess
 
-    char mUnknown00[0x2c];  // guess: only the size is known
+    char mUnknown04[0x28];  // guess: only the size is known
 };
 
 class cTSOverlayFilter {
@@ -84,12 +97,15 @@ public:
     char mUnknown00[0x6c];  // guess: only the size is known
 };
 
-class cRoomManager {
+class cRoomManager : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cRoomManager();
     static cRoomManager* Create();  // guess
 
-    char mUnknown00[0x4c];  // guess: only the size is known
+    char mUnknown04[0x48];  // guess: only the size is known
 };
 
 class cPartitionManager {
@@ -562,3 +578,63 @@ public:
 template cTSCompDescriptionBaseT<cTSModelDescription, 10>* cTSCompDescriptionBaseT<cTSModelDescription, 10>::Create();
 template cTSCompDescriptionBaseT<cTSWaterDescription, 12>* cTSCompDescriptionBaseT<cTSWaterDescription, 12>::Create();
 template cTSCompDescriptionBaseT<cTSLightDescription, 13>* cTSCompDescriptionBaseT<cTSLightDescription, 13>::Create();
+
+namespace nTSWorld {
+
+bool cRoomManager::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x4a68e1ff:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+}  // namespace nTSWorld
+
+namespace nPathPlanner {
+
+bool cPathPlanner::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+        case 1:
+            *out = static_cast<cIGZUnknown*>(this);
+            AddRef();
+            return true;
+        case 0x7cb354d2:
+            *out = static_cast<cIPathPlanner*>(this);
+            AddRef();
+            return true;
+        case 0xbcd6bfec:
+            *out = static_cast<cIPathPlannerEx*>(this);
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+}  // namespace nPathPlanner
+
+namespace nTSCASCore {
+
+bool cTSBodyPartData::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+        case 1:
+            *out = static_cast<cIGZUnknown*>(this);
+            AddRef();
+            return true;
+        case 0x456b8f1d:
+            *out = static_cast<cITSBodyPartData*>(this);
+            AddRef();
+            return true;
+        case 0xaccef84c:
+            *out = static_cast<cITSBodyPartDataEx*>(this);
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+}  // namespace nTSCASCore

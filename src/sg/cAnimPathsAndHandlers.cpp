@@ -57,3 +57,73 @@ cChoreoHandlerEvent::cChoreoHandlerEvent() {}
 cChoreoHandlerIK::cChoreoHandlerIK() {}
 
 }  // namespace nGZSceneDBAnim
+
+namespace nGZSceneDBAnim {
+
+bool cPathStrategyLinear::QueryInterface(uint32 id, void** out) {
+    if (!out)
+        return false;
+    if (id != 0x3c1e3416)
+        return cPathStrategy::QueryInterface(id, out);
+    *out = static_cast<cIPathStrategyLinear*>(this);
+    AddRef();
+    return true;
+}
+
+bool cPathStrategyInPlace::QueryInterface(uint32 id, void** out) {
+    if (!out)
+        return false;
+    if (id != 0x3d110371)
+        return cPathStrategy::QueryInterface(id, out);
+    *out = static_cast<cIPathStrategyInPlace*>(this);
+    AddRef();
+    return true;
+}
+
+bool cPathDataLinear::QueryInterface(uint32 id, void** out) {
+    if (!out)
+        return false;
+    if (id != 0x1c38b79b)
+        return cPathData::QueryInterface(id, out);
+    *out = static_cast<cIPathDataLinear*>(this);
+    AddRef();
+    return true;
+}
+
+bool cChoreoHandlerAnim::QueryInterface(uint32 id, void** out) {
+    if (!out)
+        return false;
+    if (id != 0xa9de6c97)
+        return cChoreoHandler::QueryInterface(id, out);
+    *out = static_cast<cIChoreoHandlerAnim*>(this);
+    AddRef();
+    return true;
+}
+
+bool cChoreoHandlerIK::QueryInterface(uint32 id, void** out) {
+    if (!out)
+        return false;
+    if (id != 0x48ece762)
+        return cChoreoHandler::QueryInterface(id, out);
+    *out = static_cast<cIChoreoHandlerIK*>(this);
+    AddRef();
+    return true;
+}
+
+bool cChoreoHandlerEvent::QueryInterface(uint32 id, void** out) {
+    if (!out)
+        return false;
+    if (id != 0xc8ebf854)
+        return cChoreoHandler::QueryInterface(id, out);
+    *out = static_cast<cIChoreoHandlerEvent*>(this);
+    AddRef();
+    return true;
+}
+
+}  // namespace nGZSceneDBAnim
+
+namespace nGZSceneDBAnim {
+
+cPathDataCubic::~cPathDataCubic() {}
+
+}  // namespace nGZSceneDBAnim

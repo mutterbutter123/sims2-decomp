@@ -9,7 +9,7 @@
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
 struct cGZPersistResourceKey {
-    cGZPersistResourceKey() {}
+    cGZPersistResourceKey() : mType(0), mGroup(0), mInstance(0), mFlags(0) {}
     cGZPersistResourceKey(uint32 type, uint32 group, uint32 instance)
         : mType(type), mGroup(group), mInstance(instance), mFlags(0) {}
     uint32 mType;
@@ -128,12 +128,12 @@ public:
     cRZString mName;
     std::map<signed char, std::vector<cRZString> > mStrings;
     std::map<signed char, std::vector<cRZString> > mDescriptions;
-    uint32 mUnknown4c[3];
+    std::vector<uint32> mUnknown4c;
     bool mAppendDebugInfo;
     cRZString mFileName;
 };
 
-cTSStringSet::cTSStringSet() : mRefCount(0) {}
+cTSStringSet::cTSStringSet() : mRefCount(0), mAppendDebugInfo(false) {}
 
 bool cTSStringSet::QueryInterface(uint32 id, void** out) {
     switch (id) {

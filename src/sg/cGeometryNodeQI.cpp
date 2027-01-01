@@ -132,52 +132,76 @@ public:
     virtual bool Write(cSGStream& stream);
 };
 
-class cRugGeometryNode : public nGZSceneGraph::cGeometryNode,  // guess: other bases unknown
+class cIRugGeometryNode : public cIGZUnknown {};  // guess
+
+class cRugGeometryNode : public cIRugGeometryNode,
+    public nGZSceneGraph::cGeometryNode,  // guess: other bases unknown
     public virtual nGZSceneGraph::cISGResource {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     virtual cResourceTypeInfo GetTypeInfo();
     virtual bool Write(cSGStream& stream);
 
     cRugGeometryNode();
     static cRugGeometryNode* Create();  // guess
 
-    char mUnknown30[0x11c];  // guess: only the size is known
+    char mUnknown30[0x118];  // guess: only the size is known
 };
 
-class cCurvedPoolGeometryNode : public nGZSceneGraph::cGeometryNode,  // guess: other bases unknown
+class cICurvedPoolGeometryNode : public cIGZUnknown {};  // guess
+
+class cCurvedPoolGeometryNode : public cICurvedPoolGeometryNode,
+    public nGZSceneGraph::cGeometryNode,  // guess: other bases unknown
     public virtual nGZSceneGraph::cISGResource {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     virtual cResourceTypeInfo GetTypeInfo();
     virtual bool Write(cSGStream& stream);
 
     cCurvedPoolGeometryNode();
     static cCurvedPoolGeometryNode* Create();  // guess
 
-    char mUnknown30[0x12c];  // guess: only the size is known
+    char mUnknown30[0x128];  // guess: only the size is known
 };
 
-class cTerrainCutoutObjectGeometryNode : public nGZSceneGraph::cGeometryNode,  // guess: other bases unknown
+class cITerrainCutoutObjectGeometryNode : public cIGZUnknown {};  // guess
+
+class cTerrainCutoutObjectGeometryNode : public cITerrainCutoutObjectGeometryNode,
+    public nGZSceneGraph::cGeometryNode,  // guess: other bases unknown
     public virtual nGZSceneGraph::cISGResource {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     virtual cResourceTypeInfo GetTypeInfo();
     virtual bool Write(cSGStream& stream);
 
     cTerrainCutoutObjectGeometryNode();
     static cTerrainCutoutObjectGeometryNode* Create();  // guess
 
-    char mUnknown30[0x11c];  // guess: only the size is known
+    char mUnknown30[0x118];  // guess: only the size is known
 };
 
-class cAwningGeometryNode : public nGZSceneGraph::cGeometryNode,  // guess: other bases unknown
+class cIAwningGeometryNode : public cIGZUnknown {};  // guess
+
+class cAwningGeometryNode : public cIAwningGeometryNode,
+    public nGZSceneGraph::cGeometryNode,  // guess: other bases unknown
     public virtual nGZSceneGraph::cISGResource {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     virtual cResourceTypeInfo GetTypeInfo();
     virtual bool Write(cSGStream& stream);
 
     cAwningGeometryNode();
     static cAwningGeometryNode* Create();  // guess
 
-    char mUnknown30[0x128];  // guess: only the size is known
+    char mUnknown30[0x124];  // guess: only the size is known
 };
 
 bool cTerrainSnowGeometryNode::QueryInterface(uint32 id, void** out) {
@@ -349,6 +373,77 @@ cTerrainCutoutObjectGeometryNode* cTerrainCutoutObjectGeometryNode::Create() {
 
 cAwningGeometryNode* cAwningGeometryNode::Create() {
     return new cAwningGeometryNode;
+}
+
+}  // namespace nTSSG
+
+// Type records: each class returns its name, resource ID and version.
+
+namespace nGZSceneGraph {
+
+cResourceTypeInfo cGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cGeometryNode"), 0x7ba3838c, 12);
+}
+
+}  // namespace nGZSceneGraph
+
+bool nTSSG::cRugGeometryNode::QueryInterface(uint32 id, void** out) {
+    if (!out)
+        return false;
+    if (id != 0x2f5e4edc)
+        return nGZSceneGraph::cGeometryNode::QueryInterface(id, out);
+    *out = this;
+    AddRef();
+    return true;
+}
+
+bool nTSSG::cCurvedPoolGeometryNode::QueryInterface(uint32 id, void** out) {
+    if (!out)
+        return false;
+    if (id != 0x916df103)
+        return nGZSceneGraph::cGeometryNode::QueryInterface(id, out);
+    *out = this;
+    AddRef();
+    return true;
+}
+
+bool nTSSG::cTerrainCutoutObjectGeometryNode::QueryInterface(uint32 id, void** out) {
+    if (!out)
+        return false;
+    if (id != 0x7188304d)
+        return nGZSceneGraph::cGeometryNode::QueryInterface(id, out);
+    *out = this;
+    AddRef();
+    return true;
+}
+
+bool nTSSG::cAwningGeometryNode::QueryInterface(uint32 id, void** out) {
+    if (!out)
+        return false;
+    if (id != 0x904d1b67)
+        return nGZSceneGraph::cGeometryNode::QueryInterface(id, out);
+    *out = this;
+    AddRef();
+    return true;
+}
+
+// Type records: each class returns its name, resource ID and version.
+namespace nTSSG {
+
+cResourceTypeInfo cRugGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cRugGeometryNode"), 0x2f5e4ee0, 1);
+}
+
+cResourceTypeInfo cCurvedPoolGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cCurvedPoolGeometryNode"), 0x916df106, 1);
+}
+
+cResourceTypeInfo cTerrainCutoutObjectGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cTerrainCutoutObjectGeometryNode"), 0x71883050, 1);
+}
+
+cResourceTypeInfo cAwningGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cAwningGeometryNode"), 0x904d1b6a, 1);
 }
 
 }  // namespace nTSSG

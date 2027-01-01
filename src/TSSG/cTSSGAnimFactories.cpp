@@ -2,6 +2,7 @@
 // The classes are only sized here, and the constructors stay external calls as in the game. Where the game goes
 // through the class's own interface to cIGZUnknown, the source has a cast to that interface.
 #include "cSceneClassBases.h"
+#include "cSGStream.h"
 
 namespace nTSSG {
 
@@ -104,6 +105,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0x88];  // guess: only the size is known
@@ -120,6 +122,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0x9c];  // guess: only the size is known
@@ -167,6 +170,33 @@ cIGZUnknown* cSharedChannelFunction::Create() {
 
 cIGZUnknown* cDiffusionLightExtension::Create() {
     return static_cast<cIDiffusionLightExtension*>(new cDiffusionLightExtension);
+}
+
+}  // namespace nTSSG
+
+namespace nTSSG {
+
+bool cCustomChoreoQueue::QueryInterface(uint32 id, void** out) {
+    if (!out)
+        return false;
+    if (id != 0xfb87c2b9)
+        return nGZSceneDBAnim::cChoreoQueue::QueryInterface(id, out);
+    *out = static_cast<cICustomChoreoQueue*>(this);
+    AddRef();
+    return true;
+}
+
+}  // namespace nTSSG
+
+// Type records: each class returns its name, resource ID and version.
+namespace nTSSG {
+
+cResourceTypeInfo cSharedChannelFunction::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cSharedChannelFunction"), 0xcc3504e1, 1);
+}
+
+cResourceTypeInfo cDiffusionLightExtension::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cDiffusionLightExtension"), 0xaa561e2e, 1);
 }
 
 }  // namespace nTSSG

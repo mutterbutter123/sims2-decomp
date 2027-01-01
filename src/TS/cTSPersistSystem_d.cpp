@@ -71,15 +71,14 @@ public:
     cRZThread* mThread;     // guess
 };
 
-// Not matching yet
 void cTSPersistSystem::StartBackgroundOpen() {
     if (mThread) {
         if (mThread->IsRunning()) return;
     } else {
         mThread = new cRZThread;
+        mThread->SetName("cTSPersistSystem_OpenResourcesInBackground");
+        mThread->SetPriority(2);
     }
-    mThread->SetName("cTSPersistSystem_OpenResourcesInBackground");
-    mThread->SetPriority(2);
     mThread->Start(BackgroundOpenProcedure, this);
 }
 

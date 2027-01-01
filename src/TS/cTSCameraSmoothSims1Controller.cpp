@@ -509,6 +509,10 @@ public:
     virtual void Camera18();
     virtual bool DoMessage(cIGZMessage2* message);
 
+    typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes(unsigned long id = 0,
+                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
+
     virtual void SetTranslation(const cVector3& translation);
     virtual void SetOrientation(const cQuaternion& orientation);
     virtual void Controller02();  // guess
@@ -658,6 +662,7 @@ public:
     typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
     static tAttributeMap& Attributes(unsigned long id = 0,
                                      const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
+    static uint32 ClassId();  // guess
 
     cRZFloatVector mEdgeConstraints;  // 0x5c
     uint32 mMode;                         // 0x68, the current zoom level
@@ -750,6 +755,14 @@ nGZEvent::cAttributeInfo gDefaultSmoothSims1AttributeInfo;  // guess
 
 void RegisterSmoothSims1Attributes();                        // guess
 cTSCameraSmoothSims1Controller::tAttributeMap& InheritedSmoothSims1Attributes();  // guess
+
+cTSCameraSmoothSims1Controller::tAttributeMap& InheritedSmoothSims1Attributes() {  // guess
+    return cTSCameraGenericController::Attributes();
+}
+
+uint32 cTSCameraSmoothSims1Controller::ClassId() {  // guess
+    return 0xaf75334;
+}
 
 // Not matching yet
 cTSCameraSmoothSims1Controller::tAttributeMap& cTSCameraSmoothSims1Controller::Attributes(
@@ -846,8 +859,11 @@ void cTSCameraSmoothSims1Controller::SetCurrentDiscreteOrientation(unsigned long
     mZoom = orientation;
     long count = (long)mOrientations.size();
     if (count > 0) {
-        while ((long)mZoom < 0) mZoom += count;
-        while (mZoom >= (unsigned long)count) mZoom -= count;
+        // The game stores mZoom to memory on every iteration of both loops; go
+        // through a pointer so the store isn't sunk out of the loops.
+        uint32* pZoom = &mZoom;
+        while ((long)*pZoom < 0) *pZoom += (uint32)count;
+        while (*pZoom >= (uint32)count) *pZoom -= (uint32)count;
     }
     mbFlag201 = false;
 }

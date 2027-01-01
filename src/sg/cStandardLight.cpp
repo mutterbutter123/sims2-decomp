@@ -1,6 +1,7 @@
 // The light classes, the shape and the old viewer: their factory functions and copying.
 // Class names and base classes come from the game's type information.
 #include "cSGResource.h"
+#include "cSGStream.h"
 
 class cMaterialName {  // guess
 public:
@@ -29,6 +30,7 @@ struct cLightDirection {  // guess
 class cStandardLightBase : public cLightT<cIStandardLight, 0> {
 public:
     cStandardLightBase();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     void CopyTo(cStandardLightBase* copy, uint32 mode);  // guess
 
     uint32 mUnknown4c;           // 0x4c, guess
@@ -40,6 +42,7 @@ public:
 class cAmbientLight : public cStandardLightBase {
 public:
     cAmbientLight();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cAmbientLight* copy, uint32 mode);  // guess
@@ -50,6 +53,7 @@ public:
 class cDirectionalLight : public cStandardLightBase {
 public:
     cDirectionalLight();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cDirectionalLight* copy, uint32 mode);  // guess
@@ -60,6 +64,7 @@ public:
 class cDrawStateLight : public cLightT<cIDrawStateLight, 3000> {
 public:
     cDrawStateLight();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cDrawStateLight* copy, uint32 mode);  // guess
@@ -70,6 +75,7 @@ public:
 class cEnvironmentCubeLight : public cLightT<cITextureLight, 1000> {
 public:
     cEnvironmentCubeLight();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cEnvironmentCubeLight* copy, uint32 mode);  // guess
@@ -81,6 +87,7 @@ public:
 class cLinearFogLight : public cLightT<cILinearFogLight, 2000> {
 public:
     cLinearFogLight();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cLinearFogLight* copy, uint32 mode);  // guess
@@ -103,6 +110,7 @@ public:
 class cSpotLight : public cStandardLightBase {
 public:
     cSpotLight();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cSpotLight* copy, uint32 mode);  // guess
@@ -244,6 +252,39 @@ void* cViewer_LEGACY::Create() {
 
 void* cMaterialDefinition::Create() {
     return static_cast<cIMaterialDefinition*>(new cMaterialDefinition);
+}
+
+}  // namespace nGZSceneGraph
+
+// Type records: each class returns its name, resource ID and version.
+namespace nGZSceneGraph {
+
+cResourceTypeInfo cAmbientLight::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cAmbientLight"), 0xc9c81b9b, 1);
+}
+
+cResourceTypeInfo cDrawStateLight::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cDrawStateLight"), 0xac06a676, 1);
+}
+
+cResourceTypeInfo cLinearFogLight::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cLinearFogLight"), 0xac06a66f, 1);
+}
+
+cResourceTypeInfo cSpotLight::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cSpotLight"), 0xc9c81bad, 5);
+}
+
+cResourceTypeInfo cStandardLightBase::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cStandardLightBase"), 0, 11);
+}
+
+cResourceTypeInfo cDirectionalLight::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cDirectionalLight"), 0xc9c81ba3, 1);
+}
+
+cResourceTypeInfo cEnvironmentCubeLight::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cEnvironmentCubeLight"), 0x6a97042f, 2);
 }
 
 }  // namespace nGZSceneGraph

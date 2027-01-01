@@ -128,11 +128,31 @@ class Queue(unittest.TestCase):
         for body in ("Example() {}", "~Example() {}", "operator int() { return 0; }"):
             self.assertTrue(list(body_review.diagnose("", body, []))[0][2])
 
+    def test_unrecorded_destructor(self):
+        check = body_review.unrecorded_destructor
+        self.assertTrue(check("Example::~Example", ["??_GExample@@UAEPAXI@Z", "??1Other@@UAE@XZ"]))
+        self.assertFalse(check("Example::~Example", ["??1Example@nTSSG@@UAE@XZ"]))
+        self.assertFalse(check("List<T>::~List", []))
+        self.assertFalse(check("Example::Example", []))
+
     def test_settings_stay(self):
         old = {"a.cpp": dict(profile="cpp", category="game", functions={"f": "a0000001"})}
         more = dict(old["a.cpp"], functions={"f": "a0000001", "g": "a0000002"}, copies={"g": "a0000002"})
         self.assertFalse(body_review.settings(old, {"a.cpp": more, "b.cpp": dict(profile="cpp_size")}))
         self.assertEqual(len(body_review.settings(old, {"a.cpp": dict(more, profile="cpp_size")})), 1)
+
+    def test_switch_to_ob1(self):
+        old = {"a.cpp": dict(profile="cpp", category="game", functions={"f": "a0000001"})}
+        switch = lambda functions, **other: body_review.settings(
+            old, {"a.cpp": dict(old["a.cpp"], functions=functions, **{"profile": "cpp_ob1", **other})})
+        gained = {"f": "a0000001", "g": "a0000002"}
+        self.assertFalse(switch(gained))
+        self.assertTrue(switch({"f": "a0000001"}))  # nothing gained
+        self.assertTrue(switch({"g": "a0000002", "h": "a0000003"}))  # f lost
+        self.assertTrue(switch({"f": "a0000009", "g": "a0000002"}))  # f moved
+        self.assertTrue(switch(gained, category="other"))
+        back = {"a.cpp": dict(old["a.cpp"], profile="cpp_ob1")}
+        self.assertTrue(body_review.settings(back, {"a.cpp": dict(back["a.cpp"], profile="cpp", functions=gained)}))
 
     def test_release_keeps_submitted(self):
         pulls = [dict(number=4, body="Text\r\nCloses #12\r\n"), dict(number=5, body=None)]

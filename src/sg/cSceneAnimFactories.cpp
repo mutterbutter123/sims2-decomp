@@ -2,6 +2,7 @@
 // The classes are only sized here, and the constructors stay external calls as in the game. Where the game goes
 // through the class's own interface to cIGZUnknown, the source has a cast to that interface.
 #include "cSceneClassBases.h"
+#include "cSGStream.h"
 
 namespace nGZSceneDBAnim {
 
@@ -31,6 +32,7 @@ class cIEventChannel : public cIEventKeyList {};
 class cEventKeyList : public virtual cIEventKeyList {
 public:
     virtual ~cEventKeyList();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
 };
 
 class cEventChannel :
@@ -39,9 +41,11 @@ class cEventChannel :
     public cEventKeyList {
 public:
     cEventChannel();
+    virtual ~cEventChannel();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIEventChannel* Create();  // guess
 
     char mUnknown[0x14];  // guess: only the size is known
@@ -55,6 +59,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cISharedChannelCubicKeys* Create();  // guess
 
     char mUnknown[0x90];  // guess: only the size is known
@@ -71,6 +76,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cISharedChannel* Create();  // guess
 
     char mUnknown[0x8c];  // guess: only the size is known
@@ -87,6 +93,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cISharedChannel* Create();  // guess
 
     char mUnknown[0xe8];  // guess: only the size is known
@@ -180,6 +187,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* operator new(size_t size);  // allocates from the pool of this class
     static void operator delete(void* object);
     static cIGZUnknown* Create();  // guess
@@ -198,6 +206,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* operator new(size_t size);  // allocates from the pool of this class
     static void operator delete(void* object);
     static cIGZUnknown* Create();  // guess
@@ -216,6 +225,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* operator new(size_t size);  // allocates from the pool of this class
     static void operator delete(void* object);
     static cIGZUnknown* Create();  // guess
@@ -283,6 +293,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0x98];  // guess: only the size is known
@@ -299,6 +310,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0x30];  // guess: only the size is known
@@ -315,6 +327,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0x38];  // guess: only the size is known
@@ -486,6 +499,66 @@ cIGZUnknown* cChoreoRequestLookAt::Create() {
 
 cIGZUnknown* cAnimManager::Create() {
     return static_cast<cIAnimManager*>(new cAnimManager);
+}
+
+}  // namespace nGZSceneDBAnim
+
+// Type records: each class returns its name, resource ID and version.
+namespace nGZSceneDBAnim {
+
+cResourceTypeInfo cEventKeyList::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cEventKeyList"), 0x9b427bf9, 1);
+}
+
+cResourceTypeInfo cEventChannel::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cEventChannel"), 0xbb426c5d, 1);
+}
+
+cResourceTypeInfo cAnimResource::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cAnimResource"), 0xfb00791d, 29);
+}
+
+cResourceTypeInfo cAnimScene::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cAnimScene"), 0x499743e5, 4);
+}
+
+cResourceTypeInfo cCinematicScene::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cCinematicScene"), 0x4d51f042, 4);
+}
+
+}  // namespace nGZSceneDBAnim
+
+namespace nGZSceneDBAnim {
+
+cEventChannel::~cEventChannel() {}
+
+}  // namespace nGZSceneDBAnim
+
+// Type records: each class returns its name, resource ID and version.
+namespace nGZSceneDBAnim {
+
+cResourceTypeInfo cSharedChannelCubicKeys::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cSharedChannelCubicKeys"), 0x5d35d710, 3);
+}
+
+cResourceTypeInfo cSharedChannelUniformFrames::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cSharedChannelUniformFrames"), 0x5b1aa574, 5);
+}
+
+cResourceTypeInfo cSharedChannelFunctionHair::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cSharedChannelFunctionHair"), 0x8c1eb8dc, 2);
+}
+
+cResourceTypeInfo cChannelUberOutletQ::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cChannelUberOutletQ"), 0x2bb6bfb3, 1);
+}
+
+cResourceTypeInfo cChannelUberOutletXYZ::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cChannelUberOutletXYZ"), 0x4bb92ff3, 1);
+}
+
+cResourceTypeInfo cChannelUberOutletAttribute::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cChannelUberOutletAttribute"), 0x6ce2f84c, 1);
 }
 
 }  // namespace nGZSceneDBAnim

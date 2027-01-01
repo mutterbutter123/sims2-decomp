@@ -107,7 +107,7 @@ public:
     cGZFontData();
     ~cGZFontData();
     bool Open(const cIGZString& path);        // guess
-    void Close();                             // guess
+    bool Close();                             // guess
     void GetFaceName(cIGZString& name, int id);  // guess
     long GetStyle();                          // guess
 
@@ -618,8 +618,7 @@ unsigned long cRZFile::DataLength() {
     return Length() - mUnknown9C;
 }
 
-// Not matching yet
-void cGZFontData::Close() {
+bool cGZFontData::Close() {
     void* local = 0;
     if (mpScaler) {
         FreeFontScaler(mpScaler, &local);
@@ -641,7 +640,7 @@ void cGZFontData::Close() {
         FreeFontResource00(mUnknown00);
         mUnknown00 = 0;
     }
-    return (void)true;
+    return true;
 }
 
 long cGZFontData::GetStyle() {
