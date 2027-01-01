@@ -67,6 +67,7 @@ public:
     virtual void OnButtonClicked(uint32 id);  // guess
 
     int IndexOf(uint32 id);  // guess
+    int GetSelected();
 
     cRZAutoRefCount<cIGZWin> mWindow;                   // guess
     std::vector<cRefHolder<cIGZWinButton> > mButtons;  // guess
@@ -116,6 +117,15 @@ void cTSWinProcRadioGroup::OnButtonClicked(uint32 id) {
             button->Check();
         }
     }
+}
+
+int cTSWinProcRadioGroup::GetSelected() {
+    for (uint32 i = 0; i < mButtons.size(); i++) {
+        if (mButtons[i]->IsChecked()) {
+            return mButtons[i]->AsIGZWin()->GetID();
+        }
+    }
+    return 0;
 }
 
 int cTSWinProcRadioGroup::IndexOf(uint32 id) {

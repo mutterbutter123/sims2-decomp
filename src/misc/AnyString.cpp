@@ -14,6 +14,10 @@ public:
 
 class cVariantRef {  // guess
 public:
+    // Not matching yet
+    cVariantRef(const cVariantRef& other) : mPtr(other.mPtr) {
+        if (mPtr) mPtr->AddRef();
+    }
     cVariantRef& operator=(cIGZUnknown* other);
     // Not matching yet
     cVariantRef& operator=(const cVariantRef& other) {
@@ -30,7 +34,8 @@ public:
 
 class cIGZAny {
 public:
-    virtual ~cIGZAny();
+    // Not matching yet
+    virtual ~cIGZAny() = default;
     virtual bool Assign(const cIGZAny& other);
     virtual int Compare(const cIGZAny& other) const;
     virtual cIGZAny* Clone() const;
@@ -71,6 +76,8 @@ cIGZAny* AnyString::Clone() const {
     if (memory) return new (memory) AnyString(*this);
     return 0;
 }
+
+AnyString::AnyString(const AnyString& other) : mString(other.mString) {}
 
 // Not matching yet
 AnyString::~AnyString() {
