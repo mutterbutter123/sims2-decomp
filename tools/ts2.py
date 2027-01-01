@@ -212,7 +212,8 @@ def find_thunks(stubs, funcs, address):
 def cmd_add(args):
     game, index, symbols = Game(), project.load_index(), project.load("symbols.json")
     units, unit = find_unit(args.source)
-    if unit["functions"] and args.profile not in (None, unit["profile"]):
+    switch = bool(unit["functions"]) and (unit["profile"], args.profile) in project.SWITCHES
+    if unit["functions"] and args.profile not in (None, unit["profile"]) and not switch:
         raise SystemExit(f"{args.source} is recorded with profile {unit['profile']}. Leave out --profile, or put a function "
                          f"that needs {args.profile} in its own source file with a comment saying why.")
     if args.profile:
@@ -291,6 +292,9 @@ def cmd_add(args):
             refused[n] = "uses a second copy that doesn't match: " + next(
                 r.key for r in funcs[n].refs if r.key in copies and r.key not in ok)
             del ok[n]
+    if switch and (old.keys() - ok.keys() or not ok.keys() - old.keys()):
+        raise SystemExit(f"{args.source} keeps its profile: with {args.profile} it loses {len(old.keys() - ok.keys())} "
+                         f"recorded matches and gains {len(ok.keys() - old.keys())}. A switch may lose none and must gain some.")
     unit["functions"], unit["locals"] = ok, {k: f"{v:08x}" for k, v in locals_.items()}
     unit.pop("copies", None)
     if any(k in ok for k in copies):
