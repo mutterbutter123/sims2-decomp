@@ -77,7 +77,16 @@ public:
 template <class T>
 class c3DArray {
 public:
+    virtual ~c3DArray() {}  // guess: the game's c3DArray is polymorphic
     void ShiftLevels(int delta, bool top);
+
+    // Only the layout is known; the elements are stored as single bytes.
+    int mUnknown04;         // guess
+    int mUnknown08;         // guess
+    int mSize0c;            // guess
+    int mLevels;            // guess
+    unsigned char* mData;   // guess
+    unsigned char* mEnd;    // guess
 };
 
 class cITSRoomManager;
@@ -131,6 +140,8 @@ public:
     void ToggleTile(cWallSegment* section);                     // guess
     void MarkTile(cWallSegment* section);                       // guess
     void SetDefaultName();                                      // guess
+    void GetSectionTile(cWallSegment* section, int* x, int* y, int* level,  // guess
+                        int* flags);
 
     int mUnknown08;                                 // guess
     cRZAutoRefCount<cIGZUnknown> mRoomManager;      // guess
@@ -254,6 +265,22 @@ void cWallGraph::AddWall(const cWallLocator& wall) {
     LinkSection(section, true);
     mSections.push_back(section);
     MarkTile(section);
+}
+
+void cWallGraph::MarkTile(cWallSegment* section) {
+    if (mTiles) {
+        struct cTileMark {  // guess: the helper's outputs, in the order the old compiler stacked them
+            int level;
+            int x;
+            int y;
+            int flags;
+        };
+        cTileMark mark;
+        GetSectionTile(section, &mark.x, &mark.y, &mark.level, &mark.flags);  // guess: helper not in the index
+        // The game adds the data pointer to the index before adding y.
+        unsigned char* tiles = mTiles->mData;
+        tiles[(mTiles->mUnknown08 * mark.level + mark.x) * mTiles->mSize0c + mark.y] |= mark.flags;
+    }
 }
 
 }  // namespace nTSWorld
