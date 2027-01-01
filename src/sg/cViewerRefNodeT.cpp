@@ -5,6 +5,7 @@
 namespace nGZSceneGraph {
 
 bool cViewerRefNodeBaseImpl::IsKindOf(uint32 id) {
+    // The game checks its own id first, then defers to the renderable base.
     return id == 0xc0c0c0b || cRenderableNodeImpl::IsKindOf(id);
 }
 
