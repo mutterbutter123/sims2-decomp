@@ -39535,6 +39535,14 @@
   },
   "profile": "cpp"
  },
+ "src/sg/cActiveAnim.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcActiveAnim@nGZSceneDBAnim@@UAEPAXI@Z": "a0a28ac0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cActiveAnimLoco.cpp": {
   "category": "game",
   "functions": {
@@ -39549,6 +39557,14 @@
   "category": "game",
   "functions": {
    "??_GcActiveAnimLookAtDog@nGZSceneDBAnim@@UAEPAXI@Z": "a0a06390"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/sg/cActiveAnimSkeletal.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcActiveAnimSkeletal@nGZSceneDBAnim@@UAEPAXI@Z": "a09f7d90"
   },
   "locals": {},
   "profile": "cpp"
@@ -39725,6 +39741,14 @@
   "category": "game",
   "functions": {
    "??_GcChannelStrategy@nGZSceneDBAnim@@UAEPAXI@Z": "a09ddce0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/sg/cChannelStrategyQ.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcChannelStrategyQ@nGZSceneDBAnim@@UAEPAXI@Z": "a09df380"
   },
   "locals": {},
   "profile": "cpp"
@@ -40195,6 +40219,14 @@
    "__ehhandler$?Write@cOptimizedGeometryBuilder@nGZSceneGraph@@UAEXAAVcSGStream@@@Z": "a0d26a0d"
   },
   "profile": "cpp_ob1"
+ },
+ "src/sg/cPathData.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcPathData@nGZSceneDBAnim@@UAEPAXI@Z": "a0a286d0"
+  },
+  "locals": {},
+  "profile": "cpp"
  },
  "src/sg/cPrintCompositionTree.cpp": {
   "category": "game",
