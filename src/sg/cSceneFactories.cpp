@@ -20,6 +20,7 @@ namespace nGZSceneGraph {
 class cCompositionTreeNode {
 public:
     cCompositionTreeNode();
+    cResourceTypeInfo GetTypeInfo();  // guess
     static cCompositionTreeNode* Create();  // guess
 
     char mUnknown00[0x28];  // guess: only the size is known
@@ -327,6 +328,7 @@ cTransformNode* cTransformNode::Create() {
 class cExplicitBoundNode {
 public:
     cExplicitBoundNode();
+    cResourceTypeInfo GetTypeInfo();  // guess
     static cExplicitBoundNode* Create();  // guess
 
     char mUnknown00[0x70];  // guess: only the size is known
@@ -399,6 +401,7 @@ cViewerRefNode* cViewerRefNode::Create() {
 class cViewerRefNodeRecursive {
 public:
     cViewerRefNodeRecursive();
+    cResourceTypeInfo GetTypeInfo();  // guess
     static cViewerRefNodeRecursive* Create();  // guess
 
     char mUnknown00[0x10c];  // guess: only the size is known
@@ -507,6 +510,41 @@ bool cLODLevelsStore::QueryInterface(uint32 id, void** out) {
             return true;
     }
     return false;
+}
+
+}  // namespace nGZSceneGraph
+
+// Type records: each class returns its name, resource ID and version.
+namespace nGZSceneGraph {
+
+class cObjectGraphNode {
+public:
+    cResourceTypeInfo GetTypeInfo();  // guess
+};
+
+cResourceTypeInfo cObjectGraphNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cObjectGraphNode"), 0, 4);
+}
+
+cResourceTypeInfo cCompositionTreeNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cCompositionTreeNode"), 0, 11);
+}
+
+cResourceTypeInfo cExplicitBoundNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cExplicitBoundNode"), 0x5d3a239c, 1);
+}
+
+cResourceTypeInfo cViewerRefNodeRecursive::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cViewerRefNodeRecursive"), 0xc152b8e, 1);
+}
+
+class cViewerRefNodeBase {
+public:
+    cResourceTypeInfo GetTypeInfo();  // guess
+};
+
+cResourceTypeInfo cViewerRefNodeBase::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cViewerRefNodeBase"), 0, 5);
 }
 
 }  // namespace nGZSceneGraph
