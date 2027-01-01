@@ -3,9 +3,10 @@
 #include "IGZUnknown.h"
 #include "cVector3.h"
 
-class cFlagSet {
+class cFlagSet {  // guess
 public:
     void Set(unsigned int index, bool value);
+    bool Get(uint32 index) const { return (mBits >> index) & 1; }  // guess
 
     uint32 mBits;  // guess
 };
@@ -48,7 +49,7 @@ public:
     virtual void Polygon33();  // guess
     virtual void Polygon34();  // guess
     virtual void Polygon35();  // guess
-    virtual void Polygon36();  // guess
+    virtual void SetTexture(uint32 texture);  // guess
     virtual void AddTexCoordIndex(long index, int unknown);  // guess
 };
 
@@ -127,6 +128,47 @@ public:
     cFlagSet mPeakCorner2;              // guess
     cVector3 mNormal;                   // guess
 };
+
+class cBaseEvenTriangleSecond : public cBasePolygon {};
+
+class cEvenTriangleSecondGable : public cBaseEvenTriangleSecond {
+public:
+    virtual void AddTexCoordIndicesToPolygon();
+    virtual void SetTextureSelectionNormal(cVector3 normal);
+    virtual void ComputeBaseTextureIndex();
+    virtual void TexCoordIndicesForNormalNegativeX();
+    virtual void TexCoordIndicesForNormalPositiveX();
+    virtual void TexCoordIndicesForNormalNegativeY();
+    virtual void TexCoordIndicesForNormalPositiveY();
+    virtual int UpdatePeakInfo();
+    virtual float GetMaxElevation();
+
+    uint32 mUnknown04;                  // guess
+    cTSPolygon* mPolygon;               // guess
+    uint32 mUnknown0c;                  // guess
+    uint32 mWidth;                      // guess
+    uint32 mHeight;                     // guess
+    uint32 mColumn;                     // guess
+    uint32 mRow;                        // guess
+    uint32 mUnknown20;                  // guess
+    std::vector<float>* mElevations;    // guess
+    uint32 mUnknown28[3];               // guess
+    long mBaseTextureIndex;             // guess
+    bool mbFlip;                        // guess
+    uint32 mTextureSet;                 // guess
+    char mUnknown40[2];                 // guess
+    bool mbUsesMaximum;                 // guess
+    cFlagSet mPeakCorner0;              // guess
+    cFlagSet mPeakCorner1;              // guess
+    cFlagSet mPeakCorner2;              // guess
+    cVector3 mNormal;                   // guess
+};
+
+bool IsDiagonalVertex(uint32 column, uint32 row, uint32 width, uint32 height);
+bool IsNormalNegativeX(const cVector3& normal);
+bool IsNormalNegativeY(const cVector3& normal);
+bool IsNormalPositiveX(const cVector3& normal);
+bool IsNormalPositiveY(const cVector3& normal);
 
 long cBasePolygon::TexCoordIndex(long corner, bool flip) {
     if (flip) {
@@ -271,4 +313,28 @@ int cOddTriangleFirstGable::UpdatePeakInfo() {
         count++;
     }
     return count;
+}
+
+void cEvenTriangleSecondGable::TexCoordIndicesForNormalNegativeX() {
+    mPolygon->AddTexCoordIndex(TexCoordIndex(11, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(1, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(0, mbFlip) + mBaseTextureIndex, 0);
+}
+
+void cEvenTriangleSecondGable::TexCoordIndicesForNormalPositiveX() {
+    mPolygon->AddTexCoordIndex(TexCoordIndex(0, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(10, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(11, mbFlip) + mBaseTextureIndex, 0);
+}
+
+void cEvenTriangleSecondGable::TexCoordIndicesForNormalNegativeY() {
+    mPolygon->AddTexCoordIndex(TexCoordIndex(10, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(11, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(1, mbFlip) + mBaseTextureIndex, 0);
+}
+
+void cEvenTriangleSecondGable::TexCoordIndicesForNormalPositiveY() {
+    mPolygon->AddTexCoordIndex(TexCoordIndex(1, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(0, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(10, mbFlip) + mBaseTextureIndex, 0);
 }
