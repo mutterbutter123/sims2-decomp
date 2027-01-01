@@ -922,7 +922,6 @@ bool cTSWinProcGiveGiftCatalog::QueryInterface(uint32 id, void** out) {
     }
 }
 
-// Not matching yet
 bool cTSWinProcGiveGiftCatalog::Init(void* a, void* b) {
     SetStyle(1, false);
     if (cTSWinProcGrid::Init(a, b)) return true;

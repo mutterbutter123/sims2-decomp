@@ -2165,7 +2165,6 @@ void cTSWinProcCatalog::SetThumbnailID(cThumbnailItem& item, uint32 id) {
     }
 }
 
-// Not matching yet
 void cTSWinProcCatalog::SetSelectedProduct(cITSProduct* product) {
     if (product) {
         uint32 i;
