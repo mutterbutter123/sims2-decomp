@@ -38728,6 +38728,8 @@
   "functions": {
    "??0cPrintCompositionTree@nGZSceneGraph@@QAE@XZ": "a0a74770",
    "?CountNode@cPrintCompositionTree@nGZSceneGraph@@QAEXPAVcPrintableNode@2@@Z": "a0a77640",
+   "?GetNodeTag@nGZSceneGraph@@YAPBDPAVcPrintableNode@1@@Z": "a0ae7900",
+   "?PrintNode@cPrintCompositionTree@nGZSceneGraph@@QAEXPAVcPrintableNode@2@@Z": "a0a758b0",
    "?QueryInterface@cPrintCompositionTree@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0a76d00",
    "?SetFilter@cPrintCompositionTree@nGZSceneGraph@@QAEXPAVcIGZUnknown@@@Z": "a0a76d40",
    "?Visit@cPrintCompositionTree@nGZSceneGraph@@QAEXPAVcPrintableNode@2@@Z": "a0a76d70",
