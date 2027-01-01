@@ -186,7 +186,7 @@ public:
     virtual void Mode63();
     virtual void Mode64();
     virtual void Mode65();
-    virtual void Mode66();
+    virtual void Mode66(void* value);  // guess
     virtual void Mode67();
     virtual void Mode68();
     virtual void Mode69();
@@ -210,6 +210,17 @@ public:
     virtual void Mode87();
     virtual cITSLotSelector* GetLotSelector();  // guess
 };
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void Manager03();
+    virtual void Manager04();
+    virtual void Manager05();
+    virtual cTSSimulatorMode* GetSimulatorMode();  // guess
+};
+
+cIGZSimManager* GetSimManager();  // guess
+bool SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);  // guess
 
 class cIGZMessage2Standard : public cIGZMessage2 {  // guess
 public:
@@ -324,7 +335,7 @@ public:
     int mY;                                            // guess
     int mX;                                            // guess
     int mLotID;                                        // guess
-    uint32 mUnknown70[33];                             // guess
+    unsigned char mUnknown70[0x84];                    // guess
     int mSelectedLot;                                  // guess
     uint32 mUnknownf8[8];                              // guess
     cRZAutoRefCount<cIGZWin> mPopup;                   // guess
@@ -413,6 +424,27 @@ bool cTSWinProcLotInfoDialog::RecalcLayout() {
         Show(mX, mY, 3);
     }
     return true;
+}
+
+void cTSWinProcLotInfoDialog::HideAllInfoWindows(bool hide) {
+    if (GetWindow() && mLot) {
+        SetButtonEnabled(GetWindow(), 0xa003, hide);
+        SetButtonEnabled(GetWindow(), 0xb003, hide);
+        SetButtonEnabled(GetWindow(), 0xc003, hide);
+        SetButtonEnabled(GetWindow(), 0xd0003, hide);
+        cIGZSimManager* manager = GetSimManager();
+        if (manager) {
+            cTSSimulatorMode* mode = manager->GetSimulatorMode();
+            if (mode) {
+                if (hide && mSims[mLotID]) {
+                    mode->Mode66(mSims[mLotID]);
+                } else if (mUnknown70[0]) {
+                    mode->Mode67();
+                }
+            }
+        }
+    }
+    mUnknown70[0] = hide;
 }
 
 bool cTSWinProcLotInfoDialog::DoMessage(cIGZMessage2* message) {

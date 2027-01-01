@@ -183,6 +183,15 @@ public:
 // order, which reproduces the game's destructor.
 cTSBaseParticlesDescription::~cTSBaseParticlesDescription() {}
 
+// Parses the "aspect" script entry: the aspect curve, plus an optional "vary" amount.
+void cTSBaseParticlesDescription::ParseAspect(cICheatParser* parser, cICommandArguments* arguments) {
+    ParseEffectCurve(mAspect, arguments, parser, 0);
+    char** values = arguments->GetSwitchValues("vary", 1);  // guess
+    if (values) {
+        mAspectVary = ParseFloatInRange(parser, values[0], 0.0f, 1.0f);
+    }
+}
+
 // Parses the "size" script entry: the size curve, plus an optional "vary" amount.
 // (Upstream's ParseSize, kept in this merge resolution.)
 void cTSBaseParticlesDescription::ParseSize(cICheatParser* parser, cICommandArguments* arguments) {
