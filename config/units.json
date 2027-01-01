@@ -43171,6 +43171,7 @@
    "?SetUnknowna4@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAEXPAVcIGZUnknown@@@Z": "a0ae1510",
    "?SetUnknowna8@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAEXPAVcIGZUnknown@@@Z": "a0ae14d0",
    "?SetViewport@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAEXIMMMM@Z": "a0a69630",
+   "?SetViewport@cViewerRefNodeImpl@nGZSceneGraph@@QAEXIMMMM@Z": "a0a67b90",
    "?ViewerRefNode100@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAEXPAVcIGZUnknown@@@Z": "a0a69540",
    "?ViewerRefNode99@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAEXPAVcIGZUnknown@@@Z": "a0a69530",
    "?WorldToClip@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAE?AUcVector3@@IABU3@@Z": "a0a68860",
