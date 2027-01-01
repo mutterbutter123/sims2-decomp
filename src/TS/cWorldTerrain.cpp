@@ -121,6 +121,7 @@ struct cSegmentSerializerRef {  // guess
 };
 
 extern cRZString kBasePaintName;  // guess
+extern float kWaterDepthTolerance;  // guess
 
 class cITSLotInfo;  // guess
 
@@ -221,7 +222,7 @@ public:
     virtual void Terrain15(); virtual void Terrain16(); virtual void Terrain17();
     virtual uint8 GetPaintIndex(const cIGZString& name);       // guess
     virtual void GetPaintLayerName(uint8 layer, cIGZString& name);  // guess
-    virtual void Terrain20();
+    virtual uint32 GetPaintLayerCount();  // guess
     virtual bool UsesPaint(const cIGZString& name);            // guess
     virtual void Terrain22(); virtual void Terrain23(); virtual void Terrain24();
     virtual void ReducePaint(int x, int y, uint8 amount);      // guess
@@ -262,6 +263,7 @@ public:
     virtual bool IsAboveGround(int x, int y);
     virtual bool IsWater(int x, int y);
     virtual void GetPaintLayerName(uint8 layer, cIGZString& name);
+    virtual uint32 GetPaintLayerCount();
     virtual bool UsesPaint(const cIGZString& name);
     virtual void ReducePaint(int x, int y, uint8 amount);
     virtual void ClearPaint(int x, int y);
@@ -328,10 +330,13 @@ bool cWorldTerrain::IsAboveGround(int x, int y) {
     return height > mWorld->GetGroundHeight(x, y);
 }
 
-// Not matching yet
 bool cWorldTerrain::IsWater(int x, int y) {
     float height = mHeights->At(x, y);
-    return mWorld->GetGroundHeight(x, y) - height <= 0.25f;
+    return mWorld->GetGroundHeight(x, y) - height <= kWaterDepthTolerance;
+}
+
+uint32 cWorldTerrain::GetPaintLayerCount() {
+    return mLayers.size();
 }
 
 bool cWorldTerrain::Save(void* segment) {
