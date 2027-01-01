@@ -183,13 +183,13 @@ bool cWorldOutsideSupport::IsSupported(const cTileRef& tile) {
     return false;
 }
 
-// Not matching yet
 bool cWorldOutsideSupport::CanPlace(const cTileRef& tile, bool* isBlocked) {
     if (tile.level >= 0 && tile.x <= mTiles.mSizeX && tile.y <= mTiles.mSizeY && tile.level < mTiles.mLevels) {
         if (GetWorldSystem()->IsTileInLot(tile)) {
-            unsigned char flags = mTiles.At(tile.x, tile.y, tile.level);
-            unsigned char blocked = flags & 0x20;
-            if (isBlocked) *isBlocked = (flags & 0x10) || blocked;
+            int row = mTiles.mSizeX * tile.level;
+            unsigned char flags = mTiles.mData[(row + tile.x) * mTiles.mSizeY + tile.y];
+            bool blocked = (flags & 0x20) != 0;
+            if (isBlocked) *isBlocked = (flags & 0x10) != 0 || blocked;
             if (!(tile.mQuadrant & flags) || blocked) return false;
         }
         return true;
