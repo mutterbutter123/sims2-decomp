@@ -148,6 +148,7 @@ public:
     virtual void Slot20();
     virtual bool GetWallRect(const cWallKey& wall, int& x0, int& y0, int& x1, int& y1, int& image);  // guess
     virtual cIGZImage* GetImage(uint32 group, int index);    // guess
+    virtual ~cLightMapManager();  // guess: only declared so the compiler emits ??_G
 
     void Upload(cImageGroup& group);  // guess
     void ReadWorldSize();             // guess
@@ -186,6 +187,7 @@ public:
     int mFramesLeft;                            // 0x190 guess
     int mFrames;                                // 0x194 guess
     float mStartAmount;                         // 0x198 guess
+    char mUnknown19c[4];                        // guess: pads the object to the game's 0x1a0 size
 };
 
 // Not matching yet

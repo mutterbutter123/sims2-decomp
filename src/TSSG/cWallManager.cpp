@@ -328,6 +328,9 @@ public:
     cWallKind* KindAt(int level, int kind);                                                                        // guess
     void RefreshKind(int kind);                                                                                    // guess
     void Flush();                                                                                                  // guess
+    void ApplyPendingUpdates();                                                                                 // guess
+    void UpdateCutoutEntries();                                                                                // guess
+    void RebuildCutoutGeometry();                                                                             // guess
     void RemoveLevelsFromScene();                                                                                  // guess
     void ApplyPatternChanges();                                                                                    // guess
     void ApplyCutouts();                                                                                           // guess
@@ -489,6 +492,19 @@ const char* cWallManager::GetPatternName(const uint32* id) {
         return catalog->Find(0, defaultId, 1)->GetMaterialName();
     }
     return 0;
+}
+
+void cWallManager::Flush() {
+    // The game calls three unnamed helpers here; the last one is a tail call.
+    ApplyPendingUpdates();
+    UpdateCutoutEntries();
+    RebuildCutoutGeometry();
+}
+
+// guess: the game's free helper at a04101f0, unnamed in symbols.json; it compares
+// two angles against a fixed threshold (0x3dc104fb, about 0.0942).
+bool WallAnglesNear(float a, float b) {
+    return 0.09424778f > fabsf(b - a);
 }
 
 }  // namespace nTSSG
