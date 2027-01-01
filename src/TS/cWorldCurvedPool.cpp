@@ -154,7 +154,7 @@ public:
     virtual void Unknown04();
     virtual bool Save(cIGZOStream* stream);  // guess
     virtual bool Load(cIGZIStream* stream);  // guess
-    virtual void Clear();                    // guess
+    virtual bool Clear();                    // guess
     virtual uint32 Add(const cCurvedPoolTile& tile, uint32 type, uint32 id);  // guess
     virtual void Unknown09();
     virtual cCurvedPool* GetPool(uint32 id);            // guess
@@ -176,10 +176,12 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual ~cWorldCurvedPool();
 
     virtual bool Init();
     virtual bool Save(cIGZOStream* stream);
     virtual bool Load(cIGZIStream* stream);
+    virtual bool Clear();
     virtual uint32 Add(const cCurvedPoolTile& tile, uint32 type, uint32 id);
     virtual cCurvedPool* GetPool(uint32 id);
     virtual void GetPoolIds(tCurvedPoolIds& ids);
@@ -209,6 +211,15 @@ bool cWorldCurvedPool::Load(cIGZIStream* stream) {
     Clear();
     return GetStateRegistry()->Load(static_cast<cIWorldPersistent*>(this), stream, 0, 0) == 0;
 }
+
+bool cWorldCurvedPool::Clear() {
+    mNextId = 0;
+    mPools.clear();
+    return true;
+}
+
+// Not matching yet
+cWorldCurvedPool::~cWorldCurvedPool() {}
 
 uint32 cWorldCurvedPool::Add(const cCurvedPoolTile& tile, uint32 type, uint32 id) {
     uint32 newId = AddPool(tile, type, id);

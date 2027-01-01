@@ -57,13 +57,15 @@ public:
     virtual void Update(int first, int second);  // guess
     virtual ~cPathPlanner();
     virtual void Reset();  // guess
-    virtual void AddSegment(void* key, const cPathLocation& from, const cPathPoint& to, float cost);  // guess
-    virtual cPath* GetPath(int level);                                                                // guess
+    virtual void SegmentBlocked(void* key, const cPathLocation& from, const cPathPoint& to, float cost);  // guess
+    virtual cPath* GetPath(int level);                                                                  // guess
 
     void ClearSettings();           // guess
     void ProcessRequest(void* request);  // guess
     void RebuildLinks();            // guess
     void RebuildRooms();            // guess
+
+    cPathPlanner();  // Not matching yet
 
     int GetLevelCount() { return mPaths.size(); }
 
@@ -78,6 +80,9 @@ public:
     int mFirstLevel;               // guess
     char mUnknown74[0x24];         // guess
 };
+
+// Not matching yet
+cPathPlanner::cPathPlanner() {}
 
 void cPathPlanner::SetPoints(float startX, float startY, float goalX, float goalY, int first, int second, float startAngle,
                              float goalAngle) {
@@ -126,6 +131,14 @@ void cPathPlanner::Refresh() {
 void cPathPlanner::Update(int first, int second) {
     for (unsigned int i = 0; i < mPaths.size(); i++)
         mPaths[i]->Update(first, second);
+}
+
+void cPathPlanner::SegmentBlocked(void* key, const cPathLocation& from, const cPathPoint& to, float cost) {
+    float fromY = from.y;
+    float fromX = from.x;
+    float toY = to.y;
+    float toX = to.x;
+    GetPath(from.level)->AddSegment(key, fromY, fromX, toY, toX, cost);
 }
 
 void cPathPlanner::Reset() {
