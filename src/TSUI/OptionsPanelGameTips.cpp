@@ -379,7 +379,6 @@ void cTSWinProcOptionsPanelGameTips::SelectCategory(long category) {
     }
 }
 
-// Not matching yet
 bool cTSWinProcOptionsPanelGameTips::OnButtonClicked(long id) {
     if (id != 0xaabbccdd) {
         id &= 0xffff1fff;
@@ -404,7 +403,6 @@ void cTSWinProcOptionsPanelGameTips::UpdateCategoryButtons() {
     }
 }
 
-// Not matching yet
 void cTSWinProcOptionsPanelGameTips::UpdateControls() {
     if (mGrid) {
         mGrid->SetTips(&mTipsByPack[mSelectedPack], true);
