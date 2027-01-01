@@ -39287,6 +39287,7 @@
  "src/TSUI/cTSWinProcTurnOnOffDlgThumb.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcTurnOnOffDialogThumbnail@@QAE@XZ": "a075d408",
    "??1cTSWinProcTurnOnOffDialogThumbnail@@UAE@XZ": "a075d465",
    "??_GcTSWinProcTurnOnOffDialogThumbnail@@UAEPAXI@Z": "a075d4d1",
    "?SetSelected@cTSWinProcTurnOnOffDialogThumbnail@@UAEX_N@Z": "a075d8c0",
@@ -39295,6 +39296,7 @@
    "?onDetach@cTSWinProcTurnOnOffDialogThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a075dc3b"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcTurnOnOffDialogThumbnail@@QAE@XZ": "a0d4bc59",
    "__ehhandler$??1cTSWinProcTurnOnOffDialogThumbnail@@UAE@XZ": "a0d18e90"
   },
   "profile": "cpp_size"
