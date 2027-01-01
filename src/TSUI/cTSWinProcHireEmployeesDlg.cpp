@@ -423,7 +423,9 @@ public:
     uint32 mResult;                                    // guess
     uint32 mDialogData;                                // guess
     cIGZWinHireSource* mSelection;                        // guess
-    std::vector<uint32> mCandidates;                      // guess
+    // mCandidates is long so its vector helpers fold to the same addresses the
+    // game uses; the recorded tidy for this unit is vector@J (long).
+    std::vector<long> mCandidates;                      // guess
     cRZAutoRefCount<cITSSimDescription> mDescription;  // guess
     std::map<long, long> mWages;                       // guess
     cRZAutoRefCount<cITSBadgeGrid> mBadgeGrid;                 // guess
@@ -735,8 +737,8 @@ void cTSWinProcHireEmployeesDialog::InitBadgeGrid() {
     mListBox->List26(1);
     cITSNeighborhood* neighborhood = GetNeighborhoodSystem()->GetNeighborhood();
     if (!neighborhood) return;
-    for (std::vector<uint32>::iterator it = mCandidates.begin(); it != mCandidates.end(); ++it) {
-        uint32 id = *it;
+    for (std::vector<long>::iterator it = mCandidates.begin(); it != mCandidates.end(); ++it) {
+        long id = *it;
         cITSSimDescription* sim = neighborhood->GetSimDescription(id, true);
         if (sim) {
             mListBox->List20(0, 0, id, 0);
