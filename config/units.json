@@ -27927,6 +27927,14 @@
   },
   "profile": "cpp"
  },
+ "src/TSSG/cWallManager_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?Flush@cWallManager@nTSSG@@QAEXXZ": "a0303800"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSUI/ClothingDialogShared.cpp": {
   "category": "game",
   "functions": {
