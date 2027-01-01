@@ -98,7 +98,7 @@ public:
     virtual bool CanPlace(const cTileRef& tile, bool* isBlocked);         // guess
     virtual bool IsRaisedAt(const cTSLocation& location);  // guess
     virtual bool IsRaised(const cTileRef& tile);         // guess
-    virtual bool IsOpenAt(const cTSLocation& location);    // guess
+    virtual void IsOpenAt(const cTSLocation& location);    // guess
     virtual bool IsOpen(const cTileRef& tile);           // guess
     virtual void GetNextPoint(cVector3& point);          // guess
     virtual void GetNextOpenPoint(cVector3& point);      // guess
@@ -114,7 +114,7 @@ public:
     virtual bool CanPlace(const cTileRef& tile, bool* isBlocked);
     virtual bool IsRaisedAt(const cTSLocation& location);
     virtual bool IsRaised(const cTileRef& tile);
-    virtual bool IsOpenAt(const cTSLocation& location);
+    virtual void IsOpenAt(const cTSLocation& location);
     virtual bool IsOpen(const cTileRef& tile);
     virtual void GetNextPoint(cVector3& point);
     virtual void GetNextOpenPoint(cVector3& point);
@@ -141,6 +141,12 @@ bool cWorldOutsideSupport::IsSupportedAt(const cTSLocation& location) {
     cTileRef tile;
     GetLocationTile(&tile, location);
     return IsSupported(tile);
+}
+
+void cWorldOutsideSupport::IsOpenAt(const cTSLocation& location) {
+    cTileRef tile;
+    GetLocationTile(&tile, location);
+    IsOpen(tile);
 }
 
 bool cWorldOutsideSupport::IsRaisedAt(const cTSLocation& location) {

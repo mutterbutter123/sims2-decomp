@@ -58,6 +58,7 @@ class cCameraEffectsSupport
 public:
     cCameraEffectsSupport();
     virtual void Behavior03(uint32 type, uint32 source, uint32 data, uint32 extra);  // guess
+    virtual ~cCameraEffectsSupport();
 
     void StopFlythrough();  // guess
     void StartDriftCam();   // guess

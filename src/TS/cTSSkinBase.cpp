@@ -20,6 +20,7 @@ struct cGZPersistResourceKey {
 
 namespace nTSCASCore {
 
+
 typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> > tKeyList;  // guess
 typedef std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > tEntryName;  // guess
 
@@ -125,6 +126,14 @@ bool cTSSkinBase::QueryInterface(uint32 id, void** out) {
     default:
         return false;
     }
+}
+
+uint32 cTSSkinBase::Release() {
+    if (mUnknown0c <= 1) {
+        delete this;
+        return 0;
+    }
+    return --mUnknown0c;
 }
 
 // Not matching yet
