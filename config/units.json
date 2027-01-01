@@ -1114,6 +1114,8 @@
  "src/GZ/cGZCOMDirectors.cpp": {
   "category": "game",
   "functions": {
+   "??0cGZUIScriptCOMDirector@@QAE@XZ": "a085b203",
+   "??_GcGZUIScriptCOMDirector@@UAEPAXI@Z": "a085b260",
    "?GetAudioDirector3@@YAPAVcIGZCOMDirector@@XZ": "a0b12c05",
    "?GetConnectionManagerStatic@nGZEvent@@YAPAVcConnectionManager@1@XZ": "a01aad98",
    "?GetEventCOMDirector@nGZEvent@@YAPAVcRZCOMDllDirector@@XZ": "a01a839b",
@@ -5187,8 +5189,10 @@
   "category": "game",
   "functions": {
    "??$?0ABQAVcIGZCtrlCreator@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@PAVcIGZCtrlCreator@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@PAVcIGZCtrlCreator@@PAX@std@@@1@ABQAVcIGZCtrlCreator@@@Z": "a01af754",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Emplace@ABQAVcIGZCtrlCreator@@@?$list@PAVcIGZCtrlCreator@@V?$allocator@PAVcIGZCtrlCreator@@@std@@@std@@QAEPAU?$_List_node@PAVcIGZCtrlCreator@@PAX@1@QAU21@ABQAVcIGZCtrlCreator@@@Z": "a01c4609",
    "??$_Find_unchecked@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@PAVcIGZCtrlCreator@@@std@@@std@@@std@@PAVcIGZCtrlCreator@@@std@@YA?AV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@PAVcIGZCtrlCreator@@@std@@@std@@@0@V10@V10@ABQAVcIGZCtrlCreator@@@Z": "a01418ec",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@PAVcIGZCtrlCreator@@PAX@std@@@std@@@?$_List_node@PAVcIGZCtrlCreator@@PAX@std@@SAXAAV?$allocator@U?$_List_node@PAVcIGZCtrlCreator@@PAX@std@@@1@PAU01@@Z": "a01af7ef",
    "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBJPAVcIGZBuffer@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBJPAVcIGZBuffer@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBJPAVcIGZBuffer@@@std@@PAX@std@@@1@PAU01@@Z": "a0218351",
    "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBJPAVcIGZFont@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBJPAVcIGZFont@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBJPAVcIGZFont@@@std@@PAX@std@@@1@PAU01@@Z": "a0218351",
    "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBJPAVcIGZString@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBJPAVcIGZString@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBJPAVcIGZString@@@std@@PAX@std@@@1@PAU01@@Z": "a0218351",
@@ -5197,6 +5201,7 @@
    "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBJPAVcIGZFont@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBJPAVcIGZFont@@@std@@@std@@@std@@@0@0ABV10@@Z": "a0141b97",
    "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBJPAVcIGZString@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBJPAVcIGZString@@@std@@@std@@@std@@@0@0ABV10@@Z": "a0141b97",
    "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBJTcRZColor@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBJTcRZColor@@@std@@@std@@@std@@@0@0ABV10@@Z": "a0141b97",
+   "??1cGZWinCtrlMgr@@UAE@XZ": "a094acd4",
    "??_GcGZWinCtrlMgr@@UAEPAXI@Z": "a094ad7f",
    "?CreateButton@cGZWinCtrlMgr@@UAEPAVcIGZWinBtn@@IIABVcIGZString@@PAVcIGZBuffer@@PBUcRZRect@@I@Z": "a094adbe",
    "?CreateCtrl@cGZWinCtrlMgr@@UAE_NIIPAPAX@Z": "a094aed0",
@@ -5233,6 +5238,16 @@
    "?SystemBMP@cGZWinCtrlMgr@@UAEPAVcIGZBuffer@@J@Z": "a094c673",
    "?SystemFont@cGZWinCtrlMgr@@UAEPAVcIGZFont@@J@Z": "a094c69e",
    "?SystemSndID@cGZWinCtrlMgr@@UAEIJ@Z": "a094c6c9",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBJPAVcIGZBuffer@@@std@@@std@@@std@@@std@@@std@@@std@@QAEXXZ": "a014416d",
+   "?_Tidy@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBJPAVcIGZFont@@@std@@@std@@@std@@@std@@@std@@@std@@QAEXXZ": "a014416d",
+   "?_Tidy@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBJPAVcIGZString@@@std@@@std@@@std@@@std@@@std@@@std@@QAEXXZ": "a014416d",
+   "?_Tidy@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBJTcRZColor@@@std@@@std@@@std@@@std@@@std@@@std@@QAEXXZ": "a014416d",
+   "?_Tidy@?$list@PAVcIGZCtrlCreator@@V?$allocator@PAVcIGZCtrlCreator@@@std@@@std@@AAEXXZ": "a01b2cb6",
+   "?_Tidy@?$list@U?$pair@$$CBJPAVcIGZBuffer@@@std@@V?$allocator@U?$pair@$$CBJPAVcIGZBuffer@@@std@@@2@@std@@AAEXXZ": "a022207d",
+   "?_Tidy@?$list@U?$pair@$$CBJPAVcIGZFont@@@std@@V?$allocator@U?$pair@$$CBJPAVcIGZFont@@@std@@@2@@std@@AAEXXZ": "a022207d",
+   "?_Tidy@?$list@U?$pair@$$CBJPAVcIGZString@@@std@@V?$allocator@U?$pair@$$CBJPAVcIGZString@@@std@@@2@@std@@AAEXXZ": "a022207d",
+   "?_Tidy@?$list@U?$pair@$$CBJTcRZColor@@@std@@V?$allocator@U?$pair@$$CBJTcRZColor@@@std@@@2@@std@@AAEXXZ": "a022207d",
    "?clear@?$_Hash@V?$_Umap_traits@JPAVcIGZBuffer@@V?$_Uhash_compare@JU?$hash@J@std@@U?$equal_to@J@2@@std@@V?$allocator@U?$pair@$$CBJPAVcIGZBuffer@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a094c840",
    "?clear@?$_Hash@V?$_Umap_traits@JPAVcIGZFont@@V?$_Uhash_compare@JU?$hash@J@std@@U?$equal_to@J@2@@std@@V?$allocator@U?$pair@$$CBJPAVcIGZFont@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a094c840",
    "?clear@?$_Hash@V?$_Umap_traits@JPAVcIGZString@@V?$_Uhash_compare@JU?$hash@J@std@@U?$equal_to@J@2@@std@@V?$allocator@U?$pair@$$CBJPAVcIGZString@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a094c840",
@@ -27281,9 +27296,11 @@
    "?OnMouseDown@cTSWinAnimationRecorder@@UAE_NJJJ@Z": "a0775f38",
    "?OnMouseUp@cTSWinAnimationRecorder@@UAE_NJJJ@Z": "a0775fa7",
    "?OnTick@cTSWinAnimationRecorder@@UAE_NJ@Z": "a0775fc0",
+   "?PauseRecording@cTSWinAnimationRecorder@@QAEXXZ": "a0776277",
    "?QueryInterface@cTSWinAnimationRecorder@@UAE_NIPAPAX@Z": "a07762b5",
    "?QueryInterface@cTSWinAnimationRecorder@@WPI@AE_NIPAPAX@Z": "a07762e3",
    "?QueryInterface@cTSWinAnimationRecorder@@WPM@AE_NIPAPAX@Z": "a07762ee",
+   "?ResumeRecording@cTSWinAnimationRecorder@@QAEXXZ": "a0776343",
    "?Show@cTSWinAnimationRecorder@@UAE_NXZ": "a0776378",
    "?Shutdown@cTSWinAnimationRecorder@@UAE_NXZ": "a07763a2",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
@@ -35576,6 +35593,16 @@
   },
   "locals": {},
   "profile": "cpp_noeh"
+ },
+ "src/misc/cQuadTree.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cQuadTree@nPathPlanner@@UAE_NIPAPAX@Z": "a0209980",
+   "?Release@cQuadTree@nPathPlanner@@UAEIXZ": "a02099b0",
+   "?SetSummaryMode@cQuadTree@nPathPlanner@@UAEX_N0@Z": "a0209de0"
+  },
+  "locals": {},
+  "profile": "cpp"
  },
  "src/misc/cWinListBoxRow.cpp": {
   "category": "game",
