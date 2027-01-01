@@ -3674,6 +3674,45 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZParserCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cArrayCreateCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0affc70",
+   "?Execute@cAssertCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0affda0",
+   "?Execute@cDebugParserCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b00480",
+   "?Execute@cDebuggerBreakCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b005b0",
+   "?Execute@cElseCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b00f20",
+   "?Execute@cEndCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b01260",
+   "?Execute@cEvalCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b01670",
+   "?Execute@cIfCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b016a0",
+   "?Execute@cIgnoreErrorsCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b017d0",
+   "?Execute@cIncludeCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b01810",
+   "?Execute@cListCommandsCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b01840",
+   "?Execute@cLogCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b018d0",
+   "?Execute@cSetBCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b019e0",
+   "?Execute@cSetCCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b01a30",
+   "?Execute@cSetCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b01b00",
+   "?Execute@cSetECommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b01b30",
+   "?Execute@cSetFCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b01c40",
+   "?Execute@cSetICommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b01cc0",
+   "?Execute@cSetV2Command@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b01d40",
+   "?Execute@cSetV3Command@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b01df0",
+   "?Execute@cSetV4Command@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b01eb0",
+   "?Execute@cShowArgumentsCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b01f80",
+   "?Execute@cSincludeCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b01ff0",
+   "?Execute@cTraceCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b02020",
+   "?Execute@cVersionCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b021c0",
+   "?Execute@cWildIncludeCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0b02260",
+   "?GetHelp@cAliasCommand@nGZCommandParser@@UAEPBDI@Z": "a0aff590",
+   "?Init@cBlockCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0af7bd0"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cArrayCreateCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0d1ba9d",
+   "__ehhandler$?Execute@cSetECommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0d7933d",
+   "__ehhandler$?Execute@cWildIncludeCommand@nGZCommandParser@@UAEXPAVcICommandArguments@@@Z": "a0d313ae"
+  },
+  "profile": "cpp"
+ },
  "src/GZ/cGZPersistBinaryReader.cpp": {
   "category": "game",
   "functions": {
@@ -13016,6 +13055,28 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cGraphicsOptionCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@UcGraphicsOption@@@std@@@std@@YAXPAUcGraphicsOption@@QAU1@AAV?$allocator@UcGraphicsOption@@@0@@Z": "a0cccfc0",
+   "??$_Destroy_range@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@QAV10@AAV?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@0@@Z": "a04f4e00",
+   "??$_Emplace_reallocate@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@AAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@QAV21@$$QAV21@@Z": "a04f5330",
+   "??$_Uninitialized_move@PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@YAPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@QAV10@0PAV10@AAV?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@0@@Z": "a04f5960",
+   "??1?$vector@UcOptionSetting@@V?$allocator@UcOptionSetting@@@std@@@std@@QAE@XZ": "a0cce510",
+   "?Execute@cCardCommand@nGraphicsOptionCommands@@UAEXPAVcICommandArguments@@@Z": "a0ccfa20",
+   "?Execute@cLogSystemInfoCommand@nGraphicsOptionCommands@@UAEXPAVcICommandArguments@@@Z": "a0ccfab0",
+   "?Execute@cOptionBlockCommand@nGraphicsOptionCommands@@UAEXPAVcICommandArguments@@@Z": "a0ccfba0",
+   "?Execute@cSetOptionCommand@nGraphicsOptionCommands@@UAEXPAVcICommandArguments@@@Z": "a0cd0230",
+   "?Execute@cVendorCommand@nGraphicsOptionCommands@@UAEXPAVcICommandArguments@@@Z": "a0cd0290",
+   "?Init@cGetOptionCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a024c840",
+   "?Init@cVendorCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0cd34d0"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cLogSystemInfoCommand@nGraphicsOptionCommands@@UAEXPAVcICommandArguments@@@Z": "a0d36c9d",
+   "__ehhandler$?Init@cVendorCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d2ab04"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cHalfHippedRoofType.cpp": {
   "category": "game",
   "functions": {
@@ -13247,6 +13308,42 @@
    "__ehhandler$?GetTypeInfo@cIKTargetConstProxy@nGZSceneDBAnim@@UAE?AUcResourceTypeInfo@@XZ": "a0d26514"
   },
   "profile": "cpp_ob1"
+ },
+ "src/TS/cLODCommand.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cLODCommand@nLODCommands@@UAEXPAVcICommandArguments@@@Z": "a0ab6e90"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cLightAttributeCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cLightAttribOverrideCommand@nLightAttributeCommands@@UAEXPAVcICommandArguments@@@Z": "a02d4e80",
+   "?Execute@cLightAttributeCommand@cLightAttributesCommand@nLightAttributeCommands@@UAEXPAVcICommandArguments@@@Z": "a02d4f90",
+   "?Execute@cLightAttributesCommand@nLightAttributeCommands@@UAEXPAVcICommandArguments@@@Z": "a02d4fd0",
+   "?Init@cLightAttributesCommand@nLightAttributeCommands@@UAEXPAXPAVcICommandParser@@@Z": "a02df3b0",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a01603f0"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cLightAttribOverrideCommand@nLightAttributeCommands@@UAEXPAVcICommandArguments@@@Z": "a0d1ba9d",
+   "__ehhandler$?Init@cLightAttributesCommand@nLightAttributeCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d2ab04"
+  },
+  "profile": "cpp"
+ },
+ "src/TS/cLightRigCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cAutoRigCommand@nLightRigCommands@@UAEXPAVcICommandArguments@@@Z": "a02c27a0",
+   "?Execute@cLightRigCommand@nLightRigCommands@@UAEXPAVcICommandArguments@@@Z": "a02c2830",
+   "?Execute@cLightRigResNameCommand@nLightRigCommands@@UAEXPAVcICommandArguments@@@Z": "a02c2990",
+   "?Execute@cRootTagCommand@nLightRigCommands@@UAEXPAVcICommandArguments@@@Z": "a02c2a30",
+   "?Init@cLightRigCommand@nLightRigCommands@@UAEXPAXPAVcICommandParser@@@Z": "a02c3c40"
+  },
+  "locals": {},
+  "profile": "cpp"
  },
  "src/TS/cLogCheats.cpp": {
   "category": "game",
@@ -13715,6 +13812,18 @@
   },
   "profile": "cpp_ob1"
  },
+ "src/TS/cPassAttributeCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cEdithShapeColorCommand@nEdithShapeColorCommands@@UAEXPAVcICommandArguments@@@Z": "a024a140",
+   "?Execute@cUserLightCommand@@UAEXPAVcICommandArguments@@@Z": "a03a5460"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cEdithShapeColorCommand@nEdithShapeColorCommands@@UAEXPAVcICommandArguments@@@Z": "a0d23a7d",
+   "__ehhandler$?Execute@cUserLightCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18c5d"
+  },
+  "profile": "cpp_ob1"
+ },
  "src/TS/cPathPlanner.cpp": {
   "category": "game",
   "functions": {
@@ -13773,6 +13882,23 @@
    "__ehhandler$?Execute@cPerfResetCheat@cTSUnnamed@@UAEXPAVcICommandArguments@@@Z": "a0d18bbd",
    "__ehhandler$?Execute@cPerfScopeAutoDisableCheat@cTSUnnamed@@UAEXPAVcICommandArguments@@@Z": "a0d1bd7d",
    "__ehhandler$?Execute@cPerfWinCheat@cTSUnnamed@@UAEXPAVcICommandArguments@@@Z": "a0d36675"
+  },
+  "profile": "cpp"
+ },
+ "src/TS/cPreloadCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cPreCompositeSkinsForUserCommand@nPreloadCommands@@UAEXPAVcICommandArguments@@@Z": "a03a1dc0",
+   "?Execute@cPreloadAnimCommand@nPreloadCommands@@UAEXPAVcICommandArguments@@@Z": "a03a1e90",
+   "?Execute@cPreloadSkinCommand@nPreloadCommands@@UAEXPAVcICommandArguments@@@Z": "a03a1f60",
+   "?Execute@cPreloadTextureCommand@nPreloadCommands@@UAEXPAVcICommandArguments@@@Z": "a03a2030",
+   "?push_back@?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@QAEXABVcRZString@@@Z": "a03a0570"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cPreCompositeSkinsForUserCommand@nPreloadCommands@@UAEXPAVcICommandArguments@@@Z": "a0d1967d",
+   "__ehhandler$?Execute@cPreloadAnimCommand@nPreloadCommands@@UAEXPAVcICommandArguments@@@Z": "a0d1967d",
+   "__ehhandler$?Execute@cPreloadSkinCommand@nPreloadCommands@@UAEXPAVcICommandArguments@@@Z": "a0d1967d",
+   "__ehhandler$?Execute@cPreloadTextureCommand@nPreloadCommands@@UAEXPAVcICommandArguments@@@Z": "a0d1967d"
   },
   "profile": "cpp"
  },
@@ -18815,6 +18941,29 @@
    "?Start@cTSLightEffect@@UAEXH@Z": "a0c06bb0",
    "?Stop@cTSLightEffect@@UAEXH@Z": "a0c06bc0",
    "?Update@cTSLightEffect@@UAEXMAAUcTSEffectStats@@@Z": "a0c05ad0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cTSLightingCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cControlCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3dab0",
+   "?Execute@cEnvironmentShadeCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3dd60",
+   "?Execute@cFlatShadeCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3de10",
+   "?Execute@cFogCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3df50",
+   "?Execute@cLightMapCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3e1b0",
+   "?Execute@cLightingModifiersCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3e2c0",
+   "?Execute@cObjectLightThresholdCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3e890",
+   "?Execute@cParticleShadeCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3e8c0",
+   "?Execute@cPortalSaturationCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3e970",
+   "?Execute@cProjectiveShadowStrengthCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3e9a0",
+   "?Execute@cSkylightShadeCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3e9d0",
+   "?Execute@cTransitionTimesCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3ebc0",
+   "?Execute@cUIShadeCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3ec20",
+   "?Execute@cUnlitRoomColorCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3ecc0",
+   "?GetHelp@cControlCommand@nLightingCommands@@UAEPBDI@Z": "a0b3da00",
+   "?GetHelp@cUnlitRoomColorCommand@nLightingCommands@@UAEPBDI@Z": "a0b3da70"
   },
   "locals": {},
   "profile": "cpp"
