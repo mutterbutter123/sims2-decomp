@@ -8963,6 +8963,8 @@
  "?CleanupNeighborhoodResources@cTSNeighborhoodManager@@QAEXPAVcITSNeighborhoodInfo@@@Z": "a04a2950",
  "?Clear20@cHelperPart20@nTSUICAS@@QAEXXZ": "a075979e",
  "?Clear28@cHelperPart28@nTSUICAS@@QAEXXZ": "a0759732",
+ "?Clear@?$cBodyMeshTree@VcBodyMeshNode@nTSCASCore@@@nTSCASCore@@QAEXPAV12@PAVcBodyMeshNode@2@@Z": "a0cdb4a0",
+ "?Clear@?$cBodyMeshTree@VcPartMeshNode@nTSCASCore@@@nTSCASCore@@QAEXPAV12@PAVcPartMeshNode@2@@Z": "a0cdb540",
  "?Clear@SimEditorData@@QAEXXZ": "a0753142",
  "?Clear@cAssetList@@QAEXXZ": "a038bdc0",
  "?Clear@cCASCacheA@nTSCASCore@@QAEXXZ": "a050c6f0",
