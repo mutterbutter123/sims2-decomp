@@ -14241,6 +14241,7 @@
  "?Redraw@cTSSceneDimensionsIndicator@@QAEXXZ": "a05bc0c5",
  "?RefCount@cRZUnknown@@QAEIXZ": "a0147a30",
  "?RefCount@cRZUnknownMT@@QAEIXZ": "a0147a30",
+ "?RefRZChar@cRZVariant@@UAEXPBDK@Z": "a09ca862",
  "?RefUint32@cRZVariant@@QAEXPAII@Z": "a09cab59",
  "?RefpackDecompressedSize@@YAIPBE@Z": "a09cca38",
  "?Refresh@cExpenseReport@nTSBusiness@@QAEXXZ": "a050cfc0",
