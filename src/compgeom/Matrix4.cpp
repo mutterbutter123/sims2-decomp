@@ -1,9 +1,6 @@
 // Quaternion and Euler angle conversions.
 // Profile: cpp (the game's exception-enabled build for this unit).
-
-struct cVector3 {  // guess
-    float x, y, z;
-};
+#include "cVector3.h"
 
 struct cMatrix3 {  // guess
     float m[9];
