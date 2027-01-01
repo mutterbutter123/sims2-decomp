@@ -4382,6 +4382,26 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZSceneDBAnimCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cDllCOMDirector@nGZSceneDBAnim@@QAE@XZ": "a09d0c60"
+  },
+  "locals": {
+   "__ehhandler$??0cDllCOMDirector@nGZSceneDBAnim@@QAE@XZ": "a0d1b2dd"
+  },
+  "profile": "cpp"
+ },
+ "src/GZ/cGZSceneGraphCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cDllCOMDirector@nGZSceneGraph@@QAE@XZ": "a0a33bf0"
+  },
+  "locals": {
+   "__ehhandler$??0cDllCOMDirector@nGZSceneGraph@@QAE@XZ": "a0d1b2dd"
+  },
+  "profile": "cpp"
+ },
  "src/GZ/cGZScriptTerp.cpp": {
   "category": "game",
   "functions": {
@@ -23839,6 +23859,16 @@
   "locals": {
    "__ehhandler$?LoaderUnknown04@cTSSlotLoader@@UAE_NPAVcIGZPersistDBReader@@@Z": "a0d3f05c",
    "__ehhandler$?clear@?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@QAEXXZ": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
+ "src/TS/cTSSGCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cDllCOMDirector@nTSSG@@QAE@XZ": "a0244e30"
+  },
+  "locals": {
+   "__ehhandler$??0cDllCOMDirector@nTSSG@@QAE@XZ": "a0d1b2dd"
   },
   "profile": "cpp"
  },
