@@ -29,8 +29,10 @@ class cWallSegment;
 
 class cWallVertex {  // guess
 public:
-    virtual void Vertex00(); virtual void Vertex01(); virtual void Vertex02(); virtual void Vertex03();
-    virtual void Vertex04();
+    virtual void SetId(uint32 id);  // guess
+    virtual void Vertex01();
+    virtual void Vertex02(); virtual void Vertex03();
+    virtual uint32 GetId();  // guess
     virtual const cTSLocation& GetPosition();  // guess
     virtual uint32 GetDegree();                // guess
     virtual cWallEdge* GetFirstEdge();         // guess
@@ -132,6 +134,12 @@ public:
     void MarkTile(cWallSegment* section);                       // guess
     void SetDefaultName();                                      // guess
 
+private:
+    // guess: the game calls an unnamed helper (a08065f0) from SetDefaultName; it has no
+    // symbol in the game, so it is only declared here and left undefined.
+    cWallVertex* AddVertex();  // guess
+
+public:
     int mUnknown08;                                 // guess
     cRZAutoRefCount<cIGZUnknown> mRoomManager;      // guess
     std::vector<cWallVertex*> mVertices;            // guess
@@ -149,6 +157,11 @@ public:
 cWallGraph::cWallGraph()
     : mUnknown08(0), mUnknown34(0), mNextId(0), mBaseLevel(0), mUnknown64(0), mUnknown68(0) {
     SetDefaultName();
+}
+
+void cWallGraph::SetDefaultName() {
+    AddVertex();  // guess: the game calls its helper (a08065f0) here; the helper has no symbol
+    mName.FromChar("TSWorldWallGraph");
 }
 
 bool cWallGraph::QueryInterface(uint32 id, void** out) {
@@ -216,6 +229,22 @@ cWallSegment* cWallGraph::FindSegment(const cWallLocator& wall) {
         }
     }
     return 0;
+}
+
+// guess: the game's unnamed helper a08065f0. It builds a fresh cWallVertex, gives it the
+// first free id by walking the id-sorted vertex list, inserts it there and returns it.
+// Not matching yet
+cWallVertex* cWallGraph::AddVertex() {
+    cWallVertex* vertex = new cWallVertex;
+    uint32 id = 0;
+    std::vector<cWallVertex*>::iterator it = mVertices.begin();
+    while (it != mVertices.end() && (*it)->GetId() <= id) {
+        ++it;
+        ++id;
+    }
+    vertex->SetId(id);
+    mVertices.insert(it, vertex);
+    return vertex;
 }
 
 void cWallGraph::RemoveWall(const cWallLocator& wall) {
