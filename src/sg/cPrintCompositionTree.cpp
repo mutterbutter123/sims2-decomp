@@ -242,4 +242,9 @@ void cPrintCompositionTree::NewLine(int extraDepth, bool lineBreak) {
         mStream->Write("  ");
 }
 
+// Returns the node's tag through vtable slot 26.
+const char* GetNodeTag(cPrintableNode* node) {
+    return node->Unknown26();
+}
+
 }  // namespace nGZSceneGraph
