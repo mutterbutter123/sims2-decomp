@@ -1,5 +1,6 @@
 #include "cAbstractBehaviorTypeTImpl.h"
 #include "cIGeometryNode.h"
+#include "cIObjectV.h"
 
 // guess: the numbered methods below are placeholders. Their counts come from the game's virtual tables.
 #include "cAbstractBehaviorTypeTEntries.h"
@@ -318,33 +319,6 @@ public:
     virtual void TextureManager27();
     virtual void TextureManager28();
 };
-}
-
-class cIEdithObjectAggregate : public cIGZUnknown {
-public:
-    virtual void AggUnknown0c();  // guess
-    virtual void AggUnknown10();  // guess
-    virtual void AggUnknown14();  // guess
-    virtual void AggUnknown18();  // guess
-    virtual bool AggUnknown1c(void* ref);  // guess
-    virtual bool AggUnknown20(void* ref);  // guess
-    virtual void AggUnknown24();  // guess
-    virtual void AggUnknown28();  // guess
-    virtual void AggUnknown2c();  // guess
-    virtual void AggUnknown30(uint32 value);  // guess
-    virtual void AggUnknown34();  // guess
-    virtual void AggUnknown38(uint32 value);  // guess
-    virtual bool AggUnknown3c(void* elem, void* node, int& code);  // guess
-    virtual void AggUnknown40(void* elem, void* node);  // guess
-    virtual void AggUnknown44();  // guess
-    virtual void AggUnknown48(uint32 value);  // guess
-    virtual void AggUnknown4c(uint32 value);  // guess
-};
-
-namespace nTSSG {
-// guess: the methods of its own (slots 66 to 134) are left out, nothing here calls them.
-class cIObject : public virtual cIEdithObjectAggregate, public nGZSceneGraph::cIBoundedNode {};
-class cIObjectV : public virtual cIObject {};
 }
 
 class cTSCameraControllerManager;
@@ -946,6 +920,7 @@ template nGZEvent::cAbstractBehaviorTypeT<cITSCameraSmoothFirstPersonController,
 template nGZEvent::cAbstractBehaviorTypeT<cITSConfigDeviceSettings,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
 template nGZEvent::cAbstractBehaviorTypeT<cITSCameraControllerManager,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
 template nGZEvent::cAbstractBehaviorTypeT<cGenericControllerV,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template nGZEvent::cAbstractBehaviorTypeT<nTSSG::cIObjectV,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
 template nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cExtensionV,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
 template nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryBuilderV,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
 template bool nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, nGZEvent::cRefMultiThreaded>::Behavior06(uint32, uint32, uint32);

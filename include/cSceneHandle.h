@@ -16,6 +16,7 @@ public:
     void Create(uint32 id);  // guess
     void Clear();
     cSceneTexture* GetTexture();
+    bool IsBusy();  // guess
     // Not matching yet
     bool operator==(const cSceneHandle& other) const { return mHandle == other.mHandle; }
     // Not matching yet

@@ -4,7 +4,27 @@
 #include <vector>
 #include "IGZUnknown.h"
 
-class cITSTerrainPaintEntry;  // guess
+class cITSTerrainPaintEntry : public cIGZUnknown {};  // guess
+
+template <class T>
+class cRefHolder {  // guess
+public:
+    // Not matching yet
+    cRefHolder(T* p = 0) : mPtr(p) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    cRefHolder(const cRefHolder& other) : mPtr(other.mPtr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    ~cRefHolder() {
+        if (mPtr) mPtr->Release();
+    }
+    // Not matching yet
+    operator T*() const { return mPtr; }
+    T* mPtr;
+};
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -74,9 +94,9 @@ public:
     virtual void SetHeld(cIGZUnknown* held);  // guess
     virtual void Context14();  // guess
     virtual void Context15();  // guess
-    virtual void Context16();  // guess
+    virtual void AddObject(cITSTerrainPaintEntry* object);  // guess
     virtual void Context17();  // guess
-    virtual void Context18();  // guess
+    virtual void ClearObjects();  // guess
     virtual void CopyObjects(std::vector<const cITSTerrainPaintEntry*>& objects);  // guess
     virtual void Context20();  // guess
     virtual void Context21();  // guess
@@ -111,6 +131,8 @@ public:
     virtual uint32 GetGZCLSID();
     virtual bool QueryHeld(uint32 id, void** out);
     virtual void SetHeld(cIGZUnknown* held);
+    virtual void AddObject(cITSTerrainPaintEntry* object);
+    virtual void ClearObjects();
     virtual void CopyObjects(std::vector<const cITSTerrainPaintEntry*>& objects);
     virtual void SetDestinationFrom(cIGZUnknown* source);
     virtual bool QueryDestination(uint32 id, void** out);
@@ -118,7 +140,7 @@ public:
     uint32 mRefCount;                               // guess
     std::unordered_map<long, long> mFamilyIdRemap;  // guess
     cGZPersistResourceKey mKey;                     // guess
-    std::list<const cITSTerrainPaintEntry*> mObjects;  // guess
+    std::list<cRefHolder<cITSTerrainPaintEntry> > mObjects;  // guess
     cIGZUnknown* mHeld;                             // guess
     cIGZUnknown* mDestination;                      // guess
 };
@@ -213,6 +235,14 @@ void cTSFamilyDataImportExportContext::SetDestinationFrom(cIGZUnknown* source) {
 void cTSFamilyDataImportExportContext::CopyObjects(std::vector<const cITSTerrainPaintEntry*>& objects) {
     for (const cITSTerrainPaintEntry* object : mObjects)
         objects.push_back(object);
+}
+
+void cTSFamilyDataImportExportContext::AddObject(cITSTerrainPaintEntry* object) {
+    mObjects.push_back(object);
+}
+
+void cTSFamilyDataImportExportContext::ClearObjects() {
+    mObjects.clear();
 }
 
 bool cTSFamilyDataImportExportContext::QueryHeld(uint32 id, void** out) {

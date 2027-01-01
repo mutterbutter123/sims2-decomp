@@ -6,7 +6,7 @@
 
 class cKeywordTable {  // guess: size
 public:
-    void Destroy();  // guess
+    ~cKeywordTable();  // guess
     int Find(const char* name);
     uint32 mData[3];
 };
@@ -80,6 +80,12 @@ public:
     cKeywordTable mVerticalSpanTable;  // guess
 };
 
+class cTSProductWallParser : public cTSProductPartitionParser {
+public:
+    virtual ~cTSProductWallParser();
+    cKeywordTable mWallTable;  // guess
+};
+
 class cTSProductFenceParser : public cTSProductPartitionParser {
 public:
     virtual ~cTSProductFenceParser();
@@ -119,6 +125,10 @@ class cTSProductRoofPatternParser : public cTSProduct32BitGUIDParser {
 public:
     virtual ~cTSProductRoofPatternParser();
 };
+
+cTSProductWallParser::~cTSProductWallParser() {
+    mServiceData.Shutdown();
+}
 
 cTSProductFenceParser::~cTSProductFenceParser() {
     mServiceData.Shutdown();

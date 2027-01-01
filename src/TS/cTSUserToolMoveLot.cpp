@@ -28,6 +28,12 @@ struct cTSLocation {  // guess
     int unknown;
 };
 
+struct cCellRect {  // guess
+    int left, top, right, bottom;
+};
+
+class cITSInventoryLot;  // guess
+
 class cLotPlacementInfo : public cIGZUnknown {  // guess
 public:
     virtual void Info03();
@@ -42,6 +48,16 @@ public:
     virtual void Info12();
     virtual void Info13();
     virtual bool CanPlaceEdge(int index);  // vtable 0x38, guess
+    virtual void Info15();
+    virtual void Info16();
+    virtual void Info17();
+    virtual long GetLotID();  // vtable 0x48, guess
+    virtual void Info19();
+    virtual void Info20();
+    virtual void Info21();
+    virtual void Info22();
+    virtual void Info23();
+    virtual bool HasFlag(uint32 flag);  // vtable 0x60, guess
 };
 
 // The lot being moved; only the vtable slots this file needs are declared.
@@ -62,7 +78,7 @@ public:
     virtual void Unknown15();
     virtual void Unknown16();
     virtual void Unknown17();
-    virtual void Unknown18();
+    virtual int GetLotID();  // vtable 0x48, guess
     virtual void Unknown19();
     virtual void Unknown20();
     virtual void Unknown21();
@@ -121,7 +137,9 @@ public:
     virtual bool Method28(long x, long y, cRZPoint* point);  // guess
 
     cTSToolOwner* mOwner;  // 4, guess
-    uint32 mUnknown08[0x38];  // guess
+    uint32 mUnknown08[0x1e];  // guess
+    bool mEdges[4];  // 80, guess
+    uint32 mUnknown84[0x19];  // guess
 };
 
 class cTSUserToolPlaceLotBase : public cTSNHoodUserToolBase {  // guess: member names
@@ -139,6 +157,12 @@ public:
     void SetPreviewLocation(long lot, const cRZPoint& position, int flags);
     void UpdatePreviewScene(const cTSLocation& location, bool placeable,
                             const bool* edges, int flags, long rotation);  // guess
+    bool IsRectClear(const cCellRect& rect, cIGZUnknown* lot, bool flag);  // guess
+};
+
+class cTSUserToolPlaceLotFromInventory {  // guess
+public:
+    bool CanPlaceLot(int flags, cITSInventoryLot* lot, cRZPoint position, long edge, bool check);  // guess
 };
 
 class cTSUserToolMoveLot : public cTSUserToolPlaceLotBase {
@@ -165,7 +189,8 @@ public:
     cRZString mString;   // f0, guess
     long mLotID;         // 110, guess
     cRZAutoRefCount<cIGZUnknown> mLot;  // 114, guess
-    uint32 mUnknown118[2];  // guess
+    int mTargetX;        // 118, guess
+    int mTargetY;        // 11c, guess
     long mRotation;      // 120, guess
     cRZPoint mDragPoint; // 124, guess
 };
@@ -243,6 +268,21 @@ void cTSUserToolMoveLot::EvaluatePlacementValidity() {
         edges[(i + offset) % 4] = info->CanPlaceEdge(i);
     }
     UpdatePreviewScene(location, mbMoved, edges, 1, mRotation);
+}
+
+bool cTSUserToolMoveLot::CanPlaceRotatedLot(const cTSLocation& location) {
+    if (!mLot) return false;
+    if (!IsRectClear(reinterpret_cast<const cCellRect&>(location), mLot,
+                     static_cast<cLotImposter*>(mLot.mPtr)->GetPlacementInfo()->HasFlag(0x80)))
+        return false;
+    cLotPlacementInfo* info = static_cast<cLotImposter*>(mLot.mPtr)->GetPlacementInfo();
+    long offset = (mRotation - info->GetRotation() + 4) % 4;
+    for (long i = 0; i < 4; i++) {
+        if (info->CanPlaceEdge(i) != mEdges[(i + offset) % 4]) return false;
+    }
+    return reinterpret_cast<cTSUserToolPlaceLotFromInventory*>(this)->CanPlaceLot(
+        static_cast<cLotImposter*>(mLot.mPtr)->GetLotID(), reinterpret_cast<cITSInventoryLot*>(info),
+        cRZPoint{mTargetX, mTargetY}, mRotation, true);
 }
 
 bool cTSUserToolMoveLot::OnMouseEventInternal(uint32 flags, uint32 eventType, const cTSLocation& location) {

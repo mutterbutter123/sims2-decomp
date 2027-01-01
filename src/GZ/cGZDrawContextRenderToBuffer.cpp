@@ -349,27 +349,29 @@ void cGZDrawContextRenderToBuffer::Resume() {
     UpdateLock();
 }
 
-// Not matching yet
 void cGZDrawContextRenderToBuffer::UpdateLock() {
-    long level = mSuspendState;
-    if (mLockRequest > level)
-        level = mLockRequest;
+    long level = mLockRequest > mSuspendState ? mLockRequest : mSuspendState;
     if (level == mLockState)
         return;
-
-    if (mLockState == 1)
+    switch (mLockState) {
+    case 1:
         mBuffer->Unlock(0x40);
-    else if (mLockState == 2)
+        break;
+    case 2:
         mBuffer->Unlock(0x8040);
+        break;
+    }
     mLockState = level;
     if (!level)
         return;
-
-    if (level == 1)
+    switch (level) {
+    case 1:
         mBuffer->Lock(0x40);
-    else if (level == 2)
+        break;
+    case 2:
         mBuffer->Lock(0x8040);
-
+        break;
+    }
     mDesc.mWidth = mBuffer->Width();
     mDesc.mHeight = mBuffer->Height();
     mDesc.mColorType = mBuffer->GetColorType().mType;

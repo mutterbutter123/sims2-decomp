@@ -173,6 +173,7 @@ public:
 
 class cWorldCurvedPool : public cRZUnknown, public cIWorldCurvedPool, public cIWorldPersistent {
 public:
+    cWorldCurvedPool();  // guess: stands in for the constructor, so the vtables are emitted here
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -218,7 +219,9 @@ bool cWorldCurvedPool::Clear() {
     return true;
 }
 
-// Not matching yet
+// guess: stands in for the constructor, so the vtables and the deleting destructor are emitted here
+cWorldCurvedPool::cWorldCurvedPool() {}
+
 cWorldCurvedPool::~cWorldCurvedPool() {}
 
 uint32 cWorldCurvedPool::Add(const cCurvedPoolTile& tile, uint32 type, uint32 id) {

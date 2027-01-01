@@ -242,6 +242,45 @@ public:
     virtual void Mode34();  // guess
     virtual void Mode35();  // guess
     virtual cITSToolOwner* GetToolOwner();  // guess
+    virtual void Mode37();  // guess
+    virtual void Mode38();  // guess
+    virtual void Mode39();  // guess
+    virtual void Mode40();  // guess
+    virtual void Mode41();  // guess
+    virtual void Mode42();  // guess
+    virtual void Mode43();  // guess
+    virtual void Mode44();  // guess
+    virtual void Mode45();  // guess
+    virtual void Mode46();  // guess
+    virtual void Mode47();  // guess
+    virtual void Mode48();  // guess
+    virtual void Mode49();  // guess
+    virtual void Mode50();  // guess
+    virtual void Mode51();  // guess
+    virtual void Mode52();  // guess
+    virtual void Mode53();  // guess
+    virtual void Mode54();  // guess
+    virtual void Mode55();  // guess
+    virtual void Mode56();  // guess
+    virtual void Mode57();  // guess
+    virtual void Mode58();  // guess
+    virtual void Mode59();  // guess
+    virtual void Mode60();  // guess
+    virtual void Mode61();  // guess
+    virtual void Mode62();  // guess
+    virtual void Mode63();  // guess
+    virtual void Mode64();  // guess
+    virtual void Mode65();  // guess
+    virtual void Mode66();  // guess
+    virtual void Mode67();  // guess
+    virtual void Mode68();  // guess
+    virtual void Mode69();  // guess
+    virtual void Mode70();  // guess
+    virtual void Mode71();  // guess
+    virtual void Mode72();  // guess
+    virtual void Mode73();  // guess
+    virtual void Mode74();  // guess
+    virtual void Start(uint32 id, cIGZUnknown* data);  // guess
 };
 cTSSimulatorMode* GetSimulatorMode();
 
@@ -514,6 +553,16 @@ bool cTSWinProcNeighborhoodUCPSubPanelTools::onBtnClickedID(cIGZWin* window,
         return false;
     }
     return true;
+}
+
+void cTSWinProcNeighborhoodUCPSubPanelTools::SelectTool(uint32 id, cIGZUnknown* data) {
+    if (mWindow) {
+        SetButtonEnabled(mWindow, 0xa000, id == 0x8c152f90);
+        SetButtonEnabled(mWindow, 0xb000, id == 0x29638d09);
+        SetButtonEnabled(mWindow, 0xe000, id == 0xcd752414);
+    }
+    cTSSimulatorMode* mode = GetSimulatorMode();
+    if (mode) mode->Start(id, data);
 }
 
 // Not matching yet
