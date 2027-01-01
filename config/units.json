@@ -15442,6 +15442,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSBinCatalogIndex.cpp": {
+  "category": "game",
+  "functions": {
+   "?ClearIndex@cTSBinCatalog@nTSCASCore@@QAEXXZ": "a0b89320"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSBinInfo.cpp": {
   "category": "game",
   "functions": {
