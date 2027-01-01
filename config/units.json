@@ -26576,6 +26576,7 @@
    "?QueryInterface@cWallGraph@nTSWorld@@UAE_NIPAPAX@Z": "a0806c70",
    "?QueryInterface@cWallGraph@nTSWorld@@W3AE_NIPAPAX@Z": "a0806cbd",
    "?RemoveWall@cWallGraph@nTSWorld@@UAEXABUcWallLocator@@@Z": "a0806b50",
+   "?SetDefaultName@cWallGraph@nTSWorld@@QAEXXZ": "a0806ab0",
    "?ShiftLevels@cWallGraph@nTSWorld@@UAEXH_N@Z": "a0805f20"
   },
   "locals": {
