@@ -1,4 +1,4 @@
-#include "IGZUnknown.h"
+#include "cIDeviceResource.h"
 
 // guess: member and method names are inferred from behaviour.
 
@@ -37,11 +37,6 @@ namespace nGZGraphic4 {
 
 void ChooseArrayUsagePool(cArrayUsage* out, uint32 usage, uint32 pool);  // guess
 void LogDeviceError(long result, const char* file, int line);  // guess
-
-class cIDeviceResource : public cIGZUnknown {
-public:
-    virtual void ReleaseResource();
-};
 
 class cIAllocDeviceResource : public cIDeviceResource {
 public:
