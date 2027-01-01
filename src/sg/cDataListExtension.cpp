@@ -1,6 +1,9 @@
-// The setters of the scene graph's data list extension. A value that is already in the list is
+// The scene graph's data list extension: its setters, construction, query and type record. A value that is already in the list is
 // changed; otherwise a new one is made by the resource factory and added.
 #include "IGZUnknown.h"
+#include "cAbstractBehaviorTypeT.h"
+#include "cSGStream.h"
+#include "cWinPtr.h"
 
 class cIGZString;
 class cGZVector2;
@@ -39,8 +42,8 @@ public:
     virtual void Unknown0C();  // guess
     virtual void Unknown10();  // guess
     virtual void Unknown14();  // guess
-    virtual void Unknown18();  // guess
-    virtual void Unknown1C();  // guess
+    virtual bool Write(cSGStream& stream);  // guess
+    virtual bool Read(cSGStream& stream);  // guess
     virtual void Unknown20();  // guess
     virtual void Unknown24();  // guess
     virtual void Unknown28();  // guess
@@ -61,7 +64,7 @@ public:
     virtual void Unknown64();  // guess
     virtual void Unknown68();  // guess
     virtual void Unknown6C();  // guess
-    virtual void Unknown70();  // guess
+    virtual void Initialize();  // guess
     virtual cIDataListValue* Value(int index);  // guess
     virtual void Unknown78();  // guess
     virtual void Unknown7C();  // guess
@@ -76,35 +79,33 @@ public:
 
 cITSResourceFactory* GetResourceFactory();
 
-template <class T>
-class cRZAutoRefCount {
+class cIGZPersistSerializable2 : public cIGZUnknown {  // guess
 public:
-    // Not matching yet
-    cRZAutoRefCount() : mPtr(0) {}
-    // Not matching yet
-    ~cRZAutoRefCount() {
-        if (mPtr) mPtr->Release();
-    }
-    // Not matching yet
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    // Not matching yet
-    T* operator->() const { return mPtr; }
-    // Not matching yet
-    operator T*() const { return mPtr; }
-
-    T* mPtr;
+    virtual bool Read(cSGStream& stream);            // guess
+    virtual cResourceTypeInfo GetTypeInfo();         // guess
+    virtual bool Write(cSGStream& stream);           // guess
 };
+
+class cIGZPersistSerializableReferent : public cIGZPersistSerializable2 {};
 
 namespace nGZSceneGraph {
 
-class cIDataListExtension {
+class cIExtension : public nGZEvent::cIAbstractBehaviorType {};
+
+class cExtensionV : public virtual cIExtension {};
+
+class cExtension : public nGZEvent::cAbstractBehaviorTypeT<cExtensionV, nGZEvent::cRefSingleThreaded>,
+                   public cIGZPersistSerializableReferent {
+public:
+    cExtension();  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual bool Write(cSGStream& stream);
+    virtual ~cExtension();
+
+    char mUnknown10[8];  // guess
+};
+
+class cIDataListExtension : public virtual cIExtension {
 public:
     virtual void SetBool(const cIGZString& name, bool value) = 0;  // guess
     virtual void SetQuaternion(const cIGZString& name, const cGZQuaternion& value) = 0;  // guess
@@ -114,9 +115,15 @@ public:
     virtual void SetVector3(const cIGZString& name, const cGZVector3& value) = 0;  // guess
 };
 
-class cDataListExtension : public virtual cIDataListExtension {
+class cDataListExtension : public cExtension, public virtual cIDataListExtension {
 public:
+    virtual uint32 AddRef();   // guess
+    virtual uint32 Release();  // guess
     cDataListExtension();
+    virtual ~cDataListExtension();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual bool Write(cSGStream& stream);
     virtual void SetBool(const cIGZString& name, bool value);  // guess
     virtual void SetQuaternion(const cIGZString& name, const cGZQuaternion& value);  // guess
     virtual void SetSint32(const cIGZString& name, int value);  // guess
@@ -124,16 +131,44 @@ public:
     virtual void SetVector2(const cIGZString& name, const cGZVector2& value);  // guess
     virtual void SetVector3(const cIGZString& name, const cGZVector3& value);  // guess
 
-    cIDataList* mList;  // guess
-    char mUnknown08[8];  // guess
+    cWinPtr<cIDataList> mList;  // 0x18  guess
 };
+
+cDataListExtension::cDataListExtension() {
+    GetResourceFactory()->GetClassObject(0x6a7b33c3, 0x6a7b33bb, mList.AsPPVoid());
+    mList->Initialize();
+}
+
+// Not matching yet
+cDataListExtension::~cDataListExtension() {}
+
+bool cDataListExtension::QueryInterface(uint32 id, void** out) {
+    if (!out)
+        return false;
+    if (id != 0x6a836d51)
+        return cExtension::QueryInterface(id, out);
+    *out = static_cast<cIDataListExtension*>(this);
+    static_cast<cIGZPersistSerializableReferent&>(*this).AddRef();
+    return true;
+}
+
+cResourceTypeInfo cDataListExtension::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cDataListExtension"), 0x6a836d56, 1);
+}
+
+// Not matching yet
+bool cDataListExtension::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cDataListExtension::GetTypeInfo());
+    cExtension::Write(stream);
+    return mList->Write(stream);
+}
 
 void cDataListExtension::SetBool(const cIGZString& name, bool value) {
     int index = mList->IndexOf(name);
     if (index != -1) {
         mList->Value(index)->SetBool(value);
     } else {
-        cRZAutoRefCount<cIDataListValue> added;
+        cWinPtr<cIDataListValue> added;
         GetResourceFactory()->GetClassObject(0x6a7b33c3, 0x6a7b33bb, added.AsPPVoid());
         added->SetName(name);
         added->SetBool(value);
@@ -146,7 +181,7 @@ void cDataListExtension::SetQuaternion(const cIGZString& name, const cGZQuaterni
     if (index != -1) {
         mList->Value(index)->SetQuaternion(value);
     } else {
-        cRZAutoRefCount<cIDataListValue> added;
+        cWinPtr<cIDataListValue> added;
         GetResourceFactory()->GetClassObject(0x6a7b33c3, 0x6a7b33bb, added.AsPPVoid());
         added->SetName(name);
         added->SetQuaternion(value);
@@ -159,7 +194,7 @@ void cDataListExtension::SetSint32(const cIGZString& name, int value) {
     if (index != -1) {
         mList->Value(index)->SetSint32(value);
     } else {
-        cRZAutoRefCount<cIDataListValue> added;
+        cWinPtr<cIDataListValue> added;
         GetResourceFactory()->GetClassObject(0x6a7b33c3, 0x6a7b33bb, added.AsPPVoid());
         added->SetName(name);
         added->SetSint32(value);
@@ -172,7 +207,7 @@ void cDataListExtension::SetString(const cIGZString& name, const cIGZString& val
     if (index != -1) {
         mList->Value(index)->SetString(value);
     } else {
-        cRZAutoRefCount<cIDataListValue> added;
+        cWinPtr<cIDataListValue> added;
         GetResourceFactory()->GetClassObject(0x6a7b33c3, 0x6a7b33bb, added.AsPPVoid());
         added->SetName(name);
         added->SetString(value);
@@ -185,7 +220,7 @@ void cDataListExtension::SetVector2(const cIGZString& name, const cGZVector2& va
     if (index != -1) {
         mList->Value(index)->SetVector2(value);
     } else {
-        cRZAutoRefCount<cIDataListValue> added;
+        cWinPtr<cIDataListValue> added;
         GetResourceFactory()->GetClassObject(0x6a7b33c3, 0x6a7b33bb, added.AsPPVoid());
         added->SetName(name);
         added->SetVector2(value);
@@ -198,7 +233,7 @@ void cDataListExtension::SetVector3(const cIGZString& name, const cGZVector3& va
     if (index != -1) {
         mList->Value(index)->SetVector3(value);
     } else {
-        cRZAutoRefCount<cIDataListValue> added;
+        cWinPtr<cIDataListValue> added;
         GetResourceFactory()->GetClassObject(0x6a7b33c3, 0x6a7b33bb, added.AsPPVoid());
         added->SetName(name);
         added->SetVector3(value);
