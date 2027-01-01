@@ -1,4 +1,6 @@
 // Classes whose only function here is the deleting destructor the compiler builds for them.
+#include <vector>
+#include <string>
 #include "IGZUnknown.h"
 #include "cIGZMessage2.h"
 
@@ -55,7 +57,9 @@ public:
     cTSBaseParticlesDescription();
     virtual ~cTSBaseParticlesDescription();
 
-    char mUnknown04[0x154];  // guess
+    float mUnknown04;   // guess
+    float mUnknown08;   // guess
+    char mUnknown0C[0x14c];  // guess
 };
 
 // guess
@@ -75,13 +79,28 @@ cTSParticlesDescription::cTSParticlesDescription() {}
 class cTSMetaParticlesDescription : public cTSBaseParticlesDescription {
 public:
     cTSMetaParticlesDescription();
+    // guess: the destructor is declared but not defined in this unit.  The real
+    // complete-object destructor (which tears the vector/string members down) is
+    // emitted by the unit that owns the full class layout; declaring it here lets
+    // this unit emit the scalar deleting destructor ??_G as a call to that
+    // external destructor instead of inlining a local one.
+    //
+    // NOTE on the review finding about the duplicated constructor stub below:
+    // this unit needs its own definition of the constructor to emit the vtable
+    // (and therefore ??_G), and src/TS/cTSMetaParticlesDescription.cpp needs one
+    // to emit ??1 there.  Neither can be dropped without losing a matched
+    // function; see the note at the top of src/TS/cTSMetaParticlesDescription.cpp.
     virtual ~cTSMetaParticlesDescription();
 
+    // guess: the full member layout (vector + string) lives in the unit that
+    // emits the complete-object destructor; this unit only needs the object size
+    // (0x1e8) for the deleting destructor's operator-delete size argument.
     char mUnknown158[0x90];  // guess
 };
 
 // guess
 cTSMetaParticlesDescription::cTSMetaParticlesDescription() {}
+
 
 class cITSConstantsClient;
 
