@@ -17320,7 +17320,10 @@
    "??_GcTSRampGenerator@@UAEPAXI@Z": "a07d86f6",
    "??_GcTSSceneCostIndicator@@UAEPAXI@Z": "a05b8488",
    "??_GcTSSceneDimensionsIndicator@@UAEPAXI@Z": "a05b84a7",
-   "?ShowLength@cTSSceneDimensionsIndicator@@QAEXM@Z": "a05bcac8"
+   "?Hide@cTSSceneDimensionsIndicator@@QAEXXZ": "a05ba758",
+   "?ShowLength@cTSSceneDimensionsIndicator@@QAEXM@Z": "a05bcac8",
+   "?ShowRect@cTSSceneDimensionsIndicator@@QAEXJJJJ_N@Z": "a05bca1a",
+   "?ShowWindow@cTSSceneDimensionsIndicator@@QAEXXZ": "a05bc9a2"
   },
   "locals": {
    "__ehhandler$??1cTSSceneCostIndicator@@UAE@XZ": "a0d18b50",
