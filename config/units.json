@@ -29072,6 +29072,76 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUICASComponentBin.cpp": {
+  "category": "game",
+  "copies": {
+   "?clear@?$_Hash@V?$_Umap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@V?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@2@$0A@@std@@@std@@QAEXXZ": "a05ed303"
+  },
+  "functions": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@@1@PAU01@@Z": "a05ebbca",
+   "?Close@cTSUICASComponentBin@nTSUICAS@@UAE_NXZ": "a05fc857",
+   "?NotifyPanels@cTSUICASComponentBin@nTSUICAS@@UAEXI@Z": "a05fcf79",
+   "?Shutdown@cTSUICASComponentBin@nTSUICAS@@UAE_NXZ": "a05fcdd3",
+   "?clear@?$_Hash@V?$_Umap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@V?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@2@$0A@@std@@@std@@QAEXXZ": "a05ed303",
+   "?clear@?$list@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@2@@std@@QAEXXZ": "a05ed34d"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSUICASComponentBodyOptions.cpp": {
+  "category": "game",
+  "copies": {
+   "?clear@?$_Hash@V?$_Umap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@V?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@2@$0A@@std@@@std@@QAEXXZ": "a05ed303"
+  },
+  "functions": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@@1@PAU01@@Z": "a05ebbca",
+   "?NotifyPanels@cTSUICASComponentBodyOptions@nTSUICAS@@UAEXI@Z": "a0606305",
+   "?Shutdown@cTSUICASComponentBodyOptions@nTSUICAS@@UAE_NXZ": "a06061ab",
+   "?Update@cTSUICASComponentBodyOptions@nTSUICAS@@UAE_NI@Z": "a06060dc",
+   "?clear@?$_Hash@V?$_Umap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@V?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@2@$0A@@std@@@std@@QAEXXZ": "a05ed303",
+   "?clear@?$list@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@2@@std@@QAEXXZ": "a05ed34d"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSUICASComponentClothing.cpp": {
+  "category": "game",
+  "copies": {
+   "?clear@?$_Hash@V?$_Umap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@V?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@2@$0A@@std@@@std@@QAEXXZ": "a05ed303"
+  },
+  "functions": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@@1@PAU01@@Z": "a05ebbca",
+   "?Close@cTSUICASComponentClothing@nTSUICAS@@UAE_NXZ": "a05ec830",
+   "?NotifyPanels@cTSUICASComponentClothing@nTSUICAS@@UAEXI@Z": "a05ed12b",
+   "?Shutdown@cTSUICASComponentClothing@nTSUICAS@@UAE_NXZ": "a05ecfbf",
+   "?clear@?$_Hash@V?$_Umap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@V?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@2@$0A@@std@@@std@@QAEXXZ": "a05ed303",
+   "?clear@?$list@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@2@@std@@QAEXXZ": "a05ed34d"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSUICASComponentModifiers.cpp": {
+  "category": "game",
+  "copies": {
+   "??$_Emplace@ABJ@?$_Tree@V?$_Tset_traits@JU?$less@J@std@@V?$allocator@J@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_Tree_node@JPAX@std@@_N@1@ABJ@Z": "a05dd2ed"
+  },
+  "functions": {
+   "??$?0ABJ@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@JPAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_Tree_node@JPAX@std@@@1@PAU?$_Tree_node@JPAX@1@ABJ@Z": "a05dcd1c",
+   "??$_Emplace@ABJ@?$_Tree@V?$_Tset_traits@JU?$less@J@std@@V?$allocator@J@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_Tree_node@JPAX@std@@_N@1@ABJ@Z": "a05dd2ed",
+   "??$_Lower_bound_duplicate@J@?$_Tree@V?$_Tset_traits@JU?$less@J@std@@V?$allocator@J@2@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@JPAX@1@ABJ@Z": "a05b7da4",
+   "?Close@cTSUICASComponentModifiers@nTSUICAS@@UAE_NXZ": "a05f84d4",
+   "?DoMessage@cTSUICASComponentModifiers@nTSUICAS@@UAE_NAAUcGZMessage@@@Z": "a05f84f5",
+   "?NotifyPanels@cTSUICASComponentModifiers@nTSUICAS@@UAEXI@Z": "a05f8ef7",
+   "?SetModifier@cTSUICASComponentModifiers@nTSUICAS@@UAEXI@Z": "a05f8e0a",
+   "?SetModifierList@cTSUICASComponentModifiers@nTSUICAS@@UAEXABV?$list@JV?$allocator@J@std@@@std@@@Z": "a05f8e4b",
+   "?Shutdown@cTSUICASComponentModifiers@nTSUICAS@@UAE_NXZ": "a05f8e99",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+  },
+  "locals": {
+   "__ehhandler$??$?0ABJ@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@JPAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_Tree_node@JPAX@std@@@1@PAU?$_Tree_node@JPAX@1@ABJ@Z": "a0d4ca78"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUICASComponentOverlays.cpp": {
   "category": "game",
   "copies": {
@@ -29090,6 +29160,17 @@
    "__ehhandler$?GetOpacity@cTSUICASComponentOverlays@nTSUICAS@@UAEHXZ": "a0d1fe37",
    "__ehhandler$?SetOpacity@cTSUICASComponentOverlays@nTSUICAS@@UAE_NH_N@Z": "a0d1fe37"
   },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSUICASComponentPetCoatColors.cpp": {
+  "category": "game",
+  "functions": {
+   "?DoMessage@cTSUICASComponentPetCoatColors@nTSUICAS@@UAE_NAAUcGZMessage@@@Z": "a06020c9",
+   "?NotifyPanels@cTSUICASComponentPetCoatColors@nTSUICAS@@UAEXI@Z": "a06038d9",
+   "?Shutdown@cTSUICASComponentPetCoatColors@nTSUICAS@@UAE_NXZ": "a0603270",
+   "?Update@cTSUICASComponentPetCoatColors@nTSUICAS@@UAE_NI@Z": "a0602ed3"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "src/TSUI/cTSUICASComponentPetCoatLayerEntry.cpp": {
@@ -29138,6 +29219,21 @@
   "functions": {
    "?DoMessage@cTSUICASComponentPetGenetics@nTSUICAS@@UAE_NAAUcGZMessage@@@Z": "a05ffb6d",
    "?NotifyPanels@cTSUICASComponentPetGenetics@nTSUICAS@@UAEXI@Z": "a06015c3"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSUICASComponentSkinTone.cpp": {
+  "category": "game",
+  "copies": {
+   "?clear@?$_Hash@V?$_Umap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@V?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@2@$0A@@std@@@std@@QAEXXZ": "a05ed303"
+  },
+  "functions": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@@1@PAU01@@Z": "a05ebbca",
+   "?NotifyPanels@cTSUICASComponentSkinTone@nTSUICAS@@UAEXI@Z": "a05ff5cf",
+   "?Shutdown@cTSUICASComponentSkinTone@nTSUICAS@@UAE_NXZ": "a05ff5ac",
+   "?clear@?$_Hash@V?$_Umap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@V?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@2@$0A@@std@@@std@@QAEXXZ": "a05ed303",
+   "?clear@?$list@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@2@@std@@QAEXXZ": "a05ed34d"
   },
   "locals": {},
   "profile": "cpp_size"
