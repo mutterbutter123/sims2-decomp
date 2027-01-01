@@ -61,6 +61,14 @@ public:
     cTargetRecord* mTargets;  // guess
 };
 
+class cAnimResourceConst : public nGZSceneGraph::cSGResource, public cIAnimResourceConst {
+public:
+    cAnimResourceConst();
+    virtual ~cAnimResourceConst();
+
+    char mUnknown4c[8];  // guess
+};
+
 class cSGResourceBase : public cIGZUnknown {  // guess
 public:
     virtual void GetInstanceAndResourcePair(void* out);  // guess, slot 3
@@ -151,5 +159,8 @@ void* cIAnimResourceConst::InstanceAndResource(void* out) {
 float cIAnimResourceConst::RecordWord0AsFloat() {
     return (float)(uint32)*mField18;
 }
+
+// Not matching yet
+cAnimResourceConst::cAnimResourceConst() {}
 
 }  // namespace nGZSceneDBAnim
