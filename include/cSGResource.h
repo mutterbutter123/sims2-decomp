@@ -46,6 +46,9 @@ namespace nGZSceneGraph {
 class cObjectGraphNodeImpl {
 public:
     cObjectGraphNodeImpl();
+    bool HandleRequest(cIObjectGraphNode* node, uint32 type, uint32 data, const nGZEvent::cIEventHeader& header);  // guess
+    void Notify(cIObjectGraphNode* node, uint32 type, uint32 data, const nGZEvent::cIEventHeader& header);         // guess
+    cResourceTypeInfo GetTypeInfo();                         // guess
     void Read(cIObjectGraphNode* node, cSGReader& reader);   // guess
     void Write(cIObjectGraphNode* node, cSGStream& stream);  // guess
 
@@ -55,6 +58,8 @@ public:
 class cReferentNodeImpl : public cObjectGraphNodeImpl {
 public:
     cReferentNodeImpl();
+    void Notify(cIObjectGraphNode* node, uint32 type, uint32 data, const nGZEvent::cIEventHeader& header);  // guess
+    bool AskListeners(uint32 type, uint32 data, uint32 header);                                             // guess
     void Read(cIObjectGraphNode* node, cSGReader& reader);   // guess
     cResourceTypeInfo GetTypeInfo();                         // guess
     void Write(cIObjectGraphNode* node, cSGStream& stream);  // guess
@@ -68,6 +73,9 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual bool HandleRequest(unsigned long type, unsigned long data, const nGZEvent::cIEventHeader& header);
+    virtual void Behavior05(uint32 type, uint32 data, const nGZEvent::cIEventHeader& header);  // guess
+    virtual cResourceTypeInfo GetTypeInfo();
     virtual void Read(cSGReader& reader);   // reads only the cObjectGraphNodeImpl part of Impl
     virtual void Write(cSGStream& stream);  // writes only the cObjectGraphNodeImpl part of Impl
 
@@ -78,6 +86,10 @@ template <class I, class Impl>
 class cReferentNodeT : public cObjectGraphNodeT<I, Impl> {
 public:
     cReferentNodeT();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual void Behavior05(uint32 type, uint32 data, const nGZEvent::cIEventHeader& header);  // guess
+    virtual bool Behavior06(uint32 type, uint32 data, uint32 header);                          // guess
+    virtual cResourceTypeInfo GetTypeInfo();
     virtual void Read(cSGReader& reader);
     virtual void Write(cSGStream& stream);
 };
@@ -112,6 +124,7 @@ template <class I, int ID>
 class cLightT : public cSGResource, public cReferentNodeT<I, cReferentNodeImpl> {
 public:
     cLightT();
+    virtual ~cLightT();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
