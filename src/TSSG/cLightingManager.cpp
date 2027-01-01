@@ -247,8 +247,9 @@ public:
     bool mUnknown82;
     bool mChanged;                                   // 0x83 guess
     uint32 mUnknown84[5];
-    std::vector<cLightSet> mSets;                    // 0x98 guess
-    char mUnknowna4[0x2c];
+    char* mSetsBegin;                              // 0x98 guess
+    char* mSetsEnd;                                // 0x9c guess
+    char mUnknowna0[0x30];
     uint32 mSetIndex;                                // 0xd0 guess
     char mUnknownd4[0x11c];
     float mTint;                                     // 0x1f0 guess
@@ -343,6 +344,17 @@ float cLightingManager::GetSunFactor(const cVector3& point) {
         }
     }
     return 1.0f;
+}
+
+const cLightSet* cLightingManager::GetCurrentSet() {
+    // The game divides the byte range by the element size itself; mirror that here.
+    int count = (mSetsEnd - mSetsBegin) / 0x214;
+    uint32 index = mSetIndex;
+    if (index < (uint32)count) {
+        return (const cLightSet*)(mSetsBegin + index * 0x214);
+    }
+    // An index past the end of the set list falls back to the default set.
+    return &mDefaultSet;
 }
 
 void cLightingManager::SetObjectStrength(cILightingObject* object, cILightingMaterial* material,
