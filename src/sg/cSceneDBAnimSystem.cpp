@@ -5,6 +5,14 @@
 #include "cGZWinIMEProxy.h"
 #include "cRZAutoRefCountAssign.h"
 
+class cRZRandom {  // guess
+public:
+    double RandomDoubleUniform();
+    uint32 mState;
+    uint32 mState2;
+    uint32 mUnknown8;
+};
+
 class cITSResourceFactory : public cIGZUnknown {  // guess
 public:
     virtual bool CreateInstance(uint32 classId, uint32 riid, void** out);  // guess
@@ -180,21 +188,34 @@ public:
     virtual void ErasePredictive(const cAnimKey& key);
     virtual int IndexOfTimer(cIAnimTimer* timer);
     virtual int IndexOfManager(cIAnimManager* manager);
+    virtual void ResetPredictiveStats();  // guess
     virtual cPredictiveSet* FindPredictive(const cAnimKey& key);
     virtual int PredictiveHistogram(int* histogram);
     virtual cPerlinNoise* GetPerlin();
+    virtual void System44();
+    virtual float RandomFloat();  // guess
 
     std::vector<cAnimRef<cIAnimTimer> > mTimers;      // 0x20, guess
     std::vector<cAnimRef<cIAnimManager> > mManagers;  // 0x2c, guess
-    uint32 mUnknown38[6];                                    // guess
+    cRZRandom mRandom;                                       // 0x38, guess
+    char mUnknown44[0xc];                                    // guess
     cRZAutoRefCount<cPerlinNoise> mPerlin;                   // 0x50, guess
     cAnimList mResidentList;                                 // 0x54, guess
     uint32 mCacheLimit;                                      // 0x64, guess
     cAnimList mCachedList;                                   // 0x68, guess
     std::unordered_map<cAnimKey, cAnimResource*, cAnimKeyHash> mResources;  // 0x78, guess
     std::unordered_map<cAnimKey, cPredictiveSet, cAnimKeyHash> mPredictive;                 // 0x98, guess
-    char mUnknownb8[8];                                      // guess
+    uint32 mPredictiveStats[2];                              // 0xb8, guess
 };
+
+void cSceneDBAnimSystem::ResetPredictiveStats() {
+    mPredictiveStats[0] = 0;
+    mPredictiveStats[1] = 0;
+}
+
+float cSceneDBAnimSystem::RandomFloat() {
+    return (float)mRandom.RandomDoubleUniform();
+}
 
 void cSceneDBAnimSystem::FlushCached() {
     while (mCachedList.mCount > 0) RemoveResource(mCachedList.mOldest);

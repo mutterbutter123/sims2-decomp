@@ -62,7 +62,6 @@ public:
     cEMAliasModifier();
     virtual bool Shutdown();
     virtual bool ModifyEvent(cITSAudioEvent* event, uint32& value);
-    virtual ~cEMAliasModifier();
 
     cRZAutoRefCount<cIGZPropertySet> mAliases;  // guess
 };

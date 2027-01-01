@@ -111,10 +111,10 @@ public:
     virtual uint32 Release();
     virtual void Method03();
     virtual void Shutdown();  // guess
-    virtual void Method05();
+    virtual void Method05(int flag, int a, int b, int c, int d);  // guess
     virtual void Method06();
-    virtual void Method07();
-    virtual void Method08();
+    virtual void SetFloor(int x, int y, int a, int b);  // guess
+    virtual void SetCeiling(int x, int y, int a, int b);  // guess
     virtual void Method09();
     virtual void SetCornerHeight(int x, int y, float height);  // guess
     virtual void SetThickness(int thickness, bool later);      // guess
@@ -126,6 +126,9 @@ public:
     virtual void Method17();
     virtual void ShowReflection(bool show);   // guess
     virtual void MarkTilesChanged(int tiles);  // guess
+    virtual void Method20(); virtual void Method21(); virtual void Method22();
+    virtual void Method23(); virtual void Method24(); virtual void Method25();
+    virtual ~cFloor();
 
     uint32 mRefCount;                           // 0x04
     int mLevel;                                 // 0x08, guess
@@ -156,6 +159,27 @@ public:
     cRZAutoRefCount<cIFloorPart> mWalls;         // 0x8c, guess
     cRZAutoRefCount<cIFloorPart> mPool;          // 0x90, guess
 };
+
+// Not matching yet
+cFloor::~cFloor() {
+}
+
+uint32 cFloor::Release() {
+    mRefCount--;
+    if (mRefCount == 0) {
+        delete this;
+        return 0;
+    }
+    return mRefCount;
+}
+
+void cFloor::SetFloor(int x, int y, int a, int b) {
+    Method05(1, x, y, a, b);
+}
+
+void cFloor::SetCeiling(int x, int y, int a, int b) {
+    Method05(0, x, y, a, b);
+}
 
 void cFloor::Shutdown() {
     mUnknown18 = 0;
