@@ -28887,10 +28887,14 @@
   "functions": {
    "??0cCustomEventHandler2@nTSSG@@QAE@XZ": "a02b7db0",
    "??0cCustomEventHandler@nTSSG@@QAE@XZ": "a02b7930",
+   "??1cEventHandlerCinematics@nTSSG@@UAE@XZ": "a02baf60",
    "??_GcCustomEventHandler2@nTSSG@@UAEPAXI@Z": "a02b7eb0",
    "??_GcCustomEventHandler@nTSSG@@UAEPAXI@Z": "a02b7a30",
+   "?QueryInterface@cCustomEventHandler2@nTSSG@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a02b9d35",
    "?QueryInterface@cCustomEventHandler2@nTSSG@@UAE_NIPAPAX@Z": "a02b9d40",
+   "?QueryInterface@cCustomEventHandler@nTSSG@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a02b7cd8",
    "?QueryInterface@cCustomEventHandler@nTSSG@@UAE_NIPAPAX@Z": "a02b7ce0",
+   "?QueryInterface@cEventHandlerCinematics@nTSSG@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a02bb4c1",
    "?QueryInterface@cEventHandlerCinematics@nTSSG@@UAE_NIPAPAX@Z": "a02bb4d0",
    "?QueryInterface@cEventHandlerReach@nTSSG@@UAE_NIPAPAX@Z": "a02bae40"
   },

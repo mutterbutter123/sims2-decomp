@@ -6,6 +6,9 @@
 // destructors live in the game; the constructors below are stubs that only make
 // the compiler emit each vtable. The class layouts and member sizes are inferred
 // from the sizes the game's ??_G passes to operator delete.
+//
+// This is the nTSSG counterpart of src/TS/cTSDeletingDtors.cpp, which does the
+// same for the TS/RZ classes.
 #include "IGZUnknown.h"
 #include "cIGZMessage2.h"
 

@@ -515,7 +515,8 @@ const char* cWallManager::GetPatternName(const uint32* id) {
 }
 
 // guess: the game's free helper at a04101f0, unnamed in symbols.json; it compares
-// two angles against a fixed threshold (0x3dc104fb, about 0.0942).
+// two angles against a fixed threshold (0x3dc104fb, about 0.0942). The game loads
+// the threshold from a float constant instead of materializing it in a register.
 bool WallAnglesNear(float a, float b) {
     return 0.09424778f > fabsf(b - a);
 }
