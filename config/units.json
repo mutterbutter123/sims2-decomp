@@ -40142,6 +40142,7 @@
  "src/misc/AnyString.cpp": {
   "category": "game",
   "functions": {
+   "??0AnyString@@QAE@ABV0@@Z": "a01bec79",
    "??_GAnyString@@UAEPAXI@Z": "a01bedeb",
    "?Assign@AnyString@@UAE_NABVcIGZAny@@@Z": "a01bf097",
    "?Clone@AnyString@@UBEPAVcIGZAny@@XZ": "a01bef77",
