@@ -27782,6 +27782,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TSSG/cPagodaHalfGableRoof.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcPagodaHalfGableRoof@nTSSG@@UAEPAXI@Z": "a03d47d0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSSG/cPagodaHalfGableRoofSnow.cpp": {
   "category": "game",
   "functions": {
