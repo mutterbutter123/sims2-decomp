@@ -37541,6 +37541,19 @@
   },
   "profile": "cpp"
  },
+ "src/sg/cDisplayList.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddGeometry@cDisplayList@nGZSceneGraph@@UAEXPAX000@Z": "a0a9f460",
+   "?Behavior03@cDisplayList@nGZSceneGraph@@UAEXIIII@Z": "a0aa0f80",
+   "?EndScene@cDisplayList@nGZSceneGraph@@UAEXXZ": "a0aa08b0",
+   "?OpenLog@cDisplayList@nGZSceneGraph@@UAEXPBDH@Z": "a0aa07f0"
+  },
+  "locals": {
+   "__ehhandler$?OpenLog@cDisplayList@nGZSceneGraph@@UAEXPBDH@Z": "a0d75274"
+  },
+  "profile": "cpp"
+ },
  "src/sg/cGeometryDataContainer.cpp": {
   "category": "game",
   "functions": {
