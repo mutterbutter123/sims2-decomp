@@ -20333,11 +20333,18 @@
   "functions": {
    "??$?RVcRZString@@@?$_Uhash_compare@VcRZString@@UcTSNameHash@@UcTSNameEqual@@@std@@QBEIABVcRZString@@@Z": "a01d4a70",
    "??$QuerySegment@VcITSPackagedSegment@@@@YA?AV?$cRZAutoRefCount@VcITSPackagedSegment@@@@PAVcIGZPersistDBSegment@@I@Z": "a01d4ab0",
+   "??$_Buffered_inplace_merge_divide_and_conquer2@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@UcTSSegmentOrder@@@std@@YAXPAV?$tProductPtr@VcIGZPersistDBSegment@@@@00HHQAV1@HUcTSSegmentOrder@@00HH@Z": "a01d4e50",
    "??$_Buffered_merge_sort_unchecked@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@UcTSSegmentOrder@@@std@@YAXQAV?$tProductPtr@VcIGZPersistDBSegment@@@@0H0UcTSSegmentOrder@@@Z": "a01d54e0",
    "??$_Find_last@I@?$_Hash@V?$_Umap_traits@IV?$tProductPtr@VcIGZUnknown@@@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIV?$tProductPtr@VcIGZUnknown@@@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@U?$pair@$$CBIV?$tProductPtr@VcIGZUnknown@@@@@std@@PAX@std@@@1@ABII@Z": "a015ac20",
    "??$_Find_last@I@?$_Hash@V?$_Umap_traits@IV?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@V?$_Uhash_compare@IUcTSGroupHash@@U?$equal_to@I@std@@@2@V?$allocator@U?$pair@$$CBIV?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@@std@@@2@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@U?$pair@$$CBIV?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@@std@@PAX@std@@@1@ABII@Z": "a015ac20",
+   "??$_Find_last@VcRZString@@@?$_Hash@V?$_Umap_traits@VcRZString@@UcTSStoredSegment@@V?$_Uhash_compare@VcRZString@@UcTSPathHash@@UcTSPathEqual@@@std@@V?$allocator@U?$pair@$$CBVcRZString@@UcTSStoredSegment@@@std@@@4@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@U?$pair@$$CBVcRZString@@UcTSStoredSegment@@@std@@PAX@std@@@1@ABVcRZString@@I@Z": "a02c4430",
+   "??$_Find_last@VcRZString@@@?$_Hash@V?$_Umap_traits@VcRZString@@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$_Uhash_compare@VcRZString@@UcTSPathHash@@UcTSPathEqual@@@std@@V?$allocator@U?$pair@$$CBVcRZString@@V?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@@4@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@U?$pair@$$CBVcRZString@@V?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@PAX@std@@@1@ABVcRZString@@I@Z": "a02c4430",
    "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBIV?$tProductPtr@VcIGZUnknown@@@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBIV?$tProductPtr@VcIGZUnknown@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBIV?$tProductPtr@VcIGZUnknown@@@@@std@@PAX@std@@@1@PAU01@@Z": "a01d5dd0",
    "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBVcRZString@@I@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBVcRZString@@I@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBVcRZString@@I@std@@PAX@std@@@1@PAU01@@Z": "a01d5e50",
+   "??$_Insert_counted_range@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@@?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@AAEXV?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@V?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@@std@@@1@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@I@Z": "a01d6520",
+   "??$_Move_backward_unchecked@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@PAV1@@std@@YAPAV?$tProductPtr@VcIGZPersistDBSegment@@@@PAV1@00@Z": "a01d6d90",
+   "??$_Rotate_one_left@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@YAXPAV?$tProductPtr@VcIGZPersistDBSegment@@@@00@Z": "a044ef60",
+   "??$_Rotate_one_right@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@YAXPAV?$tProductPtr@VcIGZPersistDBSegment@@@@00@Z": "a044eff0",
    "??$_Stable_sort_unchecked@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@UcTSSegmentOrder@@@std@@YAXQAV?$tProductPtr@VcIGZPersistDBSegment@@@@0H0HUcTSSegmentOrder@@@Z": "a01d72e0",
    "??$_Try_emplace@ABI$$V@?$_Hash@V?$_Umap_traits@IV?$tProductPtr@VcIGZUnknown@@@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIV?$tProductPtr@VcIGZUnknown@@@@@std@@@3@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_List_node@U?$pair@$$CBIV?$tProductPtr@VcIGZUnknown@@@@@std@@PAX@std@@_N@1@ABI@Z": "a01d75b0",
    "??$_Try_emplace@ABI$$V@?$_Hash@V?$_Umap_traits@IV?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@V?$_Uhash_compare@IUcTSGroupHash@@U?$equal_to@I@std@@@2@V?$allocator@U?$pair@$$CBIV?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@@std@@@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_List_node@U?$pair@$$CBIV?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@@std@@PAX@std@@_N@1@ABI@Z": "a01d77a0",
@@ -20348,12 +20355,15 @@
    "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIV?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIV?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
    "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBVcRZString@@PAVcIGZPersistDBSegment@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBVcRZString@@PAVcIGZPersistDBSegment@@@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
    "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBVcRZString@@V?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBVcRZString@@V?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
+   "??$reverse@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@YAXQAV?$tProductPtr@VcIGZPersistDBSegment@@@@0@Z": "a01d8800",
    "??0cRZAutoLock@@QAE@AAVcRZMutex@@@Z": "a01d8af0",
    "??0cTSPersistKeyFilter@@QAE@XZ": "a01d8b10",
    "??1?$_Hash@V?$_Umap_traits@VcRZString@@IV?$_Uhash_compare@VcRZString@@UcTSNameHash@@UcTSNameEqual@@@std@@V?$allocator@U?$pair@$$CBVcRZString@@I@std@@@3@$0A@@std@@@std@@QAE@XZ": "a01d91e0",
+   "??1?$_List_node_emplace_op2@V?$allocator@U?$_List_node@U?$pair@$$CBVcRZString@@I@std@@PAX@std@@@std@@@std@@QAE@XZ": "a01d9500",
    "??1?$pair@$$CBVcRZString@@V?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@QAE@XZ": "a01d9ab0",
    "??1?$unordered_map@VcRZString@@IUcTSNameHash@@UcTSNameEqual@@V?$allocator@U?$pair@$$CBVcRZString@@I@std@@@std@@@std@@QAE@XZ": "a01d9b40",
    "??RcTSNameHash@@QBEIABVcRZString@@@Z": "a01d4a70",
+   "??_GcTSPersistSystem@@UAEPAXI@Z": "a01da310",
    "?AddRef@cGZPersistResourceManager@@W3AEIXZ": "a0145248",
    "?AddRef@cGZPersistResourceManager@@W7AEIXZ": "a0145250",
    "?AddRef@cTSPersistSystem@@UAEIXZ": "a01dab30",
@@ -20451,12 +20461,25 @@
   },
   "locals": {
    "__ehhandler$??$QuerySegment@VcITSPackagedSegment@@@@YA?AV?$cRZAutoRefCount@VcITSPackagedSegment@@@@PAVcIGZPersistDBSegment@@I@Z": "a0d1c04e",
+   "__ehhandler$??$_Allocate_at_least_helper@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@YAPAV?$tProductPtr@VcIGZPersistDBSegment@@@@AAV?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@AAI@Z": "a0d1a9d1",
+   "__ehhandler$??$_Buffered_inplace_merge_divide_and_conquer2@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@UcTSSegmentOrder@@@std@@YAXPAV?$tProductPtr@VcIGZPersistDBSegment@@@@00HHQAV1@HUcTSSegmentOrder@@00HH@Z": "a0d1c0a5",
    "__ehhandler$??$_Buffered_merge_sort_unchecked@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@UcTSSegmentOrder@@@std@@YAXQAV?$tProductPtr@VcIGZPersistDBSegment@@@@0H0UcTSSegmentOrder@@@Z": "a0d1c16d",
+   "__ehhandler$??$_Destroy_range@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@YAXPAV?$tProductPtr@VcIGZPersistDBSegment@@@@QAV1@AAV?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@Z": "a0d18e90",
+   "__ehhandler$??$_Emplace_reallocate@V?$tProductPtr@VcIGZPersistDBSegment@@@@@?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@AAEPAV?$tProductPtr@VcIGZPersistDBSegment@@@@QAV2@$$QAV2@@Z": "a0d1c1b0",
    "__ehhandler$??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBIV?$tProductPtr@VcIGZUnknown@@@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBIV?$tProductPtr@VcIGZUnknown@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBIV?$tProductPtr@VcIGZUnknown@@@@@std@@PAX@std@@@1@PAU01@@Z": "a0d18e90",
+   "__ehhandler$??$_Insert_counted_range@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@@?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@AAEXV?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@V?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@@std@@@1@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@I@Z": "a0d1c240",
+   "__ehhandler$??$_Rotate_one_left@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@YAXPAV?$tProductPtr@VcIGZPersistDBSegment@@@@00@Z": "a0d18d8d",
+   "__ehhandler$??$_Rotate_one_right@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@YAXPAV?$tProductPtr@VcIGZPersistDBSegment@@@@00@Z": "a0d18d8d",
    "__ehhandler$??$_Try_emplace@ABI$$V@?$_Hash@V?$_Umap_traits@IV?$tProductPtr@VcIGZUnknown@@@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIV?$tProductPtr@VcIGZUnknown@@@@@std@@@3@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_List_node@U?$pair@$$CBIV?$tProductPtr@VcIGZUnknown@@@@@std@@PAX@std@@_N@1@ABI@Z": "a0d1c2d5",
    "__ehhandler$??$_Try_emplace@ABI$$V@?$_Hash@V?$_Umap_traits@IV?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@V?$_Uhash_compare@IUcTSGroupHash@@U?$equal_to@I@std@@@2@V?$allocator@U?$pair@$$CBIV?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@@std@@@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_List_node@U?$pair@$$CBIV?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@@std@@PAX@std@@_N@1@ABI@Z": "a0d1c305",
    "__ehhandler$??$_Try_emplace@VcRZString@@$$V@?$_Hash@V?$_Umap_traits@VcRZString@@IV?$_Uhash_compare@VcRZString@@UcTSNameHash@@UcTSNameEqual@@@std@@V?$allocator@U?$pair@$$CBVcRZString@@I@std@@@3@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_List_node@U?$pair@$$CBVcRZString@@I@std@@PAX@std@@_N@1@$$QAVcRZString@@@Z": "a0d1c2a5",
+   "__ehhandler$??$_Uninitialized_copy@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@PAV1@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@YAPAV?$tProductPtr@VcIGZPersistDBSegment@@@@PAV1@00AAV?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@Z": "a0d18ecd",
+   "__ehhandler$??$_Uninitialized_copy_n@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@YAPAV?$tProductPtr@VcIGZPersistDBSegment@@@@PAV1@I0AAV?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@Z": "a0d18ecd",
+   "__ehhandler$??$_Uninitialized_move@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@YAPAV?$tProductPtr@VcIGZPersistDBSegment@@@@QAV1@0PAV1@AAV?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@Z": "a0d18ecd",
+   "__ehhandler$??$_Uninitialized_move_unchecked@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@PAV1@@std@@YAPAV?$tProductPtr@VcIGZPersistDBSegment@@@@PAV1@QAV1@0@Z": "a0d1c3fd",
+   "__ehhandler$??$reverse@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@YAXQAV?$tProductPtr@VcIGZPersistDBSegment@@@@0@Z": "a0d18d8d",
    "__ehhandler$??0cTSPersistKeyFilter@@QAE@XZ": "a0d1c49d",
+   "__ehhandler$??1?$_Uninitialized_backout@PAV?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@QAE@XZ": "a0d18e90",
    "__ehhandler$??1?$pair@$$CBVcRZString@@V?$tProductPtr@VcIGZPersistDBSegment@@@@@std@@QAE@XZ": "a0d18e90",
    "__ehhandler$?BuildGroupMap@cTSPersistSystem@@QAEPAV?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@I@Z": "a0d1d780",
    "__ehhandler$?ClearSegmentList@cTSPersistSystem@@UAEXXZ": "a0d1c965",
@@ -20479,9 +20502,11 @@
    "__ehhandler$?ResetSegmentStorage@cTSPersistSystem@@QAEXXZ": "a0d1d8f5",
    "__ehhandler$?Shutdown@cTSPersistSystem@@UAE_NXZ": "a0d18d70",
    "__ehhandler$?TestForKey@cTSPersistSystem@@UAE_NABUcGZPersistResourceKey@@@Z": "a0d1cbed",
+   "__ehhandler$?_Change_array@?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@AAEXQAV?$tProductPtr@VcIGZPersistDBSegment@@@@II@Z": "a0d18d70",
    "__ehhandler$?_Tidy@?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@AAEXXZ": "a0d18e90",
    "__ehhandler$?_Unchecked_erase@?$_Hash@V?$_Umap_traits@IV?$tProductPtr@VcIGZUnknown@@@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIV?$tProductPtr@VcIGZUnknown@@@@@std@@@3@$0A@@std@@@std@@AAEPAU?$_List_node@U?$pair@$$CBIV?$tProductPtr@VcIGZUnknown@@@@@std@@PAX@2@PAU32@QAU32@@Z": "a0d18b50",
-   "__ehhandler$?clear@?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@QAEXXZ": "a0d18e90"
+   "__ehhandler$?clear@?$vector@V?$tProductPtr@VcIGZPersistDBSegment@@@@V?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@@std@@QAEXXZ": "a0d18e90",
+   "__ehhandler$?deallocate@?$cRZAllocator@V?$tProductPtr@VcIGZPersistDBSegment@@@@@@QAEXPAV?$tProductPtr@VcIGZPersistDBSegment@@@@I@Z": "a0d1a9d1"
   },
   "profile": "cpp"
  },
@@ -20649,6 +20674,10 @@
  "src/TS/cTSPerson_d.cpp": {
   "category": "game",
   "functions": {
+   "??$_Uninitialized_copy@PAUcTSInteractionRecord@@PAU1@V?$allocator@UcTSInteractionRecord@@@std@@@std@@YAPAUcTSInteractionRecord@@PAU1@00AAV?$allocator@UcTSInteractionRecord@@@0@@Z": "a050fcc0",
+   "??0cTSInteractionRecord@@QAE@$$QAU0@@Z": "a0510920",
+   "??0cTSInteractionRecord@@QAE@ABU0@@Z": "a0510920",
+   "??1?$vector@UcTSInteractionRecord@@V?$allocator@UcTSInteractionRecord@@@std@@@std@@QAE@XZ": "a0aa9ed0",
    "??4cRZString@@QAEAAV0@ABV0@@Z": "a026be10",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@F@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
    "?Apply@cTSRefView@@QAE_NPAVcTSRefIface@@@Z": "a05243f0",
@@ -20720,7 +20749,10 @@
    "?Write@cTSPerson@@UAE_NAAVcIGZOStream@@@Z": "a0524440",
    "?Write@cTSPerson@@WCPA@AE_NAAVcIGZOStream@@@Z": "a052471f",
    "?_Tidy@?$deque@V?$cAutoRef@VcTSInteraction@@@@V?$allocator@V?$cAutoRef@VcTSInteraction@@@@@std@@@std@@AAEXXZ": "a01d48f0",
-   "?_Xran@?$deque@V?$cAutoRef@VcTSInteraction@@@@V?$allocator@V?$cAutoRef@VcTSInteraction@@@@@std@@@std@@CAXXZ": "a05248f0"
+   "?_Tidy@?$vector@UcTSInteractionRecord@@V?$allocator@UcTSInteractionRecord@@@std@@@std@@AAEXXZ": "a0aa9ed0",
+   "?_Xran@?$deque@V?$cAutoRef@VcTSInteraction@@@@V?$allocator@V?$cAutoRef@VcTSInteraction@@@@@std@@@std@@CAXXZ": "a05248f0",
+   "?at@?$deque@V?$cAutoRef@VcTSInteraction@@@@V?$allocator@V?$cAutoRef@VcTSInteraction@@@@@std@@@std@@QAEAAV?$cAutoRef@VcTSInteraction@@@@I@Z": "a0524900",
+   "?pop_back@?$deque@V?$cAutoRef@VcTSInteraction@@@@V?$allocator@V?$cAutoRef@VcTSInteraction@@@@@std@@@std@@QAEXXZ": "a0468f60"
   },
   "locals": {
    "?$TSS0@?1??Method69@cTSPerson@@UAEPBDXZ@4HA": "a10dacb4",
@@ -20732,6 +20764,7 @@
    "?sDescription@?1??Method70@cTSPerson@@UAEPBDXZ@4VcRZString@@A": "a10149c8",
    "?sRetiredTitle@?1??Method81@cTSPerson@@UAEPBDXZ@4VcRZString@@A": "a1014988",
    "?sTitle@?1??Method69@cTSPerson@@UAEPBDXZ@4VcRZString@@A": "a10149a8",
+   "__ehhandler$??$_Uninitialized_copy@PAUcTSInteractionRecord@@PAU1@V?$allocator@UcTSInteractionRecord@@@std@@@std@@YAPAUcTSInteractionRecord@@PAU1@00AAV?$allocator@UcTSInteractionRecord@@@0@@Z": "a0d4527d",
    "__ehhandler$?GetCollegeConstant@cTSPerson@@QAEFIJ@Z": "a0d1e5fd",
    "__ehhandler$?GetVariant@cTSPerson@@QAEFH@Z": "a0d1e5fd",
    "__ehhandler$?Method102@cTSPerson@@UAEFXZ": "a0d1e5fd",
@@ -20749,13 +20782,15 @@
    "__ehhandler$?SetInteractionData@cTSPerson@@QAEHXZ": "a0d45825",
    "__ehhandler$?SetNumber@cTS20View@@QAE_NF@Z": "a0d1967d",
    "__ehhandler$?SetText@cTS20View@@QAE_NPBD@Z": "a0d1967d",
-   "__ehhandler$?_Tidy@?$deque@V?$cAutoRef@VcTSInteraction@@@@V?$allocator@V?$cAutoRef@VcTSInteraction@@@@@std@@@std@@AAEXXZ": "a0d18e90"
+   "__ehhandler$?_Tidy@?$deque@V?$cAutoRef@VcTSInteraction@@@@V?$allocator@V?$cAutoRef@VcTSInteraction@@@@@std@@@std@@AAEXXZ": "a0d18e90",
+   "__ehhandler$?pop_back@?$deque@V?$cAutoRef@VcTSInteraction@@@@V?$allocator@V?$cAutoRef@VcTSInteraction@@@@@std@@@std@@QAEXXZ": "a0d18e90"
   },
   "profile": "cpp"
  },
  "src/TS/cTSPerson_e.cpp": {
   "category": "game",
   "functions": {
+   "??$_Allocate_at_least_helper@V?$cRZAllocator@UcTSMemoryInfo@@@@@std@@YAPAUcTSMemoryInfo@@AAV?$cRZAllocator@UcTSMemoryInfo@@@@AAI@Z": "a050d0e0",
    "?ApplyAgeGrowth@cTSPerson@@UAEXXZ": "a0523f40",
    "?ClearVacationCollectibleUnlock@cTSPerson@@UAEXI@Z": "a0512d50",
    "?CreateObjectFromPersonalInventoryItem@cTSPerson@@UAEHJ@Z": "a0512e80",
@@ -20781,13 +20816,16 @@
    "?SetReachObjectID@cTSPerson@@UAEXF@Z": "a0520880",
    "?SetReachSurfaceObjectID@cTSPerson@@UAEXF@Z": "a0520860",
    "?SetVacationUnlocks@cTSPerson@@UAEXHI@Z": "a05212c0",
-   "?UnlockVacationCollectible@cTSPerson@@UAEXI@Z": "a0522430"
+   "?UnlockVacationCollectible@cTSPerson@@UAEXI@Z": "a0522430",
+   "?_Change_array@?$vector@UcTSMemoryInfo@@V?$cRZAllocator@UcTSMemoryInfo@@@@@std@@AAEXQAUcTSMemoryInfo@@II@Z": "a0524730"
   },
   "locals": {
+   "__ehhandler$??$_Allocate_at_least_helper@V?$cRZAllocator@UcTSMemoryInfo@@@@@std@@YAPAUcTSMemoryInfo@@AAV?$cRZAllocator@UcTSMemoryInfo@@@@AAI@Z": "a0d1a9d1",
    "__ehhandler$?CreateObjectFromPersonalInventoryItem@cTSPerson@@UAEHJ@Z": "a0d456ed",
    "__ehhandler$?GetJobConstant@cTSPerson@@UAEFI@Z": "a0d1e5fd",
    "__ehhandler$?InterruptDecision@cTSPerson@@UAEX_N@Z": "a0d2077d",
-   "__ehhandler$?Method149@cTSPerson@@UAEXI@Z": "a0d239ad"
+   "__ehhandler$?Method149@cTSPerson@@UAEXI@Z": "a0d239ad",
+   "__ehhandler$?deallocate@?$cRZAllocator@UcTSMemoryInfo@@@@QAEXPAUcTSMemoryInfo@@I@Z": "a0d1a9d1"
   },
   "profile": "cpp"
  },
@@ -21627,6 +21665,7 @@
    "??$_Fill_zero_memset@PAK@std@@YAXPAKI@Z": "a016de50",
    "??$_Is_all_bits_zero@K@std@@YA_NABK@Z": "a016de70",
    "??$_Resize_reallocate@U_Value_init_tag@std@@@?$vector@KV?$allocator@K@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a01d7050",
+   "??1cTSRelationshipEntry@@QAE@XZ": "a0be1920",
    "?GetEntry@cTSRelationshipEntry@@UAEKI@Z": "a055aed0",
    "?GetGZCLSID@cTSRelationshipEntry@@UAEIXZ": "a055aff0",
    "?QueryInterface@cTSRelationshipEntry@@UAE_NIPAPAX@Z": "a055b2c0",
@@ -21655,6 +21694,7 @@
    "??$_Find_last@K@?$_Hash@V?$_Umap_traits@KV?$cTSRefHolder@VcITSRelationshipEntry@@@@V?$_Uhash_compare@KUcTSGuidHash@@U?$equal_to@K@std@@@std@@V?$allocator@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@PAX@std@@@1@ABKI@Z": "a015ac20",
    "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@PAX@std@@@1@PAU01@@Z": "a01d5dd0",
    "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
+   "??$find@X@?$_Hash@V?$_Umap_traits@KV?$cTSRefHolder@VcITSRelationshipEntry@@@@V?$_Uhash_compare@KUcTSGuidHash@@U?$equal_to@K@std@@@std@@V?$allocator@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@@3@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@@std@@@std@@@1@ABK@Z": "a04cebd0",
    "??0cTSRelationshipTable@@QAE@XZ": "a055ab10",
    "??1?$_Hash@V?$_Umap_traits@KV?$cTSRefHolder@VcITSRelationshipEntry@@@@V?$_Uhash_compare@KUcTSGuidHash@@U?$equal_to@K@std@@@std@@V?$allocator@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@@3@$0A@@std@@@std@@QAE@XZ": "a01d9250",
    "??_GcTSRelationshipTable@@UAEPAXI@Z": "a055abf0",
@@ -21699,7 +21739,9 @@
  "src/TS/cTSRenderTargetTextureManager.cpp": {
   "category": "game",
   "functions": {
+   "??$_Destroy_range@V?$allocator@UcPageInfo@@@std@@@std@@YAXPAUcPageInfo@@QAU1@AAV?$allocator@UcPageInfo@@@0@@Z": "a0cbe710",
    "??0cTSRenderTargetTextureManager@@QAE@XZ": "a0cbec40",
+   "??1?$_Uninitialized_backout_al@V?$allocator@UcPageInfo@@@std@@@std@@QAE@XZ": "a0cbed20",
    "??1?$vector@UcPageInfo@@V?$allocator@UcPageInfo@@@std@@@std@@QAE@XZ": "a0cbed50",
    "??1cTSRenderTargetTextureManager@@UAE@XZ": "a0cbee00",
    "?DoMessage@cTSRenderTargetTextureManager@@UAE_NPAVcIGZMessage2@@@Z": "a0cbf300",
@@ -21866,6 +21908,7 @@
    "??$_Erase_tree_and_orphan@V?$allocator@U?$_Tree_node@FPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@F@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@FPAX@std@@@1@PAU?$_Tree_node@FPAX@1@@Z": "a02fd5d0",
    "??0?$set@HU?$less@H@std@@V?$allocator@H@2@@std@@QAE@XZ": "a04c1080",
    "??1?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAE@XZ": "a015d790",
+   "??1?$set@HU?$less@H@std@@V?$allocator@H@2@@std@@QAE@XZ": "a0207720",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@F@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
    "??_GcTSRouteManager@@UAEPAXI@Z": "a0452d10",
@@ -21926,6 +21969,7 @@
    "?Unknown19@cTSRouteManager@@UAEPAVcIPathPlanner@@XZ": "a015f390",
    "?UpdateDirtyFootprints@cTSRouteManager@@QAEXXZ": "a0458590",
    "?UpdateFloors@cTSRouteManager@@UAEXXZ": "a0457990",
+   "?_Buy_raw@?$vector@UcWorldPoint@@V?$allocator@UcWorldPoint@@@std@@@std@@AAEXI@Z": "a0435ae0",
    "?_Extract@?$_Tree_val@U?$_Tree_simple_types@F@std@@@std@@QAEPAU?$_Tree_node@FPAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@F@std@@@std@@U_Iterator_base0@2@@2@@Z": "a015feb0",
    "?_Getal@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@IAEAAV?$allocator@U?$_Tree_node@FPAX@std@@@2@XZ": "a01413e0",
    "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@F@std@@@std@@QAEPAU?$_Tree_node@FPAX@2@U?$_Tree_id@PAU?$_Tree_node@FPAX@std@@@2@QAU32@@Z": "a0148bb0",
@@ -21998,7 +22042,8 @@
    "?Wrapper@cUnknownRouteThunk@@QAEGXZ": "a020c6c0",
    "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFUcTSWantImages@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBFUcTSWantImages@@@std@@PAX@2@U?$_Tree_id@PAU?$_Tree_node@U?$pair@$$CBFUcTSWantImages@@@std@@PAX@std@@@2@QAU32@@Z": "a0148bb0",
    "?_Throw_tree_length_error@std@@YAXXZ": "a0144162",
-   "?_Xlength@?$vector@UcStartLocation@@V?$allocator@UcStartLocation@@@std@@@std@@CAXXZ": "a01443b0"
+   "?_Xlength@?$vector@UcStartLocation@@V?$allocator@UcStartLocation@@@std@@@std@@CAXXZ": "a01443b0",
+   "?push_back@?$vector@UcTSRouteGoal@@V?$allocator@UcTSRouteGoal@@@std@@@std@@QAEXABUcTSRouteGoal@@@Z": "a04e8380"
   },
   "locals": {
    "__ehhandler$?SetWantImages@cTSRoute@@UAEXFABUcTSWantImages@@@Z": "a0d2cbfd"
@@ -22236,6 +22281,7 @@
   "functions": {
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@UcGZPersistResourceKey@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@UcGZPersistResourceKey@@PAX@std@@@1@PAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@@Z": "a01d5b10",
    "??$_Find_lower_bound@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@UcGZPersistResourceKey@@PAX@std@@@1@ABUcGZPersistResourceKey@@@Z": "a01d5d10",
+   "??$_Uninitialized_copy_n@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@U_Iterator_base0@2@@std@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@YAPAUcGZPersistResourceKey@@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@U_Iterator_base0@2@@0@IPAU1@AAV?$cRZAllocator@UcGZPersistResourceKey@@@@@Z": "a047ef50",
    "??$distance@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@U_Iterator_base0@2@@std@@@std@@YAHV?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@U_Iterator_base0@2@@0@0@Z": "a0314e60",
    "??$insert@$0A@$0A@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@QAE?AU?$pair@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@UcGZPersistResourceKey@@@std@@@std@@@std@@_N@1@ABUcGZPersistResourceKey@@@Z": "a047efc0",
    "??1?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@QAE@XZ": "a01d9650",
@@ -22310,6 +22356,7 @@
   "functions": {
    "??$_Destroy_range@V?$allocator@UcTSSimLoopSample@@@std@@@std@@YAXPAUcTSSimLoopSample@@QAU1@AAV?$allocator@UcTSSimLoopSample@@@0@@Z": "a04dcdf0",
    "??1?$vector@UcTSSimLoopSample@@V?$allocator@UcTSSimLoopSample@@@std@@@std@@QAE@XZ": "a04ddc90",
+   "??1cTSSimLoopSample@@QAE@XZ": "a04ddd10",
    "??_GcTSSimLoopProbe@@UAEPAXI@Z": "a04dddc0",
    "?BeginObject@cTSSimLoopProbe@@UAEXF@Z": "a04dde60",
    "?CountSamples@cTSSimLoopProbe@@UAEJXZ": "a04de2a0",
@@ -22322,6 +22369,7 @@
   },
   "locals": {
    "__ehhandler$??$_Destroy_range@V?$allocator@UcTSSimLoopSample@@@std@@@std@@YAXPAUcTSSimLoopSample@@QAU1@AAV?$allocator@UcTSSimLoopSample@@@0@@Z": "a0d18e90",
+   "__ehhandler$??1cTSSimLoopSample@@QAE@XZ": "a0d18e90",
    "__ehhandler$?deallocate@?$cRZAllocator@UcTSSimLoopObjectTime@@@@QAEXPAUcTSSimLoopObjectTime@@I@Z": "a0d1a9d1"
   },
   "profile": "cpp"
@@ -22541,6 +22589,7 @@
  "src/TS/cTSSkinCatalog.cpp": {
   "category": "game",
   "functions": {
+   "??8cSkinID@nTSCASCore@@QBE_NABU01@@Z": "a04f5de0",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$cSkinEntryRef@VcITSBodyOption@nTSCASCore@@@nTSCASCore@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$cSkinEntryRef@VcITSHairTone@nTSCASCore@@@nTSCASCore@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$cSkinEntryRef@VcITSMeshOverlay@nTSCASCore@@@nTSCASCore@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
@@ -22603,6 +22652,7 @@
   "category": "game",
   "functions": {
    "??1?$vector@V?$cRZAutoRefCount@VcITSSlotDescriptor@@@@V?$allocator@V?$cRZAutoRefCount@VcITSSlotDescriptor@@@@@std@@@std@@QAE@XZ": "a014c060",
+   "??4?$vector@V?$cRZAutoRefCount@VcITSSlotDescriptor@@@@V?$allocator@V?$cRZAutoRefCount@VcITSSlotDescriptor@@@@@std@@@std@@QAEAAV01@ABV01@@Z": "a01746c0",
    "??_GcTSSlotLoader@@UAEPAXI@Z": "a04daee0",
    "?LoadJustDescriptors@cTSSlotLoader@@UAE_NF@Z": "a04dbdb0",
    "?QueryInterface@cTSSlotLoader@@UAE_NIPAPAX@Z": "a04dbf30",
@@ -22745,23 +22795,31 @@
   "category": "game",
   "functions": {
    "??$erase@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QBDUcStringEntry@@@std@@@std@@@std@@@std@@$0A@@?$_Hash@V?$_Umap_traits@PBDUcStringEntry@@V?$_Uhash_compare@PBDUcStringHash@@UcStringEqual@@@std@@V?$allocator@U?$pair@QBDUcStringEntry@@@std@@@3@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QBDUcStringEntry@@@std@@@std@@@std@@@1@V21@@Z": "a0cd8da0",
+   "??1?$_Hash@V?$_Umap_traits@PBDUcStringEntry@@V?$_Uhash_compare@PBDUcStringHash@@UcStringEqual@@@std@@V?$allocator@U?$pair@QBDUcStringEntry@@@std@@@3@$0A@@std@@@std@@QAE@XZ": "a0472280",
+   "??1?$list@U?$pair@QBDUcStringEntry@@@std@@V?$allocator@U?$pair@QBDUcStringEntry@@@std@@@2@@std@@QAE@XZ": "a01d9890",
    "?GetSharedString@cTSStringPool@@UAEPBDPBD@Z": "a0cd9150",
    "?IsConfigFlagSet@cTSStringPool@@UAE_NW4tConfigFlags@cITSStringPool@@@Z": "a0cd9200",
    "?QueryInterface@cTSStringPool@@UAE_NIPAPAX@Z": "a0cd9210",
    "?QueryInterface@cTSStringPool@@W3AE_NIPAPAX@Z": "a0cd923a",
    "?ReleaseSharedString@cTSStringPool@@UAEXPBD@Z": "a0cd9250",
-   "?SetConfigFlag@cTSStringPool@@UAEXW4tConfigFlags@cITSStringPool@@@Z": "a0cd92c0"
+   "?SetConfigFlag@cTSStringPool@@UAEXW4tConfigFlags@cITSStringPool@@@Z": "a0cd92c0",
+   "?_Tidy@?$list@U?$pair@QBDUcStringEntry@@@std@@V?$allocator@U?$pair@QBDUcStringEntry@@@std@@@2@@std@@AAEXXZ": "a01d9890"
   },
   "locals": {},
   "profile": "cpp"
  },
  "src/TS/cTSStringSet.cpp": {
   "category": "game",
+  "copies": {
+   "??$_Uninitialized_copy_n@PAVcRZString@@V?$allocator@VcRZString@@@std@@@std@@YAPAVcRZString@@PAV1@I0AAV?$allocator@VcRZString@@@0@@Z": "a049ad60"
+  },
   "functions": {
    "??$_Copy_nodes@$0A@@?$_Tree@V?$_Tmap_traits@CV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@@2@$0A@@std@@@std@@IAEPAU?$_Tree_node@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@PAX@1@PAU21@0@Z": "a01ea9d0",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@PAX@1@@Z": "a01eab00",
    "??$_Find_lower_bound@C@?$_Tree@V?$_Tmap_traits@CV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@@2@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@PAX@std@@@1@ABC@Z": "a01eab50",
+   "??$_Uninitialized_copy_n@PAVcRZString@@V?$allocator@VcRZString@@@std@@@std@@YAPAVcRZString@@PAV1@I0AAV?$allocator@VcRZString@@@0@@Z": "a049ad60",
    "??0cTSStringSet@@QAE@XZ": "a01eace0",
+   "??1cTSStringSet@@UAE@XZ": "a01eae50",
    "??4?$map@CV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z": "a01eaf90",
    "??A?$map@CV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@@2@@std@@QAEAAV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@1@ABC@Z": "a01eb050",
    "?AddString@cTSStringSet@@UAEJABVcIGZString@@C@Z": "a01eb550",
@@ -22790,6 +22848,7 @@
    "??__FsEmpty@?1??GetString@cTSStringSet@@UAEABVcRZString@@JC@Z@YAXXZ": "a0d90890",
    "?sEmpty@?1??GetString@cTSStringSet@@UAEABVcRZString@@JC@Z@4V3@A": "a0ff25fc",
    "__ehhandler$??$_Copy_nodes@$0A@@?$_Tree@V?$_Tmap_traits@CV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@@2@$0A@@std@@@std@@IAEPAU?$_Tree_node@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@PAX@1@PAU21@0@Z": "a0d1d925",
+   "__ehhandler$??$_Uninitialized_copy_n@PAVcRZString@@V?$allocator@VcRZString@@@std@@@std@@YAPAVcRZString@@PAV1@I0AAV?$allocator@VcRZString@@@0@@Z": "a0d3376d",
    "__ehhandler$??0cTSStringSet@@QAE@XZ": "a0d1d96b",
    "__ehhandler$??A?$map@CV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@@2@@std@@QAEAAV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@1@ABC@Z": "a0d1d98d",
    "__ehhandler$?Copy@cTSStringSet@@UAEXPAVcITSStringSet@@@Z": "a0d18c5d",
@@ -22836,7 +22895,8 @@
    "?Height@cTSTestMap@@UAEMMM@Z": "a0bd97d0",
    "?PointInMap@cTSTestMap@@UAE_NMM@Z": "a0bd9960",
    "?QueryInterface@cTSTestMap@@UAE_NIPAPAX@Z": "a0bd99d0",
-   "?WaterLevel@cTSTestMap@@UAEMXZ": "a0bd9b70"
+   "?WaterLevel@cTSTestMap@@UAEMXZ": "a0bd9b70",
+   "_sqrtf": "a05a9eb0"
   },
   "locals": {},
   "profile": "cpp"
@@ -22909,6 +22969,7 @@
    "??1?$vector@UcTSReward@@V?$allocator@UcTSReward@@@std@@@std@@QAE@XZ": "a0cb7470",
    "??1cSkinFamilyIdFragmentFilter@@UAE@XZ": "a0cb74f0",
    "??1cTSTradeableRewardsService@@UAE@XZ": "a0cb7540",
+   "??_GcSkinFamilyIdFragmentFilter@@UAEPAXI@Z": "a0cb7650",
    "?AppendCode@cTSTradeableRewardsService@@QAE_NABVcIGZString@@@Z": "a0cb8ab0",
    "?ConvertTextToWide@cTSTradeableRewardsService@@QAE_NABVcIGZString@@PA_WK@Z": "a0cb8350",
    "?ConvertWideToText@cTSTradeableRewardsService@@QAE_NPB_WKAAVcIGZString@@@Z": "a0cb8bc0",
@@ -22939,6 +23000,7 @@
    "__ehhandler$??0cTSTradeableRewardsService@@QAE@XZ": "a0d89ab3",
    "__ehhandler$??1cSkinFamilyIdFragmentFilter@@UAE@XZ": "a0d18e90",
    "__ehhandler$??1cTSTradeableRewardsService@@UAE@XZ": "a0d18e90",
+   "__ehhandler$??_GcSkinFamilyIdFragmentFilter@@UAEPAXI@Z": "a0d18e90",
    "__ehhandler$?ConvertTextToWide@cTSTradeableRewardsService@@QAE_NABVcIGZString@@PA_WK@Z": "a0d1967d",
    "__ehhandler$?ConvertWideToText@cTSTradeableRewardsService@@QAE_NPB_WKAAVcIGZString@@@Z": "a0d1967d",
    "__ehhandler$?GetRewardsInfo@cTSTradeableRewardsService@@UAEIAAV?$vector@V?$cAutoPtr@VcITSTradeableRewardInfo@@@@V?$allocator@V?$cAutoPtr@VcITSTradeableRewardInfo@@@@@std@@@std@@I@Z": "a0d89b24",
@@ -22946,7 +23008,7 @@
    "__ehhandler$?SaveCode@cTSTradeableRewardsService@@QAE_NJ@Z": "a0d23aad",
    "__ehhandler$?UnlockRandomReward@cTSTradeableRewardsService@@UAEJXZ": "a0d89be5"
   },
-  "profile": "cpp"
+  "profile": "cpp_ob1"
  },
  "src/TS/cTSTreeConstant.cpp": {
   "category": "game",
@@ -23007,6 +23069,7 @@
   "category": "game",
   "functions": {
    "??$_Assign_counted_range@PAE@?$vector@EV?$allocator@E@std@@@std@@AAEXPAEI@Z": "a041bb70",
+   "??$_Memcmp_ranges@PBEPBE@std@@YAHPBE00@Z": "a0cc7c60",
    "??_GcTSTreeProperties@@UAEPAXI@Z": "a041be70",
    "?Copy@cTSTreeProperties@@UAEXPAVcITSTreeProperties@@@Z": "a041bfb0",
    "?CountLabels@cTSTreeProperties@@UAEJJ@Z": "a041c0b0",
@@ -23052,6 +23115,7 @@
    "?GetMaxIterations@cTSTreeSim@@UAEJXZ": "a0577360",
    "?GetNthElem@cTSTreeSim@@UAEPAVcITSTreeStackElem@@F@Z": "a0577370",
    "?HandleBreakpoint@cTSTreeSim@@UAEXPAVcITSTreeStackElem@@PAVcITSBehaviorNode@@@Z": "a0577810",
+   "?InternalSimulate@cTSTreeSim@@UAE_NJ_N0@Z": "a0577890",
    "?IsExecutingInMainSim@cTSTreeSim@@UAE_NXZ": "a05772b0",
    "?IsStackEmpty@cTSTreeSim@@UAE_NXZ": "a05761f0",
    "?QueryInterface@cTSTreeSim@@UAE_NIPAPAX@Z": "a0577af0",
@@ -23063,7 +23127,8 @@
    "?sInMainSim@cTSTreeSim@@UAE_NXZ": "a05779b0"
   },
   "locals": {
-   "__ehhandler$?GetCurrentPrimitive@cTSTreeSim@@UAEFXZ": "a0d48ba5"
+   "__ehhandler$?GetCurrentPrimitive@cTSTreeSim@@UAEFXZ": "a0d48ba5",
+   "__ehhandler$?InternalSimulate@cTSTreeSim@@UAE_NJ_N0@Z": "a0d48bf0"
   },
   "profile": "cpp"
  },
@@ -23179,6 +23244,7 @@
  "src/TS/cTSTreeTableEntry.cpp": {
   "category": "game",
   "functions": {
+   "??$_Destroy_range@V?$allocator@V?$vector@UTreeItem@@V?$allocator@UTreeItem@@@std@@@std@@@std@@@std@@YAXPAV?$vector@UTreeItem@@V?$allocator@UTreeItem@@@std@@@0@QAV10@AAV?$allocator@V?$vector@UTreeItem@@V?$allocator@UTreeItem@@@std@@@std@@@0@@Z": "a02b3670",
    "??_GcTSTreeTableEntry@@UAEPAXI@Z": "a04312e0",
    "?ClearAds@cTSTreeTableEntry@@UAEXXZ": "a04318c0",
    "?GetItemCount@cTSTreeTableEntry@@UAEHH@Z": "a04333d0",
@@ -23270,6 +23336,7 @@
    "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QAVcIGZWin@@V?$cRefHolder@VcIGZUnknown@@@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QAVcIGZWin@@V?$cRefHolder@VcIGZUnknown@@@@@std@@@std@@@std@@@0@0ABV10@@Z": "a0141b97",
    "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??1?$pair@QAVcIGZWin@@V?$cRefHolder@VcIGZUnknown@@@@@std@@QAE@XZ": "a06f8587",
    "??4?$cRefHolder@VcITSProgressDisplay@@@@QAEAAV0@PAVcITSProgressDisplay@@@Z": "a0142080",
    "??4?$cRefHolder@VcITSTutorialDialog@@@@QAEAAV0@PAVcITSTutorialDialog@@@Z": "a0142080",
    "??4?$cRefHolder@VcITSTutorialEpisodeInfo@@@@QAEAAV0@PAVcITSTutorialEpisodeInfo@@@Z": "a0142080",
@@ -23302,6 +23369,7 @@
    "?clear@?$vector@V?$cRefHolder@VcITSSimFragment@@@@V?$allocator@V?$cRefHolder@VcITSSimFragment@@@@@std@@@std@@QAEXXZ": "a0225aac"
   },
   "locals": {
+   "__ehhandler$??1?$pair@QAVcIGZWin@@V?$cRefHolder@VcIGZUnknown@@@@@std@@QAE@XZ": "a0d18e90",
    "__ehhandler$??_G?$cRefHolder@VcITSSimFragment@@@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$??_G?$pair@QAVcIGZWin@@V?$cRefHolder@VcIGZUnknown@@@@@std@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?PlayEpisode@cTSTutorialManager@@UAE_NPAVcITSTutorialEpisodeInfo@@K@Z": "a0d2226f",
@@ -23420,6 +23488,8 @@
  "src/TS/cTSUIBitmapManager.cpp": {
   "category": "game",
   "functions": {
+   "??$?0U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@PAX@std@@@1@$$QAU?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@1@@Z": "a0724607",
+   "??$_Emplace@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@@?$list@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@V?$allocator@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@@2@@std@@QAEPAU?$_List_node@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@PAX@1@QAU21@$$QAU?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@1@@Z": "a0724650",
    "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@PAX@std@@@1@PAU01@@Z": "a05ff64c",
    "??_GcTSUIBitmapManager@@UAEPAXI@Z": "a0724812",
    "?GZUIScriptLoadString@cTSUIBitmapManager@@UAEPAVcIGZString@@ABUcGZPersistResourceKey@@@Z": "a0724bcc",
@@ -23433,6 +23503,7 @@
    "?erase@?$list@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@V?$allocator@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@@2@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@@std@@@std@@@2@@Z": "a07250f5"
   },
   "locals": {
+   "__ehhandler$??$?0U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@U?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@std@@PAX@std@@@1@$$QAU?$pair@UcGZPersistResourceKey@@PAVcIGZBitmapImage@@@1@@Z": "a0d4ca2d",
    "__ehhandler$?GZUIScriptLoadString@cTSUIBitmapManager@@UAE_NABUcGZPersistResourceKey@@AAVcIGZString@@@Z": "a0d1f6bd",
    "__ehhandler$?Init@cTSUIBitmapManager@@UAE_NXZ": "a0d1bd7d",
    "__ehhandler$?Shutdown@cTSUIBitmapManager@@UAE_NXZ": "a0d1bd7d"
@@ -23545,11 +23616,13 @@
    "??$_Partition_by_median_guess_unchecked@PAV?$cAutoPtr@VcITSSimFragment@@@@V<lambda_bd088bc3df043d363a39df9bd862ad49>@@@std@@YA?AU?$pair@PAV?$cAutoPtr@VcITSSimFragment@@@@PAV1@@0@PAV?$cAutoPtr@VcITSSimFragment@@@@0V<lambda_bd088bc3df043d363a39df9bd862ad49>@@@Z": "a0720041",
    "??$_Pop_heap_hole_unchecked@PAV?$cAutoPtr@VcITSSimFragment@@@@V1@V<lambda_bd088bc3df043d363a39df9bd862ad49>@@@std@@YAXPAV?$cAutoPtr@VcITSSimFragment@@@@00$$QAV1@V<lambda_bd088bc3df043d363a39df9bd862ad49>@@@Z": "a07202e0",
    "??$_Push_heap_by_index@PAV?$cAutoPtr@VcITSSimFragment@@@@V1@V<lambda_bd088bc3df043d363a39df9bd862ad49>@@@std@@YAXPAV?$cAutoPtr@VcITSSimFragment@@@@HH$$QAV1@V<lambda_bd088bc3df043d363a39df9bd862ad49>@@@Z": "a0720379",
+   "??$_Try_emplace@ABUcGZPersistResourceKey@@$$V@?$map@UcGZPersistResourceKey@@V?$cAutoPtr@VcIGZUnknown@@@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@V?$cAutoPtr@VcIGZUnknown@@@@@std@@@4@@std@@AAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$cAutoPtr@VcIGZUnknown@@@@@std@@PAX@std@@_N@1@ABUcGZPersistResourceKey@@@Z": "a07204c3",
    "??$_Try_emplace@UcGZPersistResourceKey@@$$V@?$map@UcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@@3@@std@@AAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@PAX@std@@_N@1@$$QAUcGZPersistResourceKey@@@Z": "a072054f",
    "??$_Uninitialized_copy_n@PAV?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@YAPAV?$cAutoPtr@VcITSSimFragment@@@@PAV1@I0AAV?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@0@@Z": "a06e2cc8",
    "??$sort@V?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@V<lambda_bd088bc3df043d363a39df9bd862ad49>@@@std@@YAXV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@0@0V<lambda_bd088bc3df043d363a39df9bd862ad49>@@@Z": "a07205db",
    "??$swap@V?$cAutoPtr@VcITSSimFragment@@@@$0A@@std@@YAXAAV?$cAutoPtr@VcITSSimFragment@@@@0@Z": "a07205fb",
    "??0cTSUICollectionsSupport@@QAE@XZ": "a0720660",
+   "??1?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$cAutoPtr@VcIGZUnknown@@@@@std@@PAX@std@@@std@@@std@@QAE@XZ": "a05f23a6",
    "??1?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@PAX@std@@@std@@@std@@QAE@XZ": "a07206de",
    "??4?$cAutoPtr@VcITSResource@@@@QAEAAV0@PAVcITSResource@@@Z": "a0142080",
    "??4?$cAutoPtr@VcITSSimFragment@@@@QAEAAV0@PAVcITSSimFragment@@@Z": "a0142080",
@@ -23567,6 +23640,7 @@
    "?GetCollectionBins@cTSUICollectionsSupport@@UAE_NPAV?$vector@V?$cAutoPtr@VcITSBinInfo@@@@V?$allocator@V?$cAutoPtr@VcITSBinInfo@@@@@std@@@std@@PAVcITSBinFilter@@_N@Z": "a07211a8",
    "?GetCollectionBinsByType@cTSUICollectionsSupport@@UAE_NPAV?$vector@V?$cAutoPtr@VcITSBinInfo@@@@V?$allocator@V?$cAutoPtr@VcITSBinInfo@@@@@std@@@std@@I@Z": "a072116b",
    "?GetCollectionFragments@cTSUICollectionsSupport@@UAEPAV?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@PAVcITSBinInfo@@@Z": "a07211f8",
+   "?GetIcon@cTSUICollectionsSupport@@UAEPAXI@Z": "a07212aa",
    "?GetIconCount@cTSUICollectionsSupport@@UAEJXZ": "a07213c3",
    "?GetIconResourceKey@cTSUICollectionsSupport@@UAE_NIAAUcGZPersistResourceKey@@@Z": "a07213cd",
    "?GetKeyFromProduct@cTSUICollectionsSupport@@UAE_NPAXAAUcGZPersistResourceKey@@@Z": "a0721e69",
@@ -23611,6 +23685,7 @@
    "__ehhandler$??_G?$cAutoPtr@VcITSSimFragment@@@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$??_G?$pair@$$CBUcGZPersistResourceKey@@V?$cAutoPtr@VcIGZUnknown@@@@@std@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?CreateTSUICollectionsSupport@@YAPAVcITSUICollectionsSupport@@XZ": "a0d2220b",
+   "__ehhandler$?GetIcon@cTSUICollectionsSupport@@UAEPAXI@Z": "a0d60415",
    "__ehhandler$?InitBinCache@cTSUICollectionsSupport@@QAEXXZ": "a0d6044f",
    "__ehhandler$?deallocate@?$cRZAllocator@V?$cAutoPtr@VcITSBinInfo@@@@@@QAEXPAV?$cAutoPtr@VcITSBinInfo@@@@I@Z": "a0d1a9d1"
   },
