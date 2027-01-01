@@ -107,7 +107,12 @@ struct cViewerRef : public cServiceRef {  // guess
 
 struct cFrame {  // guess
     cRZAutoRefCount<cISceneNode> mNode;
-    uint32 mUnknown;
+    bool mFlag;
+};
+
+struct cFrameSamples {  // guess
+    void Clear(bool all);  // guess
+    char mData[0xc];       // guess
 };
 
 class cSceneManager : public cIGZUnknown {
@@ -134,9 +139,9 @@ public:
     virtual int GetFirstFrame();  // guess
     virtual int GetLastFrame();   // guess
     virtual void Scene21();
-    virtual bool GetFrameBoundFlag(int frame);  // guess
-    virtual void Scene23(); virtual void Scene24(); virtual void Scene25(); virtual void Scene26();
-    virtual void Scene27(); virtual void Scene28(); virtual void Scene29(); virtual void Scene30();
+    virtual bool FrameFlag(int frame);  // guess
+    virtual void Scene23(); virtual void Scene24(); virtual void Scene25(); virtual void ResetSamples();
+    virtual void Scene27(); virtual void Scene28(); virtual float AverageFrameMs(); virtual void Scene30();
     virtual void Scene31();
     virtual void InsertFrame(bool atBack, int frame);  // guess
     virtual void RemoveFrame(bool atBack);             // guess
@@ -151,7 +156,12 @@ public:
     cRZString mTitleLine;                        // guess
     cRZString mFrameLines[7];                    // guess
     cRZString mSummaryLine;                      // guess
-    char mUnknown168[0x58];                      // guess
+    char mUnknown168[0x40];                      // guess
+    bool mResetFlag;                             // 0x1a8 guess
+    char mPad1a9[3];                             // guess
+    cFrameSamples mSamples;                      // 0x1ac guess
+    int mUnknown1b8;                             // guess
+    int mUnknown1bc;                             // guess
     __int64 mTimes[100];                      // guess
     char mUnknown4e0[0x3c];                      // guess
     cWinPtr<cIGZUnknown> mStatistics;              // guess
@@ -241,7 +251,7 @@ void cSceneManager::AddNode(cISceneNode* node) {
 }
 
 void cSceneManager::AddNodeToFrame(cISceneNode* node, int frame) {
-    nGZSceneGraph::SetBoundFlagInTree(node, GetFrameBoundFlag(frame), false, false, -1, -1);
+    nGZSceneGraph::SetBoundFlagInTree(node, FrameFlag(frame), false, false, -1, -1);
     mFrames[frame - mFirstFrame].mNode->AddChild(node);
 }
 
@@ -266,6 +276,39 @@ void cSceneManager::SetFrameBoundFlag(int frame, int flag, int mask) {
 
 void cSceneManager::SetStatsSink(cIGZUnknown* sink) {
     mStatsSink = sink;
+}
+
+bool cSceneManager::Init() {
+    mStopwatch.Start();
+    for (int i = 0; i < 100; i++)
+        mTimes[i] = 0;
+    cIGZRealtimeDebugDisplay* display = GetRealtimeDebugDisplay();
+    if (display) {
+        display->AddLine(&mTitleLine);
+        display->AddLine(&mFrameLines[0]);
+        display->AddLine(&mSummaryLine);
+    }
+    cITSResourceFactory* factory = GetResourceFactory();
+    factory->CreateInstance(0xfa2e6efa, 0x7a2e6d6f, mStatistics.AsPPVoid());
+    return true;
+}
+
+bool cSceneManager::FrameFlag(int frame) {
+    return mFrames[frame - mFirstFrame].mFlag;
+}
+
+float cSceneManager::AverageFrameMs() {
+    unsigned __int64 total = 0;
+    for (int i = 0; i < 100; i++)
+        total += mTimes[i];
+    return (float)((double)total / 100000.0);
+}
+
+void cSceneManager::ResetSamples() {
+    mResetFlag = true;
+    mSamples.Clear(false);
+    mUnknown1b8 = 0;
+    mUnknown1bc = 0;
 }
 
 }  // namespace nTSSG

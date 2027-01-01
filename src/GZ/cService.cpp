@@ -170,6 +170,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual bool Init();
     virtual bool Shutdown();
     virtual void AddFormatter(const char* name);
     virtual void SetFormat(const char* name, const char* first, const char* second);
@@ -177,6 +178,7 @@ public:
     virtual void AddFilter(const char* name);
     virtual bool QueryOutput(const char* name, void** out);
     virtual bool RemoveOutput(const char* name);
+    virtual void Log14();
     virtual void SetOutputValue12(const char* name, long value);
     virtual void SetOutputFilter(const char* name, const char* filterName);
     virtual void SetOutputFormatter(const char* name, const char* formatterName);
@@ -219,6 +221,14 @@ bool cService::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
+bool cService::Init() {
+    if (!mbRegistered) {
+        GetServiceManager()->AddToTick(this);
+        mbRegistered = true;
+    }
+    return true;
+}
+
 bool cService::Shutdown() {
     StopOutputThread();
     if (mbRegistered) {
@@ -231,6 +241,12 @@ bool cService::Shutdown() {
     mFormatters.clear();
     mLock.Unlock();
     return true;
+}
+
+void cService::Log14() {
+    mLock.Lock();
+    mOutputs.clear();
+    mLock.Unlock();
 }
 
 void cService::Flush() {
