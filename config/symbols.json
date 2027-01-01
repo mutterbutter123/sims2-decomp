@@ -6082,6 +6082,7 @@
  "??_7cTSAudioAmbienceGlobalPrimitiveIsWinter@@6B@": "a0dac204",
  "??_7cTSAudioAmbienceGlobalPrimitiveLightOfDay@@6B@": "a0dabf34",
  "??_7cTSAudioAmbienceGlobalPrimitiveNoPrecipitation@@6B@": "a0dac1dc",
+ "??_7cTSAudioAmbienceGlobalPrimitiveOutside@@6B@": "a0dac3e4",
  "??_7cTSAudioAmbienceGlobalPrimitivePondFrozen@@6B@": "a0dac344",
  "??_7cTSAudioAmbienceGlobalPrimitivePondNotFrozen@@6B@": "a0dac36c",
  "??_7cTSAudioAmbienceGlobalPrimitiveTimeOfDay@@6B@": "a0dabf0c",

@@ -14306,9 +14306,12 @@
  "src/TS/cTSAudioAmbienceGlobalPrimitiveOutside.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSAudioAmbienceGlobalPrimitiveOutside@@UAE@XZ": "a0234cf5",
    "??_GcTSAudioAmbienceGlobalPrimitiveOutside@@UAEPAXI@Z": "a023512e"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSAudioAmbienceGlobalPrimitiveOutside@@UAE@XZ": "a0d18e90"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSAudioAmbienceGlobalPrimitivePondFrozen.cpp": {
