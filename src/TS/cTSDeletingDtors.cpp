@@ -529,6 +529,8 @@ template <class T0>
 class cBoundT {
 public:
     cBoundT();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
     virtual ~cBoundT();
 
     char mUnknown04[0x2c];  // guess
@@ -540,6 +542,21 @@ namespace nGZCompGeom {
 template <class T0>
 // Not matching yet
 cBoundT<T0>::cBoundT() {}
+
+template <>
+bool cBoundT<cITriangleSetShape>::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+    case 1:
+    case 0x1ce54fd0:
+    case 0x5ce57549:
+    case 0xfcfe5320:
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
 }
 
 namespace nGZSceneDBAnim {

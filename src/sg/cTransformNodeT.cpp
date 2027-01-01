@@ -736,6 +736,8 @@ template cRenderableNodeT<cIViewerRefNodeRecursive, cViewerRefNodeRecursiveImpl>
 
 template uint32 cCompositionTreeNodeT<cICompositionTreeNode, cCompositionTreeNodeImpl>::NumAttributes();
 template nGZEvent::cAttributeIDList cCompositionTreeNodeT<cICompositionTreeNode, cCompositionTreeNodeImpl>::AttributeIDs();
+template uint32 cTransformNodeT<cIViewerRefNodeRecursive, cViewerRefNodeRecursiveImpl>::NumAttributes();
+template nGZEvent::cAttributeIDList cTransformNodeT<cIViewerRefNodeRecursive, cViewerRefNodeRecursiveImpl>::AttributeIDs();
 template uint32 cTransformNodeT<cITransformNode, cTransformNodeImpl>::NumAttributes();
 template nGZEvent::cAttributeIDList cTransformNodeT<cITransformNode, cTransformNodeImpl>::AttributeIDs();
 template uint32 cShapeRefNodeT<cIShapeRefNode, cShapeRefNodeImpl>::NumAttributes();
