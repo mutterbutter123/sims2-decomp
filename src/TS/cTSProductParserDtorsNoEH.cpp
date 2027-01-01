@@ -110,6 +110,11 @@ public:
     virtual ~cTSProductRoofParser();
 };
 
+class cTSProductUserToolProxyParser : public cTSProductParser {
+public:
+    virtual ~cTSProductUserToolProxyParser();
+};
+
 class cTSProductRoofPatternParser : public cTSProduct32BitGUIDParser {
 public:
     virtual ~cTSProductRoofPatternParser();
@@ -152,5 +157,9 @@ cTSProductTerrainPaintParser::~cTSProductTerrainPaintParser() {
 }
 
 cTSProductTerrainSculptBrushParser::~cTSProductTerrainSculptBrushParser() {
+    mServiceData.Shutdown();
+}
+
+cTSProductUserToolProxyParser::~cTSProductUserToolProxyParser() {
     mServiceData.Shutdown();
 }

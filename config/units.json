@@ -1192,6 +1192,17 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZCanvas.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetClientRect@cGZCanvas@nGZGraphic4@@UAEPAUcRZRect@@PAU3@@Z": "a01496c0",
+   "?PostWindowMessage@cGZCanvas@nGZGraphic4@@UAE_NPAVcIGZCanvasMessage@@@Z": "a0149d80",
+   "?SetTitle@cGZCanvas@nGZGraphic4@@UAEXPAVcIGZString@@@Z": "a014a240",
+   "?Shutdown@cGZCanvas@nGZGraphic4@@UAE_NXZ": "a014a280"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZClipboardManager.cpp": {
   "category": "game",
   "functions": {
@@ -20378,7 +20389,8 @@
    "??1cTSProductRoofParser@@UAE@XZ": "a0c1d5d9",
    "??1cTSProductRoofPatternParser@@UAE@XZ": "a0c1dad6",
    "??1cTSProductTerrainPaintParser@@UAE@XZ": "a0c19779",
-   "??1cTSProductTerrainSculptBrushParser@@UAE@XZ": "a0c191b5"
+   "??1cTSProductTerrainSculptBrushParser@@UAE@XZ": "a0c191b5",
+   "??1cTSProductUserToolProxyParser@@UAE@XZ": "a0c1e206"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -23616,6 +23628,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolSledgeHammer.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolSledgeHammer@@UAEPAXI@Z": "a06af38b"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolStairsRailing.cpp": {
   "category": "game",
   "functions": {
@@ -25637,6 +25657,31 @@
   },
   "locals": {
    "__ehhandler$?GetUIResource@@YA_NIIPAPAXI@Z": "a0d1e5fd"
+  },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cAlbum.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@V?$cRZAutoRefCount@VcITSPlaylistTrack@@@@@std@@@std@@YAXPAV?$cRZAutoRefCount@VcITSPlaylistTrack@@@@QAV1@AAV?$allocator@V?$cRZAutoRefCount@VcITSPlaylistTrack@@@@@0@@Z": "a02226cc",
+   "??_G?$cRZAutoRefCount@VcITSPlaylistTrack@@@@QAEPAXI@Z": "a021450d",
+   "??_GcAlbum@nTSUI@@UAEPAXI@Z": "a0608e09",
+   "?AddEntry@cAlbum@nTSUI@@UAE_NPAVcITSPlaylistTrack@@H@Z": "a0608f2e",
+   "?ClearEntries@cAlbum@nTSUI@@UAE_NXZ": "a060c348",
+   "?CreateEntry@cAlbum@nTSUI@@UAE_NH@Z": "a0608e8b",
+   "?GetEntry@cAlbum@nTSUI@@UAEPAVcITSPlaylistTrack@@I@Z": "a060a599",
+   "?QueryInterface@cAlbum@nTSUI@@UAE_NIPAPAX@Z": "a060b168",
+   "?Release@cAlbum@nTSUI@@UAEIXZ": "a060bad8",
+   "?RemoveEntry@cAlbum@nTSUI@@UAE_NH@Z": "a060c35b",
+   "?_Xrange@?$vector@V?$cRZAutoRefCount@VcITSPlaylistTrack@@@@V?$allocator@V?$cRZAutoRefCount@VcITSPlaylistTrack@@@@@std@@@std@@CAXXZ": "a01ef450",
+   "?at@?$vector@V?$cRZAutoRefCount@VcITSPlaylistTrack@@@@V?$allocator@V?$cRZAutoRefCount@VcITSPlaylistTrack@@@@@std@@@std@@QAEAAV?$cRZAutoRefCount@VcITSPlaylistTrack@@@@I@Z": "a060d971",
+   "?clear@?$vector@V?$cRZAutoRefCount@VcITSPlaylistTrack@@@@V?$allocator@V?$cRZAutoRefCount@VcITSPlaylistTrack@@@@@std@@@std@@QAEXXZ": "a0225aac",
+   "?erase@?$vector@V?$cRZAutoRefCount@VcITSPlaylistTrack@@@@V?$allocator@V?$cRZAutoRefCount@VcITSPlaylistTrack@@@@@std@@@std@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@V?$cRZAutoRefCount@VcITSPlaylistTrack@@@@@std@@@std@@@2@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@V?$cRZAutoRefCount@VcITSPlaylistTrack@@@@@std@@@std@@@2@@Z": "a0603b26"
+  },
+  "locals": {
+   "__ehhandler$??_G?$cRZAutoRefCount@VcITSPlaylistTrack@@@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?AddEntry@cAlbum@nTSUI@@UAE_NPAVcITSPlaylistTrack@@H@Z": "a0d1ff9d",
+   "__ehhandler$?CreateEntry@cAlbum@nTSUI@@UAE_NH@Z": "a0d2005d"
   },
   "profile": "cpp_size"
  },
@@ -31295,6 +31340,7 @@
  "src/TSUI/cTSWinProcManageBizDialog.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcManageBusinessDialog@@UAE@XZ": "a06f506e",
    "??_GcTSWinProcManageBusinessDialog@@UAEPAXI@Z": "a06f50ce",
    "?AddRef@cTSWinProcManageBusinessDialog@@UAEIXZ": "a06f50ed",
    "?AddRef@cTSWinProcManageBusinessDialog@@W3AEIXZ": "a06f50f5",
@@ -31310,7 +31356,9 @@
    "?SetObject@cTSWinProcManageBusinessDialog@@UAEXPAVcITSObject@@I@Z": "a06f5209",
    "?onCommand@cTSWinProcManageBusinessDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f5264"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinProcManageBusinessDialog@@UAE@XZ": "a0d18e90"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcManageGroups.cpp": {
