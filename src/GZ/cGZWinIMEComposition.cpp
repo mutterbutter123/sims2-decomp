@@ -321,7 +321,6 @@ void cGZWinIMEComposition::SetCompositionCaretPosition(cGZIMECompositionStringDa
     }
 }
 
-// Not matching yet
 bool cGZWinIMEComposition::DoMessage(cGZMessage& message) {
     switch (message.mType) {
     case 0x2ac44c1b:
