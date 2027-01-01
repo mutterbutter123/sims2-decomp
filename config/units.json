@@ -11096,6 +11096,18 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/c3DArray.cpp": {
+  "category": "game",
+  "functions": {
+   "??_G?$c3DArray@M@nTSWorld@@UAEPAXI@Z": "a0d0bd60",
+   "??_G?$c3DArray@VcAwningTile@nTSWorld@@@nTSWorld@@UAEPAXI@Z": "a0d0be00",
+   "??_G?$c3DArray@VcDeckFoundationMarkerTile@cWorldDB@nTSWorld@@@nTSWorld@@UAEPAXI@Z": "a0d0be70",
+   "??_G?$c3DArray@VcFloorPatternRotationTile@cWorldDB@nTSWorld@@@nTSWorld@@UAEPAXI@Z": "a0d0bee0",
+   "??_G?$c3DArray@VcFloorPatternStorageTile@cWorldDB@nTSWorld@@@nTSWorld@@UAEPAXI@Z": "a0d0bf50"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cBuildModeCheats.cpp": {
   "category": "game",
   "functions": {
@@ -12200,6 +12212,39 @@
   },
   "locals": {},
   "profile": "cpp_size"
+ },
+ "src/TS/cInterfaceQueries.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cBlurredRenderTarget@nTSSG@@UAE_NIPAPAX@Z": "a03cab40",
+   "?QueryInterface@cDeviceResourceManagerDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a017b7d0",
+   "?QueryInterface@cDeviceStateDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a017dc50",
+   "?QueryInterface@cDisplayMonitorW32@nGZGraphic4@@UAE_NIPAPAX@Z": "a01547b0",
+   "?QueryInterface@cFencePostAddSpec@nTSWorld@@UAE_NIPAPAX@Z": "a0816c00",
+   "?QueryInterface@cFloorElevationChange@nTSWorld@@UAE_NIPAPAX@Z": "a0d11260",
+   "?QueryInterface@cFloorPatternChange@nTSWorld@@UAE_NIPAPAX@Z": "a0d112a0",
+   "?QueryInterface@cFloorVisibilityChange@nTSWorld@@UAE_NIPAPAX@Z": "a0d112e0",
+   "?QueryInterface@cGZCanvasMessage@nGZGraphic4@@UAE_NIPAPAX@Z": "a0149e60",
+   "?QueryInterface@cGZKeyMessage@nGZGraphic4@@UAE_NIPAPAX@Z": "a0149e90",
+   "?QueryInterface@cGZMouseMessage@nGZGraphic4@@UAE_NIPAPAX@Z": "a0149ec0",
+   "?QueryInterface@cPatternBrush@nGZGraphic4@@UAE_NIPAPAX@Z": "a0153f20",
+   "?QueryInterface@cPixelFormatIterator@nGZGraphic4@@UAE_NIPAPAX@Z": "a015fc40",
+   "?QueryInterface@cPoolSpec@nTSWorld@@UAE_NIPAPAX@Z": "a0811dc0",
+   "?QueryInterface@cRoofVisibilityChange@nTSWorld@@UAE_NIPAPAX@Z": "a080f330",
+   "?QueryInterface@cShaderProgramInputsDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a0176bc0",
+   "?QueryInterface@cShaderProgramsManagerDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a0176bf0",
+   "?QueryInterface@cStateBlockDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a017dc80",
+   "?QueryInterface@cTSSimDNA@nTSGenetics@@UAE_NIPAPAX@Z": "a04fb6a0",
+   "?QueryInterface@cTerrainElevationChange@nTSWorld@@UAE_NIPAPAX@Z": "a0d11320",
+   "?QueryInterface@cVertexFormat@nGZGraphic4@@UAE_NIPAPAX@Z": "a016dcd0",
+   "?QueryInterface@cVertexFormatsManager@nGZGraphic4@@UAE_NIPAPAX@Z": "a016dd00",
+   "?QueryInterface@cVertexLayer@nTSWorld@@UAE_NIPAPAX@Z": "a0d14a00",
+   "?QueryInterface@cWallAddSpec@nTSWorld@@UAE_NIPAPAX@Z": "a0816c80",
+   "?QueryInterface@cWallPatternChange@nTSWorld@@UAE_NIPAPAX@Z": "a0816cc0",
+   "?QueryInterface@cWallRemoveSpec@nTSWorld@@UAE_NIPAPAX@Z": "a0816d00"
+  },
+  "locals": {},
+  "profile": "cpp"
  },
  "src/TS/cLogCheats.cpp": {
   "category": "game",
@@ -16165,7 +16210,30 @@
    "??_GcVideoBroadcastChannel@nTSSG@@UAEPAXI@Z": "a03bcb10",
    "??_GcVideoBroadcastReceiver@nTSSG@@UAEPAXI@Z": "a04042f0",
    "??_GcWallLayer@nTSWorld@@UAEPAXI@Z": "a0820060",
-   "??_GcWallVertex@nTSWorld@@UAEPAXI@Z": "a081fe20"
+   "??_GcWallVertex@nTSWorld@@UAEPAXI@Z": "a081fe20",
+   "?QueryInterface@cBlurBrush@nTSSG@@UAE_NIPAPAX@Z": "a03cab10",
+   "?QueryInterface@cChannelUber@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a0a266d0",
+   "?QueryInterface@cFencePostLayer@nTSWorld@@UAE_NIPAPAX@Z": "a0820880",
+   "?QueryInterface@cGZBufferStub@nRZGraphic4@@UAE_NIPAPAX@Z": "a018a8c0",
+   "?QueryInterface@cImageManipDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a016c120",
+   "?QueryInterface@cObjectShadowQueryFilter@nTSSG@@UAE_NIPAPAX@Z": "a02c10c0",
+   "?QueryInterface@cOutlineColorBrush@nGZGraphic4@@UAE_NIPAPAX@Z": "a0153ef0",
+   "?QueryInterface@cQueryAnyStrategy@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0ac6a20",
+   "?QueryInterface@cRayQueryNearerStrategy@nTSSG@@UAE_NIPAPAX@Z": "a02c1090",
+   "?QueryInterface@cShadowViewerFilter@nTSSG@@UAE_NIPAPAX@Z": "a02c1120",
+   "?QueryInterface@cTSGeneticsManager@nTSGenetics@@UAE_NIPAPAX@Z": "a04fb670",
+   "?QueryInterface@cTSHairToneEntry@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7b9a0",
+   "?QueryInterface@cTSMeshOverlayEntry@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7b9f0",
+   "?QueryInterface@cTSPartArchetypeEntry@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7ba40",
+   "?QueryInterface@cTSPartModifierEntry@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7baf0",
+   "?QueryInterface@cTSPartNeutralEntry@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7bb40",
+   "?QueryInterface@cTSPartRegionMaskEntry@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7bb90",
+   "?QueryInterface@cTSSkinEntry@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7bcc0",
+   "?QueryInterface@cTSSkinToneEntry@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7bd70",
+   "?QueryInterface@cTSTextureOverlayEntry@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7bdc0",
+   "?QueryInterface@cTerrainOverlayGeometryBase@nTSSG@@UAE_NIPAPAX@Z": "a03af660",
+   "?QueryInterface@cVertexDeclarationsManagerDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a016e860",
+   "?QueryInterface@cWallLayer@nTSWorld@@UAE_NIPAPAX@Z": "a08200d0"
   },
   "locals": {},
   "profile": "cpp"
@@ -18721,7 +18789,10 @@
    "?Create@cTSTradeableRewardsService@@SAPAV1@XZ": "a0cb7b50",
    "?Create@cTSWinCalloutBox@@SAPAV1@XZ": "a0b6b5d0",
    "?Create@cTSWinListBox@@SAPAV1@XZ": "a0b689b0",
-   "?Create@cWallGraph@nTSWorld@@SAPAV12@XZ": "a0806a30"
+   "?Create@cWallGraph@nTSWorld@@SAPAV12@XZ": "a0806a30",
+   "?QueryInterface@cPathPlanner@nPathPlanner@@UAE_NIPAPAX@Z": "a0203420",
+   "?QueryInterface@cRoomManager@nTSWorld@@UAE_NIPAPAX@Z": "a080bbc0",
+   "?QueryInterface@cTSBodyPartData@nTSCASCore@@UAE_NIPAPAX@Z": "a0cf5ed0"
   },
   "locals": {
    "__ehhandler$?Create@?$cTSCompDescriptionBaseT@UcTSLightDescription@@$0N@@@SAPAV1@XZ": "a0d2d7b4",
@@ -21500,7 +21571,18 @@
    "?Create@cWorldOutsideSupport@nTSWorld@@SAPAVcIWorldOutsideSupport@2@XZ": "a081d980",
    "?Create@cWorldPool@nTSWorld@@SAPAVcIWorldPool@2@XZ": "a0811220",
    "?Create@cWorldRoof@nTSWorld@@SAPAVcIWorldRoof@2@XZ": "a080e5e0",
-   "?Create@cWorldTerrain@nTSWorld@@SAPAVcIWorldTerrain@2@XZ": "a0801f90"
+   "?Create@cWorldTerrain@nTSWorld@@SAPAVcIWorldTerrain@2@XZ": "a0801f90",
+   "?QueryInterface@cLotImposter@nTSSG@@UAE_NIPAPAX@Z": "a036d110",
+   "?QueryInterface@cLotImposterDisplay@nTSSG@@UAE_NIPAPAX@Z": "a02b2090",
+   "?QueryInterface@cLotSkirt@nTSSG@@UAE_NIPAPAX@Z": "a02fba90",
+   "?QueryInterface@cNHoodAutomata@nTSSG@@UAE_NIPAPAX@Z": "a02b5230",
+   "?QueryInterface@cNHoodOccupantManager@nTSSG@@UAE_NIPAPAX@Z": "a02a8da0",
+   "?QueryInterface@cSeasonManager@nTSSG@@UAE_NIPAPAX@Z": "a03373b0",
+   "?QueryInterface@cWorldCurvedPool@nTSWorld@@UAE_NIPAPAX@Z": "a0812f60",
+   "?QueryInterface@cWorldOutsideSupport@nTSWorld@@UAE_NIPAPAX@Z": "a081df10",
+   "?QueryInterface@cWorldPool@nTSWorld@@UAE_NIPAPAX@Z": "a0811e00",
+   "?QueryInterface@cWorldRoof@nTSWorld@@UAE_NIPAPAX@Z": "a080f370",
+   "?QueryInterface@cWorldTerrain@nTSWorld@@UAE_NIPAPAX@Z": "a08032e0"
   },
   "locals": {
    "__ehhandler$?Create@cCameraEffectsSupport@nTSSG@@SAPAVcIGZMessageTarget2@@XZ": "a0d1f194",
@@ -22007,7 +22089,9 @@
    "?Instance@cTSCASCOMDirector@@SAPAV1@XZ": "a0cb5410",
    "?Instance@cTSEffectsCOMDirector@@SAPAV1@XZ": "a0bb4840",
    "?Instance@cTSUICommonCOMDirector@@SAPAV1@XZ": "a0d0ad20",
-   "?Instance@cTextureManager@nGZSceneGraph@@SAPAV12@XZ": "a0ade2e0"
+   "?Instance@cTextureManager@nGZSceneGraph@@SAPAV12@XZ": "a0ade2e0",
+   "?QueryInterface@cPixelFormatsManagerDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a015fc70",
+   "?QueryInterface@cStringPool@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0adf940"
   },
   "locals": {
    "?$TSS0@?1??Instance@cDllCOMDirector@nGZCompGeom@@SAPAV23@XZ@4HA": "a10cab3c",
@@ -25524,7 +25608,24 @@
    "?Create@cTerrain@nTSSG@@SAPAV12@XZ": "a0295800",
    "?Create@cTerrainCutoutObjectManager@nTSSG@@SAPAV12@XZ": "a032ed60",
    "?Create@cTerrainSnowManager@nTSSG@@SAPAV12@XZ": "a031b280",
-   "?Create@cWallManager@nTSSG@@SAPAV12@XZ": "a0300c70"
+   "?Create@cWallManager@nTSSG@@SAPAV12@XZ": "a0300c70",
+   "?QueryInterface@c3DUIManager@nTSSG@@UAE_NIPAPAX@Z": "a037abd0",
+   "?QueryInterface@cAwningManager@nTSSG@@UAE_NIPAPAX@Z": "a0334a40",
+   "?QueryInterface@cCurvedPoolManager@nTSSG@@UAE_NIPAPAX@Z": "a032c570",
+   "?QueryInterface@cDisplayListDynamicRenderStrategyState@nTSSG@@UAE_NIPAPAX@Z": "a0373d20",
+   "?QueryInterface@cFenceManager@nTSSG@@UAE_NIPAPAX@Z": "a0308bc0",
+   "?QueryInterface@cFloor@nTSSG@@UAE_NIPAPAX@Z": "a0292850",
+   "?QueryInterface@cFloorManager@nTSSG@@UAE_NIPAPAX@Z": "a030f8c0",
+   "?QueryInterface@cLightRigManager@nTSSG@@UAE_NIPAPAX@Z": "a02c4020",
+   "?QueryInterface@cLightingManager@nTSSG@@UAE_NIPAPAX@Z": "a02dfda0",
+   "?QueryInterface@cPoolManager@nTSSG@@UAE_NIPAPAX@Z": "a030c3d0",
+   "?QueryInterface@cQueryStrategyManager@nTSSG@@UAE_NIPAPAX@Z": "a02c10f0",
+   "?QueryInterface@cRoofManager@nTSSG@@UAE_NIPAPAX@Z": "a03132c0",
+   "?QueryInterface@cRugManager@nTSSG@@UAE_NIPAPAX@Z": "a0319e90",
+   "?QueryInterface@cShadow@nTSSG@@UAE_NIPAPAX@Z": "a0356880",
+   "?QueryInterface@cShadowManager@nTSSG@@UAE_NIPAPAX@Z": "a02e89a0",
+   "?QueryInterface@cTerrainSnowManager@nTSSG@@UAE_NIPAPAX@Z": "a031b700",
+   "?QueryInterface@cWallManager@nTSSG@@UAE_NIPAPAX@Z": "a0301b40"
   },
   "locals": {
    "__ehhandler$?Create@c3DUIManager@nTSSG@@SAPAV12@XZ": "a0d2e774",
@@ -36650,7 +36751,15 @@
    "?Create@cViewerRefNode@nGZSceneGraph@@SAPAV12@XZ": "a0a65fb0",
    "?Create@cViewerRefNodeRecursive@nGZSceneGraph@@SAPAV12@XZ": "a0a6ac70",
    "?NewCube@cTextureImage@nGZSceneGraph@@SAPAV12@XZ": "a0ab4d30",
-   "?NewTexture@cTextureImage@nGZSceneGraph@@SAPAV12@XZ": "a0ab4e50"
+   "?NewTexture@cTextureImage@nGZSceneGraph@@SAPAV12@XZ": "a0ab4e50",
+   "?QueryInterface@cChannelUberAttribute@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a09f0c70",
+   "?QueryInterface@cChannelUberQ@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a09efd10",
+   "?QueryInterface@cChannelUberXYZ@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a09f0840",
+   "?QueryInterface@cFrameCache@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0aa21a0",
+   "?QueryInterface@cLODLevelsStore@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0ab7460",
+   "?QueryInterface@cMaterialAttributes@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0aaa750",
+   "?QueryInterface@cRenderGroupManager@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0aa38d0",
+   "?QueryInterface@cShaderInit@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0aa8430"
   },
   "locals": {
    "__ehhandler$?Create@cAttributeColorScalar@nGZSceneGraph@@SAPAV12@XZ": "a0d2e774",
