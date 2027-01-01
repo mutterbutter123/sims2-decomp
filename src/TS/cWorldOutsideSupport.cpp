@@ -184,14 +184,6 @@ bool cWorldOutsideSupport::IsSupported(const cTileRef& tile) {
 }
 
 // Not matching yet
-void cWorldOutsideSupport::GetNextPoint(cVector3& point) {
-    mNextPoint = mNextPoint < 20000 ? mNextPoint : 0;
-    unsigned char flags = mPointFlags[mNextPoint];
-    point = mPoints[mNextPoint++];
-    if ((flags & gSupportLevelMask) > mMaxLevel || ((flags & gSupportFlagMask) && !mShowAll)) point.z -= 10000.0f;
-}
-
-// Not matching yet
 bool cWorldOutsideSupport::CanPlace(const cTileRef& tile, bool* isBlocked) {
     if (tile.level >= 0 && tile.x <= mTiles.mSizeX && tile.y <= mTiles.mSizeY && tile.level < mTiles.mLevels) {
         if (GetWorldSystem()->IsTileInLot(tile)) {
