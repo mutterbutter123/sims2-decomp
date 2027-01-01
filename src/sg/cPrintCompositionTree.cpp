@@ -235,9 +235,11 @@ void cPrintCompositionTree::VisitLightRef(cPrintableNode* node) {
     PrintLight(node);
 }
 
-// guess: free helper reading a node's tag through vtable slot 26; NULL when untagged
-const char* GetNodeTag(cPrintableNode* node) {
-    return node->Unknown26();
+void cPrintCompositionTree::NewLine(int extraDepth, bool lineBreak) {
+    if (lineBreak)
+        mStream->Write("\n");
+    for (int i = 0; i < mDepth + extraDepth; i++)
+        mStream->Write("  ");
 }
 
 }  // namespace nGZSceneGraph
