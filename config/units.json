@@ -40673,6 +40673,14 @@
   },
   "profile": "cpp"
  },
+ "src/sg/cChoreoRequestAnim.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcChoreoRequestAnim@nGZSceneDBAnim@@UAEPAXI@Z": "a09d7810"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cCommandParserFactories.cpp": {
   "category": "game",
   "functions": {
