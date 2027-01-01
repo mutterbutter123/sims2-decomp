@@ -111,8 +111,8 @@ public:
     virtual bool RemovePartKey(uint32 parts, uint32 category, const cGZPersistResourceKey& key);  // guess
     virtual void Unknown80();
     virtual void ClearCategory(uint32 category);  // guess
-    virtual void RemovePartKeys(uint32 parts, uint32 category);  // guess
-    virtual void Unknown83();
+    virtual void ClearPartKeys(uint32 parts, uint32 category);  // guess
+    virtual void ClearOverridePartKeys(uint32 parts, uint32 category);  // guess
     virtual void ClearAllPartKeys();                         // guess
     virtual void ResetPetBodyOptions();                      // guess
     virtual void Unknown86(); virtual void Unknown87(); virtual void Unknown88(); virtual void Unknown89();
@@ -297,7 +297,7 @@ void cTSSimOutfitData::SetSpecies(uint32 species) {
 }
 
 void cTSSimOutfitData::ClearCategory(uint32 category) {
-    RemovePartKeys(0x3fff, category);
+    ClearPartKeys(0x3fff, category);
 }
 
 void cTSSimOutfitData::AddPartKey(uint32 parts, uint32 category, const cGZPersistResourceKey& key) {
@@ -347,7 +347,7 @@ void cTSSimOutfitData::CopyCategory(uint32 from, uint32 to, bool onlyAvailable, 
     uint32 part = 1;
     for (int i = 0; i < 14; i++) {
         if (!parts || (parts & part)) {
-            RemovePartKeys(part, to);
+            ClearPartKeys(part, to);
             tKeyList* keys = FindPartKeys(part, from);
             if (keys && (!onlyAvailable || IsCategoryAvailable(keys))) {
                 for (tKeyList::iterator it = keys->begin(); it != keys->end(); ++it) AddPartKey(part, to, *it);
@@ -360,7 +360,7 @@ void cTSSimOutfitData::CopyCategory(uint32 from, uint32 to, bool onlyAvailable, 
 void cTSSimOutfitData::CopyPartsFrom(cTSSimOutfitData* source, uint32 sourceCategory, uint32 category,
                                      uint32 parts, bool keepExisting) {
     for (uint32 bit; (bit = parts & (0 - parts)) != 0; parts &= ~bit) {
-        if (!keepExisting) RemovePartKeys(bit, category);
+        if (!keepExisting) ClearPartKeys(bit, category);
         tKeyList* keys = source->FindPartKeys(bit, sourceCategory);
         if (keys && !keys->empty()) {
             for (tKeyList::iterator it = keys->begin(); it != keys->end(); ++it) AddPartKey(bit, category, *it);
@@ -425,6 +425,14 @@ void cTSSimOutfitData::CopyKeptSkinsFrom(cIGZUnknown* source) {
     if (source->QueryInterface(0xac598eac, reinterpret_cast<void**>(&data.mPtr))) {
         if (&mKeptSkins != &data.mPtr->mKeptSkins) mKeptSkins = data.mPtr->mKeptSkins;
     }
+}
+
+void cTSSimOutfitData::ClearPartKeys(uint32 parts, uint32 category) {
+    ErasePartKeys(parts, category, false, false);
+}
+
+void cTSSimOutfitData::ClearOverridePartKeys(uint32 parts, uint32 category) {
+    ErasePartKeys(parts, category, false, true);
 }
 
 // Not matching yet
