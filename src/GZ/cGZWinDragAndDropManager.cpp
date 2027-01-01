@@ -23,11 +23,6 @@ public:
     virtual const cCellRect* GetRect();  // vtable 0x30, guess
 };
 
-class cIGZMessageTarget : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cGZMessage& message);  // vtable 0x0c, guess
-};
-
 class cGZWinDrawSurface : public cIGZUnknown {  // guess
 public:
     virtual void Surface03();
@@ -631,16 +626,18 @@ bool cGZWinDragAndDropManager::AddDropSourceProxy(uint32 id, cIGZWin* parent, bo
 // Not matching yet
 bool cGZWinDragAndDropManager::AddDropSourceProxy(cIGZWin* window, bool add) {
     cDialogRef ref(window);
-    std::list<cDialogRef>::iterator it = std::find(mSources.begin(), mSources.end(), ref);
+    std::list<cDialogRef>& sources = mSources;
+    std::list<cDialogRef>::iterator last = sources.end();
+    std::list<cDialogRef>::iterator it = std::find(sources.begin(), last, ref);
     if (add) {
-        if (it == mSources.end()) {
+        if (it == last) {
             window->AddMessageFilter(this);
-            mSources.push_back(ref);
+            sources.push_back(ref);
             return false;
         }
-    } else if (it != mSources.end()) {
+    } else if (it != last) {
         (*it)->RemoveMessageFilter(this);
-        mSources.erase(it);
+        sources.erase(it);
     }
     return true;
 }
