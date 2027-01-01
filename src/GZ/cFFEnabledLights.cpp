@@ -1,6 +1,5 @@
 #include <new>
 #include <emmintrin.h>
-#include <pshpack4.h>
 
 // guess: class, member and method names here are inferred from behaviour.
 namespace nGZGraphic4 {
@@ -36,4 +35,3 @@ void cFFEnabledLights::CloneInto(cFFEnabledLights* dest) {
 }
 
 }  // namespace nGZGraphic4
-#include <poppack.h>
