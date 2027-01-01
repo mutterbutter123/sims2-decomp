@@ -11,6 +11,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual void Read(cSGReader& reader);      // guess
     virtual cResourceTypeInfo GetTypeInfo();   // guess
     virtual void Write(cSGStream& stream);     // guess
     char mData04[0x2c];  // guess
@@ -84,6 +85,7 @@ class cFloorGeometryNode : public nGZSceneGraph::cGeometryNode,
     public virtual cITSFloorGeometryNode {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();
     virtual void Write(cSGStream& stream);
 };
@@ -292,6 +294,11 @@ bool cWallGeometryNode::QueryInterface(uint32 id, void** out) {
     *out = static_cast<cITSWallGeometryNode*>(this);
     static_cast<cITSWallGeometryNode&>(*this).AddRef();
     return true;
+}
+
+void cFloorGeometryNode::Read(cSGReader& reader) {
+    cResourceTypeInfo info = reader.ReadTypeInfo();
+    nGZSceneGraph::cGeometryNode::Read(reader);
 }
 
 void cFloorGeometryNode::Write(cSGStream& stream) {

@@ -15,6 +15,7 @@ namespace nGZSceneGraph {
 class cGeometryBuilder : public virtual cIGZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual void Read(cSGReader& reader);      // guess
     virtual cResourceTypeInfo GetTypeInfo();   // guess
     virtual void Write(cSGStream& stream);     // guess
     virtual void GeometryBuilder00();  // guess
@@ -430,15 +431,27 @@ namespace nTSSG {
 
 class cWaterGeometryBuilder : public nGZSceneGraph::cGeometryBuilder {  // guess: other bases unknown
 public:
+    virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();
     virtual void Write(cSGStream& stream);
 };
 
 class cNHoodTerrainGeometryBuilder : public nGZSceneGraph::cGeometryBuilder {  // guess: other bases unknown
 public:
+    virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();
     virtual void Write(cSGStream& stream);
 };
+
+void cWaterGeometryBuilder::Read(cSGReader& reader) {
+    cResourceTypeInfo info = reader.ReadTypeInfo();
+    nGZSceneGraph::cGeometryBuilder::Read(reader);
+}
+
+void cNHoodTerrainGeometryBuilder::Read(cSGReader& reader) {
+    cResourceTypeInfo info = reader.ReadTypeInfo();
+    nGZSceneGraph::cGeometryBuilder::Read(reader);
+}
 
 void cWaterGeometryBuilder::Write(cSGStream& stream) {
     stream.WriteTypeInfo(cWaterGeometryBuilder::GetTypeInfo());
