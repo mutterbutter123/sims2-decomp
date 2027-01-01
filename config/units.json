@@ -27391,6 +27391,14 @@
   },
   "profile": "cpp"
  },
+ "src/TSSG/cEventHandlerReach.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcEventHandlerReach@nTSSG@@UAEPAXI@Z": "a02ba200"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSSG/cExplicitShearBoundNode.cpp": {
   "category": "game",
   "functions": {
