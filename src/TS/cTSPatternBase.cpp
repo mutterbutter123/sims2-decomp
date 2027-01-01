@@ -42,6 +42,7 @@ public:
 
 class cTSPatternBase : public cITSPatternEntryBase {
 public:
+    cTSPatternBase();  // guess: stub, emits the vtable and deleting destructor
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -53,7 +54,11 @@ public:
     uint32 mRefCount;         // guess
     char mUnknown08[0x50];    // guess
     cGZPersistResourceKey mKey;  // guess
+    char mPad68[0x10];        // guess
 };
+
+// Not matching yet
+cTSPatternBase::cTSPatternBase() {}
 
 bool cTSPatternBase::QueryInterface(uint32 id, void** out) {
     switch (id) {
