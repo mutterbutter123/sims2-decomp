@@ -1,6 +1,7 @@
 // Factory functions of classes with virtual base classes: allocate one object and return its interface.
 // The classes are only sized here, and the constructors stay external calls as in the game. Where the game goes
 // through the class's own interface to cIGZUnknown, the source has a cast to that interface.
+#include "cSGStream.h"
 #include "cTSCameraControllers.h"
 
 namespace nTSSG {
@@ -60,6 +61,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cITerrainSnowGeometryNode* Create();  // guess
 
     char mUnknown[0x48];  // guess: only the size is known
@@ -73,6 +75,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cILightSnowGeometryNode* Create();  // guess
 
     char mUnknown[0x2c];  // guess: only the size is known
@@ -99,6 +102,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIFenceGeometryNode* Create();  // guess
 
     char mUnknown[0xb8];  // guess: only the size is known
@@ -112,6 +116,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cINHoodFloraGeometryNode* Create();  // guess
 
     char mUnknown[0x1c];  // guess: only the size is known
@@ -125,6 +130,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIMergedGeometryNode* Create();  // guess
 
     char mUnknown[0x18];  // guess: only the size is known
@@ -138,6 +144,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIPoolGeometryNode* Create();  // guess
 
     char mUnknown[0x38];  // guess: only the size is known
@@ -252,6 +259,35 @@ cIGZMessageTarget2* cCameraNeighborhood::Create() {
 
 cIGZUnknown* cCameraBuild::Create() {
     return static_cast<cITSCameraSmoothSims1Controller*>(new cCameraBuild);
+}
+
+}  // namespace nTSSG
+
+// Type records: each class returns its name, resource ID and version.
+namespace nTSSG {
+
+cResourceTypeInfo cTerrainSnowGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cTerrainSnowGeometryNode"), 0xb224ec22, 1);
+}
+
+cResourceTypeInfo cLightSnowGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cLightSnowGeometryNode"), 0xb230f32e, 1);
+}
+
+cResourceTypeInfo cFenceGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cFenceGeometryNode"), 0xcc2a8ea9, 1);
+}
+
+cResourceTypeInfo cNHoodFloraGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cNHoodFloraGeometryNode"), 0x4ef8f0c0, 1);
+}
+
+cResourceTypeInfo cMergedGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cMergedGeometryNode"), 0xafd79c10, 1);
+}
+
+cResourceTypeInfo cPoolGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cPoolGeometryNode"), 0x4f46c335, 1);
 }
 
 }  // namespace nTSSG
