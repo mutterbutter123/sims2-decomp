@@ -4,13 +4,22 @@
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cAbstractBehaviorTypeT.h"
+#include "cAbstractBehaviorTypeTImpl.h"
+
+struct PALETTEENTRY;
 
 namespace nGZGraphic4 {
 
 class cITSObject : public cIGZUnknown {  // guess
 };
 
-class IDirect3D9 : public cIGZUnknown {  // guess
+class IDirect3D9 {  // guess
+public:
+    virtual long __stdcall Method00() = 0;
+    virtual long __stdcall Method01() = 0;
+    virtual long __stdcall Release() = 0;
+    virtual long __stdcall Method03() = 0;
+    virtual uint32 __stdcall GetAdapterCount() = 0;
 };
 
 class cIGZSystemService : public cIGZUnknown {
@@ -42,7 +51,7 @@ public:
     virtual IDirect3D9* GetDirect3D(uint32 kind); // guess
     virtual bool HasDirect3D(uint32 kind);        // guess
     virtual void GraphicSystemDX27();  // guess
-    virtual void GraphicSystemDX28();  // guess
+    virtual const PALETTEENTRY* GetPalette();  // guess
     virtual void GraphicSystemDX29();  // guess
     virtual void GraphicSystemDX30();  // guess
     virtual void GraphicSystemDX31();  // guess
@@ -50,15 +59,43 @@ public:
     virtual void GraphicSystemDX33();  // guess
 };
 
+class cError {  // guess
+public:
+    // Not matching yet
+    cError(int code) : mCode(code) {}
+    virtual void Error00();  // guess
+
+    int mCode;
+};
+
+// A window service, while the graphic system's events are connected to it or taken off.
+class cWindowServiceRef {  // guess
+public:
+    // Not matching yet
+    cWindowServiceRef(uint32 riid) : mPtr(0) {
+        if (cIGZServiceManager* manager = GetServiceManager()) {
+            manager->GetService(0xfb6372ee, riid, reinterpret_cast<void**>(&mPtr));
+        }
+    }
+    ~cWindowServiceRef();
+
+    nGZEvent::cIAbstractBehaviorType* mPtr;  // guess
+};
+
 class cGraphicSystemDX : public nGZEvent::cAbstractBehaviorTypeT<cIGraphicSystemDX, nGZEvent::cRefMultiThreaded>,
                          public cIGZSystemService {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual bool Init();
+    virtual bool Shutdown();
     virtual uint32 GetDeviceCount();
     virtual cITSObject* GetDevice(uint32 index);
     virtual IDirect3D9* GetDirect3D(uint32 kind);
     virtual bool HasDirect3D(uint32 kind);
     virtual ~cGraphicSystemDX();
+
+    void CreateDevices();   // guess
+    void DestroyDevices();  // guess
 
     uint32 mServiceId;                // 0x0c  guess
     bool mRunning;                    // 0x10  guess
@@ -73,21 +110,45 @@ public:
     int mCurrentDevice;               // 0x454  guess
 };
 
-// Not matching yet
 bool cGraphicSystemDX::QueryInterface(uint32 id, void** out) {
     if (!out)
         return false;
-    if (id == 0x287fb697) {
-        *out = static_cast<cIGZSystemService*>(this);
-    } else if (id == 0xa55227bb || id == 0xc55289ba || id == 1 || id == 0x3b253dc7) {
+    switch (id) {
+        case 0x287fb697:
+            *out = static_cast<cIGZSystemService*>(this);
+            static_cast<nGZEvent::cAbstractBehaviorTypeT<cIGraphicSystemDX, nGZEvent::cRefMultiThreaded>*>(this)->AddRef();
+            return true;
+    }
+    if (id == 0xa55227bb || id == 0xc55289ba || id == 1 || id == 0x3b253dc7) {
         *out = this;
-    } else if (id == 0xfb859324) {
+        static_cast<nGZEvent::cAbstractBehaviorTypeT<cIGraphicSystemDX, nGZEvent::cRefMultiThreaded>*>(this)->AddRef();
+        return true;
+    }
+    if (id == 0xfb859324) {
         *out = this;
         return true;
-    } else {
-        return false;
     }
-    static_cast<nGZEvent::cAbstractBehaviorTypeT<cIGraphicSystemDX, nGZEvent::cRefMultiThreaded>*>(this)->AddRef();
+    return false;
+}
+
+// Not matching yet
+bool cGraphicSystemDX::Init() {
+    cWindowServiceRef window(0xbb6377fa);
+    window.mPtr->Connect(0x3b6decd1, this, 0x3b6decd1);
+    window.mPtr->Connect(0x1b637474, this, 0x1b637474);
+    CreateDevices();
+    if (!mDirect3D) throw cError(1);
+    if (!mDirect3D->GetAdapterCount() || mDevices.empty() || mCurrentDevice < 0) throw cError(2);
+    return true;
+}
+
+bool cGraphicSystemDX::Shutdown() {
+    cWindowServiceRef window(0x5b637209);
+    if (window.mPtr) {
+        window.mPtr->Disconnect(0x3b6decd1, this, 0x3b6decd1);
+        window.mPtr->Disconnect(0x1b637474, this, 0x1b637474);
+    }
+    DestroyDevices();
     return true;
 }
 
