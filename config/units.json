@@ -26562,6 +26562,7 @@
  "src/TS/cWallGraph.cpp": {
   "category": "game",
   "functions": {
+   "??$_Copy_memmove@PAPAVcWallSegment@nTSWorld@@PAPAV12@@std@@YAPAPAVcWallSegment@nTSWorld@@PAPAV12@00@Z": "a0146090",
    "??0cWallGraph@nTSWorld@@QAE@XZ": "a0805650",
    "??_GcWallGraph@nTSWorld@@UAEPAXI@Z": "a0805980",
    "?AddWall@cWallGraph@nTSWorld@@UAEXABUcWallLocator@@@Z": "a08066a0",
@@ -26569,6 +26570,7 @@
    "?AnyWallNear@cWallGraph@nTSWorld@@UAE_NPBMMPAM11@Z": "a0809e60",
    "?ClearFlags@cWallGraph@nTSWorld@@UAEXXZ": "a08065a0",
    "?FindSegment@cWallGraph@nTSWorld@@UAEPAVcWallSegment@2@ABUcWallLocator@@@Z": "a0808130",
+   "?MarkTile@cWallGraph@nTSWorld@@QAEXPAVcWallSegment@2@@Z": "a0805f80",
    "?QueryInterface@cWallGraph@nTSWorld@@UAE_NIPAPAX@Z": "a0806c70",
    "?QueryInterface@cWallGraph@nTSWorld@@W3AE_NIPAPAX@Z": "a0806cbd",
    "?RemoveWall@cWallGraph@nTSWorld@@UAEXABUcWallLocator@@@Z": "a0806b50",
