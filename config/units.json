@@ -12202,6 +12202,7 @@
  "src/TS/cEdithLanguage.cpp": {
   "category": "game",
   "functions": {
+   "??_GcEdithLanguage@@UAEPAXI@Z": "a0438480",
    "?DecodeConstant@cEdithLanguage@@UAE_NFAAGAAH@Z": "a0449e40",
    "?DecodeTree@cEdithLanguage@@UAE_NFAAG0@Z": "a0449ea0",
    "?GetPrimName@cEdithLanguage@@UAEXJAAVcIGZString@@@Z": "a044aca0",
@@ -12215,6 +12216,7 @@
    "?SetSecondarySelector@cEdithLanguage@@UAEXI@Z": "a044b100"
   },
   "locals": {
+   "__ehhandler$??_GcEdithLanguage@@UAEPAXI@Z": "a0d1e040",
    "__ehhandler$?GetPrimName@cEdithLanguage@@UAEXJAAVcIGZString@@@Z": "a0d22ead",
    "__ehhandler$?GetTreeTypeName@cEdithLanguage@@UAEXJAAVcIGZString@@@Z": "a0d22ead"
   },
@@ -22613,6 +22615,7 @@
    "??0cITSProductRoofPattern@@QAE@XZ": "a0c1652a",
    "??0cITSProductTerrainPaint@@QAE@XZ": "a0c16048",
    "??0cITSProductTerrainSculptBrush@@QAE@XZ": "a0c20ca0",
+   "??1cTSProductDeckFoundation@@UAE@XZ": "a0c22fee",
    "??1cTSProductModularStairs@@UAE@XZ": "a0c238a9",
    "??1cTSProductNeighborhoodObject@@UAE@XZ": "a0c16cbb",
    "??1cTSProductPartition@@UAE@XZ": "a0c1fdcb",
@@ -28880,10 +28883,14 @@
   "functions": {
    "??0cCustomEventHandler2@nTSSG@@QAE@XZ": "a02b7db0",
    "??0cCustomEventHandler@nTSSG@@QAE@XZ": "a02b7930",
+   "??1cEventHandlerCinematics@nTSSG@@UAE@XZ": "a02baf60",
    "??_GcCustomEventHandler2@nTSSG@@UAEPAXI@Z": "a02b7eb0",
    "??_GcCustomEventHandler@nTSSG@@UAEPAXI@Z": "a02b7a30",
+   "?QueryInterface@cCustomEventHandler2@nTSSG@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a02b9d35",
    "?QueryInterface@cCustomEventHandler2@nTSSG@@UAE_NIPAPAX@Z": "a02b9d40",
+   "?QueryInterface@cCustomEventHandler@nTSSG@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a02b7cd8",
    "?QueryInterface@cCustomEventHandler@nTSSG@@UAE_NIPAPAX@Z": "a02b7ce0",
+   "?QueryInterface@cEventHandlerCinematics@nTSSG@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a02bb4c1",
    "?QueryInterface@cEventHandlerCinematics@nTSSG@@UAE_NIPAPAX@Z": "a02bb4d0",
    "?QueryInterface@cEventHandlerReach@nTSSG@@UAE_NIPAPAX@Z": "a02bae40"
   },
@@ -40840,6 +40847,14 @@
    "__ehhandler$?Instance@cChannelTypeQ@nGZSceneDBAnim@@SAPAVcIChannelTypeQ@2@XZ": "a0d1b2a4",
    "__ehhandler$?Instance@cChannelTypeXYZ@nGZSceneDBAnim@@SAPAVcIChannelTypeXYZ@2@XZ": "a0d1b2a4"
   },
+  "profile": "cpp"
+ },
+ "src/sg/cChoreoRequestAnim.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcChoreoRequestAnim@nGZSceneDBAnim@@UAEPAXI@Z": "a09d7810"
+  },
+  "locals": {},
   "profile": "cpp"
  },
  "src/sg/cCommandParserFactories.cpp": {
