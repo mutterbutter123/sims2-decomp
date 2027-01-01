@@ -92,8 +92,8 @@ public:
     virtual void Win46();
     virtual void Win47();
     virtual void Win48();
-    virtual void Win49();
-    virtual void Win50();
+    virtual long Win49();  // guess
+    virtual long Win50();  // guess
     virtual long GetL();  // guess
     virtual long GetT();  // guess
     virtual void Win53();
@@ -107,7 +107,7 @@ public:
     virtual void Win61();
     virtual void SetSize(long width, long height);  // guess
     virtual void Win63();
-    virtual void Win64();
+    virtual void Win64(long left, long top, long right, long bottom);  // guess
     virtual void Win65();
     virtual void Win66();
     virtual void Win67();
@@ -246,6 +246,7 @@ public:
     virtual bool Shutdown();
     virtual void Win90(long value);
     virtual void Win119(uint32 value);
+    virtual void Win64(long left, long top, long right, long bottom);
 
     virtual bool FitWindowToText(bool unknown1, bool unknown2);
     virtual bool GetWinTextFlag(long flag);
@@ -289,6 +290,20 @@ public:
     cRZColor mColors[2];  // guess
     uint32 mVerticalAlignment;  // guess
 };
+
+void cGZWinText::Win64(long left, long top, long right, long bottom) {
+    long height = bottom - top;
+    long width = right - left;
+    long oldWidth = Win49();
+    long oldHeight = Win50();
+    cIGZWin::Win64(left, top, right, bottom);
+    if (width < 0) width = 0;
+    if (width == oldWidth) {
+        if (height < 0) height = 0;
+        if (height == oldHeight) return;
+    }
+    calc_text_pos();
+}
 
 bool cGZWinText::QueryInterface(uint32 id, void** out) {
     if (id != 0x212cdc1f) return cGZWin::QueryInterface(id, out);
