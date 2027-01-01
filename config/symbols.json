@@ -3341,6 +3341,7 @@
  "??1cAStarStartNode@nPathPlanner@@UAE@XZ": "a020c640",
  "??1cAbstractBehaviorTypeBase@@UAE@XZ": "a01a99c1",
  "??1cActiveAnim@nGZSceneDBAnim@@UAE@XZ": "a0a289f0",
+ "??1cActiveAnimEvent@nGZSceneDBAnim@@UAE@XZ": "a0a092b0",
  "??1cActiveAnimLookAtDog@nGZSceneDBAnim@@UAE@XZ": "a0a06300",
  "??1cActiveAnimSkeletal@nGZSceneDBAnim@@UAE@XZ": "a09f7cb0",
  "??1cAlbum@nTSUI@@UAE@XZ": "a0608b2f",

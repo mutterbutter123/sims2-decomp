@@ -39997,6 +39997,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/sg/cActiveAnimEvent.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcActiveAnimEvent@nGZSceneDBAnim@@UAEPAXI@Z": "a0a093e0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cActiveAnimLoco.cpp": {
   "category": "game",
   "functions": {
