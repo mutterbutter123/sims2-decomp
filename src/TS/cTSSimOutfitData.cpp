@@ -19,6 +19,8 @@ class cIGZSelfDescribing : public cIGZUnknown {};  // guess
 typedef std::map<uint32, tKeyList, std::less<uint32>, cRZAllocator<std::pair<const uint32, tKeyList> > >
     tPartKeyMap;  // guess
 
+void AddKey(tPartKeyMap* map, uint32 parts, uint32 category, const cGZPersistResourceKey& key);  // guess
+
 struct cCoatLayer {  // guess
     cRZString mName;   // guess
     cRZString mValue;  // guess
@@ -68,7 +70,9 @@ public:
     virtual uint32 GetAge();                                 // guess
     virtual uint32 GetHeadParts();                           // guess
     virtual void Unknown27(); virtual void Unknown28(); virtual void Unknown29(); virtual void Unknown30();
-    virtual void Unknown31(); virtual void Unknown32(); virtual void Unknown33(); virtual void Unknown34();
+    virtual void Unknown31();
+    virtual const cGZPersistResourceKey& GetPetBodyOption(uint32 index);  // guess
+    virtual void Unknown33(); virtual void Unknown34();
     virtual void Unknown35(); virtual void Unknown36(); virtual void Unknown37(); virtual void Unknown38();
     virtual void Unknown39(); virtual void Unknown40(); virtual void Unknown41();
     virtual tKeyList* FindPartKeys(uint32 parts, uint32 category);          // guess
@@ -77,7 +81,8 @@ public:
     virtual void Unknown45(); virtual void Unknown46(); virtual void Unknown47();
     virtual void SetCreator(const cGZPersistResourceKey& creator);  // guess
     virtual void SetProduct(uint16 product);                 // guess
-    virtual void Unknown50(); virtual void Unknown51(); virtual void Unknown52();
+    virtual void Unknown50(); virtual void Unknown51();
+    virtual void SetSpecies(uint32 species);  // guess
     virtual void UpdateAllowedParts();                       // guess
     virtual void Unknown54();
     virtual void SetSkinTone(const cGZPersistResourceKey& tone);  // guess
@@ -104,7 +109,8 @@ public:
     virtual void CopyCategoriesFrom(cTSSimOutfitData* source, uint32 categories, uint32 parts,
                                     bool keepExisting);  // guess
     virtual bool RemovePartKey(uint32 parts, uint32 category, const cGZPersistResourceKey& key);  // guess
-    virtual void Unknown80(); virtual void Unknown81();
+    virtual void Unknown80();
+    virtual void ClearCategory(uint32 category);  // guess
     virtual void RemovePartKeys(uint32 parts, uint32 category);  // guess
     virtual void Unknown83();
     virtual void ClearAllPartKeys();                         // guess
@@ -137,7 +143,8 @@ public:
     std::map<uint32, uint32> mVariantCache;      // guess
     uint32 mRefCount;                            // guess
     cGZPersistResourceKey mKey;                  // guess
-    char mUnknown30[0x24];                       // guess
+    char mUnknown30[0x20];                       // guess
+    uint32 mSpecies;                             // guess
     uint32 mAllowedParts[2];                     // guess
     cGZPersistResourceKey mSkinTone;             // guess
     char mUnknown6c[0x30];                       // guess
@@ -275,6 +282,30 @@ void cTSSimOutfitData::SetPetBodyOption(uint32 index, const cGZPersistResourceKe
         mPetBodyOptions[index] = option;
         UpdateAllowedParts();
     }
+}
+
+const cGZPersistResourceKey& cTSSimOutfitData::GetPetBodyOption(uint32 index) {
+    if (index <= 1) return mPetBodyOptions[index];
+    return GetZeroResourceKey();
+}
+
+void cTSSimOutfitData::SetSpecies(uint32 species) {
+    if (species != mSpecies) {
+        mSpecies = species;
+        UpdateAllowedParts();
+    }
+}
+
+void cTSSimOutfitData::ClearCategory(uint32 category) {
+    RemovePartKeys(0x3fff, category);
+}
+
+void cTSSimOutfitData::AddPartKey(uint32 parts, uint32 category, const cGZPersistResourceKey& key) {
+    AddKey(&mPartKeys, parts, category, key);
+}
+
+void cTSSimOutfitData::AddOverridePartKey(uint32 parts, uint32 category, const cGZPersistResourceKey& key) {
+    AddKey(&mOverridePartKeys, parts, category, key);
 }
 
 void cTSSimOutfitData::UpdateAllowedParts() {

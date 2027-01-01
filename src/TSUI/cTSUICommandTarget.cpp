@@ -6,6 +6,26 @@
 
 // guess: member and method names are inferred from behaviour and the Mac version.
 
+template <class T>
+class cRefHolder {  // guess
+public:
+    // Not matching yet
+    cRefHolder(T* p) : mPtr(p) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    cRefHolder(const cRefHolder& other) : mPtr(other.mPtr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    ~cRefHolder() {
+        if (mPtr) mPtr->Release();
+    }
+    // Not matching yet
+    operator T*() const { return mPtr; }
+    T* mPtr;
+};
+
 class cRZUnknown : public cIGZUnknown {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -70,6 +90,8 @@ public:
     virtual void PostExecute();  // guess
 };
 
+class cTSUserToolUndoableObject : public cITSUICommand {};  // guess
+
 class cITSUICommandTarget : public cIGZUnknown {  // guess
 public:
     virtual void Target03();
@@ -81,7 +103,7 @@ public:
     virtual void Target09();
     virtual void Target10();
     virtual void Target11();
-    virtual void Target12();
+    virtual bool AddCommand(cITSUICommand* command);  // guess
     virtual void Target13();
     virtual cITSUICommand* GetCommand(uint32 index);  // guess
     virtual cITSUICommand* FindCommandByTrigger(uint32 trigger);  // guess
@@ -105,6 +127,7 @@ public:
     virtual ~cTSUICommandTarget();
     virtual bool AttemptExecuteCommand(cITSUICommand* command);
     virtual void ExecuteCommand(cITSUICommand* command);
+    virtual bool AddCommand(cITSUICommand* command);  // guess
     virtual cITSUICommand* GetCommand(uint32 index);  // guess
     virtual cITSUICommand* FindCommandByTrigger(uint32 trigger);  // guess
     virtual bool QueueCommandByName(uint32 trigger, uint32 options);  // guess
@@ -117,9 +140,11 @@ public:
     char mUnknown0C[8];  // 0x0c - 0x13 (guess)
     cRZString mPendingName;   // 0x14 (guess)
     cRZString mPendingText;   // 0x34 (guess)
-    std::vector<cRZAutoRefCount<cITSUICommand>> mCommands;  // 0x54 (guess)
+    std::vector<cRefHolder<cTSUserToolUndoableObject>> mCommands;  // 0x54 (guess)
     std::list<cRZAutoRefCount<cITSUICommand>> mRegisteredCommands;  // 0x60 (guess)
 };
+
+template class std::vector<cRZAutoRefCount<cITSUICommand> >;
 
 cTSUICommandTarget::cTSUICommandTarget() {}  // guess
 
@@ -139,6 +164,15 @@ bool cTSUICommandTarget::AttemptExecuteCommand(cITSUICommand* command) {
         command->PreExecute();
         ExecuteCommand(command);
         command->PostExecute();
+        return true;
+    }
+    return false;
+}
+
+bool cTSUICommandTarget::AddCommand(cITSUICommand* command) {
+    if (command) {
+        cRefHolder<cTSUserToolUndoableObject> holder(static_cast<cTSUserToolUndoableObject*>(command));
+        mCommands.push_back(std::move(holder));
         return true;
     }
     return false;
