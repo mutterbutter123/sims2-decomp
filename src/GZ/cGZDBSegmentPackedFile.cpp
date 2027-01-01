@@ -497,7 +497,7 @@ public:
     virtual bool CreateNewRecord(const cGZPersistResourceKey& key, cIGZPersistDBRecord** record);  // guess
     virtual bool CloseRecord(cIGZPersistDBRecord* record);  // guess
     virtual bool AbortRecord(cIGZPersistDBRecord* record);  // guess
-    virtual void SegmentUnknown41();
+    virtual bool DeleteRecord(const cGZPersistResourceKey& key);  // guess
     virtual void SegmentUnknown42();
     virtual void SegmentUnknown43();
     virtual uint32 DoGetRecordCount(cIGZPersistResourceKeyFilter* filter);  // guess
@@ -653,6 +653,7 @@ public:
     virtual bool CreateNewRecord(const cGZPersistResourceKey& key, cIGZPersistDBRecord** record);
     virtual bool CloseRecord(cIGZPersistDBRecord* record);
     virtual bool AbortRecord(cIGZPersistDBRecord* record);
+    virtual bool DeleteRecord(const cGZPersistResourceKey& key);
     void CommitRecord(cGZDBRecordData* data, const cGZPersistResourceKey& key);  // guess
     virtual bool SetFileStartingOffset(uint32 offset);
     virtual void GetPath(cIGZString& path);
@@ -719,8 +720,6 @@ public:
     bool AllocateSpaceInternal(uint32& offset, uint32 size);
     bool CompactDatabaseInternal();
     bool RemoveOpenRecords();  // guess
-    uint32 GetTypeCount();     // guess
-    uint32 GetGroupCount();    // guess
     uint32 LookupRecordEnd(const cGZPersistResourceKey& key);  // guess
     bool PassesFilter(const cGZPersistResourceKey& key, uint32 size);  // guess
     bool CheckExtents();  // guess
@@ -825,8 +824,8 @@ bool cGZDBSegmentPackedFile::CloseRecord(cIGZPersistDBRecord* record) {
         cGZPersistResourceKey key;
         key = record->GetKey();
         std::map<cGZPersistResourceKey, cGZDBRecordData*>::iterator it = mOpenRecords.find(key);
-        while (it != mOpenRecords.end() && key.mType == it->first.mType && key.mGroup == it->first.mGroup
-            && key.mInstance == it->first.mInstance && key.mInstanceHigh == it->first.mInstanceHigh) {
+        while (it != mOpenRecords.end() && it->first.mType == key.mType && it->first.mGroup == key.mGroup
+            && it->first.mInstance == key.mInstance && it->first.mInstanceHigh == key.mInstanceHigh) {
             cGZDBRecordData* data = it->second;
             if (static_cast<cIGZPersistDBRecord*>(data) == record) {
                 if (record->GetAccessFlags() & 2)
@@ -850,8 +849,8 @@ bool cGZDBSegmentPackedFile::AbortRecord(cIGZPersistDBRecord* record) {
         cGZPersistResourceKey key;
         key = record->GetKey();
         std::map<cGZPersistResourceKey, cGZDBRecordData*>::iterator it = mOpenRecords.find(key);
-        while (it != mOpenRecords.end() && key.mType == it->first.mType && key.mGroup == it->first.mGroup
-            && key.mInstance == it->first.mInstance && key.mInstanceHigh == it->first.mInstanceHigh) {
+        while (it != mOpenRecords.end() && it->first.mType == key.mType && it->first.mGroup == key.mGroup
+            && it->first.mInstance == key.mInstance && it->first.mInstanceHigh == key.mInstanceHigh) {
             cGZDBRecordData* data = it->second;
             if (static_cast<cIGZPersistDBRecord*>(data) == record) {
                 static_cast<cGZDBRecordData*>(record)->Detach();
@@ -1396,7 +1395,7 @@ bool cGZDBSegmentPackedFile::IsOpen() {
 }
 
 // Not matching yet
-uint32 cGZDBSegmentPackedFile::GetTypeCount() {
+uint32 cGZDBSegmentPackedFile::GetUsedTypeCount() {
     cRZCriticalSectionHolder lock(mLock);
     if (!mpTypeUseCounts) {
         std::set<uint32> found;
@@ -1409,7 +1408,7 @@ uint32 cGZDBSegmentPackedFile::GetTypeCount() {
 }
 
 // Not matching yet
-uint32 cGZDBSegmentPackedFile::GetGroupCount() {
+uint32 cGZDBSegmentPackedFile::GetUsedGroupCount() {
     cRZCriticalSectionHolder lock(mLock);
     if (!mpGroupUseCounts) {
         std::set<uint32> found;
@@ -1625,7 +1624,6 @@ bool cGZDBRecordFile::Seek(uint32 position) {
     return mpRecord ? mpRecord->Seek(position) : false;
 }
 
-// Not matching yet
 const cRZString& cGZDBRecordFile::Path() const {
     static cRZString path;
     return path;
@@ -1934,4 +1932,23 @@ bool cGZDBSegmentPackedFile::TryAutoOpen() {
         return false;
     }
     return true;
+}
+
+bool cGZDBSegmentPackedFile::DeleteRecord(const cGZPersistResourceKey& key) {
+    bool result = false;
+    TryAutoOpen();
+    if ((mFlags & 3) && (mFlags & 2)) {
+        if (mOpenRecords.find(key) == mOpenRecords.end()) {
+            cGZPersistResourceKey localKey = key;
+            MakeIndexModifiable();
+            cGZDBRecordInfo info;
+            if (mpIndex->Remove(localKey, info, mbFindFlagA, mbFindFlagB)) {
+                IncrementTypeAndGroupUse(key.mType, key.mGroup, false);
+                FreeSpaceInternal(info.mOffset, info.mLength, !info.mbCommitted);
+                mbModified = true;
+                result = true;
+            }
+        }
+    }
+    return result;
 }

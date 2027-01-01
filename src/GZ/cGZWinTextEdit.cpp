@@ -84,7 +84,9 @@ public:
     virtual void Font27(); virtual void Font28(); virtual void Font29(); virtual void Font30();
     virtual void Font31(); virtual void Font32(); virtual void Font33(); virtual void Font34();
     virtual long Font35(); virtual void Font36(); virtual void Font37(); virtual void Font38();
-    virtual void Font39(); virtual void Font40(); virtual void Font41(); virtual void Font42();
+    virtual void Font39(); virtual void Font40();
+    virtual uint32 GetWrapLength(const char* text, uint32 length, long maxWidth, uint32 a, uint32 flags);  // guess
+    virtual void Font42();
     virtual void Font43(); virtual void Font44(); virtual void Font45(); virtual void Font46();
     virtual void Font47(); virtual void Font48();
     virtual long GetStringWidth(const void* text, unsigned long length);  // guess
@@ -2582,4 +2584,43 @@ void cGZWinTextEdit::ResetDefaults(uint32 arg) {
     mScrollTimer.SetCallback(GZScrollTimerProc, this);
     mInputContext = 0;
     Edit83(arg);
+}
+
+// Not matching yet
+void cGZWinTextEdit::CalculateAllLineLengths(uint32 line) {
+    if (!mFont) return;
+    uint32 index = line < mLineLengths.size() ? line : 0;
+    if (!mText.size()) {
+        mLineLengths.erase(mLineLengths.begin(), mLineLengths.end());
+        mLine = mColumn = mIndex = 0;
+        return;
+    }
+    const char* start;
+    if (index) {
+        start = mText.c_str() + mLineLengths[index];
+    } else {
+        if (mLineLengths.empty()) AddFirstLineLength();
+        start = mText.c_str();
+    }
+    const char* end = mText.c_str() + mText.size();
+    index++;
+    while (start < end) {
+        uint32 length;
+        if (mVisibleWidth && !(mFlags & 0x200)) {
+            if (mFlags & 2) {
+                length = mFont->GetWrapLength(start, end - start, mVisibleWidth, 0, 2);
+            } else {
+                const char* next = start;
+                while (next < end && *next != '\n') next++;
+                if (next != end && *next == '\n') next++;
+                length = next - start;
+            }
+        } else {
+            length = end - start;
+        }
+        if (!length) break;
+        start += length;
+        if (start < end || start[-1] == '\n') SetLineStart(length, ++index);
+    }
+    if (index != mLineLengths.size()) mLineLengths.resize(index);
 }
