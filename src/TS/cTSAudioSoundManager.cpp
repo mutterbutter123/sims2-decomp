@@ -1631,11 +1631,203 @@ void cTSAudioSoundManager::RegisterName(const cIGZString& name, uint32 type, uin
     }
 }
 
+bool cTSAudioSoundManager::HandlePauseSound(uint32 id, bool pause, float time) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) return false;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    if (pause)
+        sound->Pause(0, time);
+    else
+        sound->Resume(0, time);
+    return sound->IsPaused(-1);
+}
+
+bool cTSAudioSoundManager::HandleSetSoundFloat(uint32 id, uint32 key, float value, bool flag) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) return false;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->SetPropertyFloat32(key, value, flag);
+    return true;
+}
+
 bool cTSAudioSoundManager::HandleSetSoundUint32(uint32 id, uint32 key, uint32 value, bool flag) {
     std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
     if (it == mSoundMap.end()) return false;
     cAutoPtr<cIGZSnd> sound(it->second);
     sound->SetPropertyUint32(key, value, flag);
+    return true;
+}
+
+void cTSAudioSoundManager::HandleSetSoundDistances(uint32 id, float minimum, float maximum) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) return;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->SetMinDistance(minimum);
+    sound->SetMaxDistance(maximum);
+}
+
+void cTSAudioSoundManager::HandleSetSoundRoom(uint32 id, uint32 room, long level) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) return;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->SetRoomAndLevel(room, level);
+}
+
+bool cTSAudioSoundManager::HandleSetSoundDirection(uint32 id, const cVector3& direction) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) return false;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->SetDirection(direction);
+    return true;
+}
+
+bool cTSAudioSoundManager::HandleSetSoundPosition(uint32 id, const cVector3& position) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) return false;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->SetPosition(position);
+    return true;
+}
+
+bool cTSAudioSoundManager::HandleSetSoundVolume(uint32 id, float volume, float time) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) return false;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->FadeVolume(volume, time);
+    sound->Snd58(0);
+    return true;
+}
+
+bool cTSAudioSoundManager::HandleStopPlayback(uint32 id, bool immediate) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) return false;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->Snd84(0);
+    sound->Snd61(immediate);
+    return true;
+}
+
+bool cTSAudioSoundManager::HandleIsSoundPlaying(uint32 id) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) return false;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    return sound->IsPlaying();
+}
+
+float cTSAudioSoundManager::HandleGetSoundCompletionTime(uint32 id) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) return 0.0f;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    return sound->GetCompletionTime();
+}
+
+bool cTSAudioSoundManager::HandleSetSoundDataSource(uint32 id, cIGZUnknown* source) {
+    if (!id) return false;
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) {
+        cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioSoundManager.cpp", 2762).Printf(
+            gAudioLogCategory, 2, "Failed to find sound instance(%08x)\n", id);
+        return false;
+    }
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->SetDataSource(source);
+    return true;
+}
+
+bool cTSAudioSoundManager::HandleSetSoundPlaylist(uint32 id, cIGZUnknown* playlist) {
+    if (!id) return false;
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) {
+        cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioSoundManager.cpp", 2740).Printf(
+            gAudioLogCategory, 2, "Failed to find sound instance(%08x)\n", id);
+        return false;
+    }
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->SetPlaylist(playlist);
+    return true;
+}
+
+bool cTSAudioSoundManager::HandleCreateSoundOfClass(uint32 type, uint32 instance, uint32 id, uint32 classId, uint32 interfaceId, void** out) {
+    if (!id) id = NewInstanceId();
+    if (mSoundMap.find(id) != mSoundMap.end()) HandleStopSound(id, true, false);
+    cAutoPtr<cIGZSnd> sound;
+    if (!AllocateSound(id, sound.AsPPObj())) {
+        cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioSoundManager.cpp", 3020).Printf(
+            gAudioLogCategory, 2, "Failed to allocate voice for instance(%08x)\n", id);
+        return false;
+    }
+    sound->SetType(type);
+    sound->SetInstance(instance);
+    if (!sound->SetClass(classId)) {
+        HandleRequest33(id);
+        return false;
+    }
+    return sound->GetEmitter()->QueryInterface(interfaceId, out);
+}
+
+bool cTSAudioSoundManager::HandleCreateSoundWithDefinition(uint32 type, uint32 instance, uint32 id, cIGZUnknown* definition) {
+    if (!id) id = NewInstanceId();
+    if (mSoundMap.find(id) != mSoundMap.end()) HandleStopSound(id, true, false);
+    cAutoPtr<cIGZSnd> sound;
+    if (!AllocateSound(id, sound.AsPPObj())) {
+        cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioSoundManager.cpp", 2988).Printf(
+            gAudioLogCategory, 2, "Failed to allocate voice for instance(%08x)\n", id);
+        return false;
+    }
+    sound->SetType(type);
+    sound->SetInstance(instance);
+    if (!sound->SetDefinition(definition)) {
+        HandleRequest33(id);
+        return false;
+    }
+    return true;
+}
+
+bool cTSAudioSoundManager::OnCreateSoundOfClass(cITSAudioEvent* event) {
+    return HandleCreateSoundOfClass(
+        event->GetUint32(0x0bd63077), event->GetUint32(0xedd18e72), event->GetUint32(0x6bd63081),
+        event->GetUint32(0xabd6308b), event->GetUint32(0x2bd6308e), reinterpret_cast<void**>(event->GetUint32(0x0bd63091)));
+}
+
+bool cTSAudioSoundManager::OnFadeGroupVolume(cITSAudioEvent* event) {
+    HandleFadeGroupVolume(
+        event->GetUint32(0x8bd63087), event->GetFloat(0x0bd63084), event->GetFloat(0x8bd63940));
+    return true;
+}
+
+bool cTSAudioSoundManager::OnGetSoundEmitter(cITSAudioEvent* event) {
+    return HandleGetSoundEmitter(
+        event->GetUint32(0x6bd63081), event->GetUint32(0x8bd63096) != 0, reinterpret_cast<void**>(event->GetUint32(0x0bd63091)));
+}
+
+bool cTSAudioSoundManager::OnPauseGroups(cITSAudioEvent* event) {
+    return HandlePauseGroups(event->GetUint32(0x8bd63096) != 0, event->GetUint32(0x6d03f57a));
+}
+
+bool cTSAudioSoundManager::OnPauseSound(cITSAudioEvent* event) {
+    return HandlePauseSound(
+        event->GetUint32(0x6bd63081), event->GetUint32(0x8bd63096) != 0, event->GetFloat(0x8bd63940));
+}
+
+bool cTSAudioSoundManager::OnSetSoundFloat(cITSAudioEvent* event) {
+    HandleSetSoundFloat(
+        event->GetUint32(0x6bd63081), event->GetUint32(0x8c2b9401), event->GetFloat(0xac2b940c),
+        event->GetUint32(0x8bd63096) != 0);
+    return true;
+}
+
+bool cTSAudioSoundManager::OnSetGroupVolume(cITSAudioEvent* event) {
+    HandleRequest19(event->GetUint32(0x8bd63087), event->GetFloat(0x0bd63084));
+    return false;
+}
+
+bool cTSAudioSoundManager::OnSetHighPassLevel(cITSAudioEvent* event) {
+    HandleRequest47(event->GetUint32(0x6bd63081), event->GetFloat(0x8c5a463d));
+    return true;
+}
+
+bool cTSAudioSoundManager::OnSetLowPassLevel(cITSAudioEvent* event) {
+    HandleRequest46(event->GetUint32(0x6bd63081), event->GetFloat(0x8c5a463d));
     return true;
 }
 
@@ -1645,6 +1837,38 @@ bool cTSAudioSoundManager::OnFadeMasterVolume(cITSAudioEvent* event) {
     return false;
 }
 
+bool cTSAudioSoundManager::OnSetSoundDistances(cITSAudioEvent* event) {
+    HandleSetSoundDistances(
+        event->GetUint32(0x6bd63081), event->GetFloat(0xec488a56), event->GetFloat(0x8c488fef));
+    return true;
+}
+
+bool cTSAudioSoundManager::OnSetPitchScale(cITSAudioEvent* event) {
+    HandleRequest44(event->GetUint32(0x6bd63081), event->GetFloat(0xec488a52));
+    return true;
+}
+
+bool cTSAudioSoundManager::OnSetSoundRoom(cITSAudioEvent* event) {
+    HandleSetSoundRoom(
+        event->GetUint32(0x6bd63081), event->GetUint32(0x0c683d79), event->GetSint32(0x0c683d7d));
+    return true;
+}
+
+bool cTSAudioSoundManager::OnSetObjectHighPassLevel(cITSAudioEvent* event) {
+    HandleRequest49(event->GetUint32(0x6bd63081), event->GetFloat(0x8c5a463d));
+    return true;
+}
+
+bool cTSAudioSoundManager::OnSetObjectLowPassLevel(cITSAudioEvent* event) {
+    HandleRequest48(event->GetUint32(0x6bd63081), event->GetFloat(0x8c5a463d));
+    return true;
+}
+
+bool cTSAudioSoundManager::OnSetSoundVolume(cITSAudioEvent* event) {
+    return HandleSetSoundVolume(
+        event->GetUint32(0x6bd63081), event->GetFloat(0x0bd63084), event->GetFloat(0x8bd63940));
+}
+
 bool cTSAudioSoundManager::OnSetSoundUint32(cITSAudioEvent* event) {
     HandleSetSoundUint32(
         event->GetUint32(0x6bd63081), event->GetUint32(0x8c2b9401), event->GetUint32(0xac2b940c),
@@ -1652,11 +1876,121 @@ bool cTSAudioSoundManager::OnSetSoundUint32(cITSAudioEvent* event) {
     return true;
 }
 
+bool cTSAudioSoundManager::OnStopPlayback(cITSAudioEvent* event) {
+    return HandleStopPlayback(event->GetUint32(0x6bd63081), event->GetUint32(0x8bd63096) != 0);
+}
+
+bool cTSAudioSoundManager::HandleFadeMasterVolume(float volume, float time) {
+    return mMasterFader.FadeTo(volume, time);
+}
+
+bool cTSAudioSoundManager::HandleFadeGroupVolume(uint32 group, float volume, float time) {
+    if (group >= 9) return false;
+    return mGroupFaders[group].FadeTo(volume, time);
+}
+
+void cTSAudioSoundManager::HandleEnableGroup(uint32 group, bool enabled) {
+    if (group < 9) {
+        mGroupEnabled[group] = enabled;
+        switch (group) {
+        case 0:
+            mGroupEnabled[5] = enabled;
+            mGroupEnabled[7] = enabled;
+            mGroupEnabled[8] = enabled;
+            break;
+        case 1:
+            mGroupEnabled[6] = enabled;
+            break;
+        case 4:
+            mGroupEnabled[3] = enabled;
+            break;
+        }
+    }
+}
+
 void cTSAudioSoundManager::HandleRequest44(uint32 value, float amount) {
     std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(value);
     if (it == mSoundMap.end()) return;
     cAutoPtr<cIGZSnd> sound(it->second);
     sound->SetPropertyFloat32(0x0c433334, amount, false);
+}
+
+bool cTSAudioSoundManager::HandlePauseGroups(bool pause, uint32 groups) {
+    if (pause)
+        mPausedGroups |= groups;
+    else
+        mPausedGroups &= ~groups;
+    ++mUpdateDepth;
+    for (std::list<cIGZSnd*>::iterator it = mSounds.begin(), end = mSounds.end(); it != end; ++it) {
+        cAutoPtr<cIGZSnd> sound = *it;
+        if (groups & (1 << sound->GetGroupIndex())) HandlePauseSound(sound->GetId(), pause, 0.0f);
+    }
+    --mUpdateDepth;
+    HandleSetAllFloat(0xff3071b9, 1.0f, true);
+    return true;
+}
+
+bool cTSAudioSoundManager::HandleSetAllFloat(uint32 key, float value, bool flag) {
+    std::list<cIGZSnd*>::iterator end = mSounds.end();
+    mUpdateDepth++;
+    for (std::list<cIGZSnd*>::iterator it = mSounds.begin(); it != end; ++it) (*it)->SetPropertyFloat32(key, value, flag);
+    mUpdateDepth--;
+    return true;
+}
+
+bool cTSAudioSoundManager::HandleStopAllSoundsForObject(uint32 object, bool immediate) {
+    cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioSoundManager.cpp", 3513).Printf(
+        gAudioLogCategory, 5, "StopAllSoundsForObject %08x\n", object);
+    std::list<cIGZSnd*>::iterator end = mSounds.end();
+    mUpdateDepth++;
+    for (std::list<cIGZSnd*>::iterator it = mSounds.begin(); it != end; ++it) {
+        cAutoPtr<cIGZSnd> sound(*it);
+        if (sound->GetSoundId() == object && sound->PropertyUint32(0x4edbf805) == 0) sound->Stop(immediate);
+    }
+    mUpdateDepth--;
+    return true;
+}
+
+void cTSAudioSoundManager::HandleStopAllSounds(bool immediate, uint32 groups) {
+    bool found;
+    do {
+        found = false;
+        for (cAutoPtr<cIGZSnd> sound : mSounds) {
+            if (groups & (1 << sound->GetGroupIndex())) {
+                if (!HandleStopSound(sound->GetId(), immediate, false)) {
+                    cRZString text;
+                    text.Sprintf(
+                        "Failed to stop sound %s in _StopAllSounds. Found instance %08x in list but not allocation map.\n",
+                        GetSoundName(sound->GetType(), sound->GetInstance()), sound->GetId());
+                    cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioSoundManager.cpp", 0xfd6)
+                        .Printf(gAudioLogCategory, 2, text.ToChar());
+                    ForgetSound(sound);
+                }
+                found = true;
+                break;
+            }
+        }
+    } while (found);
+}
+
+bool cTSAudioSoundManager::HandleGetSoundEmitter(uint32 id, bool master, void** out) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) return false;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    if (master && sound->GetLeader()) sound = sound->GetLeader();
+    cIGZUnknown* emitter = sound->GetEmitter();
+    if (emitter) {
+        emitter->AddRef();
+        *out = emitter;
+        return true;
+    }
+    return false;
+}
+
+bool cTSAudioSoundManager::HandleIsInstancePlaying(uint32 id) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) return false;
+    return it->second->IsPlaying();
 }
 
 bool cTSAudioSoundManager::GetConfigProperty(uint32 object, uint32 id, ITSProperty& property) {
@@ -1669,6 +2003,25 @@ bool cTSAudioSoundManager::HasConfigProperty(uint32 object, uint32 id) {
     std::unordered_map<uint32, cAutoPtr<cRZPropertySet> >::iterator it = mProperties.find(object);
     if (it == mProperties.end()) return false;
     return it->second->HasProperty(id);
+}
+
+void cTSAudioSoundManager::HandleSetConfigProperty(uint32 object, uint32 id, const ITSProperty& property) {
+    std::unordered_map<uint32, cAutoPtr<cRZPropertySet> >::iterator it = mProperties.find(object);
+    if (it == mProperties.end()) {
+        mProperties[object] = cAutoPtr<cRZPropertySet>(new cRZPropertySet);
+        it = mProperties.find(object);
+    }
+    it->second->SetProperty(id, property);
+}
+
+bool cTSAudioSoundManager::HandleRegisterName(const cIGZString& name, uint32 type, uint32 instance) {
+    uint64 key = static_cast<uint64>(instance) << 32 | type;
+    std::unordered_map<uint64, cRZString, cSndKeyHash>::iterator it = mNames.find(key);
+    if (it == mNames.end()) {
+        mNames[key] = cRZString(name);
+        return true;
+    }
+    return false;
 }
 
 bool cTSAudioSoundManager::FindRegisteredName(uint32 type, uint32 instance, cRZString& name) {
@@ -1796,6 +2149,55 @@ bool cTSAudioSoundManager::GetSoundEmitter(uint32 id, bool master, void** out) {
     return false;
 }
 
+bool cTSAudioSoundManager::OnCreateSoundWithDefinition(cITSAudioEvent* event) {
+    cAutoPtr<cIGZUnknown> object(event->GetMessage()->GetObject());
+    cAutoPtr<cIGZUnknown> definition;
+    object->QueryInterface(0x0bc7957d, reinterpret_cast<void**>(&definition.mPtr));
+    return HandleCreateSoundWithDefinition(event->GetUint32(0x0bd63077), event->GetUint32(0xedd18e72),
+                                           event->GetUint32(0x6bd63081), definition);
+}
+
+bool cTSAudioSoundManager::OnSetSoundDataSource(cITSAudioEvent* event) {
+    cAutoPtr<cIGZUnknown> object(event->GetMessage()->GetObject());
+    cAutoPtr<cIGZUnknown> source;
+    object->QueryInterface(0x3afd825f, reinterpret_cast<void**>(&source.mPtr));
+    return HandleSetSoundDataSource(event->GetUint32(0x6bd63081), source);
+}
+
+bool cTSAudioSoundManager::OnSetSoundPlaylist(cITSAudioEvent* event) {
+    cAutoPtr<cIGZUnknown> object(event->GetMessage()->GetObject());
+    cAutoPtr<cIGZUnknown> playlist;
+    object->QueryInterface(0xcea5d76e, reinterpret_cast<void**>(&playlist.mPtr));
+    return HandleSetSoundPlaylist(event->GetUint32(0x6bd63081), playlist);
+}
+
+bool cTSAudioSoundManager::OnGameActive(cITSAudioEvent* event) {
+    bool active = event->GetUint32(0x8bd63096) != 0;
+    if (active != mbGameActive) {
+        mbGameActive = active;
+        HandlePauseGroups(!active, 0xffffffff);
+    }
+    return true;
+}
+
+bool cTSAudioSoundManager::OnGetSoundCompletionTime(cITSAudioEvent* event) {
+    float* time = reinterpret_cast<float*>(event->GetUint32(0x0bd63091));
+    if (time) {
+        *time = HandleGetSoundCompletionTime(event->GetUint32(0x6bd63081));
+        return true;
+    }
+    return false;
+}
+
+bool cTSAudioSoundManager::OnIsSoundPlaying(cITSAudioEvent* event) {
+    bool* playing = reinterpret_cast<bool*>(event->GetUint32(0x0bd63091));
+    if (playing) {
+        *playing = HandleIsSoundPlaying(event->GetUint32(0x6bd63081));
+        return true;
+    }
+    return false;
+}
+
 // Not matching yet
 bool cTSAudioSoundManager::OnMoveListener(cITSAudioEvent* event) {
     cVector3 position, forward, up, target;
@@ -1810,6 +2212,66 @@ bool cTSAudioSoundManager::OnMoveListener(cITSAudioEvent* event) {
     target.z = (camera.z - target.z) * mListenerDistance + target.z;
     mListener->SetCameraPosition(position);
     mListener->SetPosition(target, forward, up);
+    return true;
+}
+
+bool cTSAudioSoundManager::OnSetSoundPosition(cITSAudioEvent* event) {
+    cVector3 position;
+    if (event->GetVector(0x6bd63530, position))
+        return HandleSetSoundPosition(event->GetUint32(0x6bd63081), position);
+    return false;
+}
+
+bool cTSAudioSoundManager::OnPlaySound(cITSAudioEvent* event) {
+    uint32 instance = 0;
+    if (event->HasUint32(0xedd18e72)) instance = event->GetUint32(0xedd18e72);
+    if (!HandlePlaySound(event->GetUint32(0x0bd63077), instance, event->GetUint32(0x6bd63081),
+                         event->GetUint32(0xac5b5b4f), event->GetUint32(0x8bd63087),
+                         event->GetUint32(0x8bd63096) != 0))
+        return false;
+    if (event->HasVector(0x6bd63530)) return OnSetSoundPosition(event);
+    return true;
+}
+
+bool cTSAudioSoundManager::OnStartSound(cITSAudioEvent* event) {
+    if (!HandleStartSound(event->GetUint32(0x6bd63081), event->GetUint32(0xac5b5b4f),
+                          event->GetUint32(0x8bd63087), event->GetUint32(0x8bd63096) != 0))
+        return false;
+    if (event->HasVector(0x6bd63530)) return OnSetSoundPosition(event);
+    return true;
+}
+
+bool cTSAudioSoundManager::OnStopAllSoundsForObject(cITSAudioEvent* event) {
+    bool immediate = false;
+    if (event->HasUint32(0x8bd63096)) immediate = event->GetUint32(0x8bd63096) != 0;
+    return HandleStopAllSoundsForObject(event->GetUint32(0xac5b5b4f), immediate);
+}
+
+bool cTSAudioSoundManager::OnStopSound(cITSAudioEvent* event) {
+    bool flag = false;
+    if (event->HasUint32(0x2d0d0fac)) flag = event->GetUint32(0x2d0d0fac) != 0;
+    return HandleStopSound(event->GetUint32(0x6bd63081), event->GetUint32(0x8bd63096) != 0, flag);
+}
+
+bool cTSAudioSoundManager::OnStopSoundsPlaying(cITSAudioEvent* event) {
+    uint32 type = event->GetUint32(0x0bd63077);
+    uint32 instance = event->GetUint32(0xedd18e72);
+    std::list<cIGZSnd*>::iterator end = mSounds.end();
+    mUpdateDepth++;
+    for (std::list<cIGZSnd*>::iterator it = mSounds.begin(); it != end; ++it) {
+        cIGZSnd* sound = *it;
+        if (sound->SampleType() == type && sound->SampleInstance() == instance) sound->Stop(false);
+    }
+    mUpdateDepth--;
+    return true;
+}
+
+bool cTSAudioSoundManager::OnPlaceSound(cITSAudioEvent* event) {
+    cVector3 position, direction;
+    event->GetVector(0x6bd63530, position);
+    event->GetVector(0x8c3f9e02, direction);
+    HandlePlaceSound(event->GetUint32(0x6bd63081), position, direction, event->GetUint32(0x2d7eae6e),
+                     event->GetSint32(0xcd7eb01b), event->GetUint32(0xed7ea743) != 0);
     return true;
 }
 
@@ -1889,6 +2351,58 @@ void cTSAudioSoundManager::RestartSounds() {
         }
     }
     mUpdateDepth--;
+}
+
+void cTSAudioSoundManager::HandleSetSoundObject(uint32 id, uint32 object) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it != mSoundMap.end()) {
+        cIGZSnd* sound = it->second;
+        sound->SetSoundId(object);
+        cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent);
+        event->GetMessage()->SetType(0xaedbce8b);
+        event->SetUint32(0xac5b5b4f, sound->GetSoundId());
+        event->SetUint32(0x6bd63081, sound->GetId());
+        event->SetFloat(0xec488a56, sound->MinDistance());
+        GetMessageServer()->Send(event->GetMessage(), 0);
+    }
+}
+
+bool cTSAudioSoundManager::HandlePlaySound(uint32 type, uint32 instance, uint32 id, uint32 object, uint32 group, bool flag) {
+    if (!id) id = NewInstanceId();
+    cAutoPtr<cIGZSnd> sound;
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it != mSoundMap.end()) {
+        sound = it->second;
+        switch (sound->PropertyUint32(0xff303b1b)) {
+        case 0:
+        case 3:
+            if (sound->TestFlag(9) || sound->IsPaused(-1))
+                HandleStopSound(id, false, false);
+            else
+                HandleRequest33(id);
+            break;
+        case 2:
+            return true;
+        case 1:
+            HandleStopSound(id, true, false);
+            break;
+        }
+    }
+    if (!AllocateSound(id, sound.AsPPObj())) {
+        cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioSoundManager.cpp", 2952).Printf(
+            gAudioLogCategory, 2, "Failed to allocate voice for sound(%s) instance(%08x)\n", GetSoundName(type, instance), id);
+        return false;
+    }
+    sound->SetType(type);
+    sound->SetInstance(instance);
+    sound->SetSoundId(object);
+    if (!sound->Init()) {
+        HandleStopSound(id, false, false);
+        cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioSoundManager.cpp", 2966).Printf(
+            gAudioLogCategory, 2, "Failed to initialize sound(%s) instance(%08x)\n", GetSoundName(type, instance), id);
+        return false;
+    }
+    return HandleStartSound(id, object, group, flag);
 }
 
 bool cTSAudioSoundManager::OnRequest33(cITSAudioEvent* event) {
