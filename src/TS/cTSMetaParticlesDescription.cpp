@@ -5,6 +5,27 @@
 // destructor but does not define it, so that ??_G is a call to this unit's
 // destructor instead of an inlined copy of it.
 //
+// NOTE on the review finding "duplicate definition of
+// cTSMetaParticlesDescription::cTSMetaParticlesDescription": the constructor
+// stub below cannot be dropped from this unit, and the one in
+// src/TS/cTSDeletingDtors.cpp cannot be dropped either, because the two
+// registered functions need two different class declarations:
+//   * the game's ??1 emits no vftable reset, so the class here must not declare
+//     a destructor of its own (declaring one makes MSVC 14.40 emit
+//     `mov dword ptr [this], offset ??_7...` at the top of ??1, which the game
+//     does not have);
+//   * with no destructor declared, the only way for this unit to emit ??1 is to
+//     emit the class's vtable here, and the constructor stub is what makes the
+//     compiler emit the vtable;
+//   * ??_G is registered under src/TS/cTSDeletingDtors.cpp and only matches
+//     there, where the destructor is declared but not defined so that ??_G emits
+//     a call to the external ??1; that unit needs its own constructor stub to
+//     emit the vtable (and therefore ??_G) at all.
+// The same two-unit split, and the same duplicated constructor stub, is already
+// used by the sibling class cTSParticlesDescription (src/TS/cTSParticlesDescription.cpp
+// and src/TS/cTSDeletingDtors.cpp).  Removing either definition loses a matched
+// function, so the duplication is deliberate.
+//
 // Profile cpp (/O2 + /EHsc), matching the game's build.
 
 #include <vector>
