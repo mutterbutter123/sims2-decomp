@@ -28,6 +28,8 @@ public:
 };
 
 class cIDeviceResource : public cIGZUnknown {
+public:
+    virtual void ReleaseResource();
 };
 
 class cID3DVertexDeclaration {

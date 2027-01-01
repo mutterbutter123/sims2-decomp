@@ -40,7 +40,7 @@ void LogDeviceError(long result, const char* file, int line);  // guess
 
 class cIDeviceResource : public cIGZUnknown {
 public:
-    virtual void DeviceResource03();
+    virtual void ReleaseResource();
 };
 
 class cIAllocDeviceResource : public cIDeviceResource {
