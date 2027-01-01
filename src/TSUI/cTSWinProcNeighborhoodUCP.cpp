@@ -62,13 +62,26 @@ public:
     uint32 mData[10];  // guess
 };
 
+class cTSWaterDropMessage : public cIGZUnknown {  // guess
+public:
+    cTSWaterDropMessage();
+    static void* operator new(size_t size);
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Message03();
+    virtual void Message04();
+    virtual void SetType(uint32 type);  // guess
+    uint32 mData[10];  // guess
+};
+
 class cTSMessageServer {  // guess
 public:
     virtual void Server00();  // guess
     virtual void Server01();  // guess
     virtual void Server02();  // guess
     virtual void Server03();  // guess
-    virtual void Post(cTSWantMessage* message, void* target);              // guess
+    virtual void Post(cIGZUnknown* message, void* target);                 // guess
     virtual void AddNotification(cIGZMessageTarget2* target, uint32 id);     // guess
     virtual void RemoveNotification(cIGZMessageTarget2* target, uint32 id);  // guess
 };
@@ -812,6 +825,16 @@ void cTSWinProcNeighborhoodUCP::SetCurrentPanel(uint32 panel) {
             if (mode) mode->Start(0x89628273, 0);
         }
     }
+}
+
+void cTSWinProcNeighborhoodUCP::SetEffectAnchorVisibility(bool visible) {
+    cTSMessageServer* server = GetMessageServer();
+    cRefLocal<cTSWaterDropMessage> message(new cTSWaterDropMessage);
+    if (visible)
+        message->SetType(0x2d5c6e19);
+    else
+        message->SetType(0xed5c6df0);
+    server->Post(message, 0);
 }
 
 void cTSWinProcNeighborhoodUCP::ShowWindow() {
