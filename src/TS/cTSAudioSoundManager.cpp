@@ -296,7 +296,7 @@ public:
     virtual void SetLowPassLevel(float value);   // guess
     virtual void SetHighPassLevel(float value);  // guess
     virtual void SetRoomAndLevel(uint32 room, long level);  // guess
-    virtual void Snd26();
+    virtual void Snd26(bool flag);  // guess
     virtual void SetPlaylist(cIGZUnknown* playlist);  // guess
     virtual void SetDataSource(cIGZUnknown* source);  // guess
     virtual void Snd29();
@@ -1687,6 +1687,20 @@ bool cTSAudioSoundManager::HandleSetSoundPosition(uint32 id, const cVector3& pos
     cAutoPtr<cIGZSnd> sound(it->second);
     sound->SetPosition(position);
     return true;
+}
+
+void cTSAudioSoundManager::HandlePlaceSound(uint32 id, const cVector3& position,
+                                            const cVector3& direction, uint32 room, long level,
+                                            bool flag) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) return;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->SetPosition(position);
+    if (sound->TestFlag(2)) {
+        sound->SetDirection(direction);
+    }
+    sound->SetRoomAndLevel(room, level);
+    sound->Snd26(flag);
 }
 
 bool cTSAudioSoundManager::HandleSetSoundVolume(uint32 id, float volume, float time) {
