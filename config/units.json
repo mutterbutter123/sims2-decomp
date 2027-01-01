@@ -28198,6 +28198,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TSSG/cPagodaHippedRoof.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcPagodaHippedRoof@nTSSG@@UAEPAXI@Z": "a03d4810"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSSG/cPagodaHippedRoofSnow.cpp": {
   "category": "game",
   "functions": {
