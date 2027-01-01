@@ -21,6 +21,10 @@ def local(key):
 TOOLCHAIN = pathlib.Path(os.environ.get("TS2_TOOLCHAIN") or local("toolchain") or ROOT / "toolchain")
 
 
+# Existing files may only move between these settings, and only if they keep every match and gain some.
+SWITCHES = {("cpp", "cpp_ob1")}
+
+
 def load(name):
     return json.loads((CONFIG / name).read_text(encoding="utf8"))
 
