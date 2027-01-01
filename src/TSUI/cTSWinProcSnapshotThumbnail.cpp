@@ -163,7 +163,6 @@ public:
 // Not matching yet
 cTSWinProcSnapshotThumbnail::cTSWinProcSnapshotThumbnail() {}  // guess
 
-// Not matching yet
 cTSWinProcSnapshotThumbnail::~cTSWinProcSnapshotThumbnail() throw() {}
 
 bool cTSWinProcSnapshotThumbnail::QueryInterface(uint32 id, void** out) {

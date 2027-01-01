@@ -306,7 +306,6 @@ public:
 
 cTSWinProcSimBioPopup::cTSWinProcSimBioPopup() : mBioWindow(0), mPerson(0) {}
 
-// Not matching yet
 cTSWinProcSimBioPopup::~cTSWinProcSimBioPopup() throw() {}
 
 bool cTSWinProcSimBioPopup::QueryInterface(uint32 id, void** out) {

@@ -56,7 +56,6 @@ public:
     virtual bool IsBufferPixelTransparent(int x, int y);
 };
 
-// Not matching yet
 cTSWinFlatRectTransp::~cTSWinFlatRectTransp() {}
 
 bool cTSWinFlatRectTransp::IsBufferPixelTransparent(int x, int y) {

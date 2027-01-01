@@ -279,7 +279,6 @@ public:
 // Not matching yet (guess: stands in for the constructor, so the vtables are emitted here)
 cTSWinProcSims2IntroDialog::cTSWinProcSims2IntroDialog() {}
 
-// Not matching yet
 cTSWinProcSims2IntroDialog::~cTSWinProcSims2IntroDialog() throw() {}
 
 bool cTSWinProcSims2IntroDialog::QueryInterface(uint32 id, void** out) {

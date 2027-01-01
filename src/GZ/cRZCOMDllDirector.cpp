@@ -163,6 +163,5 @@ bool cRZCOMDllDirector::GetLibraryPath(cIGZString& path) {
     return true;
 }
 
-// Not matching yet
 cRZCOMDllDirector::~cRZCOMDllDirector() {
 }

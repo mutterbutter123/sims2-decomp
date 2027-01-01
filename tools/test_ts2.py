@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 import claim
+import shapes
 import ts2
 from coff import Func, Ref
 
@@ -30,6 +31,26 @@ class Tools(unittest.TestCase):
         index = {1: (30, "x", "a"), 2: (30, "x", "b"), 3: (30, "y", "a"), 4: (8, "z", "a"), 5: (8, "z", "b")}
         self.assertEqual(ts2.twins(index, 1), [2])
         self.assertEqual(ts2.twins(index, 4), [])
+
+    def test_shape_ignores_numbers_but_not_registers(self):
+        body = [("mov", "eax, dword ptr [ecx + 0x10]"), ("call", "0xa0001000")] + [("push", "esi")] * 10
+        other = [("mov", "eax, dword ptr [ecx + 0x24]"), ("call", "0xa0002000")] + [("push", "esi")] * 10
+        self.assertEqual(shapes.shape(body), shapes.shape(other))
+        self.assertNotEqual(shapes.shape(body), shapes.shape([("mov", "edx, dword ptr [ecx + 0x10]")] + body[1:]))
+        self.assertNotEqual(shapes.shape(body), shapes.shape(body[:1] + [("call", "dword ptr [eax + 8]")] + body[2:]))
+        self.assertIsNone(shapes.shape(body[:5]))
+
+    def test_repeats_rank_by_what_copying_gives(self):
+        index = {a: (size, "x", "r") for a, size in [(1, 900), (2, 900), (3, 300), (4, 300), (5, 300), (6, 300),
+                                                      (7, 50), (8, 50), (9, 60), (10, 60), (11, 70), (12, 70)]}
+        groups = [[1, 2], [3, 4, 5, 6], [7, 8], [9, 10], [11, 12]]
+        solved = {7: ("?F@A@@QAEXXZ", "src/a.cpp"), 9: ("?size@?$vector@H@std@@QBEIXZ", "src/b.cpp")}
+        rows = ts2.repeats(index, solved, {12}, groups, False)
+        self.assertEqual([r[2] for r in rows], [[1, 2], [3, 4, 5, 6]])  # both save 900
+        self.assertEqual([r[2] for r in ts2.repeats(index, solved, {12}, groups, False, largest=500)], [[3, 4, 5, 6]])
+        library = {1: "?clear@?$vector@H@std@@QAEXXZ"}
+        self.assertEqual([r[2] for r in ts2.repeats(index, solved, {12}, groups, False, names=library)], [[3, 4, 5, 6]])
+        self.assertEqual([r[2:] for r in ts2.repeats(index, solved, set(), groups, True)], [([8], solved[7])])
 
     def test_stub_is_found_by_bytes_and_target(self):
         base = 0xA0001000
