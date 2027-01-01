@@ -31,18 +31,29 @@ struct cFloorColorCell {  // guess
 
 class cFloorColorGrid {  // guess
 public:
+    cFloorColorGrid();
     void Mark(uint32 first, uint32 second);
     void CollectTilesA(cTileList* list);
     void CollectTilesB(cTileList* list);
     void Reset();
     void GetColor(void* out, const cTSLocation& location);
+    // The virtual destructor makes the compiler emit the scalar deleting
+    // destructor ??_G for this class; it is declared but not defined here, so
+    // ??_G just calls the game's real ??1 and then operator delete. The vptr
+    // takes the first 4 bytes, so the leading padding shrinks by 4 to keep the
+    // vector at +0x6c and the total size at 0x84.
+    virtual ~cFloorColorGrid();  // declared but not defined: ??_G emits a call to the external ??1
 
-    char mPad00[0x44];                    // guess
+    char mPad04[0x40];                    // guess: +0x04 after the vptr
     uint32 mLevel;                        // +0x44, guess
     char mPad48[0x24];                    // guess
     std::vector<cFloorColorCell> mCells;  // +0x6c, guess
     char mPad78[0x0c];                    // guess
 };
+
+// guess: constructor stub, emits the vtable only
+// Not matching yet
+cFloorColorGrid::cFloorColorGrid() {}
 
 void cFloorColorGrid::Reset() {
     for (size_t i = 0; i < mCells.size(); ++i) {
