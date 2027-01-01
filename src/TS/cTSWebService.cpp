@@ -519,7 +519,6 @@ public:
     uint32 mUnknown18C;  // guess: only the size is known
 };
 
-// Not matching yet
 cTSWebService::cTSWebService()
     : cRZSystemService(0x8bfc2f67, 0),
       mpTransport(0),

@@ -1,6 +1,7 @@
 // The light classes, the shape and the old viewer: their factory functions and copying.
 // Class names and base classes come from the game's type information.
 #include "cSGResource.h"
+#include "cSGStream.h"
 
 class cMaterialName {  // guess
 public:
@@ -40,6 +41,7 @@ public:
 class cAmbientLight : public cStandardLightBase {
 public:
     cAmbientLight();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cAmbientLight* copy, uint32 mode);  // guess
@@ -60,6 +62,7 @@ public:
 class cDrawStateLight : public cLightT<cIDrawStateLight, 3000> {
 public:
     cDrawStateLight();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cDrawStateLight* copy, uint32 mode);  // guess
@@ -81,6 +84,7 @@ public:
 class cLinearFogLight : public cLightT<cILinearFogLight, 2000> {
 public:
     cLinearFogLight();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cLinearFogLight* copy, uint32 mode);  // guess
@@ -103,6 +107,7 @@ public:
 class cSpotLight : public cStandardLightBase {
 public:
     cSpotLight();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cSpotLight* copy, uint32 mode);  // guess
@@ -244,6 +249,27 @@ void* cViewer_LEGACY::Create() {
 
 void* cMaterialDefinition::Create() {
     return static_cast<cIMaterialDefinition*>(new cMaterialDefinition);
+}
+
+}  // namespace nGZSceneGraph
+
+// Type records: each class returns its name, resource ID and version.
+namespace nGZSceneGraph {
+
+cResourceTypeInfo cAmbientLight::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cAmbientLight"), 0xc9c81b9b, 1);
+}
+
+cResourceTypeInfo cDrawStateLight::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cDrawStateLight"), 0xac06a676, 1);
+}
+
+cResourceTypeInfo cLinearFogLight::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cLinearFogLight"), 0xac06a66f, 1);
+}
+
+cResourceTypeInfo cSpotLight::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cSpotLight"), 0xc9c81bad, 5);
 }
 
 }  // namespace nGZSceneGraph

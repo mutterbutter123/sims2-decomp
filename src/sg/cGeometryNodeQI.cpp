@@ -352,3 +352,13 @@ cAwningGeometryNode* cAwningGeometryNode::Create() {
 }
 
 }  // namespace nTSSG
+
+// Type records: each class returns its name, resource ID and version.
+
+namespace nGZSceneGraph {
+
+cResourceTypeInfo cGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cGeometryNode"), 0x7ba3838c, 12);
+}
+
+}  // namespace nGZSceneGraph
