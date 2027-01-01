@@ -128,6 +128,13 @@ class Queue(unittest.TestCase):
         for body in ("Example() {}", "~Example() {}", "operator int() { return 0; }"):
             self.assertTrue(list(body_review.diagnose("", body, []))[0][2])
 
+    def test_unrecorded_destructor(self):
+        check = body_review.unrecorded_destructor
+        self.assertTrue(check("Example::~Example", ["??_GExample@@UAEPAXI@Z", "??1Other@@UAE@XZ"]))
+        self.assertFalse(check("Example::~Example", ["??1Example@nTSSG@@UAE@XZ"]))
+        self.assertFalse(check("List<T>::~List", []))
+        self.assertFalse(check("Example::Example", []))
+
     def test_settings_stay(self):
         old = {"a.cpp": dict(profile="cpp", category="game", functions={"f": "a0000001"})}
         more = dict(old["a.cpp"], functions={"f": "a0000001", "g": "a0000002"}, copies={"g": "a0000002"})
