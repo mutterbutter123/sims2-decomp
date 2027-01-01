@@ -3334,6 +3334,7 @@
  "??1cApplyRenderTarget@nGZSceneGraph@@UAE@XZ": "a0abe230",
  "??1cApplyShaderProgramConstants@nGZSceneGraph@@UAE@XZ": "a0abe250",
  "??1cApplyStencilStateForOverlappingReflections@nGZSceneGraph@@UAE@XZ": "a0abe2b0",
+ "??1cApplyUserLightState@nTSSG@@UAE@XZ": "a03a4440",
  "??1cAttributeFFMaterial@nGZSceneGraph@@UAE@XZ": "a0abe2d0",
  "??1cAttributeFFTextureMatrix@nGZSceneGraph@@UAE@XZ": "a0abe2f0",
  "??1cAttributeIDIterator@nGZEvent@@UAE@XZ": "a01a8462",

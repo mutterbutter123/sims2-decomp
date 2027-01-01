@@ -27275,6 +27275,14 @@
   },
   "profile": "cpp_ob1"
  },
+ "src/TSSG/cApplyUserLightState.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcApplyUserLightState@nTSSG@@UAEPAXI@Z": "a03a4610"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSSG/cAwningDataExtension.cpp": {
   "category": "game",
   "functions": {
