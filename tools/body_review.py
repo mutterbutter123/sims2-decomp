@@ -176,6 +176,8 @@ def check(base, head="HEAD"):
                           for line, name in tidy.wrong_labels(after, registered) if name not in known)
             errors.extend(f"{path}:{after.count(chr(10), 0, start) + 1} nothing uses {name}. Remove it."
                           for start, _, name in tidy.unused_types(before, after))
+            errors.extend(f"{path}:{after.count(chr(10), 0, block.start()) + 1} this namespace block is empty. Remove it."
+                          for block in tidy.empty_blocks(before, after))
         for line, name, uncertain in diagnose(before, after, registered.keys()-previous.keys()):
             msg = f"{path}:{line} {name} - verify registration or put // Not matching yet directly above the definition."
             if unrecorded_destructor(name, symbols):

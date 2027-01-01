@@ -115,6 +115,16 @@ def messages(path, before, after, names):
         yield f"{path}:{line} {name} is recorded as matching. Remove '{LABEL}' above it."
     for start, _, name in unused_types(before, after):
         yield f"{path}:{after.count(chr(10), 0, start) + 1} nothing uses {name}. Remove it."
+    for block in empty_blocks(before, after):
+        yield f"{path}:{after.count(chr(10), 0, block.start()) + 1} this namespace block is empty. Remove it."
+
+
+EMPTY = re.compile(r"(?m)^namespace[ \t]*\w*[ \t]*\{\s*\}[ \t]*(?://[^\n]*)?\n\n?")
+
+
+def empty_blocks(before, after):
+    """Namespace blocks with nothing in them that this change added."""
+    return [] if EMPTY.search(before) else list(EMPTY.finditer(after))
 
 
 def fixed(before, after, names):
@@ -124,7 +134,7 @@ def fixed(before, after, names):
     text = "\n".join(lines)
     while found := next(unused_types(before, text), None):  # removing one can leave another unused
         text = without(text, *found[:2])
-    return text
+    return EMPTY.sub("", text) if empty_blocks(before, text) else text
 
 
 def changed(base):
