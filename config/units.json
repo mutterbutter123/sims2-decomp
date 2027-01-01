@@ -16590,6 +16590,7 @@
  "src/TS/cTSBaseParticlesDescription.cpp": {
   "category": "game",
   "functions": {
+   "?ParseAlpha@cTSBaseParticlesDescription@@QAEXPAVcICheatParser@@PAVcICommandArguments@@@Z": "a0bfbb60",
    "?ParseSize@cTSBaseParticlesDescription@@QAEXPAVcICheatParser@@PAVcICommandArguments@@@Z": "a0bfc150",
    "?ParseTerrainRepel@cTSBaseParticlesDescription@@QAEXPAVcICheatParser@@PAVcICommandArguments@@@Z": "a0bfc1b0"
   },
