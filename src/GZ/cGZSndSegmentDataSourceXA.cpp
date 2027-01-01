@@ -106,13 +106,15 @@ public:
     virtual bool Unlock();
     virtual bool IsLocked();
 
-    void Decompress(uint8* out, long size);  // guess
+    uint32 Decompress(uint8* out, long size);  // guess
+    bool DecodeMono();                         // guess
+    bool DecodeStereo();                       // guess
 
     uint32 mRefCount;                                    // 0x04  guess
     uint8 mUnknown08[0x10];                              // 0x08
     uint32 mUnknown18;                                   // 0x18  guess
-    uint32 mUnknown1c;                                   // 0x1c  guess
-    uint32 mUnknown20;                                   // 0x20  guess
+    long mUnknown1c;                                     // 0x1c  guess
+    long mUnknown20;                                     // 0x20  guess
     cRZAutoRefCount<cIGZPersistDBSerialRecord> mRecord;  // 0x24  guess
     cGZWaveFormat mFormat;                               // 0x28  guess
     bool mbOpen;                                         // 0x3c  guess
@@ -126,7 +128,7 @@ public:
     uint32 mUnknown58;                                   // 0x58
     cGZXAHeader mHeader;                                 // 0x5c  guess
     uint32 mError;                                       // 0x64  guess
-    uint32 mRemaining;                                   // 0x68  guess
+    long mRemaining;                                     // 0x68  guess
     uint8 mBuffer[0xfdc - 0x6c];                         // 0x6c  guess
 };
 
@@ -134,6 +136,34 @@ cGZSndSegmentDataSourceXA::~cGZSndSegmentDataSourceXA() {}
 
 // guess: stands in for the constructor, so the vtable is emitted here
 cGZSndSegmentDataSourceXA::cGZSndSegmentDataSourceXA() {}
+
+uint32 cGZSndSegmentDataSourceXA::Decompress(uint8* out, long size) {
+    if (mRemaining < 1) return 0;
+    if (size > mRemaining) size = mRemaining;
+    long total = size;
+    typedef bool (cGZSndSegmentDataSourceXA::*tDecoder)();
+    tDecoder decoder;
+    if (mFormat.nChannels == 1)
+        decoder = &cGZSndSegmentDataSourceXA::DecodeMono;
+    else if (mFormat.nChannels == 2)
+        decoder = &cGZSndSegmentDataSourceXA::DecodeStereo;
+    else
+        return 0;
+    while (size > 0) {
+        long available = mUnknown20 - mUnknown1c;
+        if (available > 0) {
+            long chunk = available <= size ? available : size;
+            memmove(out, mBuffer + mUnknown1c, chunk);
+            mUnknown1c += chunk;
+            out += chunk;
+            size -= chunk;
+        } else {
+            if (!(this->*decoder)()) return 0;
+        }
+    }
+    mRemaining -= total;
+    return total;
+}
 
 bool cGZSndSegmentDataSourceXA::Open() {
     if (mbOpen) {
