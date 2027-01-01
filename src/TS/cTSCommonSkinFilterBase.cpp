@@ -50,6 +50,8 @@ public:
 
 class cTSCommonSkinFilterBase : public cRZUnknown {
 public:
+    cTSCommonSkinFilterBase();  // guess: stub, emits the vtable and deleting destructor
+    virtual ~cTSCommonSkinFilterBase();
     virtual void MatchOutfit(cOutfit* outfit);  // guess
     virtual void Reset();
 
@@ -67,7 +69,11 @@ public:
     cGZPersistResourceKey mKey;  // guess: +0x24
     char mPad34[4];  // guess
     std::string mName;  // guess: +0x38
+    char mPad50[4];  // guess
 };
+
+// Not matching yet
+cTSCommonSkinFilterBase::cTSCommonSkinFilterBase() {}
 
 void cTSCommonSkinFilterBase::Reset() {
     mField08 = 0;
