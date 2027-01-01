@@ -59,9 +59,6 @@ struct cMaterialEntryLess {  // guess
 
 class cIMaterialDefinition : public cIGZPersistSerializableReferent {  // guess
 public:
-    virtual void Definition03();
-    virtual cResourceTypeInfo GetTypeInfo();                              // guess
-    virtual void Definition05();
     virtual void Definition06();
     virtual cIMaterialDefinition* Clone();                                // guess
     virtual void Definition08();
