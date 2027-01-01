@@ -23,6 +23,13 @@ bool cLightRefNodeImpl::IsKindOf(uint32 id) {
     return id == 0x053d200a || cRenderableNodeImpl::IsKindOf(id);
 }
 
+// The light's own drawing lives in the object 'first' points at; 'first' arrives as an index-like value
+// and the game dereferences it as a node pointer, so the cast is deliberate.
+void cLightRefNodeImpl::Draw(cILightRefNode* node, uint32 first, uint32 second) {
+    cIObjectGraphNode** holder = reinterpret_cast<cIObjectGraphNode**>(first);
+    (*holder)->ObjectGraphNode26(node, second);
+}
+
 template <class I, class Impl>
 bool cExplicitBoundNodeT<I, Impl>::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
