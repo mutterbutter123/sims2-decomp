@@ -169,6 +169,11 @@ public:
 extern cIDraw2DHardware* gDraw2DHardware;  // guess
 
 class cIDraw2D : public nGZEvent::cIAbstractBehaviorType {  // guess
+public:
+    virtual void Draw15();  // guess, slot 15
+    virtual void PushClipRect(uint32 a, uint32 b, float c);  // guess, slot 16
+    virtual void Draw17();  // guess, slot 17
+    virtual void PushClip(uint32 a, uint32 b, uint32 c, uint32 d, float e);  // guess, slot 18
 };
 
 class cIDraw2DEngine : public cIGZUnknown {  // guess
@@ -224,7 +229,8 @@ struct cDraw2DTileSet {  // guess
 };
 
 struct cDraw2DState {  // guess
-    uint32 mUnknown00[10];
+    uint32 mRefCount;  // guess
+    uint32 mUnknown04[9];
     uint32 mTileSet;
     uint32 mUnknown2C[4];
 };
@@ -242,6 +248,8 @@ public:
     virtual void SetViewport(const cRZRect& rect);
     virtual void SetProjection(const cTransform& transform);
     virtual void SelectTile(uint32 tile, uint32 unused1, uint32 unused2);
+    virtual void PushClipRect(uint32 a, uint32 b, float c);  // guess
+    virtual void AddRefRecord(uint32 index);  // guess
 
     cIDraw2DRenderer* mRenderer;            // 0x104  guess
     cIDraw2DDevice* mDevice;                // 0x108  guess
@@ -256,6 +264,14 @@ public:
     uint32 mUnknown1A8[3];                  // guess
     std::vector<float> mDepths;             // 0x1b4  guess
 };
+
+void cDraw2D::PushClipRect(uint32 a, uint32 b, float c) {
+    PushClip(0, 0, a, b, c);
+}
+
+void cDraw2D::AddRefRecord(uint32 index) {
+    if (index != 0xffffffff) ++mStates[index].mRefCount;
+}
 
 void cDraw2D::SelectTile(uint32 tile, uint32 unused1, uint32 unused2) {
     mDevice->SetTexture(0, mTileSets[mStates[mStateIndex].mTileSet].mTextures[tile]);

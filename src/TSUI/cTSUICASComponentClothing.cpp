@@ -233,6 +233,7 @@ public:
     virtual bool Shutdown();
     virtual bool Close();
     virtual void NotifyPanels(uint32 event);
+    virtual ~cTSUICASComponentClothing();
 
     void RefreshSelection();  // guess
 
@@ -244,6 +245,9 @@ public:
     char mUnknown3ac[4];  // guess
     cWinPtr<cIGZUnknown> mUnknown3b0;  // guess
 };
+
+// Not matching yet
+cTSUICASComponentClothing::~cTSUICASComponentClothing() {}
 
 bool cTSUICASComponentClothing::Shutdown() {
     mMap38c.clear();
