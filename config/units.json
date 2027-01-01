@@ -787,6 +787,23 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/GZ/cDepthRangeState.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcDepthRangeState@nGZGraphic4@@UAEPAXI@Z": "a014c650",
+   "?CloneInto@cDepthRangeState@nGZGraphic4@@UAEXPAV12@@Z": "a014e9b0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/GZ/cDepthStencilSurfaceDX.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cDepthStencilSurfaceDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a0162a00"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cDeviceEnumDX.cpp": {
   "category": "game",
   "functions": {
@@ -11180,6 +11197,23 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/GZ/cRenderTargetDX.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cRenderTargetDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a0162bb0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/GZ/cRenderTargetsState.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRenderTargetsState@nGZGraphic4@@UAEPAXI@Z": "a0186480",
+   "?CloneInto@cRenderTargetsState@nGZGraphic4@@UAEXPAV12@@Z": "a01864b0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cSampleGrabberCallback.cpp": {
   "category": "game",
   "functions": {
@@ -11327,6 +11361,15 @@
    "?GetMemorySize@cVertexDeclarationDX@nGZGraphic4@@UAEIXZ": "a016e910",
    "?QueryInterface@cVertexDeclarationDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a016e810",
    "?ReleaseResource@cVertexDeclarationDX@nGZGraphic4@@UAEXXZ": "a016e8b0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/GZ/cViewportState.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcViewportState@nGZGraphic4@@UAEPAXI@Z": "a014c900",
+   "?CloneInto@cViewportState@nGZGraphic4@@UAEXPAV12@@Z": "a014ea10"
   },
   "locals": {},
   "profile": "cpp"
@@ -15358,6 +15401,7 @@
    "??1cTSAudioSoundMultiPlaylist@@UAE@XZ": "a02344ce",
    "??_GcTSAudioSoundMultiPlaylist@@UAEPAXI@Z": "a02344ee",
    "?Add@cTSAudioSoundMultiPlaylist@@UAE_NII@Z": "a023455d",
+   "?AddPlaylist@cTSAudioSoundMultiPlaylist@@UAEXPAVcITSAudioSoundPlaylist@@@Z": "a023450d",
    "?ClearFlags@cTSAudioSoundMultiPlaylist@@UAEXI@Z": "a0234577",
    "?GetSoundCount@cTSAudioSoundMultiPlaylist@@UAEHXZ": "a02345a0",
    "?QueryInterface@cTSAudioSoundMultiPlaylist@@UAE_NIPAPAX@Z": "a0234656",
@@ -15370,7 +15414,9 @@
    "?_Tidy@?$list@PAVcITSAudioSoundPlaylist@@V?$allocator@PAVcITSAudioSoundPlaylist@@@std@@@std@@AAEXXZ": "a0217d42",
    "?clear@?$list@PAVcITSAudioSoundPlaylist@@V?$allocator@PAVcITSAudioSoundPlaylist@@@std@@@std@@QAEXXZ": "a0234773"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?AddPlaylist@cTSAudioSoundMultiPlaylist@@UAEXPAVcITSAudioSoundPlaylist@@@Z": "a0d1ff9d"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSAudioSoundPlaylist.cpp": {
@@ -16708,6 +16754,14 @@
    "__ehhandler$??1cTSConfigurationChangeManager@@UAE@XZ": "a0d18b50"
   },
   "profile": "cpp"
+ },
+ "src/TS/cTSConfigDevice.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSConfigDevice@@UAEPAXI@Z": "a0c3d2d5"
+  },
+  "locals": {},
+  "profile": "cpp_size"
  },
  "src/TS/cTSConfigDeviceSettings.cpp": {
   "category": "game",
@@ -18314,6 +18368,16 @@
    "?Shutdown@cTSLuaNeighborhoodManager@nTSSimulatorLua@@UAE_N_N@Z": "a05729d0"
   },
   "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cTSLuaObjectDataTables.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSLuaObjectDataTables@nTSSimulatorLua@@UAEPAXI@Z": "a055e6e0"
+  },
+  "locals": {
+   "__ehhandler$??_GcTSLuaObjectDataTables@nTSSimulatorLua@@UAEPAXI@Z": "a0d18b50"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSLuaScriptParser.cpp": {
@@ -27153,9 +27217,11 @@
    "?GetLuminance@cLightingManager@nTSSG@@UAEMI@Z": "a02ded50",
    "?GetSunFactor@cLightingManager@nTSSG@@UAEMABUcVector3@@@Z": "a02e31d0",
    "?GetTerrainLight@cLightingManager@nTSSG@@UAEXMMAAUcVector3@@@Z": "a02d7980",
+   "?Name@cLightingManager@nTSSG@@UAEPBDXZ": "a02ded30",
    "?Refresh@cLightingManager@nTSSG@@UAEXXZ": "a02d8370",
    "?ResetObjectLighting@cLightingManager@nTSSG@@UAEXPAVcILightingObject@@@Z": "a02d39f0",
    "?SetLightSet@cLightingManager@nTSSG@@UAEXPBD@Z": "a02e1020",
+   "?SetLotValue@cLightingManager@nTSSG@@UAEXI@Z": "a02e29b0",
    "?SetObjectStrength@cLightingManager@nTSSG@@UAEXPAVcILightingObject@@PAVcILightingMaterial@@MH@Z": "a02d2720",
    "?_Change_array@?$vector@UcLightSample@nTSSG@@V?$allocator@UcLightSample@nTSSG@@@std@@@std@@AAEXQAUcLightSample@nTSSG@@II@Z": "a017a980",
    "?_Tidy@?$vector@UcLightSample@nTSSG@@V?$allocator@UcLightSample@nTSSG@@@std@@@std@@AAEXXZ": "a0177770",
@@ -27287,6 +27353,22 @@
   "locals": {
    "__ehhandler$?SetMaterial@cIOverlayNode@nTSSG@@UAEXIABVcMaterialHandle@@@Z": "a0d335dd"
   },
+  "profile": "cpp"
+ },
+ "src/TSSG/cPagodaGableRoofSnow.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcPagodaGableRoofSnow@nTSSG@@UAEPAXI@Z": "a03d47b0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/TSSG/cPagodaHippedRoofSnow.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcPagodaHippedRoofSnow@nTSSG@@UAEPAXI@Z": "a03d4830"
+  },
+  "locals": {},
   "profile": "cpp"
  },
  "src/TSSG/cRoofManager.cpp": {
@@ -29288,6 +29370,7 @@
    "?SetSpecies@cITSUISimEditor@@UAEXI@Z": "a07555a6",
    "?SetSpecies@cTSUISimEditorLite@@UAEXI@Z": "a05eba1b",
    "?UpdateModel@cTSUISimEditorLite@@UAEX_N0@Z": "a05ebad9",
+   "?WearPart@cTSUISimEditorLite@@UAEXIII@Z": "a05eb64d",
    "?WearsPart@cTSUISimEditorLite@@UAE_NABUcRZRect@@II@Z": "a05eb529"
   },
   "locals": {
