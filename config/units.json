@@ -14303,6 +14303,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioAmbienceGlobalPrimitiveOutside.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAudioAmbienceGlobalPrimitiveOutside@@UAEPAXI@Z": "a023512e"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioAmbienceGlobalPrimitivePondFrozen.cpp": {
   "category": "game",
   "functions": {
@@ -24807,6 +24815,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolCameraHandDrag.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolCameraHandDrag@@UAEPAXI@Z": "a0682f55"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolCameraMiddleClick.cpp": {
   "category": "game",
   "functions": {
@@ -27725,6 +27741,14 @@
   "category": "game",
   "functions": {
    "??_GcPagodaGableRoofSnow@nTSSG@@UAEPAXI@Z": "a03d47b0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/TSSG/cPagodaHalfGableRoofSnow.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcPagodaHalfGableRoofSnow@nTSSG@@UAEPAXI@Z": "a03d47f0"
   },
   "locals": {},
   "profile": "cpp"
