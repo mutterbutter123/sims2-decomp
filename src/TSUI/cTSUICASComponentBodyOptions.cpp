@@ -220,7 +220,15 @@ public:
     uint32 GetProperty(const char* name);  // guess
 };
 
-class cITSUICASComponentBodyOptions : public cIGZUnknown {};  // guess
+struct cBodyOptionChosen {  // guess
+    uint32 mValues[4];
+};
+
+class cITSUICASComponentBodyOptions : public cIGZUnknown {
+public:
+    virtual void SetSubtype(uint32 subtype);  // guess
+    virtual void SetChosen(void* family);     // guess
+};
 
 class cTSUICASComponentBodyOptions : public cTSUICASComponent, public cITSUICASComponentBodyOptions {
 public:
@@ -228,16 +236,34 @@ public:
     virtual bool Shutdown();
     virtual bool Update(uint32 time);
     virtual void NotifyPanels(uint32 event);
+    virtual void SetSubtype(uint32 subtype);  // guess
+    virtual void SetChosen(void* family);     // guess
+    virtual ~cTSUICASComponentBodyOptions();
 
     void SelectOption(uint32 id);  // guess
+    void UpdateToggles();          // guess
 
     bool mSelectionPending;  // guess, 0x294
     uint32 mPendingOption;  // guess, 0x298
-    cWinPtr<cIGZUnknown> mUnknown29c;  // guess
+    uint32 mSubtype;        // guess, 0x29c
     cWinPtr<cIGZUnknown> mUnknown2a0;  // guess
-    char mUnknown2a4[0x14];  // guess
+    char mUnknown2a4[4];  // guess
+    cBodyOptionChosen mChosen;  // guess, 0x2a8
     std::unordered_map<std::string, std::pair<uint32, uint32> > mMap2b8;  // guess
 };
+
+// Not matching yet
+cTSUICASComponentBodyOptions::~cTSUICASComponentBodyOptions() {}
+
+void cTSUICASComponentBodyOptions::SetSubtype(uint32 subtype) {
+    cTSUICASComponent::SetItemsChanged(true);
+    mSubtype = subtype;
+}
+
+void cTSUICASComponentBodyOptions::SetChosen(void* family) {
+    mChosen = *static_cast<cBodyOptionChosen*>(family);
+    UpdateToggles();
+}
 
 bool cTSUICASComponentBodyOptions::Shutdown() {
     mMap2b8.clear();
