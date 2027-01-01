@@ -2,15 +2,19 @@
 // Class names come from the vtable each constructor writes, sizes from the operator new argument.
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 namespace nTSSG {
 
-class cFloor {
+class cFloor : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cFloor();
     static cFloor* Create();  // guess
 
-    char mUnknown00[0x94];  // guess: only the size is known
+    char mUnknown04[0x90];  // guess: only the size is known
 };
 
 class cSceneManager {
@@ -21,20 +25,26 @@ public:
     char mUnknown00[0x528];  // guess: only the size is known
 };
 
-class cQueryStrategyManager {
+class cQueryStrategyManager : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cQueryStrategyManager();
     static cQueryStrategyManager* Create();  // guess
 
-    char mUnknown00[0x50];  // guess: only the size is known
+    char mUnknown04[0x4c];  // guess: only the size is known
 };
 
-class cLightRigManager {
+class cLightRigManager : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cLightRigManager();
     static cLightRigManager* Create();  // guess
 
-    char mUnknown00[0x34];  // guess: only the size is known
+    char mUnknown04[0x30];  // guess: only the size is known
 };
 
 class cLightMapManager {
@@ -45,85 +55,252 @@ public:
     char mUnknown00[0x1a0];  // guess: only the size is known
 };
 
-class cLightingManager {
+class cILightingManager : public cIGZUnknown {};  // guess
+
+class cLightingManager : public cILightingManager, public cIGZMessageTarget2 {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cLightingManager();
     static cLightingManager* Create();  // guess
 
-    char mUnknown00[0x548];  // guess: only the size is known
+    char mUnknown08[0x540];  // guess: only the size is known
 };
 
-class cShadowManager {
+bool cLightingManager::QueryInterface(uint32 id, void** out) {
+    if (out) {
+        switch (id) {
+        case 0x452294aa:
+            *out = static_cast<cIGZMessageTarget2*>(this);
+            AddRef();
+            return true;
+        case 1:
+        case 0x6b390bfe:
+            *out = static_cast<cILightingManager*>(this);
+            AddRef();
+            return true;
+        }
+    }
+    return false;
+}
+
+class cIShadowManager : public cIGZUnknown {};  // guess
+
+class cShadowManager : public cIShadowManager, public cIGZMessageTarget2 {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cShadowManager();
     static cShadowManager* Create();  // guess
 
-    char mUnknown00[0xd4];  // guess: only the size is known
+    char mUnknown08[0xcc];  // guess: only the size is known
 };
 
-class cWallManager {
+bool cShadowManager::QueryInterface(uint32 id, void** out) {
+    if (out) {
+        switch (id) {
+        case 0x452294aa:
+            *out = static_cast<cIGZMessageTarget2*>(this);
+            AddRef();
+            return true;
+        case 1:
+        case 0xcbf9c006:
+            *out = static_cast<cIShadowManager*>(this);
+            AddRef();
+            return true;
+        }
+    }
+    return false;
+}
+
+class cIWallManager : public cIGZUnknown {};  // guess
+
+class cWallManager : public cIWallManager {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cWallManager();
     static cWallManager* Create();  // guess
 
-    char mUnknown00[0x6c];  // guess: only the size is known
+    char mUnknown04[0x68];  // guess: only the size is known
 };
 
-class cFenceManager {
+class cIFenceManager : public cIGZUnknown {};  // guess
+
+class cFenceManager : public cIFenceManager {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cFenceManager();
     static cFenceManager* Create();  // guess
 
-    char mUnknown00[0x78];  // guess: only the size is known
+    char mUnknown04[0x74];  // guess: only the size is known
 };
 
-class cPoolManager {
+class cIPoolManager : public cIGZUnknown {};  // guess
+
+class cPoolManager : public cIPoolManager, public cIGZMessageTarget2 {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cPoolManager();
     static cPoolManager* Create();  // guess
 
-    char mUnknown00[0x44];  // guess: only the size is known
+    char mUnknown08[0x3c];  // guess: only the size is known
 };
 
-class cFloorManager {
+bool cPoolManager::QueryInterface(uint32 id, void** out) {
+    if (out) {
+        switch (id) {
+        case 0x452294aa:
+            *out = static_cast<cIGZMessageTarget2*>(this);
+            AddRef();
+            return true;
+        case 1:
+        case 0x8c748697:
+            *out = static_cast<cIPoolManager*>(this);
+            AddRef();
+            return true;
+        }
+    }
+    return false;
+}
+
+class cIFloorManager : public cIGZUnknown {};  // guess
+
+class cFloorManager : public cIFloorManager, public cIGZMessageTarget2 {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cFloorManager();
     static cFloorManager* Create();  // guess
 
-    char mUnknown00[0x78];  // guess: only the size is known
+    char mUnknown08[0x70];  // guess: only the size is known
 };
 
-class cRoofManager {
+bool cFloorManager::QueryInterface(uint32 id, void** out) {
+    if (out) {
+        switch (id) {
+        case 0x452294aa:
+            *out = static_cast<cIGZMessageTarget2*>(this);
+            AddRef();
+            return true;
+        case 1:
+        case 0xe9945f87:
+            *out = static_cast<cIFloorManager*>(this);
+            AddRef();
+            return true;
+        }
+    }
+    return false;
+}
+
+class cRoofManager : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cRoofManager();
     static cRoofManager* Create();  // guess
 
-    char mUnknown00[0x6c];  // guess: only the size is known
+    char mUnknown04[0x68];  // guess: only the size is known
 };
 
-class cRugManager {
+class cIRugManager : public cIGZUnknown {};  // guess
+
+class cRugManager : public cIRugManager, public cIGZMessageTarget2 {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cRugManager();
     static cRugManager* Create();  // guess
 
-    char mUnknown00[0x48];  // guess: only the size is known
+    char mUnknown08[0x40];  // guess: only the size is known
 };
 
-class cTerrainSnowManager {
+bool cRugManager::QueryInterface(uint32 id, void** out) {
+    if (out) {
+        switch (id) {
+        case 0x452294aa:
+            *out = static_cast<cIGZMessageTarget2*>(this);
+            AddRef();
+            return true;
+        case 1:
+        case 0xef5e4e95:
+            *out = static_cast<cIRugManager*>(this);
+            AddRef();
+            return true;
+        }
+    }
+    return false;
+}
+
+class cITerrainSnowManager : public cIGZUnknown {};  // guess
+
+class cTerrainSnowManager : public cITerrainSnowManager, public cIGZMessageTarget2 {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cTerrainSnowManager();
     static cTerrainSnowManager* Create();  // guess
 
-    char mUnknown00[0x44];  // guess: only the size is known
+    char mUnknown08[0x3c];  // guess: only the size is known
 };
 
-class cCurvedPoolManager {
+bool cTerrainSnowManager::QueryInterface(uint32 id, void** out) {
+    if (out) {
+        switch (id) {
+        case 0x452294aa:
+            *out = static_cast<cIGZMessageTarget2*>(this);
+            AddRef();
+            return true;
+        case 1:
+        case 0x5224dfdb:
+            *out = static_cast<cITerrainSnowManager*>(this);
+            AddRef();
+            return true;
+        }
+    }
+    return false;
+}
+
+class cICurvedPoolManager : public cIGZUnknown {};  // guess
+
+class cCurvedPoolManager : public cICurvedPoolManager, public cIGZMessageTarget2 {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cCurvedPoolManager();
     static cCurvedPoolManager* Create();  // guess
 
-    char mUnknown00[0x60];  // guess: only the size is known
+    char mUnknown08[0x58];  // guess: only the size is known
 };
+
+bool cCurvedPoolManager::QueryInterface(uint32 id, void** out) {
+    if (out) {
+        switch (id) {
+        case 0x452294aa:
+            *out = static_cast<cIGZMessageTarget2*>(this);
+            AddRef();
+            return true;
+        case 1:
+        case 0xd16de93f:
+            *out = static_cast<cICurvedPoolManager*>(this);
+            AddRef();
+            return true;
+        }
+    }
+    return false;
+}
 
 class cTerrainCutoutObjectManager {
 public:
@@ -133,20 +310,45 @@ public:
     char mUnknown00[0x3c];  // guess: only the size is known
 };
 
-class cAwningManager {
+class cIAwningManager : public cIGZUnknown {};  // guess
+
+class cAwningManager : public cIAwningManager, public cIGZMessageTarget2 {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cAwningManager();
     static cAwningManager* Create();  // guess
 
-    char mUnknown00[0x4c];  // guess: only the size is known
+    char mUnknown08[0x44];  // guess: only the size is known
 };
 
-class cShadow {
+bool cAwningManager::QueryInterface(uint32 id, void** out) {
+    if (out) {
+        switch (id) {
+        case 0x452294aa:
+            *out = static_cast<cIGZMessageTarget2*>(this);
+            AddRef();
+            return true;
+        case 1:
+        case 0x504d1930:
+            *out = static_cast<cIAwningManager*>(this);
+            AddRef();
+            return true;
+        }
+    }
+    return false;
+}
+
+class cShadow : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cShadow();
     static cShadow* Create();  // guess
 
-    char mUnknown00[0x150];  // guess: only the size is known
+    char mUnknown04[0x14c];  // guess: only the size is known
 };
 
 class cLotImposterManager {
@@ -165,20 +367,26 @@ public:
     char mUnknown00[0x28];  // guess: only the size is known
 };
 
-class cDisplayListDynamicRenderStrategyState {
+class cDisplayListDynamicRenderStrategyState : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cDisplayListDynamicRenderStrategyState();
     static cDisplayListDynamicRenderStrategyState* Create();  // guess
 
-    char mUnknown00[0x64];  // guess: only the size is known
+    char mUnknown04[0x60];  // guess: only the size is known
 };
 
-class c3DUIManager {
+class c3DUIManager : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     c3DUIManager();
     static c3DUIManager* Create();  // guess
 
-    char mUnknown00[0x3c];  // guess: only the size is known
+    char mUnknown04[0x38];  // guess: only the size is known
 };
 
 class cAnimationRecorder {
@@ -351,6 +559,124 @@ public:
 
 cTerrain* cTerrain::Create() {
     return new cTerrain;
+}
+
+}  // namespace nTSSG
+
+namespace nTSSG {
+
+bool cWallManager::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+            *out = static_cast<cIGZUnknown*>(this);
+            AddRef();
+            return true;
+        case 0xe989cefc:
+            *out = static_cast<cIWallManager*>(this);
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cFenceManager::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+            *out = static_cast<cIGZUnknown*>(this);
+            AddRef();
+            return true;
+        case 0xeab6b591:
+            *out = static_cast<cIFenceManager*>(this);
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cFloor::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x1aa2b685:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cQueryStrategyManager::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x6988a371:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cLightRigManager::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x696d3da9:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cRoofManager::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x0b940c0e:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cShadow::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x4aa7ec1a:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cDisplayListDynamicRenderStrategyState::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x6d548978:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool c3DUIManager::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x2c9a6250:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
 }
 
 }  // namespace nTSSG
