@@ -34028,6 +34028,8 @@
   "functions": {
    "??_GcTSWinProcPanelJob@@UAEPAXI@Z": "a0655352",
    "?DoMessage@cTSWinProcPanelJob@@UAE_NPAVcIGZMessage2@@@Z": "a0655374",
+   "?GetClassId@cTSWinProcPanelJob@@QAEIXZ": "a06556c2",
+   "?HideMajorDescriptionPopup@cTSWinProcPanelJob@@QAEXXZ": "a06556d9",
    "?QueryInterface@cTSWinProcPanelJob@@UAE_NIPAPAX@Z": "a0655ce9",
    "?QueryInterface@cTSWinProcPanelJob@@W7AE_NIPAPAX@Z": "a0655d35",
    "?QueryInterface@cTSWinProcPanelJob@@WBE@AE_NIPAPAX@Z": "a0655d3d",
@@ -34035,7 +34037,8 @@
    "?RefreshPanel@cTSWinProcPanelJob@@UAEXXZ": "a0655d4d",
    "?SetExpandedState@cTSWinProcPanelJob@@UAE_N_N@Z": "a0659d30",
    "?SetTimeRemainingText@cTSWinProcPanelJob@@UAE_NABVcIGZString@@@Z": "a0655e01",
-   "?onCommand@cTSWinProcPanelJob@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a065a361"
+   "?onCommand@cTSWinProcPanelJob@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a065a361",
+   "?onSelectedPersonChanged@cTSWinProcPanelJob@@QAEXXZ": "a065a60e"
   },
   "locals": {
    "__ehhandler$?DoMessage@cTSWinProcPanelJob@@UAE_NPAVcIGZMessage2@@@Z": "a0d54c71"
