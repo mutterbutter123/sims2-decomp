@@ -102,7 +102,7 @@ cOutfit* SimEditorData::OutfitFor(uint32 age, uint32 gender, uint32 create) {
                 old->Release();
             }
             factory->CreateInstance(0xac598eac, 0xac598ea8, reinterpret_cast<void**>(outfit.AsPPObj()));
-            if (mOutfit) outfit->SetSpecies(mOutfit->GetSpecies());
+            if (outfit && mOutfit) outfit->SetSpecies(mOutfit->GetSpecies());
         }
         return outfit;
     }
