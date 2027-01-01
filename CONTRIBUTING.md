@@ -263,7 +263,9 @@ Most held pull requests miss one of these points. Maintainer rounds follow them 
 7. **No game data:** no disassembly or executable bytes, also not in issues, comments or automatic notes.
    Leave `config/fingerprints.csv` alone and report wrong function boundaries in an issue.
 8. **Reservations stay open** until the merge closes them. Give one up with `python tools/claim.py release NUMBER`.
-9. **Run the check** and fix what it reports: `python tools/preflight.py --submit NUMBER ...`. Read its warnings.
+9. **Tidy, then run the check.** `python tools/tidy.py` removes unused classes, wrong "Not matching yet" labels and byte
+   order marks. Commit, run `python tools/preflight.py --submit NUMBER ...`, and fix what it reports. Read its warnings.
+   It also stops on `throw()` that the game's destructor doesn't call for, unsorted config files and oversized batches.
 10. **If your pull request is held,** fix the cause on the same branch before pushing again.
 
 If a reservation was closed too early, reserve the function again with `python tools/claim.py start ADDRESS` and put the
