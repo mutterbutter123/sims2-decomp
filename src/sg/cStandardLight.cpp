@@ -30,6 +30,7 @@ struct cLightDirection {  // guess
 class cStandardLightBase : public cLightT<cIStandardLight, 0> {
 public:
     cStandardLightBase();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     void CopyTo(cStandardLightBase* copy, uint32 mode);  // guess
 
     uint32 mUnknown4c;           // 0x4c, guess
@@ -52,6 +53,7 @@ public:
 class cDirectionalLight : public cStandardLightBase {
 public:
     cDirectionalLight();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cDirectionalLight* copy, uint32 mode);  // guess
@@ -73,6 +75,7 @@ public:
 class cEnvironmentCubeLight : public cLightT<cITextureLight, 1000> {
 public:
     cEnvironmentCubeLight();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cEnvironmentCubeLight* copy, uint32 mode);  // guess
@@ -270,6 +273,18 @@ cResourceTypeInfo cLinearFogLight::GetTypeInfo() {
 
 cResourceTypeInfo cSpotLight::GetTypeInfo() {
     return cResourceTypeInfo(new cRZString("cSpotLight"), 0xc9c81bad, 5);
+}
+
+cResourceTypeInfo cStandardLightBase::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cStandardLightBase"), 0, 11);
+}
+
+cResourceTypeInfo cDirectionalLight::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cDirectionalLight"), 0xc9c81ba3, 1);
+}
+
+cResourceTypeInfo cEnvironmentCubeLight::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cEnvironmentCubeLight"), 0x6a97042f, 2);
 }
 
 }  // namespace nGZSceneGraph
