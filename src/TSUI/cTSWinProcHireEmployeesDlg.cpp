@@ -430,8 +430,7 @@ public:
     int mJobCount;                                             // guess
 };
 
-cTSWinProcHireEmployeesDialog::cTSWinProcHireEmployeesDialog() {}  // guess
-
+// The original destructor uses the shared exception prologue.
 cTSWinProcHireEmployeesDialog::~cTSWinProcHireEmployeesDialog() throw() {}
 
 void cTSWinProcHireEmployeesDialog::RefreshCandidates() {
@@ -680,11 +679,11 @@ void cTSWinProcHireEmployeesDialog::CloseDialog() {
     mResult = 5;
 }
 
-void cTSWinProcHireEmployeesDialog::MarkClosed() {  // guess
+void cTSWinProcHireEmployeesDialog::MarkClosed() {
     mResult = 5;
 }
 
-int cTSWinProcHireEmployeesDialog::GetLotNumber() {  // guess
+int cTSWinProcHireEmployeesDialog::GetLotNumber() {
     if (mBadgeGrid) return mBadgeGrid->Grid04();
     return 0;
 }
@@ -698,7 +697,7 @@ void cTSWinProcHireEmployeesDialog::MarkSelectedRow() {
         mUnknown1c[0] = mUnknown1c[4];
         mListBox->List29(index, mUnknown1c);
         mUnknown1c[0] = saved;
-        mListBox->List36(index, 0, (cIGZUnknown*)mHiredIcon);
+        mListBox->List36(index, 0, mHiredIcon);
     } else {
         mListBox->List29(index, mUnknown1c);
         mListBox->List36(index, 0, 0);
