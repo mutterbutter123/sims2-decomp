@@ -2589,7 +2589,7 @@ void cGZWinTextEdit::ResetDefaults(uint32 arg) {
 // Not matching yet
 void cGZWinTextEdit::CalculateAllLineLengths(uint32 line) {
     if (!mFont) return;
-    uint32 index = line <= mLineLengths.size() + 1 ? line : 0;
+    uint32 index = line < mLineLengths.size() ? line : 0;
     if (!mText.size()) {
         mLineLengths.erase(mLineLengths.begin(), mLineLengths.end());
         mLine = mColumn = mIndex = 0;
@@ -2618,6 +2618,7 @@ void cGZWinTextEdit::CalculateAllLineLengths(uint32 line) {
         } else {
             length = end - start;
         }
+        if (!length) break;
         start += length;
         if (start < end || start[-1] == '\n') SetLineStart(length, ++index);
     }
