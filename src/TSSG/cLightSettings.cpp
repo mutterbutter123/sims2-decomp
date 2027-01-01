@@ -31,20 +31,12 @@ public:
     cLightSettings();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void Clear();
-    // The virtual destructor makes the compiler emit the scalar deleting
-    // destructor ??_G for this class; it is declared but not defined here, so
-    // ??_G just calls the game's real ??1 and then operator delete.
-    virtual ~cLightSettings();  // declared but not defined: ??_G emits a call to the external ??1
 
     typedef std::map<int, int, std::less<int>, cRZAllocator<std::pair<const int, int> > > tValueMap;
     tValueMap mValues0c;  // 0x0c, guess
     tValueMap mValues14;  // 0x14, guess
     char mPadding0[0x2c];  // guess: only the size is known
 };
-
-// guess: constructor stub, emits the vtable only
-// Not matching yet
-cLightSettings::cLightSettings() {}
 
 bool cLightSettings::QueryInterface(uint32 id, void** out) {
     if (id != 0xb902b18)
