@@ -1,6 +1,61 @@
 // The ambience primitives the audio system can create by class id, and their factory functions.
 // Class names come from the game's type information. The constructors only pass the class id on.
-#include "cTSAudioAmbiencePrimitive.h"
+#include "IGZUnknown.h"
+
+class cITSAudioAmbiencePrimitive : public cIGZUnknown {
+public:
+    virtual bool Init() = 0;      // guess
+    virtual bool Shutdown() = 0;  // guess
+};
+
+class cITSAudioAmbienceGlobalPrimitive : public cITSAudioAmbiencePrimitive {
+public:
+    virtual uint32 GetClassId() = 0;
+    virtual void Tick(uint32 time) = 0;
+    virtual float GetValue() = 0;
+};
+
+class cTSAudioAmbienceGlobalPrimitiveBase : public cITSAudioAmbienceGlobalPrimitive {
+public:
+    explicit cTSAudioAmbienceGlobalPrimitiveBase(uint32 classId);
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool Init();
+    virtual bool Shutdown();
+    virtual uint32 GetClassId();
+    virtual void Tick(uint32 time);
+    virtual ~cTSAudioAmbienceGlobalPrimitiveBase();
+
+    uint32 mRefCount;  // guess
+    uint32 mClassId;   // guess
+};
+
+class cITSAudioAmbienceScenePartition;
+
+class cITSAudioAmbiencePartitionPrimitive : public cITSAudioAmbiencePrimitive {
+public:
+    virtual uint32 GetClassId() = 0;
+    virtual void Tick(uint32 time) = 0;
+    virtual bool Test(cITSAudioAmbienceScenePartition* partition, const uint32* points) = 0;
+};
+
+class cTSAudioAmbiencePartitionPrimitiveBase : public cITSAudioAmbiencePartitionPrimitive {
+public:
+    explicit cTSAudioAmbiencePartitionPrimitiveBase(uint32 classId);
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool Init();
+    virtual bool Shutdown();
+    virtual uint32 GetClassId();
+    virtual void Tick(uint32 time);
+    virtual ~cTSAudioAmbiencePartitionPrimitiveBase();
+    bool AddMiddleOfNodes(cITSAudioAmbienceScenePartition* partition, uint32 type, const uint32* points);  // guess
+
+    uint32 mRefCount;  // guess
+    uint32 mClassId;   // guess
+};
 
 // guess: class and method names are inferred from behaviour.
 class cITSPrimitiveState : public cIGZUnknown {
@@ -417,6 +472,14 @@ cTSAudioAmbiencePartitionPrimitiveIsTombstone* cTSAudioAmbiencePartitionPrimitiv
 
 cTSAudioAmbiencePartitionPrimitiveIsWater* cTSAudioAmbiencePartitionPrimitiveIsWater::Create() {
     return new cTSAudioAmbiencePartitionPrimitiveIsWater;
+}
+
+// Not matching yet
+cTSAudioAmbiencePartitionPrimitiveIsWater::~cTSAudioAmbiencePartitionPrimitiveIsWater() {}
+
+bool cTSAudioAmbiencePartitionPrimitiveIsWater::Test(cITSAudioAmbienceScenePartition* partition,
+                                                     const uint32* points) {
+    return AddMiddleOfNodes(partition, 0x80, points);
 }
 
 cTSAudioAmbienceGlobalPrimitiveInCAS* cTSAudioAmbienceGlobalPrimitiveInCAS::Create() {

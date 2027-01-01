@@ -185,7 +185,7 @@ public:
     virtual void SetRoom(const cTileRef& tile, uint32 value);      // guess
     virtual void GetRoomPair(uint32 a, uint32 b);                  // guess
     virtual cTileRef GetRoomTile(const cTileRef& tile);            // guess
-    virtual void Room17();
+    virtual void Room17(uint32 value);  // guess
     virtual void SetFlags(const cTileRef& tile, uint32 value);     // guess
     virtual cTileRef GetFlagsTile(const cTileRef& tile);           // guess
 };
@@ -254,12 +254,12 @@ public:
     virtual uint32 GetDiagonalCount();                                  // guess
     virtual cWallLocator GetDiagonal(uint32 index);                     // guess
     virtual uint32 GetDiagonalDegree(const cTSLocation& location);      // guess
-    virtual void Unknown25();
+    virtual bool HasFenceVertex(const cTSLocation& location);           // guess
     virtual bool HasWallInTile(const cTSTileLocation& tile);            // guess
     virtual bool HasWallAt(const cWallTile& position);              // guess
     virtual bool HasWall(const cWallLocator& wall);                     // guess
     virtual cWallLocator FindDiagonal(const cWallLocator& wall);        // guess
-    virtual bool IsBlocked(const cWallLocator& wall);                   // guess
+    virtual bool IsSolid(const cWallLocator& wall);                     // guess
     virtual void Unknown31(); virtual void Unknown32(); virtual void Unknown33();
     virtual void OnPostAdded(const cWallLocator& wall);                 // guess
     virtual bool AddPost(const cWallLocator& wall, uint32 value);       // guess
@@ -278,7 +278,7 @@ public:
     virtual uint32 GetWallKind(const cWallLocator& wall);               // guess
     virtual void Unknown51(); virtual void Unknown52();
     virtual void GetWallIds(std::set<uint32>* ids);                     // guess
-    virtual bool HasId(const uint32* id);                               // guess
+    virtual bool UsesWallPattern(const uint32* id);                     // guess
     virtual uint32 GetWallCount();                                      // guess
     virtual cWallLocator GetWall(uint32 index);                         // guess
     virtual uint32 GetWallDegree(const cTSLocation& location);          // guess
@@ -301,7 +301,7 @@ public:
     virtual cTileRef GetFlagsTile(const cTileRef& tile, uint32 kind);   // guess
     virtual void SetRoom(const cTileRef& tile, uint32 kind, uint32 value);       // guess
     virtual void SetRoomAt(const cTSLocation& location, uint32 kind, uint32 value);  // guess
-    virtual void Unknown81();
+    virtual void GetRooms(uint32 kind, uint32 value);                           // guess
     virtual void SetFlags(const cTileRef& tile, uint32 kind, uint32 value);      // guess
     virtual bool GetHoleRect(uint32 id, const cVector3& offset, cHoleRect* rect);  // guess
     virtual float GetHoleTop(uint32 id);                                // guess
@@ -600,8 +600,23 @@ cWallLocator cPartitionManager::GetWallFrom(const cTSLocation& location, uint32 
     return cWallLocator();
 }
 
+bool IsSolidWall(const uint32& kind);                 // guess
 bool IsFenceKind(const uint32& kind);                 // guess
 float GetFenceRegionHeight(const uint32& kind);       // guess
+
+bool cPartitionManager::IsSolid(const cWallLocator& wall) {
+    if (!IsSolidWall(GetWallKind(wall))) return HasWall(wall) != 0;
+    return true;
+}
+
+bool cPartitionManager::HasFenceVertex(const cTSLocation& location) {
+    if (mWallGraphs[10]) return mWallGraphs[10]->FindVertex(location) != 0;
+    return false;
+}
+
+void cPartitionManager::GetRooms(uint32 kind, uint32 value) {
+    mRoomManagers[GetRoomIndex(kind)]->Room17(value);
+}
 
 uint32 cPartitionManager::GetKindAt(const cTSLocation& location) {
     if (GetFoundationDegree(location)) return GetFoundationKindAt(location);
