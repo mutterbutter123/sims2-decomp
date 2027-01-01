@@ -134,6 +134,38 @@ public:
     virtual short GetID();  // guess
 };
 
+class cITSPerson;
+
+class cITSSelectedPerson : public cIGZUnknown {  // guess
+public:
+    virtual void Sel03();
+    virtual void Sel04();
+    virtual void Sel05();
+    virtual void Sel06();
+    virtual void Sel07();
+    virtual void Sel08();
+    virtual cITSPerson* GetSelectedPerson();  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void Sim03();
+    virtual void Sim04();
+    virtual void Sim05();
+    virtual void Sim06();
+    virtual void Sim07();
+    virtual void Sim08();
+    virtual void Sim09();
+    virtual void Sim10();
+    virtual void Sim11();
+    virtual void Sim12();
+    virtual void Sim13();
+    virtual void Sim14();
+    virtual cITSSelectedPerson* GetSelectedPersonSource();  // guess
+};
+
+cIGZSimManager* GetSimManager();
+
 class cITSPerson : public cIGZUnknown {  // guess
 public:
     virtual void Person03();
@@ -213,7 +245,9 @@ public:
 
     void HideBioPopup();   // guess
     void ShowBioPopup();   // guess
-    void UpdateTraits();   // guess
+    void HideBiography();  // guess
+    void UpdateSign();     // guess
+    bool UpdateTraits();   // guess
 };
 
 cTSWinProcPanelTraits::cTSWinProcPanelTraits() {}  // guess
@@ -285,5 +319,17 @@ bool cTSWinProcPanelTraits::DoMessage(cIGZMessage2* message) {
     if (!message->QueryInterface(0x65297976, (void**)standard.AsPPObj())) return false;
     if (standard->GetType() != 0x82) return false;
     if (mPerson && mPerson->GetSimObject()->GetID() == standard->GetData()) mPerson = 0;
+    return true;
+}
+
+bool cTSWinProcPanelTraits::UpdateTraits() {
+    cIGZSimManager* manager = GetSimManager();
+    if (manager) {
+        cITSSelectedPerson* selected = manager->GetSelectedPersonSource();
+        if (selected) mPerson = selected->GetSelectedPerson();
+    }
+    HideBioPopup();
+    UpdateSign();
+    HideBiography();
     return true;
 }
