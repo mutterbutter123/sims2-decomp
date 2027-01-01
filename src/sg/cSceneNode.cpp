@@ -112,6 +112,8 @@ public:
 class cPartitionNodeBase : public cISceneTree, public cIGZPersistSerializableReferent {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual void Read(cSGReader& reader);
+    virtual void Write(cSGStream& stream);
 
     char mUnknown0c[0x60];  // guess
 };
@@ -124,6 +126,9 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual void Read(cSGReader& reader);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual void Write(cSGStream& stream);
 
     virtual cBoundingBox GetBoundBoxIn(uint32 space);
     virtual cBoundingBox GetBoundBox();
@@ -160,6 +165,18 @@ bool cSceneNode::QueryInterface(uint32 id, void** out) {
     *out = this;
     AddRef();
     return true;
+}
+
+void cSceneNode::Read(cSGReader& reader) {
+    cResourceTypeInfo info = reader.ReadTypeInfo();
+    cSGResource::Read(reader);
+    cPartitionNodeBase::Read(reader);
+}
+
+void cSceneNode::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cSceneNode::GetTypeInfo());
+    cSGResource::Write(stream);
+    cPartitionNodeBase::Write(stream);
 }
 
 cBoundingBox cSceneNode::GetBoundBoxIn(uint32 space) {
