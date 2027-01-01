@@ -355,6 +355,11 @@ void cStandardLightBase::CopyTo(cStandardLightBase* copy, uint32 mode) {
     copy->mMaterial = mMaterial;
 }
 
+void cEnvironmentCubeLight::CopyTo(cEnvironmentCubeLight* copy, uint32 mode) {
+    cLightT<cITextureLight, 1000>::CopyTo(copy, mode);
+    copy->mTexture = mTexture;
+}
+
 void cPointLight::CopyTo(cPointLight* copy, uint32 mode) {
     cStandardLightBase::CopyTo(copy, mode);
     copy->mUnknown64 = mUnknown64;
