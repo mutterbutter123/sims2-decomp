@@ -72,12 +72,47 @@ public:
 // Not matching yet
 cPixelFormatABGRFloat::cPixelFormatABGRFloat() {}
 
+// A 32 bit colour, blue in the lowest byte.
+struct cColorBGRA {  // guess
+    // Not matching yet
+    cColorBGRA() {}
+
+    unsigned char mBlue;
+    unsigned char mGreen;
+    unsigned char mRed;
+    unsigned char mAlpha;
+};
+
 class cPixelFormatARGB : public cPixelFormatBaseT<cIPixelFormatARGB, -1698461295> {
 public:
     cPixelFormatARGB();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual cColorBGRA Unpack(uint32 pixel);       // guess
 
-    char mUnknown20[0x14];  // guess
+    uint32 mUnknown20;  // guess
+    uint32 mAlphaBits;  // guess
+    uint32 mRedBits;    // guess
+    uint32 mGreenBits;  // guess
+    uint32 mBlueBits;   // guess
 };
+
+bool cPixelFormatARGB::QueryInterface(uint32 id, void** out) {
+    if (id == 0x4c96818d) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return cPixelFormatBaseT<cIPixelFormatARGB, -1698461295>::QueryInterface(id, out);
+}
+
+cColorBGRA cPixelFormatARGB::Unpack(uint32 pixel) {
+    cColorBGRA color;
+    color.mAlpha = (pixel >> (mRedBits + mGreenBits + mBlueBits)) & ((1 << mAlphaBits) - 1);
+    color.mRed = (pixel >> (mGreenBits + mBlueBits)) & ((1 << mRedBits) - 1);
+    color.mGreen = (pixel >> mBlueBits) & ((1 << mGreenBits) - 1);
+    color.mBlue = pixel & ((1 << mBlueBits) - 1);
+    return color;
+}
 
 // guess: placeholder constructor
 // Not matching yet
