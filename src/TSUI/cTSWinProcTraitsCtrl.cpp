@@ -41,6 +41,11 @@ public:
 
 void SendWindowMessage(cIGZWin* window, cGZMessage& message);  // guess
 
+class cTSWinProcRadioGroup : public cIGZUnknown {  // guess: only the used query is declared here
+public:
+    int GetSelected();
+};
+
 cTSWinProcTraitsCtrl::cTSWinProcTraitsCtrl() {}  // guess
 
 cTSWinProcTraitsCtrl::~cTSWinProcTraitsCtrl() {}  // guess
@@ -75,4 +80,22 @@ bool cTSWinProcTraitsCtrl::onDetach(cIGZWin* window, cGZMessage& message) {
     for (int i = 0; i < 5; i++) mTraits[i] = 0;
     mWindow = 0;
     return true;
+}
+
+uint32 cTSWinProcTraitsCtrl::GetBits() {
+    uint32 bits = 0;
+    const cRZAutoRefCount<cIGZWin>* trait = mTraits;
+    for (uint32 i = 0; i < 10; i += 2, trait++) {
+        if (!*trait) continue;
+        int selected = reinterpret_cast<cTSWinProcRadioGroup*>(trait->mPtr)->GetSelected();
+        switch (selected) {
+        case 10:
+            bits |= 1u << i;
+            break;
+        case 12:
+            bits |= 1u << (i + 1);
+            break;
+        }
+    }
+    return bits;
 }

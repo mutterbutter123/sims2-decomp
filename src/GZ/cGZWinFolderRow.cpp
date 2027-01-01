@@ -195,7 +195,7 @@ public:
     virtual void Win98();
     virtual void Win99();
     virtual void Win100();
-    virtual void Win101();
+    virtual bool Draw();  // guess
     virtual void Win102();
     virtual void Win103();
     virtual void Win104();
@@ -324,6 +324,8 @@ public:
     virtual bool SelectTab(const cIGZString& name);
     virtual bool SelectTab(unsigned long id);
     virtual void OnMouseDown(long x, long y, uint32 flags);  // guess
+    virtual bool Draw();  // guess
+    void DrawTab(tFolderTab* tab, uint32 mode, bool first, bool last);  // guess
 
     cGZWin& Window() { return *this; }
 
@@ -336,6 +338,23 @@ public:
     int mSelected;          // 0x118  guess
     uint32 mTabCount;       // 0x11c  guess
 };
+
+bool cGZWinFolderRow::Draw() {
+    int index = 0;
+    tFolderTab* selected = 0;
+    int count = mTabCount;
+    for (tFolderList::iterator it = mTabs.begin(); it != mTabs.end(); ++it, ++index) {
+        if (index != mSelected) {
+            DrawTab(&*it, 0, index == 0, index == count - 1);
+        } else {
+            selected = &*it;
+        }
+    }
+    if (selected) {
+        DrawTab(selected, 1, mSelected == 0, mSelected == count - 1);
+    }
+    return true;
+}
 
 void cGZWinFolderRow::OnMouseDown(long x, long y, uint32 flags) {
     int index = 0;

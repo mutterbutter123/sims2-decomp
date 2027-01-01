@@ -70,7 +70,9 @@ public:
     cTSProductRoof();
     virtual ~cTSProductRoof();
     virtual bool QueryInterface(uint32 id, void** out);
-    uint32 mUnknownRoof[17];  // guess
+    cRZString mDefaultRoofPatternName;  // guess
+    cRZString mRoofFloorPatternName;    // guess
+    float mSlope;                       // guess
 };
 
 class cITSProductRoofPattern : public virtual cITSProduct32BitGUID {
@@ -272,6 +274,8 @@ cTSProductStringID::cTSProductStringID() {}
 cTSProductObject::cTSProductObject() {}
 
 cTSProductRoof::cTSProductRoof() {}
+
+cTSProductRoof::~cTSProductRoof() {}
 
 cTSProductRoofPattern::cTSProductRoofPattern() {}
 
