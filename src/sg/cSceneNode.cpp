@@ -206,7 +206,7 @@ bool cSceneNode::UpdateNode(cISceneRenderMember* node) {
     node->SetScene(0, 0);
     for (std::vector<cISceneTree*>::iterator it = mPartitions.begin(); it != mPartitions.end(); ++it) {
         if (*it && (*it)->InsertNode(node)) {
-            mFreePartitions.push_back(index);
+            mFreeNodes.push_back(index);
             mNodes[index] = 0;
             return true;
         }
