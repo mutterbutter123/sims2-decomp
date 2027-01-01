@@ -31,10 +31,14 @@ namespace nGZSceneGraph {
 
 class cMissingTextureUpdateStrategy : public nRZSceneGraph::cTextureUpdateStrategy {
 public:
+    cMissingTextureUpdateStrategy();  // guess: emits the class tables
     virtual void Update(void* context, int unused1, int unused2);  // guess
 
     cRZString mName;  // +0x8, guess
 };
+
+// Not matching yet
+cMissingTextureUpdateStrategy::cMissingTextureUpdateStrategy() {}
 
 void cMissingTextureUpdateStrategy::Update(void* context, int, int) {
     DrawMissingTextureName(context, &mName);
