@@ -16543,6 +16543,7 @@
    "?SetCurrentDiscreteOrientation@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXK@Z": "a035aa3e",
    "?SetCurrentDiscreteOrientation@cTSCameraSmoothSims1Controller@@UAEXK@Z": "a0b4b5b0",
    "?SetCurrentZoomLevel@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXK@Z": "a035aa46",
+   "?SetCurrentZoomLevel@cTSCameraSmoothSims1Controller@@UAEXK@Z": "a0b4b600",
    "?SetEdgeConstraints@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXMMMM@Z": "a035aa4e",
    "?SetEdgeConstraints@cTSCameraSmoothSims1Controller@@UAEXMMMM@Z": "a0b4b640",
    "?SetOrientations@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXABV?$vector@MV?$cRZAllocator@M@@@std@@@Z": "a035aa7a",
