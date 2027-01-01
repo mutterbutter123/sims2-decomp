@@ -58,6 +58,8 @@ public:
 
 cIGZServiceManager* GetServiceManager();  // guess
 
+struct cTSTileLocation;
+
 class cITSWorldSystem : public cIGZUnknown {  // guess
 public:
     virtual void World03(); virtual void World04(); virtual void World05(); virtual void World06();
@@ -78,7 +80,8 @@ public:
     virtual void World63();
     virtual float GetGroundHeight(int x, int y);  // guess
     virtual void World65(); virtual void World66(); virtual void World67(); virtual void World68();
-    virtual void World69(); virtual void World70(); virtual void World71(); virtual void World72();
+    virtual void World69(); virtual void World70(); virtual bool IsTileInLot(const cTSTileLocation& tile);  // guess
+    virtual void World72();
     virtual void World73(); virtual void World74(); virtual void World75(); virtual void World76();
     virtual void World77(); virtual void World78(); virtual void World79(); virtual void World80();
     virtual void World81(); virtual void World82(); virtual void World83(); virtual void World84();
@@ -145,10 +148,17 @@ public:
     virtual cITSLotInfo* GetLot(int lot);  // guess
 };
 
+class cIView;
+
 class cIGZSimManager : public cIGZUnknown {  // guess
 public:
     virtual void Sim03(); virtual void Sim04(); virtual void Sim05();
     virtual cITSNeighborhoodLots* GetLots();  // guess
+    virtual void Sim07(); virtual void Sim08(); virtual void Sim09(); virtual void Sim10();
+    virtual void Sim11(); virtual void Sim12(); virtual void Sim13(); virtual void Sim14();
+    virtual void Sim15(); virtual void Sim16(); virtual void Sim17(); virtual void Sim18();
+    virtual void Sim19(); virtual void Sim20(); virtual void Sim21();
+    virtual cIView* GetView();  // guess
 };
 
 cIGZSimManager* GetSimManager();  // guess
