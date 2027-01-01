@@ -659,7 +659,7 @@ void cTSEffectsManager::SetFilePaths(const char* effects, const char* particles)
     cTSEffectsManager::AddFilePaths(effects, particles);
 }
 
-void cTSEffectsManager::AddFilePaths(const char* effects, const char* particles) {
+inline void cTSEffectsManager::AddFilePaths(const char* effects, const char* particles) {
     if (effects) mEffectPaths.push_back(cRZString(effects));
     if (particles) mParticlePaths.push_back(cRZString(particles));
 }
