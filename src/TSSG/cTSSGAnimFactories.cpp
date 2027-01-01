@@ -170,3 +170,17 @@ cIGZUnknown* cDiffusionLightExtension::Create() {
 }
 
 }  // namespace nTSSG
+
+namespace nTSSG {
+
+bool cCustomChoreoQueue::QueryInterface(uint32 id, void** out) {
+    if (!out)
+        return false;
+    if (id != 0xfb87c2b9)
+        return nGZSceneDBAnim::cChoreoQueue::QueryInterface(id, out);
+    *out = static_cast<cICustomChoreoQueue*>(this);
+    AddRef();
+    return true;
+}
+
+}  // namespace nTSSG

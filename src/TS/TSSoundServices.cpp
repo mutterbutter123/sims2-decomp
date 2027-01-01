@@ -4,6 +4,7 @@
 class ITSSoundLookup;
 class ISoundDataCache;
 class cITSSoundManager;
+class cITSAudioListener;
 
 class cIGZServiceManager : public cIGZUnknown {
 public:
@@ -43,6 +44,13 @@ public:
     ~cSongListsRef() { Release(); }
 };
 
+class cAudioListenerRef : public cServiceRef {  // guess
+public:
+    cAudioListenerRef();
+    ~cAudioListenerRef() { Release(); }
+};
+
+extern cITSAudioListener* gAudioListener;  // guess
 extern ITSSoundLookup* gSoundLookup;  // guess
 extern ISoundDataCache* gSoundDataCache;  // guess
 extern cITSSoundManager* gSoundManager;  // guess
@@ -69,6 +77,14 @@ cMusicPlayerRef::cMusicPlayerRef() {
     mPtr = 0;
     cIGZServiceManager* manager = GetServiceManager();
     if (manager) manager->GetService(0xcba95d2d, 0x4ba8123a, &mPtr);
+}
+
+cITSAudioListener* GetAudioListener() {
+    if (!gAudioListener) {
+        cAudioListenerRef ref;
+        gAudioListener = static_cast<cITSAudioListener*>(ref.mPtr);
+    }
+    return gAudioListener;
 }
 
 ITSSoundLookup* GetSoundLookup() {

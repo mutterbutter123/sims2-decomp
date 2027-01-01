@@ -1,6 +1,7 @@
 // More of the game's global service accessors, from a file built for speed. See TSServices.cpp.
 #include "IGZUnknown.h"
 
+class cITSSettings;
 class cITSCollectionManager;
 class cTSCursorManager;
 class cITSSegmentManager;
@@ -55,7 +56,14 @@ extern cITSCollectionManager* gCollectionManager;  // guess
 extern cITSMaterialCatalog* gMaterialCatalog;  // guess
 extern cITSSegmentManager* gSegmentManager;  // guess
 extern cITSGameTipService* gGameTipService;  // guess
+extern cITSSettings* gSettings;  // guess
 extern cITSTradeableRewardsService* gTradeableRewardsService;  // guess
+
+cITSSettings* GetSettings() {
+    if (!gSettings)
+        gSettings = static_cast<cITSSettings*>(cResourceManagerPtr(0x4cf22ab5, 0x2cf22a9b).mPtr);
+    return gSettings;
+}
 
 cITSCollectionManager* GetCollectionManager() {
     if (!gCollectionManager)

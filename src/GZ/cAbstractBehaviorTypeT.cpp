@@ -948,3 +948,5 @@ template nGZEvent::cAbstractBehaviorTypeT<cITSCameraControllerManager,nGZEvent::
 template nGZEvent::cAbstractBehaviorTypeT<cGenericControllerV,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
 template nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cExtensionV,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
 template nGZEvent::cAbstractBehaviorTypeT<nGZSceneGraph::cIGeometryBuilderV,nGZEvent::cRefSingleThreaded>::cAbstractBehaviorTypeT();
+template bool nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, nGZEvent::cRefMultiThreaded>::Behavior06(uint32, uint32, uint32);
+template bool nGZEvent::cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, nGZEvent::cRefMultiThreaded>::Behavior06(uint32, uint32, uint32);

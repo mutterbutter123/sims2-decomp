@@ -85,6 +85,8 @@ namespace nTSUICAS {
 
 class cTSUICASComponent : public cTSUIWinHandler, public cITSUICASComponent, public cIGZWinMessageFilter {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
     char mUnknown[0x120];  // guess: only the size is known
 };
 
@@ -523,3 +525,35 @@ cIGZWinFlatRect* cTSWinFlatRectTransp::Create() {
 cITSWinReiaPlayer* cTSWinReiaPlayer::Create() {
     return new cTSWinReiaPlayer;
 }
+
+namespace nTSUICAS {
+
+bool cTSUICASComponentTraits::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0xd19edeee) return cTSUICASComponent::QueryInterface(id, out);
+    *out = static_cast<cITSUICASComponentTraits*>(this);
+    AddRef();
+    return true;
+}
+
+}  // namespace nTSUICAS
+
+namespace nTSUICAS {
+
+bool cTSUICASComponentHair::QueryInterface(uint32 id, void** out) {
+    if (id != 0xced66f0) return cTSUICASComponent::QueryInterface(id, out);
+    if (!out) return false;
+    *out = static_cast<cITSUICASComponentHair*>(this);
+    cTSUICASComponent::AddRef();
+    return true;
+}
+
+bool cTSUICASComponentSkinTone::QueryInterface(uint32 id, void** out) {
+    if (id != 0xd123d4e) return cTSUICASComponent::QueryInterface(id, out);
+    if (!out) return false;
+    *out = static_cast<cITSUICASComponentSkinTone*>(this);
+    cTSUICASComponent::AddRef();
+    return true;
+}
+
+}  // namespace nTSUICAS

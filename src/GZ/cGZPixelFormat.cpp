@@ -38,6 +38,8 @@ class cPixelFormatBaseT : public T {
 public:
     // Not matching yet
     cPixelFormatBaseT() {}
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
     // Not matching yet
     virtual ~cPixelFormatBaseT() {}
 
@@ -45,6 +47,16 @@ public:
     std::string mName;  // guess
 };
 
+template <class T, int kID>
+bool cPixelFormatBaseT<T, kID>::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id == kID || id == 1 || id == 0xbac3896f) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
 
 template class cPixelFormatBaseT<cIPixelFormat, -1161590417>;
 template class cPixelFormatBaseT<cIPixelFormatUnknown, 1533486902>;

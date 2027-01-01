@@ -750,3 +750,15 @@ cITSWinProcSewClothingDialog* cTSWinProcSewClothingDialog::Create() {
 cITSWinProcWitchSpellbook* cTSWinProcWitchSpellbook::Create() {
     return new cTSWinProcWitchSpellbook;
 }
+
+namespace nTSUI {
+
+bool cTSWinProcViewStoryNeighborhoodWelcome::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0xed0cf3f1) return cRZWinProc4::QueryInterface(id, out);
+    *out = static_cast<cITSWinProcViewStoryNeighborhoodWelcome*>(this);
+    AddRef();
+    return true;
+}
+
+}  // namespace nTSUI
