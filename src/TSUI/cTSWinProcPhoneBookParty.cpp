@@ -377,7 +377,7 @@ public:
     virtual void Target262();
     virtual void Target263();
     virtual void Target264();
-    virtual std::vector<short>* GetNeighborList(int index);  // guess
+    virtual tPersonIdList* GetNeighborList(int index);  // guess
 };
 
 class cITSUIPhoneBookEntryNeighbor : public cIGZUnknown {  // guess
@@ -711,16 +711,15 @@ void cTSWinProcPhoneBookParty::SetNeighborListBoxSort(uint32 sort) {
     SetButtonEnabled(mWindow, 0xe000, sort == 3);
 }
 
-// Not matching yet
 bool cTSWinProcPhoneBookParty::OnOk() {
     if (!cTSWinProcPhoneBookDialog::OnOk() || !mTarget) return false;
-    std::vector<short>* list = mTarget->GetNeighborList(0);
+    tPersonIdList* list = mTarget->GetNeighborList(0);
     if (list) {
         list->clear();
         tPersonIdList ids;
         if (GetSelectedPartyParticipants(ids)) {
-            for (tPersonIdList::iterator it = ids.begin(), last = ids.end(); it != last; ++it)
-                list->push_back(*it);
+            for (size_t i = 0, n = ids.size(); i < n; i++)
+                list->push_back(ids[i]);
         }
     }
     return true;
