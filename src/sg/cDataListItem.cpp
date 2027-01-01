@@ -65,7 +65,7 @@ public:
     virtual void Unknown0C();  // guess
     virtual void Unknown10();  // guess
     virtual void Unknown14();  // guess
-    virtual bool Write(cSGStream& stream);  // guess
+    virtual void Write(cSGStream& stream);  // guess
     virtual bool Read(cSGStream& stream);  // guess
     virtual void Unknown20();  // guess
     virtual void Unknown24();  // guess
