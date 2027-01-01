@@ -39710,6 +39710,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/sg/cChannelStrategyXYZ.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcChannelStrategyXYZ@nGZSceneDBAnim@@UAEPAXI@Z": "a09df0d0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cChannelTypes.cpp": {
   "category": "game",
   "functions": {
