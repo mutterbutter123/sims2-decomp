@@ -398,6 +398,7 @@ public:
     virtual void SetSpecies(uint32 species);  // guess
     virtual void ApplyOverlay(uint32 p1, uint32 p2, uint32 p3, uint32 p4, uint32 p5, uint32 p6);  // guess
     virtual void ApplyHair(uint32 a, uint32 b);  // guess
+    virtual void WearPart(uint32 a, uint32 b, uint32 c);  // guess
     virtual long CreateSim(uint32 a, uint32 b);  // guess
     virtual long CopySim(long source);           // guess
     virtual void HoldOutfit(cITSSimView* view);  // guess
@@ -479,6 +480,17 @@ uint32 AgeFlagsToCode(uint32 flags);     // guess
 uint32 GenderFlagsToCode(uint32 flags);  // guess
 // guess: the game's internal helper maps a species code to a species flag bit.
 uint32 SpeciesCodeToFlags(uint32 species);  // guess
+
+void cTSUISimEditorLite::WearPart(uint32 a, uint32 b, uint32 c) {
+    mView->View73(c, b, a);
+    mView->View69(b);
+    switch (c) {
+    case 4: FillMissingPart(mView, b, 0x10); break;
+    case 0x10: FillMissingPart(mView, b, 4); break;
+    }
+    UpdateUI(0x200);
+}
+
 
 long cTSUISimEditorLite::CreateSim(uint32 a, uint32 b) {
     long id = cTSUISimEditorBase::CreateSim(a, b);

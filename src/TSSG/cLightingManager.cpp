@@ -86,6 +86,34 @@ public:
 
 cIObjectLighting* FindObjectLighting(cILightingObject* object, const char* name, bool create);  // guess
 
+class cITSLotValue : public cIGZUnknown {  // guess
+public:
+    virtual void Lot03(); virtual void Lot04(); virtual void Lot05(); virtual void Lot06();
+    virtual void Lot07(); virtual void Lot08(); virtual void Lot09(); virtual void Lot10();
+    virtual void Lot11(); virtual void Lot12(); virtual void Lot13(); virtual void Lot14();
+    virtual void Lot15(); virtual void Lot16(); virtual void Lot17(); virtual void Lot18();
+    virtual void Lot19(); virtual void Lot20(); virtual void Lot21(); virtual void Lot22();
+    virtual void Lot23(); virtual void Lot24(); virtual void Lot25(); virtual void Lot26();
+    virtual void Lot27(); virtual void Lot28(); virtual void Lot29(); virtual void Lot30();
+    virtual void Lot31(); virtual void Lot32(); virtual void Lot33(); virtual void Lot34();
+    virtual void Lot35(); virtual void Lot36(); virtual void Lot37(); virtual void Lot38();
+    virtual void Lot39(); virtual void Lot40(); virtual void Lot41(); virtual void Lot42();
+    virtual void Lot43(); virtual void Lot44(); virtual void Lot45(); virtual void Lot46();
+    virtual void Lot47(); virtual void Lot48(); virtual void Lot49(); virtual void Lot50();
+    virtual void Lot51(); virtual void Lot52(); virtual void Lot53(); virtual void Lot54();
+    virtual uint32 GetValue() const;
+    virtual void SetValue(uint32 value);
+};
+
+class cITSGlobals : public cIGZUnknown {  // guess
+public:
+    virtual void Globals03(); virtual void Globals04(); virtual void Globals05(); virtual void Globals06();
+    virtual void Globals07(); virtual void Globals08();
+    virtual cITSLotValue* GetLotValue();
+    virtual cITSLotValue* GetLotValueAlt();
+};
+cITSGlobals* GetTSGlobals();
+
 class cILightSetSource : public cIGZUnknown {  // guess
 public:
     virtual void Source03(); virtual void Source04(); virtual void Source05(); virtual void Source06();
@@ -196,7 +224,7 @@ public:
     virtual void Refresh();                      // guess
     virtual void AddSample(const float* direction, float weight);  // guess
     virtual void Slot22();
-    virtual void Slot23();
+    virtual const char* Name();  // guess
     virtual void Slot24();
     virtual void Slot25();
     virtual void Slot26();
@@ -210,7 +238,7 @@ public:
     virtual float GetLuminance(uint32 key);  // guess
     virtual void Slot35();
     virtual void Slot36();
-    virtual void Slot37();
+    virtual void SetLotValue(uint32 value);   // guess
     virtual ~cLightingManager();
 
     void RebuildAll(uint32 lerp);                              // guess
@@ -249,7 +277,9 @@ public:
     uint32 mUnknown84[5];
     char* mSetsBegin;                              // 0x98 guess
     char* mSetsEnd;                                // 0x9c guess
-    char mUnknowna0[0x30];
+    char mUnknowna0[0x14];
+    std::string mLightSetName;                       // 0xb4 guess
+    char mUnknowncc[4];
     uint32 mSetIndex;                                // 0xd0 guess
     char mUnknownd4[0x11c];
     float mTint;                                     // 0x1f0 guess
@@ -267,8 +297,7 @@ public:
     uint32 mUnknown504;
     float mDirtyDelay;                               // 0x508 guess
     char mUnknown50c[0x1c];
-    std::string mLightSetName;                       // 0x528 guess
-    char mUnknown540[8];
+    char mUnknown540[0x20];
 };
 
 extern bool gLightingLerp;    // guess
@@ -276,6 +305,15 @@ extern bool gLightingTiming;  // guess
 
 // Not matching yet
 cLightingManager::cLightingManager() {
+}
+
+const char* cLightingManager::Name() {
+    if (mAutoLightSet) return "auto";
+    return mLightSetName.c_str();
+}
+
+void cLightingManager::SetLotValue(uint32 value) {
+    GetTSGlobals()->GetLotValueAlt()->SetValue(value);
 }
 
 void cLightingManager::Refresh() {
