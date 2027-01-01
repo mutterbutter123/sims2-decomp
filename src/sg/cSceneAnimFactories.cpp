@@ -2,6 +2,7 @@
 // The classes are only sized here, and the constructors stay external calls as in the game. Where the game goes
 // through the class's own interface to cIGZUnknown, the source has a cast to that interface.
 #include "cSceneClassBases.h"
+#include "cSGStream.h"
 
 namespace nGZSceneDBAnim {
 
@@ -31,6 +32,7 @@ class cIEventChannel : public cIEventKeyList {};
 class cEventKeyList : public virtual cIEventKeyList {
 public:
     virtual ~cEventKeyList();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
 };
 
 class cEventChannel :
@@ -42,6 +44,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIEventChannel* Create();  // guess
 
     char mUnknown[0x14];  // guess: only the size is known
@@ -283,6 +286,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0x98];  // guess: only the size is known
@@ -299,6 +303,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0x30];  // guess: only the size is known
@@ -315,6 +320,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIGZUnknown* Create();  // guess
 
     char mUnknown[0x38];  // guess: only the size is known
@@ -486,6 +492,31 @@ cIGZUnknown* cChoreoRequestLookAt::Create() {
 
 cIGZUnknown* cAnimManager::Create() {
     return static_cast<cIAnimManager*>(new cAnimManager);
+}
+
+}  // namespace nGZSceneDBAnim
+
+// Type records: each class returns its name, resource ID and version.
+namespace nGZSceneDBAnim {
+
+cResourceTypeInfo cEventKeyList::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cEventKeyList"), 0x9b427bf9, 1);
+}
+
+cResourceTypeInfo cEventChannel::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cEventChannel"), 0xbb426c5d, 1);
+}
+
+cResourceTypeInfo cAnimResource::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cAnimResource"), 0xfb00791d, 29);
+}
+
+cResourceTypeInfo cAnimScene::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cAnimScene"), 0x499743e5, 4);
+}
+
+cResourceTypeInfo cCinematicScene::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cCinematicScene"), 0x4d51f042, 4);
 }
 
 }  // namespace nGZSceneDBAnim

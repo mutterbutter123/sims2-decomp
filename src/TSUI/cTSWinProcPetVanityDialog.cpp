@@ -262,6 +262,7 @@ public:
 
 class cTSWinProcSimEditorDialog : public cTSUISimEditorLite, public cTSWinProcBaseObjectDialog {
 public:
+    cTSWinProcSimEditorDialog(uint32 features);  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -297,8 +298,7 @@ public:
     uint32 mUnknown364;  // guess
 };
 
-// Not matching yet
-cTSWinProcPetVanityDialog::cTSWinProcPetVanityDialog() {}  // guess
+cTSWinProcPetVanityDialog::cTSWinProcPetVanityDialog() : cTSWinProcSimEditorDialog(1) {}  // guess
 
 cTSWinProcPetVanityDialog::~cTSWinProcPetVanityDialog() {}
 
