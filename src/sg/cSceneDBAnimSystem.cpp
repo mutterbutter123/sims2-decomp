@@ -3,6 +3,7 @@
 #include <unordered_map>
 #include <vector>
 #include "cGZWinIMEProxy.h"
+#include "cRZAutoRefCountAssign.h"
 
 class cITSResourceFactory : public cIGZUnknown {  // guess
 public:
@@ -10,18 +11,6 @@ public:
 };
 
 cITSResourceFactory* GetResourceFactory();
-
-template <class T>
-// Not matching yet
-cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
-    if (other != mPtr) {
-        T* old = mPtr;
-        if (other) other->AddRef();
-        mPtr = other;
-        if (old) old->Release();
-    }
-    return *this;
-}
 
 namespace nGZSceneDBAnim {
 

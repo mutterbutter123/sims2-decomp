@@ -4,18 +4,7 @@
 #include <vector>
 
 #include "IGZUnknown.h"
-#include "cRZAutoRefCount.h"
-
-template <class T>
-inline cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
-    if (other != mPtr) {
-        T* old = mPtr;
-        if (other) other->AddRef();
-        mPtr = other;
-        if (old) old->Release();
-    }
-    return *this;
-}
+#include "cRZAutoRefCountAssign.h"
 
 class cSceneTexture;
 
