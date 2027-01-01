@@ -46,7 +46,7 @@ public:
 class cICameraEffect : public cIGZUnknown {  // guess
 public:
     virtual void Effect03();
-    virtual void Effect04();
+    virtual void Effect04(uint32);  // guess: StopDriftCam passes 1 here.
     virtual bool IsActive();  // guess
 };
 
@@ -128,6 +128,17 @@ void cCameraEffectsSupport::Behavior03(uint32 type, uint32 source, uint32 data, 
         }
         break;
     }
+    }
+}
+
+void cCameraEffectsSupport::StopDriftCam() {
+    if (mDriftCam.mPtr) {
+        mDriftCam->Effect04(1);  // guess: the game passes 1 to this effect method.
+    }
+    if (mDriftCam.mPtr) {
+        cICameraEffect* old = mDriftCam.mPtr;
+        mDriftCam.mPtr = 0;
+        old->Release();
     }
 }
 
