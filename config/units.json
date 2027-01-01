@@ -27303,6 +27303,7 @@
    "?GetLevel@cAwningManager@nTSSG@@QAEPAUcAwningLevel@@H@Z": "a0319f10",
    "?Init@cAwningManager@nTSSG@@UAE_NXZ": "a03343c0",
    "?Load@cAwningManager@nTSSG@@UAEXXZ": "a0334140",
+   "?Release@cAwningManager@nTSSG@@UAEIXZ": "a0334ab0",
    "?SetLevelHidden@cAwningManager@nTSSG@@QAEXH_N@Z": "a0335010",
    "?Shutdown@cAwningManager@nTSSG@@UAE_NXZ": "a0335050",
    "?Update@cAwningManager@nTSSG@@UAEXXZ": "a0334980",
