@@ -28,10 +28,11 @@ public:
     virtual void Buffer13(); virtual void Buffer14(); virtual void Buffer15(); virtual void Buffer16();
     virtual void Buffer17(); virtual void Buffer18(); virtual void Buffer19(); virtual void Buffer20();
     virtual void Buffer21(); virtual void Buffer22(); virtual void Buffer23(); virtual void Buffer24();
-    virtual void Buffer25(); virtual void Buffer26(); virtual void Buffer27(); virtual void Buffer28();
+    virtual void Buffer25(); virtual void Buffer26();
+    virtual uint32 MapColor(uint8 r, uint8 g, uint8 b, uint8 a);  // guess: vtable offset 0x80, used by SetColorTable
+    virtual void Buffer27();
     virtual uint32 GetBits();      // guess: vtable offset 0x88, used by UpdateLock
     virtual uint32 GetLineStep();  // guess: vtable offset 0x8c, used by UpdateLock
-    virtual uint32 MapColor(uint8 r, uint8 g, uint8 b, uint8 a);  // guess
 };
 
 // Smart pointer whose assignment is inline.
