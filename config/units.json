@@ -43123,6 +43123,7 @@
    "?SetOffsets@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAEXIMM@Z": "a0a69310",
    "?SetOffsets@cViewerRefNodeImpl@nGZSceneGraph@@QAEXIMM@Z": "a0a677c0",
    "?SetPerspective@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAEXIM@Z": "a0a693d0",
+   "?SetPerspective@cViewerRefNodeImpl@nGZSceneGraph@@QAEXIM@Z": "a0a67840",
    "?SetPixelAspect@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAEXIM@Z": "a0a69510",
    "?SetSubrect@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAEXIMMMM@Z": "a0a69380",
    "?SetUnknowna4@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAEXPAVcIGZUnknown@@@Z": "a0ae1510",
