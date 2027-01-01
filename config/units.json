@@ -39306,6 +39306,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/misc/cPathObstacleInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcPathObstacleInfo@nPathPlanner@@UAEPAXI@Z": "a0204860"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/misc/cPoolWaterGeometryNode.cpp": {
   "category": "game",
   "functions": {

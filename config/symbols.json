@@ -3607,6 +3607,7 @@
  "??1cPaintInfo@@QAE@XZ": "a04ad0f0",
  "??1cPathData@nGZSceneDBAnim@@UAE@XZ": "a0a28640",
  "??1cPathDataCubic@nGZSceneDBAnim@@UAE@XZ": "a09f6760",
+ "??1cPathObstacleInfo@nPathPlanner@@UAE@XZ": "a02047c0",
  "??1cPathPlanner@nPathPlanner@@UAE@XZ": "a01fce40",
  "??1cPathStrategyCubic@nGZSceneDBAnim@@UAE@XZ": "a09f3b60",
  "??1cPathStrategyInPlace@nGZSceneDBAnim@@UAE@XZ": "a09f5010",
