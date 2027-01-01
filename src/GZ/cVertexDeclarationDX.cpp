@@ -1,4 +1,4 @@
-#include "IGZUnknown.h"
+#include "cIDeviceResource.h"
 
 namespace nGZGraphic4 {
 
@@ -25,11 +25,6 @@ public:
     virtual void M11(); virtual void M12(); virtual void M13(); virtual void M14();
     virtual void M15(); virtual void M16(); virtual void M17();
     virtual cVertexDeclarationRegistry* GetManager();  // slot 18, guess
-};
-
-class cIDeviceResource : public cIGZUnknown {
-public:
-    virtual void ReleaseResource();
 };
 
 class cID3DVertexDeclaration {
