@@ -595,8 +595,9 @@ public:
     cWinPtr<cIGZBuffer> mImage;         // guess
 };
 
-// guess: stands in for the constructor, so the vtables are emitted here
-cTSWinProcPhoneBookServices::cTSWinProcPhoneBookServices() {}
+cTSWinProcPhoneBookServices::cTSWinProcPhoneBookServices() {
+    mUnknown14[12] = 0x8c159243;  // guess
+}
 
 bool cTSWinProcPhoneBookServices::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -650,6 +651,16 @@ bool cTSWinProcPhoneBookServices::PreShow() {
     mList->RemoveAllRows();
     if (mList) mList->SetSelection(0, 1, 1, 0);
     return cTSWinProcPhoneBookDialog::PreShow();
+}
+
+void cTSWinProcPhoneBookServices::AddService(cITSObject* object, uint32 id) {
+    if (!mList) return;
+    if (!object) return;
+    cRZString name;
+    if (object->GetName(name)) {
+        mList->Grid22(cRZString(), 0, 0, id);
+        mList->Grid24(mList->Grid19(name, mSelectedService, 0, object) - 1);
+    }
 }
 
 void cTSWinProcPhoneBookServices::AddAvailableServices() {

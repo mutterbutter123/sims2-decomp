@@ -404,6 +404,7 @@ void ApplyThumbnailMask(cIGZUnknown* mask, cIGZBuffer* buffer);
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
+    cRZWinProc4();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -461,7 +462,7 @@ public:
     void UpdateUnknown8();  // guess
     void UpdateUnknown9();  // guess
 
-    uint32 mGUID;                                      // guess
+    uint32 mGUID = 0;                                  // guess
     cRZAutoRefCount<cIGZWin> mWindow;                  // guess
     cWinPtr<cIGZUnknown> mUnknown14;                   // guess
     cWinPtr<cIGZWinBMP> mUnknown18;                    // guess
@@ -473,13 +474,13 @@ public:
     cWinPtr<cIGZWinButton> mButton;                    // guess
     cWinPtr<cIGZWinText> mUnknown34;                   // guess
     cWinPtr<cIGZUnknown> mUnknown38;                   // guess
-    cWinPtr<cIGZUnknown> mFamilyIcons[5];              // guess
-    cWinPtr<cIGZUnknown> mRelationshipIcons[9];        // guess
+    cRZAutoRefCount<cIGZWin> mFamilyIcons[5];          // guess
+    cRZAutoRefCount<cIGZWin> mRelationshipIcons[9];    // guess
     cWinPtr<cIGZUnknown> mUnknown74;                   // guess
     cWinPtr<cIGZUnknown> mUnknown78;                   // guess
-    int mRatioAFrame;                                  // guess
-    int mRatioBFrame;                                  // guess
-    bool mbPet;                                        // guess
+    int mRatioAFrame = 0;                              // guess
+    int mRatioBFrame = 0;                              // guess
+    bool mbPet = false;                                // guess
     cWinPtr<cITSWinProcStepFillBar> mDailyBar;         // guess
     cWinPtr<cITSWinProcStepFillBar> mLifetimeBar;      // guess
     cWinPtr<cITSUIBridgeRelationshipInfo> mInfo;       // guess

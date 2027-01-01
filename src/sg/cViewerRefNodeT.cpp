@@ -4,6 +4,11 @@
 
 namespace nGZSceneGraph {
 
+bool cViewerRefNodeBaseImpl::IsKindOf(uint32 id) {
+    // The game checks its own id first, then defers to the renderable base.
+    return id == 0xc0c0c0b || cRenderableNodeImpl::IsKindOf(id);
+}
+
 bool cViewerRefNodeImpl::IsKindOf(uint32 id) {
     return id == 0x5ca76db6 || cViewerRefNodeBaseImpl::IsKindOf(id);
 }
@@ -210,6 +215,17 @@ void cViewerRefNodeImpl::SetNearFar(uint32 mode, float nearest, float farthest) 
     *reinterpret_cast<float*>(entry + 0x28) = nearest;    // guess
     *reinterpret_cast<float*>(entry + 0x2c) = farthest;   // guess
     entry[0xc8] = 1;                                       // guess
+}
+
+void cViewerRefNodeImpl::SetSubrect(uint32 mode, float left, float top, float right, float bottom) {
+    // The game keeps a table of 0xcc-byte entries at offset 0xe8, one per mode (guess).
+    char* table = reinterpret_cast<char*>(reinterpret_cast<uint32*>(mUnknownb0)[(0xe8 - 0xb0) / 4]);
+    char* entry = table + mode * 0xcc;
+    *reinterpret_cast<float*>(entry + 0x18) = left;      // guess
+    *reinterpret_cast<float*>(entry + 0x1c) = top;       // guess
+    *reinterpret_cast<float*>(entry + 0x20) = right;     // guess
+    *reinterpret_cast<float*>(entry + 0x24) = bottom;    // guess
+    entry[0xc8] = 1;                                      // guess
 }
 
 void cViewerRefNodeImpl::SetPixelAspect(uint32 mode, float aspect) {

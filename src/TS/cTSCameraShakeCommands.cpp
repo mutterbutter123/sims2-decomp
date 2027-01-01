@@ -33,6 +33,20 @@ typedef cTSCompDescriptionBaseT<cTSCameraDescription, 8> cTSCameraCompDescriptio
 extern cKeywordTable kShakeTables;  // guess
 
 void ParseCameraControl(cICommandArguments* arguments, cICheatParser* parser, cTSCameraDescription* description);  // guess
+extern const char* gCameraControlKeyword;  // guess: "control"
+extern const char* gCameraLifeKeyword;  // guess: "life"
+extern const char* gCameraHeadingKeyword;  // guess: "heading"
+extern const char* gCameraPitchKeyword;  // guess: "pitch"
+extern const char* gCameraRollKeyword;  // guess: "roll"
+extern const char* gCameraFovKeyword;  // guess: "fov"
+extern const char* gCameraNearClipKeyword;  // guess: "nearClip"
+extern const char* gCameraFarClipKeyword;  // guess: "farClip"
+extern const char* gCameraOrbitKeyword;  // guess: "orbit"
+extern const char* gShakeLengthKeyword;  // guess: "length"
+extern const char* gShakeAmplitudeKeyword;  // guess: "amplitude"
+extern const char* gShakeFrequencyKeyword;  // guess: "frequency"
+extern const char* gShakeAspectKeyword;  // guess: "shakeAspect"
+extern const char* gShakeTableKeyword;  // guess: "table"
 
 namespace nEffectGroup {  // guess: unnamed in the game
 
@@ -195,12 +209,39 @@ void cShakeLengthCommand::Execute(cICommandArguments* arguments) {
 
 class cShakeEffectCommand : public cTSEffectsBlockCommandT<cTSEffectsParser> {
 public:
+    virtual void Init(void* name, cICommandParser* parser);
     virtual void Execute(cICommandArguments* arguments);
     virtual void EndBlock();
 
     cTSCameraDescription mEffect;  // guess
     std::string mEffectName;  // guess
 };
+
+void cShakeEffectCommand::Init(void* name, cICommandParser* parser) {
+    cBlockCommand::Init(name, parser);
+    mParser = static_cast<cTSEffectsParser*>(parser);
+    SetState(&mEffect);
+
+    cShakeLengthCommand* length = new cShakeLengthCommand;
+    length->mName.assign(gShakeLengthKeyword, strlen(gShakeLengthKeyword));
+    AddCommand(length);
+
+    cShakeAmplitudeCommand* amplitude = new cShakeAmplitudeCommand;
+    amplitude->mName.assign(gShakeAmplitudeKeyword, strlen(gShakeAmplitudeKeyword));
+    AddCommand(amplitude);
+
+    cShakeFrequencyCommand* frequency = new cShakeFrequencyCommand;
+    frequency->mName.assign(gShakeFrequencyKeyword, strlen(gShakeFrequencyKeyword));
+    AddCommand(frequency);
+
+    cShakeAspectCommand* shakeAspect = new cShakeAspectCommand;
+    shakeAspect->mName.assign(gShakeAspectKeyword, strlen(gShakeAspectKeyword));
+    AddCommand(shakeAspect);
+
+    cShakeBaseTableCommand* table = new cShakeBaseTableCommand;
+    table->mName.assign(gShakeTableKeyword, strlen(gShakeTableKeyword));
+    AddCommand(table);
+}
 
 void cShakeEffectCommand::Execute(cICommandArguments* arguments) {
     int count;
@@ -233,12 +274,55 @@ void cShakeEffectCommand::EndBlock() {
 
 class cCameraEffectCommand : public cTSEffectsBlockCommandT<cTSEffectsParser> {
 public:
+    virtual void Init(void* name, cICommandParser* parser);
     virtual void Execute(cICommandArguments* arguments);
     virtual void EndBlock();
 
     cTSCameraDescription mEffect;  // guess
     std::string mEffectName;  // guess
 };
+
+void cCameraEffectCommand::Init(void* name, cICommandParser* parser) {
+    cBlockCommand::Init(name, parser);
+    mParser = static_cast<cTSEffectsParser*>(parser);
+    SetState(&mEffect);
+
+    cCameraControlCommand* control = new cCameraControlCommand;
+    control->mName.assign(gCameraControlKeyword, strlen(gCameraControlKeyword));
+    AddCommand(control);
+
+    cCameraLifeCommand* life = new cCameraLifeCommand;
+    life->mName.assign(gCameraLifeKeyword, strlen(gCameraLifeKeyword));
+    AddCommand(life);
+
+    cCameraHeadingCommand* heading = new cCameraHeadingCommand;
+    heading->mName.assign(gCameraHeadingKeyword, strlen(gCameraHeadingKeyword));
+    AddCommand(heading);
+
+    cCameraPitchCommand* pitch = new cCameraPitchCommand;
+    pitch->mName.assign(gCameraPitchKeyword, strlen(gCameraPitchKeyword));
+    AddCommand(pitch);
+
+    cCameraRollCommand* roll = new cCameraRollCommand;
+    roll->mName.assign(gCameraRollKeyword, strlen(gCameraRollKeyword));
+    AddCommand(roll);
+
+    cCameraFOVCommand* fov = new cCameraFOVCommand;
+    fov->mName.assign(gCameraFovKeyword, strlen(gCameraFovKeyword));
+    AddCommand(fov);
+
+    cCameraNearClipCommand* nearClip = new cCameraNearClipCommand;
+    nearClip->mName.assign(gCameraNearClipKeyword, strlen(gCameraNearClipKeyword));
+    AddCommand(nearClip);
+
+    cCameraFarClipCommand* farClip = new cCameraFarClipCommand;
+    farClip->mName.assign(gCameraFarClipKeyword, strlen(gCameraFarClipKeyword));
+    AddCommand(farClip);
+
+    cCameraOrbitCommand* orbit = new cCameraOrbitCommand;
+    orbit->mName.assign(gCameraOrbitKeyword, strlen(gCameraOrbitKeyword));
+    AddCommand(orbit);
+}
 
 void cCameraEffectCommand::Execute(cICommandArguments* arguments) {
     int count;

@@ -1803,6 +1803,16 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZCompGeomCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cDllCOMDirector@nGZCompGeom@@QAE@XZ": "a018e4f0"
+  },
+  "locals": {
+   "__ehhandler$??0cDllCOMDirector@nGZCompGeom@@QAE@XZ": "a0d1b2dd"
+  },
+  "profile": "cpp"
+ },
  "src/GZ/cGZDBPFIndexCompressed.cpp": {
   "category": "game",
   "functions": {
@@ -4371,6 +4381,26 @@
   },
   "locals": {},
   "profile": "cpp_size_noeh"
+ },
+ "src/GZ/cGZSceneDBAnimCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cDllCOMDirector@nGZSceneDBAnim@@QAE@XZ": "a09d0c60"
+  },
+  "locals": {
+   "__ehhandler$??0cDllCOMDirector@nGZSceneDBAnim@@QAE@XZ": "a0d1b2dd"
+  },
+  "profile": "cpp"
+ },
+ "src/GZ/cGZSceneGraphCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cDllCOMDirector@nGZSceneGraph@@QAE@XZ": "a0a33bf0"
+  },
+  "locals": {
+   "__ehhandler$??0cDllCOMDirector@nGZSceneGraph@@QAE@XZ": "a0d1b2dd"
+  },
+  "profile": "cpp"
  },
  "src/GZ/cGZScriptTerp.cpp": {
   "category": "game",
@@ -9550,6 +9580,16 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/GZ/cPathPlanCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cPathPlanCOMDirector@nPathPlanner@@QAE@XZ": "a01fc3d0"
+  },
+  "locals": {
+   "__ehhandler$??0cPathPlanCOMDirector@nPathPlanner@@QAE@XZ": "a0d1b2dd"
+  },
+  "profile": "cpp"
+ },
  "src/GZ/cPatternFilter.cpp": {
   "category": "game",
   "functions": {
@@ -11713,6 +11753,199 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/GZ/cSpans1555.cpp": {
+  "category": "game",
+  "functions": {
+   "??$PlainSpans@U?$cKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d99b0",
+   "??$PlainSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d9ab0",
+   "??$PlainSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d9c00",
+   "??$PlainSpans@U?$cKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d9f50",
+   "??$PlainSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d9b60",
+   "??$PlainSpans@U?$cNoKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d9db0",
+   "??$PlainSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d9ca0",
+   "??$PlainSpans@U?$cNoKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d9ff0",
+   "??$PlainSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d9a30",
+   "??$ScaledSpans@U?$cKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08dea30",
+   "??$ScaledSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08deb10",
+   "??$ScaledSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08dec50",
+   "??$ScaledSpans@U?$cKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08def50",
+   "??$ScaledSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08debb0",
+   "??$ScaledSpans@U?$cNoKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08dedd0",
+   "??$ScaledSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08dece0",
+   "??$ScaledSpans@U?$cNoKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08defe0",
+   "??$ScaledSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08deaa0",
+   "??$TiledSpans@U?$cKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e3950",
+   "??$TiledSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e3a50",
+   "??$TiledSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e3bb0",
+   "??$TiledSpans@U?$cKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e3f00",
+   "??$TiledSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e3b00",
+   "??$TiledSpans@U?$cNoKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e3d60",
+   "??$TiledSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e3c60",
+   "??$TiledSpans@U?$cNoKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e3fb0",
+   "??$TiledSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest1555@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e39d0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/GZ/cSpans4444.cpp": {
+  "category": "game",
+  "functions": {
+   "??$PlainSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08c9ce0",
+   "??$PlainSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08c9fa0",
+   "??$PlainSpans@U?$cKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08ca350",
+   "??$PlainSpans@U?$cNoKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08c9f00",
+   "??$PlainSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08c9d60",
+   "??$PlainSpans@U?$cNoKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08ca170",
+   "??$PlainSpans@U?$cNoKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08ca2b0",
+   "??$PlainSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08ca040",
+   "??$PlainSpans@U?$cNoKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08ca3f0",
+   "??$PlainSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08c9dd0",
+   "??$ScaledSpans@U?$cKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08cf020",
+   "??$ScaledSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08ceef0",
+   "??$ScaledSpans@U?$cKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08cf280",
+   "??$ScaledSpans@U?$cKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08cf390",
+   "??$ScaledSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08cf150",
+   "??$ScaledSpans@U?$cKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08cf490",
+   "??$ScaledSpans@U?$cNoKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08cf0c0",
+   "??$ScaledSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08cef60",
+   "??$ScaledSpans@U?$cNoKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08cf310",
+   "??$ScaledSpans@U?$cNoKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08cf410",
+   "??$ScaledSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08cf1f0",
+   "??$ScaledSpans@U?$cNoKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08cf520",
+   "??$ScaledSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08cefb0",
+   "??$TiledSpans@U?$cKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d3fd0",
+   "??$TiledSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d3e70",
+   "??$TiledSpans@U?$cKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d4260",
+   "??$TiledSpans@U?$cKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d43a0",
+   "??$TiledSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d4120",
+   "??$TiledSpans@U?$cKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d44c0",
+   "??$TiledSpans@U?$cNoKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d4080",
+   "??$TiledSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d3ef0",
+   "??$TiledSpans@U?$cNoKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d4310",
+   "??$TiledSpans@U?$cNoKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d4430",
+   "??$TiledSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d41d0",
+   "??$TiledSpans@U?$cNoKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d4570",
+   "??$TiledSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest4444@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08d3f50"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/GZ/cSpans565.cpp": {
+  "category": "game",
+  "functions": {
+   "??$PlainSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e9440",
+   "??$PlainSpans@U?$cKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e95b0",
+   "??$PlainSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e9620",
+   "??$PlainSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e9500",
+   "??$PlainSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e96b0",
+   "??$PlainSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cBlend@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e9930",
+   "??$PlainSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08e92b0",
+   "??$ScaledSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08ed760",
+   "??$ScaledSpans@U?$cKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08ed8b0",
+   "??$ScaledSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cBlend@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08ee1a0",
+   "??$ScaledSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08ed920",
+   "??$ScaledSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08ed800",
+   "??$ScaledSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cBlend@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08ee2c0",
+   "??$ScaledSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08ed9b0",
+   "??$ScaledSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cBlend@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08edc30",
+   "??$ScaledSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08ed610",
+   "??$TiledSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f18c0",
+   "??$TiledSpans@U?$cKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f1a20",
+   "??$TiledSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f1a90",
+   "??$TiledSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f1970",
+   "??$TiledSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f1b30",
+   "??$TiledSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cBlend@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f1dd0",
+   "??$TiledSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest565@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f1740"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/GZ/cSpans8.cpp": {
+  "category": "game",
+  "functions": {
+   "??$PlainSpans@U?$cKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0901c80",
+   "??$PlainSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0901d80",
+   "??$PlainSpans@U?$cKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0901f80",
+   "??$PlainSpans@U?$cKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0902050",
+   "??$PlainSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0901e90",
+   "??$PlainSpans@U?$cKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a09020c0",
+   "??$PlainSpans@U?$cNoKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0901d00",
+   "??$PlainSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0901e10",
+   "??$PlainSpans@U?$cNoKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0902000",
+   "??$PlainSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0901f10",
+   "??$PlainSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0901c20",
+   "??$ScaledSpans@U?$cKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0904970",
+   "??$ScaledSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0904a30",
+   "??$ScaledSpans@U?$cKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0904bd0",
+   "??$ScaledSpans@U?$cKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0904c60",
+   "??$ScaledSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0904b10",
+   "??$ScaledSpans@U?$cKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0904cb0",
+   "??$ScaledSpans@U?$cNoKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a09049e0",
+   "??$ScaledSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0904ab0",
+   "??$ScaledSpans@U?$cNoKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0904c20",
+   "??$ScaledSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0904b80",
+   "??$ScaledSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0904920",
+   "??$TiledSpans@U?$cKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0907380",
+   "??$TiledSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0907470",
+   "??$TiledSpans@U?$cKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0907650",
+   "??$TiledSpans@U?$cKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0907700",
+   "??$TiledSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0907570",
+   "??$TiledSpans@U?$cKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0907760",
+   "??$TiledSpans@U?$cNoKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0907400",
+   "??$TiledSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a09074f0",
+   "??$TiledSpans@U?$cNoKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a09076c0",
+   "??$TiledSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a09075f0",
+   "??$TiledSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a0907330"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/GZ/cSpans8888.cpp": {
+  "category": "game",
+  "functions": {
+   "??$PlainSpans@U?$cKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f62f0",
+   "??$PlainSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f6440",
+   "??$PlainSpans@U?$cKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f6580",
+   "??$PlainSpans@U?$cKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f66b0",
+   "??$PlainSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f6190",
+   "??$PlainSpans@U?$cKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f6800",
+   "??$PlainSpans@U?$cNoKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f63a0",
+   "??$PlainSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f64f0",
+   "??$PlainSpans@U?$cNoKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f6620",
+   "??$PlainSpans@U?$cNoKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f6760",
+   "??$PlainSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f6210",
+   "??$PlainSpans@U?$cNoKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f6880",
+   "??$PlainSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f6280",
+   "??$ScaledSpans@U?$cKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fa0b0",
+   "??$ScaledSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fa1f0",
+   "??$ScaledSpans@U?$cKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fa330",
+   "??$ScaledSpans@U?$cKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fa460",
+   "??$ScaledSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08f9fa0",
+   "??$ScaledSpans@U?$cKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fa5b0",
+   "??$ScaledSpans@U?$cNoKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fa150",
+   "??$ScaledSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fa290",
+   "??$ScaledSpans@U?$cNoKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fa3c0",
+   "??$ScaledSpans@U?$cNoKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fa500",
+   "??$ScaledSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fa010",
+   "??$ScaledSpans@U?$cNoKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fa610",
+   "??$ScaledSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcScaledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fa060",
+   "??$TiledSpans@U?$cKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fdcb0",
+   "??$TiledSpans@U?$cKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fde20",
+   "??$TiledSpans@U?$cKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fdf80",
+   "??$TiledSpans@U?$cKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fe0d0",
+   "??$TiledSpans@U?$cKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fdb80",
+   "??$TiledSpans@U?$cKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fe230",
+   "??$TiledSpans@U?$cNoKey@UcTex1555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fdd70",
+   "??$TiledSpans@U?$cNoKey@UcTex4444@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fded0",
+   "??$TiledSpans@U?$cNoKey@UcTex555@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fe030",
+   "??$TiledSpans@U?$cNoKey@UcTex565@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fe180",
+   "??$TiledSpans@U?$cNoKey@UcTex8888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fdbf0",
+   "??$TiledSpans@U?$cNoKey@UcTex888@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fe2a0",
+   "??$TiledSpans@U?$cNoKey@UcTexA8@nGZDrawSoftRender@@@nGZDrawSoftRender@@U?$cCopy@UcDest8888@nGZDrawSoftRender@@@2@@nGZDrawSoftRender@@YAXPAUcTiledSpan@0@HUcSpanArg24@0@1UcSpanArg32@0@@Z": "a08fdc50"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cStateBlockDX.cpp": {
   "category": "game",
   "functions": {
@@ -13113,10 +13346,13 @@
    "?Execute@cSetOptionCommand@nGraphicsOptionCommands@@UAEXPAVcICommandArguments@@@Z": "a0cd0230",
    "?Execute@cVendorCommand@nGraphicsOptionCommands@@UAEXPAVcICommandArguments@@@Z": "a0cd0290",
    "?Init@cGetOptionCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a024c840",
-   "?Init@cVendorCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0cd34d0"
+   "?Init@cOptionBlockCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0cd3330",
+   "?Init@cVendorCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0cd34d0",
+   "?_Xlength@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@CAXXZ": "a01443b0"
   },
   "locals": {
    "__ehhandler$?Execute@cLogSystemInfoCommand@nGraphicsOptionCommands@@UAEXPAVcICommandArguments@@@Z": "a0d36c9d",
+   "__ehhandler$?Init@cOptionBlockCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d7787f",
    "__ehhandler$?Init@cVendorCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d2ab04"
   },
   "profile": "cpp"
@@ -13500,9 +13736,14 @@
    "?GetName@cShadingCommand@@UAEPBDXZ": "a0ad9910",
    "?GetName@cStageCommand@@UAEPBDXZ": "a0ad9920",
    "?GetName@cTextureFilterHintCommand@@UAEPBDXZ": "a0ad99c0",
+   "?Init@cDefaultStateCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adab40",
    "?Init@cMaterialCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adb060",
+   "?Init@cPassCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adb220",
+   "?Init@cSamplerCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adb9b0",
+   "?Init@cShaderCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adbb60",
    "?Init@cShaderProgramCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adbdf0",
    "?Init@cShaderSourceCommand@@UAEXPAXPAVcICommandParser@@@Z": "a024c860",
+   "?Init@cStageCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adbf10",
    "?Init@cTextureFilterHintCommand@@UAEXPAXPAVcICommandParser@@@Z": "a024c810",
    "?QueryInterface@cBlockCommand@@UAE_NIPAPAX@Z": "a0af7c00",
    "?_Xlength@?$vector@EV?$allocator@E@std@@@std@@CAXXZ": "a01443b0",
@@ -13517,8 +13758,13 @@
    "__ehhandler$?Execute@cFillModeCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1939d",
    "__ehhandler$?Execute@cRenderClipSpaceRectCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18c5d",
    "__ehhandler$?Execute@cShadingCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1939d",
+   "__ehhandler$?Init@cDefaultStateCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d775a2",
    "__ehhandler$?Init@cMaterialCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d775e2",
-   "__ehhandler$?Init@cShaderProgramCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d77972"
+   "__ehhandler$?Init@cPassCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d77805",
+   "__ehhandler$?Init@cSamplerCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d7787f",
+   "__ehhandler$?Init@cShaderCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d7792b",
+   "__ehhandler$?Init@cShaderProgramCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d77972",
+   "__ehhandler$?Init@cStageCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d77a1b"
   },
   "profile": "cpp"
  },
@@ -16606,6 +16852,16 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSCASCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSCASCOMDirector@@QAE@XZ": "a0cb52d0"
+  },
+  "locals": {
+   "__ehhandler$??0cTSCASCOMDirector@@QAE@XZ": "a0d1b2dd"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSCASSystem.cpp": {
   "category": "game",
   "functions": {
@@ -16630,11 +16886,13 @@
  "src/TS/cTSCOMDirectors.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSCommonCOMDirector@@QAE@XZ": "a0cb4ec0",
    "?OnStart@cTSCommonCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0cb5110",
    "?OnStart@cTSPersistCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a01d3e20",
    "?OnStart@cTSSimCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0416370"
   },
   "locals": {
+   "__ehhandler$??0cTSCommonCOMDirector@@QAE@XZ": "a0d1b2dd",
    "__ehhandler$?OnStart@cTSCommonCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0d89865",
    "__ehhandler$?OnStart@cTSPersistCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0d1bfcf",
    "__ehhandler$?OnStart@cTSSimCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0d38d5f"
@@ -16941,14 +17199,18 @@
    "?Execute@cShakeBaseTableCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf54b0",
    "?Execute@cShakeEffectCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf54e0",
    "?Execute@cShakeFrequencyCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5660",
-   "?Execute@cShakeLengthCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5680"
+   "?Execute@cShakeLengthCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5680",
+   "?Init@cCameraEffectCommand@nCameraShakeCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0bf57e0",
+   "?Init@cShakeEffectCommand@nCameraShakeCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0bf5c70"
   },
   "locals": {
    "__ehhandler$??1?$cRZAutoRefCount@V?$cTSCompDescriptionBaseT@UcTSCameraDescription@@$07@@@@QAE@XZ": "a0d18a50",
    "__ehhandler$?EndBlock@cShakeEffectCommand@nCameraShakeCommands@@UAEXXZ": "a0d82222",
    "__ehhandler$?Execute@cCameraEffectCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d",
    "__ehhandler$?Execute@cGroupCameraCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0d821ea",
-   "__ehhandler$?Execute@cShakeEffectCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d"
+   "__ehhandler$?Execute@cShakeEffectCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d",
+   "__ehhandler$?Init@cCameraEffectCommand@nCameraShakeCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d822bc",
+   "__ehhandler$?Init@cShakeEffectCommand@nCameraShakeCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d82320"
   },
   "profile": "cpp"
  },
@@ -17794,11 +18056,13 @@
    "?Execute@cDecalSizeCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0bec050",
    "?Execute@cDecalTextureCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0bec0d0",
    "?Execute@cGroupDecalCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bec210",
+   "?Init@cDecalEffectCommand@nDecalCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0bec320",
    "?_Tidy@?$vector@UcEffectColor@@V?$allocator@UcEffectColor@@@std@@@std@@AAEXXZ": "a029b310"
   },
   "locals": {
    "__ehhandler$?EndBlock@cDecalEffectCommand@nDecalCommands@@UAEXXZ": "a0d81ca2",
-   "__ehhandler$?Execute@cDecalEffectCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d"
+   "__ehhandler$?Execute@cDecalEffectCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d",
+   "__ehhandler$?Init@cDecalEffectCommand@nDecalCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d81d5a"
   },
   "profile": "cpp"
  },
@@ -18033,6 +18297,16 @@
    "??_GcTSLightingParserState@@UAEPAXI@Z": "a0b3d860"
   },
   "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cTSEffectsCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSEffectsCOMDirector@@QAE@XZ": "a0bb4710"
+  },
+  "locals": {
+   "__ehhandler$??0cTSEffectsCOMDirector@@QAE@XZ": "a0d1b2dd"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSEffectsCollection.cpp": {
@@ -19064,9 +19338,12 @@
    "?Execute@cUIShadeCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3ec20",
    "?Execute@cUnlitRoomColorCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3ecc0",
    "?GetHelp@cControlCommand@nLightingCommands@@UAEPBDI@Z": "a0b3da00",
-   "?GetHelp@cUnlitRoomColorCommand@nLightingCommands@@UAEPBDI@Z": "a0b3da70"
+   "?GetHelp@cUnlitRoomColorCommand@nLightingCommands@@UAEPBDI@Z": "a0b3da70",
+   "?Init@cLightingStateCommand@nLightingCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0b3f150"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?Init@cLightingStateCommand@nLightingCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d7a175"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSLoadLotController.cpp": {
@@ -23778,6 +24055,16 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSSGCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cDllCOMDirector@nTSSG@@QAE@XZ": "a0244e30"
+  },
+  "locals": {
+   "__ehhandler$??0cDllCOMDirector@nTSSG@@QAE@XZ": "a0d1b2dd"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSSGObjectFactories.cpp": {
   "category": "game",
   "functions": {
@@ -27509,9 +27796,12 @@
   "functions": {
    "?Execute@cGroupWaterCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bf6860",
    "?Execute@cWaterDropCommand@nWaterCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf6890",
-   "?Execute@cWaterSurfaceCommand@nWaterCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf6ab0"
+   "?Execute@cWaterSurfaceCommand@nWaterCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf6ab0",
+   "?Init@cWaterEffectCommand@nWaterCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0bf6cf0"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?Init@cWaterEffectCommand@nWaterCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d82402"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSWaterEffect.cpp": {
@@ -27866,6 +28156,16 @@
    "__ehhandler$?Win163@cTSWinSceneDBShape@@UAE_NPAVcIGZUnknown@@@Z": "a0d1bd7d"
   },
   "profile": "cpp_size"
+ },
+ "src/TS/cTSWorldCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cDllCOMDirector@nTSWorld@@QAE@XZ": "a07e5b50"
+  },
+  "locals": {
+   "__ehhandler$??0cDllCOMDirector@nTSWorld@@QAE@XZ": "a0d1b2dd"
+  },
+  "profile": "cpp"
  },
  "src/TS/cTallGableRoofType.cpp": {
   "category": "game",
@@ -30376,7 +30676,8 @@
    "?HideDialog@cTSScriptedProgressDialog@@UAE_NXZ": "a07c0193",
    "?QueryInterface@cTSScriptedProgressDialog@@UAE_NIPAPAX@Z": "a07c02f1",
    "?QueryInterface@cTSScriptedProgressDialog@@WPI@AE_NIPAPAX@Z": "a07c0331",
-   "?SetChildProperty@cTSScriptedProgressDialog@@UAEXI_N@Z": "a07c033c"
+   "?SetChildProperty@cTSScriptedProgressDialog@@UAEXI_N@Z": "a07c033c",
+   "?Show@cTSScriptedProgressDialog@@UAE_N_N@Z": "a07c0268"
   },
   "locals": {
    "__ehhandler$??1cTSScriptedProgressDialog@@UAE@XZ": "a0d18e90"
@@ -31419,6 +31720,7 @@
    "??0cTSUIThumbnailFactoryTerrainPattern@@QAE@XZ": "a0734dac",
    "??0cTSUIThumbnailFactoryWallPattern@@QAE@XZ": "a0733ec0",
    "??1cTSUIThumbnailFactoryAwning@@UAE@XZ": "a073685c",
+   "??1cTSUIThumbnailFactoryDeckFoundation@@UAE@XZ": "a0735544",
    "??1cTSUIThumbnailFactoryFenceArch@@UAE@XZ": "a0733836",
    "??1cTSUIThumbnailFactoryFloorPattern@@UAE@XZ": "a0734735",
    "??1cTSUIThumbnailFactoryWallPattern@@UAE@XZ": "a0733edf",
@@ -32420,6 +32722,7 @@
    "?QueryInterface@cTSWinProcAlbumBlogBin@@WM@AE_NIPAPAX@Z": "a0765452",
    "?RefreshThumbnails@cTSWinProcAlbumBlogBin@@UAEXI@Z": "a0765770",
    "?Select@cTSWinProcAlbumBlogBin@@UAEXH@Z": "a0765840",
+   "?SetSelectedEntryIndex@cTSWinProcAlbumBlogBin@@QAEXI@Z": "a0765366",
    "?SetThumbnailID@cTSWinProcAlbumBlogBin@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a076587b",
    "?SetThumbnailItem@cTSWinProcAlbumBlogBin@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a07658e7",
    "?Show@cTSWinProcAlbumBlogBin@@UAEXXZ": "a0765984",
@@ -32432,6 +32735,7 @@
    "__ehhandler$??1cTSWinProcAlbumBlogBin@@UAE@XZ": "a0d18d70",
    "__ehhandler$??_G?$cWinPtr@VcIAlbumEntry@@@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?CreateThumbnail@cTSWinProcAlbumBlogBin@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d4c540",
+   "__ehhandler$?SetSelectedEntryIndex@cTSWinProcAlbumBlogBin@@QAEXI@Z": "a0d1fdfd",
    "__ehhandler$?SetThumbnailID@cTSWinProcAlbumBlogBin@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d1ff9d",
    "__ehhandler$?SetThumbnailItem@cTSWinProcAlbumBlogBin@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d",
    "__ehhandler$?onCommand@cTSWinProcAlbumBlogBin@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d1b65a"
@@ -35891,6 +36195,7 @@
    "?DoMessage@cTSWinProcLotInfoDialog@@UAE_NPAVcIGZMessage2@@@Z": "a07b54c1",
    "?GetUIScriptID@cTSWinProcLotInfoDialog@@UAEIXZ": "a07b647e",
    "?Hide@cTSWinProcLotInfoDialog@@UAE_NXZ": "a07b6484",
+   "?HideAllInfoWindows@cTSWinProcLotInfoDialog@@QAEX_N@Z": "a07b8367",
    "?Load@cTSWinProcLotInfoDialog@@UAE_NPAPAVcIGZUnknown@@@Z": "a07b6662",
    "?QueryInterface@cTSWinProcLotInfoDialog@@UAE_NIPAPAX@Z": "a07b6ed7",
    "?QueryInterface@cTSWinProcLotInfoDialog@@WBA@AE_NIPAPAX@Z": "a07b6f23",
@@ -37905,9 +38210,11 @@
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Emplace_one_at_back@F@?$vector@FV?$allocator@F@std@@@std@@AAEAAF$$QAF@Z": "a06df2de",
+   "??0cTSWinProcPhoneBookServices@@QAE@XZ": "a06df30c",
    "??1cTSWinProcPhoneBookServices@@UAE@XZ": "a06df380",
    "??_GcTSWinProcPhoneBookServices@@UAEPAXI@Z": "a06df42f",
    "?AddAvailableServices@cTSWinProcPhoneBookServices@@UAEXXZ": "a06df512",
+   "?AddService@cTSWinProcPhoneBookServices@@QAEXPAVcITSObject@@I@Z": "a06df451",
    "?AsITSWinProcPhoneBookDialog@cTSWinProcPhoneBookServices@@UAEPAVcITSWinProcPhoneBookDialog@@XZ": "a06df598",
    "?ClearAvailableServices@cTSWinProcPhoneBookServices@@QAEXXZ": "a06df5aa",
    "?CreateTSWinProcPhoneBookServices@@YAPAVcITSWinProcPhoneBookServices@@XZ": "a06df5c1",
@@ -37923,7 +38230,9 @@
    "?onAttach@cTSWinProcPhoneBookServices@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06df7d7"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcPhoneBookServices@@QAE@XZ": "a0d5c0dd",
    "__ehhandler$??1cTSWinProcPhoneBookServices@@UAE@XZ": "a0d1a1f0",
+   "__ehhandler$?AddService@cTSWinProcPhoneBookServices@@QAEXPAVcITSObject@@I@Z": "a0d1e0a5",
    "__ehhandler$?CreateTSWinProcPhoneBookServices@@YAPAVcITSWinProcPhoneBookServices@@XZ": "a0d5862a",
    "__ehhandler$?PreShow@cTSWinProcPhoneBookServices@@UAE_NXZ": "a0d22ead"
   },
@@ -38271,6 +38580,8 @@
  "src/TSUI/cTSWinProcRelationshipThumb.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcRelationshipThumbnail@@QAE@XZ": "a065e501",
+   "??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a01cbd45",
    "??_GcTSWinProcRelationshipThumbnail@@UAEPAXI@Z": "a065eaee",
    "?InvolvesPet@cTSWinProcRelationshipThumbnail@@QAE_NXZ": "a065f40c",
    "?QueryInterface@cTSWinProcRelationshipThumbnail@@UAE_NIPAPAX@Z": "a065fbff",
@@ -38288,6 +38599,8 @@
    "?onDetach@cTSWinProcRelationshipThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06616c1"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcRelationshipThumbnail@@QAE@XZ": "a0d5582d",
+   "__ehhandler$??1?$cRZAutoRefCount@VcIGZWin@@@@QAE@XZ": "a0d18a50",
    "__ehhandler$?UpdateUnknown5@cTSWinProcRelationshipThumbnail@@QAEXXZ": "a0d49c4d",
    "__ehhandler$?UpdateUnknown9@cTSWinProcRelationshipThumbnail@@QAEXXZ": "a0d18d8d"
   },
@@ -43157,6 +43470,7 @@
    "?IntersectsBound@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAE_NII@Z": "a0ae0d00",
    "?IntersectsLinear@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAE_NI@Z": "a0ae0d20",
    "?IsKindOf@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAE_NI@Z": "a0a696c0",
+   "?IsKindOf@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAE_NI@Z": "a0ae19e0",
    "?IsKindOf@cViewerRefNodeImpl@nGZSceneGraph@@QAE_NI@Z": "a0a67be0",
    "?QueryInterface@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0a688e0",
    "?QueryInterface@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@W7AE_NIPAPAX@Z": "a0a68912",
@@ -43173,6 +43487,7 @@
    "?SetPixelAspect@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAEXIM@Z": "a0a69510",
    "?SetPixelAspect@cViewerRefNodeImpl@nGZSceneGraph@@QAEXIM@Z": "a0a67a40",
    "?SetSubrect@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAEXIMMMM@Z": "a0a69380",
+   "?SetSubrect@cViewerRefNodeImpl@nGZSceneGraph@@QAEXIMMMM@Z": "a0a677f0",
    "?SetUnknowna4@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAEXPAVcIGZUnknown@@@Z": "a0ae1510",
    "?SetUnknowna8@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAEXPAVcIGZUnknown@@@Z": "a0ae14d0",
    "?SetViewport@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAEXIMMMM@Z": "a0a69630",

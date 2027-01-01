@@ -17,9 +17,14 @@ struct cTSTimeOfDay {  // guess
     std::string mName;  // guess
 };
 
+class cTSLightingParserPrimary {  // guess
+public:
+    virtual void Primary00();
+};
+
 // What the lighting commands see of the parser of the lighting files.
-struct cTSLightingState {  // guess
-    char mUnknown000[0x1d8];            // guess
+struct cTSLightingState : public cTSLightingParserPrimary, public cICommandParser {  // guess
+    char mUnknown008[0x1d0];            // guess
     uint32 mFlags;                      // 0x1d8  guess
     char mUnknown1dc[0xc4];             // guess
     uint32 mLightMapID;                 // 0x2a0  guess
@@ -292,6 +297,46 @@ void cFlatShadeCommand::Execute(cICommandArguments* arguments) {
     if (values) mParser->mFlatShadeObjects = mOwner->ParseFloat(values[0]);
     values = arguments->GetSwitchValues("indoors", 1);
     if (values) mParser->mFlatShadeIndoors = mOwner->ParseFloat(values[0]);
+}
+
+class cDiffusionParamCommand : public cCommandT<cTSLightingState> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cLightCommand : public cCommandT<cTSLightingState> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cLightingStateCommand : public cBlockCommandT<cTSLightingState> {
+public:
+    virtual void Init(void* name, cICommandParser* parser);
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+void cLightingStateCommand::Init(void* name, cICommandParser* parser) {
+    cBlockCommand::Init(name, parser);
+    mParser = static_cast<cTSLightingState*>(parser);
+    AddCommand(new cDiffusionParamCommand);
+    AddCommand(new cLightCommand);
+    AddCommand(new cLightingModifiersCommand);
+    AddCommand(new cControlCommand);
+    AddCommand(new cUnlitRoomColorCommand);
+    AddCommand(new cUIShadeCommand);
+    AddCommand(new cProjectiveShadowStrengthCommand);
+    AddCommand(new cFlatShadeCommand);
+    AddCommand(new cPortalSaturationCommand);
+    AddCommand(new cObjectLightThresholdCommand);
+    AddCommand(new cSkylightShadeCommand);
+    AddCommand(new cEnvironmentShadeCommand);
+    AddCommand(new cParticleShadeCommand);
+    AddCommand(new cFogCommand);
+    AddCommand(new cLightMapCommand);
+    AddCommand(new cTransitionTimesCommand);
 }
 
 }  // namespace nLightingCommands
