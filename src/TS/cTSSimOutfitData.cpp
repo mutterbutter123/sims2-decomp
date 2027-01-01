@@ -10,6 +10,7 @@ extern const cGZPersistResourceKey kDefaultPetBodyOption;  // guess
 namespace nTSCASCore {
 
 const cGZPersistResourceKey& GetZeroResourceKey();  // guess
+uint32 PartsOfSpecies(uint32 species, const cGZPersistResourceKey* options);  // guess
 
 class cITSSimOutfitData : public cIGZUnknown {};  // guess
 class cITSBinableResource : public cIGZUnknown {};  // guess
@@ -75,7 +76,7 @@ public:
     virtual void SetCreator(const cGZPersistResourceKey& creator);  // guess
     virtual void SetProduct(uint16 product);                 // guess
     virtual void Unknown50(); virtual void Unknown51(); virtual void Unknown52();
-    virtual void OnPetBodyOptionChanged();                   // guess
+    virtual void UpdateAllowedParts();                       // guess
     virtual void Unknown54();
     virtual void SetSkinTone(const cGZPersistResourceKey& tone);  // guess
     virtual void Unknown56(); virtual void Unknown57(); virtual void Unknown58();
@@ -134,7 +135,8 @@ public:
     std::map<uint32, uint32> mVariantCache;      // guess
     uint32 mRefCount;                            // guess
     cGZPersistResourceKey mKey;                  // guess
-    char mUnknown30[0x2c];                       // guess
+    char mUnknown30[0x24];                       // guess
+    uint32 mAllowedParts[2];                     // guess
     cGZPersistResourceKey mSkinTone;             // guess
     char mUnknown6c[0x30];                       // guess
     cGZPersistResourceKey mPetBodyOptions[2];    // guess
@@ -258,8 +260,12 @@ void cTSSimOutfitData::SetSkinTone(const cGZPersistResourceKey& tone) {
 void cTSSimOutfitData::SetPetBodyOption(uint32 index, const cGZPersistResourceKey& option) {
     if (index <= 1 && memcmp(&mPetBodyOptions[index], &option, sizeof(option)) != 0) {
         mPetBodyOptions[index] = option;
-        OnPetBodyOptionChanged();
+        UpdateAllowedParts();
     }
+}
+
+void cTSSimOutfitData::UpdateAllowedParts() {
+    mAllowedParts[0] = PartsOfSpecies(GetSpecies(), mPetBodyOptions);
 }
 
 void cTSSimOutfitData::SetCoatLayers(const std::vector<cCoatLayer, cRZAllocator<cCoatLayer> >& layers) {

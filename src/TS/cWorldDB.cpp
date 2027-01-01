@@ -263,6 +263,7 @@ public:
     virtual float GetTileSize() = 0;
     virtual int GetMinLevel() = 0;
     virtual int GetMaxLevel() = 0;
+    virtual bool GetName(cIGZString* name) = 0;  // guess
 };
 
 class cWorldDB : public cRZSystemService, public cIGZWorldDB {
@@ -335,6 +336,7 @@ public:
     virtual void SetDeckFoundation(const int& id, const cTSQuadrantLocation& location);
     virtual int GetDeckFoundation(const cTSQuadrantLocation& location);
     virtual bool GetFloorVisibility(const cTSQuadrantLocation& location, unsigned char* quadrants);
+    virtual bool GetName(cIGZString* name);  // guess
 
 
     cPatternName PatternName(const uint32& id);
@@ -725,6 +727,14 @@ bool cWorldDB::GetFloorVisibility(const cTSQuadrantLocation& location, unsigned 
     if (quadrants)
         *quadrants = visible;
     return visible != 0;
+}
+
+bool cWorldDB::GetName(cIGZString* name) {
+    if (mHasName && mName.Strlen() != 0) {
+        name->FromChar(mName.ToChar());
+        return true;
+    }
+    return false;
 }
 
 }  // namespace nTSWorld
