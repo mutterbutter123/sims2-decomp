@@ -1,0 +1,259 @@
+// nTSWorld::cWallGraph: the walls of a lot as a graph of vertices, edges and wall sections.
+#include <memory>
+#include <vector>
+#include "cRZString.h"
+#include "cRZAutoRefCount.h"
+
+class cIGZSerializable : public cIGZUnknown {};  // guess
+
+struct cTSLocation {
+    float x, y;
+    int level;
+    cTSLocation() {}
+    cTSLocation(float x_, float y_, int level_) : x(x_), y(y_), level(level_) {}
+    cTSLocation(const cTSLocation& other) : x(other.x), y(other.y), level(other.level) {}
+};
+
+struct cWallLocator {  // guess
+    cWallLocator() : mStart(-1.0f, -1.0f, 0), mEnd(-1.0f, -1.0f, 0) {}
+    cWallLocator(const cTSLocation& start, const cTSLocation& end) : mStart(start), mEnd(end) {}
+
+    cTSLocation mStart;  // guess
+    cTSLocation mEnd;    // guess
+};
+
+namespace nTSWorld {
+
+class cWallEdge;
+class cWallSegment;
+
+class cWallVertex {  // guess
+public:
+    virtual void Vertex00(); virtual void Vertex01(); virtual void Vertex02(); virtual void Vertex03();
+    virtual void Vertex04();
+    virtual const cTSLocation& GetPosition();  // guess
+    virtual uint32 GetDegree();                // guess
+    virtual cWallEdge* GetFirstEdge();         // guess
+};
+
+class cWallEdge {  // guess
+public:
+    virtual void Edge00(); virtual void Edge01();
+    virtual void SetStart(cWallVertex* vertex);  // guess
+    virtual void SetEnd(cWallVertex* vertex);    // guess
+    virtual void Edge04();
+    virtual void SetRoom(int room);  // guess
+    virtual void Edge06(); virtual void Edge07();
+    virtual void Edge08(); virtual void Edge09(); virtual void Edge10(); virtual void Edge11();
+    virtual void Edge12();
+    virtual cWallEdge* GetNext();  // guess
+    virtual void Edge14(); virtual void Edge15(); virtual void Edge16(); virtual void Edge17();
+    virtual void Edge18(); virtual void Edge19(); virtual void Edge20(); virtual void Edge21();
+    virtual void Edge22(); virtual void Edge23(); virtual void Edge24(); virtual void Edge25();
+    virtual void Edge26(); virtual void Edge27();
+    virtual cWallSegment* GetSegment();  // guess
+    virtual void Edge29();
+    virtual void Edge30(); virtual void Edge31(); virtual void Edge32(); virtual void Edge33();
+    virtual void Edge34();
+    virtual cWallVertex* GetStart();  // guess
+    virtual cWallVertex* GetEnd();    // guess
+};
+
+class cWallSegment {  // guess
+public:
+    virtual void SetId(uint32 id);  // guess
+    virtual void Segment01();
+    virtual cWallEdge* GetEdge(int side);  // guess
+    virtual uint32 GetId();                // guess
+};
+
+class cWallSection : public cWallSegment {
+public:
+    cWallSection();
+
+    char mUnknown04[0x64];  // guess: only the size is known
+};
+
+template <class T>
+class c3DArray {
+public:
+    void ShiftLevels(int delta, bool top);
+};
+
+class cITSRoomManager;
+
+class cITSWallGraph : public cIGZUnknown {  // guess
+public:
+    virtual void Clear();  // guess
+    virtual void SetRoomManager(cITSRoomManager* manager);  // guess
+    virtual void Shutdown(int minX, int minY, int minLevel, int maxX, int maxY, int maxLevel);  // guess
+    virtual void ShiftLevels(int delta, bool top);  // guess
+    virtual void AddWall(const cWallLocator& wall);     // guess
+    virtual void RemoveWall(const cWallLocator& wall);  // guess
+    virtual void Graph09();
+    virtual cWallVertex* FindVertex(const cTSLocation& location);  // guess
+    virtual cWallSegment* GetSegment(uint32 index);                // guess
+    virtual cWallSegment* FindSegment(const cWallLocator& wall);   // guess
+    virtual void Graph13();
+    virtual void ClearFlags();  // guess
+    virtual uint32 GetSegmentCount();  // guess
+    virtual void Graph16(); virtual void Graph17(); virtual void Graph18();
+    virtual bool AnyWallCrosses(const float* a, const float* b, float* segment, float* hit, float* normal);  // guess
+    virtual void Graph20();
+    virtual bool AnyWallNear(const float* point, float radius, float* segment, float* hit, float* normal);  // guess
+    virtual void Graph22(); virtual void Graph23();
+};
+
+class cWallGraph : public cITSWallGraph, public cIGZSerializable {
+public:
+    struct cWallTile;
+
+    cWallGraph();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void ShiftLevels(int delta, bool top);
+    virtual void AddWall(const cWallLocator& wall);
+    virtual void RemoveWall(const cWallLocator& wall);
+    virtual cWallSegment* FindSegment(const cWallLocator& wall);
+    virtual void ClearFlags();
+    virtual bool AnyWallCrosses(const float* a, const float* b, float* segment, float* hit, float* normal);
+    virtual bool AnyWallNear(const float* point, float radius, float* segment, float* hit, float* normal);
+    virtual ~cWallGraph();
+
+    static bool SectionCrossesSegment(cWallSegment* section, const float* a, const float* b, float* segment,
+                                      float* hit, float* normal);
+    static bool SegmentHitsSection(cWallSegment* section, const float* point, float radius, float* segment,
+                                   float* hit, float* normal);
+    cWallVertex* FindOrAddVertex(const cTSLocation& location);  // guess
+    void LinkSection(cWallSegment* section, bool split);        // guess
+    void UnlinkSection(cWallSegment* section);                  // guess
+    void ToggleTile(cWallSegment* section);                     // guess
+    void MarkTile(cWallSegment* section);                       // guess
+    void SetDefaultName();                                      // guess
+
+    int mUnknown08;                                 // guess
+    cRZAutoRefCount<cIGZUnknown> mRoomManager;      // guess
+    std::vector<cWallVertex*> mVertices;            // guess
+    std::vector<cWallSegment*> mSections;           // guess
+    std::vector<cWallEdge*> mEdges;                 // guess
+    cIGZUnknown* mUnknown34;                         // guess
+    uint32 mNextId;                                 // guess
+    cRZString mName;                                // guess
+    std::unique_ptr<c3DArray<cWallTile> > mTiles;   // guess
+    int mBaseLevel;                                 // guess
+    int mUnknown64;                                 // guess
+    int mUnknown68;                                 // guess
+};
+
+cWallGraph::cWallGraph()
+    : mUnknown08(0), mUnknown34(0), mNextId(0), mBaseLevel(0), mUnknown64(0), mUnknown68(0) {
+    SetDefaultName();
+}
+
+bool cWallGraph::QueryInterface(uint32 id, void** out) {
+    if (!out)
+        return false;
+    switch (id) {
+        case 0xe4fda3d4:
+            *out = static_cast<cIGZSerializable*>(this);
+            AddRef();
+            return true;
+        case 1:
+        case 0x2a284d16:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+void cWallGraph::ShiftLevels(int delta, bool top) {
+    if (delta) {
+        mTiles->ShiftLevels(delta, top);
+        if (!top)
+            mBaseLevel -= delta;
+    }
+}
+
+void cWallGraph::ClearFlags() {
+    int count = GetSegmentCount();
+    for (int i = 0; i < count; ++i) {
+        cWallSegment* section = mSections[i];
+        section->GetEdge(0)->SetRoom(0);
+        section->GetEdge(2)->SetRoom(0);
+    }
+}
+
+bool cWallGraph::AnyWallCrosses(const float* a, const float* b, float* segment, float* hit, float* normal) {
+    for (std::vector<cWallSegment*>::iterator it = mSections.begin(); it != mSections.end(); ++it) {
+        if (SectionCrossesSegment(*it, a, b, segment, hit, normal))
+            return true;
+    }
+    return false;
+}
+
+bool cWallGraph::AnyWallNear(const float* point, float radius, float* segment, float* hit, float* normal) {
+    for (std::vector<cWallSegment*>::iterator it = mSections.begin(); it != mSections.end(); ++it) {
+        if (SegmentHitsSection(*it, point, radius, segment, hit, normal))
+            return true;
+    }
+    return false;
+}
+
+cWallSegment* cWallGraph::FindSegment(const cWallLocator& wall) {
+    cWallVertex* start = FindVertex(wall.mStart);
+    if (start) {
+        cWallVertex* end = FindVertex(wall.mEnd);
+        if (end) {
+            cWallEdge* first = start->GetFirstEdge();
+            cWallEdge* edge = first;
+            do {
+                if (edge->GetEnd() == end)
+                    return edge->GetSegment();
+                edge = edge->GetNext();
+            } while (edge != first);
+        }
+    }
+    return 0;
+}
+
+void cWallGraph::RemoveWall(const cWallLocator& wall) {
+    cWallVertex* start = FindVertex(wall.mStart);
+    cWallVertex* end = FindVertex(wall.mEnd);
+    if (start && end) {
+        cWallEdge* edge = start->GetFirstEdge();
+        do {
+            if (edge->GetEnd() == end) {
+                cWallSegment* section = edge->GetSegment();
+                if (section) {
+                    ToggleTile(section);
+                    UnlinkSection(section);
+                    std::vector<cWallSegment*>::iterator last = mSections.end();
+                    std::vector<cWallSegment*>::iterator it = mSections.begin();
+                    while (it != last && *it != section)
+                        ++it;
+                    mSections.erase(it);
+                    delete section;
+                }
+                break;
+            }
+            edge = edge->GetNext();
+        } while (edge != start->GetFirstEdge());
+    }
+}
+
+void cWallGraph::AddWall(const cWallLocator& wall) {
+    cWallVertex* start = FindOrAddVertex(wall.mStart);
+    cWallVertex* end = FindOrAddVertex(wall.mEnd);
+    cWallSegment* section = new cWallSection;
+    section->SetId(mNextId++);
+    cWallEdge* edge = section->GetEdge(0);
+    edge->SetStart(start);
+    edge->SetEnd(end);
+    LinkSection(section, true);
+    mSections.push_back(section);
+    MarkTile(section);
+}
+
+}  // namespace nTSWorld
