@@ -292,10 +292,12 @@ def cmd_add(args):
             refused[n] = "uses a second copy that doesn't match: " + next(
                 r.key for r in funcs[n].refs if r.key in copies and r.key not in ok)
             del ok[n]
-    if switch and (old.keys() - ok.keys() or not ok.keys() - old.keys()):
+    dropped = old.keys() - ok.keys() if switch else set()
+    dropped &= project.spare(args.source, unit["functions"], units)  # another file still records these
+    if switch and (old.keys() - ok.keys() - dropped or not ok.keys() - old.keys()):
         for k in {**old, **given}.keys() - ok.keys():
             print("  ", k, "-", refused.get(k, "not compiled"))
-        raise SystemExit(f"{args.source} keeps its profile: with {args.profile} it loses {len(old.keys() - ok.keys())} "
+        raise SystemExit(f"{args.source} keeps its profile: with {args.profile} it loses {len(old.keys() - ok.keys() - dropped)} "
                          f"recorded matches and gains {len(ok.keys() - old.keys())}. A switch may lose none and must gain some.")
     unit["functions"], unit["locals"] = ok, {k: f"{v:08x}" for k, v in locals_.items()}
     unit.pop("copies", None)
@@ -309,7 +311,7 @@ def cmd_add(args):
     print(f"{args.source}: {len(ok)} matched, {len(funcs) - len(ok)} not")
     for k, why in refused.items():
         print("  ", k, "-", why)
-    gone = set(old) - set(ok)
+    gone = set(old) - set(ok) - dropped
     if gone:
         raise SystemExit(f"Lost earlier matches: {sorted(gone)}")
 
