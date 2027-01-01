@@ -40,6 +40,11 @@ struct cTransform {  // guess
     float mValues[7];  // guess
 };
 
+struct cNameEntry {  // guess
+    unsigned char mUnknown00[0x18];  // guess
+    std::string mName;               // guess
+};
+
 struct cGroupInfo {  // guess
     uint32 mUnknown00;    // guess
     uint32 mUnknown04;    // guess
@@ -91,7 +96,9 @@ public:
     virtual cElementRange<unsigned short> GetGroupBones(uint32 group) = 0;
     virtual void Slot48() = 0;
     virtual cTransform GetTransform(uint32 index) = 0;  // guess
-    virtual void Slot50() = 0; virtual void Slot51() = 0; virtual void Slot52() = 0; virtual void Slot53() = 0;
+    virtual void Slot50() = 0; virtual void Slot51() = 0;
+    virtual const char* GetNameSecond(uint32 index) = 0;  // guess
+    virtual void Slot53() = 0;
     virtual cIGZUnknown* GetSubsetMesh(uint32 index) = 0;
     virtual void Slot55() = 0; virtual void Slot56() = 0;
     virtual void CopyLinkageTo(uint32 linkage, cIGeometryDataContainer* other, uint32 destLinkage) = 0;
@@ -154,6 +161,7 @@ public:
     virtual cElementRange<unsigned short> GetGroupVertexIndices(uint32 group);
     virtual cElementRange<unsigned short> GetGroupBones(uint32 group);
     virtual cTransform GetTransform(uint32 index);
+    virtual const char* GetNameSecond(uint32 index);  // guess
     virtual cIGZUnknown* GetSubsetMesh(uint32 index);
     virtual void CopyLinkageTo(uint32 linkage, cIGeometryDataContainer* other, uint32 destLinkage);
     virtual void CopyGroupTo(uint32 group, cIGeometryDataContainer* other, uint32 unknown);
@@ -162,7 +170,7 @@ public:
     std::vector<cLinkage> mLinkages;                          // guess
     std::vector<cGroup> mGroups;                              // guess
     std::vector<cTransform> mTransforms;                      // guess
-    std::vector<uint32> mUnknown60;                           // guess
+    std::vector<cNameEntry> mUnknown60;                       // guess
     std::vector<cRZAutoRefCount<cIGZUnknown> > mSubsetMeshes;  // guess
     uint32 mUnknown78;                                        // guess
 };
@@ -295,6 +303,10 @@ cElementRange<unsigned short> cGeometryDataContainer::GetGroupBones(uint32 group
 
 cTransform cGeometryDataContainer::GetTransform(uint32 index) {
     return mTransforms[index];
+}
+
+const char* cGeometryDataContainer::GetNameSecond(uint32 index) {
+    return mUnknown60[index].mName.c_str();
 }
 
 void cGeometryDataContainer::CopyLinkageTo(uint32 linkage, cIGeometryDataContainer* other, uint32 destLinkage) {
