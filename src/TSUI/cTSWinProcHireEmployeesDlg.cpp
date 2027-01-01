@@ -39,14 +39,14 @@ public:
     virtual void List26(int);  // guess
     virtual void List27();
     virtual void List28();
-    virtual void List29();
+    virtual void List29(int index, uint32* colors);  // guess
     virtual void GetItemData(int index, long* data);  // guess
     virtual void List31();
     virtual void List32();
     virtual void List33();
     virtual void List34();
     virtual void List35();
-    virtual void List36();
+    virtual void List36(int index, int a, void* icon);  // guess
     virtual void List37();
     virtual void List38();
     virtual void List39();
@@ -77,7 +77,7 @@ public:
 class cITSBadgeGrid : public cIGZUnknown {  // guess
 public:
     virtual void Grid03();
-    virtual void Grid04();
+    virtual int Grid04();  // guess
     virtual void Grid05();
     virtual void Grid06();
     virtual void Grid07();
@@ -199,9 +199,9 @@ public:
     virtual void SetDialogData(uint32 data);
     virtual void Dialog06();
     virtual void Dialog07();
-    virtual void Dialog08();
+    virtual void Show();  // guess
     virtual void CloseDialog();  // guess
-    virtual void Dialog10();
+    virtual void MarkClosed();  // guess
     virtual cIGZString& GetDialogText();  // guess
 };  // guess
 
@@ -322,6 +322,49 @@ public:
     char mUnknown164[0x10];  // guess
 };
 
+// guess: the window that supplies the list of hireable candidates.
+#define HIRE_V(n) virtual void Hire##n();
+class cIGZWinHireSource : public cIGZUnknown {  // guess
+public:
+    HIRE_V(3) HIRE_V(4) HIRE_V(5) HIRE_V(6) HIRE_V(7)
+    HIRE_V(8) HIRE_V(9) HIRE_V(10)
+    HIRE_V(11) HIRE_V(12) HIRE_V(13) HIRE_V(14) HIRE_V(15) HIRE_V(16) HIRE_V(17) HIRE_V(18)
+    HIRE_V(19) HIRE_V(20)
+    HIRE_V(21) HIRE_V(22) HIRE_V(23) HIRE_V(24) HIRE_V(25) HIRE_V(26) HIRE_V(27) HIRE_V(28)
+    HIRE_V(29) HIRE_V(30) HIRE_V(31) HIRE_V(32) HIRE_V(33) HIRE_V(34) HIRE_V(35) HIRE_V(36)
+    HIRE_V(37) HIRE_V(38) HIRE_V(39) HIRE_V(40) HIRE_V(41) HIRE_V(42) HIRE_V(43) HIRE_V(44)
+    HIRE_V(45) HIRE_V(46) HIRE_V(47) HIRE_V(48) HIRE_V(49) HIRE_V(50) HIRE_V(51) HIRE_V(52)
+    HIRE_V(53) HIRE_V(54) HIRE_V(55) HIRE_V(56) HIRE_V(57) HIRE_V(58) HIRE_V(59) HIRE_V(60)
+    HIRE_V(61) HIRE_V(62) HIRE_V(63) HIRE_V(64) HIRE_V(65) HIRE_V(66) HIRE_V(67) HIRE_V(68)
+    HIRE_V(69) HIRE_V(70) HIRE_V(71) HIRE_V(72) HIRE_V(73) HIRE_V(74) HIRE_V(75) HIRE_V(76)
+    HIRE_V(77) HIRE_V(78) HIRE_V(79) HIRE_V(80) HIRE_V(81) HIRE_V(82) HIRE_V(83) HIRE_V(84)
+    HIRE_V(85) HIRE_V(86) HIRE_V(87) HIRE_V(88) HIRE_V(89) HIRE_V(90) HIRE_V(91) HIRE_V(92)
+    HIRE_V(93) HIRE_V(94) HIRE_V(95) HIRE_V(96) HIRE_V(97) HIRE_V(98) HIRE_V(99) HIRE_V(100)
+    HIRE_V(101) HIRE_V(102) HIRE_V(103) HIRE_V(104) HIRE_V(105) HIRE_V(106) HIRE_V(107) HIRE_V(108)
+    HIRE_V(109) HIRE_V(110) HIRE_V(111) HIRE_V(112) HIRE_V(113) HIRE_V(114) HIRE_V(115) HIRE_V(116)
+    HIRE_V(117) HIRE_V(118) HIRE_V(119) HIRE_V(120) HIRE_V(121) HIRE_V(122) HIRE_V(123) HIRE_V(124)
+    HIRE_V(125) HIRE_V(126) HIRE_V(127) HIRE_V(128) HIRE_V(129) HIRE_V(130) HIRE_V(131) HIRE_V(132)
+    HIRE_V(133) HIRE_V(134) HIRE_V(135) HIRE_V(136) HIRE_V(137) HIRE_V(138) HIRE_V(139) HIRE_V(140)
+    HIRE_V(141) HIRE_V(142) HIRE_V(143) HIRE_V(144) HIRE_V(145) HIRE_V(146) HIRE_V(147) HIRE_V(148)
+    HIRE_V(149) HIRE_V(150) HIRE_V(151) HIRE_V(152) HIRE_V(153) HIRE_V(154) HIRE_V(155) HIRE_V(156)
+    HIRE_V(157) HIRE_V(158) HIRE_V(159) HIRE_V(160) HIRE_V(161) HIRE_V(162) HIRE_V(163) HIRE_V(164)
+    HIRE_V(165) HIRE_V(166) HIRE_V(167) HIRE_V(168) HIRE_V(169) HIRE_V(170) HIRE_V(171) HIRE_V(172)
+    HIRE_V(173) HIRE_V(174) HIRE_V(175) HIRE_V(176) HIRE_V(177) HIRE_V(178) HIRE_V(179) HIRE_V(180)
+    HIRE_V(181) HIRE_V(182) HIRE_V(183) HIRE_V(184) HIRE_V(185) HIRE_V(186) HIRE_V(187) HIRE_V(188)
+    HIRE_V(189) HIRE_V(190) HIRE_V(191) HIRE_V(192) HIRE_V(193) HIRE_V(194) HIRE_V(195) HIRE_V(196)
+    HIRE_V(197) HIRE_V(198) HIRE_V(199) HIRE_V(200) HIRE_V(201) HIRE_V(202) HIRE_V(203) HIRE_V(204)
+    HIRE_V(205) HIRE_V(206) HIRE_V(207) HIRE_V(208) HIRE_V(209) HIRE_V(210) HIRE_V(211) HIRE_V(212)
+    HIRE_V(213) HIRE_V(214) HIRE_V(215) HIRE_V(216) HIRE_V(217) HIRE_V(218) HIRE_V(219) HIRE_V(220)
+    HIRE_V(221) HIRE_V(222) HIRE_V(223) HIRE_V(224) HIRE_V(225) HIRE_V(226) HIRE_V(227) HIRE_V(228)
+    HIRE_V(229) HIRE_V(230) HIRE_V(231) HIRE_V(232) HIRE_V(233) HIRE_V(234) HIRE_V(235) HIRE_V(236)
+    HIRE_V(237) HIRE_V(238) HIRE_V(239) HIRE_V(240) HIRE_V(241) HIRE_V(242) HIRE_V(243) HIRE_V(244)
+    HIRE_V(245) HIRE_V(246) HIRE_V(247) HIRE_V(248) HIRE_V(249) HIRE_V(250) HIRE_V(251) HIRE_V(252)
+    HIRE_V(253) HIRE_V(254) HIRE_V(255) HIRE_V(256) HIRE_V(257) HIRE_V(258) HIRE_V(259) HIRE_V(260)
+    HIRE_V(261) HIRE_V(262) HIRE_V(263) HIRE_V(264)
+    virtual std::vector<uint16>* Call424(uint32 value);  // guess
+};
+#undef HIRE_V
+
 class cTSWinProcHireEmployeesDialog : public cRZWinProc4,
                                       public cITSObjectDialog,
                                       public cITSWinProcHireEmployeesDialog {
@@ -339,6 +382,8 @@ public:
     virtual void SetDialogData(uint32 data);  // guess
     virtual cIGZString& GetDialogText();  // guess
     virtual void CloseDialog();  // guess
+    virtual void MarkClosed();  // guess
+    int GetLotNumber();  // guess
     bool GetCandidateName(cIGZString& text);  // guess
     uint32 GetSpecies();  // guess
     void UpdatePortrait();          // guess
@@ -377,17 +422,27 @@ public:
     cRZString mCountText;                              // guess
     uint32 mResult;                                    // guess
     uint32 mDialogData;                                // guess
-    int mSelection;                                    // guess
-    std::vector<long> mCandidates;                     // guess
+    cIGZWinHireSource* mSelection;                        // guess
+    // mCandidates is long so its vector helpers fold to the same addresses the
+    // game uses; the recorded tidy for this unit is vector@J (long).
+    std::vector<long> mCandidates;                      // guess
     cRZAutoRefCount<cITSSimDescription> mDescription;  // guess
     std::map<long, long> mWages;                       // guess
     cRZAutoRefCount<cITSBadgeGrid> mBadgeGrid;                 // guess
     int mJobCount;                                             // guess
 };
 
-cTSWinProcHireEmployeesDialog::cTSWinProcHireEmployeesDialog() {}  // guess
-
+// The original destructor uses the shared exception prologue.
 cTSWinProcHireEmployeesDialog::~cTSWinProcHireEmployeesDialog() throw() {}
+
+void cTSWinProcHireEmployeesDialog::RefreshCandidates() {
+    mCandidates.clear();
+    if (!mSelection) return;
+    std::vector<uint16>* list = mSelection->Call424(0);
+    if (!list) return;
+    if (list->empty()) return;
+    mCandidates.assign(list->begin(), list->end());
+}
 
 bool cTSWinProcHireEmployeesDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -624,6 +679,31 @@ bool cTSWinProcHireEmployeesDialog::InitCandidatesListBox() {
 void cTSWinProcHireEmployeesDialog::CloseDialog() {
     OnOk();
     mResult = 5;
+}
+
+void cTSWinProcHireEmployeesDialog::MarkClosed() {
+    mResult = 5;
+}
+
+int cTSWinProcHireEmployeesDialog::GetLotNumber() {
+    if (mBadgeGrid) return mBadgeGrid->Grid04();
+    return 0;
+}
+
+// Not matching yet
+void cTSWinProcHireEmployeesDialog::MarkSelectedRow() {
+    int index = mListBox->GetCurSel();
+    if (index == -1) return;
+    if (IsSelectedHired()) {
+        uint32 saved = mUnknown1c[0];
+        mUnknown1c[0] = mUnknown1c[4];
+        mListBox->List29(index, mUnknown1c);
+        mUnknown1c[0] = saved;
+        mListBox->List36(index, 0, mHiredIcon);
+    } else {
+        mListBox->List29(index, mUnknown1c);
+        mListBox->List36(index, 0, 0);
+    }
 }
 
 bool cTSWinProcHireEmployeesDialog::IsSelectedHired() {
