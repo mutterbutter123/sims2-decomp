@@ -10039,6 +10039,7 @@
  "?GetScrollX@cGZWinTextEdit@@QAEJXZ": "a094f51f",
  "?GetSeason@cTSSeasonButtons@@QAE_NIPAI@Z": "a07dc5a8",
  "?GetSeasonFromID@cTSWinProcSeasonSequenceUIDialog@@QAEHI@Z": "a07d8154",
+ "?GetSectionTile@cWallGraph@nTSWorld@@QAEXPAVcWallSegment@2@PAH111@Z": "a0805fd0",
  "?GetSeedValue@@YAIXZ": "a0d17eb3",
  "?GetSegmentManager@@YAPAVcITSSegmentManager@@XZ": "a0b38fb0",
  "?GetSelCollection@cTSWinProcCollectionsSortDialog@@QAEPAVcIGZWin@@XZ": "a07bb370",
