@@ -27069,6 +27069,7 @@
    "?IsInterior@cWorldDB@nTSWorld@@UAE_NABUcTSTileLocation@@@Z": "a0d0f690",
    "?IsInteriorPoint@cWorldDB@nTSWorld@@UAE_NMM@Z": "a0d0f700",
    "?ObjectAtVertex@cWorldDB@nTSWorld@@UAEHABUcTSTileLocation@@@Z": "a0d11120",
+   "?PatternName@cWorldDB@nTSWorld@@QAE?AUcPatternName@2@ABI@Z": "a0d0df10",
    "?QueryInterface@cWorldDB@nTSWorld@@UAE_NIPAPAX@Z": "a0d11360",
    "?RemoveObjectAt@cWorldDB@nTSWorld@@UAEXIABVcTSLocation@@@Z": "a0d12000",
    "?RemoveObjectVertex@cWorldDB@nTSWorld@@UAEXIABUcTSTileLocation@@@Z": "a0d120a0",
