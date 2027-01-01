@@ -168,7 +168,7 @@ public:
     virtual void Win154();
     virtual void Win155();
     virtual void Win156();
-    virtual void Win157();
+    virtual bool OnMouseUp(long x, long y, long modifiers);  // guess
     virtual void Win158();
     virtual void Win159();
     virtual void Win160();
@@ -194,6 +194,7 @@ public:
     virtual bool Shutdown();
     bool IsVisible();
     bool IsOnTop();
+    void SendToBottom();  // guess
     virtual ~cGZWin();
 
     char mUnknown04[0x58];
@@ -255,6 +256,7 @@ public:
     virtual ~cGZWinScrollbar2();
     virtual void Win64(long left, long top, long right, long bottom);  // guess
     virtual bool Win163(cIGZWin* window);  // guess
+    virtual bool OnMouseUp(long x, long y, long modifiers);  // guess
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -279,6 +281,7 @@ public:
     virtual bool GetMinimumSize(cRZSize& size);
 
     void CalcImageSizes();  // guess
+    bool HitTest(long x, long y);  // guess
     static void TimerCallback(void* data);
     cIGZTimer& Timer() { return mTimer; }
 
@@ -489,6 +492,18 @@ void cGZWinScrollbar2::Win64(long left, long top, long right, long bottom) {
     }
     cIGZWin::Win64(left, top, right, bottom);
     mDirtyFlags |= 2;
+}
+
+bool cGZWinScrollbar2::OnMouseUp(long x, long y, long modifiers) {
+    if (IsOnTop()) {
+        SendToBottom();
+        mTrackedPart = 0;
+        mPressedPart = HitTest(x, y);
+        Invalidate();
+        Win166(mID, 0x4b42dcc8, this, Win78(), mValue);
+    }
+    if (Timer().IsRunning()) Timer().Stop();
+    return false;
 }
 
 bool cGZWinScrollbar2::Win163(cIGZWin*) {
