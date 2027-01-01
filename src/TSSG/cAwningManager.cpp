@@ -93,6 +93,11 @@ public:
 
 typedef cServicePtr<cITSWorldSystem, 0x4a037ee3, 0x49ff7d6f> tWorldSystemPtr;
 
+// The game's SetLevelHidden calls this through a cdecl helper; it has no
+// symbol of its own, so only the declaration is known.
+// Not matching yet
+void SetAwningNodeHidden(cIGZUnknown* node, bool hidden);  // guess
+
 class cIGZMessage2Standard : public cIGZMessage2 {  // guess
 public:
     virtual void Standard05(); virtual void Standard06(); virtual void Standard07(); virtual void Standard08();
@@ -168,6 +173,8 @@ public:
     void PlaceTile(const cAwningTile& tile);        // guess
     void UpdateWeatherLight();                      // guess
     void SetLevelHidden(int level, bool hidden);    // guess
+
+    cAwningLevel* GetLevel(int level);  // guess
 
     std::deque<cAwningLevel> mLevels;           // 0x08 guess
     std::vector<cAwningTile> mTiles;            // 0x1c guess
@@ -247,6 +254,20 @@ bool cAwningManager::DoMessage(cIGZMessage2* message) {
         break;
     }
     return false;
+}
+
+cAwningLevel* cAwningManager::GetLevel(int level) {  // guess
+    cITSWorldSystem* world = tWorldSystemPtr::Get();
+    return &mLevels[level - world->GetBaseLevel()];
+}
+
+void cAwningManager::SetLevelHidden(int level, bool hidden) {
+    if (mReady) {
+        cAwningLevel* awning = GetLevel(level);
+        if (awning && awning->mUnknown00) {
+            SetAwningNodeHidden(awning->mUnknown00, hidden);
+        }
+    }
 }
 
 }  // namespace nTSSG

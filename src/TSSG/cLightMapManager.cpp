@@ -148,6 +148,7 @@ public:
     virtual void Slot20();
     virtual bool GetWallRect(const cWallKey& wall, int& x0, int& y0, int& x1, int& y1, int& image);  // guess
     virtual cIGZImage* GetImage(uint32 group, int index);    // guess
+    virtual ~cLightMapManager();  // declared but not defined: ??_G emits a call to the external ??1
 
     void Upload(cImageGroup& group);  // guess
     void ReadWorldSize();             // guess
@@ -186,6 +187,7 @@ public:
     int mFramesLeft;                            // 0x190 guess
     int mFrames;                                // 0x194 guess
     float mStartAmount;                         // 0x198 guess
+    int mUnknown19c;                            // 0x19c guess: the game's delete size is 0x1a0
 };
 
 // Not matching yet

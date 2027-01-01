@@ -3,6 +3,7 @@
 #include <map>
 #include <string.h>
 #include "cIGZMessage2.h"
+#include <math.h>
 #include "cTSObjectDialogText.h"
 
 class cIGZServiceManager : public cIGZUnknown {  // guess
@@ -489,6 +490,13 @@ const char* cWallManager::GetPatternName(const uint32* id) {
         return catalog->Find(0, defaultId, 1)->GetMaterialName();
     }
     return 0;
+}
+
+// The game reads this limit from a global float instead of folding it into a constant.
+extern float gWallAngleLimit;  // guess
+
+bool WallAnglesNear(float a, float b) {
+    return gWallAngleLimit > fabsf(b - a);
 }
 
 }  // namespace nTSSG
