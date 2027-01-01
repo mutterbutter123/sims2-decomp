@@ -39,6 +39,7 @@ cITSMissingObject* CreateMissingObject() {  // guess
     return new cTSMissingObject;
 }
 
+// Not matching yet
 cTSMissingObject::~cTSMissingObject() {}
 
 bool cTSMissingObject::QueryInterface(uint32 id, void** out) {
