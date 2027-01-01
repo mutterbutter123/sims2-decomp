@@ -44,6 +44,7 @@ Early, but the compiler and its settings are confirmed on real gameplay, interfa
 | `cpp_ob1` | `/O2 /Ob1 /EHsc` | Scene graph, animation and other gameplay code. Only functions marked `inline` or written in the class are inlined |
 | `cpp_size` | `/O1 /Oi /EHsc` | Much of the game's interface code, some gameplay |
 | `cpp_noeh` | `/O2`, no exceptions | Speed-optimised engine classes (`cGZ*`, `cRZ*`) |
+| `cpp_size_ob1` | `/O1 /Oi /Ob1 /EHsc` | Files like the audio sound manager, where only functions marked `inline` are merged into their callers |
 | `cpp_size_noeh` | `/O1 /Oi`, no exceptions | Most other engine classes, including the window controls |
 | `cpp_size_noeh_fp` | `/O1 /Oy-`, no exceptions | Web, HTML and some sound classes, which keep frame pointers |
 | `c` | `/O2` | Lua 5.0, built from its public source |
