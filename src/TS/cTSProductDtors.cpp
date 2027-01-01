@@ -180,7 +180,11 @@ public:
     cTSProductTerrainSculptBrush();
     virtual ~cTSProductTerrainSculptBrush();
     virtual bool QueryInterface(uint32 id, void** out);
-    uint32 mUnknownTerrainSculptBrush[19];  // guess
+    uint32 mProfileTextureId;  // guess
+    cRZString mOperationName;  // guess
+    cRZString mCursorName;     // guess
+    float mWidth;              // guess
+    float mStrength;           // guess
 };
 
 class cITSProductTerrainPaint : public virtual cITSProductStringID {
@@ -306,6 +310,8 @@ cTSProductDeckFoundation::cTSProductDeckFoundation() {}
 cTSProductDeckFoundation::~cTSProductDeckFoundation() {}
 
 cTSProductTerrainSculptBrush::cTSProductTerrainSculptBrush() {}
+
+cTSProductTerrainSculptBrush::~cTSProductTerrainSculptBrush() {}
 
 cTSProductTerrainPaint::cTSProductTerrainPaint() {}
 
