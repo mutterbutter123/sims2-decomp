@@ -232,6 +232,9 @@ public:
 
     void Refresh();                       // guess
     void OnCoatChanged();                 // guess
+    void Helper0603599();                 // guess
+    void Helper0603486();                 // guess
+    void Helper060341f();                 // guess
     void SelectFirstColor(uint32 id);     // guess
     void SelectSecondColor(uint32 id);    // guess
     void SelectOtherColor(uint32 id);     // guess
@@ -271,6 +274,12 @@ bool cTSUICASComponentPetCoatColors::Shutdown() {
     return cTSUICASComponent::Shutdown();
 }
 
+void cTSUICASComponentPetCoatColors::OnCoatChanged() {
+    Helper0603599();
+    Helper0603486();
+    Helper060341f();
+}
+
 bool cTSUICASComponentPetCoatColors::DoMessage(cGZMessage& message) {
     switch (message.mType) {
     case 0xd1118d30:
@@ -296,6 +305,85 @@ bool cTSUICASComponentPetCoatColors::DoMessage(cGZMessage& message) {
         break;
     }
     return cTSUICASComponent::DoMessage(message);
+}
+
+}  // namespace nTSUICAS
+
+// The remaining candidates are namespace-scope helpers of the Create A Sim UI.
+// Their class context is not known yet, so only the ones that can be written as
+// free functions are attempted here.
+
+namespace nTSUICAS {
+
+// guess: returns the custom content group code.
+uint32 CustomContentGroup() {
+    return 0xd1eb1ec7;
+}
+
+// guess: the badge image table; the game reads it through a global pointer.
+extern void* gProductBadgeTable;  // guess: 0xa10424c4
+
+// guess: returns the badge image for an index; index 1 has no image.
+void* ProductBadgeImage(uint16 index) {
+    uint32 offset = index - 1;
+    if (offset != 0)
+        return (char*)gProductBadgeTable + offset;
+    return 0;
+}
+
+// guess: writes the shape range for a shape type; 0x51e50005 gets a wider range.
+void RangeOfShape(uint32 shapeType, float* outMin, float* outMax) {
+    *outMin = -0.5f;
+    *outMax = 1.0f;
+    if (shapeType == 0x51e50005)
+        *outMin = -1.0f;
+}
+
+void DescribeOutfitParts(uint32 a, uint32 b, uint32 c, uint32 d);  // guess
+
+// guess: forwards to DescribeOutfitParts with a fixed part flag.
+void DescribeOutfit(uint32 a, uint32 b, uint32 c) {
+    DescribeOutfitParts(a, 0x3fff, b, c);
+}
+
+// guess: maps a category id to its name text.
+const char* CategoryIdToText(int id);  // guess
+
+class cCASCategoryTextSink {  // guess
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void StoreText(uint32 text);  // guess, slot 4 (offset 0x10)
+};
+
+// guess: stores the name text of a category into the sink.
+void CategoryNameToText(int id, cCASCategoryTextSink* sink) {
+    sink->StoreText((uint32)CategoryIdToText(id));
+}
+
+// guess: the key of the outfit currently being described.
+uint32 GetCurrentOutfitKey();  // guess
+
+class cCASOutfitKey {  // guess
+public:
+    uint32 mTag;       // guess: 0xac598eac marks a lot outfit key
+    uint32 mValue;
+    uint32 mUnknown8;
+    uint32 mTag2;      // guess: 0xb0858c5f
+};
+
+// guess: checks whether a key refers to the lot's outfit.
+// Not matching yet
+bool IsLotOutfitKey(cCASOutfitKey* key) {
+    if (key->mTag != 0xac598eac)
+        return false;
+    if (key->mTag2 != 0xb0858c5f)
+        return false;
+    if (key->mValue != GetCurrentOutfitKey())
+        return false;
+    return true;
 }
 
 }  // namespace nTSUICAS
