@@ -19,8 +19,16 @@ class cTSSceneDimensionsIndicator : public cRZUnknown {
 public:
     cTSSceneDimensionsIndicator();
     virtual ~cTSSceneDimensionsIndicator();
+    void ShowLength(float length);  // guess
+    void Redraw();                  // guess
+    void ShowWindow();              // guess
 
-    char mUnknown08[0x24];  // guess
+    uint32 mState08;       // guess
+    float mLength0c;       // guess
+    char mUnknown10[0xc];  // guess
+    uint32 mShown1c;       // guess
+    uint32 mUnknown20;     // guess
+    char mUnknown24[8];    // guess
     cRZAutoRefCount<cIGZUnknown> mFirst;   // guess
     cRZAutoRefCount<cIGZUnknown> mSecond;  // guess
     uint32 mUnknown34;     // guess
@@ -30,6 +38,17 @@ public:
 cTSSceneDimensionsIndicator::cTSSceneDimensionsIndicator() {}
 
 cTSSceneDimensionsIndicator::~cTSSceneDimensionsIndicator() {}
+
+void cTSSceneDimensionsIndicator::ShowLength(float length) {
+    mState08 = 1;
+    if (mShown1c != 1 || mUnknown20 != 0 || mLength0c != length) {
+        mUnknown20 = 0;
+        mShown1c = 1;
+        mLength0c = length;
+        Redraw();
+        ShowWindow();
+    }
+}
 
 class cTSSceneCostIndicator : public cRZUnknown {
 public:

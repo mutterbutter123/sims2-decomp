@@ -16702,7 +16702,8 @@
    "??1cTSSceneDimensionsIndicator@@UAE@XZ": "a05b8279",
    "??_GcTSRampGenerator@@UAEPAXI@Z": "a07d86f6",
    "??_GcTSSceneCostIndicator@@UAEPAXI@Z": "a05b8488",
-   "??_GcTSSceneDimensionsIndicator@@UAEPAXI@Z": "a05b84a7"
+   "??_GcTSSceneDimensionsIndicator@@UAEPAXI@Z": "a05b84a7",
+   "?ShowLength@cTSSceneDimensionsIndicator@@QAEXM@Z": "a05bcac8"
   },
   "locals": {
    "__ehhandler$??1cTSSceneCostIndicator@@UAE@XZ": "a0d18b50",
