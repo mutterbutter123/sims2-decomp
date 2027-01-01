@@ -89,7 +89,32 @@ public:
 
 void BuildHippedPagodaHeights(uint32 xs, uint32 ys, std::vector<float>& heights, bool eaves, bool raised);  // guess
 void BuildHipHeights(uint32 xs, uint32 ys, std::vector<float>& heights);                                    // guess
-unsigned char RoofHipEdges(uint32 i, uint32 j, uint32 xs, uint32 ys);                                       // guess
+
+// The second parameter (j) is unused by the game's code; it is kept because the
+// game's symbol keeps it. 14.40 materializes the edge-code result with branches
+// where the game uses cmovb/cmove, so the body cannot be matched byte for byte.
+// Not matching yet
+unsigned char RoofHipEdges(uint32 i, uint32 j, uint32 xs, uint32 ys) {
+    uint32 half = (xs >> 1) < (ys >> 1) ? (xs >> 1) : (ys >> 1);
+    if (i <= half) {
+        if (j <= half) {
+            if (i == j)
+                return 10;
+            return 0;
+        }
+        if (i == ys - j - 1)
+            return 6;
+        return 0;
+    }
+    if (j > half) {
+        if (xs - j == ys - i)
+            return 5;
+        return 0;
+    }
+    if (j == xs - i - 1)
+        return 9;
+    return 0;
+}
 
 // Not matching yet
 inline int FloorToInt(float value) {  // guess
