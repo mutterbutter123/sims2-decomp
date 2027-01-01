@@ -27346,7 +27346,8 @@
   "functions": {
    "??0cCameraEffectsSupport@nTSSG@@QAE@XZ": "a0360430",
    "??_GcCameraEffectsSupport@nTSSG@@UAEPAXI@Z": "a0360630",
-   "?Behavior03@cCameraEffectsSupport@nTSSG@@UAEXIIII@Z": "a0361060"
+   "?Behavior03@cCameraEffectsSupport@nTSSG@@UAEXIIII@Z": "a0361060",
+   "?StopDriftCam@cCameraEffectsSupport@nTSSG@@QAEXXZ": "a0362160"
   },
   "locals": {
    "__ehhandler$??0cCameraEffectsSupport@nTSSG@@QAE@XZ": "a0d308be",
