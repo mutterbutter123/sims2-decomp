@@ -45,8 +45,10 @@ class cITSAudioAmbienceSceneNode : public cIGZUnknown {};
 
 class cTSAudioAmbienceSceneNode : public cITSAudioAmbienceSceneNode {
 public:
+    cTSAudioAmbienceSceneNode();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void SetPosition(const cVector3& position);  // guess
+    virtual ~cTSAudioAmbienceSceneNode();
 
     uint32 mUnknown04[4];  // guess
     cVector3 mPosition;    // guess
@@ -104,6 +106,10 @@ float cTSAudioAmbiencePrimitiveAggregate::GetValue() {
     mValid = true;
     return mValue;
 }
+
+// guess: stub, needed so that the vtable and deleting destructor are emitted
+// Not matching yet
+cTSAudioAmbienceSceneNode::cTSAudioAmbienceSceneNode() {}
 
 void cTSAudioAmbienceSceneNode::SetPosition(const cVector3& position) {
     mPosition = position;

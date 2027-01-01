@@ -50,13 +50,17 @@ public:
     virtual bool IsActive();  // guess
 };
 
-class cICameraEffectsSupport : public nGZEvent::cIAbstractBehaviorType {};  // guess
+class cICameraEffectsSupport : public nGZEvent::cIAbstractBehaviorType {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+};
 
 class cCameraEffectsSupport
     : public nGZEvent::cAbstractBehaviorTypeT<cICameraEffectsSupport, nGZEvent::cRefSingleThreaded>,
       public cIGZMessageTarget2 {
 public:
     cCameraEffectsSupport();
+    virtual bool QueryInterface(uint32 id, void** out);
     virtual void Behavior03(uint32 type, uint32 source, uint32 data, uint32 extra);  // guess
     virtual ~cCameraEffectsSupport();
 
@@ -89,6 +93,15 @@ cCameraEffectsSupport::cCameraEffectsSupport()
     mMessages.NeedsNotification(0x4c8e7905);
     mMessages.NeedsNotification(0x8c7e8a73);
     mMessages.NeedsNotification(0xad2f862b);
+}
+
+bool cCameraEffectsSupport::QueryInterface(uint32 id, void** out) {
+    if (id != 0xac7ef1a3)
+        return cICameraEffectsSupport::QueryInterface(id, out);
+    *out = this;
+    nGZEvent::cIAbstractBehaviorType* behavior = this;
+    behavior->AddRef();
+    return true;
 }
 
 void cCameraEffectsSupport::Behavior03(uint32 type, uint32 source, uint32 data, uint32 extra) {

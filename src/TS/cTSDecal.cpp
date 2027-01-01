@@ -66,9 +66,12 @@ public:
     uint32 mUnknown14[48];  // guess
 };
 
+static void* s_pTSDecalFreeList;  // guess
+
 class cTSDecal : public cITSDecal, public cTSOverlay {
 public:
     cTSDecal();
+    static void operator delete(void* ptr);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -81,6 +84,14 @@ public:
 
 // guess
 cTSDecal::cTSDecal() {}
+
+// Not matching yet
+void cTSDecal::operator delete(void* ptr) {
+    if (ptr != 0) {
+        *static_cast<void**>(ptr) = s_pTSDecalFreeList;
+        s_pTSDecalFreeList = ptr;
+    }
+}
 
 bool cTSDecal::QueryInterface(uint32 id, void** out) {
     return cRZUnknown::QueryInterface(id, out);

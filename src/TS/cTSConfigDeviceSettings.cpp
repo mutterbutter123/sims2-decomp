@@ -29,12 +29,19 @@ public:
 
 class cTSConfigDeviceSettings : public cAbstractBehaviorTypeBase {
 public:
+    cTSConfigDeviceSettings();
     virtual void HandleNotification(uint32 id, uint32 sender, const cIEventHeader& header,
                                     cIAbstractBehaviorType* behaviorType);
+    virtual ~cTSConfigDeviceSettings();
 
     uint32 mRefCount;                       // guess
     cITSDeviceSettingsListener* mListener;  // guess
+    char mUnknown0C[0x10];                  // guess
 };
+
+// guess: stub, needed so that the vtable and deleting destructor are emitted
+// Not matching yet
+cTSConfigDeviceSettings::cTSConfigDeviceSettings() {}
 
 void cTSConfigDeviceSettings::HandleNotification(uint32 id, uint32 sender, const cIEventHeader& header,
                                                  cIAbstractBehaviorType* behaviorType) {
