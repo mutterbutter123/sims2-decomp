@@ -49,7 +49,7 @@ public:
     virtual void Unknown39(); virtual void Unknown40(); virtual void Unknown41(); virtual void Unknown42();
     virtual void Unknown43(); virtual void Unknown44(); virtual void Unknown45(); virtual void Unknown46();
     virtual void Unknown47();
-    virtual bool Unknown48(int kind);  // guess: vtable slot 48, takes a kind index
+    virtual bool Unknown48(int kind);  // guess: vtable slot 48, a per-kind query taking the kind index
     virtual void Unknown49(); virtual void Unknown50();
     virtual void Unknown51(); virtual void Unknown52(); virtual void Unknown53(); virtual void Unknown54();
     virtual void Unknown55(); virtual void Unknown56(); virtual void Unknown57(); virtual void Unknown58();
