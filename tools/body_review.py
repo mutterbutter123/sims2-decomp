@@ -33,6 +33,12 @@ def definitions(text):
         yield (m["scope"], name), line+1, marker == "// Not matching yet", marker
 
 
+def unrecorded_destructor(name, symbols):
+    """A plain destructor that no file records: its body needs the label."""
+    cls = name.split("::~")[1] if "::~" in name and "<" not in name else ""
+    return bool(cls) and not any(symbol.startswith(f"??1{cls}@") for symbol in symbols)
+
+
 def diagnose(before, after, registrations):
     prior = Counter(k for k, *_ in definitions(before))
     keys = Counter(s.split("@")[0].lstrip("?") for s in registrations)
@@ -145,6 +151,7 @@ def check(base, head="HEAD"):
     paths = git("diff", "--no-renames", "--diff-filter=AM", "--name-only", base, head, "--", "src")
     errors = settings(old, new) if addresses(new) - addresses(old) else []
     previous_files, current_files = {}, {}
+    symbols = {symbol for unit in new.values() for symbol in unit["functions"]}
     shared = shared_types({f"include/{name}": git("show", f"{head}:include/{name}").decode("utf8", "replace")
                            for name in SHARED if git("ls-tree", head, "--", f"include/{name}")})
     for path in paths.decode().splitlines():
@@ -171,7 +178,9 @@ def check(base, head="HEAD"):
                           for start, _, name in tidy.unused_types(before, after))
         for line, name, uncertain in diagnose(before, after, registered.keys()-previous.keys()):
             msg = f"{path}:{line} {name} - verify registration or put // Not matching yet directly above the definition."
-            if uncertain or path not in old or path not in new:
+            if unrecorded_destructor(name, symbols):
+                errors.append(msg)
+            elif uncertain or path not in old or path not in new:
                 print("Review:", msg)
             else:
                 errors.append(msg)
