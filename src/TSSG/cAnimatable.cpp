@@ -1,4 +1,9 @@
+#include "IGZUnknown.h"
 #include "cVector3.h"
+
+namespace nGZSceneGraph {
+bool StartControllerBlend(uint32 id, void* controller, int mode, float fade, uint32 counted, float lead);
+}
 
 namespace nTSSG {
 
@@ -36,10 +41,10 @@ class cFaceThing {  // guess
 public:
     virtual void F00(); virtual void F01(); virtual void F02(); virtual void F03(); virtual void F04();
     virtual void F05(); virtual void F06(); virtual void F07(); virtual void F08(); virtual void F09();
-    virtual void F10(); virtual void F11(); virtual void F12(); virtual void F13(); virtual void F14();
+    virtual void F10(); virtual void Slot2c(); virtual void F12(); virtual void F13(); virtual void F14();
     virtual void F15(); virtual void F16(); virtual void F17(); virtual void F18(); virtual void F19();
     virtual void F20(); virtual void F21(); virtual void F22(); virtual void F23(); virtual void F24();
-    virtual void F25(); virtual void F26(); virtual void F27(); virtual void F28(); virtual void F29();
+    virtual void F25(); virtual void F26(); virtual void Slot6c(bool flag); virtual void F28(); virtual void F29();
     virtual void F30(); virtual void F31(); virtual void F32(); virtual void F33(); virtual void F34();
     virtual void Slot8c();
     virtual void F36(); virtual void F37(); virtual void F38(); virtual void F39(); virtual void F40();
@@ -90,12 +95,85 @@ public:
     virtual void V131(); virtual void V132(); virtual void V133(); virtual void V134();
 };
 
+class cSoundEvent {  // guess
+public:
+    virtual void E00(); virtual void E01(); virtual void E02(); virtual void E03(); virtual void E04();
+    virtual void E05(); virtual void E06(); virtual void E07(); virtual void E08(); virtual void E09();
+    virtual void E10();
+    virtual float GetTime();  // guess
+};
+
+class cEventList {  // guess
+public:
+    virtual void L00(); virtual void L01(); virtual void L02(); virtual void L03(); virtual void L04();
+    virtual void L05();
+    virtual cSoundEvent* GetEvent(int index);  // guess
+    virtual void L07(); virtual void L08(); virtual void L09(); virtual void L10(); virtual void L11();
+    virtual void L12();
+    virtual int GetCount();  // guess
+    virtual void L14(); virtual void L15(); virtual void L16(); virtual void L17(); virtual void L18();
+    virtual void L19(); virtual void L20(); virtual void L21();
+    virtual int FindEvent(int type, const char* name, int id, int first, int flags);  // guess
+};
+
+class cAnimController {  // guess
+public:
+    virtual void C00(); virtual void C01(); virtual void C02(); virtual void C03(); virtual void C04();
+    virtual void C05(); virtual void C06();
+    virtual void Stop(uint32 track, int mode, int flags);  // guess
+    virtual void C08(); virtual void C09(); virtual void C10(); virtual void C11(); virtual void C12();
+    virtual void C13(); virtual void C14(); virtual void C15(); virtual void C16(); virtual void C17();
+    virtual void C18(); virtual void C19(); virtual void C20(); virtual void C21(); virtual void C22();
+    virtual void C23(); virtual void C24(); virtual void C25(); virtual void C26(); virtual void C27();
+    virtual void C28(); virtual void C29(); virtual void C30(); virtual void C31(); virtual void C32();
+    virtual void C33(); virtual void C34(); virtual void C35(); virtual void C36(); virtual void C37();
+    virtual void C38(); virtual void C39(); virtual void C40(); virtual void C41(); virtual void C42();
+    virtual void C43(); virtual void C44(); virtual void C45(); virtual void C46(); virtual void C47();
+    virtual void C48(); virtual void C49(); virtual void C50(); virtual void C51(); virtual void C52();
+    virtual void C53(); virtual void C54(); virtual void C55(); virtual void C56(); virtual void C57();
+    virtual void C58(); virtual void C59();
+    virtual bool IsLocked();  // guess
+};
+
+class cAnimTrack {  // guess
+public:
+    virtual void A00(); virtual void A01(); virtual void A02(); virtual void A03(); virtual void A04();
+    virtual void A05(); virtual void A06(); virtual void A07(); virtual void A08(); virtual void A09();
+    virtual void A10(); virtual void A11(); virtual void A12(); virtual void A13(); virtual void A14();
+    virtual void A15();
+    virtual cEventList* GetEventList();  // guess
+    virtual void A17(); virtual void A18(); virtual void A19(); virtual void A20(); virtual void A21();
+    virtual void A22(); virtual void A23(); virtual void A24(); virtual void A25(); virtual void A26();
+    virtual void A27(); virtual void A28(); virtual void A29(); virtual void A30();
+    virtual int GetType();  // guess
+    virtual void A32();
+    virtual cAnimController* GetController();  // guess
+    virtual void A34(); virtual void A35();
+    virtual float GetLength();  // guess
+};
+
+class cRequestQueue {  // guess
+public:
+    virtual void R00(); virtual void R01(); virtual void R02();
+    virtual void Remove(void* request);  // guess
+    virtual void R04(); virtual void R05(); virtual void R06(); virtual void R07(); virtual void R08();
+    virtual void R09(); virtual void R10(); virtual void R11(); virtual void R12(); virtual void R13();
+    virtual void* Get(int index);  // guess
+    virtual void R15(); virtual void R16(); virtual void R17(); virtual void R18(); virtual void R19();
+    virtual void R20(); virtual void R21(); virtual void R22();
+    virtual int GetCount();  // guess
+};
+
 void* AnimatedFaceOf(void* target);  // guess
 
-class cAnimatable : public virtual cVBaseDummy, public virtual cAnimatableVBase {
+class cAnimatable : public virtual cVBaseDummy, public virtual cAnimatableVBase,
+                    public virtual cRequestQueue {  // guess
 public:
     virtual void SendEvent(void* event);
     virtual void RefreshQueueNodes();
+    virtual void StopTrack(cAnimTrack* track, uint32 id, float fade);  // guess
+    virtual float EventFraction(cAnimTrack* track, float time, int eventId);  // guess
+    virtual void ClearRequests();  // guess
 };
 
 void cAnimatable::SendEvent(void* event) {
@@ -109,6 +187,48 @@ void cAnimatable::RefreshQueueNodes() {
     cFaceThing* face = static_cast<cFaceThing*>(AnimatedFaceOf(&static_cast<cAnimatableVBase&>(*this)));
     if (face)
         face->Slot8c();
+}
+
+void cAnimatable::StopTrack(cAnimTrack* track, uint32 id, float fade) {
+    cAnimController* controller = track->GetController();
+    if (!controller->IsLocked() && track->GetType() != 7 && track->GetType() != 9) {
+        if (fade > 0.0f)
+            nGZSceneGraph::StartControllerBlend(id, controller, 2, fade, 0, 0.0f);
+        else
+            controller->Stop(id, 3, 1);
+    }
+}
+
+float cAnimatable::EventFraction(cAnimTrack* track, float time, int eventId) {
+    float fraction = 0.0f;
+    if (eventId != 0x80000000) {
+        cEventList* events = track->GetEventList();
+        if (events && events->GetCount() > 0) {
+            float length = track->GetLength();
+            if (length > 0.0f) {
+                if (time >= 0.0f) {
+                    int index = events->FindEvent(0x3ed, "event", eventId, 0, 0);
+                    if (index != -1)
+                        fraction = events->GetEvent(index)->GetTime() / length;
+                } else {
+                    int index = events->FindEvent(0x3ed, "event", eventId, track->GetEventList()->GetCount() - 1, 1);
+                    if (index != -1)
+                        fraction = (length - events->GetEvent(index)->GetTime()) / length;
+                }
+            }
+        }
+    }
+    return fraction;
+}
+
+void cAnimatable::ClearRequests() {
+    while (GetCount())
+        Remove(Get(0));
+    cFaceThing* face = static_cast<cFaceThing*>(AnimatedFaceOf(static_cast<cAnimatableVBase*>(this)));
+    if (face) {
+        face->Slot2c();
+        face->Slot6c(true);
+    }
 }
 
 }  // namespace nTSSG
