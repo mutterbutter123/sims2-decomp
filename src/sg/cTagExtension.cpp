@@ -65,7 +65,6 @@ void cTagExtension::Read(cSGReader& reader) {
         mTagHash = 0;
 }
 
-// Not matching yet
 cTagExtension::~cTagExtension() {}
 
 void cTagExtension::Write(cSGStream& stream) {
