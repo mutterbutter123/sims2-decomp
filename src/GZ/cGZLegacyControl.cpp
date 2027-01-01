@@ -629,11 +629,160 @@ void cGZLegacyControl::RegisterCombo() {
     spLocalVocab->AddTranslation(cRZString("buttongutter"), 0x803);
 }
 
+void cGZLegacyControl::RegisterCommonNames() {
+    spLocalVocab->AddTranslation(cRZString("clsid"), -1);
+    spLocalVocab->AddTranslation(cRZString("iid"), -2);
+    spLocalVocab->AddTranslation(cRZString("yes"), 1);
+    spLocalVocab->AddTranslation(cRZString("true"), 1);
+    spLocalVocab->AddTranslation(cRZString("no"), 0ul);
+    spLocalVocab->AddTranslation(cRZString("false"), 0ul);
+    spLocalVocab->AddTranslation(cRZString("on"), 1);
+    spLocalVocab->AddTranslation(cRZString("off"), 0ul);
+    spLocalVocab->AddTranslation(cRZString("GZWin"), 0xe2ba00ee);
+    spLocalVocab->AddTranslation(cRZString("id"), 0x100);
+    spLocalVocab->AddTranslation(cRZString("area"), 0x101);
+    spLocalVocab->AddTranslation(cRZString("pos"), 0x102);
+    spLocalVocab->AddTranslation(cRZString("size"), 0x103);
+    spLocalVocab->AddTranslation(cRZString("fillcolor"), 0x104);
+    spLocalVocab->AddTranslation(cRZString("caption"), 0x105);
+    spLocalVocab->AddTranslation(cRZString("captionres"), 0x106);
+    spLocalVocab->AddTranslation(cRZString("transparent"), 0x107);
+    spLocalVocab->AddTranslation(cRZString("font"), 0xf000);
+    spLocalVocab->AddTranslation(cRZString("bkgcolor"), 0xf001);
+    spLocalVocab->AddTranslation(cRZString("forecolor"), 0xf002);
+    spLocalVocab->AddTranslation(cRZString("notify"), 0xf003);
+    spLocalVocab->AddTranslation(cRZString("gutters"), 0xf004);
+    spLocalVocab->AddTranslation(cRZString("style"), 0xf005);
+    spLocalVocab->AddTranslation(cRZString("left"), 0xf006);
+    spLocalVocab->AddTranslation(cRZString("right"), 0xf007);
+    spLocalVocab->AddTranslation(cRZString("center"), 0xf008);
+    spLocalVocab->AddTranslation(cRZString("flat"), 0xf009);
+    spLocalVocab->AddTranslation(cRZString("normal"), 0xf00a);
+    spLocalVocab->AddTranslation(cRZString("sunken"), 0xf00b);
+    spLocalVocab->AddTranslation(cRZString("raised"), 0xf00c);
+    spLocalVocab->AddTranslation(cRZString("fill"), 0xf00d);
+    spLocalVocab->AddTranslation(cRZString("nofill"), 0xf00e);
+    spLocalVocab->AddTranslation(cRZString("colorfontnormal"), 0xf00f);
+    spLocalVocab->AddTranslation(cRZString("colorfontdisabled"), 0xf010);
+    spLocalVocab->AddTranslation(cRZString("colorfonthilited"), 0xf011);
+    spLocalVocab->AddTranslation(cRZString("colorfontnormalbkg"), 0xf012);
+    spLocalVocab->AddTranslation(cRZString("colorfontdisabledbkg"), 0xf013);
+    spLocalVocab->AddTranslation(cRZString("colorfonthilitedbkg"), 0xf014);
+    spLocalVocab->AddTranslation(cRZString("align"), 0xf015);
+    spLocalVocab->AddTranslation(cRZString("image"), 0xf016);
+    spLocalVocab->AddTranslation(cRZString("imagetype"), 0xf017);
+    spLocalVocab->AddTranslation(cRZString("imagerect"), 0xf018);
+    spLocalVocab->AddTranslation(cRZString("outline"), 0xf019);
+    spLocalVocab->AddTranslation(cRZString("comments"), 0x108);
+    spLocalVocab->AddTranslation(cRZString("commentslmd"), 0x109);
+    spLocalVocab->AddTranslation(cRZString("commentsrmd"), 0x10a);
+    spLocalVocab->AddTranslation(cRZString("commentslmu"), 0x10b);
+    spLocalVocab->AddTranslation(cRZString("commentsrmu"), 0x10c);
+    spLocalVocab->AddTranslation(cRZString("commentsmm"), 0x10d);
+    spLocalVocab->AddTranslation(cRZString("commentsku"), 0x10e);
+    spLocalVocab->AddTranslation(cRZString("commentskd"), 0x10f);
+    spLocalVocab->AddTranslation(cRZString("winflag_visible"), 0xf01a);
+    spLocalVocab->AddTranslation(cRZString("winflag_enabled"), 0xf01b);
+    spLocalVocab->AddTranslation(cRZString("winflag_moveable"), 0xf01c);
+    spLocalVocab->AddTranslation(cRZString("winflag_sizeable"), 0xf01d);
+    spLocalVocab->AddTranslation(cRZString("winflag_sortable"), 0xf01e);
+    spLocalVocab->AddTranslation(cRZString("winflag_pbuff"), 0xf01f);
+    spLocalVocab->AddTranslation(cRZString("winflag_pbufftrans"), 0xf020);
+    spLocalVocab->AddTranslation(cRZString("winflag_pbufferase"), 0xf021);
+    spLocalVocab->AddTranslation(cRZString("winflag_pbuffvid"), 0xf022);
+    spLocalVocab->AddTranslation(cRZString("winflag_alphablend"), 0xf026);
+    spLocalVocab->AddTranslation(cRZString("winflag_premulalpha"), 0xf027);
+    spLocalVocab->AddTranslation(cRZString("winflag_mousetrans"), 0xf023);
+    spLocalVocab->AddTranslation(cRZString("winflag_ignoremouse"), 0xf024);
+    spLocalVocab->AddTranslation(cRZString("winflag_acceptfocus"), 0xf025);
+    spLocalVocab->AddTranslation(cRZString("winflag_delayedplot"), 0xf028);
+    spLocalVocab->AddTranslation(cRZString("winflag_container"), 0xf029);
+    spLocalVocab->AddTranslation(cRZString("winflag_fadeeffects"), 0xf02a);
+    spLocalVocab->AddTranslation(cRZString("winflag_relativeright"), 0xf02b);
+    spLocalVocab->AddTranslation(cRZString("winflag_relativewidth"), 0xf02c);
+    spLocalVocab->AddTranslation(cRZString("winflag_relativebottom"), 0xf02d);
+    spLocalVocab->AddTranslation(cRZString("winflag_relativeheight"), 0xf02e);
+    spLocalVocab->AddTranslation(cRZString("wparam"), 0x110);
+}
+
 void cGZLegacyControl::RegisterCustom() {
     spLocalVocab->AddTranslation(cRZString("GZWinCustom"), 0x478d1e6f);
     spLocalVocab->AddTranslation(cRZString("IGZWinCustom"), 0x678d1e84);
     sApplyFunctions.insert(std::make_pair(0x678d1e84u, &ApplyCustomAttributes));
     sInterfaceIDs.insert(std::make_pair(0x478d1e6fu, 0x678d1e84u));
+}
+
+void cGZLegacyControl::RegisterFileBrowser() {
+    spLocalVocab->AddTranslation(cRZString("GZWinFileBrowser"), 0x1aa52ea4);
+    spLocalVocab->AddTranslation(cRZString("IGZWinFileBrowser"), 0x3aa52e64);
+    sApplyFunctions.insert(std::make_pair(0x3aa52e64u, &ApplyFileBrowserAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x1aa52ea4u, 0x3aa52e64u));
+    spLocalVocab->AddTranslation(cRZString("defaultpath"), 0x1301);
+    spLocalVocab->AddTranslation(cRZString("backdir"), 0x1302);
+    spLocalVocab->AddTranslation(cRZString("dir"), 0x1303);
+    spLocalVocab->AddTranslation(cRZString("file"), 0x1304);
+    spLocalVocab->AddTranslation(cRZString("defaultselectiontype"), 0x1305);
+    spLocalVocab->AddTranslation(cRZString("defaultselectionname"), 0x1306);
+    spLocalVocab->AddTranslation(cRZString("defaultselectionextension"), 0x1307);
+    spLocalVocab->AddTranslation(cRZString("bynameascending"), 0x1308);
+    spLocalVocab->AddTranslation(cRZString("bynamedescending"), 0x1309);
+    spLocalVocab->AddTranslation(cRZString("byextensionascending"), 0x130a);
+    spLocalVocab->AddTranslation(cRZString("byextensiondescending"), 0x130b);
+    spLocalVocab->AddTranslation(cRZString("filesortprimary"), 0x130c);
+    spLocalVocab->AddTranslation(cRZString("filesortsecondary"), 0x130d);
+    spLocalVocab->AddTranslation(cRZString("topascending"), 0x130e);
+    spLocalVocab->AddTranslation(cRZString("topdescending"), 0x130f);
+    spLocalVocab->AddTranslation(cRZString("bottomascending"), 0x1310);
+    spLocalVocab->AddTranslation(cRZString("bottomdescending"), 0x1311);
+    spLocalVocab->AddTranslation(cRZString("directorysort"), 0x1312);
+    spLocalVocab->AddTranslation(cRZString("icon"), 0x1313);
+    spLocalVocab->AddTranslation(cRZString("name"), 0x1314);
+    spLocalVocab->AddTranslation(cRZString("extension"), 0x1315);
+    spLocalVocab->AddTranslation(cRZString("empty"), 0x1316);
+    spLocalVocab->AddTranslation(cRZString("unused"), 0x1317);
+    spLocalVocab->AddTranslation(cRZString("default"), 0x1318);
+    spLocalVocab->AddTranslation(cRZString("column1data"), 0x1319);
+    spLocalVocab->AddTranslation(cRZString("column2data"), 0x131a);
+    spLocalVocab->AddTranslation(cRZString("column3data"), 0x131b);
+    spLocalVocab->AddTranslation(cRZString("filenamefont"), 0x131c);
+    spLocalVocab->AddTranslation(cRZString("filenameforegroundcolor"), 0x131d);
+    spLocalVocab->AddTranslation(cRZString("filenamebackgroundcolor"), 0x131e);
+    spLocalVocab->AddTranslation(cRZString("filenameforegroundcolordisabled"), 0x131f);
+    spLocalVocab->AddTranslation(cRZString("filenamebackgroundcolordisabled"), 0x1320);
+    spLocalVocab->AddTranslation(cRZString("filenameforegroundcolorhilited"), 0x1321);
+    spLocalVocab->AddTranslation(cRZString("filenamebackgroundcolorhilited"), 0x1322);
+    spLocalVocab->AddTranslation(cRZString("filenamealignment"), 0x1323);
+    spLocalVocab->AddTranslation(cRZString("fileextensionfont"), 0x1324);
+    spLocalVocab->AddTranslation(cRZString("fileextensionforegroundcolor"), 0x1325);
+    spLocalVocab->AddTranslation(cRZString("fileextensionbackgroundcolor"), 0x1326);
+    spLocalVocab->AddTranslation(cRZString("fileextensionforegroundcolordisabled"), 0x1327);
+    spLocalVocab->AddTranslation(cRZString("fileextensionbackgroundcolordisabled"), 0x1328);
+    spLocalVocab->AddTranslation(cRZString("fileextensionforegroundcolorhilited"), 0x1329);
+    spLocalVocab->AddTranslation(cRZString("fileextensionbackgroundcolorhilited"), 0x132a);
+    spLocalVocab->AddTranslation(cRZString("fileextensionalignment"), 0x132b);
+    spLocalVocab->AddTranslation(cRZString("drivenamefont"), 0x132c);
+    spLocalVocab->AddTranslation(cRZString("drivenameforegroundcolor"), 0x132d);
+    spLocalVocab->AddTranslation(cRZString("drivenamebackgroundcolor"), 0x132e);
+    spLocalVocab->AddTranslation(cRZString("drivenameforegroundcolordisabled"), 0x132f);
+    spLocalVocab->AddTranslation(cRZString("drivenamebackgroundcolordisabled"), 0x1330);
+    spLocalVocab->AddTranslation(cRZString("drivenameforegroundcolorhilited"), 0x1331);
+    spLocalVocab->AddTranslation(cRZString("drivenamebackgroundcolorhilited"), 0x1332);
+    spLocalVocab->AddTranslation(cRZString("drivenamealignment"), 0x1333);
+    spLocalVocab->AddTranslation(cRZString("iconcolumnwidth"), 0x1334);
+    spLocalVocab->AddTranslation(cRZString("extensioncolumnwidth"), 0x1335);
+    spLocalVocab->AddTranslation(cRZString("rowheight"), 0x1336);
+    spLocalVocab->AddTranslation(cRZString("linegridenabled"), 0x1337);
+    spLocalVocab->AddTranslation(cRZString("linegridcolor"), 0x1338);
+    spLocalVocab->AddTranslation(cRZString("columngridenabled"), 0x1339);
+    spLocalVocab->AddTranslation(cRZString("columngridcolor"), 0x133a);
+    spLocalVocab->AddTranslation(cRZString("highlightcolorforeground"), 0x133b);
+    spLocalVocab->AddTranslation(cRZString("highlightcolorbackground"), 0x133c);
+    spLocalVocab->AddTranslation(cRZString("backdirtext"), 0x133d);
+    spLocalVocab->AddTranslation(cRZString("drivelistsize"), 0x133e);
+    spLocalVocab->AddTranslation(cRZString("backgroundcolor"), 0x133f);
+    spLocalVocab->AddTranslation(cRZString("backgroundimage"), 0x1340);
+    spLocalVocab->AddTranslation(cRZString("backgroundtransparent"), 0x1341);
+    spLocalVocab->AddTranslation(cRZString("filter"), 0x1342);
 }
 
 void cGZLegacyControl::RegisterFlatRect() {
@@ -657,6 +806,52 @@ void cGZLegacyControl::RegisterFolders() {
     spLocalVocab->AddTranslation(cRZString("IGZWinFolders"), 0xa13351b8);
     sApplyFunctions.insert(std::make_pair(0xa13351b8u, &ApplyFoldersAttributes));
     sInterfaceIDs.insert(std::make_pair(0x78e8055u, 0xa13351b8u));
+}
+
+void cGZLegacyControl::RegisterGrid() {
+    spLocalVocab->AddTranslation(cRZString("GZWinGrid"), 0xdaa6b9bf);
+    spLocalVocab->AddTranslation(cRZString("IGZWinGrid"), 0xdaa6b9be);
+    sApplyFunctions.insert(std::make_pair(0xdaa6b9beu, &ApplyGridAttributes));
+    sInterfaceIDs.insert(std::make_pair(0xdaa6b9bfu, 0xdaa6b9beu));
+    spLocalVocab->AddTranslation(cRZString("fontcolor"), 0x1601);
+    spLocalVocab->AddTranslation(cRZString("textalign"), 0x1602);
+    spLocalVocab->AddTranslation(cRZString("textwrapping"), 0x1603);
+    spLocalVocab->AddTranslation(cRZString("olinecolor"), 0x1604);
+    spLocalVocab->AddTranslation(cRZString("selrule"), 0x1605);
+    spLocalVocab->AddTranslation(cRZString("maxselcount"), 0x1606);
+    spLocalVocab->AddTranslation(cRZString("dcolwidth"), 0x1607);
+    spLocalVocab->AddTranslation(cRZString("drowheight"), 0x1608);
+    spLocalVocab->AddTranslation(cRZString("enablehdr"), 0x1609);
+    spLocalVocab->AddTranslation(cRZString("colhdrsz"), 0x160a);
+    spLocalVocab->AddTranslation(cRZString("rowhdrsz"), 0x160b);
+    spLocalVocab->AddTranslation(cRZString("fnone"), 0x160c);
+    spLocalVocab->AddTranslation(cRZString("fedit"), 0x160d);
+    spLocalVocab->AddTranslation(cRZString("fhscroll"), 0x160e);
+    spLocalVocab->AddTranslation(cRZString("fvscroll"), 0x160f);
+    spLocalVocab->AddTranslation(cRZString("fcolheading"), 0x1610);
+    spLocalVocab->AddTranslation(cRZString("frowheading"), 0x1611);
+    spLocalVocab->AddTranslation(cRZString("fcolgrid"), 0x1612);
+    spLocalVocab->AddTranslation(cRZString("frowgrid"), 0x1613);
+    spLocalVocab->AddTranslation(cRZString("finsmode"), 0x1614);
+    spLocalVocab->AddTranslation(cRZString("fopqbkgnd"), 0x1615);
+    spLocalVocab->AddTranslation(cRZString("fdoutline"), 0x1616);
+    spLocalVocab->AddTranslation(cRZString("fdgridoutline"), 0x1617);
+    spLocalVocab->AddTranslation(cRZString("fcellwrap"), 0x1618);
+    spLocalVocab->AddTranslation(cRZString("fallownosel"), 0x1619);
+    spLocalVocab->AddTranslation(cRZString("ffixcolcnt"), 0x161a);
+    spLocalVocab->AddTranslation(cRZString("ffixrowcnt"), 0x161b);
+    spLocalVocab->AddTranslation(cRZString("fdpastlastcol"), 0x161c);
+    spLocalVocab->AddTranslation(cRZString("fdpastlastrow"), 0x161d);
+    spLocalVocab->AddTranslation(cRZString("fcelloverlap"), 0x161e);
+    spLocalVocab->AddTranslation(cRZString("fdrpdnmenu"), 0x161f);
+    spLocalVocab->AddTranslation(cRZString("fhlcelldata"), 0x1620);
+    spLocalVocab->AddTranslation(cRZString("fdefault"), 0x1621);
+    spLocalVocab->AddTranslation(cRZString("fall"), 0x1622);
+    spLocalVocab->AddTranslation(cRZString("colgridclr"), 0x1623);
+    spLocalVocab->AddTranslation(cRZString("rowgridclr"), 0x1624);
+    spLocalVocab->AddTranslation(cRZString("wingridcell"), 0x1625);
+    spLocalVocab->AddTranslation(cRZString("wingridrow"), 0x1627);
+    spLocalVocab->AddTranslation(cRZString("wingridcol"), 0x1626);
 }
 
 void cGZLegacyControl::RegisterLineInput() {
@@ -690,6 +885,32 @@ void cGZLegacyControl::RegisterListBox() {
     spLocalVocab->AddTranslation(cRZString("setlinevisible"), 0x505);
     spLocalVocab->AddTranslation(cRZString("setlineontop"), 0x506);
     spLocalVocab->AddTranslation(cRZString("listelement"), 0x502);
+}
+
+void cGZLegacyControl::RegisterOptionGroup() {
+    spLocalVocab->AddTranslation(cRZString("GZWinOptGrp"), 0xa1336cc1);
+    spLocalVocab->AddTranslation(cRZString("IGZWinOptGrp"), 0xa1336cc0);
+    sApplyFunctions.insert(std::make_pair(0xa1336cc0u, &ApplyOptionGroupAttributes));
+    sInterfaceIDs.insert(std::make_pair(0xa1336cc1u, 0xa1336cc0u));
+    spLocalVocab->AddTranslation(cRZString("maincaption"), 0xf00);
+    spLocalVocab->AddTranslation(cRZString("itemcaption"), 0xf01);
+    spLocalVocab->AddTranslation(cRZString("drawfill"), 0xf02);
+    spLocalVocab->AddTranslation(cRZString("labelfont"), 0xf03);
+    spLocalVocab->AddTranslation(cRZString("buttonfont"), 0xf04);
+    spLocalVocab->AddTranslation(cRZString("labelfontcolornormal"), 0xf05);
+    spLocalVocab->AddTranslation(cRZString("labelfontcolordisabled"), 0xf06);
+    spLocalVocab->AddTranslation(cRZString("buttonfontcolornormal"), 0xf07);
+    spLocalVocab->AddTranslation(cRZString("buttonfontcolorhilited"), 0xf08);
+    spLocalVocab->AddTranslation(cRZString("buttonfontcolordisabled"), 0xf09);
+    spLocalVocab->AddTranslation(cRZString("captiontextresid"), 0xf0a);
+    spLocalVocab->AddTranslation(cRZString("backimage"), 0xf0b);
+    spLocalVocab->AddTranslation(cRZString("autofilltype"), 0xf0c);
+    spLocalVocab->AddTranslation(cRZString("option"), 0xf0d);
+    spLocalVocab->AddTranslation(cRZString("automatic"), 0xf0e);
+    spLocalVocab->AddTranslation(cRZString("manual"), 0xf0f);
+    spLocalVocab->AddTranslation(cRZString("autofillsize"), 0xf10);
+    spLocalVocab->AddTranslation(cRZString("optionmoveto"), 0xf11);
+    spLocalVocab->AddTranslation(cRZString("optionsetsize"), 0xf12);
 }
 
 void cGZLegacyControl::RegisterOutline() {
@@ -782,6 +1003,42 @@ void cGZLegacyControl::RegisterText() {
     spLocalVocab->AddTranslation(cRZString("textoffsets"), 0x305);
 }
 
+void cGZLegacyControl::RegisterTextEdit() {
+    spLocalVocab->AddTranslation(cRZString("GZWinTextEdit"), 0x231a1c58);
+    spLocalVocab->AddTranslation(cRZString("IGZWinTextEdit"), 0x231a1c57);
+    sApplyFunctions.insert(std::make_pair(0x231a1c57u, &ApplyTextEditAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x231a1c58u, 0x231a1c57u));
+    spLocalVocab->AddTranslation(cRZString("editable"), 0x400);
+    spLocalVocab->AddTranslation(cRZString("hscrollbar"), 0x401);
+    spLocalVocab->AddTranslation(cRZString("vscrollbar"), 0x402);
+    spLocalVocab->AddTranslation(cRZString("caretvisible"), 0x403);
+    spLocalVocab->AddTranslation(cRZString("allowinsert"), 0x404);
+    spLocalVocab->AddTranslation(cRZString("allowundo"), 0x405);
+    spLocalVocab->AddTranslation(cRZString("singleline"), 0x406);
+    spLocalVocab->AddTranslation(cRZString("caretcolor"), 0x407);
+    spLocalVocab->AddTranslation(cRZString("highlightcolor"), 0x408);
+    spLocalVocab->AddTranslation(cRZString("maxtext"), 0x409);
+    spLocalVocab->AddTranslation(cRZString("maxglyphs"), 0x40a);
+    spLocalVocab->AddTranslation(cRZString("initvalue"), 0x40b);
+    spLocalVocab->AddTranslation(cRZString("outlinecolor"), 0x40c);
+    spLocalVocab->AddTranslation(cRZString("overwrite"), 0x40d);
+    spLocalVocab->AddTranslation(cRZString("insertindex"), 0x40e);
+    spLocalVocab->AddTranslation(cRZString("insertpos"), 0x40f);
+    spLocalVocab->AddTranslation(cRZString("caretperiod"), 0x410);
+    spLocalVocab->AddTranslation(cRZString("maxundo"), 0x411);
+    spLocalVocab->AddTranslation(cRZString("hscrollimage"), 0x414);
+    spLocalVocab->AddTranslation(cRZString("hscrollimageRect"), 0x415);
+    spLocalVocab->AddTranslation(cRZString("vscrollimage"), 0x412);
+    spLocalVocab->AddTranslation(cRZString("vscrollimageRect"), 0x413);
+    spLocalVocab->AddTranslation(cRZString("notifyonreturn"), 0x416);
+    spLocalVocab->AddTranslation(cRZString("notifyonchange"), 0x417);
+    spLocalVocab->AddTranslation(cRZString("notifyonlostfocus"), 0x418);
+    spLocalVocab->AddTranslation(cRZString("enableclipboard"), 0x419);
+    spLocalVocab->AddTranslation(cRZString("passwordmode"), 0x41a);
+    spLocalVocab->AddTranslation(cRZString("prompt"), 0x41b);
+    spLocalVocab->AddTranslation(cRZString("promptres"), 0x41c);
+}
+
 void cGZLegacyControl::RegisterTextTicker() {
     spLocalVocab->AddTranslation(cRZString("GZWinTextTicker"), 0xe32f0b31);
     spLocalVocab->AddTranslation(cRZString("IGZWinTextTicker"), 0x32f0b3c);
@@ -790,6 +1047,57 @@ void cGZLegacyControl::RegisterTextTicker() {
     spLocalVocab->AddTranslation(cRZString("speed"), 0x1200);
     spLocalVocab->AddTranslation(cRZString("frequency"), 0x1201);
     spLocalVocab->AddTranslation(cRZString("message"), 0x1202);
+}
+
+void cGZLegacyControl::RegisterTreeView() {
+    spLocalVocab->AddTranslation(cRZString("GZWinTreeView"), 0x3ae8bae1);
+    spLocalVocab->AddTranslation(cRZString("IGZWinTreeView"), 0x3ae8bad2);
+    sApplyFunctions.insert(std::make_pair(0x3ae8bad2u, &ApplyTreeViewAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x3ae8bae1u, 0x3ae8bad2u));
+    spLocalVocab->AddTranslation(cRZString("displayroot"), 0x1401);
+    spLocalVocab->AddTranslation(cRZString("displaynodeicons"), 0x1402);
+    spLocalVocab->AddTranslation(cRZString("displaytreelines"), 0x1403);
+    spLocalVocab->AddTranslation(cRZString("multiselect"), 0x1404);
+    spLocalVocab->AddTranslation(cRZString("icongutter"), 0x1405);
+    spLocalVocab->AddTranslation(cRZString("minmaxboxsize"), 0x1406);
+    spLocalVocab->AddTranslation(cRZString("roottext"), 0x1407);
+    spLocalVocab->AddTranslation(cRZString("rooticon"), 0x1408);
+    spLocalVocab->AddTranslation(cRZString("rooticonselected"), 0x1409);
+    spLocalVocab->AddTranslation(cRZString("rooticonexpanded"), 0x140a);
+    spLocalVocab->AddTranslation(cRZString("rooticonexpandedselected"), 0x140b);
+    spLocalVocab->AddTranslation(cRZString("rootcolorforeground"), 0x140c);
+    spLocalVocab->AddTranslation(cRZString("rootcolorbackground"), 0x140d);
+    spLocalVocab->AddTranslation(cRZString("rootcolorforegroundhilited"), 0x140e);
+    spLocalVocab->AddTranslation(cRZString("rootcolorbackgroundhilited"), 0x140f);
+    spLocalVocab->AddTranslation(cRZString("rootfont"), 0x1410);
+    spLocalVocab->AddTranslation(cRZString("rootexpanded"), 0x1411);
+    spLocalVocab->AddTranslation(cRZString("rootselected"), 0x1412);
+}
+
+void cGZLegacyControl::RegisterGen() {
+    spLocalVocab->AddTranslation(cRZString("SC3WinGen"), 0x4386d516);
+    spLocalVocab->AddTranslation(cRZString("GZWinGen"), 0x4386d516);
+    spLocalVocab->AddTranslation(cRZString("IGZWinGen"), 0x5386d516);
+    sApplyFunctions.insert(std::make_pair(0x5386d516u, &ApplyGenAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x4386d516u, 0x5386d516u));
+    spLocalVocab->AddTranslation(cRZString("userdata"), 0x10000);
+    spLocalVocab->AddTranslation(cRZString("blttype"), 0x10001);
+    spLocalVocab->AddTranslation(cRZString("tiled"), 0ul);
+    spLocalVocab->AddTranslation(cRZString("edge"), 2);
+    spLocalVocab->AddTranslation(cRZString("divider"), 0x10002);
+    spLocalVocab->AddTranslation(cRZString("bluebar"), 0x10003);
+    spLocalVocab->AddTranslation(cRZString("moveable"), 0x10004);
+    spLocalVocab->AddTranslation(cRZString("sizeable"), 0x10005);
+    spLocalVocab->AddTranslation(cRZString("defaultkeys"), 0x10006);
+    spLocalVocab->AddTranslation(cRZString("closevisible"), 0x10007);
+    spLocalVocab->AddTranslation(cRZString("gobackvisible"), 0x10008);
+    spLocalVocab->AddTranslation(cRZString("minmaxvisible"), 0x10009);
+    spLocalVocab->AddTranslation(cRZString("closedisabled"), 0x1000a);
+    spLocalVocab->AddTranslation(cRZString("gobackdisabled"), 0x1000b);
+    spLocalVocab->AddTranslation(cRZString("minmaxdisabled"), 0x1000c);
+    spLocalVocab->AddTranslation(cRZString("titlebar"), 0x1000d);
+    spLocalVocab->AddTranslation(cRZString("paint"), 0x1000e);
+    spLocalVocab->AddTranslation(cRZString("sidebar"), 0x1000f);
 }
 
 void cGZLegacyControl::HandWinProc(cIGZUnknown* window, bool create) {
