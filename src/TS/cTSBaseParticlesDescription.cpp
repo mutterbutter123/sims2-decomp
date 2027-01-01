@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 // cTSBaseParticlesDescription: the base particle-system resource description.
 //
 // This translation unit reconstructs the full member layout so the compiler emits the real
@@ -14,12 +13,16 @@
 // out-of-line routines, and one shared element type would bind a single vector destructor symbol
 // to several of those routines at once.
 //
-// The BATCH Parse* methods (ParseSize, ParseAspect, ParseAlpha, ParseLife, ParseTerrainRepel,
+// The rest of the BATCH Parse* methods (ParseAspect, ParseAlpha, ParseLife, ParseTerrainRepel,
 // ParseColor) are deliberately NOT reconstructed here. Each one funnels its input through an
 // unknown parser/converter vtable interface (a virtual call whose slot and type-information
-// operand are not identified anywhere in this checkout) and through the out-of-line helpers at
-// a0bd1a50 / a0af6f80, whose prototypes are not established. Without those declarations the
-// call sites cannot be spelled in a way MSVC 14.40 would lower to the game's bytes.
+// operand are not identified anywhere in this checkout). ParseSize is the one exception: its
+// helpers and their prototypes are known, so it is reconstructed from the game's code.
+//
+// The shared class declaration in cTSEffectCommands.h cannot be included here: it declares the
+// same global class name with a guessed layout that does not reproduce the game's destructor, so
+// the types ParseSize needs are declared locally instead, with the layouts the game's code
+// confirms.
 #include <vector>
 
 #include "IGZUnknown.h"
@@ -69,17 +72,43 @@ struct cElement9c {  // guess
     char mData[0xc];  // guess
 };
 
+// guess: the script words that follow a command; only the vtable slots ParseSize uses matter.
+class cICommandArguments {  // guess
+public:
+    virtual void Arguments00();
+    virtual bool HasFlag(const char* name);                                                             // guess
+    virtual char** GetOptionalSwitchValues(const char* name, int& count, int minimum, int maximum);   // guess
+    virtual char** GetSwitchValues(const char* name, int count);                                      // guess
+};
+
+// guess: the script parser; only used as an opaque pointer by ParseSize.
+class cICheatParser {  // guess
+};
+
+// guess: the curve state a command fills in; the flags word and the value vector, as the game's
+// ParseSize call site confirms (the curve sits at 0x74 and its value vector at 0x78).
+struct cTSEffectCurve {  // guess
+    uint32 mFlags;               // guess
+    std::vector<float> mValues;  // guess
+};
+
+// guess: helpers of the effect scripts, shared with the other command files.
+float ParseFloatInRange(cICheatParser* parser, const char* text, float minimum, float maximum);  // guess
+void ParseEffectCurve(cTSEffectCurve& curve, cICommandArguments* arguments, cICheatParser* parser, int minimum);  // guess
+
 class cTSBaseParticlesDescription {
 public:
     // guess: stands in for the constructor, so the vtable is emitted here.
     cTSBaseParticlesDescription() {}
     virtual ~cTSBaseParticlesDescription();
 
+    void ParseSize(cICheatParser* parser, cICommandArguments* arguments);  // guess
+
     char mPad04[0x10];                   // guess: POD fields written by ParseLife
     std::vector<float> mVec14;           // 0x14  guess: inlined 4-byte-element vector
-    char mPad20[0x58];                   // guess
-    std::vector<float> mVec78;           // 0x78  guess
-    float mFloat84;                      // 0x84  guess: written by ParseSize
+    char mPad20[0x54];                   // guess
+    cTSEffectCurve mSize;                // 0x74  guess: the size curve, flags at 0x74, values at 0x78
+    float mSizeVary;                     // 0x84  guess: written by ParseSize
     char mPad88[0x4];                    // guess
     std::vector<float> mVec8c;           // 0x8c  guess
     char mPad98[0x4];                    // guess
@@ -99,6 +128,16 @@ public:
 // order, which reproduces the game's destructor.
 cTSBaseParticlesDescription::~cTSBaseParticlesDescription() {}
 
+// Parses the "size" script entry: the size curve, plus an optional "vary" amount.
+// (Upstream's ParseSize, kept in this merge resolution.)
+void cTSBaseParticlesDescription::ParseSize(cICheatParser* parser, cICommandArguments* arguments) {
+    ParseEffectCurve(mSize, arguments, parser, 0);
+    char** values = arguments->GetSwitchValues("vary", 1);  // guess
+    if (values) {
+        mSizeVary = ParseFloatInRange(parser, values[0], 0.0f, 1.0f);
+    }
+}
+
 // The three vector members 0x9c, 0x130 and 0x13c are each destroyed exactly once by the class
 // destructor, so MSVC 14.40 /O2 inlines their std::vector destructors into it and the result
 // grows well past the game's 403 bytes; the 0xf4/0x148 pair is used twice and stays out of line
@@ -112,15 +151,3 @@ void keepOut67(std::vector<cElement9c>) {}
 void keepOut117(std::vector<cElement130>) {}
 // Not matching yet
 void keepOut119(std::vector<cElement13c>) {}
-=======
-#include "cTSEffectCommands.h"
-
-// Parses the "size" script entry: the size curve, plus an optional "vary" amount.
-void cTSBaseParticlesDescription::ParseSize(cICheatParser* parser, cICommandArguments* arguments) {
-    ParseEffectCurve(mSize, arguments, parser, 0);
-    char** values = arguments->GetSwitchValues("vary", 1);  // guess
-    if (values) {
-        mSizeVary = ParseFloatInRange(parser, values[0], 0.0f, 1.0f);
-    }
-}
->>>>>>> refs/remotes/sims2-upstream/main
