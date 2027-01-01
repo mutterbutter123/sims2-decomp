@@ -417,4 +417,58 @@ void cTSSkinCatalog::FindOverlays(std::vector<cITSSkinResource*, cRZAllocator<cI
     }
 }
 
+void cTSSkinCatalog::InsertTextureOverlay(cITSTextureOverlay* entry) {
+    uint32 count = mTextureOverlays.size();
+    mTextureOverlays[entry->GetResource()->GetKey()] = entry;
+    if (mTextureOverlays.size() > count) mLoadedCount++;
+}
+
+void cTSSkinCatalog::InsertMeshOverlay(cITSMeshOverlay* entry) {
+    uint32 count = mMeshOverlays.size();
+    mMeshOverlays[entry->GetResource()->GetKey()] = entry;
+    if (mMeshOverlays.size() > count) mLoadedCount++;
+}
+
+void cTSSkinCatalog::InsertSkinTone(cITSSkinTone* entry) {
+    uint32 count = mSkinTones.size();
+    mSkinTones[entry->GetResource()->GetKey()] = entry;
+    if (mSkinTones.size() > count) mLoadedCount++;
+}
+
+void cTSSkinCatalog::InsertHairTone(cITSHairTone* entry) {
+    uint32 count = mHairTones.size();
+    mHairTones[entry->GetResource()->GetKey()] = entry;
+    if (mHairTones.size() > count) mLoadedCount++;
+}
+
+void cTSSkinCatalog::InsertNeutralPart(cITSNeutralPart* entry) {
+    uint32 count = mNeutralParts.size();
+    mNeutralParts[entry->GetResource()->GetKey()] = entry;
+    if (mNeutralParts.size() > count) mLoadedCount++;
+}
+
+void cTSSkinCatalog::InsertPartRegionMask(cITSPartRegionMask* entry) {
+    uint32 count = mPartRegionMasks.size();
+    mPartRegionMasks[entry->GetResource()->GetKey()] = entry;
+    if (mPartRegionMasks.size() > count) mLoadedCount++;
+}
+
+void cTSSkinCatalog::InsertPartArchetype(cITSPartArchetype* entry) {
+    uint32 count = mPartArchetypes.size();
+    mPartArchetypes[entry->GetResource()->GetKey()] = entry;
+    if (mPartArchetypes.size() > count) mLoadedCount++;
+}
+
+void cTSSkinCatalog::InsertPartModifier(cITSPartModifier* entry) {
+    uint32 count = mPartModifiers.size();
+    mPartModifiers[entry->GetResource()->GetKey()] = entry;
+    if (mPartModifiers.size() > count) mLoadedCount++;
+}
+
+void cTSSkinCatalog::InsertBodyOption(cITSBodyOption* entry) {
+    uint32 count = mBodyOptions.size();
+    mBodyOptions[entry->GetResource()->GetKey()] = entry;
+    if (mBodyOptions.size() > count) mLoadedCount++;
+}
+
 }  // namespace nTSCASCore

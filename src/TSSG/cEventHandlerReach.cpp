@@ -3,7 +3,6 @@
 
 namespace nTSSG {
 
-// Not matching yet
 cEventHandlerReach::cEventHandlerReach() {}
 
 }  // namespace nTSSG
