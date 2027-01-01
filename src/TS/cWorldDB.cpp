@@ -175,6 +175,20 @@ public:
     void Remove(const cTSTileLocation& vertex, unsigned int id);  // guess
 };
 
+// The pattern-name table. The game's PatternName loads this member, takes its
+// vtable and calls the slot at offset 0x20 (the 9th slot: the three cIGZUnknown
+// slots plus five here) with the id, and wraps the returned const char* in a
+// cPatternName. The exact slot count is a guess; only the offset 0x20 matters.
+class cPatternTable : public cIGZUnknown {  // guess
+public:
+    virtual void Pattern00();
+    virtual void Pattern01();
+    virtual void Pattern02();
+    virtual void Pattern03();
+    virtual void Pattern04();
+    virtual const char* GetName(const unsigned int& id);  // guess, slot 8 (offset 0x20)
+};
+
 class cIGZWorldDB : public cIGZUnknown {  // guess
 public:
     virtual void World03();
@@ -350,7 +364,7 @@ public:
     virtual bool GetName(cIGZString* name);  // guess
 
 
-    cPatternName PatternName(const uint32& id);
+    cPatternName PatternName(const unsigned int& id);
     bool SetPatternByName(const cIGZString& name, const cTSQuadrantLocation& location);  // guess
     bool FloorSegments(const cTSTileLocation& location, int a, int any, int b);
     void SetElevation(float elevation, const cTSTileLocation& location);  // guess
@@ -381,7 +395,7 @@ public:
     c3DArray<std::vector<long> >* mObjects;            // guess
     int mUnknownB4;                                    // guess
     int mObjectCells[2];                                // guess: map by object id
-    void* mPatternNames;              // guess
+    cPatternTable* mPatternNames;       // guess
     cVertexObjects* mVertexObjects;   // guess
     c3DArray<cDeckFoundationMarkerTile>* mDeckFoundations;  // guess
     c3DArray<cAwningTile>* mAwnings;                        // guess
@@ -401,6 +415,10 @@ bool cWorldDB::QueryInterface(uint32 id, void** out) {
         return true;
     }
     return cRZSystemService::QueryInterface(id, out);
+}
+
+cPatternName cWorldDB::PatternName(const unsigned int& id) {
+    return cPatternName(mPatternNames->GetName(id));
 }
 
 cPatternName cWorldDB::GetEmptyPatternName() {
