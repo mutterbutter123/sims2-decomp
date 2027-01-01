@@ -212,7 +212,6 @@ public:
 // Not matching yet
 cTSWinProcReputationDialog::cTSWinProcReputationDialog() {}  // guess
 
-// Not matching yet
 cTSWinProcReputationDialog::~cTSWinProcReputationDialog() throw() {}
 
 bool cTSWinProcReputationDialog::QueryInterface(uint32 id, void** out) {

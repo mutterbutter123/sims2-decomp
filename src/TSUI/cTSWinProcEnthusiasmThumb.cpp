@@ -472,7 +472,6 @@ public:
     cRZAutoRefCount<cITSPopup> mPopup;            // guess
 };
 
-// Not matching yet
 cTSWinProcEnthusiasmThumbnail::~cTSWinProcEnthusiasmThumbnail() {}
 
 bool cTSWinProcEnthusiasmThumbnail::QueryInterface(uint32 id, void** out) {

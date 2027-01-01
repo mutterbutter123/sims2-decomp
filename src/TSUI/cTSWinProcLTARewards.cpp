@@ -544,7 +544,6 @@ cTSWinProcLTARewards::cTSWinProcLTARewards()
     : mDialogOpen(false), mCurrentTrack(0), mNumRewardTracks(5), mNumRewardsPerTrack(5),
       mUnknown6c(0) {}
 
-// Not matching yet
 cTSWinProcLTARewards::~cTSWinProcLTARewards() throw() {}
 
 bool cTSWinProcLTARewards::onAttach(cIGZWin* window, const cGZMessage& message) {
