@@ -1,0 +1,305 @@
+// nGZSceneGraph::cGeometryDataContainer: the resource that holds a mesh as element, linkage and group arrays.
+#include <string.h>
+#include <algorithm>
+#include <string>
+#include <vector>
+
+#include "cIGeometryNode.h"
+#include "cSGResource.h"
+
+template <class T>
+class cRZMemPtrIterator : public cIGZRandomAccessIterator<T, cGZElementByValue<T> > {
+public:
+    // Not matching yet
+    cRZMemPtrIterator(T* pointer) : mRefCount(0), mPointer(pointer), mElementSize(sizeof(T)) {}
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual cIGZRandomAccessIterator<T, cGZElementByValue<T> >* Clone();
+    virtual bool IsEqual(const cIGZForwardIterator<T, cGZElementByValue<T> >& other);
+    virtual T Current();
+    virtual void Next();
+    virtual void Previous();
+    virtual void Advance(int count);
+    virtual T At(uint32 offset);
+
+    uint32 mRefCount;     // guess
+    T* mPointer;          // guess
+    uint32 mElementSize;  // guess
+};
+
+namespace nGZSceneGraph {
+
+struct cLinkageHeader {  // guess
+    uint32 mUnknown00;       // guess
+    uint32 mElementCount;    // guess
+    uint32 mReferencedSize;  // guess
+};
+
+struct cTransform {  // guess
+    float mValues[7];  // guess
+};
+
+struct cGroupInfo {  // guess
+    uint32 mUnknown00;    // guess
+    uint32 mUnknown04;    // guess
+    uint32 mVertexCount;  // guess
+    uint32 mUnknown0c;    // guess
+    uint32 mDrawOrder;    // guess
+    const char* mName;    // guess
+    uint32 mBoneCount;    // guess
+};
+
+class cIGeometryDataContainer : public cIGZPersistSerializableReferent {
+public:
+    virtual void Slot03() = 0; virtual void Slot04() = 0; virtual void Slot05() = 0;
+    virtual void Slot06() = 0; virtual void Slot07() = 0; virtual void Slot08() = 0;
+    virtual uint32 AddElement(uint32 a, uint32 b, uint32 c, uint32 d) = 0;
+    virtual void Slot10() = 0; virtual void Slot11() = 0;
+    virtual void SetElementData(uint32 index, uint32 type, const unsigned char* data, uint32 size,
+                                const uint16* indices, uint32 indexCount) = 0;  // guess
+    virtual void Slot13() = 0;
+    virtual void AddLinkageElement(uint32 linkage, uint16 value) = 0;
+    virtual void SetLinkageElement(uint32 linkage, uint32 element, uint16 value) = 0;  // guess
+    virtual void SetLinkageReferencedSize(uint32 linkage, uint32 size) = 0;            // guess
+    virtual void SetLinkageAliases(uint32 linkage, uint32 which, const uint16* aliases, uint32 count) = 0;
+    virtual void ClearLinkageAliases(uint32 linkage, uint32 which) = 0;  // guess
+    virtual void ReserveGroups(uint32 count) = 0;
+    virtual void Slot20() = 0;
+    virtual void SetGroupVertexIndices(uint32 group, const uint16* indices, uint32 count) = 0;
+    virtual void SetGroupVertexIndicesAndDrawOrder(uint32 group, const uint16* indices, uint32 count,
+                                                   uint32 order) = 0;  // guess
+    virtual void SetGroupVertexIndicesAndBones(uint32 group, const uint16* indices, uint32 count, const uint16* bones,
+                                               uint32 boneCount) = 0;
+    virtual void AddTransform(const cTransform& transform) = 0;
+    virtual void Slot25() = 0; virtual void Slot26() = 0;
+    virtual void SetSubsetMesh(uint32 index, cIGZUnknown* mesh) = 0;
+    virtual void ClearLinkages() = 0;
+    virtual void ClearElements() = 0;
+    virtual void ClearGroups() = 0;
+    virtual void Slot31() = 0;
+    virtual cElementHeader GetElementHeader(uint32 index) = 0;  // guess
+    virtual void Slot33() = 0; virtual void Slot34() = 0; virtual void Slot35() = 0; virtual void Slot36() = 0;
+    virtual void Slot37() = 0; virtual void Slot38() = 0; virtual void Slot39() = 0;
+    virtual cLinkageHeader GetLinkageHeader(uint32 index) = 0;                  // guess
+    virtual cElementRange<unsigned short> GetLinkageElements(uint32 index) = 0;
+    virtual void Slot42() = 0;
+    virtual bool LinkageHas(uint32 linkage, uint32 which) = 0;  // guess
+    virtual void Slot44() = 0;
+    virtual cGroupInfo GetGroupInfo(uint32 group) = 0;  // guess
+    virtual cElementRange<unsigned short> GetGroupVertexIndices(uint32 group) = 0;
+    virtual cElementRange<unsigned short> GetGroupBones(uint32 group) = 0;
+    virtual void Slot48() = 0;
+    virtual cTransform GetTransform(uint32 index) = 0;  // guess
+    virtual void Slot50() = 0; virtual void Slot51() = 0; virtual void Slot52() = 0; virtual void Slot53() = 0;
+    virtual cIGZUnknown* GetSubsetMesh(uint32 index) = 0;
+    virtual void Slot55() = 0; virtual void Slot56() = 0;
+    virtual void CopyLinkageTo(uint32 linkage, cIGeometryDataContainer* other, uint32 destLinkage) = 0;
+    virtual void CopyGroupTo(uint32 group, cIGeometryDataContainer* other, uint32 unknown) = 0;
+};
+
+class cGeometryDataContainer : public cSGResource, public cIGeometryDataContainer {
+public:
+    struct cElement {  // guess
+        cElementHeader mHeader;
+        std::vector<unsigned char> mData;
+        std::vector<uint16> mIndices;
+
+        ~cElement();  // guess: defined elsewhere
+    };
+
+    struct cLinkage {  // guess
+        cLinkageHeader mHeader;
+        std::vector<uint16> mElements;
+        std::vector<uint16> mAliases0;
+        std::vector<uint16> mAliases1;
+        std::vector<uint16> mAliases2;
+
+        ~cLinkage();  // guess: defined elsewhere
+    };
+
+    struct cGroup {  // guess
+        cGroupInfo mInfo;
+        std::string mName;
+        std::vector<uint16> mVertexIndices;
+        std::vector<uint16> mBones;
+
+        ~cGroup();  // guess: defined elsewhere
+    };
+
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddElement(uint32 a, uint32 b, uint32 c, uint32 d);
+    virtual void SetElementData(uint32 index, uint32 type, const unsigned char* data, uint32 size,
+                                const uint16* indices, uint32 indexCount);
+    virtual void AddLinkageElement(uint32 linkage, uint16 value);
+    virtual void SetLinkageElement(uint32 linkage, uint32 element, uint16 value);
+    virtual void SetLinkageReferencedSize(uint32 linkage, uint32 size);
+    virtual void SetLinkageAliases(uint32 linkage, uint32 which, const uint16* aliases, uint32 count);
+    virtual void ClearLinkageAliases(uint32 linkage, uint32 which);
+    virtual void ReserveGroups(uint32 count);
+    virtual void SetGroupVertexIndices(uint32 group, const uint16* indices, uint32 count);
+    virtual void SetGroupVertexIndicesAndDrawOrder(uint32 group, const uint16* indices, uint32 count, uint32 order);
+    virtual void SetGroupVertexIndicesAndBones(uint32 group, const uint16* indices, uint32 count, const uint16* bones,
+                                               uint32 boneCount);
+    virtual void AddTransform(const cTransform& transform);
+    virtual void SetSubsetMesh(uint32 index, cIGZUnknown* mesh);
+    virtual void ClearLinkages();
+    virtual void ClearElements();
+    virtual void ClearGroups();
+    virtual cElementHeader GetElementHeader(uint32 index);
+    virtual cLinkageHeader GetLinkageHeader(uint32 index);
+    virtual cElementRange<unsigned short> GetLinkageElements(uint32 index);
+    virtual bool LinkageHas(uint32 linkage, uint32 which);
+    virtual cGroupInfo GetGroupInfo(uint32 group);
+    virtual cElementRange<unsigned short> GetGroupVertexIndices(uint32 group);
+    virtual cElementRange<unsigned short> GetGroupBones(uint32 group);
+    virtual cTransform GetTransform(uint32 index);
+    virtual cIGZUnknown* GetSubsetMesh(uint32 index);
+    virtual void CopyLinkageTo(uint32 linkage, cIGeometryDataContainer* other, uint32 destLinkage);
+    virtual void CopyGroupTo(uint32 group, cIGeometryDataContainer* other, uint32 unknown);
+
+    std::vector<cElement> mElements;                          // guess
+    std::vector<cLinkage> mLinkages;                          // guess
+    std::vector<cGroup> mGroups;                              // guess
+    std::vector<cTransform> mTransforms;                      // guess
+    std::vector<uint32> mUnknown60;                           // guess
+    std::vector<cRZAutoRefCount<cIGZUnknown> > mSubsetMeshes;  // guess
+    uint32 mUnknown78;                                        // guess
+};
+
+bool cGeometryDataContainer::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x5bafb147) return cSGResource::QueryInterface(id, out);
+    *out = static_cast<cIGeometryDataContainer*>(this);
+    static_cast<cISGResource&>(*this).AddRef();
+    return true;
+}
+
+void cGeometryDataContainer::SetLinkageElement(uint32 linkage, uint32 element, uint16 value) {
+    mLinkages[linkage].mElements[element] = value;
+}
+
+void cGeometryDataContainer::SetLinkageReferencedSize(uint32 linkage, uint32 size) {
+    cLinkage& entry = mLinkages[linkage];
+    entry.mHeader.mReferencedSize = size;
+    entry.mAliases0.clear();
+    entry.mAliases1.clear();
+    entry.mAliases2.clear();
+}
+
+void cGeometryDataContainer::SetLinkageAliases(uint32 linkage, uint32 which, const uint16* aliases, uint32 count) {
+    switch (which) {
+        case 0:
+            mLinkages[linkage].mAliases0.resize(count);
+            std::copy(aliases, aliases + count, mLinkages[linkage].mAliases0.begin());
+            break;
+        case 1:
+            mLinkages[linkage].mAliases1.resize(count);
+            std::copy(aliases, aliases + count, mLinkages[linkage].mAliases1.begin());
+            break;
+        case 2:
+            mLinkages[linkage].mAliases2.resize(count);
+            std::copy(aliases, aliases + count, mLinkages[linkage].mAliases2.begin());
+            break;
+    }
+}
+
+void cGeometryDataContainer::ClearLinkageAliases(uint32 linkage, uint32 which) {
+    switch (which) {
+        case 0:
+            mLinkages[linkage].mAliases0.clear();
+            break;
+        case 1:
+            mLinkages[linkage].mAliases1.clear();
+            break;
+        case 2:
+            mLinkages[linkage].mAliases2.clear();
+            break;
+    }
+}
+
+void cGeometryDataContainer::ReserveGroups(uint32 count) {
+    mGroups.reserve(count);
+}
+
+void cGeometryDataContainer::SetGroupVertexIndicesAndDrawOrder(uint32 group, const uint16* indices, uint32 count,
+                                                               uint32 order) {
+    SetGroupVertexIndices(group, indices, count);
+    mGroups[group].mInfo.mDrawOrder = order;
+}
+
+void cGeometryDataContainer::SetGroupVertexIndicesAndBones(uint32 group, const uint16* indices, uint32 count,
+                                                           const uint16* bones, uint32 boneCount) {
+    SetGroupVertexIndices(group, indices, count);
+    mGroups[group].mInfo.mBoneCount = boneCount;
+    mGroups[group].mBones.resize(boneCount);
+    memmove(&*mGroups[group].mBones.begin(), bones, boneCount * sizeof(uint16));
+}
+
+void cGeometryDataContainer::AddTransform(const cTransform& transform) {
+    mTransforms.push_back(transform);
+}
+
+void cGeometryDataContainer::ClearLinkages() {
+    mLinkages.clear();
+}
+
+void cGeometryDataContainer::ClearElements() {
+    mElements.clear();
+}
+
+void cGeometryDataContainer::ClearGroups() {
+    mGroups.clear();
+}
+
+cElementHeader cGeometryDataContainer::GetElementHeader(uint32 index) {
+    return mElements[index].mHeader;
+}
+
+cLinkageHeader cGeometryDataContainer::GetLinkageHeader(uint32 index) {
+    return mLinkages[index].mHeader;
+}
+
+cElementRange<unsigned short> cGeometryDataContainer::GetLinkageElements(uint32 index) {
+    std::vector<uint16>& elements = mLinkages[index].mElements;
+    uint16* begin = 0;
+    if (!elements.empty()) begin = &elements[0];
+    uint16* end = begin + elements.size();
+    return cElementRange<unsigned short>(new cRZMemPtrIterator<unsigned short>(begin),
+                                         new cRZMemPtrIterator<unsigned short>(end));
+}
+
+cGroupInfo cGeometryDataContainer::GetGroupInfo(uint32 group) {
+    cGroupInfo info = mGroups[group].mInfo;
+    info.mName = mGroups[group].mName.c_str();
+    return info;
+}
+
+cElementRange<unsigned short> cGeometryDataContainer::GetGroupVertexIndices(uint32 group) {
+    std::vector<uint16>& indices = mGroups[group].mVertexIndices;
+    uint16* begin = 0;
+    if (!indices.empty()) begin = &indices[0];
+    uint16* end = begin + indices.size();
+    return cElementRange<unsigned short>(new cRZMemPtrIterator<unsigned short>(begin),
+                                         new cRZMemPtrIterator<unsigned short>(end));
+}
+
+cElementRange<unsigned short> cGeometryDataContainer::GetGroupBones(uint32 group) {
+    std::vector<uint16>& bones = mGroups[group].mBones;
+    uint16* begin = 0;
+    if (!bones.empty()) begin = &bones[0];
+    uint16* end = begin + bones.size();
+    return cElementRange<unsigned short>(new cRZMemPtrIterator<unsigned short>(begin),
+                                         new cRZMemPtrIterator<unsigned short>(end));
+}
+
+cTransform cGeometryDataContainer::GetTransform(uint32 index) {
+    return mTransforms[index];
+}
+
+void cGeometryDataContainer::CopyLinkageTo(uint32 linkage, cIGeometryDataContainer* other, uint32 destLinkage) {
+    cGeometryDataContainer* container = static_cast<cGeometryDataContainer*>(other);
+    container->mLinkages[destLinkage] = mLinkages[linkage];
+}
+
+}  // namespace nGZSceneGraph
