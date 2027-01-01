@@ -9107,6 +9107,15 @@
   },
   "profile": "cpp_size"
  },
+ "src/GZ/cNamespaceCommand.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cNamespaceCommand@nGZCommandParser@@UAEXPAVcICommandArguments@2@@Z": "a0b01910",
+   "?Method09@cNamespaceCommand@nGZCommandParser@@UAEXXZ": "a0b03e30"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cOutputBackEnd.cpp": {
   "category": "game",
   "functions": {
@@ -38367,6 +38376,17 @@
   },
   "profile": "cpp"
  },
+ "src/sg/cAnimColorScalarAlpha.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcAnimColorScalarAlpha@nGZSceneGraph@@UAEPAXI@Z": "a0abe870",
+   "?EqualParams@cAnimColorScalarAlpha@nGZSceneGraph@@UAE_NPBV12@@Z": "a0ac51a0",
+   "?HashParams@cAnimColorScalarAlpha@nGZSceneGraph@@UAEIXZ": "a0ac34b0",
+   "?SetAnimation@cAnimColorScalarAlpha@nGZSceneGraph@@UAEXMMMMI@Z": "a0ac61a0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cAnimPathsAndHandlers.cpp": {
   "category": "game",
   "functions": {
@@ -38413,6 +38433,21 @@
    "?InstanceAndResource@cIAnimResourceConst@nGZSceneDBAnim@@UAEPAXPAX@Z": "a0a10d70",
    "?RecordWord0AsFloat@cIAnimResourceConst@nGZSceneDBAnim@@UAEMXZ": "a0a11190",
    "?TargetIndex@cIAnimResourceConst@nGZSceneDBAnim@@UAEHPAX@Z": "a0a12600"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/sg/cAnimatedTextureMatrix.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcAnimatedTextureMatrix@nGZSceneGraph@@UAEPAXI@Z": "a0abe890",
+   "?Apply@cAnimatedTextureMatrix@nGZSceneGraph@@UAEXPAUcMatrixApplyContext@@M@Z": "a0abec90",
+   "?EqualParams@cAnimatedTextureMatrix@nGZSceneGraph@@UAE_NPBV12@@Z": "a0ac51d0",
+   "?HashParams@cAnimatedTextureMatrix@nGZSceneGraph@@UAEIXZ": "a0ac34d0",
+   "?SetCenter@cAnimatedTextureMatrix@nGZSceneGraph@@UAEXPBUcVec2@@@Z": "a0ac63e0",
+   "?SetRotation@cAnimatedTextureMatrix@nGZSceneGraph@@UAEXMMMMI@Z": "a0ac64f0",
+   "?SetTranslation@cAnimatedTextureMatrix@nGZSceneGraph@@UAEXMMPBUcVec2@@0I@Z": "a0ac66b0",
+   "?Slot12@cAnimatedTextureMatrix@nGZSceneGraph@@UAEXPAUcMatrixApplyContext@@M@Z": "a0ac1660"
   },
   "locals": {},
   "profile": "cpp"
