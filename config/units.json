@@ -27535,7 +27535,8 @@
    "?SetObject@cShadow@nTSSG@@UAEXPAVcIShadowedObject@@@Z": "a0356950",
    "?Show@cShadow@nTSSG@@UAEXXZ": "a03545e0",
    "?Shutdown@cShadow@nTSSG@@UAE_NXZ": "a03569e0",
-   "?Suspend@cShadow@nTSSG@@UAEXXZ": "a0356b10"
+   "?Suspend@cShadow@nTSSG@@UAEXXZ": "a0356b10",
+   "?UnbindMaterials@cShadow@nTSSG@@QAEXXZ": "a0356a20"
   },
   "locals": {},
   "profile": "cpp_ob1"

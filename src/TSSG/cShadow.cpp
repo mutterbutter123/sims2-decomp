@@ -290,19 +290,24 @@ void cShadow::RestoreMaterials() {
     }
 }
 
-// Not matching yet
 void cShadow::UnbindMaterials() {
     if (mBound) {
-        cShadowSubset* subset = mSubsets;
-        for (int i = 0; i < 6; i++, subset++) {
-            if (subset->mTextSize) {
+        int i = 0;
+        char* p = (char*)mSubsets + 0x18;  // anchor the loop pointer at the first subset's capacity field
+        do {
+            uint32* textSize = (uint32*)(p - 4);
+            uint32* textCapacity = (uint32*)p;
+            char** textBuf = (char**)(p - 0x14);
+            if (*textSize) {
                 BindMaterial(i, true, false);
-                subset->mTextSize = 0;
-                char* text = subset->mTextBuf;
-                if (subset->mTextCapacity > 15) text = subset->mText;
+                *textSize = 0;
+                char* text = (char*)textBuf;
+                if (*textCapacity > 15) text = *textBuf;
                 text[0] = 0;
             }
-        }
+            i++;
+            p += 0x20;
+        } while (i < 6);
         mBound = false;
     }
 }
