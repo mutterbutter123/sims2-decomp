@@ -277,7 +277,6 @@ public:
     std::vector<cTSOverlaysToDraw> mToDraw;  // guess
 };
 
-// Not matching yet
 cTSOverlayManager::cTSOverlayManager()
     : mInitialized(false), mDirty(true), mUnknown12(false), mUnknown13(true), mX(0.0f), mY(0.0f), mWidth(0),
       mHeight(0), mScale(0.0f), mInverseScale(0.0f), mNumOverlays(0), mNumDecals(0) {}
