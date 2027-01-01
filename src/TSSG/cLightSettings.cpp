@@ -28,12 +28,14 @@ public:
 
 class cLightSettings : public cILightSettings, public cRZUnknown {
 public:
+    cLightSettings();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void Clear();
 
     typedef std::map<int, int, std::less<int>, cRZAllocator<std::pair<const int, int> > > tValueMap;
     tValueMap mValues0c;  // 0x0c, guess
     tValueMap mValues14;  // 0x14, guess
+    char mPadding0[0x2c];  // guess: only the size is known
 };
 
 bool cLightSettings::QueryInterface(uint32 id, void** out) {
