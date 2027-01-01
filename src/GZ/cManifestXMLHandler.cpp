@@ -30,13 +30,12 @@ struct cManifestElement {  // guess
 
     long mType;       // guess
     cRZString mText;  // guess
-    char mUnknown24[8];  // guess
+    std::map<cRZString, cRZString> mAttributes;  // guess
 };
 
-// guess: element type for the two string-list members below. It only needs a non-trivial
-// destructor so the compiler emits a container-destructor call for each member.
-struct cManifestString {  // guess
-    cRZString mText;  // guess
+// guess: layout-compatible wrapper for the string elements so their container helper has its own symbol.
+struct cManifestString {
+    cRZString mText;
 };
 
 class cManifestXMLHandler : public cIGZExpatContentHandler,
@@ -52,6 +51,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool StartElement(const char* name, const char** attributes, void* a, void* b);
+    virtual bool EndElement(const char* name);
     virtual bool Characters(const char* text, uint32 length);
     virtual ~cManifestXMLHandler();
 
@@ -112,6 +112,28 @@ uint32 cManifestXMLHandler::Release() {
 bool cManifestXMLHandler::StartElement(const char* name, const char** attributes, void* a, void* b) {
     long type = GetElementType(name);
     mStack.push_back(cManifestElement(type, attributes));
+    return true;
+}
+
+bool cManifestXMLHandler::EndElement(const char* name) {
+    cManifestElement& element = mStack.back();
+    switch (GetElementType(name)) {
+    case 1: {
+        std::map<cRZString, cRZString>::iterator it;
+        {
+            cRZString idKey("uContentId");
+            it = element.mAttributes.find(idKey);
+        }
+        mStringsOne.push_back(reinterpret_cast<const cManifestString&>(it->second));
+        {
+            cRZString verKey("uContentVer");
+            it = element.mAttributes.find(verKey);
+        }
+        mStringsTwo.push_back(reinterpret_cast<const cManifestString&>(it->second));
+        break;
+    }
+    }
+    mStack.pop_back();
     return true;
 }
 
