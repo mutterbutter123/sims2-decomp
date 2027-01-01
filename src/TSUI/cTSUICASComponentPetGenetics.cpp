@@ -229,6 +229,16 @@ public:
 // The constructor writes no table for this interface, so it holds no data.
 class cITSUICASComponentPetGenetics {};  // guess
 
+// The genetics panel keeps a second genetics sub-object at offset 0xf8 of the
+// whole component. Its vtable slot 3 hands back the window that owns the
+// secondary tab group.
+class cITSUICASComponentPetGeneticsSub : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* GetParentWindow();  // guess, slot 3 (after QueryInterface/AddRef/Release)
+};
+
+bool CheckWindowChild(cIGZWin* window, uint32 id);  // guess
+
 class cTSUICASComponentPetGenetics : public cTSUICASComponent, public cITSUICASComponentPetGenetics {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -290,6 +300,13 @@ void cTSUICASComponentPetGenetics::NotifyPanels(uint32 event) {
             mFirstTabs.SetBit(id, true, true);
         }
     }
+}
+
+bool cTSUICASComponentPetGenetics::IsSecondParent() {
+    // The secondary genetics sub-object lives at offset 0xf8 of the component.
+    cITSUICASComponentPetGeneticsSub* sub =
+        reinterpret_cast<cITSUICASComponentPetGeneticsSub*>(reinterpret_cast<char*>(this) + 0xf8);
+    return CheckWindowChild(sub->GetParentWindow(), 0xca1);
 }
 
 }  // namespace nTSUICAS
