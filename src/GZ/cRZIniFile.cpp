@@ -252,7 +252,6 @@ bool cRZIniFile::WriteBinaryEntry(const cRZString& section, const cRZString& key
     return result;
 }
 
-// Not matching yet.
 bool cRZIniFile::EnumEntries(const cRZString& section, tIniEntryCallback callback, void* context) {
     if (!mbSectionsLoaded && !LoadSectionNames(false)) {
         if (!mbLeaveOpen)
