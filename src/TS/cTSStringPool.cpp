@@ -47,7 +47,7 @@ public:
 
     virtual bool IsConfigFlagSet(tConfigFlags flag) = 0;
     virtual void SetConfigFlag(tConfigFlags flag) = 0;
-    virtual void GarbageCollect() = 0;
+    virtual uint32 GarbageCollect() = 0;
     virtual const char* GetSharedString(const char* text) = 0;  // guess
     virtual void ReleaseSharedString(const char* text) = 0;     // guess
     virtual cStringHandle GetHandle(const char* text) = 0;      // guess
@@ -61,7 +61,7 @@ public:
     virtual uint32 Release();
     virtual bool IsConfigFlagSet(tConfigFlags flag);
     virtual void SetConfigFlag(tConfigFlags flag);
-    virtual void GarbageCollect();
+    virtual uint32 GarbageCollect();
     virtual const char* GetSharedString(const char* text);
     virtual void ReleaseSharedString(const char* text);
     virtual cStringHandle GetHandle(const char* text);
@@ -90,12 +90,10 @@ bool cTSStringPool::IsConfigFlagSet(tConfigFlags flag) { return (mConfigFlags & 
 
 void cTSStringPool::SetConfigFlag(tConfigFlags flag) { mConfigFlags |= flag; }
 
-// Not matching yet
-void cTSStringPool::GarbageCollect() {
-    int count = 0;
-    tStringMap::iterator it, end;
-    it = mStrings.begin();
-    end = mStrings.end();
+uint32 cTSStringPool::GarbageCollect() {
+    uint32 count = 0;
+    tStringMap::iterator end = mStrings.end();
+    tStringMap::iterator it = mStrings.begin();
     while (it != end) {
         if (it->second.mRefCount == 0) {
             char* text = it->second.mString;
@@ -106,6 +104,7 @@ void cTSStringPool::GarbageCollect() {
             ++it;
         }
     }
+    return count;
 }
 
 // Not matching yet
