@@ -173,6 +173,7 @@
  "??$_Assign_counted_range@PAE@?$vector@EV?$allocator@E@std@@@std@@AAEXPAEI@Z": "a041bb70",
  "??$_Assign_counted_range@PAF@?$vector@FV?$allocator@F@std@@@std@@AAEXPAFI@Z": "a0483600",
  "??$_Assign_counted_range@PAG@?$vector@IV?$allocator@I@std@@@std@@AAEXPAGI@Z": "a06ec10b",
+ "??$_Assign_counted_range@PAG@?$vector@JV?$allocator@J@std@@@std@@AAEXPAGI@Z": "a06ec10b",
  "??$_Assign_counted_range@PAH@?$vector@HV?$allocator@H@std@@@std@@AAEXPAHI@Z": "a04837c0",
  "??$_Assign_counted_range@PAPAVcITSWantInstance@@@?$vector@PAVcITSWantInstance@@V?$allocator@PAVcITSWantInstance@@@std@@@std@@AAEXPAPAVcITSWantInstance@@I@Z": "a0483930",
  "??$_Assign_counted_range@PAU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@AAEXPAU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@1@I@Z": "a09741ab",
