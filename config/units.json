@@ -15334,6 +15334,7 @@
    "?Camera17@cTSCameraGenericController@@$4PPPPPPPM@DPA@AEXXZ": "a035a596",
    "?Camera18@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXXZ": "a035a4e9",
    "?ClampDistanceAlongCurve@cTSCameraSmoothSims1Controller@@UAEMM@Z": "a0b46e90",
+   "?ClassId@cTSCameraSmoothSims1Controller@@SAIXZ": "a0b48080",
    "?CurrentDistance@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEMXZ": "a035a3bd",
    "?CurrentDistance@cTSCameraSmoothSims1Controller@@UAEMXZ": "a0b46ec0",
    "?CurrentFarClip@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEMXZ": "a035a3c5",
@@ -15354,6 +15355,7 @@
    "?GetSavedCamera@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEABUtSavedCameraPosition@@XZ": "a035a5a4",
    "?GetSavedCamera@cTSCameraSmoothSims1Controller@@UAEABUtSavedCameraPosition@@XZ": "a0b48090",
    "?HandleRequest@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AE_NKKABUcIEventHeader@nGZEvent@@@Z": "a035a5c3",
+   "?InheritedSmoothSims1Attributes@@YAAAV?$map@KUcAttributeInfo@nGZEvent@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUcAttributeInfo@nGZEvent@@@std@@@4@@std@@XZ": "a0b49310",
    "?MatchThisControllerWith@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXPBVcIViewerRefNode@nGZSceneGraph@@@Z": "a035a62e",
    "?NumAttributes@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEIXZ": "a035a644",
    "?NumAttributes@cTSCameraSmoothSims1Controller@@UAEIXZ": "a0b49a90",
@@ -15376,6 +15378,7 @@
    "?SetClipPlanes@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXABV?$vector@MV?$cRZAllocator@M@@@std@@0@Z": "a035aa36",
    "?SetClipPlanes@cTSCameraSmoothSims1Controller@@UAEXABV?$vector@MV?$cRZAllocator@M@@@std@@0@Z": "a0b4b580",
    "?SetCurrentDiscreteOrientation@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXK@Z": "a035aa3e",
+   "?SetCurrentDiscreteOrientation@cTSCameraSmoothSims1Controller@@UAEXK@Z": "a0b4b5b0",
    "?SetCurrentZoomLevel@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXK@Z": "a035aa46",
    "?SetEdgeConstraints@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXMMMM@Z": "a035aa4e",
    "?SetEdgeConstraints@cTSCameraSmoothSims1Controller@@UAEXMMMM@Z": "a0b4b640",
@@ -15412,7 +15415,8 @@
    "?ZoomInterpolationParamsFromDistanceAlongCurve@cTSCameraSmoothSims1Controller@@UAEXPAK0PAMM@Z": "a0b4d1c0",
    "?ZoomRange@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AE_NAAM0@Z": "a035ab08",
    "?ZoomRange@cTSCameraSmoothSims1Controller@@UAE_NAAM0@Z": "a0b4d250",
-   "?_Xlength@?$vector@KV?$allocator@K@std@@@std@@CAXXZ": "a01443b0"
+   "?_Xlength@?$vector@KV?$allocator@K@std@@@std@@CAXXZ": "a01443b0",
+   "?deallocate@?$cRZAllocator@M@@QAEXPAMI@Z": "a0197100"
   },
   "locals": {
    "__ehhandler$??1cTSCameraSmoothSims1Controller@@UAE@XZ": "a0d69ff0",
