@@ -7,6 +7,10 @@ struct cRZRect;
 
 extern "C" __declspec(dllimport) int __stdcall PostMessageA(void* window, unsigned int message,
                                                            unsigned int wParam, long lParam);
+extern "C" __declspec(dllimport) int __stdcall SetWindowPos(void* window, void* insertAfter,
+    long x, long y, long cx, long cy, unsigned int flags);
+
+void* gCanvasHwnd;
 
 namespace nGZEvent {
 
@@ -75,7 +79,7 @@ public:
     virtual void Canvas08();
     virtual void Canvas09();
     virtual void Canvas10();
-    virtual void Canvas11();
+    virtual void SetRect(long left, long top, long right, long bottom);
     virtual cRZRect* GetClientRect(cRZRect* rect);
     virtual void Canvas13();
     virtual void Canvas14();
@@ -86,13 +90,13 @@ public:
     virtual void Canvas19();
     virtual void Canvas20();
     virtual bool PostWindowMessage(cIGZCanvasMessage* message);
-    virtual void Canvas22();
+    virtual void** GetHwndCell();
 };
 
 class cIGZCanvasW32 : public cIGZUnknown {
 public:
     virtual void W3203();
-    virtual void* GetWindowHandle();
+    virtual void* GetHwnd();
 };
 
 class cIGZCanvasMessaging : public cIGZUnknown {};
@@ -113,6 +117,8 @@ public:
     virtual cRZRect* GetClientRect(cRZRect* rect);
     virtual void SetTitle(cIGZString* title);
     virtual bool PostWindowMessage(cIGZCanvasMessage* message);
+    virtual void** GetHwndCell();
+    virtual void SetRect(long left, long top, long right, long bottom);
     uint32 GetEventCount();
 
     char mUnknown18[5];          // guess
@@ -121,6 +127,16 @@ public:
     cIGZWin* mWindow;            // guess
     cIGZWin* mMessageServer;     // guess
 };
+
+void cGZCanvas::SetRect(long left, long top, long right, long bottom) {
+    void* hwnd = static_cast<cIGZCanvasW32&>(*this).GetHwnd();
+    SetWindowPos(hwnd, 0, left, top, right - left, bottom - top, 0x14);
+}
+
+void** cGZCanvas::GetHwndCell() {
+    gCanvasHwnd = static_cast<cIGZCanvasW32&>(*this).GetHwnd();
+    return &gCanvasHwnd;
+}
 
 // Not matching yet
 bool cGZCanvas::QueryInterface(uint32 id, void** out) {
@@ -188,7 +204,7 @@ bool cGZCanvas::PostWindowMessage(cIGZCanvasMessage* message) {
     if (message->MessageSize() < 3)
         return false;
     uint32* words = message->MessageWords();
-    return PostMessageA(static_cast<cIGZCanvasW32&>(*this).GetWindowHandle(), words[0], words[1],
+    return PostMessageA(static_cast<cIGZCanvasW32&>(*this).GetHwnd(), words[0], words[1],
                         words[2]) != 0;
 }
 
