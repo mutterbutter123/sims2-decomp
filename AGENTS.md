@@ -64,7 +64,8 @@ Without it, stop and ask before the first public step.
    inlining. Remove unused files and address preflight warnings before pushing.
    Stop after about five unsuccessful attempts on a function and leave it out.
    Report findings in words, never with instructions or bytes from the game.
-6. Before submission, merge upstream main, commit the intended changes, then run
+6. Before submission, merge upstream main and run `python tools/tidy.py`. It removes classes nothing uses, wrong
+   "Not matching yet" labels and byte order marks from your sources. Commit the intended changes, then run
    `python tools/preflight.py --submit NUMBER ...` with all task claim numbers.
    This rechecks claims, settings, additions and losses, runs source rules and rebuilds against upstream main.
    Recording can also add identical or library functions beside yours. That's fine unless someone else reserved them.

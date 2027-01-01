@@ -41,7 +41,7 @@ jobs:
       - name: Test function reservations
         run: python tools/test_claim.py && python tools/test_targets.py && python tools/test_preflight.py && python tools/test_reference.py && python tools/test_ts2.py && python tools/test_body_review.py
       - name: Source rules
-        run: python tools/test_check_rules.py && python tools/check_rules.py
+        run: python tools/test_check_rules.py && python tools/test_tidy.py && python tools/check_rules.py
       - name: Test regression and review policy
         run: python tools/test_policy.py && python tools/test_reviewer_policy.py && python tools/test_rounds.py && python tools/test_queue_policy.py && python tools/test_reuse.py
       - name: Get main's build for unchanged files

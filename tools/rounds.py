@@ -70,8 +70,9 @@ def watch(number):
 
 def submit(base, branch, args):
     head = pf.git("rev-parse", "HEAD").decode().strip()
-    from body_review import check
+    from body_review import check, throws
     check(base)
+    throws(base)
     added = pf.additions(base)
     diff = pf.git("diff", "--no-ext-diff", "--no-textconv", "--no-renames", base, head)
     stats = pf.git("diff", "--numstat", "--no-renames", base, head).splitlines()

@@ -79,6 +79,15 @@ def additions(base):
     return {f"{n:08x}" for n in new-old}
 
 
+def check_size(base):
+    from pr_policy import oversized
+    diff = git("diff", "--no-ext-diff", "--no-textconv", "--no-renames", base, "HEAD")
+    rows = [row.split(b"\t")[0] for row in git("diff", "--numstat", "--no-renames", base, "HEAD").splitlines()]
+    require(not oversized(sum(int(n) for n in rows if n.isdigit()), len(rows), len(diff)),
+            f"Too large for the automatic review ({len(rows)} files, {len(diff):,} bytes). "
+            "Stay under 3,000 added lines, 31 files and 120,000 bytes: split it.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -93,8 +102,10 @@ def main():
         done = {f"{n:08x}" for n in addresses(units_at(base))}
         require(not held & done, "An active claim is already matched upstream. Reconcile it first.")
     elif args.submit:
-        from body_review import check
+        from body_review import check, throws
         check(base)
+        throws(base)
+        check_size(base)
         added = additions(base)
         verify_claims(args.submit, added)
         check_pending(added)
