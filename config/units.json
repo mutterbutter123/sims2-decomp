@@ -3241,6 +3241,37 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZLegacyControlApply.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cRZString@@QAE@XZ": "a0144f5b",
+   "?ApplyBitmapAttributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a0864376",
+   "?ApplyComboAttributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a0865043",
+   "?ApplyFlatRectAttributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a08674f6",
+   "?ApplyFoldersAttributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a08676ea",
+   "?ApplyListBoxAttributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a0868e93",
+   "?ApplyOutlineAttributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a086a2a5",
+   "?ApplyScrollbar2Attributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a086a4a8",
+   "?ApplyScrollbarAttributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a086a820",
+   "?ApplySliderAttributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a086aa7f",
+   "?ApplyTextAttributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a086b2be",
+   "?ApplyTextTickerAttributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a086be58",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "_sscanf": "a0242ec5"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZLogFileOutputBackEnd.cpp": {
   "category": "game",
   "functions": {
