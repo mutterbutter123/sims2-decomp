@@ -26746,11 +26746,22 @@
   "functions": {
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@JPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@J@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@JPAX@std@@@1@PAU?$_Tree_node@JPAX@1@@Z": "a015abe0",
    "?Advance@cLightMapManager@nTSSG@@UAEXM@Z": "a02c7540",
+   "?ComputeInsets@cLightMapManager@nTSSG@@QAEXXZ": "a02c80f0",
+   "?CutoutSubsetName@nTSSG@@YGXPAX@Z": "a025f210",
+   "?FenceManagerClassId@nTSSG@@YAIXZ": "a0307c10",
+   "?FloorManagerClassId@nTSSG@@YAIXZ": "a030eff0",
    "?GetFloorRect@cLightMapManager@nTSSG@@UAE_NABUcFloorTile@2@AAH1111@Z": "a02c72d0",
    "?GetImage@cLightMapManager@nTSSG@@UAEPAVcIGZImage@@IH@Z": "a02c7660",
    "?GetWallRect@cLightMapManager@nTSSG@@UAE_NABUcWallKey@2@AAH1111@Z": "a02c8aa0",
+   "?IsNoCeilingDataId@nTSSG@@YA_NI@Z": "a025dcf0",
+   "?LotImposterClassId@nTSSG@@YAIXZ": "a036d100",
    "?Reload@cLightMapManager@nTSSG@@UAEXXZ": "a02c7bb0",
-   "?Update@cLightMapManager@nTSSG@@UAEXXZ": "a02c7cd0"
+   "?RoofKindIsGreenhouse@nTSSG@@YA_NH@Z": "a07e1d90",
+   "?TerrainSnowManagerClassId@nTSSG@@YAIXZ": "a031b2e0",
+   "?UnregisterRenderTargetResources@@YAXXZ": "a0cbf720",
+   "?Update@cLightMapManager@nTSSG@@UAEXXZ": "a02c7cd0",
+   "?WindowStyle@nTSSG@@YAXPAVcIGZWin@@@Z": "a03726f0",
+   "?clear@?$_Tree@V?$_Tset_traits@JU?$less@J@std@@V?$allocator@J@2@$0A@@std@@@std@@QAEXXZ": "a020a780"
   },
   "locals": {},
   "profile": "cpp_ob1"
