@@ -1,6 +1,7 @@
 """Refuse source tricks that force the right bytes instead of finding the original code (see CONTRIBUTING.md).
 
   python tools/check_rules.py            fail if a file has more of them than config/rule_exceptions.json allows
+  python tools/check_rules.py --sort     put config/units.json and config/symbols.json back in order
   python tools/check_rules.py --lower    lower the recorded numbers after some were removed (never raises them)
 """
 import json
@@ -66,6 +67,21 @@ def unusable(root=ROOT):
     return bad
 
 
+def unsorted(root=ROOT):
+    """Recording functions sorts these files, so an unsorted one makes the next contribution too large to review."""
+    for name in ("units.json", "symbols.json"):
+        text = (root / "config" / name).read_text(encoding="utf8")
+        if text != json.dumps(json.loads(text), indent=1, sort_keys=True) + "\n":
+            yield f"config/{name}: entries are out of order. Run python tools/check_rules.py --sort."
+
+
+def sort_config(root=ROOT):
+    for name in ("units.json", "symbols.json"):
+        path = root / "config" / name
+        data = json.loads(path.read_text(encoding="utf8"))
+        path.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", encoding="utf8", newline="\n")
+
+
 def excess(found, known):
     return [(f, name, n, known.get(f, {}).get(name, 0)) for f, c in found.items() for name, n in c.items()
             if n > known.get(f, {}).get(name, 0)]
@@ -83,7 +99,9 @@ def main():
     bad = excess(found, known)
     for f, name, n, allowed in bad:
         print(f"ERROR: {f}: {name} is not allowed ({n} found, {allowed} known). See CONTRIBUTING.md.")
-    files = unusable()
+    if "--sort" in sys.argv:
+        sort_config()
+    files = unusable() + list(unsorted())
     for line in files:
         print("ERROR:", line)
     if bad or files:
