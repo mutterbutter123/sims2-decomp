@@ -156,7 +156,17 @@ public:
     cTSProductDeckFoundation();
     virtual ~cTSProductDeckFoundation();
     virtual bool QueryInterface(uint32 id, void** out);
-    uint32 mUnknownDeckFoundation[32];  // guess
+    uint32 mKind;                    // 0x108  guess
+    uint32 mDeckFoundationId;        // 0x10c  guess
+    uint32 mWallStyleId;             // 0x110  guess
+    cRZString mFloorPatternName;     // 0x114  guess
+    cRZString mSupportObjectName;    // 0x134  guess
+    cRZString mUpperSupportObjectName;  // 0x154  guess
+    uint32 mSupportObjectGuid;       // 0x174  guess
+    uint32 mUpperSupportObjectGuid;  // 0x178  guess
+    int mSupportSpacing;             // 0x17c  guess
+    uint32 mSupportLayout;           // 0x180  guess
+    uint32 mVariant;                 // 0x184  guess
 };
 
 class cITSProductTerrainSculptBrush : public virtual cITSProductStringID {
@@ -292,6 +302,8 @@ cTSProductModularStairs::cTSProductModularStairs() {}
 cTSProductFireplace::cTSProductFireplace() {}
 
 cTSProductDeckFoundation::cTSProductDeckFoundation() {}
+
+cTSProductDeckFoundation::~cTSProductDeckFoundation() {}
 
 cTSProductTerrainSculptBrush::cTSProductTerrainSculptBrush() {}
 
