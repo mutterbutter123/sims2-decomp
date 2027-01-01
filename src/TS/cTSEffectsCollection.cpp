@@ -1,5 +1,6 @@
 // cTSEffectsCollection: the effect descriptions loaded from one effects file.
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include "IGZUnknown.h"
@@ -17,6 +18,21 @@ struct cTSEffectBinding {  // guess
     std::string mName;  // guess
     uint32 mFirst;  // guess
     uint32 mSecond;  // guess
+};
+
+struct cTSEffectDescription {  // guess
+    uint32 mUnknown00;
+    unsigned short mLOD;  // guess
+    char mUnknown06[0x22];
+};
+
+typedef std::unordered_multimap<std::string, int> tEffectNameMap;  // guess
+
+class cITSEffectSource;  // guess
+
+struct cTSEffectGroup {  // guess
+    std::unordered_map<std::string, uint32> mIndices;  // guess
+    std::vector<cITSEffectSource*> mSources;           // guess
 };
 
 class cITSEffectsCollection : public cIGZUnknown {
@@ -49,7 +65,10 @@ public:
     virtual void Collection11();
     virtual ~cTSEffectsCollection();
 
-    uint32 mUnknown04[15];                                 // guess
+    uint32 mUnknown04;                                     // guess
+    tEffectNameMap mEffectNames;                           // guess, 0x08
+    std::vector<cTSEffectDescription> mDescriptions;       // guess, 0x28
+    std::vector<cTSEffectGroup> mGroups;                   // guess, 0x34
     std::vector<cTSEffectBinding> mBindings;               // guess
     std::vector<cTSMessageTriggerDescription> mTriggers;   // guess
     uint32 mUnknown58;                                     // guess
@@ -82,3 +101,5 @@ void cTSEffectsCollection::AddEffectBinding(const char* name, uint32 first, uint
 void cTSEffectsCollection::AddMessageTrigger(const cTSMessageTriggerDescription& description) {
     mTriggers.push_back(description);
 }
+
+cTSEffectsCollection::~cTSEffectsCollection() {}
