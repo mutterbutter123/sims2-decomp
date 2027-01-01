@@ -241,7 +241,8 @@ public:
     virtual uint32 Release();
     virtual void Unknown03();
     virtual bool Shutdown();
-    virtual void Unknown05(); virtual void Unknown06(); virtual void Unknown07(); virtual void Unknown08();
+    virtual void SetBounds(int minX, int minY, int maxX, int maxY);  // guess
+    virtual void Unknown06(); virtual void Unknown07(); virtual void Unknown08();
     virtual void Unknown09();
     virtual bool Reset();                              // guess
     virtual void UpdateAll(uint32 a, uint32 b);        // guess
@@ -269,8 +270,9 @@ public:
     virtual cITSWallGraph* GraphForKind(int kind);                      // guess
     virtual bool HasWallId(const cWallLocator& wall);                   // guess
     virtual void Unknown42();
-    virtual bool HasFenceAt(const cWallTile& position);             // guess
-    virtual void Unknown44(); virtual void Unknown45();
+    virtual bool WallOnCellEdge(const cWallTile& position);         // guess
+    virtual bool HasWallSegment(const cWallLocator& wall);          // guess
+    virtual void Unknown45();
     virtual cWallLocator FindFence(const cWallLocator& wall);           // guess
     virtual bool HasFenceInTile(const cTSTileLocation& tile);           // guess
     virtual bool HasDiagonalInTile(const cTSTileLocation& tile);        // guess
@@ -309,6 +311,7 @@ public:
 
     int GetRoomIndex(uint32 kind);                                   // guess
     cWallSegment* FindNamedWall(const cWallLocator& wall);           // guess
+    cWallSegment* FindWallSegmentOnCellEdge(const cWallTile& position);  // guess
     void AddToPartitions(const cWallLocator& wall, uint32 kind);     // guess
     void RemoveFromPartitions(const cWallLocator& wall, uint32 kind);  // guess
     void CreateGraphs();                                             // guess
@@ -392,6 +395,21 @@ bool cPartitionManager::Shutdown() {
         pointer->Release();
     }
     return true;
+}
+
+void cPartitionManager::SetBounds(int minX, int minY, int maxX, int maxY) {
+    mMinX = minX;
+    mMinY = minY;
+    mMaxX = maxX;
+    mMaxY = maxY;
+}
+
+bool cPartitionManager::WallOnCellEdge(const cWallTile& position) {
+    return FindWallSegmentOnCellEdge(position) != 0;
+}
+
+bool cPartitionManager::HasWallSegment(const cWallLocator& wall) {
+    return FindNamedWall(wall) != 0;
 }
 
 // Not matching yet
@@ -535,7 +553,7 @@ cWallLocator cPartitionManager::FindFence(const cWallLocator& wall) {
 
 bool cPartitionManager::HasFenceInTile(const cTSTileLocation& tile) {
     cWallTile positions[2] = {cWallTile(tile, 0x20), cWallTile(tile, 0x10)};
-    return HasFenceAt(positions[0]) || HasFenceAt(positions[1]);
+    return WallOnCellEdge(positions[0]) || WallOnCellEdge(positions[1]);
 }
 
 bool cPartitionManager::HasDiagonalInTile(const cTSTileLocation& tile) {

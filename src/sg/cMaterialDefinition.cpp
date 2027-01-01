@@ -14,6 +14,7 @@ public:
     cMaterialName& operator=(const cMaterialName& other);
     void Clear();
     const char* GetName() const;  // guess
+    bool IsBusy();  // guess
 // Not matching yet
     bool operator==(const cMaterialName& other) const { return mPtr == other.mPtr; }
 // Not matching yet
@@ -74,12 +75,14 @@ public:
     virtual void AddTextureByName(const char* name);                      // guess
     virtual bool IsEqual(cIMaterialDefinition* other);                    // guess
     virtual bool IsEqualProperties(cIMaterialDefinition* other);          // guess
-    virtual void Definition19();
-    virtual void Definition20();
+    virtual const char* GetMaterialName();                                // guess
+    virtual const char* GetMaterialType();                                // guess
     virtual void Definition21();
     virtual std::pair<const char*, const char*> GetProperty(uint32 index);  // guess
     virtual const char* FindProperty(const char* name);                   // guess
     virtual const char* FindPropertyNoCase(const char* name);             // guess
+    virtual void Definition25();
+    virtual const char* GetTextureName(uint32 index);                     // guess
 };
 
 class cMaterialDefinition : public cSGResource, public cIMaterialDefinition {
@@ -100,9 +103,12 @@ public:
     virtual void AddTextureByName(const char* name);
     virtual bool IsEqual(cIMaterialDefinition* other);
     virtual bool IsEqualProperties(cIMaterialDefinition* other);
+    virtual const char* GetMaterialName();
+    virtual const char* GetMaterialType();
     virtual std::pair<const char*, const char*> GetProperty(uint32 index);
     virtual const char* FindProperty(const char* name);
     virtual const char* FindPropertyNoCase(const char* name);
+    virtual const char* GetTextureName(uint32 index);
 
     cMaterialName mName;                          // 0x30, guess
     cMaterialName mType;                          // 0x34, guess
@@ -136,7 +142,7 @@ cIMaterialDefinition* cMaterialDefinition::Clone() {
 }
 
 void cMaterialDefinition::SetMaterialName(const char* name) {
-    mName = GetMaterialName(name);
+    mName = ::GetMaterialName(name);
 }
 
 void cMaterialDefinition::ClearProperties() {
@@ -150,7 +156,7 @@ void cMaterialDefinition::SetMaterialType(const char* type) {
 
 void cMaterialDefinition::AddTextureById(uint32 id) {
     cMaterialTexture texture;
-    texture.first = GetMaterialName(GetTextureManager()->GetTextureInfo(id).mName);
+    texture.first = ::GetMaterialName(GetTextureManager()->GetTextureInfo(id).mName);
     texture.second = cSceneHandle(id);
     std::pair<std::vector<cMaterialTexture>::iterator, std::vector<cMaterialTexture>::iterator> range =
         std::equal_range(mTextures.begin(), mTextures.end(), texture.first, cMaterialEntryLess<cMaterialTexture>());
@@ -163,7 +169,7 @@ void cMaterialDefinition::AddTextureById(uint32 id) {
 
 void cMaterialDefinition::AddTextureByName(const char* name) {
     cMaterialTexture texture;
-    texture.first = GetMaterialName(name);
+    texture.first = ::GetMaterialName(name);
     std::pair<std::vector<cMaterialTexture>::iterator, std::vector<cMaterialTexture>::iterator> range =
         std::equal_range(mTextures.begin(), mTextures.end(), texture.first, cMaterialEntryLess<cMaterialTexture>());
     if (range.first == range.second) {
@@ -200,6 +206,16 @@ bool cMaterialDefinition::IsEqualProperties(cIMaterialDefinition* other) {
     return true;
 }
 
+const char* cMaterialDefinition::GetMaterialName() {
+    if (!mName.IsBusy()) return mName.GetName();
+    return 0;
+}
+
+const char* cMaterialDefinition::GetMaterialType() {
+    if (!mType.IsBusy()) return mType.GetName();
+    return 0;
+}
+
 std::pair<const char*, const char*> cMaterialDefinition::GetProperty(uint32 index) {
     return std::make_pair(mProperties[index].first.GetName(), mProperties[index].second.GetName());
 }
@@ -209,6 +225,10 @@ const char* cMaterialDefinition::FindPropertyNoCase(const char* name) {
         if (_stricmp(it->first.GetName(), name) == 0) return it->second.GetName();
     }
     return 0;
+}
+
+const char* cMaterialDefinition::GetTextureName(uint32 index) {
+    return mTextures[index].first.GetName();
 }
 
 }  // namespace nGZSceneGraph
