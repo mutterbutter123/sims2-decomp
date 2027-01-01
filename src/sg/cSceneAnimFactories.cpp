@@ -41,6 +41,7 @@ class cEventChannel :
     public cEventKeyList {
 public:
     cEventChannel();
+    virtual ~cEventChannel();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -518,5 +519,11 @@ cResourceTypeInfo cAnimScene::GetTypeInfo() {
 cResourceTypeInfo cCinematicScene::GetTypeInfo() {
     return cResourceTypeInfo(new cRZString("cCinematicScene"), 0x4d51f042, 4);
 }
+
+}  // namespace nGZSceneDBAnim
+
+namespace nGZSceneDBAnim {
+
+cEventChannel::~cEventChannel() {}
 
 }  // namespace nGZSceneDBAnim

@@ -1,6 +1,7 @@
 // Factory functions of classes that are only constructed here: allocate and construct one object.
 // Class names come from the vtable each constructor writes, sizes from the operator new argument.
 #include "IGZUnknown.h"
+#include "cSGStream.h"
 
 namespace nGZSceneDBAnim {
 
@@ -202,9 +203,14 @@ class cSceneNode : public virtual cISGResource {
 public:
     cSceneNode();
     static cSceneNode* Create();  // guess
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
 
-    char mUnknown00[0xe4];  // guess: only the size is known
+    char mUnknown00[0xe0];  // guess: only the size is known
 };
+
+cResourceTypeInfo cSceneNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cSceneNode"), 0x25232b11, 4);
+}
 
 cSceneNode* cSceneNode::Create() {
     return new cSceneNode;
@@ -214,9 +220,14 @@ class cResourceNode : public virtual cISGResource {
 public:
     cResourceNode();
     static cResourceNode* Create();  // guess
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
 
-    char mUnknown00[0x5c];  // guess: only the size is known
+    char mUnknown00[0x58];  // guess: only the size is known
 };
+
+cResourceTypeInfo cResourceNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cResourceNode"), 0xe519c933, 7);
+}
 
 cResourceNode* cResourceNode::Create() {
     return new cResourceNode;

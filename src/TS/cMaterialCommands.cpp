@@ -75,6 +75,16 @@ public:
     char mData[0x3c];  // guess
 };
 
+bool cBlockCommand::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id == 1 || id == 0xaada39c7 || id == 0xcada39cd) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
 template <class T>
 class cBlockCommandT : public cBlockCommand {
 public:

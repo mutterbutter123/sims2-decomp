@@ -101,7 +101,12 @@ public:
 
 class cTSUICASComponentPetCoatLayer;  // guess
 
-class cTSUICASComponentPetCoatLayerThumbnail : public cIGZUnknown {  // guess
+class cTSWinProcGridThumbnail : public cIGZUnknown {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+};
+
+class cTSUICASComponentPetCoatLayerThumbnail : public cTSWinProcGridThumbnail {  // guess
 public:
     cTSUICASComponentPetCoatLayerThumbnail();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -142,6 +147,14 @@ bool cTSUICASComponentPetCoatLayersGrid::PopulateCell(void* cell, uint32 index) 
 
 void* cTSUICASComponentPetCoatLayersGrid::CreateThumbnail() {
     return new cTSUICASComponentPetCoatLayerThumbnail;
+}
+
+bool cTSUICASComponentPetCoatLayerThumbnail::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x115b2117) return cTSWinProcGridThumbnail::QueryInterface(id, out);
+    *out = this;
+    AddRef();
+    return true;
 }
 
 }  // namespace nTSUICAS

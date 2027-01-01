@@ -540,3 +540,123 @@ bool cTerrainElevationChange::QueryInterface(uint32 id, void** out) {
 }
 
 }  // namespace nTSWorld
+
+namespace nGZCompGeom {
+
+class cILine3;
+class cIRay3;
+class cISegment3;
+
+template <class T>
+class cLinear3T : public cIGZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+};
+
+template <>
+bool cLinear3T<cILine3>::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+    case 1:
+    case 0x1ce54fd0:
+    case 0x3ce57cc0:
+    case 0xfce591cb:
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+template <>
+bool cLinear3T<cIRay3>::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+    case 1:
+    case 0x1ce54fd0:
+    case 0x7ce57eff:
+    case 0xfce591cb:
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+template <>
+bool cLinear3T<cISegment3>::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+    case 1:
+    case 0x1ce54fd0:
+    case 0x3ce57f31:
+    case 0xfce591cb:
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+}  // namespace nGZCompGeom
+
+namespace nGZSceneDBAnim {
+
+class cEventChannelConstProxy : public cIGZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+};
+
+bool cEventChannelConstProxy::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+    case 1:
+    case 0x5b0aaa74:
+    case 0xbb427bfe:
+    case 0xfb426c63:
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+class cAnimTargetConstProxy : public cIGZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+};
+
+bool cAnimTargetConstProxy::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+    case 1:
+    case 0x5b0aaa74:
+    case 0xa9de45ae:
+    case 0xbb11a53e:
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+class cIKTargetConstProxy : public cIGZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+};
+
+bool cIKTargetConstProxy::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+    case 1:
+    case 0x5b0aaa74:
+    case 0xbb11a53e:
+    case 0xeb2a8dfb:
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+}  // namespace nGZSceneDBAnim

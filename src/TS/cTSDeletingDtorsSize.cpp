@@ -1,5 +1,6 @@
 // Size-optimised classes whose only function here is the deleting destructor.
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
 
 // guess: class layouts are inferred from the object sizes; member names are placeholders.
 // guess: the constructors are stubs that only make the compiler emit each vtable.
@@ -19,22 +20,32 @@ public:
     cTSSceneDimensionsIndicator();
     virtual ~cTSSceneDimensionsIndicator();
 
-    char mUnknown08[0x30];  // guess
+    char mUnknown08[0x24];  // guess
+    cRZAutoRefCount<cIGZUnknown> mFirst;   // guess
+    cRZAutoRefCount<cIGZUnknown> mSecond;  // guess
+    uint32 mUnknown34;     // guess
 };
 
 // guess
 cTSSceneDimensionsIndicator::cTSSceneDimensionsIndicator() {}
+
+cTSSceneDimensionsIndicator::~cTSSceneDimensionsIndicator() {}
 
 class cTSSceneCostIndicator : public cRZUnknown {
 public:
     cTSSceneCostIndicator();
     virtual ~cTSSceneCostIndicator();
 
-    char mUnknown08[0x28];  // guess
+    char mUnknown08[0x1c];  // guess
+    cRZAutoRefCount<cIGZUnknown> mFirst;   // guess
+    cRZAutoRefCount<cIGZUnknown> mSecond;  // guess
+    uint32 mUnknown2c;     // guess
 };
 
 // guess
 cTSSceneCostIndicator::cTSSceneCostIndicator() {}
+
+cTSSceneCostIndicator::~cTSSceneCostIndicator() {}
 
 class cTSRampGenerator {
 public:

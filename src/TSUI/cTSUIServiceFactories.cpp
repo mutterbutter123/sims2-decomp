@@ -8,6 +8,7 @@ class cITSUIService : public cIGZUnknown {};
 
 class cTSUIService : public cITSUIService {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
     char mUnknown[0x4];  // guess: only the size is known
 };
 
@@ -125,3 +126,22 @@ cITSUIThumbnailFactory* cTSUIThumbnailFactoryPhotoBooth::Create() {
 cITSUICommand* cTSUICommand::Create() {
     return new cTSUICommand;
 }
+
+namespace nTSUI {
+
+bool cAlbumManager::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+        case 0xac758b34:
+            *out = static_cast<cIAlbumManager*>(this);
+            break;
+        case 0x8db5bf48:
+            *out = static_cast<cITSDataContainer*>(this);
+            break;
+        default:
+            return cTSUIService::QueryInterface(id, out);
+    }
+    AddRef();
+    return true;
+}
+
+}  // namespace nTSUI
