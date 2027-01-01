@@ -229,6 +229,7 @@ public:
     virtual bool Shutdown();
     virtual bool Update(uint32 time);
     virtual void NotifyPanels(uint32 event);
+    virtual ~cTSUICASComponentPetCoatColors();
 
     void Refresh();                       // guess
     void OnCoatChanged();                 // guess
@@ -245,6 +246,9 @@ public:
     char mUnknown2a0[0x14];  // guess
     bool mRefreshPending;  // guess, 0x2b4
 };
+
+// Not matching yet
+cTSUICASComponentPetCoatColors::~cTSUICASComponentPetCoatColors() {}
 
 void cTSUICASComponentPetCoatColors::NotifyPanels(uint32 event) {
     cTSUICASComponent::NotifyPanels(event);
