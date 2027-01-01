@@ -106,8 +106,8 @@ public:
     void Update();                                       // guess
     void UpdateMonitor();                                // guess
     void DoRayCast();                                   // guess
-    void Detach();                                      // guess
-    void DetachMonitor();                               // guess
+    bool Detach();                                      // guess
+    bool DetachMonitor();                               // guess
 };
 
 class cTSAudioTSObjectUpdateDemon : public cITSAudioTSObjectUpdateDemon,
