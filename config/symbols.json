@@ -12648,6 +12648,7 @@
  "?UpdateRowHeight@cGZWinGrid@@QAEXJJJ@Z": "a094911c",
  "?UpdateSatisfaction@cTSWinProcPanelSatisfaction@@QAE_NXZ": "a0671a64",
  "?UpdateScaledVol@cFreshCellPlayer@@QAEXXZ": "a0b0fb0d",
+ "?UpdateSchoolInfo@cTSWinProcPanelJob@@QAEXH@Z": "a065a64f",
  "?UpdateSchoolInfo@cTSWinProcPanelJob@@QAEXXZ": "a065a48e",
  "?UpdateScrollBars@cGZWinGrid@@QAEX_N0@Z": "a0946c4c",
  "?UpdateScrollBarsAndWindowPosition@cGZWinTextEdit@@QAEXXZ": "a09526fa",
