@@ -11881,6 +11881,7 @@
   "category": "game",
   "functions": {
    "??0cDiagonalHalfHippedRoofType@nTSWorld@@QAE@IPAM0@Z": "a07f4af0",
+   "??1cDiagonalHalfHippedRoofType@nTSWorld@@UAE@XZ": "a07f59b0",
    "??_GcDiagonalHalfHippedRoofType@nTSWorld@@UAEPAXI@Z": "a07f5c00",
    "?RoofType12@cDiagonalHalfHippedRoofType@nTSWorld@@UAEEMM@Z": "a07fcd10"
   },
