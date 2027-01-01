@@ -520,6 +520,16 @@ void cPartitionManager::RebuildRooms() {
     }
 }
 
+int cPartitionManager::GetRoomIndex(uint32 kind) {
+    switch (kind) {
+    case 0: return 0;
+    case 1: return 1;
+    case 2: return 2;
+    }
+    // The game doesn't check this either.
+    return -1;
+}
+
 void cPartitionManager::SetHole(uint32 id, const cBox3& box, bool enabled) {
     cHole hole;
     hole.mBox = box;
@@ -766,6 +776,234 @@ void cPartitionManager::Refresh(int id) {
         RebuildAdjacency();
     }
     mDirtyIds.erase(id);
+}
+
+// The helpers below are free functions of the namespace that the lot's partition
+// code uses; they are listed as open functions of this class's pull request.
+
+// guess: rotates a 2D point by one of the common right-hand angles.
+// Not matching yet
+void Rotate2D(float* point, int angle) {
+    if (!angle) return;
+    float x = point[0];
+    float y = point[1];
+    const float k = 0.70710678f;  // guess: sqrt(2) / 2, kept in the game's .rdata
+    switch (angle) {
+    case 45:
+        point[0] = (x - y) * k;
+        point[1] = (y + x) * k;
+        break;
+    case 90:
+        point[0] = -y;
+        point[1] = x;
+        break;
+    case 135:
+        point[0] = (-x - y) * k;
+        point[1] = (x - y) * k;
+        break;
+    case 180:
+        point[0] = -x;
+        point[1] = -y;
+        break;
+    case -45:
+        point[0] = (x + y) * k;
+        point[1] = (y - x) * k;
+        break;
+    case -90:
+        point[0] = y;
+        point[1] = -x;
+        break;
+    case -135:
+        point[0] = (y - x) * k;
+        point[1] = (-x - y) * k;
+        break;
+    }
+}
+
+// guess: orders two roof corners so the nearer one comes first.
+// Not matching yet
+void OrderRoofCorners(const float* a, const float* b, float* x1, float* y1, float* x2, float* y2) {
+    float ax = a[0];
+    float ay = a[1];
+    float bx = b[0];
+    float by = b[1];
+    float dx = ax - bx;
+    float dy = ay - by;
+    bool aFirst;
+    if (fabsf(dy) > fabsf(dx)) {
+        aFirst = by > ay;
+    } else {
+        aFirst = bx > ax;
+    }
+    if (aFirst) {
+        *x1 = ax;
+        *y1 = ay;
+        *x2 = bx;
+        *y2 = by;
+        return;
+    }
+    *x2 = ax;
+    *y2 = ay;
+    *x1 = bx;
+    *y1 = by;
+}
+
+// guess: edge code of a hip-roof corner; the third argument is unused by the game.
+// Not matching yet
+unsigned char RoofHipEdges(int x, int y, int unused, int size) {
+    int half = (size >> 1) < (y >> 1) ? (size >> 1) : (y >> 1);
+    if (x <= half) {
+        if (y > half) {
+            if (x == size - y - 1) return 6;
+            return 0;
+        }
+        if (x == y) return 10;
+        return 0;
+    }
+    if (y > half) {
+        if (size - y == y - x) return 5;
+        return 0;
+    }
+    if (y == y - x - 1) return 9;
+    return 0;
+}
+
+// guess: the half-hip edge codes of a roof rectangle; the flags pick which half
+// gets the extra offset.
+// Not matching yet
+void RoofHalfHipEdges(int x, int y, int sizeA, int sizeB, bool useA, bool useB) {
+    if (sizeA < sizeB) {
+        int w = sizeA * 2 - 1;
+        if (useA) {
+            RoofHipEdges(x + sizeB / 2, y, w, sizeB);
+        } else {
+            RoofHipEdges(x, y, w, sizeB);
+        }
+    } else {
+        int w = sizeB * 2 - 1;
+        if (useB) {
+            RoofHipEdges(x + sizeB / 2, sizeA, w, sizeB);
+        } else {
+            RoofHipEdges(x, sizeA, w, sizeB);
+        }
+    }
+}
+
+// guess: like RoofHipEdges but clamps the half-size to 1..7 first.
+// Not matching yet
+unsigned char MansardHipEdges(int x, int y, int sizeA, int sizeB) {
+    int half = (sizeA >> 1) < (sizeB >> 1) ? (sizeA >> 1) : (sizeB >> 1);
+    half -= 1;
+    if (half > 7) half = 7;
+    if (half <= 0) half = 1;
+    if (x <= half) {
+        if (y > half) {
+            if (x == sizeB - y - 1) return 6;
+            return 0;
+        }
+        if (x == y) return 10;
+        return 0;
+    }
+    int d = sizeA - x - 1;
+    if (y <= half) {
+        if (y == d) return 9;
+        return 0;
+    }
+    int e = sizeB - y - 1;
+    if (d == e) {
+        if (d <= 7) return 5;
+        return 0;
+    }
+    return 0;
+}
+
+// guess: the hip heights of a roof, one float per grid row/column.
+// Not matching yet
+void BuildHipHeights(int rows, int cols, float* out) {
+    // The game derives both grid strides from the column count; this stands in
+    // for that computation.
+    int gridCols = cols;
+    int gridRows = rows;
+    for (int row = 0; row <= gridRows; ++row) {
+        for (int col = 0; col <= gridCols; ++col) {
+            int v = row < col ? row : col;
+            out[row * gridCols + col] = (float)v;
+            out[(gridCols - row - 1) * gridCols + col] = (float)v;
+            out[row * gridCols + (gridCols - col - 1)] = (float)v;
+            out[(gridCols - row - 1) * gridCols + (gridCols - col - 1)] = (float)v;
+        }
+    }
+}
+
+// guess: the mansard heights of a roof, one float per grid row/column.
+// Not matching yet
+void BuildMansardHeights(int rows, int cols, float* out) {
+    // The game derives the clamped half-size from both dimensions.
+    int half = (rows < cols ? rows : cols) >> 1;
+    half -= 1;
+    if (half > 7) half = 7;
+    if (half <= 0) half = 1;
+    for (int row = 0; row <= rows; ++row) {
+        for (int col = 0; col <= cols; ++col) {
+            int v = col;
+            if (row > half) {
+                if (col > half) v = col;
+                else if (row > col) v = row;
+                else v = col;
+            } else if (row < col) {
+                v = col;
+            } else {
+                v = row;
+            }
+            if (row > half && col <= half && row > col) v = row;
+            out[row * cols + col] = (float)v;
+            out[(cols - row - 1) * cols + col] = (float)v;
+            out[row * cols + (cols - col - 1)] = (float)v;
+            out[(cols - row - 1) * cols + (cols - col - 1)] = (float)v;
+        }
+    }
+}
+
+// guess: whether the segment p->q crosses the axis-aligned line value = c on the
+// given axis; when hit is not null it receives the crossing coordinate.
+// Not matching yet
+bool SegmentCrossesAxis(const float* p, const float* q, float c, float* hit, float* out2, float* out3) {
+    // The game only checks the x span against the axis value and the y span
+    // against zero here; the axis itself is picked elsewhere.
+    float px = p[0], py = p[1];
+    float qx = q[0], qy = q[1];
+    float lo = px < qx ? px : qx;
+    float hi = px < qx ? qx : px;
+    if (lo > c) return false;
+    if (hi < 0.0f) return false;
+    float ylo = py < qy ? py : qy;
+    float yhi = py < qy ? qy : py;
+    if (ylo > 0.0f) return false;
+    if (yhi < 0.0f) return false;
+    float dy = qy - py;
+    float dx = qx - px;
+    float cross = px * dy - dx * py;
+    float scaled = dy * c;
+    bool crosss;
+    if (dy == 0.0f) {
+        // parallel to the axis: the crossing test degenerates
+        crosss = false;
+        if (c >= 0.0f) {
+            if (cross < 0.0f) return false;
+            if (scaled < cross) return false;
+        } else {
+            if (cross > 0.0f) return false;
+            if (cross < scaled) return false;
+        }
+        crosss = true;
+    } else {
+        float t = cross / dy;
+        if (hit) *hit = t;
+        crosss = true;
+    }
+    if (!crosss) return false;
+    if (out2) *out2 = (float)(py > 0.0f ? 1 : -1);
+    return true;
 }
 
 }  // namespace nTSWorld

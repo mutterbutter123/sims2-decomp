@@ -13099,6 +13099,7 @@
  "src/TS/cPartitionManager.cpp": {
   "category": "game",
   "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIUcIdEntry@nTSWorld@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIUcIdEntry@nTSWorld@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIUcIdEntry@nTSWorld@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIUcIdEntry@nTSWorld@@@std@@PAX@1@@Z": "a0207250",
    "??$_Find_lower_bound@I@?$_Tree@V?$_Tmap_traits@IUcHole@nTSWorld@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcHole@nTSWorld@@@std@@@4@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBIUcHole@nTSWorld@@@std@@PAX@std@@@1@ABI@Z": "a01463b0",
    "??0cWallLocator@@QAE@ABU0@@Z": "a0679b5e",
    "??0cWallLocator@@QAE@ABUcTSLocation@@0@Z": "a0679b89",
@@ -13117,6 +13118,7 @@
    "?GetFoundationKindAt@cPartitionManager@nTSWorld@@UAEIABUcTSLocation@@@Z": "a0815370",
    "?GetHoleTop@cPartitionManager@nTSWorld@@UAEMI@Z": "a0816b90",
    "?GetKindAt@cPartitionManager@nTSWorld@@UAEIABUcTSLocation@@@Z": "a0819790",
+   "?GetRoomIndex@cPartitionManager@nTSWorld@@QAEHI@Z": "a0818680",
    "?GetRoomPair@cPartitionManager@nTSWorld@@UAEXIII@Z": "a08158b0",
    "?GetRoomTile@cPartitionManager@nTSWorld@@UAE?AUcTileRef@@ABU3@I@Z": "a0815860",
    "?GetRooms@cPartitionManager@nTSWorld@@UAEXII@Z": "a0815f10",
