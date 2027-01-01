@@ -318,7 +318,6 @@ void cGZMadCowPlayer::QueueMovie(cIGZFile* file, uint32 userData) {
     mQueue.push_back(cQueuedMovie(file, userData));
 }
 
-// Not matching yet
 bool cGZMadCowPlayer::Init() {
     if (!mbInitialized) {
         cDisplayMode mode;

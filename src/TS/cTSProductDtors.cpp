@@ -182,7 +182,8 @@ public:
     cTSProductTerrainPaint();
     virtual ~cTSProductTerrainPaint();
     virtual bool QueryInterface(uint32 id, void** out);
-    uint32 mUnknownTerrainPaint[10];  // guess
+    cRZString mSoundSuffix;  // guess
+    uint32 mUnknownTerrainPaint[2];  // guess
 };
 
 class cITSProductPattern : public virtual cITSProductStringID {
@@ -291,6 +292,8 @@ cTSProductDeckFoundation::cTSProductDeckFoundation() {}
 cTSProductTerrainSculptBrush::cTSProductTerrainSculptBrush() {}
 
 cTSProductTerrainPaint::cTSProductTerrainPaint() {}
+
+cTSProductTerrainPaint::~cTSProductTerrainPaint() {}
 
 cTSProductPattern::cTSProductPattern() {}
 

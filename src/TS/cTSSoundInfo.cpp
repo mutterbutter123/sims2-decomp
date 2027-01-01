@@ -141,7 +141,6 @@ uint32 cTSSoundInfo::Release() {
     return --mRefCount;
 }
 
-// Not matching yet
 cTSSoundInfo::~cTSSoundInfo() {}
 
 bool cTSSoundInfo::GetInfo(cITSObjectFileRef* ref, long id) {

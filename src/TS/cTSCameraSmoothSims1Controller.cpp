@@ -760,7 +760,6 @@ cTSCameraSmoothSims1Controller::tAttributeMap& cTSCameraSmoothSims1Controller::A
     return sAttributes;
 }
 
-// Not matching yet
 uint32 cTSCameraSmoothSims1Controller::NumAttributes() {
     return Attributes().size();
 }
@@ -792,7 +791,6 @@ void cTSCameraSmoothSims1Controller::SetAdjustableCameraPitch(bool adjustable) {
     mbAdjustablePitch = adjustable;
 }
 
-// Not matching yet
 void cTSCameraSmoothSims1Controller::SetSubject(nGZSceneGraph::cICompositionTreeNode* node, const char* name,
                                                 unsigned long id) {
     mSubjectNode = node;
@@ -810,7 +808,6 @@ void cTSCameraSmoothSims1Controller::SetZoomLevels(const cRZFloatVector& distanc
     mZoomLevelValues = other;
 }
 
-// Not matching yet
 void cTSCameraSmoothSims1Controller::SetCurrentZoomLevel(unsigned long level) {
     mMode = level;
     uint32 last = mZoomDistances.size() - 1;
@@ -845,7 +842,6 @@ void cTSCameraSmoothSims1Controller::SetOrientations(const cRZFloatVector& orien
     mOrientations = orientations;
 }
 
-// Not matching yet
 void cTSCameraSmoothSims1Controller::SetCurrentDiscreteOrientation(unsigned long orientation) {
     mZoom = orientation;
     long count = (long)mOrientations.size();
@@ -1145,7 +1141,6 @@ float cTSCameraSmoothSims1Controller::Zoom() {
     return 1.0f - (distance - nearest) / range;
 }
 
-// Not matching yet
 void cTSCameraSmoothSims1Controller::TransformCameraViewer(nGZSceneGraph::cIViewerRefNode* viewer,
                                                            const cVector3& translation,
                                                            const cQuaternion& orientation) {

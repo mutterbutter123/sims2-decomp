@@ -52,6 +52,7 @@ public:
     virtual cIGZCOM* GetCOM();  // guess
     virtual bool GetLibraryPath(cIGZString& path);  // guess
     virtual ~cRZCOMDllDirector();
+    void RegisterClassObject(uint32 classID, void (*factory)());  // guess
 
     uint32 mRefCount;                                        // guess
     uint32 mUnknown0C;                                       // guess
@@ -63,7 +64,15 @@ public:
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
-cRZCOMDllDirector::cRZCOMDllDirector() {}
+cRZCOMDllDirector::cRZCOMDllDirector()
+    : mRefCount(0), mUnknown0C(0), mpCOM(0), mCOMVersion(0) {}
+
+void cRZCOMDllDirector::RegisterClassObject(uint32 classID, void (*factory)()) {
+    cClassObjectEntry entry;
+    entry.mpCreate = reinterpret_cast<tFactory1>(factory);
+    entry.mType = 1;
+    mClasses.insert(std::make_pair(classID, entry));
+}
 
 bool cRZCOMDllDirector::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -154,6 +163,5 @@ bool cRZCOMDllDirector::GetLibraryPath(cIGZString& path) {
     return true;
 }
 
-// Not matching yet
 cRZCOMDllDirector::~cRZCOMDllDirector() {
 }
