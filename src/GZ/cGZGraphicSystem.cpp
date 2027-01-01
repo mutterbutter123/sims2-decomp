@@ -3,6 +3,45 @@
 
 // guess: class and member names are inferred from behaviour.
 class cIGZSystemService : public cIGZUnknown {};
+
+class cIGZServiceManager : public cIGZUnknown {
+public:
+    virtual void Manager03();  // guess
+    virtual void Manager04();  // guess
+    virtual bool GetService(uint32 serviceId, uint32 interfaceId, void** out);  // guess
+};
+
+cIGZServiceManager* GetServiceManager();  // guess
+
+class cITSResourceFactory : public cIGZUnknown {
+public:
+    virtual bool GetClassObject(uint32 classID, uint32 id, void** out);  // guess
+};
+
+cITSResourceFactory* GetResourceFactory();  // guess
+
+class cTimerRef {  // guess
+public:
+    ~cTimerRef();
+    void* mPtr;  // guess
+};
+
+class cRenderSystem : public cIGZUnknown {  // guess
+public:
+    virtual void System03(); virtual void System04(); virtual void System05(); virtual void System06();
+    virtual void System07(); virtual void System08(); virtual void System09(); virtual void System10();
+    virtual void System11(); virtual void System12(); virtual void System13(); virtual void System14();
+    virtual void System15(); virtual void System16(); virtual void System17(); virtual void System18();
+    virtual void System19(); virtual void System20(); virtual void System21(); virtual void System22();
+    virtual void System23(); virtual void System24(); virtual void System25(); virtual void System26();
+    virtual void System27(); virtual void System28(); virtual void System29(); virtual void System30();
+    virtual void System31(); virtual void System32(); virtual void System33(); virtual void System34();
+    virtual void System35(); virtual void System36();
+    virtual bool IsFullscreen();  // guess
+};
+
+cRenderSystem* RenderSystem();  // guess
+
 class cIGZBuffer : public cIGZUnknown {
 public:
     virtual void Buffer03(); virtual void Buffer04(); virtual void Buffer05(); virtual void Buffer06();
@@ -18,12 +57,14 @@ public:
 
 class cIGZGraphicSystem : public cIGZUnknown {
 public:
-    virtual void Graphic03(); virtual void Graphic04(); virtual void Graphic05(); virtual void Graphic06();
+    virtual bool CreateBuffer(void** out);  // guess
+    virtual bool CreateBufferAs(uint32 id, void** out);  // guess
+    virtual void Graphic05(); virtual void Graphic06();
     virtual void Graphic07();
     virtual cIGZBuffer* ActiveDrawBuffer();
     virtual void* GetScreenColorType(void* out);
-    virtual void Graphic10(); virtual void Graphic11(); virtual void Graphic12(); virtual void Graphic13();
-    virtual void Graphic14(); virtual void Graphic15(); virtual void Graphic16(); virtual void Graphic17();
+    virtual void Graphic10(); virtual void Graphic11(); virtual bool IsFullscreen(); virtual void Graphic13();
+    virtual void* GetCanvas(); virtual void Graphic15(); virtual void Graphic16(); virtual void Graphic17();
     virtual void Graphic18(); virtual void Graphic19(); virtual void Graphic20(); virtual void Graphic21();
     virtual void Graphic22(); virtual void Graphic23(); virtual void Graphic24(); virtual void Graphic25();
     virtual bool GetScale(uint32* x, uint32* y);
@@ -57,10 +98,14 @@ class cGZGraphicSystem
       public cIGZGraphicSystem,
       public cIGZSystemService {
 public:
+    virtual bool CreateBuffer(void** out);
+    virtual bool CreateBufferAs(uint32 id, void** out);
     virtual cIGZBuffer* ActiveDrawBuffer();
     virtual void* GetScreenColorType(void* out);
     virtual bool GetScale(uint32* x, uint32* y);
     virtual bool ConvertRGBToNativeAt(uint32* out, uint32 r, uint32 g, uint32 b);
+    virtual bool IsFullscreen();
+    virtual void* GetCanvas();
     virtual void SetSettings(const cGZGraphicSettings& settings);
 
     char mPad10[8];                   // guess
@@ -68,6 +113,25 @@ public:
     cGZDrawBuffer* mDrawBuffer;       // 0x1c, guess
     cGZGraphicSettings mSettings;     // 0x20, guess
 };
+
+bool cGZGraphicSystem::CreateBuffer(void** out) {
+    return GetResourceFactory()->GetClassObject(0xc470d325, 0x20732180, out);
+}
+
+bool cGZGraphicSystem::CreateBufferAs(uint32 id, void** out) {
+    return GetResourceFactory()->GetClassObject(0xc470d325, id, out);
+}
+
+bool cGZGraphicSystem::IsFullscreen() {
+    return RenderSystem()->IsFullscreen();
+}
+
+void* cGZGraphicSystem::GetCanvas() {
+    cTimerRef timer = { 0 };
+    if (cIGZServiceManager* manager = GetServiceManager())
+        manager->GetService(0xa3460deb, 0x66b217a1, &timer.mPtr);
+    return timer.mPtr;
+}
 
 cIGZBuffer* cGZGraphicSystem::ActiveDrawBuffer() {
     if (mDrawBuffer)
