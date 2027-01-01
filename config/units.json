@@ -16411,7 +16411,9 @@
  "src/TS/cTSEffectsManager.cpp": {
   "category": "game",
   "functions": {
+   "??$_Allocate_at_least_helper@V?$allocator@H@std@@@std@@YAPAHAAV?$allocator@H@0@AAI@Z": "a0bc3040",
    "??$_Hash_array_representation@D@std@@YAIQBDI@Z": "a04fea40",
+   "??$_Insert_counted_range@PAH@?$vector@HV?$allocator@H@std@@@std@@AAEXV?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@1@PAHI@Z": "a0bc3830",
    "??0cTSEffectQueueEntry@@QAE@XZ": "a0bc4640",
    "??1?$vector@V?$cAutoPtr@VcITSEffectsCollider@@@@V?$allocator@V?$cAutoPtr@VcITSEffectsCollider@@@@@std@@@std@@QAE@XZ": "a014c060",
    "??1cTSEffectQueueEntry@@QAE@XZ": "a0bc5420",
@@ -16426,6 +16428,8 @@
    "?AddRef@cTSEffectsManager@@W3AEIXZ": "a0bc5d08",
    "?AddRef@cTSEffectsManager@@W7AEIXZ": "a0bc5d10",
    "?AppFlag@cTSEffectsManager@@UAE_NI@Z": "a0bc5d20",
+   "?Collider@cTSEffectsManager@@UAEPAVcITSEffectsCollider@@PBD@Z": "a0bc5df0",
+   "?Constraint@cTSEffectsManager@@UAEPAVcITSEffectsConstraint@@PBD@Z": "a0bc5f20",
    "?CreateEffectsManager@@YAPAVcTSEffectsManager@@XZ": "a0bc86f0",
    "?DoUpdate@cTSEffectsManager@@UAEXII@Z": "a0bc6f80",
    "?Flag@cTSEffectsManager@@UAE_NI@Z": "a0bc86c0",
@@ -16446,6 +16450,7 @@
    "?RefreshSettings@cTSEffectsManager@@QAEXXZ": "a0bc6e10",
    "?RegisterCollider@cTSEffectsManager@@UAEXPBDPAVcITSEffectsCollider@@@Z": "a0bc9f10",
    "?RegisterConstraint@cTSEffectsManager@@UAEXPBDPAVcITSEffectsConstraint@@@Z": "a0bca070",
+   "?RegisterEffectCheats@@YAXPAXPAVcTSEffectsManager@@@Z": "a0bc5aa0",
    "?RegisterOverlayManager@cTSEffectsManager@@UAEXHPAVcITSOverlayManager@@@Z": "a0bca1d0",
    "?Release@cTSEffectsManager@@UAEIXZ": "a0bca210",
    "?Release@cTSEffectsManager@@W3AEIXZ": "a0bca231",
@@ -16482,12 +16487,13 @@
    "__ehhandler$?RefreshSettings@cTSEffectsManager@@QAEXXZ": "a0d1bd7d",
    "__ehhandler$?RegisterCollider@cTSEffectsManager@@UAEXPBDPAVcITSEffectsCollider@@@Z": "a0d257cd",
    "__ehhandler$?RegisterConstraint@cTSEffectsManager@@UAEXPBDPAVcITSEffectsConstraint@@@Z": "a0d257cd",
+   "__ehhandler$?RegisterEffectCheats@@YAXPAXPAVcTSEffectsManager@@@Z": "a0d80799",
    "__ehhandler$?RenderTargetTextureHandle@cTSEffectsManager@@UAEHXZ": "a0d1bd7d",
    "__ehhandler$?SendUnknownWantMessage@cTSEffectsManager@@QAEXXZ": "a0d80830",
    "__ehhandler$?SetFilePaths@cTSEffectsManager@@UAEXPBD0@Z": "a0d570e5",
    "__ehhandler$?clear@?$vector@V?$cAutoPtr@VcTSVisualEffect@@@@V?$allocator@V?$cAutoPtr@VcTSVisualEffect@@@@@std@@@std@@QAEXXZ": "a0d18e90"
   },
-  "profile": "cpp"
+  "profile": "cpp_ob1"
  },
  "src/TS/cTSEffectsMaps.cpp": {
   "category": "game",
@@ -19410,6 +19416,7 @@
   "category": "game",
   "functions": {
    "??_EcTSOverlay@@W3AEPAXI@Z": "a0bda33e",
+   "??_GcTSOverlay@@UAEPAXI@Z": "a09eff80",
    "?Alpha@cTSOverlay@@UAEMXZ": "a0bdabc0",
    "?Color@cTSOverlay@@UAE?AUcVector3@@XZ": "a0bdad70",
    "?IsEnabled@cTSOverlay@@UAE_NXZ": "a0bdb1d0",
@@ -19420,9 +19427,10 @@
   },
   "locals": {
    "??_EcTSOverlay@@UAEPAXI@Z": "a0bda3d0",
+   "?__global_delete@@YAXPAXI@Z": "a0140fe0",
    "__ehhandler$?SetTexture@cTSOverlay@@UAEXPBD@Z": "a0d354ad"
   },
-  "profile": "cpp"
+  "profile": "cpp_ob1"
  },
  "src/TS/cTSOverlayManager.cpp": {
   "category": "game",
@@ -36655,17 +36663,26 @@
    "??0cPathStrategyLinear@nGZSceneDBAnim@@QAE@XZ": "a09f3230",
    "??1cPathDataCubic@nGZSceneDBAnim@@UAE@XZ": "a09f6760",
    "??_GcChoreoHandlerIK@nGZSceneDBAnim@@UAEPAXI@Z": "a0a24160",
+   "??_GcPathDataCubic@nGZSceneDBAnim@@UAEPAXI@Z": "a09f6860",
    "??_GcPathStrategyInPlace@nGZSceneDBAnim@@UAEPAXI@Z": "a09f5060",
    "??_GcPathStrategyLinear@nGZSceneDBAnim@@UAEPAXI@Z": "a09f3330",
+   "?QueryInterface@cChoreoHandlerAnim@nGZSceneDBAnim@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a0a23802",
    "?QueryInterface@cChoreoHandlerAnim@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a0a23810",
+   "?QueryInterface@cChoreoHandlerEvent@nGZSceneDBAnim@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a0a24c89",
    "?QueryInterface@cChoreoHandlerEvent@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a0a24ca0",
+   "?QueryInterface@cChoreoHandlerIK@nGZSceneDBAnim@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a0a2461c",
    "?QueryInterface@cChoreoHandlerIK@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a0a24630",
+   "?QueryInterface@cPathDataLinear@nGZSceneDBAnim@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a09f6616",
    "?QueryInterface@cPathDataLinear@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a09f6620",
+   "?QueryInterface@cPathStrategyInPlace@nGZSceneDBAnim@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a09f52bb",
    "?QueryInterface@cPathStrategyInPlace@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a09f52d0",
+   "?QueryInterface@cPathStrategyLinear@nGZSceneDBAnim@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a09f3728",
    "?QueryInterface@cPathStrategyLinear@nGZSceneDBAnim@@UAE_NIPAPAX@Z": "a09f3730"
   },
-  "locals": {},
-  "profile": "cpp"
+  "locals": {
+   "?__global_delete@@YAXPAXI@Z": "a0140fe0"
+  },
+  "profile": "cpp_ob1"
  },
  "src/sg/cAnimResourceConst.cpp": {
   "category": "game",

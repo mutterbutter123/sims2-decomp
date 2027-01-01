@@ -176,7 +176,7 @@ void cTSOverlay::UpdateOverlayParams(const cTSRectFloat& rect, const cMatrix4& m
         mFlags &= ~0x100;
 }
 
-bool cTSOverlay::IsEnabled() {
+inline bool cTSOverlay::IsEnabled() {
     return mFlags & 1;
 }
 
