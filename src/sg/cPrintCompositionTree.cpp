@@ -79,6 +79,14 @@ public:
     void NewLine(int extraDepth, bool lineBreak);
     void CountNode(cPrintableNode* node);
     void PrintNode(cPrintableNode* node);
+    void PrintNodeAddress(cPrintableNode* node);        // guess: prints " [Addr 0x%08x]"
+    void PrintNodeRefCount(cPrintableNode* node);       // guess: prints " [Ref %d]"
+    void PrintNodeTag(cPrintableNode* node);            // guess: prints " [Tag ...]"
+    void PrintNodeExts(cPrintableNode* node);           // guess: prints " [Exts ...]"
+    void PrintNodeBone(cPrintableNode* node);           // guess: prints " [boneID ..."
+    void PrintNodeTransform(cPrintableNode* node);      // guess: prints the node's transform
+    void PrintNodeColor(cPrintableNode* node);          // guess: prints the node's color
+    void PrintNodeAttributeMask(cPrintableNode* node);  // guess: prints "[Mask bits: 0x%08x]"
     void PrintPartitioning(cPrintableNode* node);
     void PrintRenderGroups(cPrintableNode* node, bool tagMatch, bool showTagMatch);
     void PrintAttributes(cPrintableNode* node, uint32 attribute, const char* title);
@@ -116,6 +124,17 @@ void cPrintCompositionTree::SetFilter(cIGZUnknown* filter) {
         mFilter.mPtr = filter;
         if (old) old->Release();
     }
+}
+
+void cPrintCompositionTree::PrintNode(cPrintableNode* node) {
+    PrintNodeAddress(node);
+    PrintNodeRefCount(node);
+    PrintNodeTag(node);
+    PrintNodeExts(node);
+    PrintNodeBone(node);
+    PrintNodeTransform(node);
+    PrintNodeColor(node);
+    PrintNodeAttributeMask(node);
 }
 
 void cPrintCompositionTree::Visit(cPrintableNode* node) {
