@@ -27341,6 +27341,14 @@
   },
   "profile": "cpp_ob1"
  },
+ "src/TSSG/cFloorColorGrid.cpp": {
+  "category": "game",
+  "functions": {
+   "?Reset@cFloorColorGrid@@QAEXXZ": "a0406f40"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSSG/cFloorManager.cpp": {
   "category": "game",
   "functions": {
@@ -27368,6 +27376,20 @@
    "?Release@cFloorReflectionVisibilityQueryFilter@nTSSG@@UAEIXZ": "a03adf20"
   },
   "locals": {},
+  "profile": "cpp"
+ },
+ "src/TSSG/cGlassGableRoof.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cGlassGableRoof@nTSSG@@UAE@XZ": "a03d36a0",
+   "?BindMesh@cGlassGableRoof@nTSSG@@UAEXXZ": "a03f13b0",
+   "?Roof19@cGlassGableRoof@nTSSG@@UAEXXZ": "a03ef450"
+  },
+  "locals": {
+   "__ehhandler$??1cGlassGableRoof@nTSSG@@UAE@XZ": "a0d18b00",
+   "__ehhandler$?BindMesh@cGlassGableRoof@nTSSG@@UAEXXZ": "a0d1f0ad",
+   "__ehhandler$?Roof19@cGlassGableRoof@nTSSG@@UAEXXZ": "a0d1f0ad"
+  },
   "profile": "cpp"
  },
  "src/TSSG/cHeightMapBinaryShadowLight.cpp": {
@@ -27624,11 +27646,13 @@
   "category": "game",
   "functions": {
    "??_GcOverlayNode@nTSSG@@UAEPAXI@Z": "a03aeb80",
+   "?Draw@cOverlayNode@nTSSG@@UAEXPAUcOverlayRenderContext@2@H@Z": "a03aec90",
    "?GetBoundBox@cOverlayNode@nTSSG@@UAE?AVcBox3@@XZ": "a03af3c0",
    "?GetBoundBoxIn@cOverlayNode@nTSSG@@QAE?AVcBox3@@ABVcTransform3@@@Z": "a03af3a0",
    "?GetEntry@cIOverlayNode@nTSSG@@UAEPAUcOverlayEntry@@HPAE@Z": "a03af440",
    "?GetEntryCount@cIOverlayNode@nTSSG@@UBEHXZ": "a03af420",
    "?SetGenerator@cIOverlayNode@nTSSG@@UAEXPAVcOverlayGenerator@2@@Z": "a03afdf0",
+   "?SetGeometry@cOverlayNode@nTSSG@@UAEXPAVcOverlayGeometry@2@@Z": "a03afdb0",
    "?SetMaterial@cIOverlayNode@nTSSG@@UAEXIABVcMaterialHandle@@@Z": "a03afd50",
    "?Update@cIOverlayNode@nTSSG@@UAE_NXZ": "a03b1820"
   },
@@ -28091,6 +28115,17 @@
   },
   "profile": "cpp_ob1"
  },
+ "src/TSSG/cTerrainGeometryData.cpp": {
+  "category": "game",
+  "functions": {
+   "?Contains@cTerrainGeometryData@nTSSG@@UAE_NMM@Z": "a03b4000",
+   "?GetBounds@cTerrainGeometryData@nTSSG@@UAEXPAM000@Z": "a03b3140",
+   "?GetBuffers@cTerrainGeometryData@nTSSG@@UAEXPAPBX00PAI1@Z": "a03b33e0",
+   "?QueryInterface@cTerrainGeometryData@nTSSG@@UAE_NIPAPAX@Z": "a03b4330"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSSG/cTerrainOverlayGeometryBase.cpp": {
   "category": "game",
   "functions": {
@@ -28198,6 +28233,34 @@
    "__ehhandler$?IsPlaying@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NXZ": "a0d1b9ed",
    "__ehhandler$?SetDataSource@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NPAVcIGZSndDataSource@@I@Z": "a0d1cbad",
    "__ehhandler$?Shutdown@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NXZ": "a0d1b9ed"
+  },
+  "profile": "cpp"
+ },
+ "src/TSSG/cWallCutawayManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?Cutaway08@cWallCutawayManager@@UAEXABUcCutawayPoint@@@Z": "a03cc960"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/TSSG/cWallDiffusionManager.cpp": {
+  "category": "game",
+  "copies": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@IPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@IPAX@std@@@1@PAU?$_Tree_node@IPAX@1@@Z": "a015abe0",
+   "??1?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE@XZ": "a015d790"
+  },
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@IPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@IPAX@std@@@1@PAU?$_Tree_node@IPAX@1@@Z": "a015abe0",
+   "??0cWallDiffusionManager@@QAE@XZ": "a040be50",
+   "??1?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE@XZ": "a015d790",
+   "??_GcWallDiffusionManager@@UAEPAXI@Z": "a040bff0",
+   "?CollectWalls2@cWallDiffusionManager@@QAEXPAUcTileList@@@Z": "a040c620",
+   "?CollectWalls@cWallDiffusionManager@@QAEXPAUcTileList@@@Z": "a040c650",
+   "?Reset@cWallDiffusionManager@@QAEXXZ": "a040eff0"
+  },
+  "locals": {
+   "__ehhandler$??0cWallDiffusionManager@@QAE@XZ": "a0d38c08"
   },
   "profile": "cpp"
  },
