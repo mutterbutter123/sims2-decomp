@@ -13,7 +13,7 @@ public:
     virtual void Win07();
     virtual void Win08();
     virtual void Win09();
-    virtual void Win10();
+    virtual cIGZWin* Win10();  // guess
     virtual cIGZWin* GetParentWin();
     virtual void Win12();
     virtual void Win13();
@@ -22,7 +22,7 @@ public:
     virtual void Win16();
     virtual void Win17();
     virtual void Win18();
-    virtual void Win19();
+    virtual void Win19(cIGZWin* child);  // guess
     virtual void RemoveChild(cIGZWin* child);
     virtual void Win21();
     virtual void Win22();
@@ -73,7 +73,7 @@ public:
     virtual void Win67();
     virtual void Win68();
     virtual void Win69();
-    virtual void Win70();
+    virtual void Win70(cIGZWin* child, uint32 flags, uint32 x, uint32 y);  // guess
     virtual void Win71();
     virtual void Win72();
     virtual void Win73();
@@ -87,7 +87,7 @@ public:
     virtual void Win81();
     virtual void Win82();
     virtual void Win83();
-    virtual void Win84();
+    virtual void Win84(uint32 value);  // guess
     virtual void HideWindow();
 };
 
@@ -107,7 +107,7 @@ class cITSScriptedProgressDialog : public cIGZUnknown {
 public:
     virtual int GetStatus();  // guess
     virtual void Dialog04();
-    virtual void Dialog05();
+    virtual bool Show(bool pauseGame);  // guess
     virtual bool HideDialog();  // guess
     virtual void SetChildProperty(uint32 id, bool value);  // guess
 };
@@ -145,6 +145,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual ~cTSScriptedProgressDialog();
+    virtual bool Show(bool pauseGame);  // guess
     virtual bool HideDialog();  // guess
     virtual void SetChildProperty(uint32 id, bool value);  // guess
 
@@ -167,6 +168,30 @@ bool cTSScriptedProgressDialog::QueryInterface(uint32 id, void** out) {
 
 cTSScriptedProgressDialog::~cTSScriptedProgressDialog() {
     cGZWin::Shutdown();
+}
+
+bool cTSScriptedProgressDialog::Show(bool pauseGame) {
+    switch (GetStatus()) {
+    case 2:
+        {
+        if (pauseGame) {
+            cTSSimulatorMode* mode = GetSimulatorMode();
+            if (mode) {
+                mode->Mode18();
+                mPaused = true;
+            }
+        }
+        cIGZWin* child = Win10();
+        if (child) {
+            if (!GetParentWin()) child->Win19(this);
+            Win70(child, 0x100, 0, 0);
+        }
+        Win84(1);
+        mStatus = 1;
+        }
+        break;
+    }
+    return GetStatus() == 1;
 }
 
 bool cTSScriptedProgressDialog::HideDialog() {

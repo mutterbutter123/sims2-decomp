@@ -151,7 +151,9 @@ public:
     uint32 mUnknown04;  // guess
 };
 
-class cITSPatternEntryBase : public cIGZUnknown {  // guess
+class cIGZPersistResource : public cIGZUnknown {};
+
+class cITSPatternEntryBase : public cIGZPersistResource {  // guess
 public:
     virtual cPersistKey& GetKey(cPersistKey& key);  // guess
     virtual void SetKey(const cPersistKey& key);  // guess
@@ -166,22 +168,58 @@ public:
     virtual int GetEntryType();  // guess
 };
 
-class cITSProductPatternEntry : public cIGZUnknown {};  // guess
+class cITSProductPatternEntry : public cIGZUnknown {  // guess
+public:
+    virtual cITSPatternEntryBase* AsPatternEntry();  // guess
+    virtual const char* GetMaterial();  // guess
+    virtual const char* GetFileName();  // guess
+    virtual const char* GetSubsort();  // guess
+    virtual const char* GetSurfaceType();  // guess
+    virtual uint32 GetBrightness();  // guess
+    virtual float GetRoutingCost();  // guess
+};
 class cITSFenceEntry : public cIGZUnknown {  // guess
 public:
     virtual cITSPatternEntryBase* AsPatternEntry();  // guess
+    virtual const char* GetRail();  // guess
+    virtual const char* GetDiagonalRail();  // guess
+    virtual const char* GetPost();  // guess
+    virtual float GetHeight();  // guess
+    virtual uint32 MayWalkOver();  // guess
+    virtual uint32 GetPostTileSpacing();  // guess
+    virtual uint32 IsHalfWall();  // guess
+    virtual uint32 BearsLoad();  // guess
+    virtual uint32 HasNoShadow();  // guess
+    virtual uint32 IsGreenhouse();  // guess
 };
 class cITSCANHEntry : public cIGZUnknown {  // guess
 public:
     virtual cITSPatternEntryBase* AsPatternEntry();  // guess
+    virtual const char* GetModelName();  // guess
+    virtual uint32 IsAllowedInLot();  // guess
+    virtual uint32 IsRemovedOnLotPlop();  // guess
+    virtual uint32 GetPlacementSurface();  // guess
+    virtual uint32 IsAllowedOnRoad();  // guess
+    virtual const char* GetSort();  // guess
+    virtual uint32 GetThumbnailGroupID();  // guess
+    virtual uint32 GetThumbnailInstanceID();  // guess
 };
 class cITSRoofPatternEntry : public cIGZUnknown {  // guess
 public:
     virtual cITSPatternEntryBase* AsPatternEntry();  // guess
+    virtual uint32 MayUseBump();  // guess
+    virtual const char* GetTextureTop();  // guess
+    virtual const char* GetTextureTopBump();  // guess
+    virtual const char* GetTextureUnder();  // guess
+    virtual const char* GetTextureEdges();  // guess
+    virtual const char* GetRoofName();  // guess
 };
 class cITSTerrainPaintEntry : public cIGZUnknown {  // guess
 public:
     virtual cITSPatternEntryBase* AsPatternEntry();  // guess
+    virtual const char* GetTextureName();  // guess
+    virtual const char* GetEffectName();  // guess
+    virtual long GetPaintValue();  // guess
 };
 
 class cIGZResourceFactoryBase : public cIGZUnknown {};  // guess

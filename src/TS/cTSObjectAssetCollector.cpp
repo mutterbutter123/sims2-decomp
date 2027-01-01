@@ -156,12 +156,14 @@ class cTSObjectAssetCollector : public cRZUnknown,
 public:
     cTSObjectAssetCollector();
     virtual ~cTSObjectAssetCollector();
+    static cIGZUnknown* Create();  // guess
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool Init();
     virtual bool Shutdown();
+    virtual void Collector05();  // guess
     virtual void PrintAssetNames();
     virtual void SetInputDirectory(const char* path);
     virtual bool DoMessage(cIGZMessage2* message);
@@ -192,6 +194,10 @@ public:
     cObjectRef<cITSSimSystem> mSimSystem;                   // +0x138 // guess
     cObjectRef<cITSConfigFile> mConfigFile;                 // +0x13c // guess
 };
+
+cIGZUnknown* cTSObjectAssetCollector::Create() {
+    return static_cast<cITSObjectAssetCollector*>(new cTSObjectAssetCollector);
+}
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSObjectAssetCollector::cTSObjectAssetCollector() {}
