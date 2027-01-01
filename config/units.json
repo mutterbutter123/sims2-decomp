@@ -13719,12 +13719,6 @@
   },
   "profile": "cpp"
  },
- "src/TS/cObjectImposterCommand.cpp": {
-  "category": "game",
-  "functions": {},
-  "locals": {},
-  "profile": "cpp"
- },
  "src/TS/cPackageInfo.cpp": {
   "category": "game",
   "functions": {
