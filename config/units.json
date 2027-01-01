@@ -42704,6 +42704,14 @@
   },
   "profile": "cpp_ob1"
  },
+ "src/sg/cShapeRefNode.cpp": {
+  "category": "game",
+  "functions": {
+   "?HandleRequest@cShapeRefNodeImpl@nGZSceneGraph@@QAE_NPAVcIShapeRefNode@2@IIABUcIEventHeader@nGZEvent@@@Z": "a0a561a0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cSharedChannelProxyQI.cpp": {
   "category": "game",
   "functions": {
