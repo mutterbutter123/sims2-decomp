@@ -2,6 +2,7 @@
 #include <list>
 
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
 
 // guess: member and most method names here are inferred from behaviour and from the Mac version.
 
@@ -142,6 +143,13 @@ void cTSAudioSoundMultiPlaylist::Reset() {
     for (std::list<cITSAudioSoundPlaylist*>::iterator it = mPlaylists.begin(); it != end; ++it)
         (*it)->Reset();
     mNext = mPlaylists.begin();
+}
+
+void cTSAudioSoundMultiPlaylist::AddPlaylist(cITSAudioSoundPlaylist* playlist) {
+    if (playlist) {
+        cRZAutoRefCount<cITSAudioSoundPlaylist> ref(playlist);
+        mPlaylists.push_back(ref.mPtr);
+    }
 }
 
 bool cTSAudioSoundMultiPlaylist::RemovePlaylist(cITSAudioSoundPlaylist* playlist) {
