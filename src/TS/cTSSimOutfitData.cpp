@@ -48,11 +48,13 @@ public:
     virtual uint32 Release();
     virtual cGZPersistResourceKey GetKey();                  // guess
     virtual bool SetKey(const cGZPersistResourceKey& key);   // guess
-    virtual void Unknown05();
+    virtual uint32 GetType();                                 // guess
     virtual uint32 GetGroup();                               // guess
-    virtual void Unknown07(); virtual void Unknown08();
+    virtual uint32 GetInstance();                            // guess
+    virtual bool SetType(uint32 type);                       // guess
     virtual bool SetGroup(uint32 group);                     // guess
-    virtual void Unknown10(); virtual void Unknown11();
+    virtual bool SetInstance(uint32 instance);               // guess
+    virtual void Unknown11();
     virtual void CopyFrom(cTSSimOutfitData* source, uint32 flags);  // guess
     virtual void CopyAllFrom(cTSSimOutfitData* source);      // guess
     virtual bool FillMissingHair();                          // guess
@@ -189,6 +191,17 @@ uint32 cTSSimOutfitData::Release() {
     }
     return --mRefCount;
 }
+
+bool cTSSimOutfitData::SetType(uint32 type) {
+    if (GetType() != type) mKey.mType = type;
+    return true;
+}
+
+bool cTSSimOutfitData::SetInstance(uint32 instance) {
+    if (GetInstance() != instance) mKey.mInstance = instance;
+    return true;
+}
+
 
 bool cTSSimOutfitData::SetKey(const cGZPersistResourceKey& key) {
     if (mKey.mType != key.mType || mKey.mGroup != key.mGroup || mKey.mInstance != key.mInstance

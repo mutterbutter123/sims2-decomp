@@ -6,6 +6,24 @@
 // guess: class, member and method names are inferred from behaviour.
 namespace nGZGraphic4 {
 
+class cDeviceResource {  // guess
+public:
+    virtual void Resource00();
+    virtual void Resource01();
+    virtual void Resource02();
+    virtual void Resource03();
+    virtual void Resource04();
+    virtual void Resource05();
+    virtual void Resource06();
+    virtual void Resource07();
+    virtual void Resource08();
+    virtual void Resource09();
+    virtual void Resource10();
+    virtual void Resource11();
+    virtual void* GetOwner();   // slot 12
+    virtual uint32 GetSize();   // slot 13
+};
+
 void LogError(long error, const char* file, int line);
 
 // COM-style interface whose methods use __stdcall with an explicit stack this.
@@ -85,7 +103,7 @@ public:
     virtual void ResourceManager05();
     virtual void ResourceManager06();
     virtual uint32 Erase(uint32 key);
-    virtual void ResourceManager08();
+    virtual void Remove(cDeviceResource* resource);  // guess
     virtual void ResourceManager09();
     virtual void SetPolicy(bool enabled, float quality, uint32 limit);
     virtual void ResetBudget();
@@ -102,6 +120,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 Release();
     virtual uint32 Erase(uint32 key);
+    virtual void Remove(cDeviceResource* resource);  // guess
     virtual void SetPolicy(bool enabled, float quality, uint32 limit);
     virtual void RefreshAvailableMemory();
     virtual cResourcePolicy GetPolicy();
@@ -148,6 +167,20 @@ uint32 cDeviceResourceManagerDX::Release() {
 
 uint32 cDeviceResourceManagerDX::Erase(uint32 key) {
     return mResources.erase(key);
+}
+
+void cDeviceResourceManagerDX::Remove(cDeviceResource* resource) {
+    uint32 key = reinterpret_cast<uint32>(resource);
+    mResources.erase(key);
+    mDevice->Slot46();
+    if (mDevice->IsReady()) {
+        if (mMemoryDelta != 0x7fffffff)
+            mMemoryDelta -= resource->GetSize();
+        if (!resource->GetOwner())
+            mAvailable = 0;
+    } else {
+        mAvailable = 0;
+    }
 }
 
 void cDeviceResourceManagerDX::SetPolicy(bool enabled, float quality, uint32 limit) {

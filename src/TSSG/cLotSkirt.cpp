@@ -35,6 +35,10 @@ struct cSkirtBox {  // guess
     float mMinX, mMaxX, mMinY, mMaxY;
 };
 
+struct cSkirtRect {  // guess
+    int mValue[4];
+};
+
 class cISkirtLot : public cIGZUnknown {  // guess
 public:
     virtual void Lot03(); virtual void Lot04(); virtual void Lot05(); virtual void Lot06();
@@ -57,7 +61,7 @@ public:
     virtual bool LeavesLot(const cSkirtBox& box);                    // guess
     virtual void Skirt11();
     virtual void GetHeightRange(float* lowest, float* highest);      // guess
-    virtual void Skirt13();
+    virtual bool GetSkirtRect(int* out);  // guess
     virtual void LotToWorldTile(int x, int y, int* worldX, int* worldY);  // guess
     virtual void WorldToLot(cSkirtVector3& point);                   // guess
     virtual void Refresh();                                          // guess
@@ -65,6 +69,7 @@ public:
 
 class cLotSkirt : public cRZUnknown, public cILotSkirt, public cIGZMessageTarget2 {
 public:
+    virtual ~cLotSkirt();
     virtual void Show();
     virtual void Hide();
     virtual void SetShown(bool shown);
@@ -72,6 +77,7 @@ public:
     virtual void GetHeights(float** heights, int* width, int* depth);
     virtual bool LeavesLot(const cSkirtBox& box);
     virtual void GetHeightRange(float* lowest, float* highest);
+    virtual bool GetSkirtRect(int* out);
     virtual void LotToWorldTile(int x, int y, int* worldX, int* worldY);
     virtual void WorldToLot(cSkirtVector3& point);
     virtual void Refresh();
@@ -81,7 +87,9 @@ public:
 
     bool mUnknown10;                        // 0x10 guess
     bool mShown;                            // 0x11 guess
-    char mUnknown12[0xc6];                  // guess
+    char mUnknown12[0x22];                  // guess
+    cSkirtRect mSkirtRect;                  // 0x34 guess
+    char mUnknown44[0x94];                  // guess
     int mSizeX;                             // 0xd8 guess
     int mSizeY;                             // 0xdc guess
     int mUnknownE0;                         // guess
@@ -92,7 +100,18 @@ public:
     int mRotation;                          // 0x118 guess
     int mOriginX;                           // 0x11c guess
     int mOriginY;                           // 0x120 guess
+    char mUnknownTail[0x18];                // guess
 };
+
+// Not matching yet
+cLotSkirt::~cLotSkirt() {}
+
+bool cLotSkirt::GetSkirtRect(int* out) {
+    if (mUnknown10) {
+        *reinterpret_cast<cSkirtRect*>(out) = mSkirtRect;
+    }
+    return mUnknown10;
+}
 
 void cLotSkirt::SetShown(bool shown) {
     if (mShown != shown) {

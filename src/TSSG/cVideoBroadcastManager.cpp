@@ -96,13 +96,21 @@ public:
     virtual bool HasChannel(const char* name) = 0;  // guess
 };
 
-class cIVideoBroadcastSource : public cIGZUnknown {  // guess
+class cIGZPersistDBSegmentDirectoryFiles : public cIGZUnknown {  // guess
 public:
-    virtual void Source0C() = 0;
+    virtual void Files03(); virtual void Files04(); virtual void Files05();
+    virtual void Files06(); virtual void Files07(); virtual void Files08();
+    virtual void Files09(); virtual void Files10(); virtual void Files11();
+    virtual void* GetFileTypes();
+};
+
+class cIGZFileNameToResKeyConverter : public cIGZUnknown {  // guess
+public:
+    virtual bool IsFileNameValid(const cIGZString& name, cIGZPersistDBSegmentDirectoryFiles* files) = 0;
 };
 
 class cVideoBroadcastManager : public cRZUnknown, public cIVideoBroadcastManager, public cIGZMessageTarget2,
-                               public cIVideoBroadcastSource {
+                               public cIGZFileNameToResKeyConverter {
 public:
     cVideoBroadcastManager();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -117,7 +125,7 @@ public:
     virtual bool RemoveReceiver(cIVideoBroadcastReceiver* receiver);
     virtual bool HasChannel(const char* name);
     virtual bool DoMessage(cIGZMessage2* message);
-    virtual void Source0C();
+    virtual bool IsFileNameValid(const cIGZString& name, cIGZPersistDBSegmentDirectoryFiles* files);
 
     cVideoBroadcastChannel* FindChannel(uint32 id);
     void ClearChannels();
@@ -145,7 +153,7 @@ bool cVideoBroadcastManager::QueryInterface(uint32 id, void** out) {
             *out = static_cast<cIGZMessageTarget2*>(this);
             break;
         case 0x489b753d:
-            *out = static_cast<cIVideoBroadcastSource*>(this);
+            *out = static_cast<cIGZFileNameToResKeyConverter*>(this);
             break;
         case 0x4c4f4a15:
             *out = static_cast<cIVideoBroadcastManager*>(this);
@@ -155,6 +163,10 @@ bool cVideoBroadcastManager::QueryInterface(uint32 id, void** out) {
     }
     AddRef();
     return true;
+}
+
+bool cVideoBroadcastManager::IsFileNameValid(const cIGZString& name, cIGZPersistDBSegmentDirectoryFiles* files) {
+    return files->GetFileTypes() != 0;
 }
 
 bool cVideoBroadcastManager::HasChannel(const char* name) {

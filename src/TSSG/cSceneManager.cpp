@@ -138,10 +138,10 @@ public:
     virtual void Scene18();
     virtual int GetFirstFrame();  // guess
     virtual int GetLastFrame();   // guess
-    virtual void Scene21();
+    virtual cISceneNode* FrameNode(int frame);  // guess
     virtual bool FrameFlag(int frame);  // guess
     virtual void Scene23(); virtual void Scene24(); virtual void Scene25(); virtual void ResetSamples();
-    virtual void Scene27(); virtual void Scene28(); virtual float AverageFrameMs(); virtual void Scene30();
+    virtual void Scene27(); virtual ~cSceneManager(); virtual float AverageFrameMs(); virtual void Scene30();
     virtual void Scene31();
     virtual void InsertFrame(bool atBack, int frame);  // guess
     virtual void RemoveFrame(bool atBack);             // guess
@@ -181,6 +181,19 @@ bool cSceneManager::QueryInterface(uint32 id, void** out) {
         return true;
     }
     return false;
+}
+
+uint32 cSceneManager::Release() {
+    mRefCount = mRefCount - 1;
+    if (mRefCount == 0) {
+        delete this;
+        return 0;
+    }
+    return mRefCount;
+}
+
+cISceneNode* cSceneManager::FrameNode(int frame) {
+    return mFrames[frame - mFirstFrame].mNode;
 }
 
 bool cSceneManager::Shutdown() {
