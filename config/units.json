@@ -24605,6 +24605,8 @@
    "??1cTSUserToolUndoableFloorPattern@@UAE@XZ": "a06b7525",
    "??_GcTSUserToolUndoableFloorPattern@@UAEPAXI@Z": "a06b7545",
    "?CommitSelf@cTSUserToolUndoableFloorPattern@@UAEJXZ": "a06b7b5f",
+   "?ExchangeCeiling@cTSUserToolUndoableFloorPattern@@QAEXPAUcFloorTileChange@@@Z": "a06b7daa",
+   "?ExchangeFloor@cTSUserToolUndoableFloorPattern@@QAEXPAUcFloorTileChange@@@Z": "a06b7e0f",
    "?ResetSelf@cTSUserToolUndoableFloorPattern@@UAEJXZ": "a06b7d6b",
    "?SwapStateWithWorld@cTSUserToolUndoableFloorPattern@@QAEXXZ": "a06b7e74",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",

@@ -10734,6 +10734,7 @@
  "?GetGZSystemThing@@YAPAVcGZSystemThing@@XZ": "a014491b",
  "?GetGameMode@@YAPAVcTSGameMode@@XZ": "a020df9a",
  "?GetGameStateController@@YAPAVcTSGameStateController@@XZ": "a0147d00",
+ "?GetGameStateController@cTSUserToolUndoable@@QAEPAVcTSGameStateController@@XZ": "a0147d00",
  "?GetGameStateController@cTSUserToolUndoableDeckFoundation@@QAEPAVcTSGameStateController@@XZ": "a0147d00",
  "?GetGameTipStrings@@YAPAVcITSGameTipStrings@@XZ": "a0b39020",
  "?GetGraphicSystem@@YAPAVcIGZGraphicSystem2@@XZ": "a018acd0",
