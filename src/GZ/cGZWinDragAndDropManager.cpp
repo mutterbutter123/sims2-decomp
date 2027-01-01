@@ -181,6 +181,7 @@ public:
     virtual void Win170();
     virtual void Win171();
     virtual void Win172();
+    virtual ~cIGZWin();
 };
 
 class cGZWin : public cIGZWin {
@@ -215,6 +216,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual ~cRZSystemService();
 };
 
 class cIGZWinMessageFilter : public cIGZUnknown {
@@ -350,6 +352,7 @@ public:
     virtual bool OnMouseUpR(long param1, long param2, long param3);
     virtual bool OnCaptureChanged(cIGZWin* oldWindow, cIGZWin* newWindow);
     virtual bool OnKeyDown(long key, long flags);
+    virtual ~cGZWinDragAndDropManager();
 
     void DispatchToWindows(cIGZWin* source, cIGZWin* target, cGZMessage& message);  // guess
     void SendMessageAE(cIGZWin* source, cIGZWin* target, uint32 type, void* data, uint32 data2, uint32 data3);
@@ -364,6 +367,8 @@ public:
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cGZWinDragAndDropManager::cGZWinDragAndDropManager() {}
+
+cGZWinDragAndDropManager::~cGZWinDragAndDropManager() {}
 
 bool cGZWinDragAndDropManager::QueryInterface(uint32 id, void** out) {
     switch (id) {

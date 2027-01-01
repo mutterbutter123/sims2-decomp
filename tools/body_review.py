@@ -4,6 +4,7 @@ import re
 
 from check_rules import TOKEN
 from coverage_guard import addresses, git, units_at
+from project import SWITCHES
 import tidy
 
 BODY = re.compile(
@@ -55,11 +56,20 @@ def diagnose(before, after, registrations):
 
 
 def settings(old, new):
-    """Existing files whose compiler settings differ. Matches never need that; a new file takes other settings."""
+    """Existing files whose compiler settings differ. A new file takes other settings.
+
+    The exception is a switch in project.SWITCHES that keeps every recorded function and adds some.
+    """
     data = {"functions", "locals", "copies"}
+
+    def switched(was, now):
+        before, after = was["functions"].items(), now["functions"].items()
+        return (was.get("profile"), now.get("profile")) in SWITCHES and before < after
+
     return [f"{path}: {field} changed from {unit.get(field)} to {new[path].get(field)}. Restore it in config/units.json."
             for path, unit in old.items() if path in new
-            for field in sorted((unit.keys() | new[path].keys()) - data) if unit.get(field) != new[path].get(field)]
+            for field in sorted((unit.keys() | new[path].keys()) - data) if unit.get(field) != new[path].get(field)
+            and not (field == "profile" and switched(unit, new[path]))]
 
 
 # Only unambiguous, zero-argument out-of-class definitions. Overloads,

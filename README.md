@@ -41,6 +41,7 @@ Early, but the compiler and its settings are confirmed on real gameplay, interfa
 | Profile | Main options | Where |
 |---|---|---|
 | `cpp` | `/O2 /EHsc` | Much of the gameplay code, including the SimAntics scripting engine |
+| `cpp_ob1` | `/O2 /Ob1 /EHsc` | Scene graph, animation and other gameplay code. Only functions marked `inline` or written in the class are inlined |
 | `cpp_size` | `/O1 /Oi /EHsc` | Much of the game's interface code, some gameplay |
 | `cpp_noeh` | `/O2`, no exceptions | Speed-optimised engine classes (`cGZ*`, `cRZ*`) |
 | `cpp_size_noeh` | `/O1 /Oi`, no exceptions | Most other engine classes, including the window controls |
