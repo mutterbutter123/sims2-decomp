@@ -20593,10 +20593,12 @@
  "src/TS/cTSOverlay.cpp": {
   "category": "game",
   "functions": {
+   "??3cTSOverlay@@SAXPAX@Z": "a09eff60",
    "??_EcTSOverlay@@W3AEPAXI@Z": "a0bda33e",
    "??_GcTSOverlay@@UAEPAXI@Z": "a09eff80",
    "?Alpha@cTSOverlay@@UAEMXZ": "a0bdabc0",
    "?Color@cTSOverlay@@UAE?AUcVector3@@XZ": "a0bdad70",
+   "?GetDraw@cTSOverlay@@UAE?AW4tDrawMode@cITSOverlay@@XZ": "a0bdadd0",
    "?IsEnabled@cTSOverlay@@UAE_NXZ": "a0bdb1d0",
    "?SetEnabled@cTSOverlay@@UAEX_N@Z": "a0bdb5a0",
    "?SetTexture@cTSOverlay@@UAEXPBD@Z": "a0bdb650",
@@ -20606,6 +20608,7 @@
   "locals": {
    "??_EcTSOverlay@@UAEPAXI@Z": "a0bda3d0",
    "?__global_delete@@YAXPAXI@Z": "a0140fe0",
+   "?s_pTSOverlayFreeList@@3PAXA": "a1064ee4",
    "__ehhandler$?SetTexture@cTSOverlay@@UAEXPBD@Z": "a0d354ad"
   },
   "profile": "cpp_ob1"
