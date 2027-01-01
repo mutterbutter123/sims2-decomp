@@ -70,7 +70,11 @@ public:
 
 class cTSFenceEntry : public cTSPatternBase, public cITSFenceEntry {
 public:
+    cTSFenceEntry();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual ~cTSFenceEntry();  // guess
+
+    char mUnknown7C[0x64];  // guess
 };
 
 class cTSProductPatternEntry : public cTSPatternBase, public cITSProductPatternEntry {
