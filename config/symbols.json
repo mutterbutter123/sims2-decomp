@@ -15899,6 +15899,7 @@
  "?UpdateTraits@cTSWinProcPanelTraits@@QAEXXZ": "a078bef8",
  "?UpdateTraits@cTSWinProcPanelTraits@@QAE_NXZ": "a078bef8",
  "?UpdateTransform@cShadow@nTSSG@@QAEXXZ": "a0356e40",
+ "?UpdateTransform@nGZSceneGraph@@YAXPAVcITransformNode@1@@Z": "a0a39690",
  "?UpdateUI@cTSWinProcEmployeePanel@@QAEXXZ": "a06f2c1e",
  "?UpdateUnknown1@cTSWinProcCustomPaintingDialog@@QAEXXZ": "a06f8a59",
  "?UpdateUnknown1@cTSWinProcNeighborhood@@QAEXXZ": "a06753e7",
