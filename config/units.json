@@ -16592,6 +16592,43 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSCameraShakeCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "??1?$cRZAutoRefCount@V?$cTSCompDescriptionBaseT@UcTSCameraDescription@@$07@@@@QAE@XZ": "a0bd74c0",
+   "??1cTSCameraDescription@@QAE@XZ": "a0bf4720",
+   "??4cTSCameraDescription@@QAEAAU0@$$QAU0@@Z": "a0bf4a50",
+   "??4cTSCameraDescription@@QAEAAU0@ABU0@@Z": "a0bf4d20",
+   "??_G?$cTSCompDescriptionBaseT@UcTSCameraDescription@@$07@@UAEPAXI@Z": "a0bf4ef0",
+   "?EndBlock@cShakeEffectCommand@nCameraShakeCommands@@UAEXXZ": "a0bf5720",
+   "?Execute@cCameraControlCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf4fe0",
+   "?Execute@cCameraEffectCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5020",
+   "?Execute@cCameraFOVCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf51a0",
+   "?Execute@cCameraFarClipCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf51d0",
+   "?Execute@cCameraHeadingCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5200",
+   "?Execute@cCameraLifeCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5230",
+   "?Execute@cCameraNearClipCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5260",
+   "?Execute@cCameraOrbitCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5290",
+   "?Execute@cCameraPitchCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf52c0",
+   "?Execute@cCameraRollCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf52f0",
+   "?Execute@cGroupCameraCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bf5320",
+   "?Execute@cGroupShakeCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bf5430",
+   "?Execute@cShakeAmplitudeCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5460",
+   "?Execute@cShakeAspectCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5480",
+   "?Execute@cShakeBaseTableCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf54b0",
+   "?Execute@cShakeEffectCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf54e0",
+   "?Execute@cShakeFrequencyCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5660",
+   "?Execute@cShakeLengthCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5680"
+  },
+  "locals": {
+   "__ehhandler$??1?$cRZAutoRefCount@V?$cTSCompDescriptionBaseT@UcTSCameraDescription@@$07@@@@QAE@XZ": "a0d18a50",
+   "__ehhandler$?EndBlock@cShakeEffectCommand@nCameraShakeCommands@@UAEXXZ": "a0d82222",
+   "__ehhandler$?Execute@cCameraEffectCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d",
+   "__ehhandler$?Execute@cGroupCameraCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0d821ea",
+   "__ehhandler$?Execute@cShakeEffectCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSCameraSmoothFPController.cpp": {
   "category": "game",
   "functions": {
@@ -17639,6 +17676,28 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSEffectIDCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?EndBlock@cTimelineCommand@nEffectIDCommands@@UAEXXZ": "a0bd0530",
+   "?Execute@cEffectGroupIDCommand@nEffectIDCommands@@UAEXPAVcICommandArguments@@@Z": "a0bcdec0",
+   "?Execute@cGroupGroupCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bceb50",
+   "?Execute@cGroupParticleSequenceCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bcecb0",
+   "?Execute@cGroupSelectCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bcece0",
+   "?Execute@cGroupStatesCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bced50",
+   "?Execute@cLoadResourceCommand@nEffectIDCommands@@UAEXPAVcICommandArguments@@@Z": "a0bced80",
+   "?Execute@cMessageTriggerCommand@nEffectIDCommands@@UAEXPAVcICommandArguments@@@Z": "a0bcee90",
+   "?Execute@cTimelineCommand@nEffectIDCommands@@UAEXPAVcICommandArguments@@@Z": "a0bcf730",
+   "?Init@cEffectGroupIDCommand@nEffectIDCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0bd0570"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cGroupGroupCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0d80d40",
+   "__ehhandler$?Execute@cLoadResourceCommand@nEffectIDCommands@@UAEXPAVcICommandArguments@@@Z": "a0d80de5",
+   "__ehhandler$?Execute@cMessageTriggerCommand@nEffectIDCommands@@UAEXPAVcICommandArguments@@@Z": "a0d80e0d",
+   "__ehhandler$?Init@cEffectGroupIDCommand@nEffectIDCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d80fb4"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSEffectParserDtors.cpp": {
   "category": "game",
   "functions": {
@@ -18602,6 +18661,27 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSLightCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "??0?$cTSCompDescriptionBaseT@UcTSLightDescription@@$0N@@@QAE@XZ": "a0bf8c20",
+   "??1?$vector@UcEffectColor@@V?$allocator@UcEffectColor@@@std@@@std@@QAE@XZ": "a029b310",
+   "??1cTSLightDescription@@QAE@XZ": "a0bf8cd0",
+   "??4cTSLightDescription@@QAEAAU0@ABU0@@Z": "a0bf8d80",
+   "??_G?$cTSCompDescriptionBaseT@UcTSLightDescription@@$0N@@@UAEPAXI@Z": "a0bf8e20",
+   "?EndBlock@cLightEffectCommand@nLightCommands@@UAEXXZ": "a0bf9160",
+   "?Execute@cGroupLightCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bf8f10",
+   "?Execute@cLightEffectCommand@nLightCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf8fe0",
+   "?Init@cLightEffectCommand@nLightCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0bf9210"
+  },
+  "locals": {
+   "__ehhandler$??0?$cTSCompDescriptionBaseT@UcTSLightDescription@@$0N@@@QAE@XZ": "a0d825a6",
+   "__ehhandler$?EndBlock@cLightEffectCommand@nLightCommands@@UAEXXZ": "a0d2d7b4",
+   "__ehhandler$?Execute@cGroupLightCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0d825dc",
+   "__ehhandler$?Execute@cLightEffectCommand@nLightCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSLightEffect.cpp": {
   "category": "game",
   "functions": {
@@ -19033,6 +19113,35 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSMetaParticleCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@UcTSParticleAttractor@@@std@@@std@@YAXPAUcTSParticleAttractor@@QAU1@AAV?$allocator@UcTSParticleAttractor@@@0@@Z": "a0bdd800",
+   "??_G?$cTSCompDescriptionBaseT@VcTSMetaParticlesDescription@@$01@@UAEPAXI@Z": "a0bed330",
+   "?EndBlock@cMetaParticleEffectCommand@nMetaParticleCommands@@UAEXXZ": "a0befbc0",
+   "?EndBlock@cMetaParticlePathCommand@nMetaParticleCommands@@UAEXXZ": "a0befca0",
+   "?Execute@cGroupMetaParticlesCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bed450",
+   "?Execute@cMetaParticleAlignmentCommand@nMetaParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0bed480",
+   "?Execute@cMetaParticleAspectCommand@nMetaParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0bed5c0",
+   "?Execute@cMetaParticleAttractorCommand@nMetaParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0bed5e0",
+   "?Execute@cMetaParticleEffectBaseCommand@nMetaParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0bed9a0",
+   "?Execute@cMetaParticleEmitCommand@nMetaParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0bedd30",
+   "?Execute@cMetaParticleInjectCommand@nMetaParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0bee7a0",
+   "?Execute@cMetaParticleMaintainCommand@nMetaParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0bee800",
+   "?Execute@cMetaParticlePathCommand@nMetaParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0bee8a0",
+   "?Execute@cMetaParticleRateCommand@nMetaParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0beebe0",
+   "?Execute@cMetaParticleRotateCommand@nMetaParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0beec20",
+   "?Execute@cMetaParticleTerrainRepelCommand@nMetaParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0bef7a0",
+   "?Init@cMetaParticlePathCommand@nMetaParticleCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0bf0900",
+   "?_Change_array@?$vector@UcTSParticleAttractor@@V?$allocator@UcTSParticleAttractor@@@std@@@std@@AAEXQAUcTSParticleAttractor@@II@Z": "a0be84f0"
+  },
+  "locals": {
+   "__ehhandler$?EndBlock@cMetaParticleEffectCommand@nMetaParticleCommands@@UAEXXZ": "a0d81e72",
+   "__ehhandler$?Execute@cMetaParticleAttractorCommand@nMetaParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0d8173d",
+   "__ehhandler$?Init@cMetaParticlePathCommand@nMetaParticleCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d81ad9"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSMetaParticlesDescription.cpp": {
   "category": "game",
   "functions": {
@@ -19069,6 +19178,22 @@
    "?QueryInterface@cTSMissingObject@@UAE_NIPAPAX@Z": "a04cbbb0"
   },
   "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cTSModelCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "??4cTSModelDescription@@QAEAAU0@ABU0@@Z": "a0bf2800",
+   "?EndBlock@cModelEffectCommand@nModelCommands@@UAEXXZ": "a0bf2d60",
+   "?Execute@cModelEffectCommand@nModelCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf2ba0",
+   "?Execute@cModelNameCommand@nModelCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf2d00",
+   "?Init@cModelEffectCommand@nModelCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0bf2e40"
+  },
+  "locals": {
+   "__ehhandler$?EndBlock@cModelEffectCommand@nModelCommands@@UAEXXZ": "a0d72194",
+   "__ehhandler$?Execute@cModelEffectCommand@nModelCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d",
+   "__ehhandler$?Init@cModelEffectCommand@nModelCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d80fb4"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSModelEffect.cpp": {
@@ -23365,6 +23490,21 @@
    "?Stop@cTSScreenEffect@@UAEXH@Z": "a0c09e90"
   },
   "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cTSSequenceCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@UcTSSequenceStep@@@std@@@std@@YAXPAUcTSSequenceStep@@QAU1@AAV?$allocator@UcTSSequenceStep@@@0@@Z": "a0b3c780",
+   "??$destroy@UcTSSequenceStep@@@?$_Default_allocator_traits@V?$allocator@UcTSSequenceStep@@@std@@@std@@SAXAAV?$allocator@UcTSSequenceStep@@@1@QAUcTSSequenceStep@@@Z": "a0afd370",
+   "??0cTSSequenceDescription@@QAE@XZ": "a0bf38a0",
+   "??1cTSSequenceStep@@QAE@XZ": "a0afdf40",
+   "?Execute@cGroupSequenceCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bf3b50",
+   "?Init@cSequenceEffectCommand@nSequenceCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0bf4130"
+  },
+  "locals": {
+   "__ehhandler$?Init@cSequenceEffectCommand@nSequenceCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d82143"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSSequenceEffect.cpp": {
