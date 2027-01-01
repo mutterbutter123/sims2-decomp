@@ -2,7 +2,7 @@
 // src/TSSG/cWallManager.cpp inline it when the definition is visible there.
 namespace nTSSG {
 
-class cWallManager {  // guess: stands in for the class, so Flush is emitted here
+class cWallManager {  // guess: minimal declaration so Flush is emitted here
 public:
     void Flush();  // guess
     void ApplyPendingUpdates();   // guess
