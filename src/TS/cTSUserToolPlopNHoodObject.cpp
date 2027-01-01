@@ -701,6 +701,8 @@ public:
     virtual uint32 GetID();
     virtual bool OnMouseEventInternal(uint32 flags, uint32 type, const cRZPoint& point);
     void OnMouseDown(const cRZ2DPointFloat32& position);
+    void UpdatePreviewPosition(const cRZ2DPointFloat32& position, bool flag);  // guess
+    void UpdatePlacementHighlight();                                            // guess
     virtual ~cTSUserToolPlopNeighborhoodObject();
 
     void RotateOccupant(bool clockwise);            // guess
@@ -731,7 +733,7 @@ public:
     cTerrainMessageRegistration mRegistration;
     uint32 mUnknownc4;
     uint32 mUnknownc8;
-    uint32 mUnknowncc[2];
+    cRZ2DPointFloat32 mUnknowncc;  // guess
     cRefHolder<cITSNeighborhoodTerrainSystem> mTerrain;  // guess
     cRefHolder<cIGZUnknown> mOccupantManager;            // guess
     cRefHolder<cITSLotManager> mLotManager;              // guess
@@ -740,6 +742,17 @@ public:
     cRefHolder<cIGZUnknown> mMode;                       // guess
     cRefHolder<cITSPlacementPreview> mPreview;           // guess
 };
+
+void cTSUserToolPlopNeighborhoodObject::OnMouseDown(const cRZ2DPointFloat32& position) {
+    if (!mHasOccupant) {
+        if (mOccupant) mNeighborhood->SetCursorMode(0x1a);
+        return;
+    }
+    mUnknowna9 = true;
+    mUnknowncc = position;
+    UpdatePreviewPosition(position, true);
+    UpdatePlacementHighlight();
+}
 
 void cTSUserToolPlopNeighborhoodObject::SetHighlight(bool highlight) {
     if (mNeighborhood) {
