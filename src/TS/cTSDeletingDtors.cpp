@@ -79,39 +79,21 @@ cTSParticlesDescription::cTSParticlesDescription() {}
 class cTSMetaParticlesDescription : public cTSBaseParticlesDescription {
 public:
     cTSMetaParticlesDescription();
-    // guess: no destructor is declared here.  The game's complete-object
-    // destructor emits no vftable reset, so the class relies on the base's
-    // inherited virtual destructor; declaring one would add a vftable store.
-    void FinishParsing();  // guess
+    // guess: the destructor is declared but not defined in this unit.  The real
+    // complete-object destructor (which tears the vector/string members down) is
+    // emitted by the unit that owns the full class layout; declaring it here lets
+    // this unit emit the scalar deleting destructor ??_G as a call to that
+    // external destructor instead of inlining a local one.
+    virtual ~cTSMetaParticlesDescription();
 
-    char mUnknown158[0xc];   // guess
-    std::vector<float> mVec164;  // guess
-    char mUnknown170[0x8];   // guess
-    std::string mStr178;     // guess
-    char mUnknown190[0x58];  // guess
+    // guess: the full member layout (vector + string) lives in the unit that
+    // emits the complete-object destructor; this unit only needs the object size
+    // (0x1e8) for the deleting destructor's operator-delete size argument.
+    char mUnknown158[0x90];  // guess
 };
 
 // guess
 cTSMetaParticlesDescription::cTSMetaParticlesDescription() {}
-
-// guess: global default value loaded by FinishParsing (the game reads a fixed-address float).
-static float s_UnknownDefaultFloat = 2.0f;  // guess
-
-// guess
-void cTSMetaParticlesDescription::FinishParsing() {
-    if (mUnknown08 < 0.0f) {
-        // The game re-reads the default value for each assignment; going through
-        // a pointer keeps the two reads separate.
-        float* pDefault = &s_UnknownDefaultFloat;  // guess
-        mUnknown08 = *pDefault;
-        mUnknown04 = *pDefault;
-    }
-}
-
-// The game's complete-object destructor ??1cTSMetaParticlesDescription@@UAE@XZ is
-// the compiler-generated one: it tears the members down in reverse declaration
-// order and chains to the base destructor, emitting no vftable reset.  It is
-// emitted here (not declared in the class) so that no vftable store is added.
 
 
 class cITSConstantsClient;
