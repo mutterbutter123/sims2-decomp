@@ -424,6 +424,7 @@ cITSResourceFactory* GetResourceFactory();
 
 class cGZWin : public cIGZWin {
 public:
+    cGZWin();
     ~cGZWin();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -1000,6 +1001,15 @@ bool cGZWinGen::Win134(long a, long b) {
             return flag != 0;
     }
     return cGZWin::Win134(a, b);
+}
+
+cGZWinGen::cGZWinGen()
+    : mFlags(0), mUnknown100(0), mUnknown104(0), mUnknown108(0), mUnknown10C(0),
+      mTitleBar(0), mBlitType(static_cast<BGBltType>(2)), mBackground(0), mWinProc(0),
+      mUnknown130(0), mGutterX(4), mGutterY(4), mUnknown140(0) {
+    static_cast<cIGZWinGen&>(*this).cIGZWinGen::SetWinGenFlag(0x10, true);
+    static_cast<cIGZWinGen&>(*this).cIGZWinGen::SetWinGenFlag(4, true);
+    static_cast<cIGZWinGen&>(*this).cIGZWinGen::SetWinGenFlag(1, true);
 }
 
 cGZWinGen::~cGZWinGen() {
