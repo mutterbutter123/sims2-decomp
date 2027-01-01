@@ -924,13 +924,16 @@ void BuildHipHeights(int rows, int cols, float* out) {
     // for that computation.
     int gridCols = cols;
     int gridRows = rows;
-    for (int row = 0; row <= gridRows; ++row) {
-        for (int col = 0; col <= gridCols; ++col) {
+    // The grid holds rows * gridCols floats, so both loops stay exclusive and
+    // the mirrored row index uses the row count (the column count is only the
+    // stride); otherwise row 0 / col == gridCols would write outside the grid.
+    for (int row = 0; row < gridRows; ++row) {
+        for (int col = 0; col < gridCols; ++col) {
             int v = row < col ? row : col;
             out[row * gridCols + col] = (float)v;
-            out[(gridCols - row - 1) * gridCols + col] = (float)v;
+            out[(gridRows - row - 1) * gridCols + col] = (float)v;
             out[row * gridCols + (gridCols - col - 1)] = (float)v;
-            out[(gridCols - row - 1) * gridCols + (gridCols - col - 1)] = (float)v;
+            out[(gridRows - row - 1) * gridCols + (gridCols - col - 1)] = (float)v;
         }
     }
 }
@@ -943,8 +946,11 @@ void BuildMansardHeights(int rows, int cols, float* out) {
     half -= 1;
     if (half > 7) half = 7;
     if (half <= 0) half = 1;
-    for (int row = 0; row <= rows; ++row) {
-        for (int col = 0; col <= cols; ++col) {
+    // The grid holds rows * cols floats, so both loops stay exclusive and the
+    // mirrored row index uses the row count (cols is only the stride);
+    // otherwise row 0 / col == cols would write outside the grid.
+    for (int row = 0; row < rows; ++row) {
+        for (int col = 0; col < cols; ++col) {
             int v = col;
             if (row > half) {
                 if (col > half) v = col;
@@ -957,9 +963,9 @@ void BuildMansardHeights(int rows, int cols, float* out) {
             }
             if (row > half && col <= half && row > col) v = row;
             out[row * cols + col] = (float)v;
-            out[(cols - row - 1) * cols + col] = (float)v;
+            out[(rows - row - 1) * cols + col] = (float)v;
             out[row * cols + (cols - col - 1)] = (float)v;
-            out[(cols - row - 1) * cols + (cols - col - 1)] = (float)v;
+            out[(rows - row - 1) * cols + (cols - col - 1)] = (float)v;
         }
     }
 }
