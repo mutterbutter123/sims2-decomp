@@ -145,6 +145,8 @@ public:
 // Not matching yet
 cTSWinProcManageBusinessDialog::cTSWinProcManageBusinessDialog() {}  // guess
 
+cTSWinProcManageBusinessDialog::~cTSWinProcManageBusinessDialog() {}
+
 bool cTSWinProcManageBusinessDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id == 0x10889cd9) {
