@@ -754,6 +754,26 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/GZ/cCubeTextureDX.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetD3DFormat@cCubeTextureDX@nGZGraphic4@@UAEIXZ": "a0164800",
+   "?GetHeight@cCubeTextureDX@nGZGraphic4@@UAEII@Z": "a0164960",
+   "?GetLOD@cCubeTextureDX@nGZGraphic4@@UAEIXZ": "a01653b0",
+   "?GetLevelBytes@cCubeTextureDX@nGZGraphic4@@UAEII@Z": "a0165270",
+   "?GetMemorySize@cCubeTextureDX@nGZGraphic4@@UAEIXZ": "a01656d0",
+   "?GetPixelFormat@cCubeTextureDX@nGZGraphic4@@UAEPAVcIPixelFormat@2@XZ": "a0164840",
+   "?GetPool@cCubeTextureDX@nGZGraphic4@@UAEIXZ": "a01647c0",
+   "?GetVideoMemorySize@cCubeTextureDX@nGZGraphic4@@UAEIXZ": "a01652d0",
+   "?GetWidth@cCubeTextureDX@nGZGraphic4@@UAEII@Z": "a01657b0",
+   "?ReleaseResource@cCubeTextureDX@nGZGraphic4@@UAEXXZ": "a01655f0",
+   "?SetQuality@cCubeTextureDX@nGZGraphic4@@UAEXM@Z": "a01654c0",
+   "?SurvivesModeChange@cCubeTextureDX@nGZGraphic4@@UAE_NXZ": "a0165780",
+   "?SurvivesReset@cCubeTextureDX@nGZGraphic4@@UAE_NXZ": "a0165690"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cDeviceEnumDX.cpp": {
   "category": "game",
   "functions": {
@@ -11175,12 +11195,18 @@
  "src/GZ/cTextureDX.cpp": {
   "category": "game",
   "functions": {
+   "?GetD3DFormat@cTextureDX@nGZGraphic4@@UAEIXZ": "a0163500",
    "?GetHeight@cTextureDX@nGZGraphic4@@UAEII@Z": "a01636c0",
    "?GetLOD@cTextureDX@nGZGraphic4@@UAEIXZ": "a0164140",
    "?GetLevelBytes@cITextureBaseDX@nGZGraphic4@@UAEII@Z": "a0164010",
    "?GetMemorySize@cTextureDX@nGZGraphic4@@UAEIXZ": "a0164480",
    "?GetPixelFormat@cTextureDX@nGZGraphic4@@UAEPAVcIPixelFormat@2@XZ": "a01635a0",
+   "?GetPool@cTextureDX@nGZGraphic4@@UAEIXZ": "a01634b0",
    "?GetVideoMemorySize@cTextureDX@nGZGraphic4@@UAEIXZ": "a0164070",
+   "?GetWidth@cTextureDX@nGZGraphic4@@UAEII@Z": "a0164570",
+   "?ReleaseResource@cTextureDX@nGZGraphic4@@UAEXXZ": "a01643c0",
+   "?SetQuality@cTextureDX@nGZGraphic4@@UAEXM@Z": "a01642a0",
+   "?SurvivesModeChange@cTextureDX@nGZGraphic4@@UAE_NXZ": "a0164530",
    "?SurvivesReset@cTextureDX@nGZGraphic4@@UAE_NXZ": "a0164440"
   },
   "locals": {},
@@ -26374,6 +26400,27 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cWallGraph.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cWallGraph@nTSWorld@@QAE@XZ": "a0805650",
+   "??_GcWallGraph@nTSWorld@@UAEPAXI@Z": "a0805980",
+   "?AddWall@cWallGraph@nTSWorld@@UAEXABUcWallLocator@@@Z": "a08066a0",
+   "?AnyWallCrosses@cWallGraph@nTSWorld@@UAE_NPBM0PAM11@Z": "a0806c00",
+   "?AnyWallNear@cWallGraph@nTSWorld@@UAE_NPBMMPAM11@Z": "a0809e60",
+   "?ClearFlags@cWallGraph@nTSWorld@@UAEXXZ": "a08065a0",
+   "?FindSegment@cWallGraph@nTSWorld@@UAEPAVcWallSegment@2@ABUcWallLocator@@@Z": "a0808130",
+   "?QueryInterface@cWallGraph@nTSWorld@@UAE_NIPAPAX@Z": "a0806c70",
+   "?QueryInterface@cWallGraph@nTSWorld@@W3AE_NIPAPAX@Z": "a0806cbd",
+   "?RemoveWall@cWallGraph@nTSWorld@@UAEXABUcWallLocator@@@Z": "a0806b50",
+   "?ShiftLevels@cWallGraph@nTSWorld@@UAEXH_N@Z": "a0805f20"
+  },
+  "locals": {
+   "__ehhandler$??0cWallGraph@nTSWorld@@QAE@XZ": "a0d6cfc7",
+   "__ehhandler$?AddWall@cWallGraph@nTSWorld@@UAEXABUcWallLocator@@@Z": "a0d6d034"
+  },
+  "profile": "cpp_ob1"
+ },
  "src/TS/cWorldCheats.cpp": {
   "category": "game",
   "functions": {
@@ -26550,8 +26597,11 @@
  "src/TSSG/cAnimatable.cpp": {
   "category": "game",
   "functions": {
+   "?ClearRequests@cAnimatable@nTSSG@@UAEXXZ": "a0271c00",
+   "?EventFraction@cAnimatable@nTSSG@@UAEMPAVcAnimTrack@2@MH@Z": "a0273d30",
    "?RefreshQueueNodes@cAnimatable@nTSSG@@UAEXXZ": "a0274200",
-   "?SendEvent@cAnimatable@nTSSG@@UAEXPAX@Z": "a0276060"
+   "?SendEvent@cAnimatable@nTSSG@@UAEXPAX@Z": "a0276060",
+   "?StopTrack@cAnimatable@nTSSG@@UAEXPAVcAnimTrack@2@IM@Z": "a026be70"
   },
   "locals": {},
   "profile": "cpp"
@@ -26697,6 +26747,20 @@
   "locals": {},
   "profile": "cpp_ob1"
  },
+ "src/TSSG/cLightRigManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cLightRigManager@nTSSG@@QAE@XZ": "a02c1ab0",
+   "??_GcLightRigManager@nTSSG@@UAEPAXI@Z": "a02c2180",
+   "?AddRigFile@cLightRigManager@nTSSG@@UAEXPBD@Z": "a02c41f0",
+   "?SetCurrentRig@cLightRigManager@nTSSG@@UAEXPBD@Z": "a02c4230",
+   "?Shutdown@cLightRigManager@nTSSG@@UAE_NXZ": "a02c42d0"
+  },
+  "locals": {
+   "__ehhandler$??0cLightRigManager@nTSSG@@QAE@XZ": "a0d29a6b"
+  },
+  "profile": "cpp"
+ },
  "src/TSSG/cLightSettings.cpp": {
   "category": "game",
   "functions": {
@@ -26726,6 +26790,17 @@
   },
   "locals": {},
   "profile": "cpp_ob1"
+ },
+ "src/TSSG/cLocomotable.cpp": {
+  "category": "game",
+  "functions": {
+   "?TakeSegmentFrom08@cLocomotable@nTSSG@@UAEXH@Z": "a0280c30",
+   "?TakeSegmentFrom14@cLocomotable@nTSSG@@UAEXH@Z": "a027f600",
+   "?TakeSegmentFrom18@cLocomotable@nTSSG@@UAEXH@Z": "a027f4d0",
+   "?TurnNotches@cLocomotable@nTSSG@@UAEMMABUcVector3@@PAH@Z": "a02813a0"
+  },
+  "locals": {},
+  "profile": "cpp"
  },
  "src/TSSG/cNHoodOccupantExtension.cpp": {
   "category": "game",
