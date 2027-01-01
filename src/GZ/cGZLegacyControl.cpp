@@ -1,417 +1,60 @@
 // cGZLegacyControl: a scripted control that wraps an ordinary window.
-#include <map>
-#include <stdio.h>
-#include <vector>
-#include "IGZUnknown.h"
-#include "cRZAutoRefCount.h"
-#include "cRZRect.h"
-#include "cRZString.h"
+#include "cGZLegacyControl.h"
+#include "cWinPtr.h"
+
+class cIGZUIScriptServiceResourceFactory : public cIGZUnknown {  // guess
+public:
+    virtual cIGZBuffer* LoadImageResource(const cGZPersistResourceKey& key);     // guess
+    virtual bool LoadText(const cGZPersistResourceKey& key, cIGZString& text);  // guess
+};
+
+class cIGZUIScriptService : public cIGZUnknown {  // guess
+public:
+    virtual void Script03();
+    virtual void Script04();
+    virtual void Script05();
+    virtual void Script06();
+    virtual void Script07();
+    virtual void Script08();
+    virtual cIGZUIScriptServiceResourceFactory* GetResourceFactory();            // guess
+    virtual void SetResourceFactory(cIGZUIScriptServiceResourceFactory* factory);  // guess
+};
+
+class cServiceRef {
+public:
+    void Release();
+};
+
+class cUIScriptServiceRef : public cServiceRef {  // guess
+public:
+    cUIScriptServiceRef();
+    ~cUIScriptServiceRef();
+    cIGZUIScriptService* mPtr;
+};
+
+class cIGZBufferResource : public cIGZUnknown {  // guess
+public:
+    virtual cIGZBuffer* GetBuffer();  // guess
+};
+
+class cIGZResourceManager : public cIGZUnknown {  // guess
+public:
+    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 iid, void** out, uint32 flags, void* context);  // guess
+    virtual void Resource4();
+    virtual bool GetPrivateResource(const cGZPersistResourceKey& key, uint32 iid, void** out, uint32 flags,
+                                    void* context);  // guess
+};
+
+class cResourceManagerPtr {  // guess
+public:
+    cResourceManagerPtr();
+    ~cResourceManagerPtr();
+    cIGZResourceManager* operator->() const { return mPtr; }
+    operator cIGZResourceManager*() const { return mPtr; }
+    cIGZResourceManager* mPtr;
+};
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
-
-typedef signed char int8;
-typedef unsigned char uint8;
-typedef __int64 int64;
-typedef unsigned __int64 uint64;
-
-class cIGZFont;
-class cIGZBuffer;
-
-class cIGZVariant : public cIGZUnknown {
-public:
-    virtual uint32 GetType() const = 0;  // guess
-    virtual void Unknown10() = 0;
-    virtual bool IsUndefined() const = 0;
-    virtual bool Erase() = 0;
-    virtual bool CopyFrom(const cIGZVariant& that) = 0;
-    virtual bool CreateCopy(cIGZVariant** out) const = 0;
-    virtual void Unknown24() = 0;
-    virtual bool GetValBool(bool& val) const = 0;
-    virtual bool GetValBool() const = 0;
-    virtual void Unknown30() = 0;
-    virtual bool GetValUint8(uint8& val) const = 0;
-    virtual uint8 GetValUint8() const = 0;
-    virtual void Unknown3C() = 0;
-    virtual bool GetValSint8(int8& val) const = 0;
-    virtual int8 GetValSint8() const = 0;
-    virtual void Unknown48() = 0;
-    virtual bool GetValUint16(uint16& val) const = 0;
-    virtual uint16 GetValUint16() const = 0;
-    virtual void Unknown54() = 0;
-    virtual bool GetValSint16(short& val) const = 0;
-    virtual short GetValSint16() const = 0;
-    virtual void Unknown60() = 0;
-    virtual bool GetValUint32(unsigned long& val) const = 0;
-    virtual unsigned long GetValUint32() const = 0;
-    virtual void Unknown6C() = 0;
-    virtual bool GetValSint32(long& val) const = 0;
-    virtual long GetValSint32() const = 0;
-    virtual void Unknown78() = 0;
-    virtual bool GetValUint64(uint64& val) const = 0;
-    virtual uint64 GetValUint64() const = 0;
-    virtual void SetValUint64(uint64 val) = 0;
-    virtual bool GetValSint64(int64& val) const = 0;
-    virtual int64 GetValSint64() const = 0;
-    virtual void SetValSint64(int64 val) = 0;
-    virtual bool GetValFloat32(float& val) const = 0;
-    virtual float GetValFloat32() const = 0;
-    virtual void SetValFloat32(float val) = 0;
-    virtual bool GetValFloat64(double& val) const = 0;
-    virtual double GetValFloat64() const = 0;
-    virtual void SetValFloat64(double val) = 0;
-    virtual bool GetValChar(char& val) const = 0;
-    virtual char GetValChar() const = 0;
-    virtual void UnknownB4() = 0;
-    virtual bool GetValRZUnicodeChar(uint16& val) const = 0;
-    virtual uint16 GetValRZUnicodeChar() const = 0;
-    virtual void UnknownC0() = 0;
-    virtual bool GetValRZChar(char& val) const = 0;
-    virtual char GetValRZChar() const = 0;
-    virtual void UnknownCC() = 0;
-    virtual bool GetValVoidPtr(void*& val) const = 0;
-    virtual void* GetValVoidPtr() const = 0;
-    virtual void UnknownD8() = 0;
-    virtual bool CreateValString(cIGZString** out, unsigned long flags, char delimiter) const = 0;
-    virtual bool GetValString(cIGZString& text, uint32 flags, char delimiter) const = 0;  // guess
-    virtual void SetValString(const cIGZString& str) = 0;
-    virtual bool SetFromString(const cIGZString& str, unsigned long type, unsigned long count, char delimiter) = 0;
-    virtual bool GetValVoid(void* val, unsigned long& count) const = 0;
-    virtual void SetValVoid(const void* val, unsigned long count) = 0;
-    virtual cIGZUnknown* GetValUnknown() const = 0;
-    virtual void UnknownF8() = 0;
-    virtual void UnknownFC() = 0;
-    virtual bool operator==(const cIGZVariant& that) const = 0;
-    virtual bool operator!=(const cIGZVariant& that) const = 0;
-    virtual cIGZVariant& operator=(const cIGZVariant& that) = 0;
-    virtual void Unknown10C() = 0;
-    virtual void Unknown110() = 0;
-    virtual void Unknown114() = 0;
-    virtual void Unknown118() = 0;
-    virtual void Unknown11C() = 0;
-    virtual void Unknown120() = 0;
-    virtual void Unknown124() = 0;
-    virtual void Unknown128() = 0;
-    virtual void Unknown12C() = 0;
-    virtual void Unknown130() = 0;
-    virtual void Unknown134() = 0;
-    virtual const unsigned long* GetRefUint32() const = 0;  // guess
-    virtual void Unknown13C() = 0;
-    virtual const long* GetRefSint32() const = 0;  // guess
-    virtual void Unknown144() = 0;
-    virtual void Unknown148() = 0;
-    virtual void Unknown14C() = 0;
-    virtual void Unknown150() = 0;
-    virtual void Unknown154() = 0;
-    virtual void Unknown158() = 0;
-    virtual void Unknown15C() = 0;
-    virtual void Unknown160() = 0;
-    virtual void Unknown164() = 0;
-    virtual void Unknown168() = 0;
-    virtual void Unknown16C() = 0;
-    virtual void Unknown170() = 0;
-    virtual void Unknown174() = 0;
-    virtual void Unknown178() = 0;
-    virtual void Unknown17C() = 0;
-    virtual void Unknown180() = 0;
-    virtual void RefBool(const bool* val, unsigned long count) = 0;
-    virtual void Unknown188() = 0;
-    virtual void RefUint8(const uint8* val, unsigned long count) = 0;
-    virtual void Unknown190() = 0;
-    virtual void RefSint8(const int8* val, unsigned long count) = 0;
-    virtual void Unknown198() = 0;
-    virtual void RefUint16(const uint16* val, unsigned long count) = 0;
-    virtual void Unknown1A0() = 0;
-    virtual void RefSint16(const short* val, unsigned long count) = 0;
-    virtual void Unknown1A8() = 0;
-    virtual void RefUint32(const unsigned long* val, unsigned long count) = 0;
-    virtual void Unknown1B0() = 0;
-    virtual void RefSint32(const long* val, unsigned long count) = 0;
-    virtual void Unknown1B8() = 0;
-    virtual void RefUint64(const uint64* val, unsigned long count) = 0;
-    virtual void Unknown1C0() = 0;
-    virtual void RefSint64(const int64* val, unsigned long count) = 0;
-    virtual void Unknown1C8() = 0;
-    virtual void RefFloat32(const float* val, unsigned long count) = 0;
-    virtual void Unknown1D0() = 0;
-    virtual void RefFloat64(const double* val, unsigned long count) = 0;
-    virtual void Unknown1D8() = 0;
-    virtual void RefChar(const char* val, unsigned long count) = 0;
-    virtual void Unknown1E0() = 0;
-    virtual void RefRZUnicodeChar(const uint16* val, unsigned long count) = 0;
-    virtual void Unknown1E8() = 0;
-    virtual void RefRZChar(const char* val, unsigned long count) = 0;
-    virtual void Unknown1F0() = 0;
-    virtual void RefVoidPtr(void* const* val, unsigned long count) = 0;
-    virtual void Unknown1F8() = 0;
-    virtual void RefVoid(const void* val, unsigned long count) = 0;
-    virtual void Unknown200() = 0;
-    virtual void Unknown204() = 0;
-    virtual void Unknown208() = 0;
-    virtual void Unknown20C() = 0;
-};
-
-class cIGZFontSys : public cIGZUnknown {  // guess
-public:
-    virtual void Sys3();
-    virtual void Sys4();
-    virtual cIGZFont* GetFont(uint32 style);  // guess
-    virtual void Sys6();
-    virtual cIGZBuffer* GetBuffer(uint32 id);  // guess
-    virtual void Sys8();
-    virtual void Sys9();
-    virtual void Sys10();
-    virtual void Sys11();
-    virtual void Sys12();
-    virtual void Sys13();
-    virtual void Sys14();
-    virtual void Sys15();
-    virtual void Sys16();
-    virtual void Sys17();
-    virtual void Sys18();
-    virtual void Sys19();
-    virtual void Sys20();
-    virtual void Sys21();
-    virtual void Sys22();
-    virtual void Sys23();
-    virtual void Sys24();
-    virtual void Sys25();
-    virtual void Sys26();
-    virtual void Sys27();
-    virtual void Sys28();
-    virtual uint32 GetSoundID(long index);  // guess
-    virtual void Sys30();
-    virtual void Sys31();
-    virtual uint32 GetColor(uint32 id);  // guess
-    virtual void Sys33();
-    virtual void Sys34();
-    virtual void Sys35();
-    virtual void Sys36();
-    virtual void Sys37();
-    virtual uint32 GetStyle(const cIGZString& name);  // guess
-};
-
-cIGZFontSys* GZFontSys();  // guess
-
-class cIGZCOM : public cIGZUnknown {  // guess
-public:
-    virtual bool GetClassObject(uint32 classID, uint32 interfaceID, void** out);  // guess
-    virtual uint32 GetVersion();  // guess
-};
-
-cIGZCOM* GetCOM();
-
-uint32 ParseSndDataSourceDef(const char* text);  // guess: name; reads a decimal or 0x number
-uint32 HexStringToUint32(const char* text);
-
-namespace rztext {  // guess
-bool SplitText(const char* text, uint32 size, char separator, cRZString* parts, uint32* count);  // guess
-}
-
-struct cGZScriptAttribute {  // guess
-    uint32 mID;
-    cIGZVariant* mValue;
-};
-typedef std::vector<cGZScriptAttribute> cGZScriptAttributes;  // guess
-
-struct cGZScriptFlag {  // guess: an attribute that sets or clears window flags
-    uint32 mID;
-    uint32 mFlag;
-};
-
-class cIGZScriptVocab : public cIGZUnknown {
-public:
-    // overloads get their slots in reverse declaration order
-    virtual bool AddTranslation(const cIGZString& name, cIGZVariant* value) = 0;
-    virtual bool AddTranslation(const cIGZString& name, unsigned long value) = 0;
-    virtual bool RemoveTranslation(const cIGZString& name) = 0;
-    virtual bool GetTranslation(const cIGZString& name, cIGZVariant** value) = 0;
-    virtual bool Clear() = 0;
-};
-class cIGZWinProc;
-
-class cIGZWin : public cIGZUnknown {
-public:
-    virtual void W003(); virtual void W004(); virtual void W005(); virtual void W006(); virtual void W007();
-    virtual void W008(); virtual void W009(); virtual void W010(); virtual cIGZWinProc* W011(); virtual void W012();
-    virtual void W013(); virtual void W014(); virtual void W015(); virtual void W016(); virtual void W017();
-    virtual void W018(); virtual void W019(); virtual void W020(); virtual void W021(); virtual void W022();
-    virtual void W023(); virtual void W024(); virtual void W025(); virtual void W026(); virtual void W027();
-    virtual void W028(); virtual void W029(); virtual void W030(); virtual void W031(); virtual void W032();
-    virtual void W033(); virtual void W034(); virtual void W035(); virtual void W036(); virtual void W037();
-    virtual void W038(); virtual void W039(); virtual void W040(); virtual void W041(); virtual void W042();
-    virtual void W043(); virtual void W044(); virtual void W045(); virtual void W046(); virtual void W047();
-    virtual void W048(); virtual void W049(); virtual void W050(); virtual void W051(); virtual void W052();
-    virtual void W053(); virtual void W054();
-    virtual void GetArea(cRZRect& rect);  // guess
-    virtual void W056(); virtual void W057(); virtual void W058(); virtual void W059(); virtual void W060();
-    virtual void W061(); virtual void W062();
-    virtual void SetArea(cRZRect& rect);  // guess
-    virtual void W064(); virtual void W065(); virtual void W066(); virtual void W067(); virtual void W068();
-    virtual void W069(); virtual void W070(); virtual void W071(); virtual void W072(); virtual void W073();
-    virtual void W074(); virtual void W075(); virtual void W076(); virtual void W077();
-    virtual uint32 GetID();           // guess
-    virtual void SetID(uint32 id);    // guess
-};
-
-class cIGZScriptableControl : public cIGZUnknown {
-public:
-    virtual bool SetParameters(void* parameters) = 0;  // guess
-    virtual cIGZScriptVocab* GetVocabulary() = 0;      // guess
-    virtual uint32 GetID() = 0;
-    virtual void SetID(uint32 id) = 0;
-    virtual void Control7() = 0;                       // guess
-    virtual void Control8() = 0;                       // guess
-    virtual bool SetParent(cIGZScriptableControl* parent) = 0;
-};
-
-class cIGZRenderControl : public cIGZUnknown {  // guess
-public:
-    virtual void Render3();                  // guess
-    virtual bool SetArea(cRZRect& rect) = 0;  // guess
-    virtual bool GetArea(cRZRect& rect) = 0;  // guess
-};
-
-class cIGZWinProc : public cIGZUnknown {  // guess
-public:
-    virtual void Proc03(); virtual void Proc04(); virtual void Proc05(); virtual void Proc06();
-    virtual void Proc07(); virtual void Proc08(); virtual void Proc09(); virtual void Proc10();
-    virtual void Proc11(); virtual void Proc12(); virtual void Proc13(); virtual void Proc14();
-    virtual void Proc15(); virtual void Proc16(); virtual void Proc17(); virtual void Proc18();
-    virtual void Proc19(); virtual void Proc20(cIGZWin* window);
-};
-
-namespace LegacyScript {
-bool WriteWindowScript(cIGZWin* window, cIGZString* script);  // guess
-}
-
-class cIGZWinGen : public cIGZUnknown {
-public:
-    enum BGBltType { kBGBltType0 };  // guess
-    virtual cIGZWin* AsIGZWin();  // guess
-    virtual uint32 GetCLSID() = 0;
-    virtual bool GetWinGenFlag(long flag) = 0;
-    virtual bool SetWinGenFlag(long flag, bool value) = 0;
-    virtual bool SetWinProc(cIGZWinProc* proc) = 0;
-    virtual void Gen8();
-    virtual bool GetWinProcAs(uint32 iid, void** out) = 0;
-    virtual bool GetUserArea(cRZRect& area) = 0;
-    virtual bool SetUserArea(const cRZRect& area) = 0;
-    virtual bool SetBackgroundBitmap(BGBltType type, cIGZBuffer* buffer) = 0;
-    virtual bool SetBackgroundBitmap(cIGZBuffer* buffer) = 0;
-    virtual bool GetBackgroundBitmap(BGBltType& type, cIGZBuffer*& buffer) = 0;
-    virtual bool GetBackgroundBitmap(cIGZBuffer** buffer) = 0;
-    virtual void Gen16();
-    virtual bool GetBackgroundBlitType(BGBltType& type) = 0;
-    virtual bool SetUserData(uint32 id, uint32 value) = 0;
-    virtual bool SetUserData(uint32 value) = 0;
-    virtual void SetUserData(uint32 id, cIGZUnknown* data) = 0;
-    virtual bool GetUserData(uint32 id, uint32& value) = 0;
-    virtual uint32 GetUserData() = 0;
-    virtual bool GetUserData(uint32 id, uint32 iid, void** out) = 0;
-    virtual void RemoveUserData(uint32 id) = 0;
-    virtual bool SetGutters(unsigned char x, unsigned char y) = 0;
-    virtual bool SetGutters(signed char left, signed char top, signed char right, signed char bottom) = 0;
-    virtual bool GetGutters(long& x, long& y) = 0;
-    virtual bool GetGutters(long& left, long& top, long& right, long& bottom) = 0;
-    virtual bool AddColorBar(long id, long style, long secondStyle, const cRZRect& area) = 0;
-    virtual bool AddDividerH(long id, long y) = 0;
-    virtual bool RemoveColorBar(long id) = 0;
-};
-
-class cIGZLegacyControl : public cIGZUnknown {
-public:
-    virtual cIGZWin* AsIGZWin();  // guess
-    virtual void Legacy04();
-    virtual void SetWindow(cIGZWin* window);  // guess
-    virtual void SetWinProc(cIGZWinProc* proc);  // guess
-    virtual bool GetScript(cIGZString** out);  // guess
-};
-
-class cGZLegacyControl : public cIGZScriptableControl,
-                         public cIGZRenderControl,
-                         public cIGZLegacyControl {
-public:
-    cGZLegacyControl();
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    virtual bool SetParameters(void* parameters);
-    virtual cIGZScriptVocab* GetVocabulary();
-    virtual uint32 GetID();
-    virtual void SetID(uint32 id);
-    virtual void Control7();
-    virtual void Control8();
-    virtual bool SetParent(cIGZScriptableControl* parent);
-    virtual ~cGZLegacyControl();
-    virtual bool SetArea(cRZRect& rect);
-    virtual bool GetArea(cRZRect& rect);
-
-    virtual void SetWindow(cIGZWin* window);  // guess
-    virtual void SetWinProc(cIGZWinProc* proc);  // guess
-    virtual bool GetScript(cIGZString** out);  // guess
-
-    // guess: applies the attributes of a script to a window of one class
-    typedef void (*tApplyAttributes)(cIGZWin* window, cGZScriptAttributes* attributes, bool create);
-    typedef std::map<uint32, tApplyAttributes> tApplyMap;
-    typedef std::map<uint32, uint32> tInterfaceMap;
-
-    void HandWinProc(cIGZUnknown* window, bool create);  // guess
-
-    static void RegisterBitmap();  // guess
-    static void RegisterButton();  // guess
-    static void RegisterCombo();  // guess
-    static void RegisterCommonNames();  // guess
-    static void RegisterCustom();  // guess
-    static void RegisterFileBrowser();  // guess
-    static void RegisterFlatRect();  // guess
-    static void RegisterFolders();  // guess
-    static void RegisterGrid();  // guess
-    static void RegisterLineInput();  // guess
-    static void RegisterListBox();  // guess
-    static void RegisterOptionGroup();  // guess
-    static void RegisterOutline();  // guess
-    static void RegisterScrollbar2();  // guess
-    static void RegisterScrollbar();  // guess
-    static void RegisterSlider();  // guess
-    static void RegisterSpinner();  // guess
-    static void RegisterText();  // guess
-    static void RegisterTextEdit();  // guess
-    static void RegisterTextTicker();  // guess
-    static void RegisterTreeView();  // guess
-    static void RegisterGen();  // guess
-
-    static void ApplyBitmapAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyButtonAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyComboAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyCustomAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyFileBrowserAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyFlatRectAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyFoldersAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyGridAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyLineInputAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyListBoxAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyOptionGroupAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyOutlineAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyScrollbar2Attributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyScrollbarAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplySliderAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplySpinnerAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyTextAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyTextEditAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyTextTickerAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyTreeViewAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-    static void ApplyGenAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
-
-    static cIGZScriptVocab* spLocalVocab;
-    static tApplyMap sApplyFunctions;     // guess: by interface id
-    static tInterfaceMap sInterfaceIDs;   // guess: interface id by class id
-
-    uint32 mRefCount;        // 0x0c  guess
-    cIGZWin* mpWin;          // 0x10  guess
-    cIGZWin* mpParentWin;    // 0x14  guess
-    cIGZWinProc* mpWinProc;  // 0x18  guess
-    bool mUnknown1c;         // 0x1c  guess
-};
 
 cGZLegacyControl::cGZLegacyControl()
     : mRefCount(0), mpWin(0), mpParentWin(0), mpWinProc(0), mUnknown1c(false) {
@@ -449,9 +92,9 @@ cGZLegacyControl::cGZLegacyControl()
 cGZLegacyControl::~cGZLegacyControl() {
     if (mpWin) {
         if (mUnknown1c) {
-            cIGZWinProc* proc = mpWin->W011();
-            if (proc) proc->Proc20(mpWin);
-            mpWin->W005();
+            cIGZWin* parent = mpWin->GetParentWindow();
+            if (parent) parent->RemoveChild(mpWin);
+            mpWin->Shutdown();
         }
         mpWin->Release();
         mpWin = 0;
@@ -1216,5 +859,70 @@ bool ParseGridCell(const cRZString& line, uint32& column, uint32& row, uint32& f
         return true;
     }
     return false;
+}
+
+bool HasAttribute(const cGZScriptAttributes& attributes, uint32 id) {
+    uint32 count = attributes.size();
+    for (uint32 i = 0; i < count; i++) {
+        if (attributes[i].mID == id) return true;
+    }
+    return false;
+}
+
+cIGZBuffer* LoadImageByKey(const cGZPersistResourceKey& key) {
+    cUIScriptServiceRef service;
+    if (service.mPtr) {
+        cIGZUIScriptServiceResourceFactory* factory = service.mPtr->GetResourceFactory();
+        if (factory) return factory->LoadImageResource(key);
+    }
+    cWinPtr<cIGZBufferResource> resource;
+    cResourceManagerPtr manager;
+    if (manager->GetResource(key, 0x6f1568e, resource.AsPPVoid(), 0, 0)) return resource->GetBuffer();
+    return 0;
+}
+
+cIGZBuffer* LoadImageResource(uint32 group, uint32 instance) {
+    cGZPersistResourceKey key(0x856ddbac, group, instance);
+    cUIScriptServiceRef service;
+    if (service.mPtr) {
+        cIGZUIScriptServiceResourceFactory* factory = service.mPtr->GetResourceFactory();
+        if (factory) return factory->LoadImageResource(key);
+    }
+    cWinPtr<cIGZBufferResource> resource;
+    cResourceManagerPtr manager;
+    if (manager->GetResource(key, 0x6f1568e, resource.AsPPVoid(), 0, 0)) return resource->GetBuffer();
+    return 0;
+}
+
+bool LoadLocalizedText(uint32 group, uint32 instance, cIGZString& text) {
+    cGZPersistResourceKey key(0x2026960b, group, instance);
+    cUIScriptServiceRef service;
+    if (service.mPtr) {
+        cIGZUIScriptServiceResourceFactory* factory = service.mPtr->GetResourceFactory();
+        if (factory) return factory->LoadText(key, text);
+    }
+    cWinPtr<cIGZString> source;
+    cResourceManagerPtr manager;
+    if (manager->GetPrivateResource(key, 0x89b7dc8, source.AsPPVoid(), 0, 0)) {
+        text = *source;
+        return true;
+    }
+    return false;
+}
+
+bool SetTextWindowProperty(cIGZWin* window, const cIGZString& text, uint32 index) {
+    window->SetProperty(index + 0xfaa3be85, new cRZVariant(text));
+    return true;
+}
+
+bool SetUint32WindowProperty(cIGZWin* window, uint32 value, uint32 index) {
+    window->SetProperty(index + 0xfaa3be85, new cRZVariant(value));
+    return true;
+}
+
+bool SetImagePairProperty(cIGZWin* window, uint32 group, uint32 instance, uint32 index) {
+    uint32 pair[2] = {group, instance};
+    window->SetProperty(index + 0xdaa3b860, new cRZVariant(pair, sizeof(pair), 0x8000));
+    return true;
 }
 }
