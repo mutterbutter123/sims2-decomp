@@ -1,4 +1,6 @@
 // Classes whose only function here is the deleting destructor the compiler builds for them.
+#include <vector>
+#include <string>
 #include "IGZUnknown.h"
 #include "cIGZMessage2.h"
 
@@ -77,11 +79,18 @@ public:
     cTSMetaParticlesDescription();
     virtual ~cTSMetaParticlesDescription();
 
-    char mUnknown158[0x90];  // guess
+    char mUnknown158[0xc];   // guess
+    std::vector<float> mVec164;  // guess
+    char mUnknown170[0x8];   // guess
+    std::string mStr178;     // guess
+    char mUnknown190[0x58];  // guess
 };
 
 // guess
 cTSMetaParticlesDescription::cTSMetaParticlesDescription() {}
+
+// Not matching yet
+cTSMetaParticlesDescription::~cTSMetaParticlesDescription() {}
 
 class cITSConstantsClient;
 
