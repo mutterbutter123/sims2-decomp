@@ -123,7 +123,6 @@ cRZThread::cRZThread() : mpData(new cRZThreadData) {
     mpData->AddRef();
 }
 
-// Not matching yet
 uint32 cRZThreadData::AddRef() {
     cRZCriticalSection* lock = &mLock;
     lock->Lock();

@@ -797,7 +797,6 @@ float cGZFont::Unknown17() const {
     return mGamma;
 }
 
-// Not matching yet
 float cGZFont::Unknown19() const {
     return mSharpness;
 }

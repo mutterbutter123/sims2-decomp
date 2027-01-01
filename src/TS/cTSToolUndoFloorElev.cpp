@@ -272,7 +272,6 @@ void cTSUserToolUndoableFloorElevation::AdjustFunds(long amount) {
     }
 }
 
-// Not matching yet
 uint32 cTSUserToolUndoableFloorElevation::ClassId() {
     return 0x6c167887;  // guess
 }

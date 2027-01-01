@@ -752,7 +752,6 @@ bool cGZWinHTML::SetDocument(const std::string& data, const cRZString& url) {
     return InternalSetDocument(data, url, true);
 }
 
-// Not matching yet
 void cGZWinHTML::Refresh() {
     cGZMessage message;
     message.mUnknown08 = 0;

@@ -238,7 +238,6 @@ cTSUserToolStairsRailing::cTSUserToolStairsRailing() : mMode(0), mbSide(true), m
     SetPlacementMode(1);
 }
 
-// Not matching yet
 cTSUserToolStairsRailing::~cTSUserToolStairsRailing() throw() {}
 
 uint32 cTSUserToolStairsRailing::GetID() {

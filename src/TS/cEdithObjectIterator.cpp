@@ -120,7 +120,6 @@ public:
 // guess: stands in for the constructor, so the vtable is emitted here
 cEdithObjectIterator::cEdithObjectIterator() {}
 
-// Not matching yet
 cEdithObjectIterator::~cEdithObjectIterator() {}
 
 bool cEdithObjectIterator::QueryInterface(uint32 id, void** out) {

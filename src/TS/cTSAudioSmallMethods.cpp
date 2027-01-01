@@ -78,7 +78,6 @@ public:
     virtual uint32 GetListBoxID();  // guess
 };
 
-// Not matching yet
 cTSAudioAmbiencePrimitiveAggregate::~cTSAudioAmbiencePrimitiveAggregate() {}
 
 bool cTSAudioAmbiencePrimitiveAggregate::Shutdown() {

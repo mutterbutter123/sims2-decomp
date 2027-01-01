@@ -168,7 +168,6 @@ cTSNHoodRoadOccupant::cTSNHoodRoadOccupant() : mFlags(0) {
     mAlphaBlendingNeeded = false;
 }
 
-// Not matching yet
 bool cTSNHoodRoadOccupant::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 0xabd4c3f4:

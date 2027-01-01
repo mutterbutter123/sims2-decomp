@@ -57,7 +57,6 @@ bool cTSUICASComponentPetCoatLayerEntry::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-// Not matching yet
 cTSUICASComponentPetCoatLayerEntry::~cTSUICASComponentPetCoatLayerEntry() {}
 
 void cTSUICASComponentPetCoatLayerEntry::SetTexture(const cRZString& texture) {
