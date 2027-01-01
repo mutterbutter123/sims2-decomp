@@ -70,6 +70,15 @@ public:
     uint32 mData[2];
 };
 
+class cGeometryManager : public cIGZUnknown {  // guess
+public:
+    virtual void Manager03();  // guess
+    virtual void Manager04(uint32 a, uint32 b, uint32 c, uint32 d);  // guess
+    virtual void Manager05(cRZAutoRefCount<cIOverlayShader>* out);  // guess
+};
+
+cGeometryManager* GeometryManager();  // guess
+
 namespace nTSSG {
 
 class cITerrainOverlayGeometryBase : public cIGZUnknown {};  // guess
@@ -89,7 +98,7 @@ public:
     virtual bool Detach();                                       // guess
     virtual void Unknown11();                                    // guess
     virtual void Unknown12();                                    // guess
-    virtual void Unknown13();                                    // guess
+    virtual void CreateVertexFormat();                            // guess
     cTerrainOverlayGeometryBase();
     virtual ~cTerrainOverlayGeometryBase();
 
@@ -117,6 +126,16 @@ public:
 };
 
 cTerrainOverlayGeometryBase::~cTerrainOverlayGeometryBase() {}
+
+void cTerrainOverlayGeometryBase::CreateVertexFormat() {
+    cGeometryManager* manager = GeometryManager();
+    manager->Manager03();
+    manager = GeometryManager();
+    manager->Manager04(0, 2, 0x5b830781, 0);
+    manager = GeometryManager();
+    mDefaultShader = 0;
+    manager->Manager05(&mDefaultShader);
+}
 
 uint32* cTerrainOverlayGeometryBase::GetFlags() {
     mDrawFlags = mTerrain->GetFlags();
@@ -146,7 +165,7 @@ void cTerrainOverlayGeometryBase::Begin(uint32 pass, cOverlayDrawContext* contex
 }
 
 bool cTerrainOverlayGeometryBase::Attach(cIOverlayTerrain* terrain) {
-    Unknown13();
+    CreateVertexFormat();
     mTerrain = terrain;
     mRegistration.Attach(static_cast<cIGZMessageTarget2*>(this), 0);
     return true;
