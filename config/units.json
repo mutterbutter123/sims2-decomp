@@ -26618,6 +26618,27 @@
   },
   "profile": "cpp_ob1"
  },
+ "src/TSSG/cFloorManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcFloorManager@nTSSG@@UAEPAXI@Z": "a030df70",
+   "?ClearHighlight@cFloorManager@nTSSG@@UAEXXZ": "a0310160",
+   "?Flush@cFloorManager@nTSSG@@UAEXXZ": "a030f860",
+   "?GetLevel@cFloorManager@nTSSG@@UAEPAVcIFloorLevel@2@H@Z": "a030eeb0",
+   "?RebuildAll@cFloorManager@nTSSG@@UAEXXZ": "a030f4a0",
+   "?SetActiveGridLevel@cFloorManager@nTSSG@@UAEXH@Z": "a0310870",
+   "?SetCeiling@cFloorManager@nTSSG@@UAEXABIABUcTSFloorTile@2@G@Z": "a03103f0",
+   "?SetFloor@cFloorManager@nTSSG@@UAEXABIABUcTSFloorTile@2@G@Z": "a03104b0",
+   "?ShowGrid@cFloorManager@nTSSG@@UAEX_N0M@Z": "a0310ba0",
+   "?Shutdown@cFloorManager@nTSSG@@UAEXXZ": "a0310ef0",
+   "?UpdateAll@cFloorManager@nTSSG@@UAEXXZ": "a030ff50"
+  },
+  "locals": {
+   "__ehhandler$?UpdateAll@cFloorManager@nTSSG@@UAEXXZ": "a0d2ce6d",
+   "__ehhandler$?_Tidy@?$deque@V?$cAutoRef@VcIFloorLevel@nTSSG@@@@V?$allocator@V?$cAutoRef@VcIFloorLevel@nTSSG@@@@@std@@@std@@AAEXXZ": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TSSG/cFloorReflectionVisibilityQueryFilter.cpp": {
   "category": "game",
   "functions": {
@@ -26713,6 +26734,33 @@
   },
   "locals": {
    "__ehhandler$??_GcNHoodOccupantExtension@nTSSG@@UAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
+ "src/TSSG/cNHoodTerrain.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcNHoodTerrain@nTSSG@@UAEPAXI@Z": "a029bb00",
+   "?CopyHeights@cNHoodTerrain@nTSSG@@UAEXXZ": "a02a23e0",
+   "?GetExtent@cNHoodTerrain@nTSSG@@UAEXPAM000@Z": "a02a0130",
+   "?GetGrid@cNHoodTerrain@nTSSG@@UAEXPAPAUcVector3@@00PAI1@Z": "a02a0560",
+   "?GetHeightAt@cNHoodTerrain@nTSSG@@UAEMMM@Z": "a02a0660",
+   "?GetNormal@cNHoodTerrain@nTSSG@@UAEXIIAAUcVector3@@@Z": "a02a0330",
+   "?GetVertex@cNHoodTerrain@nTSSG@@UAEXIIAAUcVector3@@@Z": "a02a0410",
+   "?Init@cNHoodTerrain@nTSSG@@UAE_NXZ": "a02a0880",
+   "?IsInBounds@cNHoodTerrain@nTSSG@@UAE_NMM@Z": "a02a1d80",
+   "?QueryInterface@cNHoodTerrain@nTSSG@@UAE_NIPAPAX@Z": "a02a1ef0",
+   "?QueryInterface@cNHoodTerrain@nTSSG@@W7AE_NIPAPAX@Z": "a02a1f47",
+   "?QueryInterface@cNHoodTerrain@nTSSG@@WBA@AE_NIPAPAX@Z": "a02a1f4f",
+   "?QueryInterface@cNHoodTerrain@nTSSG@@WBE@AE_NIPAPAX@Z": "a02a1f57",
+   "?QueryInterface@cNHoodTerrain@nTSSG@@WM@AE_NIPAPAX@Z": "a02a1f5f",
+   "?SetHeight@cNHoodTerrain@nTSSG@@UAEXIIM@Z": "a02a2b70",
+   "?SetReflectionVisible@cNHoodTerrain@nTSSG@@UAEX_N@Z": "a029ff60",
+   "?SetWaterVisible@cNHoodTerrain@nTSSG@@UAEX_N@Z": "a02a0020",
+   "?Update@cNHoodTerrain@nTSSG@@UAEXXZ": "a02a1d50"
+  },
+  "locals": {
+   "?sTunablesLoaded@nTSSG@@3_NA": "a10d8e20"
   },
   "profile": "cpp"
  },
@@ -27092,6 +27140,29 @@
    "__ehhandler$?IsPlaying@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NXZ": "a0d1b9ed",
    "__ehhandler$?SetDataSource@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NPAVcIGZSndDataSource@@I@Z": "a0d1cbad",
    "__ehhandler$?Shutdown@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NXZ": "a0d1b9ed"
+  },
+  "profile": "cpp"
+ },
+ "src/TSSG/cWallManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcWallManager@nTSSG@@UAEPAXI@Z": "a02fecf0",
+   "?AddWall@cWallManager@nTSSG@@UAE_NPBUcWallSegment@2@I@Z": "a0302710",
+   "?GetLevelBounds@cWallManager@nTSSG@@UAE_NHAAUcWallBounds@2@@Z": "a02ff330",
+   "?GetPatternName@cWallManager@nTSSG@@UAEPBDPBI@Z": "a0303a20",
+   "?HideWall@cWallManager@nTSSG@@UAEXPBUcWallSegment@2@_N@Z": "a0303100",
+   "?Init@cWallManager@nTSSG@@UAE_NXZ": "a0300eb0",
+   "?RefreshCutouts@cWallManager@nTSSG@@UAEXXZ": "a0301ae0",
+   "?Reset@cWallManager@nTSSG@@UAEXXZ": "a0303340",
+   "?SetCutawayMode@cWallManager@nTSSG@@UAEXPAX@Z": "a0301b10",
+   "?SetPattern@cWallManager@nTSSG@@UAE_NPBIPBUcWallSegment@2@_N@Z": "a0302ef0",
+   "?SetWallParamA@cWallManager@nTSSG@@UAEXM@Z": "a0303040",
+   "?SetWallParamB@cWallManager@nTSSG@@UAEXM@Z": "a0302630",
+   "?ShowWall@cWallManager@nTSSG@@UAEXPBUcWallSegment@2@_N@Z": "a0302fb0",
+   "?Shutdown@cWallManager@nTSSG@@UAE_NXZ": "a03032f0"
+  },
+  "locals": {
+   "__ehhandler$?Init@cWallManager@nTSSG@@UAE_NXZ": "a0d2c487"
   },
   "profile": "cpp"
  },
