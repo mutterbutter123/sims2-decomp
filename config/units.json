@@ -13404,6 +13404,15 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cRoomManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?Read@cRoomManager@nTSWorld@@UAE_NPAVcIGZIStream@@I@Z": "a080bb50",
+   "?Write@cRoomManager@nTSWorld@@UAEXPAVcIGZOStream@@I@Z": "a080c000"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cSLTokenFieldBase.cpp": {
   "category": "game",
   "functions": {
@@ -26822,6 +26831,19 @@
   "locals": {},
   "profile": "cpp_ob1"
  },
+ "src/TS/cWorldPool.cpp": {
+  "category": "game",
+  "functions": {
+   "??1?$_Hash@V?$_Umap_traits@IUcPoolRecord@nTSWorld@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIUcPoolRecord@nTSWorld@@@std@@@4@$0A@@std@@@std@@QAE@XZ": "a0810c60",
+   "??1?$list@U?$pair@$$CBIUcPoolRecord@nTSWorld@@@std@@V?$allocator@U?$pair@$$CBIUcPoolRecord@nTSWorld@@@std@@@2@@std@@QAE@XZ": "a0810cf0",
+   "??1?$unordered_map@IUcPoolRecord@nTSWorld@@U?$hash@I@std@@U?$equal_to@I@4@V?$allocator@U?$pair@$$CBIUcPoolRecord@nTSWorld@@@std@@@4@@std@@QAE@XZ": "a0810c60",
+   "??_GcWorldPool@nTSWorld@@UAEPAXI@Z": "a0810d60",
+   "?Write@cWorldPool@nTSWorld@@UAE_NPAVcIGZOStream@@@Z": "a08121f0",
+   "?_Tidy@?$list@U?$pair@$$CBIUcPoolRecord@nTSWorld@@@std@@V?$allocator@U?$pair@$$CBIUcPoolRecord@nTSWorld@@@std@@@2@@std@@AAEXXZ": "a0810cf0"
+  },
+  "locals": {},
+  "profile": "cpp_ob1"
+ },
  "src/TS/cWorldRoof.cpp": {
   "category": "game",
   "functions": {
@@ -27006,6 +27028,20 @@
   },
   "locals": {},
   "profile": "cpp"
+ },
+ "src/TSSG/cCurvedPoolManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@UcWallKey@nTSSG@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@UcWallKey@nTSSG@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@UcWallKey@nTSSG@@PAX@std@@@1@PAU?$_Tree_node@UcWallKey@nTSSG@@PAX@1@@Z": "a0256820",
+   "??1?$_Tree@V?$_Tset_traits@UcWallKey@nTSSG@@UcWallKeyLess@2@V?$allocator@UcWallKey@nTSSG@@@std@@$0A@@std@@@std@@QAE@XZ": "a02575c0",
+   "??1?$set@UcWallKey@nTSSG@@UcWallKeyLess@2@V?$allocator@UcWallKey@nTSSG@@@std@@@std@@QAE@XZ": "a02575c0",
+   "??_GcCurvedPoolManager@nTSSG@@UAEPAXI@Z": "a032ae00",
+   "?Load@cCurvedPoolManager@nTSSG@@UAEXXZ": "a032b500"
+  },
+  "locals": {
+   "__ehhandler$?Load@cCurvedPoolManager@nTSSG@@UAEXXZ": "a0d1bd7d"
+  },
+  "profile": "cpp_ob1"
  },
  "src/TSSG/cDiffusionManager.cpp": {
   "category": "game",
@@ -27211,6 +27247,22 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TSSG/cLotImposterDisplay.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBJUcLotImposterEntry@nTSSG@@@std@@PAX@std@@@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJUcLotImposterEntry@nTSSG@@@std@@@std@@@std@@QAEXAAV?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBJUcLotImposterEntry@nTSSG@@@std@@PAX@std@@@@PAU?$_Tree_node@U?$pair@$$CBJUcLotImposterEntry@nTSSG@@@std@@PAX@1@@Z": "a0357e00",
+   "??_GcLotImposterDisplay@nTSSG@@UAEPAXI@Z": "a02ae440",
+   "?IsDrawnKind@cLotImposterDisplay@nTSSG@@UAE_NPAVcILotObject@@@Z": "a02b2be0",
+   "?Refresh@cLotImposterDisplay@nTSSG@@UAEXXZ": "a02b2020",
+   "?SetShown@cLotImposterDisplay@nTSSG@@UAEX_N@Z": "a02b2790",
+   "?Shutdown@cLotImposterDisplay@nTSSG@@UAE_NXZ": "a02b2c20"
+  },
+  "locals": {
+   "__ehhandler$??$_Freenode0@V?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBJUcLotImposterEntry@nTSSG@@@std@@PAX@std@@@@@?$_Tree_node@U?$pair@$$CBJUcLotImposterEntry@nTSSG@@@std@@PAX@std@@SAXAAV?$cRZAllocator@U?$_Tree_node@U?$pair@$$CBJUcLotImposterEntry@nTSSG@@@std@@PAX@std@@@@PAU01@@Z": "a0d18a50",
+   "__ehhandler$?Shutdown@cLotImposterDisplay@nTSSG@@UAE_NXZ": "a0d1bd7d"
+  },
+  "profile": "cpp_ob1"
+ },
  "src/TSSG/cLotImposterManager.cpp": {
   "category": "game",
   "functions": {
@@ -27325,6 +27377,19 @@
   },
   "profile": "cpp"
  },
+ "src/TSSG/cPoolManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cPoolManager@nTSSG@@UAE@XZ": "a030bb00",
+   "??_GcPoolManager@nTSSG@@UAEPAXI@Z": "a030bc70",
+   "?Shutdown@cPoolManager@nTSSG@@UAE_NXZ": "a030c850",
+   "?Update@cPoolManager@nTSSG@@UAEXM@Z": "a030cae0"
+  },
+  "locals": {
+   "__ehhandler$??1cPoolManager@nTSSG@@UAE@XZ": "a0d25ff0"
+  },
+  "profile": "cpp_ob1"
+ },
  "src/TSSG/cRoofManager.cpp": {
   "category": "game",
   "functions": {
@@ -27347,6 +27412,20 @@
    "__ehhandler$?_Tidy@?$deque@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@AAEXXZ": "a0d18e90",
    "__ehhandler$?resize@?$deque@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@QAEXI@Z": "a0d18d70"
   },
+  "profile": "cpp_ob1"
+ },
+ "src/TSSG/cRugManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@PAX@1@@Z": "a0314b40",
+   "??$_Freenode@V?$allocator@U?$_Tree_node@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@PAX@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@PAX@std@@@1@PAU01@@Z": "a0314cb0",
+   "??_GcRugManager@nTSSG@@UAEPAXI@Z": "a0318b60",
+   "?Init@cRugManager@nTSSG@@UAE_NXZ": "a0319300",
+   "?Load@cRugManager@nTSSG@@UAEXXZ": "a0318e20",
+   "?Shutdown@cRugManager@nTSSG@@UAE_NXZ": "a031a350",
+   "?Update@cRugManager@nTSSG@@UAEXXZ": "a0319cf0"
+  },
+  "locals": {},
   "profile": "cpp_ob1"
  },
  "src/TSSG/cSceneManager.cpp": {
@@ -27716,6 +27795,24 @@
   },
   "locals": {},
   "profile": "cpp"
+ },
+ "src/TSSG/cTerrainCutoutObjectManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTerrainCutoutObjectManager@nTSSG@@QAE@XZ": "a032e850",
+   "??1cTerrainCutoutObjectManager@nTSSG@@UAE@XZ": "a032e910",
+   "??_GcTerrainCutoutObjectManager@nTSSG@@UAEPAXI@Z": "a032e9b0",
+   "?Clear@cTerrainCutoutObjectManager@nTSSG@@UAEXXZ": "a032f180",
+   "?Init@cTerrainCutoutObjectManager@nTSSG@@UAE_NXZ": "a032b940",
+   "?QueryInterface@cTerrainCutoutObjectManager@nTSSG@@UAE_NIPAPAX@Z": "a032f100",
+   "?QueryInterface@cTerrainCutoutObjectManager@nTSSG@@W3AE_NIPAPAX@Z": "a032f14d",
+   "?Shutdown@cTerrainCutoutObjectManager@nTSSG@@UAE_NXZ": "a032c8c0"
+  },
+  "locals": {
+   "__ehhandler$??0cTerrainCutoutObjectManager@nTSSG@@QAE@XZ": "a0d2e717",
+   "__ehhandler$??1cTerrainCutoutObjectManager@nTSSG@@UAE@XZ": "a0d1fb00"
+  },
+  "profile": "cpp_ob1"
  },
  "src/TSSG/cTerrainShadeLight.cpp": {
   "category": "game",
