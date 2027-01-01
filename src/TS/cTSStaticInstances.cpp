@@ -1,5 +1,6 @@
 // The accessors of the managers and DLL directors that live in a function-local
 // static. Class names are from RTTI; only construction and destruction are declared.
+#include "IGZUnknown.h"
 
 namespace nGZGraphic4 {
 
@@ -15,8 +16,13 @@ cNullDevice* cNullDevice::Instance() {
     return &instance;
 }
 
-class cPixelFormatsManagerDX {
+class cIPixelFormatsManagerDX : public cIGZUnknown {};  // guess
+
+class cPixelFormatsManagerDX : public cIPixelFormatsManagerDX {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cPixelFormatsManagerDX();
     ~cPixelFormatsManagerDX();
     static cPixelFormatsManagerDX* Instance();  // guess: name
@@ -163,8 +169,11 @@ cTextureManager* cTextureManager::Instance() {
     return &instance;
 }
 
-class cStringPool {
+class cStringPool : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cStringPool();
     ~cStringPool();
     static cStringPool* Instance();  // guess: name
@@ -212,3 +221,38 @@ cTSUICommonCOMDirector* cTSUICommonCOMDirector::Instance() {
     static cTSUICommonCOMDirector instance;
     return &instance;
 }
+
+namespace nGZGraphic4 {
+
+bool cPixelFormatsManagerDX::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+            *out = static_cast<cIGZUnknown*>(this);
+            AddRef();
+            return true;
+        case 0xdac38a6f:
+            *out = static_cast<cIPixelFormatsManagerDX*>(this);
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+}  // namespace nGZGraphic4
+
+namespace nGZSceneGraph {
+
+bool cStringPool::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x4caa9810:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+}  // namespace nGZSceneGraph

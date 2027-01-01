@@ -451,3 +451,12 @@ bool cNHoodTerrainGeometryBuilder::Write(cSGStream& stream) {
 }
 
 }  // namespace nTSSG
+
+// Type records: each class returns its name, resource ID and version.
+namespace nGZSceneGraph {
+
+cResourceTypeInfo cExtension::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cExtension"), 0, 3);
+}
+
+}  // namespace nGZSceneGraph
