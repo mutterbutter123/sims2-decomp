@@ -40122,8 +40122,13 @@
  "src/sg/cApplyRenderTarget.cpp": {
   "category": "game",
   "functions": {
+   "?HashParams@cApplyRenderTarget@nGZSceneGraph@@QAEIXZ": "a0ac3540",
    "?IsEqual@cApplyRenderTarget@nGZSceneGraph@@QAE_NABV12@@Z": "a0ac5350",
+   "?SetClearColor@cApplyRenderTarget@nGZSceneGraph@@QAEX_NABUcClearColor@@@Z": "a0ac61f0",
+   "?SetClearDepth@cApplyRenderTarget@nGZSceneGraph@@QAEX_NMI@Z": "a0ac6210",
+   "?SetTarget@cApplyRenderTarget@nGZSceneGraph@@QAEXII@Z": "a0ac6420",
    "?SetTarget@cApplyRenderTarget@nGZSceneGraph@@QAEXPBDI@Z": "a0ac6440",
+   "?Slot10@cApplyRenderTarget@nGZSceneGraph@@QBEIXZ": "a0ac2b00",
    "?Validate@cApplyRenderTarget@nGZSceneGraph@@QAEXXZ": "a0ac6720"
   },
   "locals": {
