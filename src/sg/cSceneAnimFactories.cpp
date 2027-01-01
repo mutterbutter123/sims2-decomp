@@ -59,6 +59,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cISharedChannelCubicKeys* Create();  // guess
 
     char mUnknown[0x90];  // guess: only the size is known
@@ -75,6 +76,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cISharedChannel* Create();  // guess
 
     char mUnknown[0x8c];  // guess: only the size is known
@@ -91,6 +93,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cISharedChannel* Create();  // guess
 
     char mUnknown[0xe8];  // guess: only the size is known
@@ -184,6 +187,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* operator new(size_t size);  // allocates from the pool of this class
     static void operator delete(void* object);
     static cIGZUnknown* Create();  // guess
@@ -202,6 +206,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* operator new(size_t size);  // allocates from the pool of this class
     static void operator delete(void* object);
     static cIGZUnknown* Create();  // guess
@@ -220,6 +225,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* operator new(size_t size);  // allocates from the pool of this class
     static void operator delete(void* object);
     static cIGZUnknown* Create();  // guess
@@ -525,5 +531,34 @@ cResourceTypeInfo cCinematicScene::GetTypeInfo() {
 namespace nGZSceneDBAnim {
 
 cEventChannel::~cEventChannel() {}
+
+}  // namespace nGZSceneDBAnim
+
+// Type records: each class returns its name, resource ID and version.
+namespace nGZSceneDBAnim {
+
+cResourceTypeInfo cSharedChannelCubicKeys::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cSharedChannelCubicKeys"), 0x5d35d710, 3);
+}
+
+cResourceTypeInfo cSharedChannelUniformFrames::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cSharedChannelUniformFrames"), 0x5b1aa574, 5);
+}
+
+cResourceTypeInfo cSharedChannelFunctionHair::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cSharedChannelFunctionHair"), 0x8c1eb8dc, 2);
+}
+
+cResourceTypeInfo cChannelUberOutletQ::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cChannelUberOutletQ"), 0x2bb6bfb3, 1);
+}
+
+cResourceTypeInfo cChannelUberOutletXYZ::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cChannelUberOutletXYZ"), 0x4bb92ff3, 1);
+}
+
+cResourceTypeInfo cChannelUberOutletAttribute::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cChannelUberOutletAttribute"), 0x6ce2f84c, 1);
+}
 
 }  // namespace nGZSceneDBAnim
