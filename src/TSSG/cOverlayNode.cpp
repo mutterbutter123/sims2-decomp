@@ -42,6 +42,25 @@ public:
     virtual bool Generate(std::vector<cOverlayEntry>* entries);  // guess, slot 11
 };
 
+class cIOverlayNode;
+
+class cIOverlayDevice {  // guess
+public:
+    virtual void Device00(); virtual void Device01(); virtual void Device02(); virtual void Device03();
+    virtual void Device04(); virtual void Device05(); virtual void Device06(); virtual void Device07();
+    virtual void Device08(); virtual void Device09(); virtual void Device10(); virtual void Device11();
+    virtual void Device12(); virtual void Device13(); virtual void Device14(); virtual void Device15();
+    virtual void Device16(); virtual void Device17(); virtual void Device18(); virtual void Device19();
+    virtual void Device20(); virtual void Device21(); virtual void Device22(); virtual void Device23();
+    virtual void Device24(); virtual void Device25(); virtual void Device26(); virtual void Device27();
+    virtual void Submit(class cOverlayGeometry* geometry, uint32 flags, uint32 key, uint32* first, uint32* second,
+                        int c, int d, uint32 value);  // guess, slot 28
+};
+
+struct cOverlayRenderContext {  // guess
+    cIOverlayDevice* mDevice;
+};
+
 struct cOverlayGeometryData {  // guess
     char mPad00[0x14];  // guess
     cBox3 mBox;         // guess
@@ -53,21 +72,25 @@ public:
     virtual cOverlayGeometryData* GetGeometryData();  // guess, slot 4
     virtual void GeometryMethod05(); virtual void GeometryMethod06();
     virtual void GeometryMethod07(); virtual void GeometryMethod08();
-    virtual void GeometryMethod09();
-    virtual void GeometryMethod10();
+    virtual void SetNode(cIOverlayNode* node);  // guess, slot 9
+    virtual void Detach();                      // guess, slot 10
     virtual void UpdateEntries(std::vector<cOverlayEntry>* entries);  // guess, slot 11
 };
 
-class cIOverlayNode {
+class cIOverlayNode : public cIGZUnknown {
 public:
-    virtual ~cIOverlayNode();
-    virtual void SetGenerator(cOverlayGenerator* generator);
-    virtual bool Update();
+    virtual bool Init();                                                // guess, slot 3
+    virtual bool Shutdown();                                            // guess, slot 4
+    virtual void SetGenerator(cOverlayGenerator* generator);            // slot 5
+    virtual void SetGeometry(cOverlayGeometry* geometry);               // guess, slot 6
+    virtual cOverlayGeometry* GetGeometry();                            // guess, slot 7
+    virtual bool Update();                                              // slot 8
     virtual void SetMaterial(unsigned int index, const cMaterialHandle& handle);
     virtual int GetEntryCount() const;
     virtual cOverlayEntry* GetEntry(int index, unsigned char* outFlag);
 
-    char mPad04[8];                   // guess
+    bool mInitialized;                // +0x04, guess
+    char mPad05[7];                   // guess
     cOverlayGenerator* mGenerator;    // 0x0c, guess
     cOverlayGeometry* mGeometry;      // 0x10, guess
     cMaterialHandle mHandles[7];      // 0x14, guess
@@ -76,7 +99,10 @@ public:
     char mPad40[8];                   // guess
     cOverlayEntry mDefault;           // 0x48, guess
     unsigned char mMaterialsBuilt;    // 0x100, guess
-    char mPad104[0x1c];               // guess
+    uint32 mSortKey;                  // 0x104, guess
+    char mPad108[0x0c];               // guess
+    uint32 mSortValue;                // 0x114, guess
+    char mPad118[0x08];               // guess
 };
 
 class cRenderableNodeBase {  // guess: the node's primary vtable order
@@ -106,6 +132,11 @@ public:
     virtual void NodeMethod66(); virtual void NodeMethod67(); virtual void NodeMethod68();
     virtual void NodeMethod69(); virtual void NodeMethod70(); virtual void NodeMethod71();
     virtual cBox3 GetBoundBox();  // slot 72, guess
+    virtual void NodeMethod73(); virtual void NodeMethod74(); virtual void NodeMethod75();
+    virtual void NodeMethod76(); virtual void NodeMethod77(); virtual void NodeMethod78();
+    virtual void NodeMethod79(); virtual void NodeMethod80(); virtual void NodeMethod81();
+    virtual void NodeMethod82();
+    virtual void Draw(cOverlayRenderContext* context, int pass);  // guess, slot 83
 
     char mPad04[0x78];  // guess, total base size 0x7c
 };
@@ -115,11 +146,33 @@ public:
     cOverlayNode();
     virtual ~cOverlayNode();
     virtual cBox3 GetBoundBox();
+    virtual void Draw(cOverlayRenderContext* context, int pass);
+    virtual void SetGeometry(cOverlayGeometry* geometry);
     cBox3 GetBoundBoxIn(const cTransform3& transform);
 };
 
 // Not matching yet
 cOverlayNode::cOverlayNode() {}
+
+void cOverlayNode::SetGeometry(cOverlayGeometry* geometry) {
+    cOverlayGeometry* old = mGeometry;
+    if (geometry != old) {
+        if (geometry)
+            geometry->AddRef();
+        mGeometry = geometry;
+        if (old)
+            old->Release();
+    }
+    geometry->SetNode(this);
+}
+
+void cOverlayNode::Draw(cOverlayRenderContext* context, int pass) {
+    if (mGenerator && mGeometry) {
+        uint32 first = 0;
+        uint32 second = 0;
+        context->mDevice->Submit(mGeometry, 0x81, mSortKey, &first, &second, 0, 0, mSortValue);
+    }
+}
 
 void cIOverlayNode::SetGenerator(cOverlayGenerator* generator) {
     cOverlayGenerator* old = mGenerator;
