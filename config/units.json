@@ -12092,6 +12092,7 @@
   "category": "game",
   "functions": {
    "??$_Resize_reallocate@U_Value_init_tag@std@@@?$vector@MV?$allocator@M@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a02c9d40",
+   "?Execute@cFOVCommand@@UAEXPAVcICommandArguments@@@Z": "a0b44560",
    "?Execute@cSetParamCommand@@UAEXPAVcICommandArguments@@@Z": "a0b449d0",
    "?Execute@cZoomCommand@@UAEXPAVcICommandArguments@@@Z": "a0b44ce0",
    "?GetName@cConstrainCommand@@UAEPBDXZ": "a0b44f20",
@@ -12105,6 +12106,7 @@
    "?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXI@Z": "a03c07f0"
   },
   "locals": {
+   "__ehhandler$?Execute@cFOVCommand@@UAEXPAVcICommandArguments@@@Z": "a0d7a78d",
    "__ehhandler$?Execute@cSetParamCommand@@UAEXPAVcICommandArguments@@@Z": "a0d41e3d",
    "__ehhandler$?Execute@cZoomCommand@@UAEXPAVcICommandArguments@@@Z": "a0d7a7dd"
   },
@@ -13455,6 +13457,8 @@
    "?GetName@cStageCommand@@UAEPBDXZ": "a0ad9920",
    "?GetName@cTextureFilterHintCommand@@UAEPBDXZ": "a0ad99c0",
    "?Init@cMaterialCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adb060",
+   "?Init@cShaderProgramCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adbdf0",
+   "?Init@cShaderSourceCommand@@UAEXPAXPAVcICommandParser@@@Z": "a024c860",
    "?Init@cTextureFilterHintCommand@@UAEXPAXPAVcICommandParser@@@Z": "a024c810",
    "?QueryInterface@cBlockCommand@@UAE_NIPAPAX@Z": "a0af7c00",
    "?_Xlength@?$vector@EV?$allocator@E@std@@@std@@CAXXZ": "a01443b0",
@@ -13469,7 +13473,8 @@
    "__ehhandler$?Execute@cFillModeCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1939d",
    "__ehhandler$?Execute@cRenderClipSpaceRectCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18c5d",
    "__ehhandler$?Execute@cShadingCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1939d",
-   "__ehhandler$?Init@cMaterialCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d775e2"
+   "__ehhandler$?Init@cMaterialCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d775e2",
+   "__ehhandler$?Init@cShaderProgramCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d77972"
   },
   "profile": "cpp"
  },
