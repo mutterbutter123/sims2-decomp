@@ -245,7 +245,7 @@ public:
     virtual void SetOwner(class cWallManager* owner);  // guess
     virtual void Cutaway08(); virtual void Cutaway09(); virtual void Cutaway10(); virtual void Cutaway11();
     virtual void SetMode(void* mode);  // guess
-    virtual void Cutaway13();
+    virtual bool UsesCutawayPoints();  // guess
     virtual void Clear();  // guess
 };
 
@@ -289,7 +289,7 @@ public:
 
     virtual bool Init();      // slot 3
     virtual bool Shutdown();  // slot 4
-    virtual void Wall05();
+    virtual bool AddWall(const cWallSegment* wall, uint32 a, uint32 b, uint32 c);  // guess
     virtual void Wall06();
     virtual void Wall07();
     virtual bool AddWall(const cWallSegment* wall, uint32 value);  // guess, slot 8
@@ -313,7 +313,7 @@ public:
     virtual void Wall26();
     virtual const char* GetPatternName(const uint32* id);  // guess, slot 27
     virtual void Wall28();
-    virtual void Wall29();
+    virtual bool UsesCutawayPoints();  // guess
     virtual void Wall30();
     virtual bool GetLevelBounds(int level, cWallBounds& bounds);  // guess, slot 31
     virtual void Wall32();
@@ -333,6 +333,7 @@ public:
     void ApplyPatternChanges();                                                                                    // guess
     void ApplyCutouts();                                                                                           // guess
     void ApplyCutout(const cWallSegment& wall, uint32 value);                                                      // guess
+    bool AddWallImpl(const cWallSegment* wall, uint32 a, uint32 b, uint32 c, bool flag);                           // guess
 
     uint32 mRefCount;                           // guess
     cTSMessageRegistration mRegistration;       // guess
@@ -391,6 +392,25 @@ void cWallManager::RefreshCutouts() {
         if (mCutaway) mCutaway->SetMode(0);
         Flush();
     }
+}
+
+bool cWallManager::AddWall(const cWallSegment* wall, uint32 a, uint32 b, uint32 c) {
+    return AddWallImpl(wall, a, b, c, true);
+}
+
+uint32 cWallManager::Release() {
+    mRefCount = mRefCount - 1;
+    if (mRefCount == 0) {
+        delete this;
+        return 0;
+    }
+    return mRefCount;
+}
+
+bool cWallManager::UsesCutawayPoints() {
+    if (mCutaway.mPtr)
+        return mCutaway->UsesCutawayPoints();
+    return false;
 }
 
 bool cWallManager::AddWall(const cWallSegment* wall, uint32 value) {
