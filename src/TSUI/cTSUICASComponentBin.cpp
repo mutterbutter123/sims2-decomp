@@ -92,10 +92,10 @@ public:
 
 class cCASListedWindow : public cIGZUnknown {  // guess
 public:
-    virtual void List03(); virtual void List04(); virtual void List05(); virtual void List06();
-    virtual void List07(); virtual void List08(); virtual void List09(); virtual void List10();
+    virtual void List03(); virtual void List04(); virtual void List05(void* view); virtual void List06();
+    virtual void List07(); virtual void List08(uint32 a, uint32 b); virtual void List09(); virtual void List10();
     virtual void List11(); virtual void List12(); virtual void List13(); virtual void List14(uint32 a, uint32 b);
-    virtual void List15(bool on); virtual void List16(); virtual void List17(); virtual void List18(bool on);
+    virtual void List15(uint32 value); virtual void List16(); virtual void List17(); virtual void List18(bool on);
     virtual void List19(); virtual void List20(); virtual void List21(); virtual void List22();
     virtual void List23(); virtual void List24(); virtual void List25(); virtual void List26();
     virtual void List27(); virtual void List28(); virtual void List29(); virtual void List30();
@@ -246,11 +246,14 @@ public:
     virtual bool Component14(uint32 id);  // guess
     virtual void Bin181();
     virtual void Bin182();
-    virtual void SelectEntry(cCASBinEntry* entry);  // guess, slot 183
+    virtual void SelectOutfit(void* view);  // guess, slot 183
+    virtual void Accept(uint32 buttonId);  // guess, slot 184
     virtual ~cTSUICASComponentBin();
     virtual void SetShowsWholeSims(bool whole);  // guess
 
     cCASBinEntry* FindEntry(uint32 id);  // guess
+    void UpdateAcceptButton();  // guess
+    void UpdateToggles();  // guess
 
     cWinPtr<cIGZUnknown> mUnknown294;  // guess
     std::unordered_map<std::string, std::pair<uint32, uint32> > mMap298;  // guess
@@ -282,12 +285,34 @@ void cTSUICASComponentBin::NotifyPanels(uint32 event) {
         Primary175();
 }
 
+void cTSUICASComponentBin::SelectOutfit(void* view) {
+    if (!view) return;
+    mUnknown2c1[0] = 1;
+    mWindow1c->List05(view);
+    if (!mUnknown2c0) mWindow1c->List15(0x929);
+    mView = static_cast<cITSSimView*>(view);
+    UpdateAcceptButton();
+    if (!mUnknown2c0)
+        mWindow1c->List14(0x13, 0);
+    else
+        mWindow1c->List14(0x14, 0);
+    UpdateToggles();
+}
+
+void cTSUICASComponentBin::Accept(uint32 buttonId) {
+    if (mUnknown2c1[0]) {
+        mWindow1c->List15(mUnknown2c0 == 0 ? 0x939 : 0xbb9);
+    }
+    mWindow1c->List08(1, 0);
+    static_cast<cITSUICASComponent&>(*this).Close();
+}
+
 // Not matching yet
 bool cTSUICASComponentBin::Component14(uint32 id) {
     cRZAutoRefCount<cCASBinEntry> entry(FindEntry(id));
     bool result = false;
     if (entry) {
-        SelectEntry(entry);
+        SelectOutfit(entry);
         result = true;
     }
     return result;

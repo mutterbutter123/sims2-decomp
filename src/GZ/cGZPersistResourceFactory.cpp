@@ -9,6 +9,7 @@ struct cGZPersistResourceKey {  // guess
 
 class cRZCriticalSection {
 public:
+    cRZCriticalSection();
     ~cRZCriticalSection();
     virtual void Unknown00();
     virtual void Lock();    // guess
@@ -62,8 +63,7 @@ public:
     cRZCriticalSection mCriticalSection;   // 0x08  guess
 };
 
-// guess: stands in for the constructor, so the vtable is emitted here
-cGZPersistResourceFactory::cGZPersistResourceFactory() {}
+cGZPersistResourceFactory::cGZPersistResourceFactory() : mRefCount(0) {}
 
 bool cGZPersistResourceFactory::QueryInterface(uint32 id, void** out) {
     if (id == 0xa56b8f17) {
