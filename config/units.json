@@ -16544,6 +16544,7 @@
    "?SetCurrentDiscreteOrientation@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXK@Z": "a035aa3e",
    "?SetCurrentDiscreteOrientation@cTSCameraSmoothSims1Controller@@UAEXK@Z": "a0b4b5b0",
    "?SetCurrentZoomLevel@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXK@Z": "a035aa46",
+   "?SetCurrentZoomLevel@cTSCameraSmoothSims1Controller@@UAEXK@Z": "a0b4b600",
    "?SetEdgeConstraints@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXMMMM@Z": "a035aa4e",
    "?SetEdgeConstraints@cTSCameraSmoothSims1Controller@@UAEXMMMM@Z": "a0b4b640",
    "?SetOrientations@cTSCameraSmoothSims1Controller@@$4PPPPPPPM@A@AEXABV?$vector@MV?$cRZAllocator@M@@@std@@@Z": "a035aa7a",
@@ -27114,6 +27115,9 @@
  "src/TS/cWorldCurvedPool.cpp": {
   "category": "game",
   "functions": {
+   "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUcCurvedPool@nTSWorld@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUcCurvedPool@nTSWorld@@@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
+   "??1?$_Hash@V?$_Umap_traits@IUcCurvedPool@nTSWorld@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIUcCurvedPool@nTSWorld@@@std@@@4@$0A@@std@@@std@@QAE@XZ": "a0812790",
+   "??1cWorldCurvedPool@nTSWorld@@UAE@XZ": "a0812860",
    "??_GcWorldCurvedPool@nTSWorld@@UAEPAXI@Z": "a0812890",
    "?Add@cWorldCurvedPool@nTSWorld@@UAEIABUcCurvedPoolTile@2@II@Z": "a08128b0",
    "?Clear@cWorldCurvedPool@nTSWorld@@UAE_NXZ": "a0812f40",
@@ -27121,7 +27125,8 @@
    "?Init@cWorldCurvedPool@nTSWorld@@UAE_NXZ": "a0811290",
    "?Load@cWorldCurvedPool@nTSWorld@@UAE_NPAVcIGZIStream@@@Z": "a080f1b0",
    "?Save@cWorldCurvedPool@nTSWorld@@UAE_NPAVcIGZOStream@@@Z": "a080ff70",
-   "?Write@cWorldCurvedPool@nTSWorld@@UAE_NPAVcIGZOStream@@@Z": "a0813210"
+   "?Write@cWorldCurvedPool@nTSWorld@@UAE_NPAVcIGZOStream@@@Z": "a0813210",
+   "?clear@?$_Hash@V?$_Umap_traits@IUcCurvedPool@nTSWorld@@V?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@U?$pair@$$CBIUcCurvedPool@nTSWorld@@@std@@@4@$0A@@std@@@std@@QAEXXZ": "a0813280"
   },
   "locals": {
    "__ehhandler$?Add@cWorldCurvedPool@nTSWorld@@UAEIABUcCurvedPoolTile@2@II@Z": "a0d3eae8"
