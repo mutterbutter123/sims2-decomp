@@ -44,7 +44,7 @@ public:
     virtual void Dialog07(); virtual void Dialog08();
     virtual void Dialog09(uint32 value);  // guess, slot 9
     virtual void Dialog10(); virtual void Dialog11(); virtual void Dialog12(); virtual void Dialog13();
-    virtual void Dialog14(); virtual void Dialog15(); virtual void Dialog16();
+    virtual void Dialog14(); virtual uint32 Dialog15(); virtual void Dialog16();
     virtual uint32 Dialog17();  // guess, slot 17
 };
 
@@ -100,16 +100,16 @@ public:
     virtual bool Shutdown();
     virtual void Component05();
     virtual void Component06();
-    virtual void Component07();
+    virtual bool Close();  // guess
     virtual void NotifyPanels(uint32 event);
     virtual void Component09();
     virtual void Component10();
-    virtual void Component11();
-    virtual void Component12();
+    virtual void SetFlags(uint32 mask, bool on);  // guess
+    virtual bool AreFlagsSet(uint32 mask);  // guess
     virtual void Component13();
     virtual void Component14();
     virtual bool GetText(cRZCallbackTimer* key, cTextReceiver* out);
-    virtual void Component16();
+    virtual void SetText(uint32 id, void* text);  // guess
     virtual void Component17();
     virtual void Component18();
     virtual void Component19();
@@ -127,7 +127,8 @@ public:
     cVariantRef mVar48;  // guess
     char mUnknown4c[0x1c];  // guess
     unsigned char mUnknown68;  // guess
-    char mUnknown69[7];  // guess
+    char mUnknown69[3];  // guess
+    uint32 mFlags6c;  // guess
     std::list<cCASPanel*> mPanels70;  // guess
     std::unordered_map<uint32, void*> mMap78;  // guess
     std::map<cRZCallbackTimer*, uint32> mTexts98;  // guess
@@ -183,7 +184,7 @@ public:
     virtual void Primary159(); virtual void Primary160(); virtual void Primary161(); virtual void Primary162();
     virtual void Primary163(); virtual void Primary164(); virtual void Primary165(); virtual void Primary166();
     virtual void Primary167(); virtual void Primary168(); virtual void Primary169(); virtual void Primary170();
-    virtual void Primary171(); virtual void Primary172(); virtual void Primary173(); virtual void Primary174();
+    virtual void Primary171(); virtual void Primary172(); virtual uint32 GetCollectionTypes(); virtual void Primary174();
     virtual void Primary175();
     virtual void Primary176();
     virtual void Primary177();
@@ -248,6 +249,31 @@ uint32 cITSUICASComponent::GetListedPartFlags() {
     if (mWindow1c->IsListed())
         return 0xffffffff;
     return mUnknown124;
+}
+
+bool cITSUICASComponent::AreFlagsSet(uint32 mask) {
+    return (mFlags6c & mask) == mask;
+}
+
+void cITSUICASComponent::SetFlags(uint32 mask, bool on) {
+    uint32 flags = mFlags6c;
+    if (on)
+        flags |= mask;
+    else
+        flags &= ~mask;
+    mFlags6c = flags;
+}
+
+void cITSUICASComponent::SetText(uint32 id, void* text) {
+    std::map<uint32, cRZString>& texts =
+        *reinterpret_cast<std::map<uint32, cRZString>*>(&mTexts98);
+    static_cast<cIGZString&>(texts[id]) = *static_cast<cIGZString*>(text);
+}
+
+uint32 cTSUICASComponent::GetCollectionTypes() {
+    if (mVar48.mPtr)
+        return mVar48.mPtr->Dialog15();
+    return 0;
 }
 
 bool cITSUICASComponent::GetText(cRZCallbackTimer* key, cTextReceiver* out) {
