@@ -273,6 +273,8 @@ cTSProductRoofPattern::cTSProductRoofPattern() {}
 
 cTSProductPartition::cTSProductPartition() {}
 
+cTSProductPartition::~cTSProductPartition() {}
+
 cTSProductNeighborhoodObject::cTSProductNeighborhoodObject() {}
 
 cTSProductModularStairs::cTSProductModularStairs() {}
