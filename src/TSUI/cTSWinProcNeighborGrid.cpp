@@ -719,7 +719,7 @@ public:
     virtual void Data03();
     virtual void Data04();
     virtual void Data05();
-    virtual void Data06();
+    virtual cITSBusinessData* Data06();  // guess, slot 0x18
     virtual void Data07();
     virtual void Data08();
     virtual void Data09();
@@ -1431,6 +1431,13 @@ bool cTSWinProcManageBusiness::IsVisible() {
 
 cIGZWin* cTSWinProcManageBusiness::GetWindow() {
     return mWindow;
+}
+
+cITSBusinessData* cTSWinProcManageBusiness::GetBusinessData() {
+    if (mPtr98) {
+        return static_cast<cITSBusinessData*>(static_cast<cIGZUnknown*>(mPtr98))->Data06();
+    }
+    return 0;
 }
 
 bool cTSWinProcManageBusiness::Init(void* a, void* b) {
