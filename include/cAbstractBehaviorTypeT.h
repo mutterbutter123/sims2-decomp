@@ -108,7 +108,7 @@ public:
     virtual void ObjectGraphNode23();
     virtual void ObjectGraphNode24();
     virtual bool IsKindOf(uint32 id);  // guess
-    virtual void ObjectGraphNode26();
+    virtual void ObjectGraphNode26(cIObjectGraphNode* node, uint32 flag);  // guess
     virtual void ObjectGraphNode27();
     virtual void ObjectGraphNode28();
 };

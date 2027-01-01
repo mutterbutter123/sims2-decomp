@@ -17,6 +17,14 @@ template void ScaledSpans<cKey<cTex565>, cCopy<cDest565> >(cScaledSpan*, int, cS
 template void ScaledSpans<cKey<cTex8888>, cCopy<cDest565> >(cScaledSpan*, int, cSpanArg24, cSpanArg24, cSpanArg32);
 template void ScaledSpans<cNoKey<cTex8888>, cCopy<cDest565> >(cScaledSpan*, int, cSpanArg24, cSpanArg24, cSpanArg32);
 template void ScaledSpans<cNoKey<cTexA8>, cBlend<cDest565> >(cScaledSpan*, int, cSpanArg24, cSpanArg24, cSpanArg32);
+template void ScaledSpans<cKey<cTex4444>, cBlend<cDest565> >(cScaledSpan*, int, cSpanArg24, cSpanArg24, cSpanArg32);
+template void ScaledSpans<cNoKey<cTex4444>, cBlend<cDest565> >(cScaledSpan*, int, cSpanArg24, cSpanArg24, cSpanArg32);
+template void ScaledSpans<cKey<cTex555>, cBlend<cDest565> >(cScaledSpan*, int, cSpanArg24, cSpanArg24, cSpanArg32);
+template void ScaledSpans<cNoKey<cTex555>, cBlend<cDest565> >(cScaledSpan*, int, cSpanArg24, cSpanArg24, cSpanArg32);
+template void ScaledSpans<cKey<cTex565>, cBlend<cDest565> >(cScaledSpan*, int, cSpanArg24, cSpanArg24, cSpanArg32);
+template void ScaledSpans<cNoKey<cTex565>, cBlend<cDest565> >(cScaledSpan*, int, cSpanArg24, cSpanArg24, cSpanArg32);
+template void ScaledSpans<cKey<cTex888>, cBlend<cDest565> >(cScaledSpan*, int, cSpanArg24, cSpanArg24, cSpanArg32);
+template void ScaledSpans<cNoKey<cTex888>, cBlend<cDest565> >(cScaledSpan*, int, cSpanArg24, cSpanArg24, cSpanArg32);
 template void ScaledSpans<cKey<cTex8888>, cBlend<cDest565> >(cScaledSpan*, int, cSpanArg24, cSpanArg24, cSpanArg32);
 template void ScaledSpans<cNoKey<cTex8888>, cBlend<cDest565> >(cScaledSpan*, int, cSpanArg24, cSpanArg24, cSpanArg32);
 template void TiledSpans<cNoKey<cTexA8>, cCopy<cDest565> >(cTiledSpan*, int, cSpanArg24, cSpanArg24, cSpanArg32);
