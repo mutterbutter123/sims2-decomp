@@ -1,21 +1,7 @@
 // The diagonal hipped roof type. Class names are from RTTI.
-#include "cBaseRoofType.h"
+#include "cRoofTypes.h"
 
 namespace nTSWorld {
-
-class cDiagonalHippedRoofType : public cBaseDiagonalRoof {
-public:
-    cDiagonalHippedRoofType(uint32 id, float* corner0, float* corner1, int type);
-    virtual ~cDiagonalHippedRoofType();
-    virtual void RoofType06();                   // guess
-    virtual unsigned char RoofType12(float x, float y);  // guess
-    virtual unsigned char RoofType13(float x, float y);  // guess
-    virtual float RoofType14();                  // guess
-
-};
-
-void BuildHippedPagodaHeights(uint32 xs, uint32 ys, std::vector<float>& heights, bool eaves, bool raised);  // guess
-void BuildHipHeights(uint32 xs, uint32 ys, std::vector<float>& heights);                                    // guess
 
 // The second parameter (j) is unused by the game's code; it is kept because the
 // game's symbol keeps it. 14.40 materializes the edge-code result with branches

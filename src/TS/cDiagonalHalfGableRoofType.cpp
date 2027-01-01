@@ -1,22 +1,9 @@
 // The diagonal half gable roof type. Class names are from RTTI.
-#include "cBaseRoofType.h"
+#include "cRoofTypes.h"
 
 #include <algorithm>
 
 namespace nTSWorld {
-
-void BuildHalfGableHeights(uint32 xs, uint32 ys, bool useLength, std::vector<float>& heights, bool gableStart,
-                           bool gableEnd, bool diagonal);  // guess
-void BuildPagodaHalfGableHeights(uint32 xs, uint32 ys, bool useLength, std::vector<float>& heights, bool gableStart,
-                                 bool gableEnd, bool raised, bool diagonal);  // guess
-
-class cDiagonalHalfGableRoofType : public cBaseDiagonalRoof {
-public:
-    cDiagonalHalfGableRoofType(uint32 id, float* corner0, float* corner1, int type);
-    virtual ~cDiagonalHalfGableRoofType();
-    virtual void RoofType06();   // guess
-    virtual float RoofType14();  // guess
-};
 
 cDiagonalHalfGableRoofType::~cDiagonalHalfGableRoofType() {}
 
