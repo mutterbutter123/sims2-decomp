@@ -29436,15 +29436,25 @@
  "src/TSUI/cTSUICASComponentOverlays.cpp": {
   "category": "game",
   "copies": {
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
    "?clear@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAEXXZ": "a022ea82"
   },
   "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@IPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@IPAX@std@@@1@PAU?$_Tree_node@IPAX@1@@Z": "a01c026b",
+   "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@std@@@std@@@0@0ABV10@@Z": "a0141b97",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
+   "?CheckFlags@cTSUICASComponentOverlays@nTSUICAS@@QAE_NI@Z": "a05fb41b",
+   "?CustomContentGroup@nTSUICAS@@YAIXZ": "a0b5d160",
+   "?DescribeOutfit@nTSUICAS@@YAXIII@Z": "a074cb15",
    "?DoMessage@cTSUICASComponentOverlays@nTSUICAS@@UAE_NAAUcGZMessage@@@Z": "a05fa6e6",
    "?GetOpacity@cTSUICASComponentOverlays@nTSUICAS@@UAEHXZ": "a05fa79b",
    "?NotifyPanels@cTSUICASComponentOverlays@nTSUICAS@@UAEXI@Z": "a05fbfc0",
+   "?ProductBadgeImage@nTSUICAS@@YAIG@Z": "a074e919",
+   "?RangeOfShape@nTSUICAS@@YAXIPAM0@Z": "a05ffc70",
    "?SetOpacity@cTSUICASComponentOverlays@nTSUICAS@@UAE_NH_N@Z": "a05fb757",
    "?Shutdown@cTSUICASComponentOverlays@nTSUICAS@@UAE_NXZ": "a05fbb0b",
    "?Update@cTSUICASComponentOverlays@nTSUICAS@@UAE_NI@Z": "a05fb453",
+   "?_Min@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@SAPAU?$_Tree_node@IPAX@2@PAU32@@Z": "a014409f",
    "?clear@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAEXXZ": "a022ea82"
   },
   "locals": {
