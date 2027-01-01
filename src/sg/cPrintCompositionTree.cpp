@@ -42,7 +42,8 @@ public:
     virtual void Unknown11(); virtual void Unknown12(); virtual void Unknown13(); virtual void Unknown14();
     virtual void Unknown15(); virtual void Unknown16(); virtual void Unknown17(); virtual void Unknown18();
     virtual void Unknown19(); virtual void Unknown20(); virtual void Unknown21(); virtual void Unknown22();
-    virtual void Unknown23(); virtual void Unknown24(); virtual void Unknown25(); virtual void Unknown26();
+    virtual void Unknown23(); virtual void Unknown24(); virtual void Unknown25();
+    virtual const char* Unknown26();  // guess: vtable slot 26, returns the node's tag
     virtual void Unknown27(); virtual void Unknown28(); virtual void Unknown29(); virtual void Unknown30();
     virtual void Unknown31(); virtual void Unknown32(); virtual void Unknown33(); virtual void Unknown34();
     virtual void Unknown35(); virtual void Unknown36(); virtual void Unknown37(); virtual void Unknown38();
@@ -81,6 +82,14 @@ public:
     void NewLine(int extraDepth, bool lineBreak);
     void CountNode(cPrintableNode* node);
     void PrintNode(cPrintableNode* node);
+    void PrintNodeAddress(cPrintableNode* node);        // guess: prints " [Addr 0x%08x]"
+    void PrintNodeRefCount(cPrintableNode* node);       // guess: prints " [Ref %d]"
+    void PrintNodeTag(cPrintableNode* node);            // guess: prints " [Tag ...]"
+    void PrintNodeExts(cPrintableNode* node);           // guess: prints " [Exts ...]"
+    void PrintNodeBone(cPrintableNode* node);           // guess: prints " [boneID ..."
+    void PrintNodeTransform(cPrintableNode* node);      // guess: prints the node's transform
+    void PrintNodeColor(cPrintableNode* node);          // guess: prints the node's color
+    void PrintNodeAttributeMask(cPrintableNode* node);  // guess: prints "[Mask bits: 0x%08x]"
     void PrintPartitioning(cPrintableNode* node);
     void PrintRenderGroups(cPrintableNode* node, bool tagMatch, bool showTagMatch);
     void PrintAttributes(cPrintableNode* node, uint32 attribute, const char* title);
@@ -126,6 +135,17 @@ void cPrintCompositionTree::SetFilter(cIGZUnknown* filter) {
         mFilter.mPtr = filter;
         if (old) old->Release();
     }
+}
+
+void cPrintCompositionTree::PrintNode(cPrintableNode* node) {
+    PrintNodeAddress(node);
+    PrintNodeRefCount(node);
+    PrintNodeTag(node);
+    PrintNodeExts(node);
+    PrintNodeBone(node);
+    PrintNodeTransform(node);
+    PrintNodeColor(node);
+    PrintNodeAttributeMask(node);
 }
 
 void cPrintCompositionTree::Visit(cPrintableNode* node) {
@@ -213,6 +233,11 @@ void cPrintCompositionTree::VisitLightRef(cPrintableNode* node) {
     PrintAttributes(node, 0x49de5331, "kLightConePenumbra");
     PrintRenderGroups(node, node->IsTagged(), true);
     PrintLight(node);
+}
+
+// guess: free helper reading a node's tag through vtable slot 26; NULL when untagged
+const char* GetNodeTag(cPrintableNode* node) {
+    return node->Unknown26();
 }
 
 }  // namespace nGZSceneGraph
