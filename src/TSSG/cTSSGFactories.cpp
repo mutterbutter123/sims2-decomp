@@ -30,16 +30,11 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cQueryStrategyManager();  // guess: only declared so the compiler emits ??_G
     cQueryStrategyManager();
     static cQueryStrategyManager* Create();  // guess
 
     char mUnknown04[0x4c];  // guess: only the size is known
 };
-
-// guess: stands in for the constructor, so the vtable and ??_G are emitted here.
-// Not matching yet
-cQueryStrategyManager::cQueryStrategyManager() {}
 
 class cLightRigManager : public cIGZUnknown {
 public:
@@ -377,16 +372,11 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cDisplayListDynamicRenderStrategyState();  // guess: only declared so the compiler emits ??_G
     cDisplayListDynamicRenderStrategyState();
     static cDisplayListDynamicRenderStrategyState* Create();  // guess
 
     char mUnknown04[0x60];  // guess: only the size is known
 };
-
-// guess: stands in for the constructor, so the vtable and ??_G are emitted here.
-// Not matching yet
-cDisplayListDynamicRenderStrategyState::cDisplayListDynamicRenderStrategyState() {}
 
 class c3DUIManager : public cIGZUnknown {
 public:
@@ -401,16 +391,11 @@ public:
 
 class cAnimationRecorder {
 public:
-    virtual ~cAnimationRecorder();  // guess: only declared so the compiler emits ??_G
     cAnimationRecorder();
     static cAnimationRecorder* Create();  // guess
 
-    char mUnknown00[0x1ac];  // guess: only the size is known (total object size is 0x1b0 including the vtable pointer)
+    char mUnknown00[0x1b0];  // guess: only the size is known
 };
-
-// guess: stands in for the constructor, so the vtable and ??_G are emitted here.
-// Not matching yet
-cAnimationRecorder::cAnimationRecorder() {}
 
 }  // namespace nTSSG
 

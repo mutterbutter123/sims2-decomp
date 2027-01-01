@@ -182,7 +182,6 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cSeasonManager();  // guess: only declared so the compiler emits ??_G
     static cISeasonManager* Create();  // guess: name
 
     char mUnknown0c[0x20];  // guess
@@ -198,10 +197,6 @@ bool cSeasonManager::QueryInterface(uint32 id, void** out) {
     }
     return cRZUnknown::QueryInterface(id, out);
 }
-
-// guess: stands in for the constructor, so the vtable and ??_G are emitted here.
-// Not matching yet
-cSeasonManager::cSeasonManager() {}
 
 cISeasonManager* cSeasonManager::Create() {
     return new cSeasonManager;
@@ -266,15 +261,10 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cDisplayListDynamicRenderStrategy();  // guess: only declared so the compiler emits ??_G
     static cITSDisplayListRenderStrategy* Create();  // guess: name
 
     char mUnknown0c[0x188];  // guess
 };
-
-// guess: stands in for the constructor, so the vtable and ??_G are emitted here.
-// Not matching yet
-cDisplayListDynamicRenderStrategy::cDisplayListDynamicRenderStrategy() {}
 
 cITSDisplayListRenderStrategy* cDisplayListDynamicRenderStrategy::Create() {
     return new cDisplayListDynamicRenderStrategy;
@@ -286,15 +276,10 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cDisplayListCensorRenderStrategy();  // guess: only declared so the compiler emits ??_G
     static cITSDisplayListRenderStrategy* Create();  // guess: name
 
     char mUnknown0c[0x2c];  // guess
 };
-
-// guess: stands in for the constructor, so the vtable and ??_G are emitted here.
-// Not matching yet
-cDisplayListCensorRenderStrategy::cDisplayListCensorRenderStrategy() {}
 
 cITSDisplayListRenderStrategy* cDisplayListCensorRenderStrategy::Create() {
     return new cDisplayListCensorRenderStrategy;
