@@ -185,6 +185,9 @@ public:
     uint32 mUnknown90;  // guess
 };
 
+// Not matching yet
+cTSUserToolFloorLevel::~cTSUserToolFloorLevel() {}
+
 bool cTSUserToolFloorLevel::Init(uint32 a1) {
     InitBase(a1);
     if (CheckState()) {

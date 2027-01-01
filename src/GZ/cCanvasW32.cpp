@@ -34,10 +34,10 @@ public:
     virtual void SetTopmost(bool topmost);  // guess, slot 16
     virtual void CanvasW3217();  // guess
     virtual void SetSize(long width, long height);  // guess, slot 18
-    virtual void CanvasW3219();  // guess
+    virtual void SetMinSize(long width, long height);  // guess, slot 19
     virtual void CanvasW3220();  // guess
     virtual uint32 SetPowerFlags(uint32 flags);  // guess, slot 21
-    virtual void CanvasW3222();  // guess
+    virtual void SetActive(bool active);  // guess, slot 22
     virtual void LockPaint();  // guess, slot 23
     virtual void UnlockPaint();  // guess, slot 24
     virtual void Repaint();  // guess, slot 25
@@ -68,7 +68,9 @@ class cCanvasW32
 public:
     virtual void SetTopmost(bool topmost);
     virtual void SetSize(long width, long height);
+    virtual void SetMinSize(long width, long height);
     virtual uint32 SetPowerFlags(uint32 flags);
+    virtual void SetActive(bool active);
     virtual void Repaint();
     virtual void FillBackground();
     virtual cRZRect* GetClientRect(cRZRect* rect);
@@ -148,6 +150,21 @@ void cCanvasW32::SetSize(long width, long height) {
     mWidth = mOffsetX + width;
     mHeight = mOffsetY + height;
     Resize();
+}
+
+void cCanvasW32::SetMinSize(long width, long height) {
+    mMinWidth = width;
+    mMinHeight = height;
+    cRZRect rect;
+    GetClientRect(&rect);
+    if (rect.mRight - rect.mLeft < width || rect.mBottom - rect.mTop < height) {
+        SetSize(rect.mRight - rect.mLeft < width ? width : rect.mRight - rect.mLeft,
+                rect.mBottom - rect.mTop < height ? height : rect.mBottom - rect.mTop);
+    }
+}
+
+void cCanvasW32::SetActive(bool active) {
+    ::SetActiveWindow(active ? mHwnd : 0);
 }
 
 bool cCanvasW32::OnTick(uint32 time) {

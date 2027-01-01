@@ -51,6 +51,8 @@ public:
 
 cRZCmdLine::cRZCmdLine() {}  // guess: stands in for the constructor, so the vtables are emitted
 
+cRZCmdLine::~cRZCmdLine() {}
+
 bool cRZCmdLine::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 0xa31e539c:
