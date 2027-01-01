@@ -52,10 +52,7 @@ public:
     virtual void SetSegment(cIGZPersistDBSegment* segment);
     virtual bool HasAccess(uint8 access);
     virtual void SetAccess(uint8 access, bool enable);
-    virtual ~cGZPersistDBRecord() {
-        if (mSegment)
-            mSegment->Release();
-    }
+    virtual ~cGZPersistDBRecord();
     virtual void SetModeBits(uint32 mode);  // guess
 
     uint16 mRefCount;                                   // 0x04  guess
@@ -72,6 +69,11 @@ public:
 
 // guess: stands in for the constructor, so the vtable is emitted here
 cGZPersistDBRecord::cGZPersistDBRecord() {}
+
+cGZPersistDBRecord::~cGZPersistDBRecord() {
+    if (mSegment)
+        mSegment->Release();
+}
 
 bool cGZPersistDBRecord::QueryInterface(uint32 id, void** out) {
     if (id == 0xe56b8f03) {
