@@ -124,10 +124,6 @@ bool cChoreoHandlerEvent::QueryInterface(uint32 id, void** out) {
 
 namespace nGZSceneDBAnim {
 
-}  // namespace nGZSceneDBAnim
-
-namespace nGZSceneDBAnim {
-
 cPathDataCubic::~cPathDataCubic() {}
 
 }  // namespace nGZSceneDBAnim
