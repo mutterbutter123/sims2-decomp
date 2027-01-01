@@ -34,6 +34,14 @@ void cViewerRefNodeBaseImpl::SetUnknowna4(cIGZUnknown* object) {
     mUnknowna4 = object;
 }
 
+void cViewerRefNodeBaseImpl::SetBoundAndPlane(cIViewerRefNodeBase* node, uint32 first, uint32 second, uint32 third) {
+    // The game hands the node and the first argument to a helper that rebinds the scene node.
+    SetSceneNode(node, reinterpret_cast<cIViewerRefNodeBase*>(first));  // guess
+    // The base class keeps the plane and flags right after mSceneNode; they are only declared on the derived class.
+    memcpy(reinterpret_cast<char*>(this) + 0xb0, reinterpret_cast<char*>(second), 16);  // guess: copy the plane
+    *reinterpret_cast<uint32*>(reinterpret_cast<char*>(this) + 0xc0) = third;  // guess: mFlags
+}
+
 template <class I, class Impl>
 cViewerRefNodeT<I, Impl>::cViewerRefNodeT() {}
 
