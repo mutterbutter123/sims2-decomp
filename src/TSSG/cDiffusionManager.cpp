@@ -76,11 +76,16 @@ public:
     void EndOperation();  // guess
 };
 
+struct cTileList;  // guess
+
 class cWallDiffusionManager : public cITSFloorVisibility {  // guess
 public:
     cWallDiffusionManager();
     void Mark(uint32 first, uint32 second);
     void Reset();
+    void CollectWalls(cTileList* list);  // guess
+    void CollectWalls2(cTileList* list);  // guess
+    void GetWallColor(void* out, const cTSLocation& location);  // guess
 
     char mData[0x5c];  // guess: total size 0x60
 };
@@ -131,6 +136,9 @@ public:
     virtual void PassChanges();
     virtual void Mark(uint32 first, uint32 second);
     virtual void* GetFloorColor(void* out, const cTSLocation& location);
+    virtual void CollectWalls(cTileList* list);                    // guess
+    virtual void CollectWalls2(cTileList* list);                   // guess
+    virtual void* GetWallColor(void* out, const cTSLocation& location);  // guess
 
     void ResizeGrids();   // guess
     void ApplySettings(); // guess
@@ -229,6 +237,23 @@ void cDiffusionManager::PassChanges() {
     cITSGraphics* graphics = GetGraphics();
     graphics->G38()->Apply(mColor7c);
     graphics->G34()->Apply(mColor88);
+}
+
+void cDiffusionManager::CollectWalls(cTileList* list) {
+    if (list->mBegin != list->mEnd)
+        list->mEnd = list->mBegin;
+    mWall->CollectWalls(list);
+}
+
+void cDiffusionManager::CollectWalls2(cTileList* list) {
+    if (list->mBegin != list->mEnd)
+        list->mEnd = list->mBegin;
+    mWall->CollectWalls2(list);
+}
+
+void* cDiffusionManager::GetWallColor(void* out, const cTSLocation& location) {
+    mWall->GetWallColor(out, location);
+    return out;
 }
 
 }  // namespace nTSSG
