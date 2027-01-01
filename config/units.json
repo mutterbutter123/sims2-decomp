@@ -13113,10 +13113,13 @@
    "?Execute@cSetOptionCommand@nGraphicsOptionCommands@@UAEXPAVcICommandArguments@@@Z": "a0cd0230",
    "?Execute@cVendorCommand@nGraphicsOptionCommands@@UAEXPAVcICommandArguments@@@Z": "a0cd0290",
    "?Init@cGetOptionCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a024c840",
-   "?Init@cVendorCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0cd34d0"
+   "?Init@cOptionBlockCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0cd3330",
+   "?Init@cVendorCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0cd34d0",
+   "?_Xlength@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@CAXXZ": "a01443b0"
   },
   "locals": {
    "__ehhandler$?Execute@cLogSystemInfoCommand@nGraphicsOptionCommands@@UAEXPAVcICommandArguments@@@Z": "a0d36c9d",
+   "__ehhandler$?Init@cOptionBlockCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d7787f",
    "__ehhandler$?Init@cVendorCommand@nGraphicsOptionCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d2ab04"
   },
   "profile": "cpp"
@@ -13500,9 +13503,14 @@
    "?GetName@cShadingCommand@@UAEPBDXZ": "a0ad9910",
    "?GetName@cStageCommand@@UAEPBDXZ": "a0ad9920",
    "?GetName@cTextureFilterHintCommand@@UAEPBDXZ": "a0ad99c0",
+   "?Init@cDefaultStateCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adab40",
    "?Init@cMaterialCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adb060",
+   "?Init@cPassCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adb220",
+   "?Init@cSamplerCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adb9b0",
+   "?Init@cShaderCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adbb60",
    "?Init@cShaderProgramCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adbdf0",
    "?Init@cShaderSourceCommand@@UAEXPAXPAVcICommandParser@@@Z": "a024c860",
+   "?Init@cStageCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0adbf10",
    "?Init@cTextureFilterHintCommand@@UAEXPAXPAVcICommandParser@@@Z": "a024c810",
    "?QueryInterface@cBlockCommand@@UAE_NIPAPAX@Z": "a0af7c00",
    "?_Xlength@?$vector@EV?$allocator@E@std@@@std@@CAXXZ": "a01443b0",
@@ -13517,8 +13525,13 @@
    "__ehhandler$?Execute@cFillModeCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1939d",
    "__ehhandler$?Execute@cRenderClipSpaceRectCommand@@UAEXPAVcICommandArguments@@@Z": "a0d18c5d",
    "__ehhandler$?Execute@cShadingCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1939d",
+   "__ehhandler$?Init@cDefaultStateCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d775a2",
    "__ehhandler$?Init@cMaterialCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d775e2",
-   "__ehhandler$?Init@cShaderProgramCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d77972"
+   "__ehhandler$?Init@cPassCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d77805",
+   "__ehhandler$?Init@cSamplerCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d7787f",
+   "__ehhandler$?Init@cShaderCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d7792b",
+   "__ehhandler$?Init@cShaderProgramCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d77972",
+   "__ehhandler$?Init@cStageCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0d77a1b"
   },
   "profile": "cpp"
  },
@@ -16941,14 +16954,18 @@
    "?Execute@cShakeBaseTableCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf54b0",
    "?Execute@cShakeEffectCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf54e0",
    "?Execute@cShakeFrequencyCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5660",
-   "?Execute@cShakeLengthCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5680"
+   "?Execute@cShakeLengthCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf5680",
+   "?Init@cCameraEffectCommand@nCameraShakeCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0bf57e0",
+   "?Init@cShakeEffectCommand@nCameraShakeCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0bf5c70"
   },
   "locals": {
    "__ehhandler$??1?$cRZAutoRefCount@V?$cTSCompDescriptionBaseT@UcTSCameraDescription@@$07@@@@QAE@XZ": "a0d18a50",
    "__ehhandler$?EndBlock@cShakeEffectCommand@nCameraShakeCommands@@UAEXXZ": "a0d82222",
    "__ehhandler$?Execute@cCameraEffectCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d",
    "__ehhandler$?Execute@cGroupCameraCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0d821ea",
-   "__ehhandler$?Execute@cShakeEffectCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d"
+   "__ehhandler$?Execute@cShakeEffectCommand@nCameraShakeCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d",
+   "__ehhandler$?Init@cCameraEffectCommand@nCameraShakeCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d822bc",
+   "__ehhandler$?Init@cShakeEffectCommand@nCameraShakeCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d82320"
   },
   "profile": "cpp"
  },
@@ -17794,11 +17811,13 @@
    "?Execute@cDecalSizeCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0bec050",
    "?Execute@cDecalTextureCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0bec0d0",
    "?Execute@cGroupDecalCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bec210",
+   "?Init@cDecalEffectCommand@nDecalCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0bec320",
    "?_Tidy@?$vector@UcEffectColor@@V?$allocator@UcEffectColor@@@std@@@std@@AAEXXZ": "a029b310"
   },
   "locals": {
    "__ehhandler$?EndBlock@cDecalEffectCommand@nDecalCommands@@UAEXXZ": "a0d81ca2",
-   "__ehhandler$?Execute@cDecalEffectCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d"
+   "__ehhandler$?Execute@cDecalEffectCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d",
+   "__ehhandler$?Init@cDecalEffectCommand@nDecalCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d81d5a"
   },
   "profile": "cpp"
  },
@@ -19064,9 +19083,12 @@
    "?Execute@cUIShadeCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3ec20",
    "?Execute@cUnlitRoomColorCommand@nLightingCommands@@UAEXPAVcICommandArguments@@@Z": "a0b3ecc0",
    "?GetHelp@cControlCommand@nLightingCommands@@UAEPBDI@Z": "a0b3da00",
-   "?GetHelp@cUnlitRoomColorCommand@nLightingCommands@@UAEPBDI@Z": "a0b3da70"
+   "?GetHelp@cUnlitRoomColorCommand@nLightingCommands@@UAEPBDI@Z": "a0b3da70",
+   "?Init@cLightingStateCommand@nLightingCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0b3f150"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?Init@cLightingStateCommand@nLightingCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d7a175"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSLoadLotController.cpp": {
@@ -27509,9 +27531,12 @@
   "functions": {
    "?Execute@cGroupWaterCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bf6860",
    "?Execute@cWaterDropCommand@nWaterCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf6890",
-   "?Execute@cWaterSurfaceCommand@nWaterCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf6ab0"
+   "?Execute@cWaterSurfaceCommand@nWaterCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf6ab0",
+   "?Init@cWaterEffectCommand@nWaterCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0bf6cf0"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?Init@cWaterEffectCommand@nWaterCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d82402"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSWaterEffect.cpp": {

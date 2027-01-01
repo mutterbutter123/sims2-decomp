@@ -26,6 +26,17 @@ struct cTSDecalDescription : public cICommandParser {
 };
 
 extern cKeywordTable kDecalDrawModes;  // guess
+extern const char* gDecalColorKeyword;  // guess: "color"
+extern const char* gDecalColor255Keyword;  // guess: "color255"
+extern const char* gDecalColourKeyword;  // guess: "colour"
+extern const char* gDecalColour255Keyword;  // guess: "colour255"
+extern const char* gDecalAlphaKeyword;  // guess: "alpha"
+extern const char* gDecalAlpha255Keyword;  // guess: "alpha255"
+extern const char* gDecalSizeKeyword;  // guess: "size"
+extern const char* gDecalAspectKeyword;  // guess: "aspect"
+extern const char* gDecalRotateKeyword;  // guess: "rotate"
+extern const char* gDecalLifeKeyword;  // guess: "life"
+extern const char* gDecalTextureKeyword;  // guess: "texture"
 
 namespace nEffectGroup {  // guess: unnamed in the game
 
@@ -109,14 +120,73 @@ void cDecalTextureCommand::Execute(cICommandArguments* arguments) {
     if (values) mParser->mTextureOffset = mOwner->ParseVector2(values[0], 1);
 }
 
+struct cDecalColorCommand : public cTSEffectsCommandT<cTSDecalDescription> {
+    virtual void Execute(cICommandArguments* arguments);
+};
+
+struct cDecalAlphaCommand : public cTSEffectsCommandT<cTSDecalDescription> {
+    virtual void Execute(cICommandArguments* arguments);
+};
+
 class cDecalEffectCommand : public cTSEffectsBlockCommandT<cTSEffectsParser> {
 public:
+    virtual void Init(void* name, cICommandParser* parser);
     virtual void Execute(cICommandArguments* arguments);
     virtual void EndBlock();
 
     cTSDecalDescription mEffect;  // guess
     std::string mEffectName;  // guess
 };
+
+void cDecalEffectCommand::Init(void* name, cICommandParser* parser) {
+    cBlockCommand::Init(name, parser);
+    mParser = static_cast<cTSEffectsParser*>(parser);
+    SetState(&mEffect);
+
+    cDecalColorCommand* color = new cDecalColorCommand;
+    color->mName.assign(gDecalColorKeyword, strlen(gDecalColorKeyword));
+    AddCommand(color);
+
+    cDecalColorCommand* color255 = new cDecalColorCommand;
+    color255->mName.assign(gDecalColor255Keyword, strlen(gDecalColor255Keyword));
+    AddCommand(color255);
+
+    cDecalColorCommand* colour = new cDecalColorCommand;
+    colour->mName.assign(gDecalColourKeyword, strlen(gDecalColourKeyword));
+    AddCommand(colour);
+
+    cDecalColorCommand* colour255 = new cDecalColorCommand;
+    colour255->mName.assign(gDecalColour255Keyword, strlen(gDecalColour255Keyword));
+    AddCommand(colour255);
+
+    cDecalAlphaCommand* alpha = new cDecalAlphaCommand;
+    alpha->mName.assign(gDecalAlphaKeyword, strlen(gDecalAlphaKeyword));
+    AddCommand(alpha);
+
+    cDecalAlphaCommand* alpha255 = new cDecalAlphaCommand;
+    alpha255->mName.assign(gDecalAlpha255Keyword, strlen(gDecalAlpha255Keyword));
+    AddCommand(alpha255);
+
+    cDecalSizeCommand* size = new cDecalSizeCommand;
+    size->mName.assign(gDecalSizeKeyword, strlen(gDecalSizeKeyword));
+    AddCommand(size);
+
+    cDecalAspectCommand* aspect = new cDecalAspectCommand;
+    aspect->mName.assign(gDecalAspectKeyword, strlen(gDecalAspectKeyword));
+    AddCommand(aspect);
+
+    cDecalRotateCommand* rotate = new cDecalRotateCommand;
+    rotate->mName.assign(gDecalRotateKeyword, strlen(gDecalRotateKeyword));
+    AddCommand(rotate);
+
+    cDecalLifeCommand* life = new cDecalLifeCommand;
+    life->mName.assign(gDecalLifeKeyword, strlen(gDecalLifeKeyword));
+    AddCommand(life);
+
+    cDecalTextureCommand* texture = new cDecalTextureCommand;
+    texture->mName.assign(gDecalTextureKeyword, strlen(gDecalTextureKeyword));
+    AddCommand(texture);
+}
 
 void cDecalEffectCommand::Execute(cICommandArguments* arguments) {
     int count;
