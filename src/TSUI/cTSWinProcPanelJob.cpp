@@ -116,7 +116,7 @@ public:
     virtual void SetVisible(bool visible);  // guess
     virtual void Panel08();
     virtual void Panel09();
-    virtual void Panel10();
+    virtual void SetLook(bool look);  // guess: vtable slot 0x28 of the +8 interface
     virtual void Panel11();
     virtual void Panel12();
     virtual void Panel13();
@@ -156,7 +156,45 @@ class cITSPerson : public cIGZUnknown {  // guess
 public:
     SLOT(03) SLOT(04) SLOT(05) SLOT(06) SLOT(07)
 #undef SLOT
-    virtual cITSNeighbor* GetNeighbor();  // guess
+    virtual cITSNeighbor* GetNeighbor();  // guess: vtable slot 0x20
+};
+
+class cITSFamily {  // guess
+public:
+#define SLOT(n) virtual void Family##n();
+    SLOT(00) SLOT(01) SLOT(02) SLOT(03) SLOT(04) SLOT(05) SLOT(06) SLOT(07) SLOT(08)
+#undef SLOT
+    virtual cITSPerson* GetSelectedPerson();  // guess: vtable slot 0x24
+};
+
+class cITSNeighborhoodSystem {  // guess
+public:
+#define SLOT(n) virtual void Hood##n();
+    SLOT(00) SLOT(01) SLOT(02) SLOT(03) SLOT(04) SLOT(05) SLOT(06) SLOT(07) SLOT(08)
+    SLOT(09) SLOT(10) SLOT(11) SLOT(12) SLOT(13) SLOT(14)
+#undef SLOT
+    virtual cITSFamily* GetActiveFamily();  // guess: vtable slot 0x3c
+};
+
+cITSNeighborhoodSystem* GetNeighborhoodSystem();
+
+bool UpdateThumbnailButton(cIGZWin* window, uint32 id, bool value, bool extra);  // guess
+
+class cITSMajorDescriptionSubject;  // guess
+
+class cITSMajorDescription : public cIGZUnknown {  // guess
+public:
+    virtual cITSMajorDescriptionSubject* GetSubject();  // guess: vtable slot 0x0c
+};
+
+class cITSMajorDescriptionSubject {  // guess
+public:
+    virtual void Subject00();
+    virtual void Subject01();
+    virtual void Subject02();
+    virtual void Subject03();
+    virtual void Subject04();
+    virtual void Hide();  // guess: vtable slot 0x14
 };
 
 class cITSWinProcPanelJob : public cIGZUnknown {  // guess
@@ -186,20 +224,28 @@ public:
 
     void onSelectedPersonChanged();          // guess
     void onSelectedPersonJobInfoChanged();   // guess
+    uint32 GetClassId();                     // guess: returns the panel's class id
     void UpdateSchoolInfo();                 // guess
+    void UpdateSchoolInfo(int flag);         // guess: a065a64f, refreshes the school data for the selected person
     void ShowMajorDescriptionPopup();        // guess
     void HideMajorDescriptionPopup();        // guess
 
     uint32 mUnknown1C[5];                  // guess
     cWinPtr<cITSPerson> mPerson;           // guess
-    uint32 mUnknown34[17];                 // guess
+    uint32 mUnknown34[15];                 // guess
+    cITSMajorDescription* mMajorDescription;  // guess: released in the destructor
+    uint32 mBadgeGrid;                     // guess: 0x74, the badge grid; keeps mTimeText at 0x78
     cRZString mTimeText;                   // guess
     bool mExpanded;                        // guess
     uint32 mUnknown9C[5];                  // guess
 };
 
-cTSWinProcPanelJob::cTSWinProcPanelJob() {}  // guess
+// guess: stands in for the constructor, so the vtable is emitted here
+cTSWinProcPanelJob::cTSWinProcPanelJob() {}
 
+// Empty body in place of the game's destructor, which releases every member;
+// the compiler still emits the scalar deleting destructor ??_G from it.
+// Not matching yet
 cTSWinProcPanelJob::~cTSWinProcPanelJob() {}  // guess
 
 bool cTSWinProcPanelJob::QueryInterface(uint32 id, void** out) {
@@ -255,6 +301,43 @@ bool cTSWinProcPanelJob::SetTimeRemainingText(const cIGZString& text) {
 
 void cTSWinProcPanelJob::RefreshPanel() {
     onSelectedPersonChanged();
+}
+
+// The game's older MSVC keeps the bool parameter in ebx and flips it in-register
+// (xor bl,1); MSVC 14.40 instead builds a frame pointer and flips the stack slot,
+// so this codegen cannot be reproduced here.
+// Not matching yet
+void cITSWinProcUCPSubPanel::SetLook(bool look) {  // guess: a0655d5d
+    UpdateThumbnailButton(GetWin(), 0x8cb609ab, look, 0);
+    UpdateThumbnailButton(GetWin(), 0xd06e0e91, look, 0);
+    UpdateThumbnailButton(GetWin(), 0x306e0ef1, look, 0);
+    look = !look;  // The second group of controls shows the opposite state.
+    UpdateThumbnailButton(GetWin(), 0x8cb609ac, look, 0);
+    UpdateThumbnailButton(GetWin(), 0xd06e0e90, look, 0);
+    UpdateThumbnailButton(GetWin(), 0x306e0ef0, look, 0);
+}
+
+uint32 cTSWinProcPanelJob::GetClassId() {  // guess
+    return 0x77e17d08;
+}
+
+void cTSWinProcPanelJob::HideMajorDescriptionPopup() {
+    if (mMajorDescription) {
+        mMajorDescription->GetSubject()->Hide();
+    }
+}
+
+void cTSWinProcPanelJob::onSelectedPersonChanged() {
+    // The game tests the active family, then reads it again instead of reusing the pointer.
+    cITSPerson* person;
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system && system->GetActiveFamily()) {
+        person = system->GetActiveFamily()->GetSelectedPerson();
+    } else {
+        person = 0;
+    }
+    mPerson = person;
+    UpdateSchoolInfo(1);
 }
 
 bool cTSWinProcPanelJob::DoMessage(cIGZMessage2* message) {
