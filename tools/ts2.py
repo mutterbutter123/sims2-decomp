@@ -56,6 +56,11 @@ def cmd_show(args):
     solved = recorded_at()
     for t in [t for t in same if t in solved][:3]:
         print("Same shape, already matched: %08x %s in %s" % ((t,) + solved[t]))
+    if not any(t in solved for t in same):
+        import shapes
+        near = next((g for g in shapes.groups(game, index) if a in g), [])
+        for t in [t for t in near if t in solved][:3]:
+            print("Same shape apart from constants and offsets, already matched: %08x %s in %s" % ((t,) + solved[t]))
     if waiting := [t for t in same if t not in solved]:
         print(f"Same shape, still open: {len(waiting)} more, for example " + " ".join(f"{t:08x}" for t in waiting[:6]))
     for i in capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32).disasm(code, a):
@@ -74,23 +79,43 @@ def twins(index, a):
     return [t for t, v in index.items() if t != a and v[:2] == index[a][:2]] if index[a][0] >= 24 else []
 
 
-def cmd_repeats(args):
-    """Works offline: shapes that occur more than once, most open bytes first."""
-    solved, shapes, skip = recorded_at(), {}, project.skipped()
-    for a, v in project.load_index().items():
-        shapes.setdefault(v[:2], []).append(a)
+def repeats(index, solved, skip, groups, want_solved, smallest=24, largest=None, names=()):
+    """(score, size, open addresses, solved example) of each repeated shape, best first.
+
+    A shape without an example scores the bytes that copying gives after the first one is solved."""
     rows = []
-    for (size, _), group in shapes.items():
+    for group in groups:
         open_ = sorted(a for a in group if a not in solved and a not in skip)
         example = next((solved[a] for a in group if a in solved and not project.library_name(solved[a][0])), None)
-        library = any(a in solved and project.library_name(solved[a][0]) for a in group)
-        if size >= args.min and open_ and len(group) > 1 and not library and bool(example) == args.solved:
-            rows.append((size * len(open_), size, open_, example))
-    for total, size, open_, example in sorted(rows, key=lambda r: (-r[0], r[2]))[:args.count]:
+        known = [solved[a][0] for a in group if a in solved] + [names[a] for a in group if a in names]
+        library = any(project.library_name(n) for n in known)
+        if not open_ or len(group) < 2 or library or bool(example) != want_solved:
+            continue
+        size = index[open_[0]][0]
+        if size >= smallest and (largest is None or size <= largest) and (example or len(open_) > 1):
+            rows.append((size * (len(open_) - (not example)), size, open_, example))
+    return sorted(rows, key=lambda r: (-r[0], r[2]))
+
+
+def cmd_repeats(args):
+    """Works offline unless --loose: shapes that occur more than once, most useful first."""
+    index, groups = project.load_index(), {}
+    if args.loose:
+        import shapes
+        found = shapes.groups(Game(), index)
+    else:
+        for a, v in index.items():
+            groups.setdefault(v[:2], []).append(a)
+        found = groups.values()
+    names = {int(a, 16): n for n, a in project.load("symbols.json").items()}
+    rows = repeats(index, recorded_at(), project.skipped(), found, args.solved, args.min, args.max, names)
+    for _, size, open_, example in rows[:args.count]:
         print(f"{size} bytes x {len(open_)} open: " + " ".join(f"{a:08x}" for a in open_[:4]) + (" ..." if len(open_) > 4 else ""))
         if example:
             print("    solved example: %s in %s" % example)
-    print(f"{len(rows)} shapes, {sum(len(r[2]) for r in rows)} open functions, {sum(r[0] for r in rows)} bytes "
+        elif named := next((names[a] for a in open_ if a in names), None):
+            print("    one is named:", named)
+    print(f"{len(rows)} shapes, {sum(len(r[2]) for r in rows)} open functions, {sum(r[1] * len(r[2]) for r in rows)} bytes "
           "(claims not checked; functions can look alike and still need different code)")
 
 
@@ -337,7 +362,9 @@ def main():
     c.add_argument("--count", type=int, default=20)
     c = s.add_parser("repeats"); c.set_defaults(run=cmd_repeats)
     c.add_argument("--solved", action="store_true", help="only shapes with a matched example to follow")
-    c.add_argument("--min", type=int, default=24); c.add_argument("--count", type=int, default=20)
+    c.add_argument("--loose", action="store_true", help="also group functions that differ in constants and offsets (needs the game)")
+    c.add_argument("--min", type=int, default=24); c.add_argument("--max", type=int)
+    c.add_argument("--count", type=int, default=20)
     c = s.add_parser("try"); c.set_defaults(run=cmd_try)
     c.add_argument("source"); c.add_argument("name"); c.add_argument("address"); c.add_argument("--profile")
     c.add_argument("--diff", action="store_true", help="show the instructions that differ (keep them on your computer)")
