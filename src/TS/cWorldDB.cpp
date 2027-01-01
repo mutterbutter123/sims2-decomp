@@ -172,6 +172,7 @@ class cVertexObjects {  // guess
 public:
     bool Contains(const cTSTileLocation& vertex);  // guess
     int Get(const cTSTileLocation& vertex);        // guess
+    void Remove(const cTSTileLocation& vertex, unsigned int id);  // guess
 };
 
 class cIGZWorldDB : public cIGZUnknown {  // guess
@@ -200,7 +201,7 @@ public:
     virtual bool GetObjectCells(unsigned int id, std::vector<cTSTileLocation>& cells) = 0;
     virtual void RemoveObjectAt(unsigned int id, const cTSLocation& location) = 0;
     virtual void World26();
-    virtual void World27();
+    virtual void RemoveObjectVertex(unsigned int id, const cTSTileLocation& vertex) = 0;
     virtual void World28();
     virtual void SetDeckFoundation(const int& id, const cTSQuadrantLocation& location) = 0;
     virtual void SetAwning(const int& id, const cTSTileLocation& location) = 0;
@@ -223,8 +224,8 @@ public:
     virtual void World47();
     virtual void World48();
     virtual bool GetFloorVisibility(const cTSQuadrantLocation& location, unsigned char* quadrants) = 0;
-    virtual void World50();
-    virtual void World51();
+    virtual bool HasFloor(const cTSTileLocation& location, int a, int b) = 0;
+    virtual bool HasAnyFloor(const cTSTileLocation& location, int a, int b) = 0;
     virtual bool HasFloorOrGround(const cTSTileLocation& location, int a, int b) = 0;
     virtual bool HasAnyFloorOrGround(const cTSTileLocation& location, int a, int b) = 0;
     virtual bool HasFloorAbove(const cTSTileLocation& location, int a, int b) = 0;
@@ -263,6 +264,11 @@ public:
     virtual float GetTileSize() = 0;
     virtual int GetMinLevel() = 0;
     virtual int GetMaxLevel() = 0;
+    virtual int World90();
+    virtual float GetLevelTop() = 0;
+    virtual float GetLevelBottom() = 0;
+    virtual void World93();
+    virtual float GetLevelHeight() = 0;
     virtual bool GetName(cIGZString* name) = 0;  // guess
 };
 
@@ -293,7 +299,7 @@ public:
     virtual void Db12();
     virtual void SetPatternId(unsigned short id, const cTSQuadrantLocation& location);
     virtual void Db14();
-    virtual void Db15();
+    virtual void SetElevationRaw(float elevation, const cTSTileLocation& location);
     virtual void Db16();
     virtual void SetPatternIdB(unsigned short id, const cTSQuadrantLocation& location);
     virtual unsigned short GetPatternId(const cTSQuadrantLocation& location);
@@ -305,6 +311,8 @@ public:
     virtual cPatternName GetDefaultPatternName();
     virtual cPatternName GetFloorPatternName(const cTSQuadrantLocation& location);
     virtual cPatternName GetFloorPatternNameB(const cTSQuadrantLocation& location);
+    virtual bool HasFloor(const cTSTileLocation& location, int a, int b);
+    virtual bool HasAnyFloor(const cTSTileLocation& location, int a, int b);
     virtual bool HasFloorOrGround(const cTSTileLocation& location, int a, int b);
     virtual bool HasAnyFloorOrGround(const cTSTileLocation& location, int a, int b);
     virtual bool HasFloorAbove(const cTSTileLocation& location, int a, int b);
@@ -328,6 +336,7 @@ public:
     virtual int FindObject(int id, const cTSTileLocation& location, bool includeNegative);
     virtual int GetObjectAt(int index, const cTSTileLocation& location, bool includeNegative);
     virtual void RemoveObjectAt(unsigned int id, const cTSLocation& location);
+    virtual void RemoveObjectVertex(unsigned int id, const cTSTileLocation& vertex);
     virtual int GetAwning(const cTSTileLocation& location);
     virtual cAwningTile GetAwningPair(const cTSTileLocation& location);
     virtual void SetAwning(const int& id, const cTSTileLocation& location);
@@ -336,12 +345,15 @@ public:
     virtual void SetDeckFoundation(const int& id, const cTSQuadrantLocation& location);
     virtual int GetDeckFoundation(const cTSQuadrantLocation& location);
     virtual bool GetFloorVisibility(const cTSQuadrantLocation& location, unsigned char* quadrants);
+    virtual float GetLevelTop();
+    virtual float GetLevelBottom();
     virtual bool GetName(cIGZString* name);  // guess
 
 
     cPatternName PatternName(const uint32& id);
     bool SetPatternByName(const cIGZString& name, const cTSQuadrantLocation& location);  // guess
     bool FloorSegments(const cTSTileLocation& location, int a, int any, int b);
+    void SetElevation(float elevation, const cTSTileLocation& location);  // guess
     void ResizeGrids();
     void SubtractOrigin(const cTSTileLocation& location, int& x, int& y, int& level);
 
@@ -432,6 +444,14 @@ float cWorldDB::GetMaxXF() {
 
 float cWorldDB::GetMaxYF() {
     return (GetMaxY() + 1.0f) * GetTileSize();
+}
+
+bool cWorldDB::HasFloor(const cTSTileLocation& location, int a, int b) {
+    return FloorSegments(location, a, 1, b);
+}
+
+bool cWorldDB::HasAnyFloor(const cTSTileLocation& location, int a, int b) {
+    return FloorSegments(location, a, 0, b);
 }
 
 bool cWorldDB::HasAnyFloorOrGround(const cTSTileLocation& location, int a, int b) {
@@ -576,6 +596,14 @@ int cWorldDB::FindObject(int id, const cTSTileLocation& location, bool includeNe
             return i;
     }
     return -1;
+}
+
+void cWorldDB::SetElevationRaw(float elevation, const cTSTileLocation& location) {
+    SetElevation(elevation, location);
+}
+
+void cWorldDB::RemoveObjectVertex(unsigned int id, const cTSTileLocation& vertex) {
+    mVertexObjects->Remove(vertex, id);
 }
 
 void cWorldDB::RemoveObjectAt(unsigned int id, const cTSLocation& location) {
@@ -727,6 +755,14 @@ bool cWorldDB::GetFloorVisibility(const cTSQuadrantLocation& location, unsigned 
     if (quadrants)
         *quadrants = visible;
     return visible != 0;
+}
+
+float cWorldDB::GetLevelTop() {
+    return GetLevelHeight() * 150.0f;
+}
+
+float cWorldDB::GetLevelBottom() {
+    return GetLevelHeight() * -150.0f;
 }
 
 bool cWorldDB::GetName(cIGZString* name) {
