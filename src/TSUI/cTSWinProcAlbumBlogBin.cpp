@@ -247,12 +247,12 @@ class cITSAlbumBlogThumbnail : public cIGZUnknown {  // guess
 public:
     virtual void Thumb03();
     virtual void Thumb04();
-    virtual void Thumb05();
+    virtual void SetSelected(bool selected);  // guess
     virtual cIGZWin* GetWindow();             // guess
     virtual void SetImageID(uint32 id);       // guess
     virtual void Thumb08();
     virtual void SetIndex(uint32 index);      // guess
-    virtual void Thumb10();
+    virtual uint32 GetIndex();  // guess
     virtual void SetEntry(cIAlbumEntry* entry);  // guess
 };
 
@@ -467,4 +467,19 @@ bool cTSWinProcAlbumBlogBin::DoMessage(cIGZMessage2* message) {
         return true;
     }
     return false;
+}
+
+void cTSWinProcAlbumBlogBin::SetSelectedEntryIndex(uint32 index) {
+    if (!mWindow) return;
+    for (uint32 i = 0; i < mItemsPerPage; i++) {
+        if (mItems[i].second) {
+            cRZAutoRefCount<cITSAlbumBlogThumbnail> thumbnail;
+            if (mItems[i].second->QueryInterface(0xedee471b, (void**)thumbnail.AsPPObj())) {
+                if (index == thumbnail->GetIndex())
+                    thumbnail->SetSelected(true);
+                else
+                    thumbnail->SetSelected(false);
+            }
+        }
+    }
 }
