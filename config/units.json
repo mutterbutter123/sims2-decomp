@@ -1803,6 +1803,16 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZCompGeomCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cDllCOMDirector@nGZCompGeom@@QAE@XZ": "a018e4f0"
+  },
+  "locals": {
+   "__ehhandler$??0cDllCOMDirector@nGZCompGeom@@QAE@XZ": "a0d1b2dd"
+  },
+  "profile": "cpp"
+ },
  "src/GZ/cGZDBPFIndexCompressed.cpp": {
   "category": "game",
   "functions": {
@@ -9550,6 +9560,16 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/GZ/cPathPlanCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cPathPlanCOMDirector@nPathPlanner@@QAE@XZ": "a01fc3d0"
+  },
+  "locals": {
+   "__ehhandler$??0cPathPlanCOMDirector@nPathPlanner@@QAE@XZ": "a0d1b2dd"
+  },
+  "profile": "cpp"
+ },
  "src/GZ/cPatternFilter.cpp": {
   "category": "game",
   "functions": {
@@ -16619,6 +16639,16 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSCASCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSCASCOMDirector@@QAE@XZ": "a0cb52d0"
+  },
+  "locals": {
+   "__ehhandler$??0cTSCASCOMDirector@@QAE@XZ": "a0d1b2dd"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSCASSystem.cpp": {
   "category": "game",
   "functions": {
@@ -16643,11 +16673,13 @@
  "src/TS/cTSCOMDirectors.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSCommonCOMDirector@@QAE@XZ": "a0cb4ec0",
    "?OnStart@cTSCommonCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0cb5110",
    "?OnStart@cTSPersistCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a01d3e20",
    "?OnStart@cTSSimCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0416370"
   },
   "locals": {
+   "__ehhandler$??0cTSCommonCOMDirector@@QAE@XZ": "a0d1b2dd",
    "__ehhandler$?OnStart@cTSCommonCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0d89865",
    "__ehhandler$?OnStart@cTSPersistCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0d1bfcf",
    "__ehhandler$?OnStart@cTSSimCOMDirector@@UAE_NPAVcIGZCOM@@@Z": "a0d38d5f"
@@ -18052,6 +18084,16 @@
    "??_GcTSLightingParserState@@UAEPAXI@Z": "a0b3d860"
   },
   "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cTSEffectsCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSEffectsCOMDirector@@QAE@XZ": "a0bb4710"
+  },
+  "locals": {
+   "__ehhandler$??0cTSEffectsCOMDirector@@QAE@XZ": "a0d1b2dd"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSEffectsCollection.cpp": {
@@ -27891,6 +27933,16 @@
    "__ehhandler$?Win163@cTSWinSceneDBShape@@UAE_NPAVcIGZUnknown@@@Z": "a0d1bd7d"
   },
   "profile": "cpp_size"
+ },
+ "src/TS/cTSWorldCOMDirector.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cDllCOMDirector@nTSWorld@@QAE@XZ": "a07e5b50"
+  },
+  "locals": {
+   "__ehhandler$??0cDllCOMDirector@nTSWorld@@QAE@XZ": "a0d1b2dd"
+  },
+  "profile": "cpp"
  },
  "src/TS/cTallGableRoofType.cpp": {
   "category": "game",
