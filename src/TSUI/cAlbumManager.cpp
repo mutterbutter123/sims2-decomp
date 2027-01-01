@@ -238,3 +238,17 @@ bool cAlbumManager::GetCapturedFilePath(cITSFileSink* sink) {
 cAlbumManager::~cAlbumManager() {}
 
 }  // namespace nTSUI
+
+// guess: name and addresses inferred from the formatted album filename.
+extern const char* gAlbumNamePrefix;  // guess: 0xa101cb00
+extern const char* gAlbumNameSuffix;  // guess: 0xa101cb10
+
+namespace nTSUI {
+
+cRZString cAlbumManager::GetAlbumFileName(uint32 id) {
+    cRZString name;
+    name.Sprintf("%s_%08lx%s", gAlbumNamePrefix, id, gAlbumNameSuffix);
+    return name;
+}
+
+}  // namespace nTSUI

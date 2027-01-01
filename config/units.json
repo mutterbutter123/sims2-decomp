@@ -28825,6 +28825,7 @@
    "??_GcAlbumManager@nTSUI@@UAEPAXI@Z": "a0608e4d",
    "?CreateEntry@cAlbumManager@nTSUI@@UAEPAXI@Z": "a0608e6f",
    "?DeleteAlbum@cAlbumManager@nTSUI@@UAE_NI@Z": "a0609967",
+   "?GetAlbumFileName@cAlbumManager@nTSUI@@SA?AVcRZString@@I@Z": "a060a674",
    "?GetCapturedFilePath@cAlbumManager@nTSUI@@UAE_NPAVcITSFileSink@@@Z": "a060a92c",
    "?Init@cAlbumManager@nTSUI@@UAE_NXZ": "a060aa89",
    "?SelectAlbum@cAlbumManager@nTSUI@@UAE_NI@Z": "a060cb43",
@@ -28838,7 +28839,8 @@
    "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402"
   },
   "locals": {
-   "__ehhandler$?DeleteAlbum@cAlbumManager@nTSUI@@UAE_NI@Z": "a0d4f7b2"
+   "__ehhandler$?DeleteAlbum@cAlbumManager@nTSUI@@UAE_NI@Z": "a0d4f7b2",
+   "__ehhandler$?GetAlbumFileName@cAlbumManager@nTSUI@@SA?AVcRZString@@I@Z": "a0d1e4ce"
   },
   "profile": "cpp_size"
  },
