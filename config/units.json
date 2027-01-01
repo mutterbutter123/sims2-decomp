@@ -39702,6 +39702,14 @@
   },
   "profile": "cpp_ob1"
  },
+ "src/sg/cChannelStrategy.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcChannelStrategy@nGZSceneDBAnim@@UAEPAXI@Z": "a09ddce0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cChannelTypes.cpp": {
   "category": "game",
   "functions": {
