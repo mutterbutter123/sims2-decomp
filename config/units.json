@@ -15658,12 +15658,14 @@
    "?PushName@cTSCASBodyPartSystem@nTSCASCore@@UAEXABVcRZString@@@Z": "a0cf5e50",
    "?PushText@cTSCASBodyPartSystem@nTSCASCore@@UAEXABUcMorphText@2@@Z": "a0cf5da0",
    "?QueryInterface@cTSCASBodyPartSystem@nTSCASCore@@UAE_NIPAPAX@Z": "a0cf5f00",
+   "?RemoveAll@cTSCASBodyPartSystem@nTSCASCore@@QAEXXZ": "a0ce9530",
    "?ResetValues@cTSCASBodyPartSystem@nTSCASCore@@UAE_NHH@Z": "a0cf7370",
    "?SetMaterialByName@cTSCASBodyPartSystem@nTSCASCore@@UAEXPBDHH@Z": "a0cf5ca0",
    "?SetOffsetLimits@cTSCASBodyPartSystem@nTSCASCore@@UAEXHHHHMM@Z": "a0cf76a0",
    "?SetSlotKey@cTSCASBodyPartSystem@nTSCASCore@@UAEXIABUcGZPersistResourceKey@@@Z": "a0cf8140",
    "?SumMorph@cTSCASBodyPartSystem@nTSCASCore@@UAEMPBDH@Z": "a0cf4310",
-   "?Undo@cTSCASBodyPartSystem@nTSCASCore@@UAEX_N@Z": "a0cfab70"
+   "?Undo@cTSCASBodyPartSystem@nTSCASCore@@UAEX_N@Z": "a0cfab70",
+   "?_Xrange@?$vector@UcMorphRecord@nTSCASCore@@V?$allocator@UcMorphRecord@nTSCASCore@@@std@@@std@@CAXXZ": "a01ef450"
   },
   "locals": {
    "__ehhandler$?PushName@cTSCASBodyPartSystem@nTSCASCore@@UAEXABVcRZString@@@Z": "a0d8cd5d",

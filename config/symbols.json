@@ -8979,6 +8979,7 @@
  "?Clear@cMapB80ClearHelper@@QAEXXZ": "a0bcc3f0",
  "?Clear@cMapBA0ClearHelper@@QAEXXZ": "a02a3f50",
  "?Clear@cMaterialName@@QAEXXZ": "a0aeb7e0",
+ "?Clear@cRegionTree@nTSCASCore@@QAEXPAU12@PAUcRegionNode@2@@Z": "a0cdb970",
  "?Clear@cSceneHandle@@QAEXXZ": "a0ae8710",
  "?Clear@cScriptValue@@QAEXXZ": "a0b62740",
  "?Clear@cSkillBars@@QAEXXZ": "a07c371c",
