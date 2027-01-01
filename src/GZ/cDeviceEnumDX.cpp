@@ -31,6 +31,21 @@ struct cDeviceDisplayFormat {  // guess
     float mField8;
     uint32 mFieldC;
     uint32 mField10;
+
+    bool operator!=(const cDeviceDisplayFormat& other) const {
+        return mField0 != other.mField0 || mField4 != other.mField4 || mField8 != other.mField8 ||
+               mFieldC != other.mFieldC || mField10 != other.mField10;
+    }
+};
+
+struct cDisplayState {  // guess
+    cDeviceDisplayFormat mFormat;
+    uint32 mUnknown14[6];  // guess
+};
+
+struct cDeviceFormatList {  // guess
+    void* mData;  // guess
+    ~cDeviceFormatList();
 };
 
 extern const cDeviceDisplayFormat gDefaultDisplayFormat;  // guess
@@ -44,6 +59,82 @@ public:
     virtual void System04();
     virtual uint32 __thiscall GetDefaultFormat();
 };
+
+class cSurfaceFormatSource {  // guess
+public:
+    virtual void Source00();
+    virtual void Source01();
+    virtual void Source02();
+    virtual uint32 GetSurfaceFormat();  // guess
+};
+
+class cIDirect3D {  // guess
+public:
+    virtual long __stdcall Direct3D00();
+    virtual long __stdcall Direct3D01();
+    virtual long __stdcall Direct3D02();
+    virtual long __stdcall Direct3D03();
+    virtual long __stdcall Direct3D04();
+    virtual long __stdcall Direct3D05();
+    virtual long __stdcall Direct3D06();
+    virtual long __stdcall Direct3D07();
+    virtual long __stdcall Direct3D08();
+    virtual long __stdcall Direct3D09();
+    virtual long __stdcall Direct3D10();
+    virtual long __stdcall CheckDeviceMultiSampleType(uint32 adapter, uint32 deviceType, uint32 format, int windowed,
+                                                      uint32 type, uint32* qualityLevels);
+};
+
+class cIDirect3DService : public cIGZUnknown {  // guess
+public:
+    virtual void Direct3D03();
+    virtual void Direct3D04();
+    virtual void Direct3D05();
+    virtual void Direct3D06();
+    virtual void Direct3D07();
+    virtual void Direct3D08();
+    virtual void Direct3D09();
+    virtual void Direct3D10();
+    virtual void Direct3D11();
+    virtual void Direct3D12();
+    virtual void Direct3D13();
+    virtual void Direct3D14();
+    virtual void Direct3D15();
+    virtual void Direct3D16();
+    virtual void Direct3D17();
+    virtual void Direct3D18();
+    virtual void Direct3D19();
+    virtual void Direct3D20();
+    virtual void Direct3D21();
+    virtual void Direct3D22();
+    virtual void Direct3D23();
+    virtual void Direct3D24();
+    virtual cIDirect3D* GetDirect3D(uint32 type);  // guess
+};
+
+class cIGZServiceManager : public cIGZUnknown {
+public:
+    virtual void Manager03();  // guess
+    virtual void Manager04();  // guess
+    virtual bool GetService(uint32 serviceId, uint32 riid, void** out);  // guess
+};
+
+cIGZServiceManager* GetServiceManager();
+
+// The Direct3D service while it is in use.
+class cDirect3DServiceRef {  // guess
+public:
+    cDirect3DServiceRef() : mPtr(0) {
+        if (cIGZServiceManager* manager = GetServiceManager()) {
+            manager->GetService(0x85522803, 0xc55289ba, reinterpret_cast<void**>(&mPtr));
+        }
+    }
+    ~cDirect3DServiceRef();
+
+    cIDirect3DService* mPtr;  // guess
+};
+
+void LogError(long result, const char* file, int line);  // guess
 
 class cDisplaySettings {  // guess
 public:
@@ -80,7 +171,7 @@ public:
     virtual void Display30();
     virtual void Display31();
     virtual void Display32();
-    virtual cDeviceDisplayFormat* GetDisplayFormat(cDeviceDisplayFormat* out);  // slot 33
+    virtual cDisplayState GetDisplayState();  // slot 33
 };
 
 // COM-style interface whose methods use __stdcall with an explicit stack this.
@@ -188,16 +279,16 @@ public:
     virtual void Slot06();
     virtual void Slot07();
     virtual void Slot08();
-    virtual cDeviceDisplayFormat GetColorFormatsForDisplay(uint32 a, uint32 b);
-    virtual cDeviceDisplayFormat Slot10(uint32 a, uint32 chosen, uint32 b);
-    virtual cDeviceDisplayFormat IsColorFormatSupportedForDisplay(uint32 a);
-    virtual cDeviceDisplayFormat Slot12(uint32 a, uint32 chosen);
-    virtual cDeviceDisplayFormat GetDepthFormatsForDisplay(uint32 a, uint32 b);
-    virtual cDeviceDisplayFormat Slot14(uint32 a, uint32 chosen, uint32 b);
-    virtual cDeviceDisplayFormat IsDepthFormatSupportedForDisplay(uint32 a, uint32 b);
-    virtual cDeviceDisplayFormat Slot16(uint32 a, uint32 chosen, uint32 b);
-    virtual cDeviceDisplayFormat GetMultisampleQualitiesForDisplay(uint32 a);
-    virtual cDeviceDisplayFormat Slot18(uint32 chosen, uint32 a);
+    virtual cDeviceFormatList GetColorFormatsForDisplay(uint32 a, uint32 b);
+    virtual cDeviceFormatList Slot10(uint32 a, uint32 chosen, uint32 b);
+    virtual bool IsColorFormatSupportedForDisplay(uint32 a, uint32 b);
+    virtual bool Slot12(uint32 a, uint32 b, uint32 chosen);
+    virtual cDeviceFormatList GetDepthFormatsForDisplay(uint32 a, uint32 b);
+    virtual cDeviceFormatList Slot14(uint32 a, uint32 chosen, uint32 b);
+    virtual bool IsDepthFormatSupportedForDisplay(uint32 a, uint32 b, uint32 c);
+    virtual bool Slot16(uint32 a, uint32 b, uint32 chosen, uint32 c);
+    virtual int GetMultisampleQualitiesForDisplay(uint32 type, cSurfaceFormatSource* source);
+    virtual int Slot18(uint32 type, uint32 format, cSurfaceFormatSource* source);
     virtual void Slot19();
     virtual void Slot20();
     virtual void Slot21();
@@ -210,11 +301,11 @@ public:
     virtual void Slot28();
 
     uint32 mRefCount;                   // +0x04, guess
-    char mUnknown08[4];                 // +0x08, guess
+    uint32 mAdapterIndex;               // +0x08, guess
     cDisplaySettings* mDisplay;         // +0x0c, guess
     char mUnknown10[4];                 // +0x10, guess
     cAdapterIdentifier mAdapter;        // +0x14, guess
-    char mUnknown460[4];                // +0x460, guess
+    uint32 mDeviceType;                 // +0x460, guess
     cIGZDeviceProcessing* mDevice;      // +0x464, guess
     cDeviceCaps mCapsA;                 // +0x468, guess
     cDeviceCaps mCapsB;                 // +0x598, guess
@@ -226,11 +317,12 @@ class cDeviceEnumDX : public cIDeviceEnumDX {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 Release();
-    virtual cDeviceDisplayFormat GetColorFormatsForDisplay(uint32 a, uint32 b);
-    virtual cDeviceDisplayFormat IsColorFormatSupportedForDisplay(uint32 a);
-    virtual cDeviceDisplayFormat GetDepthFormatsForDisplay(uint32 a, uint32 b);
-    virtual cDeviceDisplayFormat IsDepthFormatSupportedForDisplay(uint32 a, uint32 b);
-    virtual cDeviceDisplayFormat GetMultisampleQualitiesForDisplay(uint32 a);
+    virtual cDeviceFormatList GetColorFormatsForDisplay(uint32 a, uint32 b);
+    virtual bool IsColorFormatSupportedForDisplay(uint32 a, uint32 b);
+    virtual cDeviceFormatList GetDepthFormatsForDisplay(uint32 a, uint32 b);
+    virtual bool IsDepthFormatSupportedForDisplay(uint32 a, uint32 b, uint32 c);
+    virtual int GetMultisampleQualitiesForDisplay(uint32 type, cSurfaceFormatSource* source);
+    virtual int Slot18(uint32 type, uint32 format, cSurfaceFormatSource* source);
     virtual cDeviceCaps* GetCaps(bool hardware);
     virtual cDeviceCaps* GetCurrentCaps();
     virtual void GetAdapterIdentifier(void* out);
@@ -241,7 +333,10 @@ public:
     unsigned char mHasProcessingCap[0x0c];              // +0x6f8, guess
     uint16 mLimits[0x36];                               // +0x704, guess
     unsigned char mHasFeature[0x08];                    // +0x770, guess
-    uint16 mSettings[0x06];                             // +0x778, guess
+    uint16 mSettings[0x03];                             // +0x778, guess
+    bool mUnknown77e;                                   // +0x77e, guess
+    bool mbSupportsMultisample;                         // +0x77f, guess
+    uint16 mUnknown780[2];                              // +0x780, guess
 };
 
 // Not matching yet
@@ -264,74 +359,44 @@ uint32 cDeviceEnumDX::Release() {
     return 0;
 }
 
-// Not matching yet
-cDeviceDisplayFormat cDeviceEnumDX::GetColorFormatsForDisplay(uint32 a, uint32 b) {
+cDeviceFormatList cDeviceEnumDX::GetColorFormatsForDisplay(uint32 a, uint32 b) {
     uint32 chosen = GetGraphicSystem()->GetDefaultFormat();
-    cDeviceDisplayFormat temp;
-    cDeviceDisplayFormat mode = *mDisplay->GetDisplayFormat(&temp);
-    if (mode.mField0 != gDefaultDisplayFormat.mField0 ||
-        mode.mField4 != gDefaultDisplayFormat.mField4 ||
-        mode.mField8 != gDefaultDisplayFormat.mField8 ||
-        mode.mFieldC != gDefaultDisplayFormat.mFieldC ||
-        mode.mField10 != gDefaultDisplayFormat.mField10)
+    cDeviceDisplayFormat mode = mDisplay->GetDisplayState().mFormat;
+    if (mode != gDefaultDisplayFormat)
         chosen = mode.mField10;
     return Slot10(a, chosen, b);
 }
 
-// Not matching yet
-cDeviceDisplayFormat cDeviceEnumDX::IsColorFormatSupportedForDisplay(uint32 a) {
+bool cDeviceEnumDX::IsColorFormatSupportedForDisplay(uint32 a, uint32 b) {
     uint32 chosen = GetGraphicSystem()->GetDefaultFormat();
-    cDeviceDisplayFormat temp;
-    cDeviceDisplayFormat mode = *mDisplay->GetDisplayFormat(&temp);
-    if (mode.mField0 != gDefaultDisplayFormat.mField0 ||
-        mode.mField4 != gDefaultDisplayFormat.mField4 ||
-        mode.mField8 != gDefaultDisplayFormat.mField8 ||
-        mode.mFieldC != gDefaultDisplayFormat.mFieldC ||
-        mode.mField10 != gDefaultDisplayFormat.mField10)
+    cDeviceDisplayFormat mode = mDisplay->GetDisplayState().mFormat;
+    if (mode != gDefaultDisplayFormat)
         chosen = mode.mField10;
-    return Slot12(a, chosen);
+    return Slot12(a, b, chosen);
 }
 
-// Not matching yet
-cDeviceDisplayFormat cDeviceEnumDX::GetDepthFormatsForDisplay(uint32 a, uint32 b) {
+cDeviceFormatList cDeviceEnumDX::GetDepthFormatsForDisplay(uint32 a, uint32 b) {
     uint32 chosen = GetGraphicSystem()->GetDefaultFormat();
-    cDeviceDisplayFormat temp;
-    cDeviceDisplayFormat mode = *mDisplay->GetDisplayFormat(&temp);
-    if (mode.mField0 != gDefaultDisplayFormat.mField0 ||
-        mode.mField4 != gDefaultDisplayFormat.mField4 ||
-        mode.mField8 != gDefaultDisplayFormat.mField8 ||
-        mode.mFieldC != gDefaultDisplayFormat.mFieldC ||
-        mode.mField10 != gDefaultDisplayFormat.mField10)
+    cDeviceDisplayFormat mode = mDisplay->GetDisplayState().mFormat;
+    if (mode != gDefaultDisplayFormat)
         chosen = mode.mField10;
     return Slot14(a, chosen, b);
 }
 
-// Not matching yet
-cDeviceDisplayFormat cDeviceEnumDX::IsDepthFormatSupportedForDisplay(uint32 a, uint32 b) {
+bool cDeviceEnumDX::IsDepthFormatSupportedForDisplay(uint32 a, uint32 b, uint32 c) {
     uint32 chosen = GetGraphicSystem()->GetDefaultFormat();
-    cDeviceDisplayFormat temp;
-    cDeviceDisplayFormat mode = *mDisplay->GetDisplayFormat(&temp);
-    if (mode.mField0 != gDefaultDisplayFormat.mField0 ||
-        mode.mField4 != gDefaultDisplayFormat.mField4 ||
-        mode.mField8 != gDefaultDisplayFormat.mField8 ||
-        mode.mFieldC != gDefaultDisplayFormat.mFieldC ||
-        mode.mField10 != gDefaultDisplayFormat.mField10)
+    cDeviceDisplayFormat mode = mDisplay->GetDisplayState().mFormat;
+    if (mode != gDefaultDisplayFormat)
         chosen = mode.mField10;
-    return Slot16(a, chosen, b);
+    return Slot16(a, b, chosen, c);
 }
 
-// Not matching yet
-cDeviceDisplayFormat cDeviceEnumDX::GetMultisampleQualitiesForDisplay(uint32 a) {
+int cDeviceEnumDX::GetMultisampleQualitiesForDisplay(uint32 type, cSurfaceFormatSource* source) {
     uint32 chosen = GetGraphicSystem()->GetDefaultFormat();
-    cDeviceDisplayFormat temp;
-    cDeviceDisplayFormat mode = *mDisplay->GetDisplayFormat(&temp);
-    if (mode.mField0 != gDefaultDisplayFormat.mField0 ||
-        mode.mField4 != gDefaultDisplayFormat.mField4 ||
-        mode.mField8 != gDefaultDisplayFormat.mField8 ||
-        mode.mFieldC != gDefaultDisplayFormat.mFieldC ||
-        mode.mField10 != gDefaultDisplayFormat.mField10)
+    cDeviceDisplayFormat mode = mDisplay->GetDisplayState().mFormat;
+    if (mode != gDefaultDisplayFormat)
         chosen = mode.mField10;
-    return Slot18(chosen, a);
+    return Slot18(type, chosen, source);
 }
 
 cDeviceCaps* cDeviceEnumDX::GetCaps(bool hardware) {
@@ -345,6 +410,31 @@ cDeviceCaps* cDeviceEnumDX::GetCurrentCaps() {
     cDeviceCaps* other = &mCapsB;
     caps = mDevice->IsProcessing() ? other : caps;
     return caps;
+}
+
+int cDeviceEnumDX::Slot18(uint32 type, uint32 format, cSurfaceFormatSource* source) {
+    if (type != 0) {
+        if (!mbSupportsMultisample)
+            return -1;
+        cIDirect3D* direct3D;
+        {
+            cDirect3DServiceRef service;
+            direct3D = service.mPtr->GetDirect3D(mDeviceType);
+        }
+        if (direct3D) {
+            uint32 current = GetGraphicSystem()->GetDefaultFormat();
+            uint32 surfaceFormat = source->GetSurfaceFormat();
+            uint32 qualityLevels;
+            long result = direct3D->CheckDeviceMultiSampleType(mAdapterIndex, mDeviceType, surfaceFormat,
+                                                               format == current, type, &qualityLevels);
+            if (result == 0)
+                return qualityLevels - 1;
+            if (result != 0x8876086a && result < 0)
+                LogError(result, "C:\\dev\\sims2remaster\\DL\\GZFrame\\Graphic\\GZGraphic4\\Win32\\source\\GZGraphic4DeviceEnumDX.cpp", 0x433);
+            return -1;
+        }
+    }
+    return 0;
 }
 
 void cDeviceEnumDX::GetAdapterIdentifier(void* out) {
