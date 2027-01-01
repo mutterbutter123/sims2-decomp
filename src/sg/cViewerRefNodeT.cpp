@@ -184,6 +184,14 @@ cVector3 cViewerRefNodeT<I, Impl>::ClipToWorld(uint32 mode, const cVector3& poin
     return this->mImpl.ClipToWorld(this, mode, point);
 }
 
+void cViewerRefNodeImpl::SetDepthRange(uint32 mode, float nearest, float farthest) {
+    // The game keeps a table of 0xcc-byte entries at offset 0xe8, one per mode (guess).
+    char* table = reinterpret_cast<char*>(reinterpret_cast<uint32*>(mUnknownb0)[(0xe8 - 0xb0) / 4]);
+    char* entry = table + mode * 0xcc;
+    *reinterpret_cast<float*>(entry + 0x34) = nearest;    // guess
+    *reinterpret_cast<float*>(entry + 0x38) = farthest;   // guess
+}
+
 void cViewerRefNodeImpl::SetNearFar(uint32 mode, float nearest, float farthest) {
     // The game keeps a table of 0xcc-byte entries at offset 0xe8, one per mode (guess).
     char* table = reinterpret_cast<char*>(reinterpret_cast<uint32*>(mUnknownb0)[(0xe8 - 0xb0) / 4]);
