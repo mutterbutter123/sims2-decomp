@@ -1,15 +1,8 @@
-// guess: class, member and method names here are inferred from behaviour.
+// The destructor of a pagoda roof of the neighborhood. Class names are from RTTI.
+#include "cSGRoofs.h"
+
 namespace nTSSG {
 
-class cPagodaGableRoof {
-public:
-    cPagodaGableRoof();
-    virtual ~cPagodaGableRoof();
-
-    char mUnknown04[0x60];  // guess
-};
-
-// Not matching yet
-cPagodaGableRoof::cPagodaGableRoof() {}
+cPagodaGableRoof::~cPagodaGableRoof() { Shutdown(); }
 
 }  // namespace nTSSG

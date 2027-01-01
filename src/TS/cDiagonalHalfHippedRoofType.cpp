@@ -1,17 +1,7 @@
 // The diagonal half hipped roof type. Class names are from RTTI.
-#include "cBaseRoofType.h"
+#include "cRoofTypes.h"
 
 namespace nTSWorld {
-
-unsigned char RoofHalfHipEdges(uint32 i, uint32 j, uint32 xs, uint32 ys, uint32 risesX, uint32 risesY);  // guess
-
-class cDiagonalHalfHippedRoofType : public cBaseDiagonalRoof {
-public:
-    cDiagonalHalfHippedRoofType(uint32 id, float* corner0, float* corner1);
-    virtual ~cDiagonalHalfHippedRoofType();
-    virtual void RoofType06();                           // guess
-    virtual unsigned char RoofType12(float x, float y);  // guess
-};
 
 cDiagonalHalfHippedRoofType::cDiagonalHalfHippedRoofType(uint32 id, float* corner0, float* corner1)
     : cBaseDiagonalRoof(id, corner0, corner1, 0xe) {

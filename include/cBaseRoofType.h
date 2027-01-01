@@ -63,8 +63,8 @@ public:
     virtual void RoofType06();                   // guess
     virtual void RoofType07();                   // guess
     virtual void RoofType08();                   // guess
-    virtual void RoofType09();                   // guess
-    virtual void RoofType10();                   // guess
+    virtual float RoofType09(float x, float y, float margin);  // guess
+    virtual float RoofType10(float x, float y, float margin);  // guess
     virtual void RoofType11();                   // guess
     virtual unsigned char RoofType12(float x, float y);  // guess
     virtual unsigned char RoofType13(float x, float y);  // guess
@@ -81,6 +81,8 @@ class cBaseDiagonalRoof : public cBaseRoofType {
 public:
     cBaseDiagonalRoof(uint32 id, float* corner0, float* corner1, int type);  // guess
     virtual void RoofType07();                   // guess
+    virtual float RoofType09(float x, float y, float margin);  // guess
+    virtual float RoofType10(float x, float y, float margin);  // guess
     virtual bool RoofType15(float x, float y);   // guess
     virtual bool RoofType16(float x, float y);   // guess
     virtual bool RoofType17(float x, float y);   // guess

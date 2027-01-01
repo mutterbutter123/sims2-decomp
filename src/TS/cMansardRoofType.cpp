@@ -1,21 +1,11 @@
 // The mansard roof type. Class names are from RTTI.
-#include "cBaseRoofType.h"
+#include "cRoofTypes.h"
 
 #include <algorithm>
 
 namespace nTSWorld {
 
-void BuildMansardHeights(uint32 xs, uint32 ys, std::vector<float>& heights);               // guess
-unsigned char MansardHipEdges(uint32 i, uint32 j, uint32 xs, uint32 ys);                  // guess
-
-class cMansardRoofType : public cBaseRoofType {
-public:
-    cMansardRoofType(uint32 id, float* corner0, float* corner1);
-    virtual ~cMansardRoofType();
-    virtual void RoofType06();                           // guess
-    virtual unsigned char RoofType12(float x, float y);  // guess
-    virtual float RoofType14();                          // guess
-};
+cMansardRoofType::~cMansardRoofType() {}
 
 cMansardRoofType::cMansardRoofType(uint32 id, float* corner0, float* corner1)
     : cBaseRoofType(id, corner0, corner1, 6, true) {

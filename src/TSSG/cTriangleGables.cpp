@@ -1,9 +1,16 @@
 // Texture choice of the roof triangles that meet a gable. Class names come from the game's type information.
 // These nTSSG classes are not the global roof triangles of the same names in src/TS.
 #include "IGZUnknown.h"
+#include "cVector3.h"
+
+bool IsNormalNegativeX(const cVector3& normal);
+bool IsNormalNegativeY(const cVector3& normal);
+bool IsNormalPositiveX(const cVector3& normal);
+bool IsNormalPositiveY(const cVector3& normal);
 
 class cFlagSet {  // guess
 public:
+    void Set(unsigned int index, bool value);
     bool Get(uint32 index) const { return (mBits >> index) & 1; }  // guess
 
     uint32 mBits;  // guess
@@ -47,7 +54,7 @@ public:
     virtual void Polygon33();  // guess
     virtual void Polygon34();  // guess
     virtual void Polygon35();  // guess
-    virtual void Polygon36();  // guess
+    virtual void SetTexture(uint32 texture);  // guess
     virtual void AddTexCoordIndex(long index, int unknown);  // guess
 };
 
@@ -55,11 +62,11 @@ namespace nTSSG {
 
 class cBasePolygon {
 public:
-    virtual void Polygon00() = 0;  // guess
+    virtual void ApplyTexture();  // guess
 
     long TexCoordIndex(long corner, bool flip);  // guess
 
-    uint32 mUnknown04;       // guess
+    uint32 mTexture;         // guess
     cTSPolygon* mPolygon;    // guess
     int mMode;               // 0x0c, guess
     uint32 mWidth;           // 0x10, guess
@@ -90,36 +97,121 @@ public:
     virtual int CountRaisedPeaks();  // guess
     virtual bool IsEdge();  // guess
     virtual float GetMaxElevation();  // guess
+    virtual int CountEdgePeaks();  // guess
 
     uint32 mUnknown3c;       // guess
     cFlagSet mFlags[6];      // 0x40, guess
     int mEvenPeaks;          // 0x58, guess
-    float mNormalX;          // 0x5c, guess
-    float mNormalY;          // 0x60, guess
+    cVector3 mNormal;        // 0x5c, guess
 };
 
 class cOddTriangleFirstGable : public cBasePolygon {
 public:
-    virtual void TexCoordIndicesForNormalNegativeX();
+    virtual void Polygon01();  // guess
+    virtual void AddTexCoordIndicesToPolygon();  // guess
+    virtual void Polygon03();  // guess
+    virtual void ComputeBaseTextureIndex();  // guess
     virtual void TextureForNormalNegativeX(int shape, int diagonal, bool edge);  // guess
+    virtual void TextureForNormalPositiveX(int shape, int diagonal, bool edge);  // guess
     virtual void TextureForNormalNegativeY(int shape, int diagonal, bool edge);  // guess
+    virtual void TextureForNormalPositiveY(int shape, int diagonal, bool edge);  // guess
+    virtual void TexCoordIndicesForNormalNegativeX();  // guess
+    virtual void TexCoordIndicesForNormalPositiveX();  // guess
+    virtual void TexCoordIndicesForNormalNegativeY();  // guess
+    virtual void TexCoordIndicesForNormalPositiveY();
+    virtual int CountPeaks();  // guess
+    virtual int CountRaisedPeaks();  // guess
+    virtual bool IsEdge();  // guess
+    virtual float GetMaxElevation();  // guess
+    virtual int CountEdgePeaks();  // guess
 
     uint32 mUnknown3c;       // guess
     cFlagSet mFlags[6];      // 0x40, guess
     int mEvenPeaks;          // 0x58, guess
     int mOddPeaks;           // 0x5c, guess
+    cVector3 mNormal;        // 0x60, guess
 };
 
 class cEvenTriangleSecondGable : public cBasePolygon {
 public:
-    virtual void TexCoordIndicesForNormalNegativeY();
+    virtual void Polygon01();  // guess
+    virtual void AddTexCoordIndicesToPolygon();  // guess
+    virtual void Polygon03();  // guess
+    virtual void ComputeBaseTextureIndex();  // guess
+    virtual void TextureForNormalNegativeX(int shape, int diagonal, bool edge);  // guess
     virtual void TextureForNormalPositiveX(int shape, int diagonal, bool edge);  // guess
     virtual void TextureForNormalNegativeY(int shape, int diagonal, bool edge);  // guess
+    virtual void TextureForNormalPositiveY(int shape, int diagonal, bool edge);  // guess
+    virtual void TexCoordIndicesForNormalNegativeX();  // guess
+    virtual void TexCoordIndicesForNormalPositiveX();  // guess
+    virtual void TexCoordIndicesForNormalNegativeY();  // guess
+    virtual void TexCoordIndicesForNormalPositiveY();
+    virtual int CountPeaks();  // guess
+    virtual int CountRaisedPeaks();  // guess
+    virtual bool IsEdge();  // guess
+    virtual float GetMaxElevation();  // guess
+    virtual int CountEdgePeaks();  // guess
 
     uint32 mUnknown3c;       // guess
     cFlagSet mFlags[6];      // 0x40, guess
     int mEvenPeaks;          // 0x58, guess
     int mOddPeaks;           // 0x5c, guess
+    cVector3 mNormal;        // 0x60, guess
+};
+
+class cOddTriangleSecondGable : public cBasePolygon {
+public:
+    virtual void Polygon01();  // guess
+    virtual void AddTexCoordIndicesToPolygon();  // guess
+    virtual void Polygon03();  // guess
+    virtual void ComputeBaseTextureIndex();  // guess
+    virtual void TextureForNormalNegativeX(int shape, int diagonal, bool edge);  // guess
+    virtual void TextureForNormalPositiveX(int shape, int diagonal, bool edge);  // guess
+    virtual void TextureForNormalNegativeY(int shape, int diagonal, bool edge);  // guess
+    virtual void TextureForNormalPositiveY(int shape, int diagonal, bool edge);  // guess
+    virtual void TexCoordIndicesForNormalNegativeX();  // guess
+    virtual void TexCoordIndicesForNormalPositiveX();  // guess
+    virtual void TexCoordIndicesForNormalNegativeY();  // guess
+    virtual void TexCoordIndicesForNormalPositiveY();
+    virtual int CountPeaks();  // guess
+    virtual int CountRaisedPeaks();  // guess
+    virtual bool IsEdge();  // guess
+    virtual float GetMaxElevation();  // guess
+    virtual int CountEdgePeaks();  // guess
+
+    uint32 mUnknown3c;       // guess
+    cFlagSet mFlags[6];      // 0x40, guess
+    int mEvenPeaks;          // 0x58, guess
+    int mOddPeaks;           // 0x5c, guess
+    cVector3 mNormal;        // 0x60, guess
+};
+
+class cEvenTriangleFirstHipped : public cEvenTriangleFirstGable {
+public:
+    virtual void ComputeBaseTextureIndex();  // guess
+    virtual void ComputeHipEdgeTexture();  // guess
+    virtual void ComputeHipCornerTexture();  // guess
+};
+
+class cEvenTriangleSecondHipped : public cEvenTriangleSecondGable {
+public:
+    virtual void AddTexCoordIndicesToPolygon();  // guess
+    virtual void ComputeHipEdgeTexture();  // guess
+    virtual void ComputeHipCornerTexture();  // guess
+};
+
+class cOddTriangleFirstHipped : public cOddTriangleFirstGable {
+public:
+    virtual void AddTexCoordIndicesToPolygon();  // guess
+    virtual void ComputeHipEdgeTexture();  // guess
+    virtual void ComputeHipCornerTexture();  // guess
+};
+
+class cOddTriangleSecondHipped : public cOddTriangleSecondGable {
+public:
+    virtual void AddTexCoordIndicesToPolygon();  // guess
+    virtual void ComputeHipEdgeTexture();  // guess
+    virtual void ComputeHipCornerTexture();  // guess
 };
 
 void cEvenTriangleFirstGable::TextureForNormalPositiveY(int shape, int diagonal, bool edge) {
@@ -238,13 +330,13 @@ void cEvenTriangleFirstGable::AddTexCoordIndicesToPolygon() {
         return;
     }
     ComputeBaseTextureIndex();
-    if (mNormalX < -0.1f) {
+    if (mNormal.x < -0.1f) {
         TexCoordIndicesForNormalNegativeX();
-    } else if (mNormalX > 0.1f) {
+    } else if (mNormal.x > 0.1f) {
         TexCoordIndicesForNormalPositiveX();
-    } else if (mNormalY < -0.1f) {
+    } else if (mNormal.y < -0.1f) {
         TexCoordIndicesForNormalNegativeY();
-    } else if (mNormalY > 0.1f) {
+    } else if (mNormal.y > 0.1f) {
         TexCoordIndicesForNormalPositiveY();
     } else {
         mPolygon->AddTexCoordIndex(60, 0);
@@ -367,6 +459,322 @@ void cEvenTriangleSecondGable::TexCoordIndicesForNormalNegativeY() {
     mPolygon->AddTexCoordIndex(TexCoordIndex(10, mbFlip) + mBaseTextureIndex, 0);
     mPolygon->AddTexCoordIndex(TexCoordIndex(11, mbFlip) + mBaseTextureIndex, 0);
     mPolygon->AddTexCoordIndex(TexCoordIndex(1, mbFlip) + mBaseTextureIndex, 0);
+}
+
+void cBasePolygon::ApplyTexture() {
+    mPolygon->SetTexture(mTexture);
+    mPolygon->SetTexture(mTexture);
+    mPolygon->SetTexture(mTexture);
+}
+
+void cEvenTriangleSecondGable::TextureForNormalNegativeX(int shape, int diagonal, bool edge) {
+    if (diagonal == 1) {
+        if (mOddPeaks == 1 && mFlags[5].Get(2)) {
+            mbFlip = true;
+            mBaseTextureIndex = shape == 1 ? 26 : 20;
+        }
+    } else if (diagonal == 2) {
+        if (mFlags[3].Get(2) && mFlags[5].Get(2)) {
+            mbFlip = false;
+            mBaseTextureIndex = shape == 1 ? 6 : 46;
+        }
+    }
+}
+
+void cEvenTriangleSecondGable::TextureForNormalPositiveY(int shape, int diagonal, bool edge) {
+    if (diagonal == 1) {
+        if (mOddPeaks == 1 && mFlags[1].Get(2)) {
+            mbFlip = false;
+            mBaseTextureIndex = shape == 1 ? 26 : 20;
+        }
+    } else if (diagonal == 2) {
+        if (mFlags[1].Get(2) && mFlags[3].Get(2)) {
+            mbFlip = false;
+            mBaseTextureIndex = shape == 1 ? 6 : 46;
+        }
+    }
+}
+
+void cOddTriangleFirstGable::TextureForNormalPositiveX(int shape, int diagonal, bool edge) {
+    if (diagonal == 1) {
+        if (mOddPeaks == 1 && mFlags[5].Get(2)) {
+            mbFlip = false;
+            mBaseTextureIndex = shape == 1 ? 26 : 20;
+        }
+    } else if (diagonal == 2) {
+        if (mFlags[1].Get(2) && mFlags[5].Get(2)) {
+            mbFlip = false;
+            mBaseTextureIndex = shape == 1 ? 6 : 46;
+        }
+    }
+}
+
+void cOddTriangleFirstGable::TextureForNormalPositiveY(int shape, int diagonal, bool edge) {
+    if (diagonal == 1) {
+        if (mOddPeaks == 1 && mFlags[3].Get(2)) {
+            mbFlip = true;
+            mBaseTextureIndex = shape == 1 ? 26 : 20;
+        }
+    } else if (diagonal == 2) {
+        if (mFlags[1].Get(2) && mFlags[3].Get(2)) {
+            mbFlip = false;
+            mBaseTextureIndex = shape == 1 ? 6 : 46;
+        }
+    }
+}
+
+void cEvenTriangleSecondGable::TexCoordIndicesForNormalNegativeX() {
+    mPolygon->AddTexCoordIndex(TexCoordIndex(11, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(1, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(0, mbFlip) + mBaseTextureIndex, 0);
+}
+
+void cEvenTriangleSecondGable::TexCoordIndicesForNormalPositiveX() {
+    mPolygon->AddTexCoordIndex(TexCoordIndex(0, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(10, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(11, mbFlip) + mBaseTextureIndex, 0);
+}
+
+void cEvenTriangleSecondGable::TexCoordIndicesForNormalPositiveY() {
+    mPolygon->AddTexCoordIndex(TexCoordIndex(1, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(0, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(10, mbFlip) + mBaseTextureIndex, 0);
+}
+
+void cOddTriangleFirstGable::TexCoordIndicesForNormalPositiveX() {
+    mPolygon->AddTexCoordIndex(TexCoordIndex(0, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(10, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(1, mbFlip) + mBaseTextureIndex, 0);
+}
+
+void cOddTriangleFirstGable::TexCoordIndicesForNormalNegativeY() {
+    mPolygon->AddTexCoordIndex(TexCoordIndex(10, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(11, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(0, mbFlip) + mBaseTextureIndex, 0);
+}
+
+void cOddTriangleFirstGable::TexCoordIndicesForNormalPositiveY() {
+    mPolygon->AddTexCoordIndex(TexCoordIndex(1, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(0, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(11, mbFlip) + mBaseTextureIndex, 0);
+}
+
+int cEvenTriangleFirstGable::CountEdgePeaks() {
+    int count = 0;
+    if (mFlags[0].Get(1))
+        count++;
+    if (mFlags[2].Get(1))
+        count++;
+    if (mFlags[4].Get(1))
+        count++;
+    return count;
+}
+
+int cEvenTriangleSecondGable::CountEdgePeaks() {
+    int count = 0;
+    if (mFlags[1].Get(1))
+        count++;
+    if (mFlags[3].Get(1))
+        count++;
+    if (mFlags[5].Get(1))
+        count++;
+    return count;
+}
+
+int cEvenTriangleSecondGable::CountPeaks() {
+    GetMaxElevation();
+    int count = 0;
+    if (mFlags[1].Get(0))
+        count++;
+    if (mFlags[3].Get(0))
+        count++;
+    if (mFlags[5].Get(0))
+        count++;
+    return count;
+}
+
+void cOddTriangleFirstHipped::AddTexCoordIndicesToPolygon() {
+    if (mMode == 1) {
+        mPolygon->AddTexCoordIndex(0, 0);
+        mPolygon->AddTexCoordIndex(99, 0);
+        mPolygon->AddTexCoordIndex(90, 0);
+        return;
+    }
+    ComputeBaseTextureIndex();
+    if (mNormal.x < -0.1f) {
+        TexCoordIndicesForNormalNegativeX();
+    } else if (mNormal.x > 0.1f) {
+        TexCoordIndicesForNormalPositiveX();
+    } else if (mNormal.y < -0.1f) {
+        TexCoordIndicesForNormalNegativeY();
+    } else if (mNormal.y > 0.1f) {
+        TexCoordIndicesForNormalPositiveY();
+    } else {
+        mPolygon->AddTexCoordIndex(mBaseTextureIndex, 0);
+        mPolygon->AddTexCoordIndex(mBaseTextureIndex, 0);
+        mPolygon->AddTexCoordIndex(mBaseTextureIndex, 0);
+    }
+}
+
+void cOddTriangleSecondHipped::AddTexCoordIndicesToPolygon() {
+    if (mMode == 1) {
+        mPolygon->AddTexCoordIndex(0, 0);
+        mPolygon->AddTexCoordIndex(9, 0);
+        mPolygon->AddTexCoordIndex(99, 0);
+        return;
+    }
+    ComputeBaseTextureIndex();
+    if (mNormal.x < -0.1f) {
+        TexCoordIndicesForNormalNegativeX();
+    } else if (mNormal.x > 0.1f) {
+        TexCoordIndicesForNormalPositiveX();
+    } else if (mNormal.y < -0.1f) {
+        TexCoordIndicesForNormalNegativeY();
+    } else if (mNormal.y > 0.1f) {
+        TexCoordIndicesForNormalPositiveY();
+    } else {
+        mPolygon->AddTexCoordIndex(mBaseTextureIndex, 0);
+        mPolygon->AddTexCoordIndex(mBaseTextureIndex, 0);
+        mPolygon->AddTexCoordIndex(mBaseTextureIndex, 0);
+    }
+}
+
+void cEvenTriangleSecondHipped::AddTexCoordIndicesToPolygon() {
+    if (mMode == 1) {
+        mPolygon->AddTexCoordIndex(9, 0);
+        mPolygon->AddTexCoordIndex(99, 0);
+        mPolygon->AddTexCoordIndex(90, 0);
+        return;
+    }
+    ComputeBaseTextureIndex();
+    if (mNormal.x < -0.1f) {
+        TexCoordIndicesForNormalNegativeX();
+    } else if (mNormal.x > 0.1f) {
+        TexCoordIndicesForNormalPositiveX();
+    } else if (mNormal.y < -0.1f) {
+        TexCoordIndicesForNormalNegativeY();
+    } else if (mNormal.y > 0.1f) {
+        TexCoordIndicesForNormalPositiveY();
+    } else {
+        mPolygon->AddTexCoordIndex(60, 0);
+        mPolygon->AddTexCoordIndex(60, 0);
+        mPolygon->AddTexCoordIndex(60, 0);
+    }
+}
+
+void cEvenTriangleFirstHipped::ComputeBaseTextureIndex() {
+    int edges = CountEdgePeaks();
+    if (edges == 2) {
+        ComputeHipCornerTexture();
+    } else if (edges == 1) {
+        ComputeHipEdgeTexture();
+    } else {
+        cEvenTriangleFirstGable::ComputeBaseTextureIndex();
+    }
+}
+
+void cEvenTriangleFirstHipped::ComputeHipCornerTexture() {
+    CountPeaks();
+    int peaks = CountRaisedPeaks();
+    mBaseTextureIndex = 0;
+    if (IsNormalNegativeX(mNormal)) {
+        if (peaks == 1 && mFlags[0].Get(2)) {
+            mbFlip = false;
+            mBaseTextureIndex = 8;
+        } else if (peaks == 2 && mFlags[0].Get(2) && mFlags[4].Get(2)) {
+            mBaseTextureIndex = 44;
+            mbFlip = true;
+        } else {
+            mBaseTextureIndex = 82;
+            mbFlip = false;
+        }
+    } else if (IsNormalPositiveY(mNormal)) {
+        if (peaks == 2 && mFlags[2].Get(2) && mFlags[4].Get(2)) {
+            mBaseTextureIndex = 44;
+            mbFlip = false;
+        } else if (peaks == 1 && mFlags[2].Get(2)) {
+            mbFlip = true;
+            mBaseTextureIndex = 8;
+        }
+    }
+}
+
+void cOddTriangleFirstHipped::ComputeHipCornerTexture() {
+    CountPeaks();
+    int peaks = CountRaisedPeaks();
+    mBaseTextureIndex = 0;
+    if (IsNormalNegativeY(mNormal)) {
+        if (peaks == 1 && mFlags[3].Get(2)) {
+            mbFlip = false;
+            mBaseTextureIndex = 8;
+        } else if (peaks == 2 && mFlags[1].Get(2) && mFlags[3].Get(2)) {
+            mBaseTextureIndex = 44;
+            mbFlip = true;
+        } else {
+            mbFlip = false;
+            mBaseTextureIndex = 82;
+        }
+    } else if (IsNormalNegativeX(mNormal)) {
+        if (peaks == 2 && mFlags[1].Get(2) && mFlags[5].Get(2)) {
+            mBaseTextureIndex = 44;
+            mbFlip = false;
+        } else if (peaks == 1 && mFlags[5].Get(2)) {
+            mbFlip = true;
+            mBaseTextureIndex = 8;
+        }
+    }
+}
+
+void cEvenTriangleSecondHipped::ComputeHipCornerTexture() {
+    CountPeaks();
+    int peaks = CountRaisedPeaks();
+    mBaseTextureIndex = 0;
+    if (IsNormalNegativeY(mNormal)) {
+        if (peaks == 2 && mFlags[1].Get(2) && mFlags[3].Get(2)) {
+            mBaseTextureIndex = 44;
+            mbFlip = false;
+        } else if (peaks == 1 && mFlags[1].Get(2)) {
+            mBaseTextureIndex = 8;
+            mbFlip = true;
+        }
+    } else if (IsNormalPositiveX(mNormal)) {
+        if (peaks == 1 && mFlags[5].Get(2)) {
+            mBaseTextureIndex = 8;
+            mbFlip = false;
+        } else if (peaks == 2 && mFlags[3].Get(2) && mFlags[5].Get(2)) {
+            mBaseTextureIndex = 44;
+            mbFlip = true;
+        } else {
+            mBaseTextureIndex = 82;
+            mbFlip = false;
+        }
+    }
+}
+
+void cOddTriangleSecondHipped::ComputeHipCornerTexture() {
+    CountPeaks();
+    int peaks = CountRaisedPeaks();
+    mBaseTextureIndex = 0;
+    if (IsNormalPositiveX(mNormal)) {
+        if (peaks == 2 && mFlags[1].Get(2) && mFlags[3].Get(2)) {
+            mBaseTextureIndex = 44;
+            mbFlip = false;
+        } else if (peaks == 1 && mFlags[1].Get(2)) {
+            mBaseTextureIndex = 8;
+            mbFlip = true;
+        }
+    } else if (IsNormalPositiveY(mNormal)) {
+        if (peaks == 1 && mFlags[5].Get(2)) {
+            mBaseTextureIndex = 8;
+            mbFlip = false;
+        } else if (peaks == 2 && mFlags[3].Get(2) && mFlags[5].Get(2)) {
+            mBaseTextureIndex = 44;
+            mbFlip = true;
+        } else {
+            mBaseTextureIndex = 82;
+            mbFlip = false;
+        }
+    }
 }
 
 }  // namespace nTSSG

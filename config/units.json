@@ -12943,12 +12943,16 @@
    "?SetTextureSelectionNormal@cEvenTriangleFirstGable@@UAEXUcVector3@@@Z": "a07a8bd3",
    "?TexCoordIndex@cBasePolygon@@QAEJJ_N@Z": "a07a7b92",
    "?TexCoordIndicesForNormalNegativeX@cEvenTriangleFirstGable@@UAEXXZ": "a07a8be4",
+   "?TexCoordIndicesForNormalNegativeX@cEvenTriangleSecondGable@@UAEXXZ": "a07a8c4e",
    "?TexCoordIndicesForNormalNegativeX@cOddTriangleFirstGable@@UAEXXZ": "a07a8cb8",
    "?TexCoordIndicesForNormalNegativeY@cEvenTriangleFirstGable@@UAEXXZ": "a07a8d8c",
+   "?TexCoordIndicesForNormalNegativeY@cEvenTriangleSecondGable@@UAEXXZ": "a07a8df6",
    "?TexCoordIndicesForNormalNegativeY@cOddTriangleFirstGable@@UAEXXZ": "a07a8e60",
    "?TexCoordIndicesForNormalPositiveX@cEvenTriangleFirstGable@@UAEXXZ": "a07a8eca",
+   "?TexCoordIndicesForNormalPositiveX@cEvenTriangleSecondGable@@UAEXXZ": "a07a8f34",
    "?TexCoordIndicesForNormalPositiveX@cOddTriangleFirstGable@@UAEXXZ": "a07a8f9e",
    "?TexCoordIndicesForNormalPositiveY@cEvenTriangleFirstGable@@UAEXXZ": "a07a9008",
+   "?TexCoordIndicesForNormalPositiveY@cEvenTriangleSecondGable@@UAEXXZ": "a07a8d22",
    "?TexCoordIndicesForNormalPositiveY@cOddTriangleFirstGable@@UAEXXZ": "a07a9072",
    "?UpdatePeakInfo@cEvenTriangleFirstGable@@UAEHXZ": "a07a9754",
    "?UpdatePeakInfo@cOddTriangleFirstGable@@UAEHXZ": "a07a987c"
@@ -13399,6 +13403,7 @@
   "category": "game",
   "functions": {
    "??0cMansardRoofType@nTSWorld@@QAE@IPAM0@Z": "a07f5420",
+   "??1cMansardRoofType@nTSWorld@@UAE@XZ": "a07f5ad0",
    "??_GcMansardRoofType@nTSWorld@@UAEPAXI@Z": "a07f5d50",
    "?RoofType06@cMansardRoofType@nTSWorld@@UAEXXZ": "a07f6580",
    "?RoofType12@cMansardRoofType@nTSWorld@@UAEEMM@Z": "a07fd160",
@@ -14049,6 +14054,38 @@
    "__ehhandler$?IsVisible@cReflectionViewerVisibilityQueryFilter@@UAE_NPAVcISceneObject@@I@Z": "a0d1cd3d"
   },
   "profile": "cpp"
+ },
+ "src/TS/cRoofTypes.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cDiagonalTallGableRoofType@nTSWorld@@QAE@IPAM0@Z": "a07f4ce0",
+   "??1cConicalRoofType@nTSWorld@@UAE@XZ": "a07f5950",
+   "??1cDiagonalGableRoofType@nTSWorld@@UAE@XZ": "a07f5970",
+   "??1cDiagonalTallGableRoofType@nTSWorld@@UAE@XZ": "a07f59f0",
+   "??1cDomeRoofType@nTSWorld@@UAE@XZ": "a07f5a10",
+   "??1cGableRoofType@nTSWorld@@UAE@XZ": "a07f5a30",
+   "??1cHalfGableRoofType@nTSWorld@@UAE@XZ": "a07f5a70",
+   "??1cHippedRoofType@nTSWorld@@UAE@XZ": "a07f5ab0",
+   "??1cOctogonalRoofType@nTSWorld@@UAE@XZ": "a07f5af0",
+   "??_GcConicalRoofType@nTSWorld@@UAEPAXI@Z": "a07f5b80",
+   "??_GcDiagonalGableRoofType@nTSWorld@@UAEPAXI@Z": "a07f5ba0",
+   "??_GcDiagonalTallGableRoofType@nTSWorld@@UAEPAXI@Z": "a07f5c60",
+   "??_GcDomeRoofType@nTSWorld@@UAEPAXI@Z": "a07f5c90",
+   "??_GcGableRoofType@nTSWorld@@UAEPAXI@Z": "a07f5cb0",
+   "??_GcHalfGableRoofType@nTSWorld@@UAEPAXI@Z": "a07f5cf0",
+   "??_GcHippedRoofType@nTSWorld@@UAEPAXI@Z": "a07f5d30",
+   "??_GcOctogonalRoofType@nTSWorld@@UAEPAXI@Z": "a07f5d70",
+   "?RoofType06@cDiagonalGableRoofType@nTSWorld@@UAEXXZ": "a07f5db0",
+   "?RoofType06@cGableRoofType@nTSWorld@@UAEXXZ": "a07f6200",
+   "?RoofType06@cHalfGableRoofType@nTSWorld@@UAEXXZ": "a07f6250",
+   "?RoofType06@cHippedRoofType@nTSWorld@@UAEXXZ": "a07f6530",
+   "?RoofType07@cConicalRoofType@nTSWorld@@UAEXXZ": "a07fc860",
+   "?RoofType12@cHippedRoofType@nTSWorld@@UAEEMM@Z": "a07fd080",
+   "?RoofType14@cGableRoofType@nTSWorld@@UAEMXZ": "a07f8300",
+   "?RoofType14@cHalfGableRoofType@nTSWorld@@UAEMXZ": "a07f8400"
+  },
+  "locals": {},
+  "profile": "cpp_ob1"
  },
  "src/TS/cRoofVisibilityChange.cpp": {
   "category": "game",
@@ -27771,6 +27808,7 @@
   "category": "game",
   "functions": {
    "??0cTallGableRoofType@nTSWorld@@QAE@IPAM0@Z": "a07f57c0",
+   "??1cTallGableRoofType@nTSWorld@@UAE@XZ": "a07f5b10",
    "??_GcTallGableRoofType@nTSWorld@@UAEPAXI@Z": "a07f5d90"
   },
   "locals": {},
@@ -28675,34 +28713,46 @@
  "src/TSSG/cPagodaGableRoof.cpp": {
   "category": "game",
   "functions": {
+   "??1cPagodaGableRoof@nTSSG@@UAE@XZ": "a03d3dc0",
    "??_GcPagodaGableRoof@nTSSG@@UAEPAXI@Z": "a03d4790"
   },
-  "locals": {},
-  "profile": "cpp"
+  "locals": {
+   "__ehhandler$??1cPagodaGableRoof@nTSSG@@UAE@XZ": "a0d18a50"
+  },
+  "profile": "cpp_ob1"
  },
  "src/TSSG/cPagodaGableRoofSnow.cpp": {
   "category": "game",
   "functions": {
+   "??1cPagodaGableRoofSnow@nTSSG@@UAE@XZ": "a03d3e10",
    "??_GcPagodaGableRoofSnow@nTSSG@@UAEPAXI@Z": "a03d47b0"
   },
-  "locals": {},
-  "profile": "cpp"
+  "locals": {
+   "__ehhandler$??1cPagodaGableRoofSnow@nTSSG@@UAE@XZ": "a0d18a50"
+  },
+  "profile": "cpp_ob1"
  },
  "src/TSSG/cPagodaHalfGableRoof.cpp": {
   "category": "game",
   "functions": {
+   "??1cPagodaHalfGableRoof@nTSSG@@UAE@XZ": "a03d3e60",
    "??_GcPagodaHalfGableRoof@nTSSG@@UAEPAXI@Z": "a03d47d0"
   },
-  "locals": {},
-  "profile": "cpp"
+  "locals": {
+   "__ehhandler$??1cPagodaHalfGableRoof@nTSSG@@UAE@XZ": "a0d18a50"
+  },
+  "profile": "cpp_ob1"
  },
  "src/TSSG/cPagodaHalfGableRoofSnow.cpp": {
   "category": "game",
   "functions": {
+   "??1cPagodaHalfGableRoofSnow@nTSSG@@UAE@XZ": "a03d3eb0",
    "??_GcPagodaHalfGableRoofSnow@nTSSG@@UAEPAXI@Z": "a03d47f0"
   },
-  "locals": {},
-  "profile": "cpp"
+  "locals": {
+   "__ehhandler$??1cPagodaHalfGableRoofSnow@nTSSG@@UAE@XZ": "a0d18a50"
+  },
+  "profile": "cpp_ob1"
  },
  "src/TSSG/cPagodaHippedRoof.cpp": {
   "category": "game",
@@ -28715,10 +28765,13 @@
  "src/TSSG/cPagodaHippedRoofSnow.cpp": {
   "category": "game",
   "functions": {
+   "??1cPagodaHippedRoofSnow@nTSSG@@UAE@XZ": "a03d3f50",
    "??_GcPagodaHippedRoofSnow@nTSSG@@UAEPAXI@Z": "a03d4830"
   },
-  "locals": {},
-  "profile": "cpp"
+  "locals": {
+   "__ehhandler$??1cPagodaHippedRoofSnow@nTSSG@@UAE@XZ": "a0d18a50"
+  },
+  "profile": "cpp_ob1"
  },
  "src/TSSG/cPoolManager.cpp": {
   "category": "game",
@@ -29076,6 +29129,10 @@
    "??1cDiagonalHalfHippedRoofSnow@nTSSG@@UAE@XZ": "a03d2f70",
    "??1cDiagonalHippedRoof@nTSSG@@UAE@XZ": "a03d3010",
    "??1cDiagonalHippedRoofSnow@nTSSG@@UAE@XZ": "a03d30b0",
+   "??1cDiagonalPagodaGableRoof@nTSSG@@UAE@XZ": "a03d3150",
+   "??1cDiagonalPagodaHalfGableRoof@nTSSG@@UAE@XZ": "a03d31a0",
+   "??1cDiagonalPagodaHippedRoof@nTSSG@@UAE@XZ": "a03d31f0",
+   "??1cDiagonalPagodaHippedRoofSnow@nTSSG@@UAE@XZ": "a03d3240",
    "??1cDiagonalTallGableRoof@nTSSG@@UAE@XZ": "a03d3290",
    "??1cDiagonalTallGableRoofSnow@nTSSG@@UAE@XZ": "a03d3330",
    "??1cDomeRoof@nTSSG@@UAE@XZ": "a03d33d0",
@@ -29092,11 +29149,50 @@
    "??1cMansardRoofSnow@nTSSG@@UAE@XZ": "a03d3be0",
    "??1cOctogonalRoof@nTSSG@@UAE@XZ": "a03d3c80",
    "??1cOctogonalRoofSnow@nTSSG@@UAE@XZ": "a03d3d20",
+   "??1cPagodaHippedRoof@nTSSG@@UAE@XZ": "a03d3f00",
    "??1cTallGableRoof@nTSSG@@UAE@XZ": "a03d3fa0",
    "??1cTallGableRoofSnow@nTSSG@@UAE@XZ": "a03d4040",
    "??_GcBaseSGRoof@nTSSG@@UAEPAXI@Z": "a03d4230",
+   "??_GcConicalRoof@nTSSG@@UAEPAXI@Z": "a03d42c0",
+   "??_GcConicalRoofSnow@nTSSG@@UAEPAXI@Z": "a03d42e0",
+   "??_GcDiagonalGableRoof@nTSSG@@UAEPAXI@Z": "a03d4300",
+   "??_GcDiagonalGableRoofSnow@nTSSG@@UAEPAXI@Z": "a03d4330",
+   "??_GcDiagonalHalfGableRoof@nTSSG@@UAEPAXI@Z": "a03d4360",
+   "??_GcDiagonalHalfGableRoofSnow@nTSSG@@UAEPAXI@Z": "a03d4390",
+   "??_GcDiagonalHalfHippedRoof@nTSSG@@UAEPAXI@Z": "a03d43c0",
+   "??_GcDiagonalHalfHippedRoofSnow@nTSSG@@UAEPAXI@Z": "a03d43f0",
+   "??_GcDiagonalHippedRoof@nTSSG@@UAEPAXI@Z": "a03d4420",
+   "??_GcDiagonalHippedRoofSnow@nTSSG@@UAEPAXI@Z": "a03d4450",
+   "??_GcDiagonalPagodaGableRoof@nTSSG@@UAEPAXI@Z": "a03d4480",
+   "??_GcDiagonalPagodaHalfGableRoof@nTSSG@@UAEPAXI@Z": "a03d44b0",
+   "??_GcDiagonalPagodaHippedRoof@nTSSG@@UAEPAXI@Z": "a03d44e0",
+   "??_GcDiagonalPagodaHippedRoofSnow@nTSSG@@UAEPAXI@Z": "a03d4510",
+   "??_GcDiagonalTallGableRoof@nTSSG@@UAEPAXI@Z": "a03d4540",
+   "??_GcDiagonalTallGableRoofSnow@nTSSG@@UAEPAXI@Z": "a03d4570",
+   "??_GcDomeRoof@nTSSG@@UAEPAXI@Z": "a03d45a0",
+   "??_GcDomeRoofSnow@nTSSG@@UAEPAXI@Z": "a03d45c0",
+   "??_GcGableRoof@nTSSG@@UAEPAXI@Z": "a03d45e0",
+   "??_GcGableRoofSnow@nTSSG@@UAEPAXI@Z": "a03d4600",
+   "??_GcHalfGableRoof@nTSSG@@UAEPAXI@Z": "a03d4650",
+   "??_GcHalfGableRoofSnow@nTSSG@@UAEPAXI@Z": "a03d4670",
+   "??_GcHalfHippedRoof@nTSSG@@UAEPAXI@Z": "a03d4690",
+   "??_GcHalfHippedRoofSnow@nTSSG@@UAEPAXI@Z": "a03d46b0",
+   "??_GcHippedRoof@nTSSG@@UAEPAXI@Z": "a03d46d0",
+   "??_GcHippedRoofSnow@nTSSG@@UAEPAXI@Z": "a03d46f0",
+   "??_GcMansardRoof@nTSSG@@UAEPAXI@Z": "a03d4710",
+   "??_GcMansardRoofSnow@nTSSG@@UAEPAXI@Z": "a03d4730",
+   "??_GcOctogonalRoof@nTSSG@@UAEPAXI@Z": "a03d4750",
+   "??_GcOctogonalRoofSnow@nTSSG@@UAEPAXI@Z": "a03d4770",
+   "??_GcPagodaHippedRoof@nTSSG@@UAEPAXI@Z": "a03d4810",
+   "??_GcTallGableRoof@nTSSG@@UAEPAXI@Z": "a03d4850",
+   "??_GcTallGableRoofSnow@nTSSG@@UAEPAXI@Z": "a03d4870",
    "?BindMesh@cBaseSGRoof@nTSSG@@UAEXXZ": "a03f12e0",
-   "?Roof06@cBaseSGRoof@nTSSG@@UAEXXZ": "a03ec5c0"
+   "?Roof06@cBaseSGRoof@nTSSG@@UAEXXZ": "a03ec5c0",
+   "?Roof15@cDiagonalHalfHippedRoof@nTSSG@@UAEEII@Z": "a03ec6a0",
+   "?Roof15@cHippedRoof@nTSSG@@UAEEII@Z": "a03ec6e0",
+   "?Roof15@cMansardRoof@nTSSG@@UAEEII@Z": "a03ec770",
+   "?Roof16@cDiagonalGableRoof@nTSSG@@UAEMMM@Z": "a03ec410",
+   "?Roof16@cGableRoof@nTSSG@@UAEMMM@Z": "a03ec440"
   },
   "locals": {
    "__ehhandler$??0cDiagonalGableRoof@nTSSG@@QAE@IPAM0_NH@Z": "a0d37328",
@@ -29132,6 +29228,10 @@
    "__ehhandler$??1cDiagonalHalfHippedRoofSnow@nTSSG@@UAE@XZ": "a0d18b00",
    "__ehhandler$??1cDiagonalHippedRoof@nTSSG@@UAE@XZ": "a0d18b00",
    "__ehhandler$??1cDiagonalHippedRoofSnow@nTSSG@@UAE@XZ": "a0d18b00",
+   "__ehhandler$??1cDiagonalPagodaGableRoof@nTSSG@@UAE@XZ": "a0d18a50",
+   "__ehhandler$??1cDiagonalPagodaHalfGableRoof@nTSSG@@UAE@XZ": "a0d18a50",
+   "__ehhandler$??1cDiagonalPagodaHippedRoof@nTSSG@@UAE@XZ": "a0d18a50",
+   "__ehhandler$??1cDiagonalPagodaHippedRoofSnow@nTSSG@@UAE@XZ": "a0d18a50",
    "__ehhandler$??1cDiagonalTallGableRoof@nTSSG@@UAE@XZ": "a0d18b00",
    "__ehhandler$??1cDiagonalTallGableRoofSnow@nTSSG@@UAE@XZ": "a0d18b00",
    "__ehhandler$??1cDomeRoof@nTSSG@@UAE@XZ": "a0d18b00",
@@ -29148,6 +29248,7 @@
    "__ehhandler$??1cMansardRoofSnow@nTSSG@@UAE@XZ": "a0d18b00",
    "__ehhandler$??1cOctogonalRoof@nTSSG@@UAE@XZ": "a0d18b00",
    "__ehhandler$??1cOctogonalRoofSnow@nTSSG@@UAE@XZ": "a0d18b00",
+   "__ehhandler$??1cPagodaHippedRoof@nTSSG@@UAE@XZ": "a0d18a50",
    "__ehhandler$??1cTallGableRoof@nTSSG@@UAE@XZ": "a0d18b00",
    "__ehhandler$??1cTallGableRoofSnow@nTSSG@@UAE@XZ": "a0d18b00",
    "__ehhandler$??_GcBaseSGRoof@nTSSG@@UAEPAXI@Z": "a0d18b00",
@@ -29255,24 +29356,46 @@
   "category": "game",
   "functions": {
    "?AddTexCoordIndicesToPolygon@cEvenTriangleFirstGable@nTSSG@@UAEXXZ": "a0413b20",
+   "?AddTexCoordIndicesToPolygon@cEvenTriangleSecondHipped@nTSSG@@UAEXXZ": "a0413be0",
+   "?AddTexCoordIndicesToPolygon@cOddTriangleFirstHipped@nTSSG@@UAEXXZ": "a0413ca0",
+   "?AddTexCoordIndicesToPolygon@cOddTriangleSecondHipped@nTSSG@@UAEXXZ": "a0413d60",
+   "?ApplyTexture@cBasePolygon@nTSSG@@UAEXXZ": "a0413360",
    "?ComputeBaseTextureIndex@cEvenTriangleFirstGable@nTSSG@@UAEXXZ": "a0413e30",
+   "?ComputeBaseTextureIndex@cEvenTriangleFirstHipped@nTSSG@@UAEXXZ": "a0413ef0",
+   "?ComputeHipCornerTexture@cEvenTriangleFirstHipped@nTSSG@@UAEXXZ": "a0415710",
+   "?ComputeHipCornerTexture@cEvenTriangleSecondHipped@nTSSG@@UAEXXZ": "a04157f0",
+   "?ComputeHipCornerTexture@cOddTriangleFirstHipped@nTSSG@@UAEXXZ": "a04158d0",
+   "?ComputeHipCornerTexture@cOddTriangleSecondHipped@nTSSG@@UAEXXZ": "a04159b0",
+   "?CountEdgePeaks@cEvenTriangleFirstGable@nTSSG@@UAEHXZ": "a0414df0",
+   "?CountEdgePeaks@cEvenTriangleSecondGable@nTSSG@@UAEHXZ": "a0414e20",
    "?CountPeaks@cEvenTriangleFirstGable@nTSSG@@UAEHXZ": "a0414e50",
+   "?CountPeaks@cEvenTriangleSecondGable@nTSSG@@UAEHXZ": "a0414e80",
    "?CountRaisedPeaks@cEvenTriangleFirstGable@nTSSG@@UAEHXZ": "a0414750",
    "?GetMaxElevation@cEvenTriangleFirstGable@nTSSG@@UAEMXZ": "a04145f0",
    "?TexCoordIndicesForNormalNegativeX@cEvenTriangleFirstGable@nTSSG@@UAEXXZ": "a04148b0",
+   "?TexCoordIndicesForNormalNegativeX@cEvenTriangleSecondGable@nTSSG@@UAEXXZ": "a0414920",
    "?TexCoordIndicesForNormalNegativeX@cOddTriangleFirstGable@nTSSG@@UAEXXZ": "a0414990",
    "?TexCoordIndicesForNormalNegativeY@cEvenTriangleFirstGable@nTSSG@@UAEXXZ": "a0414a70",
    "?TexCoordIndicesForNormalNegativeY@cEvenTriangleSecondGable@nTSSG@@UAEXXZ": "a0414ae0",
+   "?TexCoordIndicesForNormalNegativeY@cOddTriangleFirstGable@nTSSG@@UAEXXZ": "a0414b50",
    "?TexCoordIndicesForNormalPositiveX@cEvenTriangleFirstGable@nTSSG@@UAEXXZ": "a0414bc0",
+   "?TexCoordIndicesForNormalPositiveX@cEvenTriangleSecondGable@nTSSG@@UAEXXZ": "a0414c30",
+   "?TexCoordIndicesForNormalPositiveX@cOddTriangleFirstGable@nTSSG@@UAEXXZ": "a0414ca0",
    "?TexCoordIndicesForNormalPositiveY@cEvenTriangleFirstGable@nTSSG@@UAEXXZ": "a0414d10",
+   "?TexCoordIndicesForNormalPositiveY@cEvenTriangleSecondGable@nTSSG@@UAEXXZ": "a0414a00",
+   "?TexCoordIndicesForNormalPositiveY@cOddTriangleFirstGable@nTSSG@@UAEXXZ": "a0414d80",
    "?TextureForNormalNegativeX@cEvenTriangleFirstGable@nTSSG@@UAEXHH_N@Z": "a04142f0",
+   "?TextureForNormalNegativeX@cEvenTriangleSecondGable@nTSSG@@UAEXHH_N@Z": "a04143a0",
    "?TextureForNormalNegativeX@cOddTriangleFirstGable@nTSSG@@UAEXHH_N@Z": "a0414410",
    "?TextureForNormalNegativeY@cEvenTriangleFirstGable@nTSSG@@UAEXHH_N@Z": "a04144c0",
    "?TextureForNormalNegativeY@cEvenTriangleSecondGable@nTSSG@@UAEXHH_N@Z": "a04140b0",
    "?TextureForNormalNegativeY@cOddTriangleFirstGable@nTSSG@@UAEXHH_N@Z": "a0414530",
    "?TextureForNormalPositiveX@cEvenTriangleFirstGable@nTSSG@@UAEXHH_N@Z": "a0413f20",
    "?TextureForNormalPositiveX@cEvenTriangleSecondGable@nTSSG@@UAEXHH_N@Z": "a0413f90",
-   "?TextureForNormalPositiveY@cEvenTriangleFirstGable@nTSSG@@UAEXHH_N@Z": "a0414160"
+   "?TextureForNormalPositiveX@cOddTriangleFirstGable@nTSSG@@UAEXHH_N@Z": "a0414040",
+   "?TextureForNormalPositiveY@cEvenTriangleFirstGable@nTSSG@@UAEXHH_N@Z": "a0414160",
+   "?TextureForNormalPositiveY@cEvenTriangleSecondGable@nTSSG@@UAEXHH_N@Z": "a0414210",
+   "?TextureForNormalPositiveY@cOddTriangleFirstGable@nTSSG@@UAEXHH_N@Z": "a0414280"
   },
   "locals": {},
   "profile": "cpp_ob1"
