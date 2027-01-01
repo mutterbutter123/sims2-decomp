@@ -41,9 +41,13 @@ public:
     virtual char** GetValues(int count);                                     // guess
     virtual bool HasSwitch(const char* name);                                // guess
     virtual int GetUnusedCount();                                            // guess
+    virtual void Arguments14();
+    virtual void CheckSwitchesUsed();  // guess
 };
 
 class cICommand;
+struct cColorRGB;
+struct cVector4;
 
 // What the commands see of the script parser.
 class cICheatParser {  // guess
@@ -51,11 +55,18 @@ public:
     virtual void Parser00(); virtual void Parser01(); virtual void Parser02(); virtual void Parser03();
     virtual void Parser04(); virtual void Parser05(); virtual void Parser06(); virtual void Parser07();
     virtual void Parser08(); virtual void Parser09(); virtual void Parser10(); virtual void Parser11();
-    virtual void Parser12(); virtual void Parser13(); virtual void Parser14(); virtual void Parser15();
+    virtual void IncludeFile(const char* name, int flags);   // guess
+    virtual void IncludeFiles(const char* name, int flags);  // guess
+    virtual void Parser14();
+    virtual void RunCommand(const char* text);    // guess
     virtual void SetCommand(cICommand* command);  // guess
-    virtual void Parser17(); virtual void Parser18(); virtual void Parser19(); virtual void Parser20();
+    virtual void BeginCondition(cICommand* command);  // guess
+    virtual void EndCondition();                      // guess
+    virtual void DefineVariable(const char* name, const char* value);  // guess
+    virtual void BeginNamespace(const char* name);  // guess
     virtual void Parser21(); virtual void Parser22(); virtual void Parser23(); virtual void Parser24();
-    virtual void Parser25(); virtual void Parser26(); virtual void Parser27(); virtual void Parser28();
+    virtual void Parser25(); virtual void Parser26(); virtual void Parser27();
+    virtual const char* GetNamespace();  // guess
     virtual void Parser29();
     virtual bool ParseBool(const char* text);                     // guess
     virtual float ParseFloat(const char* text);                   // guess
@@ -63,6 +74,12 @@ public:
     virtual long ParseLong(const char* text);                     // guess
     virtual cVector2 ParseVector2(const char* text, int count);  // guess
     virtual cVector3 ParseVector3(const char* text, int count);  // guess
+    virtual cVector4 ParseVector4(const char* text, int count);  // guess
+    virtual cVector4 ParseColorAlpha(const char* text);          // guess
+    virtual void Parser38();
+    virtual cColorRGB ParseColor(const char* text);  // guess
+    virtual void Parser40(); virtual void Parser41(); virtual void Parser42();
+    virtual bool IsCaseSensitive();  // guess
 };
 
 // The state that a command works on: the parser itself, or the description that an effect block fills in.
@@ -78,6 +95,7 @@ public:
     virtual void Init(void* name, cICommandParser* parser);
     virtual void Execute(cICommandArguments* arguments);  // guess
     virtual const char* GetName();                        // guess
+    virtual const char* GetHelp(uint32 detail);           // guess
 };
 
 class cCommand : public cICommand {
@@ -113,7 +131,7 @@ public:
     virtual uint32 Release();
     virtual void Init(void* name, cICommandParser* parser);
     virtual const char* GetName();
-    virtual void Command06(); virtual void Command07(); virtual void Command08();
+    virtual void Command07(); virtual void Command08();
     virtual void EndBlock();                      // guess
     virtual void AddCommand(cICommand* command);  // guess
 
@@ -231,6 +249,7 @@ class cParserCore : public virtual cScopeBase, public virtual cICheatParser {}; 
 class cParserPrimary {  // guess
 public:
     virtual void Primary00();
+    virtual void SetVariable(const char* name, const char* value);  // guess
 };
 
 class cTSEffectsParser : public cParserPrimary, public cICommandParser, public cParserCore {

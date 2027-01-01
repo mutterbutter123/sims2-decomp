@@ -86,14 +86,21 @@ public:
 };
 
 // A list of arguments parsed from one string.
-class cCommandArguments : public cICommandArguments {  // guess
+namespace nGZCommandParser {
+class cArguments : public cICommandArguments {  // guess: the base class
+public:
+    virtual char** Positional(uint32* count, uint32 minimum, uint32 maximum);
+
+    char mData[0x2c];  // guess
+};
+}  // namespace nGZCommandParser
+
+class cCommandArguments : public nGZCommandParser::cArguments {  // guess
 public:
     cCommandArguments();
     ~cCommandArguments();
     void Parse(const char* text, bool switches, bool trim);  // guess
     virtual int GetCount();
-
-    char mData[0x2c];  // guess
 };
 
 class cICheatParser {  // guess
@@ -159,7 +166,6 @@ public:
     T* mParser;  // guess
 };
 
-
 class cConstrainCommand : public cCommandT<cTSCameraParserState> {
 public:
     virtual void Execute(cICommandArguments* arguments);
@@ -190,7 +196,6 @@ public:
     virtual const char* GetName();
 };
 
-// Not matching yet
 void cFOVCommand::Execute(cICommandArguments* arguments) {
     cCamera& camera = mParser->mCameras.back();
     char** values = arguments->GetValues(1);
@@ -200,9 +205,7 @@ void cFOVCommand::Execute(cICommandArguments* arguments) {
     if (!camera.mDistances.empty() && list.GetCount() != camera.mDistances.size())
         throw MakeParseError("Must have the same number of fovs as distances");
     for (int i = 0; i < list.GetCount(); i++) {
-        float fov = mOwner->ParseFloat(items.GetValue(i));
-        fov *= 0.0174532925f;
-        camera.mFOVs.push_back(fov);
+        camera.mFOVs.push_back(mOwner->ParseFloat(items.GetValue(i)) * 0.0174532925f);
     }
 }
 
