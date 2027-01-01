@@ -244,7 +244,6 @@ bool cWaveXA::Rewind() {
     return true;
 }
 
-// Not matching yet
 cWaveXA::~cWaveXA() {
     Close();
 }

@@ -101,7 +101,6 @@ public:
     std::vector<std::pair<uint32, uint32> > mChanges;  // guess (+0x58)
 };
 
-// Not matching yet
 cTSUserToolUndoableRoofPattern::~cTSUserToolUndoableRoofPattern() {}
 
 // Not matching yet

@@ -128,7 +128,6 @@ int cEvenTriangleSecondHipped::UpdateDiagonalInfo() {
     return count;
 }
 
-// Not matching yet
 void cEvenTriangleSecondHipped::UpdateTextureMirrorForOneDiagonalVertex() {
     int peak = UpdatePeakInfo();
     if (peak == 3) {

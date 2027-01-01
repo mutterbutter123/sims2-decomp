@@ -146,7 +146,6 @@ cGZWinDlg::cGZWinDlg() {
 // The game's cGZWinMsgBox destructor tail-jumps into this destructor, so the
 // intermediate base's destructor must exist; its body calls the base's
 // Shutdown before the base destructor chain runs.
-// Not matching yet
 cGZWinDlg::~cGZWinDlg() {
     cGZWin::Shutdown();
 }

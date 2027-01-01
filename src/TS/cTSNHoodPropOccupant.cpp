@@ -230,7 +230,6 @@ public:
     cRefHolder<cITSProductNeighborhoodObject> mProp;  // guess
 };
 
-// Not matching yet
 bool cTSNHoodPropOccupant::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 0x2c0c10c8:
