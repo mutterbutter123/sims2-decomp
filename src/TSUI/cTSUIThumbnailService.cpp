@@ -3,7 +3,7 @@
 #include <unordered_map>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
+#include "cIGZMessage2.h"
 
 struct cRZStringLessNoCase {  // guess: compares without case, like the game's copy at a0725865
     bool operator()(const cRZString& a, const cRZString& b) const { return _stricmp(a.c_str(), b.c_str()) < 0; }
@@ -218,6 +218,7 @@ public:
 
 class cTSUIService : public cITSUIService {
 public:
+    cTSUIService();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -385,11 +386,6 @@ public:
 
 class cIGZMessage2;
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cITSDataContainer : public cIGZUnknown {
 public:
     virtual void ContainerUnknown03();
@@ -531,6 +527,8 @@ public:
     bool mUnknown80;
     char mUnknown81[3];
 };
+
+cTSUIService::cTSUIService() : mRefCount(0) {}
 
 cTSUIThumbnailService::cTSUIThumbnailService() {}
 
@@ -1080,4 +1078,33 @@ bool cTSUIThumbnailService::GetCustomThumbnail(uint32 a, uint32 b, uint32 c) {
     sResourceKey key(0x4f84a091, 0, 1);
     key.mInstanceHigh = 1;
     return GetKeyRecord(key, b, c, 0, a, 1);
+}
+
+bool cTSUIThumbnailService::HasKey(const sResourceKey& key) {
+    cITSStateRegistry* registry = GetStateRegistry();
+    if (!registry) return false;
+    cITSState* state = registry->GetState();
+    uint32 count = key.mInstanceHigh ? 2 : 1;
+    sResourceKey base = key;
+    base.mInstanceHigh = 0;
+    sResourceKey keys[] = {base, key};
+    uint32 type = key.mType;
+    tStateMap::iterator it;
+    it = mStateMap.find(type);
+    if (it == mStateMap.end()) {
+        for (uint32 i = 0; i < count; ++i)
+            if (state->Check(keys[i])) return true;
+    } else {
+        cIGZSystemService* service = it->second;
+        service->U03();
+        for (uint32 i = 0; i < count; ++i) {
+            service->U07(keys[i]);
+            if (state->Check(keys[i])) return true;
+        }
+    }
+    return false;
+}
+
+cITSUIThumbnailService* CreateTSUIThumbnailService() {  // guess
+    return new cTSUIThumbnailService;
 }

@@ -1,15 +1,11 @@
 // cTSLoadNeighborhoodController: the transition controller that loads a neighborhood.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: member and method names here are inferred from behaviour.
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cTSMessageRegistration {
 public:

@@ -3,84 +3,11 @@
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cIGZWin;
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void ZWin03();
-    virtual void ZWin04();
-    virtual void ZWin05();
-    virtual void ZWin06();
-    virtual void ZWin07();
-    virtual void ZWin08();
-    virtual void ZWin09();
-    virtual void ZWin10();
-    virtual void ZWin11();
-    virtual void ZWin12();
-    virtual void ZWin13();
-    virtual void ZWin14();
-    virtual void ZWin15();
-    virtual void ZWin16();
-    virtual void ZWin17();
-    virtual void ZWin18();
-    virtual void ZWin19();
-    virtual void ZWin20();
-    virtual void ZWin21();
-    virtual void ZWin22();
-    virtual void ZWin23();
-    virtual void ZWin24();
-    virtual void ZWin25();
-    virtual void ZWin26();
-    virtual void ZWin27();
-    virtual void ZWin28();
-    virtual void ZWin29();
-    virtual void ZWin30();
-    virtual void ZWin31();
-    virtual void ZWin32();
-    virtual void ZWin33();
-    virtual void ZWin34();
-    virtual void ZWin35();
-    virtual void ZWin36();
-    virtual void ZWin37();
-    virtual void ZWin38();
-    virtual void ZWin39();
-    virtual void ZWin40();
-    virtual void ZWin41();
-    virtual void ZWin42();
-    virtual void ZWin43();
-    virtual void ZWin44();
-    virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
-};
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
 
@@ -275,7 +202,7 @@ public:
     virtual uint32 GetUIScriptID();  // guess
     virtual void OnShow();           // guess
     virtual void OnAdd();            // guess
-    virtual void OnRemove();         // guess
+    virtual void TakeBackSelected(); // guess
     virtual void UpdateButtons();    // guess
     void SetGrids(cTSWinProcGrid* left, cTSWinProcGrid* right);  // guess
     void Refresh();                                              // guess
@@ -300,7 +227,7 @@ public:
     virtual bool OnOk();                                                // guess
     virtual void OnShow();                                              // guess
     virtual void OnAdd();                                               // guess
-    virtual void OnRemove();                                            // guess
+    virtual void TakeBackSelected();                                    // guess
     virtual void UpdateButtons();                                       // guess
 
     cTSWinProcSelectGrid* GetObjectGridLeft();   // guess
@@ -383,19 +310,19 @@ void cTSWinProcFridgeStorageDialog::OnAdd() {
     }
 }
 
-// Not matching yet
-void cTSWinProcFridgeStorageDialog::OnRemove() {
+void cTSWinProcFridgeStorageDialog::TakeBackSelected() {
     cTSWinProcSelectGrid* left = GetObjectGridLeft();
     cTSWinProcFridgeGrid* right = GetObjectGridRight();
     int id = right->FindItem(1);
     if (id) {
-        std::set<std::pair<short, short> >& transfers = mTransfers;
-        std::set<std::pair<short, short> >::iterator it;
-        for (it = transfers.begin(); it != transfers.end(); ++it) {
+        std::set<std::pair<short, short> >::iterator it = mTransfers.begin();
+        for (; it != mTransfers.end(); ++it) {
             if (it->first == id) break;
         }
-        if (it != transfers.end()) transfers.erase(it);
-        left->Restore(id, true);
+        if (it != mTransfers.end()) {
+            mTransfers.erase(it);
+            left->Restore(id, true);
+        }
         EnableButton(0x11111111, right && right->GetItemCount());
     }
 }

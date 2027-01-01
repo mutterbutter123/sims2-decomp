@@ -371,7 +371,7 @@ public:
     virtual void GetExF14(float* out); // guess
     virtual bool SetExF14(float v); // guess
 
-    void ForEachTarget(EnumerateTargetsCallback cb, uint32 v, void* context); // guess
+    bool ForEachTarget(EnumerateTargetsCallback cb, uint32 v, void* context); // guess
 
     typedef std::list<cSndRef<cIGZSndUpdateTarget> > TargetList;
     typedef std::list<cSndRef<cIGZSndRenderer> > RendererList;
@@ -395,7 +395,7 @@ public:
     TargetList mPendingB;        // 0x8c
     TargetList mPendingRemove;   // 0x94
     cSndCounter mTargetBusy; // 0x9c
-    int mPadA0;
+    cSndCounter mFlushingTargets; // 0xa0 // guess
     cRZCriticalSection mTargetLock; // 0xa4
     RendererList mRenderers;     // 0xac
     cSndCounter mRendererBusy; // 0xb4
@@ -445,7 +445,7 @@ cGZSndSys::cGZSndSys() // Not matching yet
     , mThing(0)
     , mUpdatesEnabled(true)
     , mTargetBusy()
-    , mPadA0(0)
+    , mFlushingTargets()
     , mRendererBusy()
     , mDispatching()
     , mFlushing()
@@ -1232,3 +1232,37 @@ cGZSndSys::~cGZSndSys() {
 }
 
 
+
+bool cGZSndSys::ForEachTarget(EnumerateTargetsCallback cb, uint32 v, void* context) {
+    if (mUpdatesEnabled) {
+        mTargetLock.Lock();
+        ++mTargetBusy;
+        for (TargetList::iterator it = mTargetsA.begin(), end = mTargetsA.end(); it != end; ++it) {
+            if (!cb(it->mPtr, v, context)) break;
+        }
+        if (mEmbeddedStopwatch.GetElapsed() > 250) {
+            mEmbeddedStopwatch.Restart();
+            for (TargetList::iterator it = mTargetsB.begin(), end = mTargetsB.end(); it != end; ++it) {
+                if (!cb(it->mPtr, v, context)) break;
+            }
+        }
+        --mTargetBusy;
+        if (mTargetBusy == 0) {
+            cSndCountScope flushing(mFlushingTargets);
+            while (!mPendingRemove.empty()) {
+                UnregisterTarget(mPendingRemove.front());
+                mPendingRemove.pop_front();
+            }
+            while (!mPendingA.empty()) {
+                RegisterTarget(mPendingA.front(), 20);
+                mPendingA.pop_front();
+            }
+            while (!mPendingB.empty()) {
+                RegisterTarget(mPendingB.front(), 250);
+                mPendingB.pop_front();
+            }
+        }
+        mTargetLock.Unlock();
+    }
+    return true;
+}

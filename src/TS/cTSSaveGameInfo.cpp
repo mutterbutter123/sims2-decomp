@@ -2,35 +2,9 @@
 #include <stdlib.h>
 #include <vector>
 #include "cRZString.h"
+#include "cRZAllocator.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
 
 // Owning pointer that takes a reference when copied.
 template <class T>
@@ -171,6 +145,21 @@ public:
     cITSStateRegistry* mPtr;  // guess
 };
 
+class cTSWantTreeParserBase {  // guess
+public:
+    virtual void Base00();
+    char mData[0x18];
+};
+
+class cTSWantTreeParser : public cTSWantTreeParserBase, public cIGZPropertySet {  // guess
+public:
+    cTSWantTreeParser();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    char mData2[0x30];
+};
+
 class cITSSaveGameInfo : public cIGZUnknown {  // guess
 public:
     virtual void PopulateDefaults() = 0;
@@ -205,6 +194,14 @@ public:
 
 // guess: stands in for the constructor, so the vtable and the deleting destructor are emitted here
 cTSSaveGameInfo::cTSSaveGameInfo() {}
+
+bool cTSSaveGameInfo::InitPropertySet() {
+    if (!mPropertySet) {
+        cTSWantTreeParser* parser = new cTSWantTreeParser();
+        mPropertySet = parser;
+    }
+    return mPropertySet != 0;
+}
 
 // Not matching yet
 bool cTSSaveGameInfo::QueryInterface(uint32 id, void** out) {

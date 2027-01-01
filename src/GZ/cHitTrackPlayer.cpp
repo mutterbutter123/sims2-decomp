@@ -456,7 +456,6 @@ public:
 // Not matching yet
 cHitTrackPlayer::cHitTrackPlayer() {}
 
-// Not matching yet
 cHitTrackPlayer::~cHitTrackPlayer() {
     if (mCompletion) mCompletion->Release();
     mHitList = 0;

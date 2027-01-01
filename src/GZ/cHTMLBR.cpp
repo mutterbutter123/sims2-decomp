@@ -1,13 +1,7 @@
 #include "IGZUnknown.h"
+#include "cRZRect.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
 
 class cHTMLDrawContext {  // guess
 public:
@@ -26,9 +20,15 @@ public:
     long mWidth;          // guess
 };
 
+class cHTMLLayout;  // guess
+
 class cHTMLElement {  // guess
 public:
     virtual ~cHTMLElement() {}
+    virtual void Element01();  // guess
+    virtual void Element02();  // guess
+    virtual void Layout(cHTMLLayout* layout);
+    virtual void Element04();  // guess
 
     uint32 mUnknown04;    // guess
     bool mbUnknown08;     // guess
@@ -44,9 +44,15 @@ public:
     virtual bool RenderOneLine(cHTMLDrawContext& context);                             // guess
 };
 
+class cHTMLLayout : public cHTMLDrawContext {  // guess
+public:
+    void Append(cHTMLInlineElement* element);  // guess
+};
+
 class cHTMLBR : public cHTMLElement, public cHTMLInlineElement {
 public:
     cHTMLBR();
+    virtual void Layout(cHTMLLayout* layout);
     virtual void GetHeight(long& ascent, long& height);
     virtual bool CalculateWidthThatFitsInLine(long available, long& used, bool force);
     virtual bool RenderOneLine(cHTMLDrawContext& context);
@@ -58,6 +64,11 @@ public:
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cHTMLBR::cHTMLBR() {}
+
+void cHTMLBR::Layout(cHTMLLayout* layout) {
+    layout->RenderLines(true);
+    layout->Append(static_cast<cHTMLInlineElement*>(this));
+}
 
 void cHTMLBR::GetHeight(long& ascent, long& height) {
     ascent = mAscent;

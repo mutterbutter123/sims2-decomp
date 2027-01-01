@@ -4,6 +4,7 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cWinPtr.h"
 
 struct cGZMessage {  // guess
     cGZMessage() {}  // guess
@@ -15,27 +16,6 @@ struct cGZMessage {  // guess
 };
 
 class cIGZWin;
-
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 
 template <class T>
 class cRefLocal {  // guess

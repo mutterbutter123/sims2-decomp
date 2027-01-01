@@ -1,38 +1,12 @@
 // cTSWinProcMakePetDialog: the dialog for creating a pet.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cWinPtr.h"
 
 class cIGZWin;
 class cRZWinProc4;
 
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 class cIGZWin : public cIGZUnknown {  // guess
 public:
     virtual void Win03();
@@ -151,7 +125,7 @@ public:
     virtual void Base25(int species);  // guess
     virtual int Base26();              // guess
     virtual void SetBusy(int busy);  // guess
-    virtual void Base28();
+    virtual int Base28();
     virtual void Base29();
     virtual void Base30();
     virtual void Base31();
@@ -217,6 +191,21 @@ public:
     virtual void Base91();
     virtual void Base92();
     virtual void SaveSim();  // guess
+};
+
+class cTSCASPage : public cIGZUnknown {  // guess
+public:
+    virtual void Page03();
+    virtual void Page04();
+    virtual void Page05();
+    virtual void Page06();
+    virtual void Page07();
+    virtual void Page08(int value);  // guess
+};
+
+class cCASTabs {  // guess
+public:
+    cTSCASPage* GetSelectedPage();  // guess
 };
 
 class cRZUnknown : public cIGZUnknown {  // guess
@@ -451,6 +440,23 @@ void cTSWinProcMakePetDialog::OnChangeSpecies(int species) {
         InitControls();
     } else {
         UpdateControls(4);
+    }
+}
+
+void cTSWinProcMakePetDialog::OnChangeAge(int age) {
+    if (Base28() != age) {
+        cWaitCursor wait;
+        int first = Base24();
+        int second = Base26();
+        StopPreview();
+        SetBusy(age);
+        SetExitState(first, second);
+        Base03(1, 1);
+        cTSCASPage* page = reinterpret_cast<cCASTabs*>(mUnknown340)->GetSelectedPage();
+        if (page) page->Page08(-1);
+        InitControls();
+    } else {
+        UpdateControls(1);
     }
 }
 

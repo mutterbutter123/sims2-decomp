@@ -2,13 +2,9 @@
 #include <stdio.h>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;  // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cIGZWin.h"
 
 struct cRZColor {  // guess
     cRZColor() {}
@@ -22,91 +18,6 @@ struct cRZColor {  // guess
 };
 
 class cIGZWin;
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void IGZWin_3();
-    virtual void IGZWin_4();
-    virtual void IGZWin_5();
-    virtual void IGZWin_6();
-    virtual void IGZWin_7();
-    virtual void IGZWin_8();
-    virtual void IGZWin_9();
-    virtual void IGZWin_10();
-    virtual void IGZWin_11();
-    virtual void IGZWin_12();
-    virtual void IGZWin_13();
-    virtual void IGZWin_14();
-    virtual void IGZWin_15();
-    virtual void IGZWin_16();
-    virtual void IGZWin_17();
-    virtual void IGZWin_18();
-    virtual void IGZWin_19();
-    virtual void IGZWin_20();
-    virtual void IGZWin_21();
-    virtual void IGZWin_22();
-    virtual void IGZWin_23();
-    virtual void IGZWin_24();
-    virtual void IGZWin_25();
-    virtual void IGZWin_26();
-    virtual void IGZWin_27();
-    virtual void IGZWin_28();
-    virtual void IGZWin_29();
-    virtual void IGZWin_30();
-    virtual void IGZWin_31();
-    virtual void IGZWin_32();
-    virtual void IGZWin_33();
-    virtual void IGZWin_34();
-    virtual void IGZWin_35();
-    virtual void IGZWin_36();
-    virtual void IGZWin_37();
-    virtual cIGZWin* GetChildWindowDeep(uint32 id);  // guess
-    virtual cIGZWin* GetChildWindow(uint32 id);  // guess
-    virtual void IGZWin_40();
-    virtual void IGZWin_41();
-    virtual void IGZWin_42();
-    virtual void IGZWin_43();
-    virtual void IGZWin_44();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void IGZWin_46();
-    virtual void IGZWin_47();
-    virtual void IGZWin_48();
-    virtual int GetW();  // guess
-    virtual int GetH();  // guess
-    virtual void IGZWin_51();
-    virtual void IGZWin_52();
-    virtual void IGZWin_53();
-    virtual void IGZWin_54();
-    virtual void IGZWin_55();
-    virtual void IGZWin_56();
-    virtual void IGZWin_57();
-    virtual void IGZWin_58();
-    virtual void IGZWin_59();
-    virtual void IGZWin_60();
-    virtual void IGZWin_61();
-    virtual void IGZWin_62();
-    virtual void IGZWin_63();
-    virtual void IGZWin_64();
-    virtual void IGZWin_65();
-    virtual void IGZWin_66();
-    virtual void IGZWin_67();
-    virtual void IGZWin_68();
-    virtual void IGZWin_69();
-    virtual void IGZWin_70();
-    virtual void IGZWin_71();
-    virtual void IGZWin_72();
-    virtual void IGZWin_73();
-    virtual void IGZWin_74();
-    virtual void IGZWin_75();
-    virtual void IGZWin_76();
-    virtual void IGZWin_77();
-    virtual void IGZWin_78();
-    virtual void IGZWin_79();
-    virtual void IGZWin_80();
-    virtual void IGZWin_81();
-    virtual void IGZWin_82();
-    virtual void SetFlag(uint32 flag, bool value);  // guess
-};
 
 class cIGZWinSlider : public cIGZUnknown {  // guess
 public:
@@ -451,12 +362,6 @@ public:
     char mData[0x20];
 };
 
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual void Message2_3();
-    virtual uint32 GetType();  // guess
-};
-
 extern const uint32 kOption1288;  // guess
 extern const uint32 kOption1270;  // guess
 extern const uint32 kOption127C;  // guess
@@ -506,11 +411,6 @@ public:
 class cITSWinProcOptionsSubPanel : public cIGZUnknown {  // guess
 public:
     virtual void RefreshPanelSettings() = 0;  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;  // guess
 };
 
 class cTSWinProcOptionsSubPanel : public cRZWinProc4, public cITSWinProcOptionsSubPanel,
@@ -628,8 +528,8 @@ bool cTSWinProcOptionsPanelPerformance::onAttach(cIGZWin* window, const cGZMessa
         old->Release();
     }
     LoadBuffer(0xac76e169, 0x20732180, (void**)&mImage88.mPtr, 0x499db772);
-    mWindow->GetChildAs(0xecd97afe, 0x4b42da53, (void**)mAASlider.AsPPObj());
-    mWindow->GetChildAs(0xad7faa35, 0x8810, (void**)mRefreshGroup.AsPPObj());
+    mWindow->GetChildAsRecursive(0xecd97afe, 0x4b42da53, (void**)mAASlider.AsPPObj());
+    mWindow->GetChildAsRecursive(0xad7faa35, 0x8810, (void**)mRefreshGroup.AsPPObj());
     bool shadows = true;
     if (mVendorID == 0xc18059a || mVendorID == 0xabea28c7 || mVendorID == 0xcbea28f9 ||
         mVendorID == 0xcc18134a) {
@@ -662,7 +562,7 @@ bool cTSWinProcOptionsPanelPerformance::onCommand(cIGZWin* window, const cGZMess
         mStopwatch.Stop();
         cITSUIRoot* root = GetUIRoot();
         cRZAutoRefCount<cIGZWin> dialog;
-        if (root) dialog = root->GetMainWindow()->GetChildWindowDeep(0x4ccca352);
+        if (root) dialog = root->GetMainWindow()->GetChildByID(0x4ccca352);
         ReleaseManageExtra(dialog, 0);
         mChanged = true;
         return true;
@@ -709,12 +609,12 @@ bool cTSWinProcOptionsPanelPerformance::onBtnClickedID(cIGZWin* window, const cG
 void cTSWinProcOptionsPanelPerformance::ToggleButton(uint32 id) {
     if (mWindow) {
         cRZAutoRefCount<cIGZWinButton> button;
-        if (mWindow->GetChildAs(id, 0x8810, (void**)button.AsPPObj())) {
+        if (mWindow->GetChildAsRecursive(id, 0x8810, (void**)button.AsPPObj())) {
             button->SetChecked(1, 1);
             for (int other = (id & 0xfffffff0) + 1, i = 1; i < 5; i++, other++) {
                 if (other != id) {
                     cRZAutoRefCount<cIGZWinButton> otherButton;
-                    if (!mWindow->GetChildAs(other, 0x8810, (void**)otherButton.AsPPObj())) return;
+                    if (!mWindow->GetChildAsRecursive(other, 0x8810, (void**)otherButton.AsPPObj())) return;
                     otherButton->SetChecked(1, 0);
                 }
             }
@@ -820,7 +720,7 @@ bool cTSWinProcOptionsPanelPerformance::GetAndConfigureDefaultListBox(
     uint32 id, uint32 procID, uint32 extraHeight, uint32 iid, void** out) {
     if (mWindow) {
         cRZAutoRefCount<cIGZWinListBox> list;
-        if (mWindow->GetChildAs(id, 0xac17ce2e, (void**)list.AsPPObj())) {
+        if (mWindow->GetChildAsRecursive(id, 0xac17ce2e, (void**)list.AsPPObj())) {
             cWinFactoryRef factory;
             if (factory.mPtr) {
                 cIGZUnknown* proc = procID == 0 ? factory.mPtr->CreateProc(0x6c17c8fd)
@@ -828,7 +728,7 @@ bool cTSWinProcOptionsPanelPerformance::GetAndConfigureDefaultListBox(
                 if (proc) list->SetProc(proc);
             }
             list->SetRowHeight(list->GetRowHeight() + extraHeight);
-            list->SetVisibleRows((uint32)list->AsIGZWin()->GetH() / list->GetRowHeight());
+            list->SetVisibleRows((uint32)list->AsIGZWin()->GetHeight() / list->GetRowHeight());
             list->SetUnknown1C(1);
             list->SetImages(1, 0, 0, mImage7C, mImage84, 3);
             list->SetColor(mColorAC, 0);
@@ -849,7 +749,7 @@ void cTSWinProcOptionsPanelPerformance::CreateScreenSizeListBox() {
         if (mScreenSizes->GetRowCount() == 0) {
             int width = ((uint32)mImage88->Width() >> 2) + 4;
             mScreenSizes->AddColumn(width);
-            mScreenSizes->AddColumn(mScreenSizes->AsIGZWin()->GetW() - width);
+            mScreenSizes->AddColumn(mScreenSizes->AsIGZWin()->GetWidth() - width);
             if ((uint32)mScreenSizes->GetRowHeight() < (uint32)(mImage88->Height() + 2)) {
                 mScreenSizes->SetRowHeight(mImage88->Height() + 2);
             }
@@ -868,7 +768,7 @@ void cTSWinProcOptionsPanelPerformance::CreateRefreshRateListBox() {
         if (mRefreshRates->GetRowCount() == 0) {
             int width = ((uint32)mImage88->Width() >> 2) + 4;
             mRefreshRates->AddColumn(width);
-            mRefreshRates->AddColumn(mRefreshRates->AsIGZWin()->GetW() - width);
+            mRefreshRates->AddColumn(mRefreshRates->AsIGZWin()->GetWidth() - width);
             if ((uint32)mRefreshRates->GetRowHeight() < (uint32)(mImage88->Height() + 2)) {
                 mRefreshRates->SetRowHeight(mImage88->Height() + 2);
             }

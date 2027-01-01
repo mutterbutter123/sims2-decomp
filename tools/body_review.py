@@ -4,6 +4,8 @@ import re
 
 from check_rules import TOKEN
 from coverage_guard import addresses, git, units_at
+from project import SWITCHES
+import tidy
 
 BODY = re.compile(
     r"(?m)^[ \t]*(?:[\w:<>,*&~]+[ \t]+)*?"
@@ -12,6 +14,11 @@ BODY = re.compile(
     r"[ \t]*\([^;{}]*?\)\s*(?:const\s*)?(?:throw\s*\(\s*\)\s*)?"
     r"(?:override\s*)?(?::[^;{}]*)?\{")
 SKIP = {"if", "switch", "while", "for", "catch", "return"}
+
+
+# Headers with the engine classes that most sources need.
+SHARED = ("cGZMessage.h", "cIGZMessage2.h", "cIGZWin.h", "cRZAllocator.h", "cRZRect.h", "cVector3.h", "cWinPtr.h",
+          "cRZAutoRefCount.h", "cRZString.h", "IGZUnknown.h")
 
 
 def definitions(text):
@@ -24,6 +31,12 @@ def definitions(text):
         line = code.count("\n", 0, m.start())
         marker = lines[line-1].strip() if line else ""
         yield (m["scope"], name), line+1, marker == "// Not matching yet", marker
+
+
+def unrecorded_destructor(name, symbols):
+    """A plain destructor that no file records: its body needs the label."""
+    cls = name.split("::~")[1] if "::~" in name and "<" not in name else ""
+    return bool(cls) and not any(symbol.startswith(f"??1{cls}@") for symbol in symbols)
 
 
 def diagnose(before, after, registrations):
@@ -49,11 +62,20 @@ def diagnose(before, after, registrations):
 
 
 def settings(old, new):
-    """Existing files whose compiler settings differ. Matches never need that; a new file takes other settings."""
+    """Existing files whose compiler settings differ. A new file takes other settings.
+
+    The exception is a switch in project.SWITCHES that keeps every recorded function and adds some.
+    """
     data = {"functions", "locals", "copies"}
+
+    def switched(was, now):
+        before, after = was["functions"].items(), now["functions"].items()
+        return (was.get("profile"), now.get("profile")) in SWITCHES and before < after
+
     return [f"{path}: {field} changed from {unit.get(field)} to {new[path].get(field)}. Restore it in config/units.json."
             for path, unit in old.items() if path in new
-            for field in sorted((unit.keys() | new[path].keys()) - data) if unit.get(field) != new[path].get(field)]
+            for field in sorted((unit.keys() | new[path].keys()) - data) if unit.get(field) != new[path].get(field)
+            and not (field == "profile" and switched(unit, new[path]))]
 
 
 # Only unambiguous, zero-argument out-of-class definitions. Overloads,
@@ -106,11 +128,32 @@ def split_warnings(path, text, old, new):
             return
 
 
+def shared_types(headers):
+    """Map each class that a shared header in include/ defines to that header, for headers named in SHARED."""
+    found = {}
+    for path, text in headers.items():
+        for name in re.findall(r"(?m)^(?:class|struct) (\w+)[^;{]*\{", text):
+            found.setdefault(name, path.rsplit("/", 1)[-1])
+    return found
+
+
+def redeclared(path, before, after, shared):
+    """Yield a warning for each shared class that this change declares again in a source."""
+    pattern = r"(?m)^(?:class|struct) (\w+)[^;{]*\{"
+    for name in sorted(set(re.findall(pattern, after)) - set(re.findall(pattern, before))):
+        if name in shared:
+            yield (f'{path} declares {name} again. Use #include "{shared[name]}" if the match survives. '
+                   "Add missing methods to the header.")
+
+
 def check(base, head="HEAD"):
     old, new = units_at(base), units_at(head)
     paths = git("diff", "--no-renames", "--diff-filter=AM", "--name-only", base, head, "--", "src")
     errors = settings(old, new) if addresses(new) - addresses(old) else []
     previous_files, current_files = {}, {}
+    symbols = {symbol for unit in new.values() for symbol in unit["functions"]}
+    shared = shared_types({f"include/{name}": git("show", f"{head}:include/{name}").decode("utf8", "replace")
+                           for name in SHARED if git("ls-tree", head, "--", f"include/{name}")})
     for path in paths.decode().splitlines():
         if not path.endswith((".cpp", ".c")):
             continue
@@ -121,16 +164,30 @@ def check(base, head="HEAD"):
             previous_files[path], current_files[path] = before, after
             for warning in split_warnings(path, after, old, new):
                 print("Review:", warning)
+            for warning in redeclared(path, before, after, shared):
+                print("Review:", warning)
         if after.count("__forceinline") > before.count("__forceinline"):
             print(f"Review: {path} adds __forceinline. The reviewer often holds this: remove it if the match survives.")
         previous = old.get(path, {}).get("functions", {})
         registered = new.get(path, {}).get("functions", {})
+        if path.endswith(".cpp"):
+            known = {name for _, name in tidy.wrong_labels(before, previous)}
+            errors.extend(f"{path}:{line} {name} is recorded as matching. Remove '{tidy.LABEL}' above it."
+                          for line, name in tidy.wrong_labels(after, registered) if name not in known)
+            errors.extend(f"{path}:{after.count(chr(10), 0, start) + 1} nothing uses {name}. Remove it."
+                          for start, _, name in tidy.unused_types(before, after))
+            errors.extend(f"{path}:{after.count(chr(10), 0, block.start()) + 1} this namespace block is empty. Remove it."
+                          for block in tidy.empty_blocks(before, after))
         for line, name, uncertain in diagnose(before, after, registered.keys()-previous.keys()):
             msg = f"{path}:{line} {name} - verify registration or put // Not matching yet directly above the definition."
-            if uncertain or path not in old or path not in new:
+            if unrecorded_destructor(name, symbols):
+                errors.append(msg)
+            elif uncertain or path not in old or path not in new:
                 print("Review:", msg)
             else:
                 errors.append(msg)
+    for name, paths in tidy.clashes(previous_files, current_files):
+        print(f"Review: {name} has different members in {', '.join(paths)}. Use one definition, in a header in include/ if needed.")
     added = set()
     for path, text in current_files.items():
         prior = dict(special_members(previous_files[path]))
@@ -148,4 +205,25 @@ def check(base, head="HEAD"):
             previous_files[path] = git("show", base+":"+path).decode("utf8", "replace")
     errors.extend(duplicates(previous_files, current_files))
     if errors:
-        raise SystemExit("\n".join(errors))
+        raise SystemExit("\n".join(errors) + "\npython tools/tidy.py fixes unused classes and wrong labels.")
+
+
+def throws(base, head="HEAD"):
+    """Needs the game: throw() is only for destructors whose game version sets up exception handling."""
+    old, new = units_at(base), units_at(head)
+    sources = {}
+    for path, unit in new.items():
+        before = old.get(path, {}).get("functions", {})
+        added = {n: a for n, a in unit["functions"].items() if n not in before and n.startswith("??1")}
+        if added:
+            sources[path] = added
+    texts = {p: git("show", f"{head}:{p}").decode("utf8", "replace") for p in sources}
+    if not any("throw" in text for text in texts.values()):
+        return
+    from game import Game
+    game = Game()
+    bad = [f"{path}: {name}" for path, text in texts.items() for name in tidy.bare_throws(
+        git("show", f"{base}:{path}").decode("utf8", "replace") if path in old else "", text, sources[path], game)]
+    if bad:
+        raise SystemExit("throw() is only for destructors that set up exception handling in the game:\n" + "\n".join(bad)
+                         + "\nRemove it. If the match needs it, use the noeh profile in another source.")

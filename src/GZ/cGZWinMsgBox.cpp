@@ -1,9 +1,12 @@
 #include "cRZString.h"
+#include "cRZRect.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
 struct cGZMessage;
 class cIGZWin;
+
+void __cdecl GZWinDrawBevelRect(cIGZWin* graphics, cRZRect* area, uint32 color1, uint32 color2);  // guess
 
 class cIGZWinMgr : public cIGZUnknown {  // guess
 public:
@@ -21,14 +24,14 @@ public:
     virtual bool Shutdown();
     virtual cIGZWinMgr* GetWindowManager();  // guess
     virtual void Win007(); virtual void Win008(); virtual void Win009();
-    virtual void Win010(); virtual void Win011(); virtual void Win012(); virtual void Win013();
+    virtual void Win010(); virtual void Win011(); virtual uint32 Win012(void* rect, long a, long b); virtual void Win013();
     virtual void Win014(); virtual void Win015(); virtual void Win016(); virtual void Win017();
-    virtual void Win018(); virtual void Win019(); virtual void Win020(); virtual void Win021();
+    virtual void Win018(); virtual void Win019(); virtual void Win020(); virtual void Win021(uint32 value);
     virtual void Win022(); virtual void Win023(); virtual void Win024(); virtual void Win025();
     virtual void Win026(); virtual void Win027(); virtual void Win028(); virtual void Win029();
     virtual void Win030(); virtual void Win031(); virtual void Win032(); virtual void Win033();
-    virtual void Win034(); virtual void Win035(); virtual void Win036(); virtual void Win037();
-    virtual void Win038(); virtual void Win039(); virtual void Win040(); virtual void Win041();
+    virtual void Win034(); virtual void Win035(); virtual void Win036(void* rect); virtual void Win037();
+    virtual void Win038(); virtual void Win039(); virtual void Win040(cIGZWin* object, uint32 value); virtual void Win041();
     virtual void Win042(); virtual void Win043(); virtual void Win044(); virtual void Win045();
     virtual void Win046(); virtual void Win047(); virtual void Win048(); virtual void Win049();
     virtual void Win050(); virtual void Win051(); virtual void Win052(); virtual void Win053();
@@ -48,7 +51,7 @@ public:
     virtual void SetCaption(const cIGZString& caption);  // guess
     virtual void Win091(); virtual void Win092(); virtual void Win093(); virtual void Win094();
     virtual void Win095(); virtual void Win096(); virtual void Win097(); virtual void Win098();
-    virtual void Win099(); virtual void Win100(); virtual void Win101(); virtual void Win102();
+    virtual void Win099(); virtual void Win100(); virtual bool Draw(); virtual void Win102();
     virtual void Win103(); virtual void Win104(); virtual void Win105(); virtual void Win106();
     virtual void Win107(); virtual void Win108(); virtual void Win109(); virtual void Win110();
     virtual void Win111(); virtual void Win112();
@@ -61,7 +64,7 @@ public:
     virtual void Win130(); virtual void Win131(); virtual void Win132(); virtual void Win133();
     virtual void Win134(); virtual void Win135(); virtual void Win136(); virtual void Win137();
     virtual void Win138(); virtual void Win139(); virtual void Win140(); virtual void Win141();
-    virtual void Win142(); virtual void Win143(); virtual void Win144(); virtual void Win145();
+    virtual uint32 Win142(); virtual void Win143(); virtual void Win144(); virtual void Win145();
     virtual void Win146(); virtual void Win147(); virtual void Win148(); virtual void Win149();
     virtual void Win150();
     virtual bool OnKeyDown(uint32 key, uint32 modifiers);  // guess
@@ -79,6 +82,23 @@ public:
     virtual void Win170(); virtual void Win171(); virtual void Win172();
 };
 
+class cIGZGraphics : public cIGZUnknown {  // guess
+public:
+    virtual void G3(); virtual void G4(); virtual void G5(); virtual void G6();
+    virtual void G7(); virtual void G8(); virtual void G9(); virtual void G10();
+    virtual void G11(); virtual void G12(); virtual void G13(); virtual void G14();
+    virtual void G15(); virtual void G16(); virtual void G17(); virtual void G18();
+    virtual void G19(); virtual void G20();
+    virtual void Graphics21(long color);                              // guess
+    virtual void G22(); virtual void G23(); virtual void G24(); virtual void G25();
+    virtual void G26(); virtual void G27(); virtual void G28(); virtual void G29();
+    virtual void G30(); virtual void G31(); virtual void G32(); virtual void G33();
+    virtual void G34(); virtual void G35();
+    virtual void Graphics36(const cRZRect* area);                     // guess
+    virtual void G37(); virtual void G38(); virtual void G39();
+    virtual void Graphics40(void* helper, long value);                // guess
+};
+
 class cGZWin : public cIGZWin {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -89,12 +109,17 @@ public:
 
     bool IsVisible();
     cGZWin();  // guess: the game builds the window part out of line
+    virtual ~cGZWin();  // guess: declared so the game's destructor chain is emitted
     uint32 MakeColor(uint32 r, uint32 g, uint32 b);  // guess: the game's helper at this+0x84
     void SetDragOrigin(long x, long y);  // guess
     void BringToTop();
     void SendToBottom();
 
-    char mUnknown04[0xbc];  // guess
+    char mUnknown04[0x30];  // guess
+    cRZRect mArea;          // guess
+    char mUnknown44[0x44];  // guess
+    cIGZWin* mpGraphics;    // guess
+    char mUnknown8c[0x34];  // guess
     long mDragX;          // guess
     long mDragY;          // guess
     char mUnknownC8[0x30];  // guess
@@ -107,14 +132,27 @@ class cGZWinDlg : public cGZWin, public cIGZWinDlg {  // guess
 public:
     cGZWinDlg();  // guess: the game builds the base part out of line
     virtual bool QueryInterface(uint32 id, void** out);
+    // The game's cGZWinMsgBox destructor tail-jumps into this destructor, so
+    // the intermediate base's destructor must exist here; its body calls the
+    // window's Shutdown and then runs the base destructor chain (emitted by
+    // the compiler as a tail call).
+    virtual ~cGZWinDlg();
 };
 
 // guess: the base part is built by its own constructor, as the game does
 cGZWinDlg::cGZWinDlg() {
 }
 
+// The game's cGZWinMsgBox destructor tail-jumps into this destructor, so the
+// intermediate base's destructor must exist; its body calls the base's
+// Shutdown before the base destructor chain runs.
+cGZWinDlg::~cGZWinDlg() {
+    cGZWin::Shutdown();
+}
+
 class cIGZWinMsgBox : public cIGZUnknown {  // guess
 public:
+    virtual bool QueryInterface(uint32 id, void** out);                                   // guess
     virtual cIGZWin* AsIGZWin();                                                             // guess
     virtual bool CreateDlg(const cIGZString& text, uint32 style);                            // guess
     virtual bool CreateMessageDlg(const cIGZString& title, const cIGZString& text, uint32 style);  // guess
@@ -140,7 +178,12 @@ public:
     virtual bool OnMouseMove(long x, long y, uint32 modifiers);  // guess
     virtual bool OnKeyDown(uint32 key, uint32 modifiers);  // guess
     virtual bool Win165(uint32 id, uint32 value);  // guess
+    virtual bool Draw();  // guess
     virtual ~cGZWinMsgBox();
+
+    // The game reaches the cIGZWinMsgBox subobject through this accessor; a
+    // reference avoids the null-check a pointer static_cast would add.
+    cIGZWinMsgBox& AsMsgBox() { return *this; }  // guess
 
     cRZString mText;          // guess
     uint32 mStyle;            // guess
@@ -149,7 +192,7 @@ public:
     cIGZUnknown* mpButton1;   // guess
     cIGZUnknown* mpButton2;   // guess
     cIGZUnknown* mpButton3;   // guess
-    long mUnknown138;         // guess
+    cIGZWin* mUnknown138;     // guess
     uint32 mUnknown13c[2];  // guess
 };
 
@@ -261,7 +304,6 @@ void cGZWinMsgBox::DoModalDlg(long a, long b, long c) {
     mResult = DoModal(a, b, c);
 }
 
-
 bool cGZWinMsgBox::OnKeyDown(uint32 key, uint32 modifiers) {
     switch (key) {
     case 0x0d:
@@ -278,6 +320,18 @@ bool cGZWinMsgBox::OnKeyDown(uint32 key, uint32 modifiers) {
     return true;
 }
 
-// Not matching yet
+bool cGZWinMsgBox::Draw() {
+    if (mUnknown138) {
+        mpGraphics->Win040(mUnknown138, mUnknown138->Win012(&mArea, 0, 0));
+    } else {
+        mpGraphics->Win021(Win142());
+        mpGraphics->Win036(&mArea);
+    }
+    GZWinDrawBevelRect(mpGraphics, &mArea, mUnknown13c[0], mUnknown13c[1]);
+    return true;
+}
+
 cGZWinMsgBox::~cGZWinMsgBox() {
+    // The game calls DestroyDlg through the cIGZWinMsgBox subobject.
+    AsMsgBox().cIGZWinMsgBox::DestroyDlg();
 }

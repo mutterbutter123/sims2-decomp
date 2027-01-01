@@ -4,14 +4,7 @@
 
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
-
-class cIGZMessage2 : public cIGZUnknown {
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
+#include "cIGZMessage2.h"
 
 class cITSUserToolUndoable : public cIGZUnknown {
 public:
@@ -108,7 +101,6 @@ public:
     std::vector<std::pair<uint32, uint32> > mChanges;  // guess (+0x58)
 };
 
-// Not matching yet
 cTSUserToolUndoableRoofPattern::~cTSUserToolUndoableRoofPattern() {}
 
 // Not matching yet
@@ -124,6 +116,25 @@ bool cTSUserToolUndoableRoofPattern::SetPattern(uint32 pattern) {
     mChanges.push_back(change);
     mState = 2;
     return true;
+}
+
+void cTSUserToolUndoableRoofPattern::ReverseAll() {
+    cITSWorld* world = GetCurrentLot()->GetRoofWorld();
+    cRZAutoRefCount<cITSWorld> holder(world);
+    int count = (int)(mChanges.end() - mChanges.begin());
+    for (int i = 0; i < count; ++i) {
+        if (mState == 2) {
+            holder->SetRoofPattern(mChanges[i].second);
+            ShowPattern(mChanges[i].second);
+        } else if (mState == 1) {
+            holder->SetRoofPattern(mChanges[i].first);
+            ShowPattern(mChanges[i].first);
+        }
+    }
+    if (mState == 1)
+        mState = 2;
+    else if (mState == 2)
+        mState = 1;
 }
 
 long cTSUserToolUndoableRoofPattern::CommitSelf() {

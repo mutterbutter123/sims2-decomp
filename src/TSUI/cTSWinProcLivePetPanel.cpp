@@ -1,38 +1,13 @@
 // cTSWinProcLivePetPanel: the live mode control panel for a pet.
 #include <utility>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cWinPtr.h"
 
 class cIGZWin;
 class cRZWinProc4;
 
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 class cITSCatalogOwner : public cIGZUnknown {  // guess
 public:
     virtual void Win03();
@@ -230,11 +205,6 @@ public:
 };
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cTSWinProcLivePanelBase : public cTSWinProcUCPSubPanel,
                                 public cITSWinProcLivePanelBase,

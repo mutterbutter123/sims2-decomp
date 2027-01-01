@@ -2,6 +2,7 @@
 #include <vector>
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
 
 class cIGZString : public cIGZUnknown {
 public:
@@ -123,11 +124,6 @@ public:
 };
 
 class cGZMessage;
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
-};
 
 class cTSWinProcGridThumbnail : public cRZWinProc4 {  // guess
 public:
@@ -313,6 +309,18 @@ bool cTSWinProcFileThumbnailGrid::IsTooBig(uint32 index) {
     file.GetSize(size);
     return (mMaxSize.mWidth > 0 && size.mWidth > mMaxSize.mWidth) ||
            (mMaxSize.mHeight > 0 && size.mHeight > mMaxSize.mHeight);
+}
+
+bool cTSWinProcFileThumbnailGrid::PopulateCell(sGridCell* cell, uint32 index) {
+    if (!cell->mWinProc || index >= GetItemCount()) return false;
+    cRZAutoRefCount<cTSWinProcFileThumbnail> thumbnail;
+    if (!cell->mWinProc->QueryInterface(0x50ede660, (void**)thumbnail.AsPPObj()))
+        return false;
+    sSize size;
+    if (mMaxSize != size) mFiles[index].ReadSize(mLoader.mPtr);
+    bool isTooBig = IsTooBig(index);
+    thumbnail->SetFile(&mFiles[index], index, isTooBig);
+    return true;
 }
 
 bool cTSWinProcFileThumbnailGrid::GetSelectedFile(cIGZString* path, bool* isTooBig) {

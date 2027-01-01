@@ -1,12 +1,9 @@
 // cTSUserToolAwning: the build tool that draws awnings.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
-struct cVector3 {  // guess
-    cVector3() {}
-    cVector3(float a, float b, float c) : x(a), y(b), z(c) {}
-    float x, y, z;
-};
 struct cRZPoint { int x, y; };
 struct cTSLocation {  // guess
     cTSLocation() {}
@@ -38,6 +35,7 @@ public:
     virtual void R06();
     virtual void R07();
     virtual void Refresh();  // guess
+    void AddSomething(cITSStateRenderer* other);  // guess
 };
 class cRendererHolder {  // guess
 public:
@@ -108,11 +106,6 @@ cTSSound* GetSound();
 
 bool IsToolPaused();
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cITSUserTool : public cIGZMessageTarget2 {
 public:
     virtual bool Init(cIGZVariant* args);
@@ -172,7 +165,7 @@ class cTSUserToolBuyBuild : public cTSUserToolOneButton {
 public:
     virtual bool Init(cIGZVariant* args);
     virtual void Deactivate();  // guess
-    virtual void Build51(); virtual void Build52(); virtual void Build53();
+    virtual void Build51(); virtual void Build52(); virtual void Build53(cITSStateRenderer* renderer);  // guess
     virtual void SetCursorState(int value);  // guess
 
     uint32 mUnknown30[8];
@@ -470,6 +463,20 @@ void cTSUserToolAwning::OnRelease(const cTSLocation& location) {
     PlayToolEffect("build_mode_tool_poof", position);
     if (mbDragging && GetSound()) GetSound()->Play(1, kAwningRemoveSound, 0, 0, 0);
     MoveToLocation(snapped);
+}
+
+void cTSUserToolAwning::UpdatePreview() {
+    if (mbDragging) {
+        mRenderer0->AddSomething(mRenderer1);
+        Build53(mRenderer0);
+    } else {
+        mRenderer0->Shutdown();
+        mRenderer1->Shutdown();
+    }
+    GetService()->CreateInstance(0x303ab8df, mRenderer0.AsPPVoid());
+    GetService()->CreateInstance(0x6c167887, mRenderer1.AsPPVoid());
+    mbUnknown71 = false;
+    ResetPreview();
 }
 
 void cTSUserToolAwning::ResetPreview() {

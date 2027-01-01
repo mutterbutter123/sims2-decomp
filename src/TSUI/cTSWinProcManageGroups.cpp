@@ -4,100 +4,8 @@
 #include <vector>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;  // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void IGZWin_3();
-    virtual void IGZWin_4();
-    virtual void IGZWin_5();
-    virtual void IGZWin_6();
-    virtual void IGZWin_7();
-    virtual void IGZWin_8();
-    virtual void IGZWin_9();
-    virtual void IGZWin_10();
-    virtual void IGZWin_11();
-    virtual void IGZWin_12();
-    virtual void IGZWin_13();
-    virtual void IGZWin_14();
-    virtual void IGZWin_15();
-    virtual void IGZWin_16();
-    virtual void IGZWin_17();
-    virtual void IGZWin_18();
-    virtual void IGZWin_19();
-    virtual void IGZWin_20();
-    virtual void IGZWin_21();
-    virtual void IGZWin_22();
-    virtual void IGZWin_23();
-    virtual void IGZWin_24();
-    virtual void IGZWin_25();
-    virtual void IGZWin_26();
-    virtual void IGZWin_27();
-    virtual void IGZWin_28();
-    virtual void IGZWin_29();
-    virtual void IGZWin_30();
-    virtual void IGZWin_31();
-    virtual void IGZWin_32();
-    virtual void IGZWin_33();
-    virtual void IGZWin_34();
-    virtual void IGZWin_35();
-    virtual void IGZWin_36();
-    virtual void IGZWin_37();
-    virtual void IGZWin_38();
-    virtual void IGZWin_39();
-    virtual void IGZWin_40();
-    virtual void IGZWin_41();
-    virtual void IGZWin_42();
-    virtual void IGZWin_43();
-    virtual void IGZWin_44();
-    virtual void IGZWin_45();
-    virtual void IGZWin_46();
-    virtual void IGZWin_47();
-    virtual void IGZWin_48();
-    virtual int GetW();  // guess
-    virtual int GetH();  // guess
-    virtual void IGZWin_51();
-    virtual void IGZWin_52();
-    virtual void IGZWin_53();
-    virtual void IGZWin_54();
-    virtual void IGZWin_55();
-    virtual void IGZWin_56();
-    virtual void IGZWin_57();
-    virtual void IGZWin_58();
-    virtual void IGZWin_59();
-    virtual void IGZWin_60();
-    virtual void IGZWin_61();
-    virtual void IGZWin_62();
-    virtual void IGZWin_63();
-    virtual void IGZWin_64();
-    virtual void IGZWin_65();
-    virtual void Move(int x, int y);  // guess
-    virtual void IGZWin_67();
-    virtual void IGZWin_68();
-    virtual void IGZWin_69();
-    virtual void IGZWin_70();
-    virtual void IGZWin_71();
-    virtual void IGZWin_72();
-    virtual void IGZWin_73();
-    virtual void IGZWin_74();
-    virtual void IGZWin_75();
-    virtual void IGZWin_76();
-    virtual void IGZWin_77();
-    virtual void IGZWin_78();
-    virtual void IGZWin_79();
-    virtual void IGZWin_80();
-    virtual void IGZWin_81();
-    virtual void IGZWin_82();
-    virtual void IGZWin_83();
-    virtual void Enable(bool enable);  // guess
-    virtual void Disable();  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 struct cRZColor {  // guess
     cRZColor() {}
@@ -177,7 +85,7 @@ public:
 
 class cIGZWinButton : public cIGZUnknown {  // guess
 public:
-    virtual void IGZWinButton_3();
+    virtual cIGZWin* AsIGZWin();  // guess
     virtual void IGZWinButton_4();
     virtual void IGZWinButton_5();
     virtual void IGZWinButton_6();
@@ -479,7 +387,10 @@ public:
     bool mShowing;  // guess
     bool mNeedsUpdate;  // guess
     uint32 mStatus;  // guess
-    char mUnknown9C[0xb8 - 0x9c];  // guess
+    char mUnknown9C[0xa8 - 0x9c];  // guess
+    uint32 mSelectedSim;  // guess
+    bool mEligibleSelected;  // guess
+    char mUnknownAD[0xb8 - 0xad];  // guess
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
     cRZAutoRefCount<cITSGroupDialog> mNameDialog;  // guess
     cRZAutoRefCount<cIGZUnknown> mObject;  // guess
@@ -636,7 +547,7 @@ bool cTSWinProcManageGroups::OnCancel() {
 void cTSWinProcManageGroups::InitMembersListBox() {
     if (mMembersList) {
         mMembersList->AddColumn(15);
-        mMembersList->AddColumn(mMembersList->AsIGZWin()->GetW() - 15);
+        mMembersList->AddColumn(mMembersList->AsIGZWin()->GetWidth() - 15);
         mMembersList->SetSort(1, 1, CompareGroupMembers);
     }
 }
@@ -661,9 +572,9 @@ void cTSWinProcManageGroups::UpdateMaxMembersCaption() {
             cRZString text;
             text.Sprintf(format.ToChar(), mMaxMembers);
             mCaption->SetCaption(text);
-            mCaption->AsIGZWin()->Enable(true);
+            mCaption->AsIGZWin()->ShowWindow(true);
         } else {
-            mCaption->AsIGZWin()->Disable();
+            mCaption->AsIGZWin()->HideWindow();
         }
     }
 }
@@ -677,8 +588,8 @@ bool cTSWinProcManageGroups::Show() {
             mShowing = true;
             mStatus = 1;
             if (winMgr->GetMainWindow()) {
-                mDialog->Move((winMgr->GetMainWindow()->GetW() - mDialog->GetW()) / 2,
-                              (winMgr->GetMainWindow()->GetH() - mDialog->GetH()) / 2);
+                mDialog->SetPosition((winMgr->GetMainWindow()->GetWidth() - mDialog->GetWidth()) / 2,
+                              (winMgr->GetMainWindow()->GetHeight() - mDialog->GetHeight()) / 2);
             }
             cTSSimulatorMode* mode = GetSimulatorMode();
             if (mode) mode->Push();
@@ -771,4 +682,21 @@ bool cTSWinProcManageGroups::OnAddSim() {
     }
     cTSResourceString text(0xd5, 0xc, 0x7f96c284, 0x2026960b);
     return mNameDialog->SetName(text);
+}
+
+void cTSWinProcManageGroups::UpdateAddAndRemoveButtons() {
+    if (mGroupsList->GetRowCount() == 0) {
+        if (mButton80) mButton80->AsIGZWin()->SetFlag(2, false);
+        if (mButton84) mButton84->AsIGZWin()->SetFlag(2, false);
+    } else {
+        if (mButton80) {
+            bool canAdd = mSelectedSim && mEligibleSelected && mCurrentGroup &&
+                          mCurrentGroup.mPtr->GetMembers().size() < mMaxMembers;
+            mButton80->AsIGZWin()->SetFlag(2, canAdd);
+        }
+        if (mButton84) {
+            bool canRemove = mSelectedSim && !mEligibleSelected;
+            mButton84->AsIGZWin()->SetFlag(2, canRemove);
+        }
+    }
 }

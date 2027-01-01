@@ -91,7 +91,6 @@ float cTSAudioAmbienceGlobalTuningPrimitive::Value() {
     return mCurve.Evaluate(mPrimitive->Value());
 }
 
-// Not matching yet
 void cTSAudioAmbienceGlobalTuningPrimitive::LoadCurve(const cRZString& text) {
     mCurve.Parse(text);
 }

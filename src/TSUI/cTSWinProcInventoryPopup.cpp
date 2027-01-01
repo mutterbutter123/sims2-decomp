@@ -1,65 +1,8 @@
 // cTSWinProcInventoryPopup: the popup that describes one inventory item.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual void Win11();
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void Win20();
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual void Win45();
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual void Win49();
-    virtual int GetHeight();  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
@@ -95,6 +38,7 @@ class cITSWinProcPopup : public cIGZUnknown {};  // guess
 
 class cTSWinProcPopup : public cRZWinProc4, public cITSWinProcPopup {
 public:
+    virtual ~cTSWinProcPopup();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -229,9 +173,7 @@ template <class T>
 class tProductPtr {  // guess
 public:
     tProductPtr() : mPtr(0) {}
-    ~tProductPtr() {
-        if (mPtr) mPtr->Release();
-    }
+    ~tProductPtr();
     tProductPtr& operator=(T* other);
     operator T*() const { return mPtr; }
     T* mPtr;
@@ -250,7 +192,7 @@ public:
 class cTSWinProcInventoryPopup : public cTSWinProcPopup, public cITSWinProcInventoryPopup {
 public:
     cTSWinProcInventoryPopup();
-    virtual ~cTSWinProcInventoryPopup();
+    virtual ~cTSWinProcInventoryPopup() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
@@ -271,6 +213,8 @@ public:
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cTSWinProcInventoryPopup::cTSWinProcInventoryPopup() {}
+
+cTSWinProcInventoryPopup::~cTSWinProcInventoryPopup() throw() {}  // guess
 
 bool cTSWinProcInventoryPopup::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

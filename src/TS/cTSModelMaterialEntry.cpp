@@ -3,6 +3,7 @@
 #include <string>
 
 #include "cRZAutoRefCount.h"
+#include "cRZAllocator.h"
 
 struct cGZPersistResourceKey {
     uint32 mParts[4];
@@ -12,33 +13,6 @@ struct cGZGUID {  // guess
 };
 class cMaterialCreator;
 inline bool operator==(const cGZGUID& a, const cGZGUID& b) { return memcmp(&a, &b, sizeof(cGZGUID)) == 0; }  // guess
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {  // guess
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
 
 class cRZAllocString : public std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > {  // guess
 public:

@@ -2,14 +2,10 @@
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 class cIGZMessage2;
 class cIGZWin;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserToolUndoable : public cIGZUnknown {
 public:
@@ -78,15 +74,56 @@ public:
     int mUnknown4c[2];  // guess
 };
 
-struct cAwningTile {  // guess
-    int mData[5];
+// The pair of values the world system keeps for a tile's awning.  // guess
+struct cAwningPair {  // guess
+    int mFirst;
+    int mSecond;
 };
+
+// One 20-byte awning tile entry in the undoable list.  // guess
+struct cAwningTile {
+    int mField0;
+    int mField4;
+    int mField8;
+    cAwningPair mAwnings;  // +0xC guess
+};
+
+// The game-state controller, with only the vtable slots Reverse uses named.  // guess
+class cTSGameStateController {  // guess
+public:
+    virtual void Controller00();  virtual void Controller01();  virtual void Controller02();
+    virtual void Controller03();  virtual void Controller04();  virtual void Controller05();
+    virtual void Controller06();  virtual void Controller07();  virtual void Controller08();
+    virtual void Controller09();  virtual void Controller10();  virtual void Controller11();
+    virtual void Controller12();  virtual void Controller13();  virtual void Controller14();
+    virtual void Controller15();  virtual void Controller16();  virtual void Controller17();
+    virtual void Controller18();  virtual void Controller19();  virtual void Controller20();
+    virtual void Controller21();  virtual void Controller22();  virtual void Controller23();
+    virtual void Controller24();  virtual void Controller25();  virtual void Controller26();
+    virtual void Controller27();  virtual void Controller28();
+    virtual void Controller29(int* saved, cAwningTile* tile);  // guess: 0x74
+    virtual void Controller30();  virtual void Controller31();  virtual void Controller32();
+    virtual void Controller33();  virtual void Controller34();  virtual void Controller35();
+    virtual void Controller36();  virtual void Controller37();  virtual void Controller38();
+    virtual void Controller39();  virtual void Controller40();  virtual void Controller41();
+    virtual void Controller42();  virtual void Controller43();  virtual void Controller44();
+    virtual void Controller45();  virtual void Controller46();  virtual void Controller47();
+    virtual void Controller48();  virtual void Controller49();  virtual void Controller50();
+    virtual void Controller51();  virtual void Controller52();  virtual void Controller53();
+    virtual void Controller54();  virtual void Controller55();  virtual void Controller56();
+    virtual void Controller57();
+    virtual int Controller58(cAwningTile* tile);  // guess: 0xE8
+};
+cTSGameStateController* GetGameStateController();  // guess
 
 class cTSUserToolUndoableDeckFoundation : public cTSUserToolUndoable {
 public:
+    cTSUserToolUndoableDeckFoundation();  // guess
+    cTSGameStateController* GetGameStateController();  // guess: member-style getter
     virtual ~cTSUserToolUndoableDeckFoundation();
     virtual uint32 Do();
     virtual uint32 CommitSelf();
+    virtual long UndoSelf();  // guess
 
     void ReverseAll();  // guess
     void Reverse(cAwningTile* tile);  // guess
@@ -101,9 +138,17 @@ uint32 cTSUserToolUndoableDeckFoundation::Do() {
     return cTSUserToolUndoable::CommitIt();
 }
 
+cTSUserToolUndoableDeckFoundation::cTSUserToolUndoableDeckFoundation() {  // guess
+}
+
 uint32 cTSUserToolUndoableDeckFoundation::CommitSelf() {
     ReverseAll();
     mEntries.clear();
+    return 0;
+}
+
+long cTSUserToolUndoableDeckFoundation::UndoSelf() {
+    ReverseAll();
     return 0;
 }
 
@@ -112,4 +157,13 @@ void cTSUserToolUndoableDeckFoundation::ReverseAll() {
     for (int i = 0; i < count; ++i) {
         Reverse(&*mEntries.begin() + i);
     }
+}
+
+// Reverses one deck foundation change: the tile's stored value is replaced by
+// the controller's answer to the query, and the old value is handed back
+// through a second virtual call.
+void cTSUserToolUndoableDeckFoundation::Reverse(cAwningTile* tile) {
+    int saved = tile->mAwnings.mSecond;  // guess: the tile's stored value before the change
+    tile->mAwnings.mSecond = GetGameStateController()->Controller58(tile);  // guess
+    GetGameStateController()->Controller29(&saved, tile);  // guess
 }

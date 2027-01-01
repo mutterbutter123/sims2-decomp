@@ -1,14 +1,26 @@
 // cTSWinProcLotIntro: the loading screen shown while a lot is entered.
 #include <algorithm>
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
+#include "cRZRect.h"
+#include "cWinPtr.h"
 
 class cRZString;
 
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
+class cGZRenderTarget {  // guess
+public:
+    virtual void Target00(); virtual void Target01(); virtual void Target02(); virtual void Target03();
+    virtual void Target04(); virtual void Target05(); virtual void Target06(); virtual void Target07();
+    virtual void Target08(); virtual void Target09(); virtual void Target10(); virtual void Target11();
+    virtual void Target12(); virtual void Target13(); virtual void Target14(); virtual void Target15();
+    virtual void Target16(); virtual void Target17(); virtual void Target18(); virtual void Target19();
+    virtual void Target20();
+    virtual void SetColor(uint32 color);  // guess
+    virtual void Target22(); virtual void Target23(); virtual void Target24(); virtual void Target25();
+    virtual void Target26(); virtual void Target27(); virtual void Target28(); virtual void Target29();
+    virtual void Target30(); virtual void Target31(); virtual void Target32(); virtual void Target33();
+    virtual void Target34(); virtual void Target35();
+    virtual void SetClip(const cRZRect& area);  // guess
 };
 
 class cIGZWin : public cIGZUnknown {  // guess
@@ -30,6 +42,32 @@ public:
     virtual void Win17();
     virtual void Win18();
     virtual void AddChild(cIGZWin* child);  // guess
+    virtual void Win20(); virtual void Win21(); virtual void Win22(); virtual void Win23();
+    virtual void Win24(); virtual void Win25(); virtual void Win26(); virtual void Win27();
+    virtual void Win28(); virtual void Win29(); virtual void Win30(); virtual void Win31();
+    virtual void Win32(); virtual void Win33(); virtual void Win34(); virtual void Win35();
+    virtual void Win36(); virtual void Win37(); virtual void Win38(); virtual void Win39();
+    virtual void Win40(); virtual void Win41(); virtual void Win42(); virtual void Win43();
+    virtual void Win44(); virtual void Win45(); virtual void Win46(); virtual void Win47();
+    virtual void Win48(); virtual void Win49(); virtual void Win50(); virtual void Win51();
+    virtual void Win52(); virtual void Win53(); virtual void Win54(); virtual void Win55();
+    virtual void Win56(); virtual void Win57(); virtual void Win58(); virtual void Win59();
+    virtual void Win60(); virtual void Win61(); virtual void Win62(); virtual void Win63();
+    virtual void Win64(); virtual void Win65(); virtual void Win66(); virtual void Win67();
+    virtual void Win68(); virtual void Win69(); virtual void Win70(); virtual void Win71();
+    virtual void Win72(); virtual void Win73(); virtual void Win74(); virtual void Win75();
+    virtual void Win76(); virtual void Win77(); virtual void Win78(); virtual void Win79();
+    virtual void Win80(); virtual void Win81(); virtual void Win82(); virtual void Win83();
+    virtual void Win84(); virtual void Win85(); virtual void Win86(); virtual void Win87();
+    virtual void Win88(); virtual void Win89(); virtual void Win90(); virtual void Win91();
+    virtual void Win92(); virtual void Win93(); virtual void Win94(); virtual void Win95();
+    virtual void Win96(); virtual void Win97(); virtual void Win98(); virtual void Win99();
+    virtual void Win100(); virtual void Win101(); virtual void Win102(); virtual void Win103();
+    virtual void Win104(); virtual void Win105();
+    virtual cGZRenderTarget* Win106();  // guess
+    virtual void Win107();  // guess
+    virtual void Win108(); virtual void Win109(); virtual void Win110(); virtual void Win111();
+    virtual cRZRect* Win112();  // guess
 };
 
 class cIGZWinProgressBar : public cIGZUnknown {  // guess
@@ -42,6 +80,7 @@ public:
     virtual void Bar08();
     virtual void SetPosition(uint32 position);  // guess
     virtual uint32 GetPosition();               // guess
+    virtual bool IsFinished();                  // guess
 };
 
 class cIGZMessage2 : public cIGZUnknown {  // guess
@@ -101,28 +140,6 @@ public:
 cTSMessageServer* GetMessageServer();
 bool LoadWindow(uint32 id, int instance, cIGZUnknown* parent, cIGZUnknown** out, int flags);  // guess
 
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return (void**)&mPtr;
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
-
 class cITSWinProcTransitionScreen : public cIGZUnknown {};  // guess
 class cIGZWinProc : public cIGZUnknown {                    // guess
 public:
@@ -149,7 +166,22 @@ public:
     bool onDetach(cIGZWin* window, const cGZMessage& message);             // guess
 
     uint32 mRefCount;                  // guess
-    uint32 mUnknown10[16];             // guess
+    bool mUnidentified10;              // guess
+    uint32 mTransition;                // guess
+    uint32 mUnidentified18;            // guess
+    void* mWindow;                     // guess
+    void* mTitleFont;                  // guess
+    void* mTextFont;                   // guess
+    uint32 mBackgroundColor;           // guess
+    void* mFamily;                     // guess
+    void* mLot;                        // guess
+    void* mTextAbove;                  // guess
+    void* mTitle;                      // guess
+    void* mTextBelow;                  // guess
+    void* mFamilyPicture;              // guess
+    void* mPicture;                    // guess
+    long mWidth;                       // guess
+    long mHeight;                      // guess
     cIGZWinProgressBar* mProgressBar;  // guess
     uint32 mStepCount;                 // guess
     uint32 mStage;                     // guess
@@ -187,6 +219,22 @@ bool cTSWinProcLotIntro::DoWinProcMessage(cIGZWin* window, cGZMessage& message) 
             return onUserAreaChanged(window, message.mData1);
     }
     return false;
+}
+
+bool cTSWinProcLotIntro::onUserPaint(cIGZWin* window, const cGZMessage& message) {
+    cGZRenderTarget* target = window->Win106();
+    cRZRect area = *window->Win112();
+    window->Win107();
+    target->SetColor(mBackgroundColor);
+    target->SetClip(area);
+    if (!mProgressBar || !mProgressBar->IsFinished()) {
+        if (mPending) {
+            GetMessageServer()->Post(mPending, 0);
+            mPending = 0;
+        }
+    }
+    mUnknown5c++;
+    return true;
 }
 
 bool cTSWinProcLotIntro::DoMessage(cIGZMessage2* message) {

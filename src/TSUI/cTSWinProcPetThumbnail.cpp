@@ -1,14 +1,7 @@
 // cTSWinProcPetThumbnail: one pet in a grid of thumbnails.
 #include "IGZUnknown.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {};  // guess
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:

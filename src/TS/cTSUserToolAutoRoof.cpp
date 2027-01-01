@@ -1,6 +1,7 @@
 // cTSUserToolAutoRoof: the build tool that places automatic roofs.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 class cIGZMessage2;
 class cIGZVariant;
@@ -27,14 +28,6 @@ public:
     virtual void SetMode(int mode);  // guess
 };
 cTSSimulatorMode* GetSimulatorMode();
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserTool : public cIGZMessageTarget2 {
 public:

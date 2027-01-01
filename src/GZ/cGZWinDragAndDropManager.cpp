@@ -3,13 +3,7 @@
 #include <list>
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;
-    long mData1;
-    long mData2;
-    long mData3;
-};
+#include "cGZMessage.h"
 
 class cIGZBuffer : public cIGZUnknown {};  // guess
 
@@ -187,6 +181,7 @@ public:
     virtual void Win170();
     virtual void Win171();
     virtual void Win172();
+    virtual ~cIGZWin();
 };
 
 class cGZWin : public cIGZWin {
@@ -221,6 +216,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual ~cRZSystemService();
 };
 
 class cIGZWinMessageFilter : public cIGZUnknown {
@@ -237,6 +233,17 @@ public:
     char mData[0x10];  // guess
 };
 
+template <class T>
+class cDragRef : public cRZAutoRefCount<T> {  // guess: owning pointer with copy assignment
+public:
+    using cRZAutoRefCount<T>::operator=;
+    // Not matching yet
+    cDragRef& operator=(const cDragRef& other) {
+        if (&other != this) cRZAutoRefCount<T>::operator=(other.mPtr);
+        return *this;
+    }
+};
+
 class cDragData {  // guess
 public:
     cDragData();
@@ -245,14 +252,14 @@ public:
 
     uint32 mType;                              // 0x00  guess
     cRZVariant mVariant;                       // 0x04  guess
-    cRZAutoRefCount<cIGZWin> mpWindow;         // 0x18  guess
+    cDragRef<cIGZWin> mpWindow;                // 0x18  guess
     long mX;                                   // 0x1c  guess
     long mY;                                   // 0x20  guess
-    cRZAutoRefCount<cIGZWin> mpSource;         // 0x24  guess
+    cDragRef<cIGZWin> mpSource;                // 0x24  guess
     uint32 mData1;                             // 0x28  guess
     uint32 mData2;                             // 0x2c  guess
-    cRZAutoRefCount<cIGZBuffer> mpImage;       // 0x30  guess
-    cRZAutoRefCount<cIGZBuffer> mpDragImage;   // 0x34  guess
+    cDragRef<cIGZBuffer> mpImage;              // 0x30  guess
+    cDragRef<cIGZBuffer> mpDragImage;          // 0x34  guess
     uint32 mUnknown38;                         // guess
     bool mbPending;                            // 0x3c  guess
     uint32 mFlags;                             // 0x40  guess
@@ -271,6 +278,24 @@ cDragData::cDragData()
 // The members are released in reverse declaration order; the variant's
 // destructor is a tail call.
 cDragData::~cDragData() {}
+
+// Not matching yet
+cDragData& cDragData::operator=(const cDragData& other) {
+    mType = other.mType;
+    mVariant = other.mVariant;
+    mpWindow = other.mpWindow;
+    mX = other.mX;
+    mY = other.mY;
+    mpSource = other.mpSource;
+    mData1 = other.mData1;
+    mData2 = other.mData2;
+    mpImage = other.mpImage;
+    mpDragImage = other.mpDragImage;
+    mUnknown38 = other.mUnknown38;
+    mbPending = other.mbPending;
+    mFlags = other.mFlags;
+    return *this;
+}
 
 class cDialogRef : public cRZAutoRefCount<cIGZWin> {  // guess
 public:
@@ -327,6 +352,7 @@ public:
     virtual bool OnMouseUpR(long param1, long param2, long param3);
     virtual bool OnCaptureChanged(cIGZWin* oldWindow, cIGZWin* newWindow);
     virtual bool OnKeyDown(long key, long flags);
+    virtual ~cGZWinDragAndDropManager();
 
     void DispatchToWindows(cIGZWin* source, cIGZWin* target, cGZMessage& message);  // guess
     void SendMessageAE(cIGZWin* source, cIGZWin* target, uint32 type, void* data, uint32 data2, uint32 data3);
@@ -341,6 +367,8 @@ public:
 
 // guess: stands in for the constructor, so the vtables are emitted here
 cGZWinDragAndDropManager::cGZWinDragAndDropManager() {}
+
+cGZWinDragAndDropManager::~cGZWinDragAndDropManager() {}
 
 bool cGZWinDragAndDropManager::QueryInterface(uint32 id, void** out) {
     switch (id) {

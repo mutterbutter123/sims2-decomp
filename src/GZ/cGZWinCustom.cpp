@@ -1,12 +1,6 @@
 // cGZWinCustom: window whose messages are handled by another object.
 #include "IGZUnknown.h"
-
-struct cGZMessage {  // guess
-    long mType;
-    long mData1;
-    long mData2;
-    long mData3;
-};
+#include "cGZMessage.h"
 
 class cGZRenderer {  // guess
 public:
@@ -22,11 +16,6 @@ public:
     virtual void R34(); virtual void R35(); virtual void DrawRect(void* rect);  // guess
 };
 
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);  // guess
-};
-
 class cGZWin : public cIGZMessageTarget {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -34,7 +23,7 @@ public:
     virtual uint32 Release();
     virtual void Win4();  // guess
     virtual void Win5();  // guess
-    virtual void Win6();  // guess
+    virtual bool Shutdown();  // guess
     virtual void Win7();  // guess
     virtual void Win8();  // guess
     virtual void Win9();  // guess
@@ -238,6 +227,6 @@ bool cGZWinCustom::OnKeyUp(long key, long mods) {
     return mKeyTarget->DoMessage(msg);
 }
 
-// Not matching yet
 cGZWinCustom::~cGZWinCustom() {
+    Shutdown();
 }

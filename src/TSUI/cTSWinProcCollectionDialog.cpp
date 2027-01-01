@@ -3,15 +3,9 @@
 #include <vector>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
 
 class cITSStateRenderer;
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 data;
-    uint32 type;
-    long data2;
-};
 
 class cIGZWin;
 
@@ -126,6 +120,7 @@ public:
 };
 
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, int flags);
+bool SetWindowVisible(cIGZWin* window, uint32 id, bool visible);  // guess
 void ReleaseManageExtra(cIGZUnknown* obj, int value);  // guess
 void UpdateThumbnailButton(cIGZWin* window, uint32 id, bool value, uint32 extra);  // guess
 
@@ -192,11 +187,6 @@ public:
 class cITSWinProcGrid : public cIGZUnknown {
 public:
     virtual void Refresh() = 0;  // guess
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
 };
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
@@ -328,8 +318,8 @@ cITSResourceFactory* GetResourceFactory();
 
 class cITSModeHandler : public cIGZUnknown {  // guess
 public:
-    virtual void ModeHandler_3();
-    virtual void ModeHandler_4();
+    virtual bool ModeHandler_3();
+    virtual uint32 ModeHandler_4();
     virtual void ModeHandler_5();
     virtual bool Apply(int index, uint32 value);  // guess
 };
@@ -524,12 +514,12 @@ bool cTSWinProcCollectionDialog::Shutdown(void* a, void* b) {
 }
 
 bool cTSWinProcCollectionDialog::onCommand(cIGZWin* window, cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData1) {
         default:
             return cTSWinProcGrid::onCommand(window, message);
         case 0x4cad05e3:
         {
-            uint32 index = message.type;
+            uint32 index = message.mData2;
             mSelected = index < mIconCount ? index : -1;
             for (uint32 i = 0; i < mItemsPerPage; i++) {
                 cIGZUnknown* item = mItems[i].second;
@@ -576,7 +566,7 @@ bool cTSWinProcCollectionDialog::CreateThumbnail(cIGZWin* parent, cThumbnailItem
 // Not matching yet
 bool cTSWinProcCollectionDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (window) {
-        switch (message.type) {
+        switch (message.mData2) {
             case 0xb2:
                 if (!mButtonA->IsChecked() && !mButtonB->IsChecked()) mButtonA->SetChecked(true);
                 if (mButtonB) {
@@ -690,4 +680,19 @@ uint32 cTSWinProcCollectionDialog::GetFlags() {
         if (mButtonB) mButtonB->IsChecked();
     }
     return mFlags;
+}
+
+void cTSWinProcCollectionDialog::LoadIcons() {
+    mIconCount = 0;
+    mSelected = -1;
+    EnableOkButton();
+    cModeSourceRef source;
+    if (source && source->GetHandler() && source->GetHandler()->ModeHandler_3()) {
+        mIconCount = source->GetHandler()->ModeHandler_4();
+    }
+    Refresh();
+    if (mNameDialog && !mNameDialog->IsValid()) {
+        mNameDialog->NameDialog_4();
+        mNameDialog->NameDialog_10();
+    }
 }

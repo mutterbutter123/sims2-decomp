@@ -1,16 +1,39 @@
 // cTSUserToolWater: the build tool that adds and removes water with a terrain brush.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 class cIGZString;
-struct cVector3 { float x, y, z; };  // guess
+
 struct cRZPoint { int x, y; };
 class cTSUserToolHost;  // guess
 class cIGZVariant;
-class cIClassFactory;
-
-class cIGZMessage2 : public cIGZUnknown {  // guess
+class cIClassFactory : public cIGZUnknown {  // guess
+public:
+    virtual bool CreateInstance(uint32 id, void** out);  // guess
 };
+cIClassFactory* GetClassFactory();  // guess
+extern uint32 kWaterSound;  // guess
+
+struct cTSLocation { float x, y; int level; };  // guess
+
+class cTSSnapError {  // guess
+public:
+    cTSSnapError(uint32 id, const cTSLocation& location);
+    ~cTSSnapError();
+    uint32 mData[6];  // guess
+};
+
+class cTSSnapErrors {  // guess
+public:
+    void Clear();
+    bool HasErrors();
+    void Add(const cTSSnapError& error);
+    int mData[8];  // guess
+};
+
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
     virtual void Message03();
@@ -173,6 +196,7 @@ public:
 };
 class cTSUserToolUndoableWater : public cIGZUnknown {  // guess
 public:
+    void UpdateWater();  // guess
     virtual void Undoable03();
     virtual void Shutdown();  // guess
     virtual void Undoable05(); virtual void Undoable06(); virtual void Undoable07();
@@ -193,11 +217,6 @@ public:
     T* operator->() const { return mPtr; }
     void** AsPPVoid() { return (void**)&mPtr; }
     T* mPtr;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cITSUserTool : public cIGZMessageTarget2 {
@@ -271,15 +290,15 @@ public:
     virtual void RemoveUndoItem(cIGZUnknown* item);  // guess
     virtual void SetCursorState(int value);  // guess
 
+    void ShowSnapErrors(const cTSSnapErrors& errors, bool show);  // guess
     uint32 mUnknown30[8];
 };
-
 
 class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
 public:
     uint32 mUnknown50[3];
 };
-struct cTSLocation { float x, y, z; };  // guess
+
 class cTSSound {  // guess
 public:
     virtual void Sound00(); virtual void Sound01(); virtual void Sound02();
@@ -341,6 +360,7 @@ public:
     virtual bool ApplyBrush(long x, long y, const tBrushContext& context);  // guess
     virtual void Brush05();
     virtual void Brush06();
+    virtual void BeginStroke(const cTSLocation& location);  // guess
     virtual void SetBrushWidthChoice(uint32 choice);
 
     void InitGrid(int scale, long width, long height, long originX, long originY);  // guess
@@ -348,7 +368,10 @@ public:
 
     uint32 mUnknown04[7];
     cWaterBrushProfile mBrushProfile;  // guess
-    uint32 mUnknown38[11];
+    void BrushAt(const cTSLocation& location);  // guess
+    uint32 mUnknown38[5];
+    int mLeft, mTop, mRight, mBottom;  // guess
+    uint32 mUnknown5C[2];
 };
 
 extern cBrushProfileData spWaterBrushProfileData;  // guess
@@ -359,6 +382,20 @@ public:
     void Register(cIGZMessageTarget2* target, int flags);
     void Unregister(cIGZMessageTarget2* target, int flags);
     int mData[1];
+};
+
+class cWaterUndoPtr : public cRZAutoRefCount<cTSUserToolUndoableWater> {  // guess
+public:
+    using cRZAutoRefCount<cTSUserToolUndoableWater>::operator=;
+    // Not matching yet
+    void** AsPPVoid() {
+        if (mPtr) {
+            cTSUserToolUndoableWater* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+        return reinterpret_cast<void**>(&mPtr);
+    }
 };
 
 class cTSUserToolWater : public cTSUserToolTerrainBrush, public cTSUserToolGroundCursor {
@@ -374,6 +411,8 @@ public:
 
     virtual void OnRelease(const cTSLocation& location);  // guess
     virtual void OnDrag(const cTSLocation& location);  // guess
+    virtual void OnClick(const cTSLocation& location);  // guess
+    void SetInvalid(bool invalid);  // guess
     void ApplyAt(const cTSLocation& location);  // guess
     void PlaceCursor(const cTSLocation& location);  // guess
     void UpdateTerrainDisplay();  // guess
@@ -399,11 +438,11 @@ public:
     cRZAutoRefCount<cITSTerrain> mTerrain;           // guess
     cRZAutoRefCount<cITSSimObject> mTerrainView;     // guess
     cRZAutoRefCount<cITSSimObject> mWorldView;       // guess
-    cRZAutoRefCount<cTSUserToolUndoableWater> mUndoable;  // guess
+    cWaterUndoPtr mUndoable;  // guess
     cRZAutoRefCount<cITSSimObject> mResourceManager;  // guess
     cTSMessageRegistration mRegistration;            // guess
     uint32 mUnknown118;
-    int mErrors[8];                                  // guess
+    cTSSnapErrors mErrors;                                  // guess
 };
 
 cTSUserToolWater::cTSUserToolWater() {  // guess
@@ -415,7 +454,7 @@ bool cTSUserToolWater::ApplyBrush(long x, long y, const tBrushContext& context) 
         int depth = context.mOuterRadius;
         depth -= context.mInnerRadius;
         float target = LimitHeight(height - depth * context.mFalloff);
-        if (height != target) return mUndoable->ChangeTerrainHeight(x, y, target, &mbBrushing, mErrors);
+        if (height != target) return mUndoable->ChangeTerrainHeight(x, y, target, &mbBrushing, &mErrors);
     }
     return false;
 }
@@ -501,6 +540,22 @@ float cTSUserToolWater::LimitHeight(float height) {
 }
 
 extern const float kWaterCursorSizes[3];  // guess
+extern const char* kWaterCursorImages[3];  // guess
+
+void cTSUserToolWater::UpdateTerrainDisplay() {
+    cRZString name;
+    if (mbRaising) {
+        if (mbDragging) {
+            name.assign(kWaterCursorImages[2]);
+        } else {
+            name.assign(kWaterCursorImages[1]);
+        }
+    } else {
+        name.assign(kWaterCursorImages[0]);
+    }
+    SetCursorImage(reinterpret_cast<uint32>(name.ToChar()));
+    SetCursorSize(kWaterCursorSizes[mWidthChoice]);
+}
 
 void cTSUserToolWater::SetWidthChoice(int choice) {
     mWidthChoice = choice;
@@ -531,4 +586,57 @@ void cTSUserToolWater::OnDrag(const cTSLocation& location) {
 
 void cTSUserToolWater::Tool13() {
     if (mbRaising) ApplyAt(mLastLocation);
+}
+
+void cTSUserToolWater::ApplyAt(const cTSLocation& location) {
+    if (mbRaising) {
+        mbBrushing = true;
+        CallHost37();
+        mErrors.Clear();
+        if (!location.level) {
+            BrushAt(location);
+            mNextTick = mResourceManager->GetTick() + 100;
+            if (mTop <= mBottom && mLeft <= mRight) {
+                mUndoable->UpdateWater();
+                SetInvalid(false);
+            } else {
+                SetInvalid(true);
+                if (mErrors.HasErrors()) ShowSnapErrors(mErrors, true);
+            }
+            if (!mbBrushing) SetCursorState(0);
+        } else {
+            SetInvalid(true);
+            cTSSnapError error(0x8c, location);
+            mErrors.Add(error);
+            ShowSnapErrors(mErrors, true);
+        }
+    }
+}
+
+void cTSUserToolWater::SetInvalid(bool invalid) {
+    if (mbDragging != invalid) {
+        mbDragging = invalid;
+        UpdateTerrainDisplay();
+    }
+}
+
+void cTSUserToolWater::OnClick(const cTSLocation& location) {
+    if (location.level) {
+        mErrors.Clear();
+        cTSSnapError error(0x8c, location);
+        mErrors.Add(error);
+        ShowSnapErrors(mErrors, true);
+    } else {
+        mbDragging = false;
+        if (!mbRaising) {
+            mbRaising = true;
+            GetClassFactory()->CreateInstance(0xec167805, mUndoable.AsPPVoid());
+            UpdateCursor();
+            PlaceCursor(location);
+            BeginStroke(location);
+            ApplyAt(location);
+            mLastLocation = location;
+        }
+        if (GetSound()) GetSound()->Play(1, kWaterSound, 1, 0, 0);
+    }
 }

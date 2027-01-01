@@ -2,12 +2,7 @@
 #include <list>
 #include <vector>
 #include "cRZString.h"
-
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
+#include "cIGZMessage2.h"
 
 class cITSNotification : public cIGZUnknown {  // guess
 public:
@@ -45,11 +40,6 @@ public:
     virtual void Text03();
     virtual void Text04();
     virtual const char* GetText();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cITSDataImportExportContext;

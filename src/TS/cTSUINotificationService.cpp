@@ -1,5 +1,6 @@
 // cTSUINotificationService: the pop-up notifications of the game UI.
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 class cITSObjectSelector;
 
@@ -75,8 +76,6 @@ public:
     virtual void SetVisible(bool visible);                   // guess
 };
 
-class cIGZMessage2 : public cIGZUnknown {};  // guess
-
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
     virtual void Standard3();
@@ -86,11 +85,6 @@ public:
     virtual void Standard07();
     virtual void Standard08();
     virtual long GetData1();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;  // guess
 };
 
 class cTerrainMessageRegistration {  // guess

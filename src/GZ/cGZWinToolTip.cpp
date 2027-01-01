@@ -1,20 +1,10 @@
 #include <string>
 
 #include "cRZString.h"
+#include "cGZMessage.h"
+#include "cRZRect.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
-
-struct cGZMessage {  // guess
-    uint32 mType;    // guess
-    uint32 mData1;   // guess
-};
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
 
 struct tGZTipInfo {  // guess
     uint32 mUnknown00;        // guess
@@ -120,6 +110,7 @@ public:
     virtual void Win162(); virtual void Win163(); virtual void Win164(); virtual void Win165();
     virtual void Win166(); virtual void Win167(); virtual void Win168(); virtual void Win169();
     virtual void Win170(); virtual void Win171(); virtual void Win172();
+    ~cIGZWin();
 };
 
 class cGZWin : public cIGZWin {
@@ -194,16 +185,8 @@ cGZWinToolTip::cGZWinToolTip() {
     mTipFlags = 0;
 }
 
-// Not matching yet
 cGZWinToolTip::~cGZWinToolTip() {
-    if (mpBuffer) {
-        mpBuffer->Release();
-        mpBuffer = 0;
-    }
-    if (mpFont) {
-        mpFont->Release();
-        mpFont = 0;
-    }
+    Shutdown();
 }
 
 bool cGZWinToolTip::Draw() {

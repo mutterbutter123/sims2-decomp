@@ -2,6 +2,7 @@
 #include <math.h>
 
 #include "IGZUnknown.h"
+#include "cVector3.h"
 
 struct cTSRectFloat {
     float mLeft, mTop, mRight, mBottom;  // guess
@@ -13,10 +14,6 @@ struct cMatrix4 {  // guess (nGZNumerics::cSqMatrix<4>)
 
 struct cVector2 {  // guess (nGZNumerics::cVector<2>)
     float v[2];
-};
-
-struct cVector3 {  // guess (nGZNumerics::cVector<3>)
-    float v[3];
 };
 
 void SetOverlayTexCoords(cMatrix4* matrix);                        // guess
@@ -40,16 +37,16 @@ public:
     virtual void SetEnabled(bool enabled) = 0;
     virtual void SetAlpha(float alpha) = 0;
     virtual void SetColor(const cVector3& color) = 0;
-    virtual void SetDrawMode(tDrawMode mode) = 0;
+    virtual void SetDraw(tDrawMode mode) = 0;
     virtual void SetTexture(const char* name) = 0;
     virtual void SetUserFlags(uint16 flags) = 0;
-    virtual void UpdateOverlayParams(const cTSRectFloat& rect, const cMatrix4& matrix, bool flag) = 0;
-    virtual void UpdateOverlayParams(const cTSRectFloat& rect, const cMatrix4& matrix,
-                                     const cVector2& a, const cVector2& b, bool flag) = 0;
+    virtual void SetWindowedPlacement(const cTSRectFloat& rect, const cMatrix4& matrix,
+                                      const cVector2& a, const cVector2& b, bool flag) = 0;
+    virtual void SetPlacement(const cTSRectFloat& rect, const cMatrix4& matrix, bool flag) = 0;
     virtual bool IsEnabled() = 0;
     virtual float Alpha() = 0;
     virtual cVector3 Color() = 0;
-    virtual tDrawMode DrawMode() = 0;
+    virtual tDrawMode GetDraw() = 0;
     virtual uint16 UserFlags() = 0;
 };
 
@@ -63,24 +60,28 @@ public:
     uint32 mRefCount;  // guess
 };
 
+// cTSOverlay blocks come from a memory pool; freeing one simply links it
+// back onto the pool's free list.
+static void* s_pTSOverlayFreeList;  // guess
+
 class cTSOverlay : public cITSOverlay, public cRZUnknown {
 public:
     virtual ~cTSOverlay();
-    static void operator delete(void* ptr);  // guess
+    static void operator delete(void* ptr);
 
     virtual void SetEnabled(bool enabled);
     virtual void SetAlpha(float alpha);
     virtual void SetColor(const cVector3& color);
-    virtual void SetDrawMode(tDrawMode mode);
+    virtual void SetDraw(tDrawMode mode);
     virtual void SetTexture(const char* name);
     virtual void SetUserFlags(uint16 flags);
-    virtual void UpdateOverlayParams(const cTSRectFloat& rect, const cMatrix4& matrix, bool flag);
-    virtual void UpdateOverlayParams(const cTSRectFloat& rect, const cMatrix4& matrix,
-                                     const cVector2& a, const cVector2& b, bool flag);
+    virtual void SetWindowedPlacement(const cTSRectFloat& rect, const cMatrix4& matrix,
+                                      const cVector2& a, const cVector2& b, bool flag);
+    virtual void SetPlacement(const cTSRectFloat& rect, const cMatrix4& matrix, bool flag);
     virtual bool IsEnabled();
     virtual float Alpha();
     virtual cVector3 Color();
-    virtual tDrawMode DrawMode();
+    virtual tDrawMode GetDraw();
     virtual uint16 UserFlags();
 
     void Changed() {  // guess
@@ -105,6 +106,13 @@ public:
 };
 
 cTSOverlay::~cTSOverlay() {}
+
+void cTSOverlay::operator delete(void* ptr) {
+    if (ptr != 0) {
+        *static_cast<void**>(ptr) = s_pTSOverlayFreeList;
+        s_pTSOverlayFreeList = ptr;
+    }
+}
 
 void cTSOverlay::SetEnabled(bool enabled) {
     if (cTSOverlay::IsEnabled() != enabled) {
@@ -131,10 +139,13 @@ void cTSOverlay::SetColor(const cVector3& color) {
 }
 
 // Not matching yet
-void cTSOverlay::SetDrawMode(tDrawMode mode) {
+void cTSOverlay::SetDraw(tDrawMode mode) {
     if (mode != mDrawMode) {
         mDrawMode = static_cast<unsigned char>(mode);
-        Changed();
+        if (!(mFlags & 3))
+            mFlags &= ~2;
+        else
+            mFlags |= 2;
     }
 }
 
@@ -151,8 +162,8 @@ void cTSOverlay::SetUserFlags(uint16 flags) {
 }
 
 // Not matching yet
-void cTSOverlay::UpdateOverlayParams(const cTSRectFloat& rect, const cMatrix4& matrix,
-                                     const cVector2& a, const cVector2& b, bool flag) {
+void cTSOverlay::SetWindowedPlacement(const cTSRectFloat& rect, const cMatrix4& matrix,
+                                      const cVector2& a, const cVector2& b, bool flag) {
     Changed();
     mRect = rect;
     mTexCoords = matrix;
@@ -166,7 +177,7 @@ void cTSOverlay::UpdateOverlayParams(const cTSRectFloat& rect, const cMatrix4& m
 }
 
 // Not matching yet
-void cTSOverlay::UpdateOverlayParams(const cTSRectFloat& rect, const cMatrix4& matrix, bool flag) {
+void cTSOverlay::SetPlacement(const cTSRectFloat& rect, const cMatrix4& matrix, bool flag) {
     Changed();
     mRect = rect;
     mTexCoords = matrix;
@@ -179,7 +190,7 @@ void cTSOverlay::UpdateOverlayParams(const cTSRectFloat& rect, const cMatrix4& m
         mFlags &= ~0x100;
 }
 
-bool cTSOverlay::IsEnabled() {
+inline bool cTSOverlay::IsEnabled() {
     return mFlags & 1;
 }
 
@@ -189,6 +200,10 @@ float cTSOverlay::Alpha() {
 
 cVector3 cTSOverlay::Color() {
     return mColor;
+}
+
+cITSOverlay::tDrawMode cTSOverlay::GetDraw() {
+    return static_cast<cITSOverlay::tDrawMode>(mDrawMode);
 }
 
 uint16 cTSOverlay::UserFlags() {

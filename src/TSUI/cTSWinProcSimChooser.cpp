@@ -1,15 +1,10 @@
 // cTSWinProcSimChooser: the column of sim thumbnails for the active household.
+#include <set>
 #include <list>
-#include <map>
 #include <utility>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;     // guess
-    uint32 type;   // guess
-    uint32 data;   // guess
-    uint32 data2;  // guess
-};
+#include "cGZMessage.h"
+#include "cWinPtr.h"
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -99,26 +94,6 @@ public:
     virtual bool IsVisible();               // guess
 };
 
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* mPtr;
-};
-
 class cUIParams {  // guess
 public:
     cUIParams();
@@ -133,12 +108,6 @@ class cUIDragHelper {  // guess
 public:
     virtual void Attach(int flags, cIGZWin* window);  // guess
     virtual void Detach(int flags, cIGZWin* window);  // guess
-};
-
-class cTerrainMessageRegistration {  // guess
-public:
-    ~cTerrainMessageRegistration();
-    uint32 mData[2];  // guess
 };
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
@@ -204,7 +173,7 @@ public:
     void UpdateLayout();                                                 // guess
 
     cUIDragHelper mDragHelper;                    // guess
-    std::map<short, short> mRegistration;         // guess
+    std::set<cIGZWin*> mRegistration;              // guess
     cThumbnailList mThumbnails[2];                // guess
     int mBottomMargin1;                           // guess
     int mBottomMargin2;                           // guess
@@ -234,7 +203,7 @@ bool cTSWinProcSimChooser::QueryInterface(uint32 id, void** out) {
 }
 
 bool cTSWinProcSimChooser::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    if (message.m0 != 0xed7f9ece) return cRZWinProc4::DoWinProcMessage(window, message);
+    if (message.mType != 0xed7f9ece) return cRZWinProc4::DoWinProcMessage(window, message);
     if (window->IsVisible()) Refresh();
     return true;
 }

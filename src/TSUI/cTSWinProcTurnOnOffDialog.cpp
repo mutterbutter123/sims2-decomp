@@ -3,107 +3,13 @@
 #include <list>
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cIGZWin;
 class cRZWinProc4;
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    T** AsPPObj() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return &mPtr;
-    }
-    void** AsPPVoid() { return reinterpret_cast<void**>(AsPPObj()); }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual cIGZWin* GetChild(int index);  // guess
-    virtual void SetModalState(int state);  // guess
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual void Win45();
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetWidth();  // guess
-    virtual int GetHeight();  // guess
-    virtual void Win51();
-    virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Move(int x, int y);  // guess
-};
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
 
@@ -135,33 +41,6 @@ public:
     virtual void Proc23();
     virtual bool onTick(cIGZWin* window);  // guess
     uint32 mRefCount;  // guess
-};
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);         // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 class cIGZWinMgr : public cIGZUnknown {  // guess
@@ -296,50 +175,55 @@ public:
     virtual void UpdateGrid();  // guess
 };
 
-class cIGZMessageTarget : public cIGZUnknown {};  // guess
-
 typedef std::pair<cRZAutoRefCount<cIGZWin>, cWinPtr<cIGZUnknown> > cGridThumbnail;  // guess
 
-class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {  // guess
+// The game's grid class is nested inside BadgeGridDetail (its symbols are mangled with that
+// qualification). Nesting it here keeps this file's references on the nested symbols instead of
+// the unrelated top-level cTSWinProcGrid name, which belongs to a different class.
+class BadgeGridDetail {  // guess
 public:
-    virtual ~cTSWinProcGrid();
-    virtual bool onCommand(cIGZWin* window, const cGZMessage& message);  // guess
-    virtual void Grid25();
-    virtual void RefreshThumbnails(uint32 first);                             // guess
-    virtual bool SetThumbnailItem(cGridThumbnail& thumbnail, uint32 index);   // guess
-    virtual bool CreateThumbnail(cIGZWin* parent, cGridThumbnail& thumbnail);  // guess
-    virtual void Grid29();
-    virtual void Grid30();
-    virtual void Grid31();
-    virtual void Grid32();
-    virtual void Grid33();
-    virtual void Grid34();
-    virtual void Grid35();
-    virtual void Grid36();
-    virtual void Grid37();
-    virtual void Grid38();
-    virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
-    virtual void Grid40();
-    virtual void Grid41();
-    virtual void Grid42();
-    virtual void Grid43();
-    virtual void Grid44();
-    virtual void Grid45();
+    class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {  // guess
+    public:
+        cTSWinProcGrid();
+        virtual ~cTSWinProcGrid();
+        virtual bool onCommand(cIGZWin* window, const cGZMessage& message);  // guess
+        virtual void Grid25();
+        virtual void RefreshThumbnails(uint32 first);                             // guess
+        virtual bool SetThumbnailItem(cGridThumbnail& thumbnail, uint32 index);   // guess
+        virtual bool CreateThumbnail(cIGZWin* parent, cGridThumbnail& thumbnail);  // guess
+        virtual void Grid29();
+        virtual void Grid30();
+        virtual void Grid31();
+        virtual void Grid32();
+        virtual void Grid33();
+        virtual void Grid34();
+        virtual void Grid35();
+        virtual void Grid36();
+        virtual void Grid37();
+        virtual void Grid38();
+        virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
+        virtual void Grid40();
+        virtual void Grid41();
+        virtual void Grid42();
+        virtual void Grid43();
+        virtual void Grid44();
+        virtual void Grid45();
 
-    void SetStyle(uint32 style, bool on);  // guess
+        void SetStyle(uint32 style, bool on);  // guess
 
-    uint32 mUnknown10[4];   // guess
-    uint32 mFirstVisible;   // guess
-    uint32 mUnknown24[4];   // guess
-    uint32 mUnknown34;      // guess
-    uint32 mUnknown38;      // guess
-    uint32 mUnknown3c;      // guess
-    uint32 mUnknown40[5];   // guess
-    cIGZWin* mWindow;       // guess
-    uint32 mUnknown58[66];  // guess
+        uint32 mUnknown10[4];   // guess
+        uint32 mFirstVisible;   // guess
+        uint32 mUnknown24[4];   // guess
+        uint32 mUnknown34;      // guess
+        uint32 mUnknown38;      // guess
+        uint32 mUnknown3c;      // guess
+        uint32 mUnknown40[5];   // guess
+        cIGZWin* mWindow;       // guess
+        uint32 mUnknown58[66];  // guess
+    };
 };
 
-class cTSWinProcSelectTurnOnOffDialog : public cTSWinProcGrid {
+class cTSWinProcSelectTurnOnOffDialog : public BadgeGridDetail::cTSWinProcGrid {
 public:
     cTSWinProcSelectTurnOnOffDialog();
     virtual ~cTSWinProcSelectTurnOnOffDialog();
@@ -355,13 +239,20 @@ public:
     TraitList mTraits;  // guess
 };
 
-// Not matching yet
-cTSWinProcSelectTurnOnOffDialog::cTSWinProcSelectTurnOnOffDialog() {}  // guess
+// The base grid class is nested inside BadgeGridDetail (see the class above) so that this
+// translation unit references the game's nested constructor symbol for it. The top-level
+// ??0cTSWinProcGrid@@QAE@XZ name in symbols.json belongs to a different class's constructor,
+// so this file must not emit a reference to it. The constructor is declared only; the engine
+// library provides its definition.
+
+// The game's constructor initializes mSelectedID to -1 and leaves the mTraits vector empty;
+// the vector's begin/end/capacity pointers are zeroed, matching the game byte for byte.
+cTSWinProcSelectTurnOnOffDialog::cTSWinProcSelectTurnOnOffDialog() : mSelectedID(-1) {}
 
 cTSWinProcSelectTurnOnOffDialog::~cTSWinProcSelectTurnOnOffDialog() {}
 
 bool cTSWinProcSelectTurnOnOffDialog::onCommand(cIGZWin* window, const cGZMessage& message) {
-    if (message.mData1 != 0x8fa83d99) return cTSWinProcGrid::onCommand(window, message);
+    if (message.mData1 != 0x8fa83d99) return BadgeGridDetail::cTSWinProcGrid::onCommand(window, message);
     mSelectedID = message.mData2;
     SetWindowVisible(mWindow, 0x4c6ca66d, mSelectedID != -1);
     RefreshThumbnails(mFirstVisible);
@@ -406,7 +297,7 @@ bool cTSWinProcSelectTurnOnOffDialog::onBtnClickedID(cIGZWin* window, const cGZM
             return true;
         }
     }
-    return cTSWinProcGrid::onBtnClickedID(window, message);
+    return BadgeGridDetail::cTSWinProcGrid::onBtnClickedID(window, message);
 }
 
 // Not matching yet
@@ -417,7 +308,7 @@ bool cTSWinProcSelectTurnOnOffDialog::Show(long id, const std::list<uint32>& sel
         cIGZWinMgr* winMgr = GetWinMgr();
         if (winMgr) {
             if (winMgr->GetMainWindow())
-                mWindow->Move((winMgr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
+                mWindow->SetPosition((winMgr->GetMainWindow()->GetWidth() - mWindow->GetWidth()) / 2,
                               (winMgr->GetMainWindow()->GetHeight() - mWindow->GetHeight()) / 2);
             SetStyle(0xb, false);
             mUnknown34 = 0;
@@ -448,7 +339,7 @@ bool cTSWinProcSelectTurnOnOffDialog::Load(cIGZWin** dialog) {
     if (dialog && LoadWindow(0xcafe7000, 0, 0, reinterpret_cast<cIGZUnknown**>(dialog), 1) && *dialog) {
         cIGZWin* child = (*dialog)->GetChild(0);
         if (child) {
-            if (child->GetParentWindow()) child->GetParentWindow()->ChildRemove(child);
+            if (child->GetParentWindow()) child->GetParentWindow()->RemoveChild(child);
             cWinPtr<cITSWantDialog> want;
             if (child->QueryInterface(0x5386d516, want.AsPPVoid())) return want->Attach(this);
         }

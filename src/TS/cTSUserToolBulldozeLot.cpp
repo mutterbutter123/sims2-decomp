@@ -2,18 +2,9 @@
 #include <stddef.h>
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 class cIGZVariant;
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserTool : public cIGZMessageTarget2 {
 public:

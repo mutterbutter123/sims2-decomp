@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "cRZString.h"
+#include "cIGZWin.h"
 
 struct cGZPersistResourceKey {
     uint32 mType;
@@ -88,8 +89,6 @@ public:
     virtual void PushTarget(cIGZUnknown* target);                            // guess
     virtual void PopTarget();                                                // guess
 };
-
-class cIGZWin : public cIGZUnknown {};
 
 class cIGZWinProc : public cIGZUnknown {};
 

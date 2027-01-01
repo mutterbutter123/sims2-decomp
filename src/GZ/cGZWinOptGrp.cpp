@@ -1,14 +1,9 @@
+#include <list>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 struct cGZMessage;
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
 
 class cRZColor {
 public:
@@ -211,8 +206,8 @@ public:
     virtual long GetH();
     virtual void Win51();
     virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
+    virtual long Win53();
+    virtual long Win54();
     virtual void Win55();
     virtual void Win56();
     virtual void Win57();
@@ -222,7 +217,7 @@ public:
     virtual void Win61();
     virtual void SetSize(long width, long height);
     virtual void Win63();
-    virtual void Win64();
+    virtual void Win64(long a, long b, long c, long d);
     virtual void Win65();
     virtual void Move(long x, long y);
     virtual void Win67();
@@ -335,6 +330,7 @@ public:
 
 class cGZWin : public cIGZWin {
 public:
+    cGZWin();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool Init();
     virtual bool Shutdown();
@@ -343,6 +339,8 @@ public:
     bool GetFlag(long flag);     // guess
     bool IsChild(cIGZWin* win);  // guess
     void Refresh();              // guess
+    std::list<cGZWin*>& GetChildList();  // guess
+    void EndChildList(std::list<cGZWin*>& children);  // guess
 
     char mUnknown04[0x58];
     uint32 mID;  // guess
@@ -401,6 +399,7 @@ public:
     virtual int SetFlag(unsigned int flag, bool value);   // guess
     virtual void SetCaption(long value);                  // guess
     virtual bool OnCommand(uint32 command, uint32 value); // guess
+    virtual void Win64(long a, long b, long c, long d);
 
     virtual bool SetOptGrpFlag(long flag, bool value);
     virtual bool SetGutters(unsigned char x, unsigned char y);
@@ -463,6 +462,41 @@ public:
     cRZAutoRefCount<cIGZFont> mBtnFont;
     uint32 mColors[9];
 };
+
+void cGZWinOptGrp::Win64(long left, long top, long right, long bottom) {
+    long width = right - left;
+    long height = bottom - top;
+    if (width < 1) width = 1;
+    if (height < 1) height = 1;
+    if (width != GetW() || height != GetH()) {
+        if (mCreated == 0) mUnknown108 = height;
+        cRZRect limits;
+        if (GetMinMaxInfo(limits)) {
+            if (width < limits.mLeft) width = limits.mLeft;
+            if (width > limits.mRight) width = limits.mRight;
+            if (height < limits.mTop) height = limits.mTop;
+            if (height > limits.mBottom) height = limits.mBottom;
+        }
+    }
+    cIGZWin::Win64(left, top, left + width, top + height);
+    on_layout(width, height);
+}
+
+bool cGZWinOptGrp::get_min_max_info_auto(cRZRect& info) {
+    info.mLeft = 0;
+    info.mTop = 0;
+    info.mRight = 0xffff;
+    info.mBottom = 0xffff;
+    std::list<cGZWin*>& children = GetChildList();
+    for (cGZWin* child : children) {
+        if (child->Win53() > info.mLeft) info.mLeft = child->Win53();
+        if (child->Win54() > info.mTop) info.mTop = child->Win54();
+    }
+    info.mLeft += mGutterX;
+    info.mTop += mGutterY;
+    EndChildList(children);
+    return true;
+}
 
 bool cGZWinOptGrp::QueryInterface(uint32 id, void** out) {
     if (id != 0xa1336cc0) return cGZWin::QueryInterface(id, out);

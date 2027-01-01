@@ -1,26 +1,8 @@
 // cTSWinProcRadioGroup: makes a set of buttons behave like radio buttons.
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cIGZWinButton : public cIGZUnknown {  // guess
 public:
@@ -84,7 +66,7 @@ public:
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
     virtual void OnButtonClicked(uint32 id);  // guess
 
-    int FindButton(uint32 id);  // guess
+    int IndexOf(uint32 id);  // guess
 
     cRZAutoRefCount<cIGZWin> mWindow;                   // guess
     std::vector<cRefHolder<cIGZWinButton> > mButtons;  // guess
@@ -116,7 +98,7 @@ bool cTSWinProcRadioGroup::onCommand(cIGZWin* window, const cGZMessage& message)
 }
 
 void cTSWinProcRadioGroup::OnButtonClicked(uint32 id) {
-    int index = FindButton(id);
+    int index = IndexOf(id);
     if (index != -1) {
         cIGZWinButton* button = mButtons[index];
         if (button->IsChecked()) {
@@ -134,4 +116,18 @@ void cTSWinProcRadioGroup::OnButtonClicked(uint32 id) {
             button->Check();
         }
     }
+}
+
+int cTSWinProcRadioGroup::IndexOf(uint32 id) {
+    if (mButtons.empty()) return -1;
+    uint32 first = mButtons[0]->AsIGZWin()->GetID();
+    if (id < first) return -1;
+    uint32 index = id - first;
+    if (mButtons[index]->AsIGZWin()->GetID() == id) return index;
+    for (uint32 i = 0; i < mButtons.size(); i++) {
+        uint32 buttonId = mButtons[i]->AsIGZWin()->GetID();
+        if (buttonId == id) return i;
+        if (buttonId > id) return -1;
+    }
+    return -1;
 }

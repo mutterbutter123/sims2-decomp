@@ -1,18 +1,9 @@
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cRZRect.h"
 
 class cIGZString;
-
-struct cGZMessage {  // guess
-    uint32 mType;
-};
-
-struct cRZRect {  // guess
-    long mLeft;
-    long mTop;
-    long mRight;
-    long mBottom;
-};
 
 struct cRZSize {  // guess
     long mWidth;
@@ -487,7 +478,6 @@ void cGZWinScrollbar2::TimerCallback(void* data) {
     bar->PostMessageToWindow(bar, 0x8b443261, 0, 0, 0);
 }
 
-// Not matching yet
 cGZWinScrollbar2::~cGZWinScrollbar2() {}
 
 void cGZWinScrollbar2::Win64(long left, long top, long right, long bottom) {

@@ -1,11 +1,8 @@
 #include "IGZUnknown.h"
+#include "cVector3.h"
 
 // Hipped roof triangles.
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
-
-struct cVector3 {  // guess
-    float x, y, z;
-};
 
 class cFlagSet {
 public:

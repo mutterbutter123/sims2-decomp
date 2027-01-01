@@ -1,6 +1,7 @@
 // cTSUserToolRoof: the build tool for roofs.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 struct cVector3 {  // guess
     cVector3() {}
@@ -42,7 +43,10 @@ public:
 class cRendererHolder {  // guess
 public:
     cRendererHolder() : mPtr(0) {}
-    ~cRendererHolder();
+    // Not matching yet
+    ~cRendererHolder() {
+        if (mPtr) mPtr->Release();
+    }
     cRendererHolder& operator=(cITSStateRenderer* renderer);
     cITSStateRenderer* operator->() const { return mPtr; }
     operator cITSStateRenderer*() const { return mPtr; }
@@ -104,11 +108,6 @@ public:
 cTSSound* GetSound();
 
 bool IsToolPaused();
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserTool : public cIGZMessageTarget2 {
 public:
@@ -198,7 +197,6 @@ public:
     virtual bool Shutdown();
     void StopCursor();  // guess
 };
-
 
 class cITSRoofProduct {  // guess
 public:
@@ -304,7 +302,7 @@ public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
     virtual uint32 GetID();
-    virtual ~cTSUserToolRoof();
+    virtual ~cTSUserToolRoof() throw();
     virtual void OnButtonDown(const cRZPoint& point);
     virtual void Activate();
     virtual void Deactivate();
@@ -340,6 +338,8 @@ public:
 };
 
 cTSUserToolRoof::cTSUserToolRoof() {}
+
+cTSUserToolRoof::~cTSUserToolRoof() throw() {}
 
 bool cTSUserToolRoof::Init(cIGZVariant* args) {
     cTSUserToolBuyBuild::Init(args);

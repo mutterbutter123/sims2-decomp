@@ -1,14 +1,10 @@
 // Transition controllers: deleting destructors and shutdown.
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 // guess: member and method names here are inferred from behaviour.
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cTSMessageRegistration {
 public:

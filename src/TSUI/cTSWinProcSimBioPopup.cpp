@@ -1,13 +1,8 @@
 // cTSWinProcSimBioPopup: popup with a sim's biography.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cRZRect.h"
 
 class cITSSimulatorMode {  // guess
 public:
@@ -216,7 +211,9 @@ public:
 template <class T>
 class cWinPtr {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
+    cWinPtr(T* other = 0) : mPtr(other) {  // guess
+        if (mPtr) mPtr->AddRef();
+    }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -254,13 +251,6 @@ public:
     virtual void Proc23();
     virtual void Proc24();
     uint32 mRefCount;  // guess
-};
-
-struct cRZRect {  // guess
-    int left;
-    int top;
-    int right;
-    int bottom;
 };
 
 class cITSWinProcPopup : public cIGZUnknown {  // guess
@@ -314,10 +304,8 @@ public:
     cWinPtr<cITSPerson> mPerson;          // guess
 };
 
-// Not matching yet (guess: stands in for the constructor, so the vtables are emitted here)
-cTSWinProcSimBioPopup::cTSWinProcSimBioPopup() {}
+cTSWinProcSimBioPopup::cTSWinProcSimBioPopup() : mBioWindow(0), mPerson(0) {}
 
-// Not matching yet
 cTSWinProcSimBioPopup::~cTSWinProcSimBioPopup() throw() {}
 
 bool cTSWinProcSimBioPopup::QueryInterface(uint32 id, void** out) {

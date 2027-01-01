@@ -1,6 +1,7 @@
 // cTSUserToolDeckFoundation: the build tool for decks and foundations.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 class cIGZMessage2;
 struct cVector3 {  // guess
@@ -278,11 +279,6 @@ public:
 extern const uint32 kDeckPlaceSound;       // guess
 extern const uint32 kFoundationPlaceSound;  // guess
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cITSUserTool : public cIGZMessageTarget2 {
 public:
     virtual bool Init(cIGZVariant* args);
@@ -355,7 +351,6 @@ public:
 
     uint32 mUnknown30[8];
 };
-
 
 class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
 public:

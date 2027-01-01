@@ -50,17 +50,22 @@ Without it, stop and ask before the first public step.
    Never edit titles, reopen issues, apply labels yourself or reuse another agent's reservation.
 5. Follow the [submission checklist](CONTRIBUTING.md#submission-checklist) for every match, including maintainer rounds.
    Use `python tools/ts2.py show ADDRESS` locally. Look up callees in config/symbols.json and types in include/.
+   Include the shared headers listed in CONTRIBUTING.md instead of declaring those classes again. `include/cIGZWin.h` has every
+   window slot, so a call at vtable offset N is slot N/4.
    **Always run `python tools/reference.py ADDRESS` before your first attempt.** It saves most of the work on layouts and
    arguments. If it isn't set up, run `python tools/reference.py --setup` once. That downloads about 150 MB, so your
    contributor must have allowed it, for example with the README's starter prompt. Otherwise ask once and continue without it.
    Take [facts only](CONTRIBUTING.md#look-up-facts-in-ts2decomp) from it: never copy its code, comments or helpers.
    Write natural C++ in src/. Use the guide's try, add and check commands. Do not script variants.
+   `show` names matched functions of the same shape: follow that source instead of starting from nothing.
+   When a try is close, use `ts2.py try ... --diff` instead of writing your own comparison script.
    Check sibling source files before adding a method. Keep one definition per signature, including
    table-emission stubs and defaulted destructors. Share declarations. Never split files to prevent
    inlining. Remove unused files and address preflight warnings before pushing.
    Stop after about five unsuccessful attempts on a function and leave it out.
    Report findings in words, never with instructions or bytes from the game.
-6. Before submission, merge upstream main, commit the intended changes, then run
+6. Before submission, merge upstream main and run `python tools/tidy.py`. It removes classes nothing uses, wrong
+   "Not matching yet" labels and byte order marks from your sources. Commit the intended changes, then run
    `python tools/preflight.py --submit NUMBER ...` with all task claim numbers.
    This rechecks claims, settings, additions and losses, runs source rules and rebuilds against upstream main.
    Recording can also add identical or library functions beside yours. That's fine unless someone else reserved them.

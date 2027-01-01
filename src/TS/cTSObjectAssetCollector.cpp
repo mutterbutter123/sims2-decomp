@@ -1,5 +1,6 @@
 #include <set>
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 // Owning pointer with inline assignment.
 template <class T>
@@ -106,17 +107,6 @@ public:
 class cITSSimSystem : public cIGZUnknown {};  // guess
 
 typedef cServicePtr<cITSSimSystem, 0x9a353ce8, 0xfa353cdb> tSimSystemPtr;
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
 
 class cITSConfigFile : public cIGZUnknown {  // guess
 public:

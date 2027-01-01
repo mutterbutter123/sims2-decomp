@@ -1,14 +1,8 @@
 // cTSWinProcPanelPersonality: the personality sub-panel of the control panel.
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;    // guess
-    uint32 mData1;   // guess
-    uint32 mData2;   // guess
-    uint32 mData3;   // guess
-};
-
-class cIGZMessage2 : public cIGZUnknown {};  // guess
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cWinPtr.h"
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
@@ -19,11 +13,6 @@ public:
     virtual void Standard07();
     virtual bool HasValue();  // guess
     virtual int GetData1();   // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message);  // guess
 };
 
 class cTSMessageRegistration {  // guess
@@ -123,12 +112,28 @@ public:
     virtual void Win35();
     virtual void Win36();
     virtual void Win37();
-    virtual void Win38();
     virtual cIGZWin* GetChildByID(uint32 id);  // guess
+    virtual void Win39();
     virtual void Win40();
     virtual void Win41();
     virtual void Win42();
     virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
+    virtual void Win44();
+    virtual void Win45();
+    virtual void Win46();
+    virtual void Win47();
+    virtual void Win48();
+    virtual void Win49();
+    virtual void Win50();
+    virtual void Win51();
+    virtual void Win52();
+    virtual void Win53();
+    virtual void Win54();
+    virtual void Win55();
+    virtual void Win56();
+    virtual void Win57();
+    virtual void Win58();
+    virtual const void* GetArea();  // guess
 };
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
@@ -220,19 +225,6 @@ public:
     virtual cITSNeighbor* GetNeighbor();  // guess
 };
 
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
-
 class cITSHouse {  // guess
 public:
     virtual void House00();  // guess
@@ -262,9 +254,14 @@ public:
     virtual void Animation00();
     virtual void Animation01();
     virtual void Animation02();
-    virtual void Animation03();
+    virtual bool Init();  // guess
     virtual void Stop();  // guess
     virtual void Hide();  // guess
+    virtual void Show();  // guess
+    virtual void Animation07();
+    virtual void Animation08();
+    virtual void SetParent(cIGZWin* parent);  // guess
+    virtual void SetArea(const void* area);  // guess
 };
 
 bool UpdateThumbnailButton(cIGZWin* window, uint32 id, bool value, bool other);  // guess
@@ -272,6 +269,20 @@ bool UpdateThumbnailButton(cIGZWin* window, uint32 id, bool value, bool other); 
 class cITSAnimationOwner : public cIGZUnknown {  // guess
 public:
     virtual cITSAnimation* GetAnimation();  // guess
+    virtual void SetPerson(cITSPerson* person);  // guess
+};
+
+class cTSWinProcPopup : public cRZWinProc4 {  // guess
+    uint32 mUnknown08[34];  // guess
+};
+
+class cTSWinProcSimBioPopup : public cTSWinProcPopup, public cITSAnimationOwner {  // guess
+public:
+    cTSWinProcSimBioPopup();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    uint32 mUnknown94[3];  // guess
 };
 
 class cTSTraitBars {  // guess
@@ -428,4 +439,20 @@ bool cTSWinProcPanelPersonality::DoMessage(cIGZMessage2* message) {
         }
     }
     return false;
+}
+
+// The existing symbol name is a guess. This opens the biography popup.
+void cTSWinProcPanelPersonality::HideBioPopup() {
+    if (!GetWin() || !mPerson) return;
+    if (!mFirstBar) {
+        mFirstBar = new cTSWinProcSimBioPopup;
+        if (mFirstBar && !mFirstBar->GetAnimation()->Init())
+            mFirstBar = 0;
+    }
+    if (!mFirstBar) return;
+    cRefLocal<cIGZWin> button(GetWin()->GetChildByID(0x100d));
+    if (button) mFirstBar->GetAnimation()->SetArea(button->GetArea());
+    mFirstBar->SetPerson(mPerson);
+    mFirstBar->GetAnimation()->SetParent(GetWin());
+    mFirstBar->GetAnimation()->Show();
 }

@@ -3,6 +3,7 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -168,20 +169,9 @@ public:
     cRZCriticalSection& mSection;
 };
 
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual void Message03();  // guess
-    virtual uint32 GetType();  // guess
-};
-
 class cIGZWinProc : public cIGZUnknown {  // guess
 public:
     virtual bool DoWinProcMessage(cIGZWin* window, cGZMessage& message);  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cIGZOStream : public cIGZUnknown {  // guess

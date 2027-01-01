@@ -4,13 +4,7 @@
 #include <windows.h>
 
 #include "cRZString.h"
-
-struct cRZRect {
-    long left;
-    long top;
-    long right;
-    long bottom;
-};
+#include "cRZRect.h"
 
 struct cRZSize {
     cRZSize() : w(0), h(0) {}
@@ -227,7 +221,6 @@ public:
 
 extern cIGZPersistResourceManager* gGimexResourceManager;  // guess
 static cIGZGraphicSystem* gGimexGraphicSystem;  // guess
-
 
 class cIGZGimexFactory : public cIGZUnknown {
 public:

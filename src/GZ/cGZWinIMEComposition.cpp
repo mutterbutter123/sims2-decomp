@@ -1,4 +1,5 @@
 #include "cGZWinIMEWindows.h"
+#include "cIGZMessage2.h"
 
 struct cGZIMECompositionStringData {
     const wchar_t* mText;       // guess
@@ -30,8 +31,6 @@ public:
     ~cWinFactoryRef() { Release(); }
     cIGZWinFactory* operator->() const { return static_cast<cIGZWinFactory*>(mPtr); }
 };
-
-class cIGZMessageTarget2 : public cIGZUnknown {};  // guess
 
 class cIGZMessageServer2 : public cIGZUnknown {  // guess
 public:

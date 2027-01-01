@@ -4,6 +4,8 @@
 #include <string>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
 
 enum tWebResult { kWebOk = 0 };  // guess
 enum tWebAssetType {
@@ -11,19 +13,6 @@ enum tWebAssetType {
     kWebAssetLot = 1,     // guess
     kWebAssetObject = 3,  // guess
     kWebAssetPet = 4      // guess
-};
-
-template <class T>
-class cRZAllocator {  // only its string _Tidy is referenced here
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 class cRZSettingKey {  // guess
@@ -47,12 +36,6 @@ public:
 };
 
 class cIGZUnit;
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(class cIGZMessage2* message) = 0;
-};
-
-class cIGZMessage2 : public cIGZUnknown {};
 
 class cIGZMessage2Standard : public cIGZMessage2 {
 public:
@@ -452,6 +435,7 @@ class cTSWebService : public cRZSystemService, public cIGZMessageTarget2, public
 public:
     cTSWebService();
     ~cTSWebService();  // guess
+    static cITSWebService* Create();  // guess
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -484,6 +468,11 @@ public:
     virtual void SetMessageTarget(void* target);
     virtual void* GetMessageTarget();
     virtual void SetLoginDialogGZCLSID(uint32 clsid);
+    virtual void Web09();  // guess
+    virtual void Web11();  // guess
+    virtual void Web12();  // guess
+    virtual void AppendSessionData(cIGZString& url, bool first);  // guess
+    virtual void Web23();  // guess
 
     void SetLastError(tWebResult result);
     bool StateTransition(bool value);
@@ -527,9 +516,9 @@ public:
     uint32 mLoginDialogCLSID;  // guess
     cRZString mPendingUserName;  // guess
     cRZString mPendingPassword;  // guess
+    uint32 mUnknown18C;  // guess: only the size is known
 };
 
-// Not matching yet
 cTSWebService::cTSWebService()
     : cRZSystemService(0x8bfc2f67, 0),
       mpTransport(0),
@@ -1011,4 +1000,8 @@ uint32 cTSWebService::cCheckIfFilesExistOnServerList::Release() {
     if (--mRefCount != 0) return mRefCount;
     delete this;
     return 0;
+}
+
+cITSWebService* cTSWebService::Create() {
+    return new cTSWebService;
 }

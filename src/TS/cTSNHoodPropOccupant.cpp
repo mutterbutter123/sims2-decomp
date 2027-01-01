@@ -2,15 +2,12 @@
 #include <float.h>
 
 #include "IGZUnknown.h"
+#include "cVector3.h"
 
 typedef unsigned char uint8;
 
 struct cVector2 {  // guess
     float x, y;
-};
-
-struct cVector3 {  // guess
-    float x, y, z;
 };
 
 struct cBox3 {  // guess
@@ -233,7 +230,6 @@ public:
     cRefHolder<cITSProductNeighborhoodObject> mProp;  // guess
 };
 
-// Not matching yet
 bool cTSNHoodPropOccupant::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 0x2c0c10c8:

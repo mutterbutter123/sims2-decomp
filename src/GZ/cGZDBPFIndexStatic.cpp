@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "cRZString.h"
+#include "cRZAllocator.h"
 
 struct cGZPersistResourceKey {
     cGZPersistResourceKey() {}
@@ -22,20 +23,6 @@ struct cGZPersistResourceKey {
     uint32 mGroup;
     uint32 mInstance;
     uint32 mInstanceHigh;
-};
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> > tKeyList;
@@ -65,7 +52,7 @@ struct cGZDBPFIndexRecordTGI {  // guess
 
 class cIGZDBPFIndex {
 public:
-    virtual void IndexUnknown00();
+    virtual ~cIGZDBPFIndex() {}
     virtual void IndexUnknown01();
     virtual bool IsEmpty() = 0;
     virtual uint32 GetRecordCount() = 0;
@@ -153,13 +140,11 @@ uint32 cGZDBPFIndexStatic::GetFarthestFileExtent() {
     return extent;
 }
 
-// Not matching yet
 void cGZDBPFIndexStatic::GetTypes(std::set<uint32>& types) {
     for (cGZDBPFIndexRecordTGI& record : mRecords)
         types.insert(record.mKey.mType);
 }
 
-// Not matching yet
 void cGZDBPFIndexStatic::GetGroups(std::set<uint32>& groups) {
     for (cGZDBPFIndexRecordTGI& record : mRecords)
         groups.insert(record.mKey.mGroup);

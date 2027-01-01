@@ -1,25 +1,14 @@
 // cGZWinToolTipMgr: shows and hides the shared tooltip window from messages and a timer.
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
 
 class cIGZFont;
-
-struct cGZMessage {
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
 
 struct tGZTipInfo {  // guess
     uint32 mUnknown00;  // guess
     uint32 mFlags;      // 0x04  guess
     char mUnknown08[0x20];  // guess
     uint32 mID;         // 0x28  guess
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message) = 0;  // guess
 };
 
 class cIGZMessageTarget2 : public cIGZUnknown {  // guess

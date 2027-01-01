@@ -1,5 +1,6 @@
 // cTSUIBridgeRelationshipInfo: relationship data between two neighbours, as the UI sees it.
 #include "IGZUnknown.h"
+#include "cRZString.h"
 
 // guess: member and method names are inferred from behaviour and the Mac version.
 
@@ -46,11 +47,30 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual ~cTSUIBridgeRelationshipInfo();
+    void Reset();  // guess
 
     uint32 mRefCount;  // guess
+    uint32 mField08;  // guess
+    uint32 mField0c;  // guess
+    uint32 mField10;  // guess
+    uint32 mField14;  // guess
+    uint32 mField18;  // guess
+    uint32 mField1c;  // guess
+    uint32 mField20;  // guess
+    uint32 mField24;  // guess
+    uint32 mField28;  // guess
+    uint32 mField2c;  // guess
+    uint16 mField30;  // guess
+    uint16 mField32;  // guess
+    uint32 mField34;  // guess
+    cRZString mStr38;  // guess
+    cRZString mStr58;  // guess
+    cRZString mStr78;  // guess
 };
 
 cTSUIBridgeRelationshipInfo::cTSUIBridgeRelationshipInfo() {}  // guess
+
+cTSUIBridgeRelationshipInfo::~cTSUIBridgeRelationshipInfo() {}
 
 bool cTSUIBridgeRelationshipInfo::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -73,4 +93,22 @@ uint32 cTSUIBridgeRelationshipInfo::Release() {
         return 0;
     }
     return mRefCount;
+}
+
+// guess: field names and order follow the game's store order in Reset.
+// Not matching yet
+void cTSUIBridgeRelationshipInfo::Reset() {
+    mField28 = 0xffffffff;
+    mField1c = 0;
+    mField20 = 0;
+    mField08 = 0;
+    mField0c = 0;
+    mField10 = 0;
+    mField24 = 0;
+    mField2c = 0;
+    mField30 = 0;
+    mField32 = 0x100;
+    mField34 = 0;
+    mField14 = 0;
+    mField18 = 0;
 }

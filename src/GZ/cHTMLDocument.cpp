@@ -1,3 +1,4 @@
+#include "cRZAutoRefCount.h"
 #include <algorithm>
 #include <string>
 #include <vector>
@@ -60,9 +61,18 @@ class cIGZMessageServer2 : public cIGZUnknown {  // guess
 public:
     virtual void Server03();
     virtual void Server04();
-    virtual void Server05();
+    virtual void AddNotification(cIGZMessageTarget2* target, uint32 id);  // guess
     virtual void Server06();
     virtual void MessagePost(cIGZMessage2* message, cIGZMessageTarget2* target);  // guess
+};
+
+class cIGZWWWSystem : public cIGZUnknown {};  // guess
+
+class cMessageServerPtr {  // guess
+public:
+    cMessageServerPtr();
+    ~cMessageServerPtr();
+    cIGZMessageServer2* mPtr;  // guess
 };
 
 class cGZWinHTML {  // guess
@@ -71,7 +81,17 @@ public:
 #define W(n) virtual void Win##n##0(); virtual void Win##n##1(); virtual void Win##n##2(); virtual void Win##n##3(); \
     virtual void Win##n##4(); virtual void Win##n##5(); virtual void Win##n##6(); virtual void Win##n##7(); \
     virtual void Win##n##8(); virtual void Win##n##9();
-    W(0) W(1) W(2) W(3) W(4) W(5) W(6) W(7) W(8) W(9)
+    virtual void Win00();
+    virtual uint32 AddRef();
+    virtual void Win02();
+    virtual void Win03();
+    virtual void Win04();
+    virtual void Win05();
+    virtual void Win06();
+    virtual void Win07();
+    virtual void Win08();
+    virtual void Win09();
+    W(1) W(2) W(3) W(4) W(5) W(6) W(7) W(8) W(9)
 #undef W
     virtual void Win100(); virtual void Win101(); virtual void Win102(); virtual void Win103(); virtual void Win104();
     virtual void Invalidate();  // guess
@@ -192,9 +212,34 @@ public:
     virtual void ResourceHasBeenDownloaded(const void* job);
 
     void AbortAllImageRequests();                // guess
+    bool Init(cGZWinHTML* window, cIGZWWWSystem* www, const cRZString& url,
+              const cRZString& variable, const cRZString& fixed);  // guess
+    void SetURL(const cRZString& url);  // guess
+    bool SetBaseURLInternal(const cRZString& url);  // guess
+    static uint32 sDefaultColor;  // guess
     void ResetDocument();                        // guess
     void SetParseState(long state);              // guess
     bool ParseSGMLDocument();                    // guess
+    bool ParseHead();                            // guess
+    void ParseBody();                            // guess
+    void Unload();                               // guess
+    void ParseA03c24();                          // guess
+    void ParseA05303();                          // guess
+    void ParseA055a5();                          // guess
+    void ParseA05679(long value);                // guess
+    bool SkipScript();                           // guess
+    bool SkipTo(long token);                     // guess
+    bool ParseColumnGroup(long value);           // guess
+    bool SkipAddress(long value);                // guess
+    bool SkipFieldSet(long value);               // guess
+    bool SkipNoScript(long value);               // guess
+    bool SkipObject(long value);                 // guess
+    bool SkipOptGroup(long value);               // guess
+    bool SkipCaption(long value);                // guess
+    bool SkipDir(long value);                    // guess
+    bool SkipMenu(long value);                   // guess
+    void ParseA060e1();                          // guess
+    bool ParseTitle();                           // guess
     void BuildLayout(cRZString& url, cHTMLLayoutRoot* root);  // guess
     void InitTagList();                          // guess
     void FinishLayout();                         // guess
@@ -207,17 +252,23 @@ public:
     uint32 mUnknown0c;                       // guess
     uint32 mUnknown10;                       // guess
     cHTMLLayoutRoot* mRoot;                  // guess
-    uint32 mUnknown18;                       // guess
+    bool mbInitialized;                       // guess
     long mRefCount;                          // guess
     char mUnknown20[9];                      // guess
     bool mbLayoutValid;                      // guess
     cGZWinHTML* mWindow;                     // guess
-    char mUnknown30[0x10];                   // guess
+    cIGZWWWSystem* mWWW;  // guess
+    char mUnknown34[0xc];                   // guess
     cRZString mVariableFontName;             // guess
     unsigned long mVariableFontSize;         // guess
     cRZString mFixedFontName;                // guess
     unsigned long mFixedFontSize;            // guess
-    char mUnknown88[0x80];                   // guess
+    char mUnknown88[0x44];                   // guess
+    std::string mTitle;                      // guess
+    char mUnknownE4[0x10];                   // guess
+    cRZString* mParsedBaseURL;               // guess
+    cRZString* mURL;                         // guess
+    char mUnknownFC[0xc];                    // guess
     std::vector<cHTMLAnchor*> mAnchors;      // guess
     char mUnknown114[0x20];                  // guess
     long mDocumentType;                      // guess
@@ -232,7 +283,7 @@ public:
     unsigned long mPosition;                 // guess
     char mUnknown220[0xc];                   // guess
     unsigned long mFontSizes[7];             // guess
-    cIGZMessageServer2* mMessageServer;      // guess
+    cRZAutoRefCount<cIGZMessageServer2> mMessageServer;      // guess
 };
 
 bool cHTMLDocument::QueryInterface(uint32 id, void** out) {
@@ -270,6 +321,24 @@ void cHTMLDocument::SetBaseURL(const cRZString& url) {
     static_cast<std::string&>(mBaseURL) = url;
 }
 
+void cHTMLDocument::SetURL(const cRZString& url) {
+    if (mURL) {
+        *mURL = url;
+    } else {
+        mURL = new cRZString(url);
+    }
+    SetBaseURLInternal(url);
+}
+
+bool cHTMLDocument::SetBaseURLInternal(const cRZString& url) {
+    if (mParsedBaseURL) {
+        static_cast<std::string&>(*mParsedBaseURL) = url;
+    } else {
+        mParsedBaseURL = new cRZString(url);
+    }
+    return true;
+}
+
 int cHTMLDocument::GetFontSizeTable(unsigned long* sizes, int count) {
     int n = std::min(count, 7);
     std::copy(mFontSizes, mFontSizes + n, sizes);
@@ -302,6 +371,125 @@ bool cHTMLDocument::Reparse() {
 void cHTMLDocument::SetOriginalBaseURL(const cRZString& url) {
     SetBaseURL(url);
     Reparse();
+}
+
+bool cHTMLDocument::ParseHead() {
+    if (mDocumentType == 6)
+        SetParseState(1);
+    for (;;) {
+        switch (mDocumentType) {
+        case 7:
+            return true;
+        case 10:
+            ParseTitle();
+            break;
+        case 12:
+            ParseA03c24();
+            break;
+        case 13:
+            ParseA060e1();
+            break;
+        case 15:
+            ParseA055a5();
+            break;
+        case 16:
+            ParseA05303();
+            break;
+        case 17:
+            break;
+        case 0x39:
+            ParseA05679(0);
+            break;
+        case 0x3c:
+            SkipScript();
+            break;
+        default:
+            Unload();
+            return true;
+        }
+        SetParseState(1);
+    }
+}
+
+bool cHTMLDocument::SkipScript() {
+    cRZString token;
+    return SkipTo(0x3d);
+}
+
+bool cHTMLDocument::SkipTo(long token) {
+    while (mPosition < mBaseURL.size()) {
+        SetParseState(0);
+        if (mDocumentType == token)
+            return true;
+    }
+    return false;
+}
+
+// The game's thunks end in "ret 4", so each takes a 4-byte stack argument
+// (confirmed by the mangled names, e.g. ?SkipObject@...@QAE_NJ@Z).
+bool cHTMLDocument::SkipAddress(long value) {
+    return SkipTo(0x7d);
+}
+
+bool cHTMLDocument::SkipFieldSet(long value) {
+    return SkipTo(0x7b);
+}
+
+bool cHTMLDocument::SkipNoScript(long value) {
+    return SkipTo(0x72);
+}
+
+bool cHTMLDocument::SkipObject(long value) {
+    return SkipTo(0x3a);
+}
+
+bool cHTMLDocument::SkipOptGroup(long value) {
+    return SkipTo(0x52);
+}
+
+bool cHTMLDocument::SkipCaption(long value) {
+    return SkipTo(0x85);
+}
+
+bool cHTMLDocument::SkipDir(long value) {
+    return SkipTo(0x81);
+}
+
+bool cHTMLDocument::SkipMenu(long value) {
+    return SkipTo(0x83);
+}
+
+// The game's function ends in "ret 4" although it uses no stack argument,
+// so it takes a 4-byte parameter that the body ignores.
+bool cHTMLDocument::ParseColumnGroup(long value) {
+    SetParseState(1);
+    while (mDocumentType == 0x86)
+        SetParseState(1);
+    Unload();
+    return true;
+}
+
+bool cHTMLDocument::ParseTitle() {
+    SetParseState(0);
+    if (mDocumentType == 3)
+        mTitle = mText;
+    SetParseState(1);
+    return mDocumentType == 11;
+}
+
+bool cHTMLDocument::ParseSGMLDocument() {
+    mRoot = new cHTMLLayoutRoot(sColor21, sColor22, sColor23);
+    AbortAllImageRequests();
+    if (mDocumentType == 4)
+        SetParseState(0);
+    ParseHead();
+    AbortAllImageRequests();
+    SetParseState(0);
+    ParseBody();
+    SetParseState(1);
+    if (mDocumentType != 5)
+        Unload();
+    return true;
 }
 
 bool cHTMLDocument::ParseHTMLDocument() {
@@ -418,4 +606,28 @@ unsigned long NextPosition(const cRZString& text, unsigned long position) {
 
 bool IsSpaceAt(const cRZString& text, unsigned long position) {
     return IsSpaceCharacter(text.data() + position, text.size() - position);
+}
+
+bool cHTMLDocument::Init(cGZWinHTML* window, cIGZWWWSystem* www, const cRZString& url,
+                         const cRZString& variable, const cRZString& fixed) {
+    if (!mbInitialized) {
+        mbInitialized = true;
+        mMessageServer = cMessageServerPtr().mPtr;
+        mMessageServer->AddNotification(this, 0xae0b7b01);
+        mMessageServer->AddNotification(this, 0xae0b7b00);
+        mWindow = window;
+        mWindow->AddRef();
+        mWWW = www;
+        if (mWWW) mWWW->AddRef();
+        SetURL(url);
+        mCurrentTag.mUnknown20[0] = 1;
+        mCurrentTag.mUnknown20[1] = mFontSizes[3];
+        mCurrentTag.mUnknown20[2] = sDefaultColor;
+        mCurrentTag.mUnknown20[3] = 0;
+        mCurrentTag.mbUnknown30 = false;
+        mCurrentTag.mbUnknown31 = false;
+        if (!variable.empty()) mVariableFontName = variable;
+        if (!fixed.empty()) mFixedFontName = fixed;
+    }
+    return true;
 }

@@ -4,6 +4,7 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -209,11 +210,6 @@ public:
 
 class cIGZMessage2;
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
-
 class cITSOverlayManager : public cIGZUnknown {
 public:
     virtual bool Init() = 0;
@@ -281,7 +277,6 @@ public:
     std::vector<cTSOverlaysToDraw> mToDraw;  // guess
 };
 
-// Not matching yet
 cTSOverlayManager::cTSOverlayManager()
     : mInitialized(false), mDirty(true), mUnknown12(false), mUnknown13(true), mX(0.0f), mY(0.0f), mWidth(0),
       mHeight(0), mScale(0.0f), mInverseScale(0.0f), mNumOverlays(0), mNumDecals(0) {}

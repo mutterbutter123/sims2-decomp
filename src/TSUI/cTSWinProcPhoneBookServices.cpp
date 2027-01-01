@@ -1,36 +1,12 @@
 // cTSWinProcPhoneBookServices: the phone book page that lists the services.
 #include <vector>
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cIGZWin;
+class cITSObject;
 
 class cIGZWinTextBox : public cIGZUnknown {  // guess
 public:
@@ -65,18 +41,18 @@ public:
     virtual void Grid16();
     virtual void Grid17();
     virtual void Grid18();
-    virtual void Grid19();
+    virtual int Grid19(const cRZString& name, uint32& key, int flags, cITSObject* object);  // guess
     virtual void Grid20();
     virtual void Grid21();
-    virtual void Grid22();
+    virtual void Grid22(const cRZString& text, int a, int b, uint32 id);  // guess
     virtual void Grid23();
-    virtual void Grid24();
+    virtual void Grid24(int index);  // guess
     virtual void Grid25();
     virtual void Grid26(int value);  // guess
     virtual void Grid27();
     virtual void Grid28();
     virtual void Grid29();
-    virtual void Grid30();
+    virtual bool Grid30(int row, uint32* out);  // guess
     virtual void Grid31();
     virtual void Grid32();
     virtual void Grid33();
@@ -89,7 +65,7 @@ public:
     virtual void Grid40();
     virtual void SetSelection(int row, int column, int flags, int notify);  // guess
     virtual void Grid42();
-    virtual void Grid43();
+    virtual int Grid43();  // guess
     virtual void Grid44();
     virtual void Grid45();
     virtual void Grid46();
@@ -109,57 +85,6 @@ public:
     virtual void Grid60();
     virtual void RemoveAllRows();                             // guess
     virtual void SortRows(int column, int ascending, int flags);  // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual void Win11();
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void Win20();
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win44();
-    virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetWidth();  // guess
 };
 
 class cTSResourceString : public cRZString {  // guess
@@ -435,7 +360,20 @@ public:
     virtual std::vector<short>* GetServiceList(int index);  // guess
 };
 
-class cITSObject;
+class cITSObject : public cIGZUnknown {  // guess
+public:
+    virtual void Object03(); virtual void Object04(); virtual void Object05(); virtual void Object06(); virtual void Object07();
+    virtual void Object08(); virtual void Object09(); virtual void Object10(); virtual void Object11(); virtual void Object12();
+    virtual void Object13(); virtual void Object14(); virtual void Object15(); virtual void Object16(); virtual void Object17();
+    virtual void Object18(); virtual void Object19(); virtual void Object20(); virtual void Object21(); virtual void Object22();
+    virtual void Object23(); virtual void Object24(); virtual void Object25(); virtual void Object26(); virtual void Object27();
+    virtual void Object28(); virtual void Object29(); virtual void Object30(); virtual void Object31(); virtual void Object32();
+    virtual void Object33(); virtual void Object34(); virtual void Object35(); virtual void Object36(); virtual void Object37();
+    virtual void Object38(); virtual void Object39(); virtual void Object40(); virtual void Object41(); virtual void Object42();
+    virtual void Object43(); virtual void Object44(); virtual void Object45(); virtual void Object46(); virtual void Object47();
+    virtual void Object48();
+    virtual bool GetName(cRZString& name);  // guess
+};
 
 class cITSSelector : public cIGZUnknown {  // guess
 public:
@@ -619,7 +557,9 @@ public:
     virtual void Book37();
 
     cWinPtr<cIGZWin> mWindow;    // guess
-    uint32 mUnknown14[31];       // guess
+    uint32 mUnknown14[22];       // guess
+    uint32 mSelectedService;     // guess
+    uint32 mUnknown70[8];        // guess
     cRZString mSelectedName;     // guess
     uint32 mUnknownB0[26];       // guess
     cITSServiceCaller* mCaller;  // guess
@@ -734,4 +674,17 @@ cITSWinProcPhoneBookDialog* cTSWinProcPhoneBookServices::AsITSWinProcPhoneBookDi
     return this;
 }
 
+uint32 cTSWinProcPhoneBookServices::GetSelectedService() {
+    if (!mList) return 0;
+    int row = mList->Grid43();
+    if (row == -1) return 0;
+    uint32 value;
+    if (mList->Grid30(row, &value)) return value;
+    return 0;
+}
+
 cTSWinProcPhoneBookServices::~cTSWinProcPhoneBookServices() throw() {}  // guess
+
+cITSWinProcPhoneBookServices* CreateTSWinProcPhoneBookServices() {  // guess
+    return new cTSWinProcPhoneBookServices;
+}

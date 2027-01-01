@@ -2,39 +2,15 @@
 // cTSWinProcAdoptPetDialog: the dialog for adopting a pet.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cWinPtr.h"
 
 class cIGZWin;
+class cITSPerson;
 class cITSPet;
 class cRZWinProc4;
 
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
+cITSPerson* LookupSimHandle(int id);  // guess
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -680,6 +656,10 @@ public:
 };
 
 cTSWinProcAdoptPetDialog::~cTSWinProcAdoptPetDialog() {}
+
+cITSPet* cTSWinProcAdoptPetDialog::GetSelectedPet() {
+    return reinterpret_cast<cITSPet*>(LookupSimHandle(mSelected[mTab]));
+}
 
 void cTSWinProcAdoptPetDialog::UpdateButtons() {
     cITSPet* pet = GetSelectedPet();

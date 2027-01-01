@@ -213,3 +213,29 @@ uint32 cTSPiecewiseFunction::RemoveRef() {
     if (mRefCount <= 1) return 0;
     return --mRefCount;
 }
+
+void cTSPiecewiseFunction::AddPoint(const cPoint& point, bool update) {
+    if (mMaxPoints >= 0 && mPoints.size() == mMaxPoints) return;
+    int count = mPoints.size();
+    int index = 0;
+    for (int i = 0; i < count; ++i) {
+        if (mPoints[i].mX == point.mX) return;
+        if (mPoints[i].mX > point.mX) {
+            index = i;
+            break;
+        }
+        index = i + 1;
+    }
+    mPoints.push_back(point);
+    for (int j = count; j >= index + 1; --j) mPoints[j] = mPoints[j - 1];
+    mPoints[index] = point;
+    if (update) Optimize();
+}
+
+void cTSPiecewiseFunction::Optimize() {
+    int count = mPoints.size() - 1;
+    if (mReciprocals.size() < count) mReciprocals.resize(count);
+    for (int i = 0; i < count; ++i) {
+        mReciprocals[i] = 1.0f / (mPoints[i + 1].mX - mPoints[i].mX);
+    }
+}

@@ -1,13 +1,8 @@
 // cTSWinProcSimChooserThumbnail: one sim in the sim chooser.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;  // guess
-    uint32 data;  // guess
-    uint32 data2;  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -427,7 +422,7 @@ public:
     virtual void Person35();
     virtual void Person36();
     virtual void Person37();
-    virtual void Person38();
+    virtual bool Person38();  // guess
     virtual void Person39();
     virtual void Person40();
     virtual void Person41();
@@ -539,6 +534,38 @@ public:
     virtual cITSPerson* GetSelectedPerson();    // guess
 };
 
+class cIGZHousehold : public cIGZUnknown {  // guess
+public:
+    virtual void Household03();
+    virtual void Household04();
+    virtual void Household05();
+    virtual void Household06();
+    virtual void Household07();
+    virtual void Household08();
+    virtual void Household09();
+    virtual void Household10();
+    virtual void Household11();
+    virtual int GetAspirationLevel(cITSPerson* person, bool flag);  // guess
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void SimManager03();
+    virtual cIGZHousehold* GetActiveHousehold();  // guess
+    virtual void SimManager05();
+    virtual void SimManager06();
+    virtual void SimManager07();
+    virtual void SimManager08();
+    virtual void SimManager09();
+    virtual void SimManager10();
+    virtual void SimManager11();
+    virtual void SimManager12();
+    virtual void SimManager13();
+    virtual void SimManager14();
+    virtual cITSFamily* GetActiveFamily();  // guess
+};
+cIGZSimManager* GetSimManager();  // guess
+
 class cITSImageLibrary {  // guess
 public:
     virtual void Library00();
@@ -630,13 +657,6 @@ public:
     uint32 mRefCount;
 };
 
-class cIGZMessage2 : public cIGZUnknown {};  // guess
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;  // guess
-};
-
 class cTerrainMessageRegistration {  // guess
 public:
     ~cTerrainMessageRegistration();
@@ -718,7 +738,7 @@ bool cTSWinProcSimChooserThumbnail::QueryInterface(uint32 id, void** out) {
 }
 
 bool cTSWinProcSimChooserThumbnail::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    if (message.m0 != 0x7ab56431) return cRZWinProc4::DoWinProcMessage(window, message);
+    if (message.mType != 0x7ab56431) return cRZWinProc4::DoWinProcMessage(window, message);
     if (CheckOwnerTree((cITSCatalogOwner*)mWindow.mPtr)) UpdateMood();
     return true;
 }
@@ -760,7 +780,7 @@ bool cTSWinProcSimChooserThumbnail::Shutdown(void* a, void* b) {
 }
 
 bool cTSWinProcSimChooserThumbnail::onCommand(cIGZWin* window, cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData1) {
     case 0x287259f6:
         return onBtnClicked(window, message);
     case 0x287259f0:
@@ -792,7 +812,7 @@ bool cTSWinProcSimChooserThumbnail::onTick(cIGZWin* window) {
 }
 
 bool cTSWinProcSimChooserThumbnail::onBtnClicked(cIGZWin* window, cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData2) {
     case 0x2000:
     case 0x3000:
         if (!mbSelected) {
@@ -815,7 +835,7 @@ bool cTSWinProcSimChooserThumbnail::onBtnClicked(cIGZWin* window, cGZMessage& me
 }
 
 bool cTSWinProcSimChooserThumbnail::onBtnRightClicked(cIGZWin* window, cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData2) {
     case 0x2000:
     case 0x3000: {
         cTSSimulatorMode* mode = GetSimulatorMode();
@@ -860,6 +880,36 @@ void cTSWinProcSimChooserThumbnail::SetSelected(bool selected) {
                 mIconButton->Select();
             else
                 mIconButton->Deselect();
+        }
+    }
+}
+
+void cTSWinProcSimChooserThumbnail::UpdateIcons(bool force) {
+    if (mPerson && mPerson->Person38()) {
+        if (!GetSimManager()) return;
+        if (!GetSimManager()->GetActiveHousehold()) return;
+        bool high = GetSimManager()->GetActiveHousehold()->GetAspirationLevel(mPerson, true) >= 0x4b;
+        if (high != mbHighAspiration || force) {
+            mbHighAspiration = high;
+            if (mMoodMeter) {
+                mMoodMeter->SetFlag(0x20, !force);
+                mMoodMeter->SetFlag(1, mbHighAspiration);
+            }
+            UpdateMood();
+        }
+    } else if (mPerson && mPerson->GetGender()) {
+        mMoodMeter->SetFlag(1, false);
+        UpdateMood();
+    }
+}
+
+void cTSWinProcSimChooserThumbnail::UpdateSelection() {
+    if (mPerson && GetSimManager() && GetSimManager()->GetActiveFamily()) {
+        cRZAutoRefCount<cITSPerson> selected(GetSimManager()->GetActiveFamily()->GetSelectedPerson());
+        if (selected) {
+            SetSelected(selected->GetSimObject()->GetPersonData()->GetInstanceID() == mSimID);
+        } else {
+            SetSelected(false);
         }
     }
 }

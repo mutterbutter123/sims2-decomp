@@ -1,12 +1,10 @@
 // cTSUserToolStairsRailing: the build tool that changes the railings of stairs.
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 struct cRZPoint {
     int x, y;
-};
-
-struct cVector3 {  // guess
-    float x, y, z;
 };
 
 class cIGZMessage2;
@@ -148,11 +146,6 @@ public:
     virtual int GetCursorMode(int unknown);  // guess
 };
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cITSUserTool : public cIGZMessageTarget2 {
 public:
     virtual bool Init(cIGZVariant* args);
@@ -245,7 +238,6 @@ cTSUserToolStairsRailing::cTSUserToolStairsRailing() : mMode(0), mbSide(true), m
     SetPlacementMode(1);
 }
 
-// Not matching yet
 cTSUserToolStairsRailing::~cTSUserToolStairsRailing() throw() {}
 
 uint32 cTSUserToolStairsRailing::GetID() {

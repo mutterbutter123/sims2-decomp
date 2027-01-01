@@ -1,52 +1,10 @@
 // cTSWinProcCollarThumbnail: one pet collar in the collar grid.
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cIGZBuffer : public cIGZUnknown {};  // guess
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void WinUnknown03();
-    virtual void WinUnknown04();
-    virtual void WinUnknown05();
-    virtual void WinUnknown06();
-    virtual void WinUnknown07();
-    virtual void WinUnknown08();
-    virtual void WinUnknown09();
-    virtual void WinUnknown10();
-    virtual void WinUnknown11();
-    virtual void WinUnknown12();
-    virtual void WinUnknown13();
-    virtual void WinUnknown14();
-    virtual void WinUnknown15();
-    virtual void WinUnknown16();
-    virtual void WinUnknown17();
-    virtual void WinUnknown18();
-    virtual void WinUnknown19();
-    virtual void WinUnknown20();
-    virtual void WinUnknown21();
-    virtual void WinUnknown22();
-    virtual void WinUnknown23();
-    virtual void WinUnknown24();
-    virtual void WinUnknown25();
-    virtual void WinUnknown26();
-    virtual void WinUnknown27();
-    virtual void WinUnknown28();
-    virtual void WinUnknown29();
-    virtual void WinUnknown30();
-    virtual void WinUnknown31();
-    virtual void WinUnknown32();
-    virtual void WinUnknown33();
-    virtual void WinUnknown34();
-    virtual void WinUnknown35();
-    virtual void WinUnknown36();
-    virtual void WinUnknown37();
-    virtual void WinUnknown38();
-    virtual void WinUnknown39();
-    virtual void WinUnknown40();
-    virtual void WinUnknown41();
-    virtual void WinUnknown42();
-    virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
-};
 
 class cIGZWinBMP : public cIGZUnknown {  // guess
 public:
@@ -55,40 +13,6 @@ public:
     virtual bool GetImage(uint32 iid, void** out);  // guess
 };
 
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr(T* ptr = 0) : mPtr(ptr) {
-        if (ptr) ptr->AddRef();
-    }
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    cWinPtr& operator=(const cWinPtr& other) {
-        if (&other != this) *this = other.mPtr;
-        return *this;
-    }
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return (void**)&mPtr;
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
     cRZWinProc4();
@@ -172,7 +96,7 @@ void cTSWinProcCollarThumbnail::SetCollar(uint32 index, nTSCASCore::cITSMeshOver
 bool cTSWinProcCollarThumbnail::onAttach(cIGZWin* window, const cGZMessage& message) {
     if (!cTSWinProcGridThumbnail::onAttach(window, message)) return false;
     cWinPtr<cIGZWinBMP> bitmap;
-    mWindow->GetChildAsRecursive(1, 0xc12cea13, bitmap.AsPPVoid());
+    mWindow->GetChildAs(1, 0xc12cea13, bitmap.AsPPVoid());
     if (bitmap) bitmap->GetImage(0x20732180, mImage.AsPPVoid());
     return true;
 }

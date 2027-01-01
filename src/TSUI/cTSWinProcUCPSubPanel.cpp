@@ -1,103 +1,11 @@
 // cTSWinProcUCPSubPanel: the base of the control panel's sub-panels.
-#include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    long data;
-    long data2;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Invalidate();  // guess
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual void Win45();
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetWidth();  // guess
-    virtual int GetHeight();  // guess
-    virtual void Win51();
-    virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Move(int x, int y);  // guess
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual void Win78();
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void SetFlag(uint32 flag, bool value);  // guess
-    virtual void ShowWindow(int value);  // guess
-    virtual void HideWindow();  // guess
-    virtual bool IsVisible();  // guess
-};
+#include "IGZUnknown.h"
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
+    cRZWinProc4();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -126,6 +34,27 @@ public:
     uint32 mRefCount;  // guess
 };
 
+// Owning pointer to a reference-counted interface. The constructor's AddRef
+// call makes default construction potentially throwing, which is why the
+// game's constructor carries __EH_prolog even though the zero-initialization
+// folds the AddRef branch away.
+template <class T>
+class cWinPtr {  // guess
+public:
+    // Not matching yet: no separate game symbol exists; the cWinPtr members
+    // are zero-initialized inline in the recorded ??0cTSWinProcUCPSubPanel@@QAE@XZ match.
+    cWinPtr(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
+    ~cWinPtr() {
+        if (mPtr) mPtr->Release();
+    }
+    cWinPtr& operator=(T* other);
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
+    T* mPtr;
+};
+
 class cITSWinProcUCPSubPanel : public cIGZUnknown {  // guess
 public:
     virtual void Panel03();
@@ -140,6 +69,7 @@ public:
 
 class cTSWinProcUCPSubPanel : public cRZWinProc4, public cITSWinProcUCPSubPanel {
 public:
+    cTSWinProcUCPSubPanel();
     virtual ~cTSWinProcUCPSubPanel();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -149,9 +79,12 @@ public:
     virtual void SetVisible(bool visible);
     virtual bool IsShown();
 
-    cRZAutoRefCount<cIGZUnknown> mTarget;  // guess
-    cRZAutoRefCount<cIGZWin> mWindow;      // guess
+    cWinPtr<cIGZUnknown> mTarget;  // guess
+    cWinPtr<cIGZWin> mWindow;      // guess
 };
+
+cTSWinProcUCPSubPanel::cTSWinProcUCPSubPanel() {
+}
 
 cTSWinProcUCPSubPanel::~cTSWinProcUCPSubPanel() {}  // guess
 

@@ -1,128 +1,40 @@
 // cTSWinProcChooseBreedDialog: the dialog for choosing the breed of a new pet.
 #include "cRZString.h"
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 void GZFillDwords(void* dst, uint32 value, uint32 count);  // guess
 
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
+struct cGZPersistResourceKey {  // guess
+    uint32 mType;
+    uint32 mGroup;
+    uint32 mInstance;
+    uint32 mExtra;
 };
 
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
+class cTSCASPage : public cIGZUnknown {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
+    virtual void Page03();
+    virtual void Page04();
+    virtual void SetState(int state);
+    virtual void Page06();
+    virtual void Page07();
+    virtual void Page08(int value);
+    virtual void Page09();
+    virtual void Page10();
+    virtual void Page11();
+    virtual void Page12();
+    virtual bool GetSelection(cGZPersistResourceKey& key);
+    virtual void SetSelection(const cGZPersistResourceKey& key);
+};
+
+class cCASTabs {  // guess
+public:
+    cTSCASPage* GetSelectedPage();
 };
 
 class cRZWinProc4;
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Close();  // guess
-    virtual void Win06();
-    virtual bool SetWinProc(cRZWinProc4* proc);  // guess
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void RemoveChild(cIGZWin* child);  // guess
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual cIGZWin* GetChildFromID(uint32 id);  // guess
-    virtual cIGZWin* FindChildByID(uint32 id);  // guess
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win44();
-    virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetWidth();  // guess
-    virtual int GetHeight();  // guess
-    virtual void Win51();
-    virtual int GetTop();  // guess
-    virtual void Win53();
-    virtual int GetBottom();  // guess
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void SetSize(int width, int height);  // guess
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Move(int x, int y);  // guess
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual void Win78();
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void SetFlag(uint32 flag, bool value);  // guess
-    virtual void SetVisible(bool visible);  // guess
-    virtual void HideWindow();  // guess
-    virtual void Win86();
-    virtual void Win87();
-    virtual bool IsEnabled();  // guess
-};
 
 class cITSObject : public cIGZUnknown {  // guess
 public:
@@ -180,7 +92,7 @@ public:
     virtual void Editor25();
     virtual void Editor26();
     virtual void Editor27();
-    virtual void Editor28();
+    virtual int Editor28();  // guess
     virtual void Editor29();
     virtual void Editor30();
     virtual void Editor31();
@@ -260,6 +172,8 @@ class cTSUISimEditorBase : public cITSUISimEditor {};  // guess
 
 class cTSUISimEditorLite : public cRZUnknown, public cTSUISimEditorBase {
 public:
+    // Not matching yet
+    cTSUISimEditorBase& AsEditorBase() { return *this; }  // guess
     virtual uint32 GetExitMessageID();                    // guess
     virtual bool Close();                                 // guess
     virtual void Lite05();                                // guess
@@ -312,6 +226,8 @@ public:
     virtual bool OnOk();                      // guess
     virtual bool OnCancel();                  // guess
     void SetButtonState(uint32 id, bool value);  // guess
+    void SetButtonChecked(uint32 id, bool checked);  // guess
+    bool EnableButton(uint32 id, bool enabled);  // guess
 
     cWinPtr<cIGZWin> mDialog;  // guess
 };
@@ -418,6 +334,20 @@ bool cTSWinProcChooseBreedDialog::OnButtonPressed(uint32 id) {
     }
     OnChangeSpecies(species);
     return result;
+}
+
+void cTSWinProcChooseBreedDialog::UpdateButtons() {
+    int species = AsEditorBase().Editor28();
+    SetButtonChecked(0xecc70000, species == 1);
+    SetButtonChecked(0xecc70001, species == 2);
+    SetButtonChecked(0xecc70002, species == 3);
+    bool enabled = false;
+    cTSCASPage* page = reinterpret_cast<cCASTabs*>(mUnknown340)->GetSelectedPage();
+    if (page) {
+        cGZPersistResourceKey key = {0, 0, 0, 0};
+        enabled = page->GetSelection(key);
+    }
+    EnableButton(0x11111111, enabled);
 }
 
 bool cTSWinProcChooseBreedDialog::OnOk() {

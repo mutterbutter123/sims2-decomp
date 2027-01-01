@@ -6,33 +6,8 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
 
 typedef std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > cRZAllocString;  // guess
 
@@ -126,13 +101,6 @@ public:
     virtual void Win87();  // guess
     virtual void Win88();  // guess
     virtual void Win89(cIGZString& text);  // guess
-};
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    long data;
-    uint32 type;
-    long data2;
 };
 
 class cITSProduct : public virtual cIGZUnknown {  // guess
@@ -493,11 +461,6 @@ public:
 };
 cITSDialogSource* GetDialogSource();
 
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
-};
-
 class cIGZMessageTarget2 : public cIGZUnknown {
 public:
     virtual bool DoMessage(cIGZUnknown* message);
@@ -528,6 +491,24 @@ public:
     virtual void AddNotification(cIGZMessageTarget2* target, uint32 id, const cRZAllocString& name, int flags);  // guess
     virtual void Server05();
     virtual void RemoveNotification(cIGZMessageTarget2* target);  // guess
+};
+
+class cITSUnlockLookup {  // guess
+public:
+    virtual void Lookup00(); virtual void Lookup01(); virtual void Lookup02(); virtual void Lookup03();
+    virtual void Lookup04(); virtual void Lookup05(); virtual void Lookup06(); virtual void Lookup07();
+    virtual void Lookup08(); virtual void Lookup09(); virtual void Lookup10(); virtual void Lookup11();
+    virtual void Lookup12(); virtual void Lookup13(); virtual void Lookup14(); virtual void Lookup15();
+    virtual void Lookup16(); virtual void Lookup17(); virtual void Lookup18(); virtual void Lookup19();
+    virtual void Lookup20(); virtual void Lookup21(); virtual void Lookup22(); virtual void Lookup23();
+    virtual void Lookup24(); virtual void Lookup25(); virtual void Lookup26(); virtual void Lookup27();
+    virtual void Lookup28(); virtual void Lookup29(); virtual void Lookup30(); virtual void Lookup31();
+    virtual void Lookup32(); virtual void Lookup33(); virtual void Lookup34(); virtual void Lookup35();
+    virtual void Lookup36();
+    virtual void* Lookup37(cITSObjectDefinition** definition, uint32 id, int flag);  // guess
+    virtual void Lookup38(); virtual void Lookup39(); virtual void Lookup40(); virtual void Lookup41();
+    virtual void Lookup42();
+    virtual void* Lookup43(cITSObjectDefinition** definition);  // guess
 };
 
 class cITSProperty {  // guess
@@ -1230,7 +1211,7 @@ void cTSWinProcCatalog::HideThumbnail(cThumbnailItem& item) {
 }
 
 bool cTSWinProcCatalog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData2) {
     case 0x8003:
         return OnHover();
     case 0x3001:
@@ -1244,7 +1225,7 @@ bool cTSWinProcCatalog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
 
 bool cTSWinProcCatalog::onThumbnailClicked(cIGZWin* window, cGZMessage& message) {
     cTSWinProcGrid::onThumbnailClicked(window, message);
-    SelectProduct(message.data, message.data2 == 0, true);
+    SelectProduct(message.mData1, message.mData3 == 0, true);
     return false;
 }
 
@@ -1303,7 +1284,7 @@ uint32 cTSWinProcCatalog::GetSliderContainerImageID() {
 }
 
 bool cTSWinProcCatalog::DoMessage(cGZMessage& message) {
-    if (message.m0 != 0x5ab4fe71) return false;
+    if (message.mType != 0x5ab4fe71) return false;
     if ((GetSimulatorMode()->GetMode() == 4 || GetSimulatorMode()->GetMode() == 3) && mOwner && mOwner->IsShown()) {
         for (uint32 i = 0; i < mItemCount; i++) {
             if (mItems[i].second) {
@@ -2184,7 +2165,6 @@ void cTSWinProcCatalog::SetThumbnailID(cThumbnailItem& item, uint32 id) {
     }
 }
 
-// Not matching yet
 void cTSWinProcCatalog::SetSelectedProduct(cITSProduct* product) {
     if (product) {
         uint32 i;
@@ -2199,4 +2179,18 @@ void cTSWinProcCatalog::SetSelectedProduct(cITSProduct* product) {
 void cTSWinProcCatalog::SetCommunityLotMode(bool enabled) {
     SetToolMode(enabled);
     if (!enabled) ShowPage(0, true);
+}
+
+bool cTSWinProcCatalog::IsUnlocked(cITSObjectDefinition* definition) {
+    cITSObjectDefinition* object = definition;
+    if (!object) return false;
+    if (!object->GetValue(0x10)) return true;
+    if (!m190.mPtr) return false;
+    uint32 id = object->GetValue(0xca);
+    uint32 a = *(uint32*)((cITSUnlockLookup*)m190.mPtr)->Lookup37(&definition, id, 1);
+    uint32 b = *(uint32*)((cITSUnlockLookup*)m190.mPtr)->Lookup43(&definition);
+    if (a != b) return true;
+    a = *(uint32*)((cITSUnlockLookup*)mBinInfo.mPtr)->Lookup37(&definition, id, 1);
+    b = *(uint32*)((cITSUnlockLookup*)mBinInfo.mPtr)->Lookup43(&definition);
+    return a != b;
 }

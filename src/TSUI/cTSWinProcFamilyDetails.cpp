@@ -1,88 +1,11 @@
 // cTSWinProcFamilyDetails: the family panel with a thumbnail for each member.
 #include <vector>
 #include "IGZUnknown.h"
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cIGZBuffer;
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void WinUnknown03();
-    virtual void WinUnknown04();
-    virtual void WinUnknown05();
-    virtual void WinUnknown06();
-    virtual void WinUnknown07();
-    virtual void WinUnknown08();
-    virtual void WinUnknown09();
-    virtual void WinUnknown10();
-    virtual void WinUnknown11();
-    virtual void WinUnknown12();
-    virtual void WinUnknown13();
-    virtual void WinUnknown14();
-    virtual void WinUnknown15();
-    virtual void WinUnknown16();
-    virtual void WinUnknown17();
-    virtual void WinUnknown18();
-    virtual void WinUnknown19();
-    virtual void WinUnknown20();
-    virtual void WinUnknown21();
-    virtual void WinUnknown22();
-    virtual void WinUnknown23();
-    virtual void WinUnknown24();
-    virtual void WinUnknown25();
-    virtual void WinUnknown26();
-    virtual void WinUnknown27();
-    virtual void WinUnknown28();
-    virtual void WinUnknown29();
-    virtual void WinUnknown30();
-    virtual void WinUnknown31();
-    virtual void WinUnknown32();
-    virtual void WinUnknown33();
-    virtual void WinUnknown34();
-    virtual void WinUnknown35();
-    virtual void WinUnknown36();
-    virtual void WinUnknown37();
-    virtual void WinUnknown38();
-    virtual void WinUnknown39();
-    virtual void WinUnknown40();
-    virtual void WinUnknown41();
-    virtual void WinUnknown42();
-    virtual void WinUnknown43();
-    virtual void WinUnknown44();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void WinUnknown46();
-    virtual void WinUnknown47();
-    virtual void WinUnknown48();
-    virtual void WinUnknown49();
-    virtual void WinUnknown50();
-    virtual void WinUnknown51();
-    virtual void WinUnknown52();
-    virtual void WinUnknown53();
-    virtual void WinUnknown54();
-    virtual void WinUnknown55();
-    virtual void WinUnknown56();
-    virtual void WinUnknown57();
-    virtual void WinUnknown58();
-    virtual void WinUnknown59();
-    virtual void WinUnknown60();
-    virtual void WinUnknown61();
-    virtual void WinUnknown62();
-    virtual void WinUnknown63();
-    virtual void WinUnknown64();
-    virtual void WinUnknown65();
-    virtual void WinUnknown66();
-    virtual void WinUnknown67();
-    virtual void WinUnknown68();
-    virtual void WinUnknown69();
-    virtual void WinUnknown70();
-    virtual void WinUnknown71();
-    virtual void WinUnknown72();
-    virtual void WinUnknown73();
-    virtual void WinUnknown74();
-    virtual void WinUnknown75();
-    virtual void WinUnknown76();
-    virtual void WinUnknown77();
-    virtual uint32 GetID();  // guess
-};
 
 class cIGZWinBMP : public cIGZUnknown {  // guess
 public:
@@ -234,40 +157,6 @@ public:
     T* mPtr;
 };
 
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr(T* ptr = 0) : mPtr(ptr) {
-        if (ptr) ptr->AddRef();
-    }
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    cWinPtr& operator=(const cWinPtr& other) {
-        if (&other != this) *this = other.mPtr;
-        return *this;
-    }
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return (void**)&mPtr;
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
     cRZWinProc4();
@@ -359,7 +248,7 @@ bool cTSWinProcFamilyDetails::onAttach(cIGZWin* window, const cGZMessage& messag
             }
         }
         cWinPtr<cIGZWinBMP> view;
-        if (mWindow->GetChildAs(0xc200, 0x5386d516, view.AsPPVoid())) {
+        if (mWindow->GetChildAsRecursive(0xc200, 0x5386d516, view.AsPPVoid())) {
             if (GetCOM()->GetClassObject(0x4bdf049e, 0x6bdf04ba, mCamera.AsPPVoid())) {
                 mCamera->SetMode(0);
                 mCamera->SetLeft(-100);

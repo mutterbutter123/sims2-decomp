@@ -3,13 +3,8 @@
 #include <unordered_map>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cRZRect.h"
 
 class cIGZWin;
 
@@ -18,6 +13,8 @@ bool ReleaseManageExtra(cIGZUnknown* window, int result);  // guess
 struct cFamilyTreeEvent {  // guess
     uint32 mUnknown00[6];
     cIGZWin* mWindow;  // guess
+    uint32 mUnknown1c[2];  // guess
+    cIGZWin* mOwner;  // guess
 };
 
 struct cFamilyTreeMessage {  // guess
@@ -25,16 +22,9 @@ struct cFamilyTreeMessage {  // guess
     cFamilyTreeEvent* mEvent;  // guess
 };
 
-struct cRZRect {  // guess
-    int mLeft;    // guess
-    int mTop;     // guess
-    int mRight;   // guess
-    int mBottom;  // guess
-};
-
 class cIGZWin : public cIGZUnknown {  // guess
 public:
-    virtual void Win03();
+    virtual bool DoMessage(cGZMessage& message);  // guess
     virtual void Win04();
     virtual void Win05();
     virtual void Win06();
@@ -118,6 +108,8 @@ public:
     virtual void SetVisible(bool visible);  // guess
     virtual void HideWindow();  // guess
 };
+
+void GetWindowData(cIGZWin* window, uint32 key, uint32* out);  // guess
 
 // Owning pointer for a local interface reference.
 template <class T>
@@ -268,6 +260,7 @@ public:
     virtual void SetupFamilyTree() = 0;                       // guess
     virtual void Reset() = 0;                                 // guess
     virtual void SetDragFlag(bool drag, cIGZWin* window) = 0;  // guess
+    virtual void Tree09(uint32 first, uint32 second) = 0;     // guess
 };
 
 class cIGZFamilySim : public cIGZUnknown {  // guess
@@ -339,7 +332,7 @@ public:
     void SendMsg(cIGZWin* window, uint32 a, uint32 b, cITSWinProcFamilyTree* c, uint32 d);  // guess
 
     static void OnMessageA();  // guess
-    static void OnMessageB();  // guess
+    static bool OnMessageB(cIGZWin* window, cGZMessage* message, cTSWinProcFamilyTree* tree);  // guess
     static bool OnMessageC(uint32 id, cFamilyTreeMessage* message, cTSWinProcFamilyTree* tree);  // guess
     static void OnMessageD();  // guess
     static void OnMessageE();  // guess
@@ -472,6 +465,21 @@ bool cTSWinProcFamilyTree::HandleButtonExit(cIGZWin* window, uint32 id) {
 
 bool cTSWinProcFamilyTree::OnMessageC(uint32 id, cFamilyTreeMessage* message, cTSWinProcFamilyTree* tree) {
     if (tree) tree->SetDragFlag(false, message->mEvent->mWindow);
+    return true;
+}
+
+bool cTSWinProcFamilyTree::OnMessageB(cIGZWin* window, cGZMessage* message, cTSWinProcFamilyTree* tree) {
+    cFamilyTreeEvent* event = reinterpret_cast<cFamilyTreeEvent*>(message->mData1);
+    if (event->mOwner == window) {
+        uint32 first = 0;
+        uint32 second = 0;
+        GetWindowData(event->mWindow, 0xdb661d9, &first);
+        GetWindowData(event->mOwner, 0xdb661d9, &second);
+        tree->Tree09(first, second);
+        cGZMessage done = {0x14, 0, 0, 0};
+        window->DoMessage(done);
+    }
+    if (tree) tree->SetDragFlag(false, event->mWindow);
     return true;
 }
 

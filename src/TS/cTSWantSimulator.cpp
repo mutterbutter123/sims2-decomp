@@ -7,6 +7,7 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 // The engine's allocator for standard containers.
 template <class T>
@@ -943,11 +944,6 @@ public:
 
 class cIGZMessage2;
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
-
 class cITSDataContainer : public cIGZUnknown {
 public:
     virtual void ContainerUnknown03();
@@ -1478,7 +1474,6 @@ int cTSWantSimulator::ForwardA() {
     return mForward->Forward05();
 }
 
-// Not matching yet
 void cTSWantSimulator::Unknown45(short id) {
     if (!id) return;
     std::map<short, long>& pending = *reinterpret_cast<std::map<short, long>*>(mUnknownF8 + 4);
@@ -1680,7 +1675,6 @@ int cTSWantSimulator::GetAspirationLevelN(cITSPerson* person) {
     return result;
 }
 
-
 cTSPersonWants* cTSWantSimulator::GetPersonWants(short id) {
     std::map<short, int>::iterator it = mPeople.find(id);
     if (it != mPeople.end()) return (cTSPersonWants*)it->second;
@@ -1700,8 +1694,6 @@ void cTSWantSimulator::AddDefaultMemory(short id) {
         store->AddMemory(want);
     }
 }
-
-
 
 bool WantCompare::operator()(cITSWantInstance* a, cITSWantInstance* b) const {
     uint32 typeA = a->GetType();
@@ -1749,6 +1741,7 @@ void cTSWantSimulator::Unknown46(short id) {
     mUnknown104 = !mUnknown104;
 }
 
+// Not matching yet: one argument push is ordered differently.
 void cTSWantSimulator::Unknown31(cITSPerson* person, int value) {  // guess
     short amount = value / 10;
     short current = person->GetData(0xa1, 1);
@@ -1793,7 +1786,6 @@ void GetTunableSkills(std::set<short>* skills) {
 bool WantScoreGreater(cITSWantInstance* a, cITSWantInstance* b) {  // guess
     return a->WantUnknown25() > b->WantUnknown25();
 }
-
 
 void cTSWantSimulator::ScoreCandidates(cITSPerson* person, std::vector<cITSWantInstance*>& candidates) {
     for (std::vector<cITSWantInstance*>::iterator it = candidates.begin(); it != candidates.end(); ++it) {
@@ -1898,16 +1890,12 @@ int cTSWantSimulator::Unknown43(int ageStage, int score) {
     } else {
         value = 0;
     }
-    int minValue = -1000;
-    int maxValue = 16000;
-    if (thresholds.size() != 0) {
-        minValue = thresholds[0];
-        if (thresholds.size() >= 7) maxValue = thresholds[6];
-    }
-    if (value < minValue) value = minValue;
-    if (value > maxValue) value = maxValue;
-    if (value < -327680) value = -327680;
-    if (value > 327670) value = 327670;
+    int minValue = thresholds.size() != 0 ? thresholds[0] : -1000;
+    int maxValue = thresholds.size() > 6 ? thresholds[6] : 16000;
+    value = value < minValue ? minValue : value;
+    value = value > maxValue ? maxValue : value;
+    if (value < -327680) return -327680;
+    if (value > 327670) return 327670;
     return value;
 }
 

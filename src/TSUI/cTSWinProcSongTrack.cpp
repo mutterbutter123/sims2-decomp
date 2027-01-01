@@ -4,103 +4,10 @@
 #include <vector>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 typedef unsigned long long uint64;
-
-struct cGZMessage {  // guess
-    uint32 mType;  // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void IGZWin_3();
-    virtual void IGZWin_4();
-    virtual void IGZWin_5();
-    virtual void IGZWin_6();
-    virtual void IGZWin_7();
-    virtual void IGZWin_8();
-    virtual void IGZWin_9();
-    virtual void IGZWin_10();
-    virtual cIGZWin* GetMainWindow();  // guess
-    virtual void IGZWin_12();
-    virtual void IGZWin_13();
-    virtual void IGZWin_14();
-    virtual void IGZWin_15();
-    virtual void IGZWin_16();
-    virtual void IGZWin_17();
-    virtual void IGZWin_18();
-    virtual void IGZWin_19();
-    virtual void IGZWin_20();
-    virtual void IGZWin_21();
-    virtual void IGZWin_22();
-    virtual void IGZWin_23();
-    virtual void IGZWin_24();
-    virtual void IGZWin_25();
-    virtual void IGZWin_26();
-    virtual void IGZWin_27();
-    virtual void IGZWin_28();
-    virtual void IGZWin_29();
-    virtual void IGZWin_30();
-    virtual void IGZWin_31();
-    virtual void IGZWin_32();
-    virtual void IGZWin_33();
-    virtual void IGZWin_34();
-    virtual void IGZWin_35();
-    virtual void IGZWin_36();
-    virtual void IGZWin_37();
-    virtual void IGZWin_38();
-    virtual cIGZWin* GetChildWindow(uint32 id);  // guess
-    virtual void IGZWin_40();
-    virtual void IGZWin_41();
-    virtual void IGZWin_42();
-    virtual void IGZWin_43();
-    virtual void IGZWin_44();
-    virtual void IGZWin_45();
-    virtual void IGZWin_46();
-    virtual void IGZWin_47();
-    virtual void IGZWin_48();
-    virtual void IGZWin_49();
-    virtual int GetH();  // guess
-    virtual int GetX();  // guess
-    virtual int GetY();  // guess
-    virtual void IGZWin_53();
-    virtual void IGZWin_54();
-    virtual void IGZWin_55();
-    virtual void IGZWin_56();
-    virtual void IGZWin_57();
-    virtual void IGZWin_58();
-    virtual void IGZWin_59();
-    virtual void IGZWin_60();
-    virtual void IGZWin_61();
-    virtual void IGZWin_62();
-    virtual void IGZWin_63();
-    virtual void IGZWin_64();
-    virtual void IGZWin_65();
-    virtual void Move(int x, int y);  // guess
-    virtual void IGZWin_67();
-    virtual void IGZWin_68();
-    virtual void IGZWin_69();
-    virtual void IGZWin_70();
-    virtual void IGZWin_71();
-    virtual void IGZWin_72();
-    virtual void IGZWin_73();
-    virtual void IGZWin_74();
-    virtual void IGZWin_75();
-    virtual void IGZWin_76();
-    virtual void IGZWin_77();
-    virtual uint32 GetID();  // guess
-    virtual void IGZWin_79();
-    virtual void IGZWin_80();
-    virtual void IGZWin_81();
-    virtual void IGZWin_82();
-    virtual void SetFlag(uint32 flag, int value);  // guess
-    virtual void SetShowing(int value);  // guess
-    virtual void Update();  // guess
-    virtual bool IsVisible();  // guess
-};
 
 class cIGZWinSlider : public cIGZUnknown {  // guess
 public:
@@ -126,6 +33,7 @@ struct sTrack {
     uint32 mType;  // guess
     uint64 mListID;  // guess
     bool mEnabled;  // guess
+    bool mUnknown39;  // guess
 };
 
 // Owning pointer whose copies add a reference.
@@ -261,6 +169,7 @@ public:
 
 class cRZWinProc4 : public cIGZWinProc {
 public:
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -301,8 +210,6 @@ public:
     virtual void SetUnknownFlag(bool value) = 0;  // guess
 };
 
-class cIGZMessageTarget : public cIGZUnknown {};
-
 class cITSSongTrackItem : public cIGZUnknown {  // guess
 public:
     virtual void ITSSongTrackItem_3();
@@ -327,11 +234,12 @@ public:
 class cTSWinProcSongTrack : public cRZWinProc4, public cITSWinProcSongTrack,
                             public cIGZMessageTarget {
 public:
+    cTSWinProcSongTrack();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool DoWinProcMessage(cIGZWin* window, cGZMessage& message);
-    virtual ~cTSWinProcSongTrack();
+    virtual ~cTSWinProcSongTrack() throw();
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
@@ -369,17 +277,24 @@ public:
     uint32 mVisibleCount;  // guess
     char mUnknown34[0x14];  // guess
     cRZAutoRefCount<cIGZWinSlider> mSlider;  // guess
-    int mUnknown4C;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown4C;  // guess
     cRZAutoRefCount<cIGZWin> mTrackPanel;  // guess
-    char mUnknown54[0xc];  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown54;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown58;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown5C;  // guess
     int mSpacing;  // guess
     int mSelected;  // guess
     uint64 mListID;  // guess
     bool mFlag70;  // guess
 };
 
-// Not matching yet
-cTSWinProcSongTrack::~cTSWinProcSongTrack() {}
+cTSWinProcSongTrack::cTSWinProcSongTrack()
+    : mWindow(0), mPosition(0), mVisibleCount(6),
+      mSlider(0), mUnknown4C(0), mTrackPanel(0),
+      mUnknown54(0), mUnknown58(0), mUnknown5C(0),
+      mSpacing(5), mSelected(0), mListID(0), mFlag70(false) {}
+
+cTSWinProcSongTrack::~cTSWinProcSongTrack() throw() {}
 
 bool cTSWinProcSongTrack::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -408,12 +323,12 @@ bool cTSWinProcSongTrack::onAttach(cIGZWin* window, const cGZMessage& message) {
             old->Release();
         }
         ConfigureSlider(mWindow, 0x299, 0x4b42da53, (void**)&mSlider.mPtr);
-        mTrackPanel = mWindow->GetChildWindow(0x297);
+        mTrackPanel = mWindow->FindChildByID(0x297);
         TrackItem first;
         if (CreateTrack(mWindow, first)) mItems.push_back(first);
         if (first.first && mTrackPanel) {
-            int panelHeight = mTrackPanel->GetH();
-            int itemHeight = first.first->GetH();
+            int panelHeight = mTrackPanel->GetHeight();
+            int itemHeight = first.first->GetHeight();
             mVisibleCount = (panelHeight - mSpacing) / (itemHeight + mSpacing);
             if (mVisibleCount < 1) mVisibleCount = 1;
         }
@@ -460,7 +375,7 @@ bool cTSWinProcSongTrack::CreateTrack(cIGZWin* parent, TrackItem& item) {
     if (trackItem) {
         cRZAutoRefCount<cRZWinProc4> winProc;
         if (trackItem->QueryInterface(0x22e85d8e, (void**)winProc.AsPPObj()) &&
-            (mWindow->GetMainWindow()->GetID() == 0x800600
+            (mWindow->GetParentWindow()->GetID() == 0x800600
                  ? LoadWindow(0x49060f07, (int)parent, winProc, 0, 1)
                  : LoadWindow(0x49060f04, (int)parent, winProc, 0, 1))) {
             item.first = trackItem->AsIGZWin();
@@ -533,7 +448,7 @@ void cTSWinProcSongTrack::SwitchTrackPanelPosition(int position) {
             if (count % mVisibleCount) pages++;
         }
         if (pages > 1) {
-            mSlider->AsIGZWin()->SetShowing(1);
+            mSlider->AsIGZWin()->ShowWindow(1);
             mSlider->SetMinimum(0, 1);
             mSlider->SetMaximum(pages, 1);
             mSlider->SetPageSize(1, 1);
@@ -587,24 +502,23 @@ void cTSWinProcSongTrack::LoadTrackList(uint64 list) {
 }
 
 void cTSWinProcSongTrack::SetX(int x) {
-    mWindow->Move(x, mWindow->GetY());
+    mWindow->SetPosition(x, mWindow->GetTop());
 }
 
-// Not matching yet
 void cTSWinProcSongTrack::Refresh() {
-    int step = 25;
     int x = 0;
     int y = 0;
+    int step = 25;
     if (mTrackPanel) {
-        x = mTrackPanel->GetX();
-        y = mTrackPanel->GetY();
-        mTrackPanel->Update();
-        step = (mTrackPanel->GetH() - mSpacing) / mVisibleCount;
+        x = mTrackPanel->GetLeft();
+        y = mTrackPanel->GetTop();
+        mTrackPanel->HideWindow();
+        step = (mTrackPanel->GetHeight() - mSpacing) / mVisibleCount;
     }
     y += mSpacing;
     for (uint32 i = 0; i < mVisibleCount; i++) {
         if (mItems[i].first) {
-            mItems[i].first->Move(x, y);
+            mItems[i].first->SetPosition(x, y);
             y += step;
         }
     }

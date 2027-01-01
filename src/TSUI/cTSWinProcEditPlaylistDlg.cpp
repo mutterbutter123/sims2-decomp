@@ -6,29 +6,13 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-template <class T>
-class cRZAllocator {  // guess
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
+#include "cWinPtr.h"
 
 class cIGZWin;
 class cRZWinProc4;
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
 
 class cRZColor {  // guess
 public:
@@ -589,41 +573,10 @@ public:
 extern uint32 kMaxPlaylistTracks;  // guess
 extern uint32 kEditPlaylistScriptID;  // guess
 
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-// Not matching yet
-    T* operator->() const { return mPtr; }
-// Not matching yet
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
-
-class cIGZMessage2 : public cIGZUnknown {};  // guess
-
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
     virtual void Message03();
     virtual uint32 GetType();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;  // guess
 };
 
 class cIGZWinProc : public cIGZUnknown {};  // guess

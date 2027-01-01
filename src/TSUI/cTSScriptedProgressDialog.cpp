@@ -165,7 +165,6 @@ bool cTSScriptedProgressDialog::QueryInterface(uint32 id, void** out) {
     return cGZWin::QueryInterface(id, out);
 }
 
-// Not matching yet
 cTSScriptedProgressDialog::~cTSScriptedProgressDialog() {
     cGZWin::Shutdown();
 }

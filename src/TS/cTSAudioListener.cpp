@@ -2,12 +2,10 @@
 #include <stdlib.h>
 
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 extern "C" long AtomicAdd(long* value, long amount);
-
-struct cVector3 {  // guess
-    float x, y, z;
-};
 
 class cLogStream {  // guess
 public:
@@ -62,12 +60,6 @@ public:
     cIGZUnknown* mPtr;
 };
 
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
-    virtual uint32 GetType();  // guess
-};
-
 class cTerrainMessageRegistration {
 public:
     void Attach(class cIGZMessageTarget2* target, int flags);
@@ -99,11 +91,6 @@ public:
     virtual void SetServiceRunning(bool running);
     virtual bool Init();
     virtual bool Shutdown();
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cIArguments {  // guess

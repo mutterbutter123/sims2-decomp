@@ -1,5 +1,6 @@
 // cTSWinProcWallChooser: the popup that picks how walls are shown.
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
 
 struct cRZRect {  // guess
     bool PtInRect(long x, long y) const;
@@ -139,13 +140,6 @@ public:
 cTSSimulatorMode* GetSimulatorMode();
 void SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);
 void ReleaseManageExtra(cIGZUnknown* object, int flags);
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:

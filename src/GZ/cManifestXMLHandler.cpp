@@ -115,16 +115,25 @@ bool cManifestXMLHandler::StartElement(const char* name, const char** attributes
     return true;
 }
 
-// Not matching yet
 bool cManifestXMLHandler::Characters(const char* text, uint32 length) {
     if (!mStack.empty()) {
         cManifestElement& element = mStack.back();
         switch (element.mType) {
         case 1:
+            element.mText.append(cRZString(text, length));
+            break;
         case 0:
             element.mText.append(cRZString(text, length));
             break;
         }
     }
     return true;
+}
+
+long cManifestXMLHandler::GetElementType(const char* name) {
+    long type = 0;
+    std::map<int, long>::iterator it = mTagMap.find(reinterpret_cast<const int&>(name));
+    if (it != mTagMap.end())
+        type = it->second;
+    return type;
 }

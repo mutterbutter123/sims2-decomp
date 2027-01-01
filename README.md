@@ -21,10 +21,10 @@ For documentation fixes, skip the claim and game setup.
 <!-- progress -->
 | | Matched | Total | Progress |
 |---|---:|---:|---:|
-| Code (bytes) | 1,370,527 | 12,186,414 | **11.25%** |
-| Functions | 16,590 | 63,993 | 25.92% |
+| Code (bytes) | 1,814,573 | 12,179,054 | **14.90%** |
+| Functions | 21,511 | 65,147 | 33.02% |
 
-Functions matched from contributor source: 16,164. Public library source: 426 functions.
+Functions matched from contributor source: 21,085. Public library source: 426 functions.
 <!-- /progress -->
 
 The [progress page](https://mutterbutter123.github.io/sims2-decomp/) updates after a successful build on `main`. If these totals change, a checked pull request synchronizes the table and progress history. That update can take a few minutes or wait until the maintainer's reviewer is online.
@@ -41,6 +41,7 @@ Early, but the compiler and its settings are confirmed on real gameplay, interfa
 | Profile | Main options | Where |
 |---|---|---|
 | `cpp` | `/O2 /EHsc` | Much of the gameplay code, including the SimAntics scripting engine |
+| `cpp_ob1` | `/O2 /Ob1 /EHsc` | Scene graph, animation and other gameplay code. Only functions marked `inline` or written in the class are inlined |
 | `cpp_size` | `/O1 /Oi /EHsc` | Much of the game's interface code, some gameplay |
 | `cpp_noeh` | `/O2`, no exceptions | Speed-optimised engine classes (`cGZ*`, `cRZ*`) |
 | `cpp_size_noeh` | `/O1 /Oi`, no exceptions | Most other engine classes, including the window controls |

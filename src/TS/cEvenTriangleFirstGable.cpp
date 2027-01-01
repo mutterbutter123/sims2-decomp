@@ -1,10 +1,7 @@
 #include <algorithm>
 #include <vector>
 #include "IGZUnknown.h"
-
-struct cVector3 {  // guess
-    float x, y, z;
-};
+#include "cVector3.h"
 
 class cFlagSet {
 public:

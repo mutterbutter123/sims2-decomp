@@ -43,20 +43,25 @@ If the compiler reports that a path is too long, add `"toolchain": "C:/ts2-toolc
 ## Match a function
 
 1. Pick a candidate with `python tools/claim.py list`. The offline `ts2.py next` command ignores reservations.
+   For the quickest matches, `python tools/ts2.py repeats --solved` lists open functions with the same shape as a matched one, and names the source to follow. Add `--loose` to include functions that differ only in constants and offsets, and leave out `--solved` for repeated shapes that nobody has solved yet: one solution there opens up all its copies.
+   The lists hide the functions in `config/skipped.txt`. The project leaves those alone, so don't match, reserve or describe them.
 2. Reserve it as described above. Replace the example address and symbols below with yours.
-3. Read it: `python tools/ts2.py show a0123450`
-4. Write it in `src/`, then compare: `python tools/ts2.py try src/file.cpp FunctionName a0123450`
-5. Record it, using the compiler's decorated name that `try` prints: `python tools/ts2.py add src/file.cpp "?Name@@YAXXZ=a0123450"`
+3. Read it: `python tools/ts2.py show a0123450`. The first lines name matched functions of the same shape, if there are any. Read those sources first.
+4. Write it in `src/`, then compare: `python tools/ts2.py try src/file.cpp FunctionName a0123450`. Add `--diff` to see which instructions differ. Keep that output on your computer.
+5. Record it, using the compiler's decorated name that `try` prints: `python tools/ts2.py add src/file.cpp "?Name@@YAXXZ=a0123450"`. This also records the jump stubs the compiler makes for your class, so don't write or claim those. Use `--no-stubs` if someone else reserved one.
 
    Choose the settings with `--profile`:
 
    | What you see | Profile |
    |---|---|
    | Starts on an address ending in 0 | `cpp`, or `cpp_noeh` for engine classes (`cGZ*`, `cRZ*`) |
+   | Starts on an address ending in 0, and calls a small function of the same file that `cpp` would merge into it. Or it builds a `cRZString` from more than 15 characters and the allocation is written out | `cpp_ob1` |
    | Any other address, or `pop ecx` used to clean up after a call | `cpp_size`, or `cpp_size_noeh` for engine classes |
    | Web or sound class where even tiny functions start with `push ebp; mov ebp, esp` | `cpp_size_noeh_fp` |
 
-   If the function uses `fs:[0]`, it handles exceptions, so it needs `cpp` or `cpp_size` whatever its class.
+   If the function uses `fs:[0]`, it handles exceptions, so it needs `cpp`, `cpp_ob1` or `cpp_size` whatever its class.
+
+   A file recorded with `cpp` can switch to `cpp_ob1`: `python tools/ts2.py add src/file.cpp "NAME=ADDRESS" --profile cpp_ob1`. The tool refuses unless every recorded function still matches and at least one is added. No other settings of an existing file can change.
 6. Run `python tools/check.py`, then open a pull request.
 
 Stuck on a few bytes? See the [matching notes](docs/matching-notes.md) and
@@ -261,7 +266,9 @@ Most held pull requests miss one of these points. Maintainer rounds follow them 
 7. **No game data:** no disassembly or executable bytes, also not in issues, comments or automatic notes.
    Leave `config/fingerprints.csv` alone and report wrong function boundaries in an issue.
 8. **Reservations stay open** until the merge closes them. Give one up with `python tools/claim.py release NUMBER`.
-9. **Run the check** and fix what it reports: `python tools/preflight.py --submit NUMBER ...`. Read its warnings.
+9. **Tidy, then run the check.** `python tools/tidy.py` removes unused classes, wrong "Not matching yet" labels and byte
+   order marks. Commit, run `python tools/preflight.py --submit NUMBER ...`, and fix what it reports. Read its warnings.
+   It also stops on `throw()` that the game's destructor doesn't call for, unsorted config files and oversized batches.
 10. **If your pull request is held,** fix the cause on the same branch before pushing again.
 
 If a reservation was closed too early, reserve the function again with `python tools/claim.py start ADDRESS` and put the
@@ -343,10 +350,16 @@ By opening a pull request you dedicate your own contribution to the public domai
 
 - Never commit or post game files, machine code or disassembly, not even one line of it in a comment. Describe it in words.
 - No leaked source or confidential material, and no code copied from projects whose licence doesn't allow it. Names, types and method order from public sources are fine; say where they came from.
-- No inline assembly, raw bytes or tricks to steer the compiler: no `volatile`, `noexcept`, `throw()`, `goto`, pragmas or `noinline`. The one exception is `throw()` on a destructor, when the game's destructor calls `__EH_prolog` and yours doesn't (see [matching notes](docs/matching-notes.md)). GitHub's check refuses the rest; test with `python tools/check_rules.py`.
+- No inline assembly, raw bytes or tricks to steer the compiler: no `volatile`, `noexcept`, `throw()`, `goto`, pragmas or `noinline`. There are two exceptions, both explained in the [matching notes](docs/matching-notes.md): `throw()` on a destructor, when the game's destructor calls `__EH_prolog` and yours doesn't, and `volatile` on one field, `mRefCount` in `include/cAbstractBehaviorTypeT.h`. GitHub's check refuses the rest; test with `python tools/check_rules.py`.
 - No invented functions. If a function only matches when the file has a helper that the game doesn't, it isn't matched yet. An empty constructor marked `// guess` is fine when it only makes the compiler emit a class's tables.
 - Name source files with letters, digits, `_` and `-` only, such as `Gimex_size.cpp`, not `Gimex.size.cpp`. Use plain ASCII inside them.
 - Real functions that don't match yet may stay in the source with a `// Not matching yet` comment. Don't record them.
-- Use the shared types in `include/` where they exist, and never copy the string class into a source file. Many existing files still declare their own interfaces; moving those into shared headers is welcome.
+- Use the shared types in `include/` where they exist, and never copy the string class into a source file. The most common ones are:
+  - `IGZUnknown.h`, `cRZString.h`, `cRZAutoRefCount.h`: base interface, strings, reference pointer
+  - `cGZMessage.h`, `cIGZMessage2.h`: messages and their targets
+  - `cIGZWin.h`: the window interface with every slot; name an unnamed slot there when you learn what it does
+  - `cWinPtr.h`, `cRZRect.h`, `cVector3.h`, `cRZAllocator.h`: window pointer, rectangle, vector, container allocator
+
+  Some files still declare their own versions, because the shared one doesn't match there yet. Moving them over is welcome if every recorded function still matches.
 - Mark guessed names with `// guess`.
 - `tools/`, `.github/`, the fingerprints, compiler settings and progress files are changed by maintainers. If `add` corrects a function boundary in `config/fingerprints.csv`, open an issue with the address.

@@ -1,11 +1,10 @@
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: member and method names here are inferred from behaviour and from the Mac version.
 
 class cITSAudioEventModifier : public cIGZUnknown {};
-
-class cIGZMessageTarget2 : public cIGZUnknown {};
 
 class cEventModifierBase : public cITSAudioEventModifier, public cIGZMessageTarget2 {
 public:

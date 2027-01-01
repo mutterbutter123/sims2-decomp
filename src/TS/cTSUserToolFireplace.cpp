@@ -5,6 +5,8 @@
 #include <unordered_map>
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
+#include "cVector3.h"
 
 template <class T>
 class cRefHolder {  // guess
@@ -23,9 +25,54 @@ public:
     T* mPtr;
 };
 
-struct cVector3 {  // guess
-    float x, y, z;
+class cITSObject;
+
+class cTSWantMessage {  // guess
+public:
+    cTSWantMessage();
+    static void* operator new(size_t size);
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Msg03();
+    virtual uint32 GetType();
+    virtual void SetType(uint32 type);
+    virtual void Msg06();
+    virtual void Msg07();
+    virtual bool Msg08();
+    virtual int Msg09();
+    virtual cITSObject* Msg10();
+    virtual void SetSource(uint32 id);
+    virtual void Msg12();
+    virtual bool Msg13();
+    virtual void Msg14();
+    virtual cITSObject* Msg15();
+    virtual void SetData(int data);
+    int mData[10];
 };
+
+class cTSMessageServer {  // guess
+public:
+    virtual void Server00();
+    virtual void Server01();
+    virtual void Server02();
+    virtual void Server03();
+    virtual bool Post(cTSWantMessage* message, int flags);
+};
+cTSMessageServer* GetMessageServer();
+
+struct cMessageRef {  // guess
+    // Not matching yet
+    cMessageRef(cTSWantMessage* p) : mPtr(p) {
+        if (mPtr) mPtr->AddRef();
+    }
+    // Not matching yet
+    ~cMessageRef() {
+        if (mPtr) mPtr->Release();
+    }
+    cTSWantMessage* mPtr;
+};
+
 struct cRZPoint { int x, y; };
 struct cTSLocation;  // guess
 class cTSUserToolHost : public cIGZUnknown {  // guess
@@ -241,11 +288,6 @@ class cComposite : public cIGZUnknown {  // guess
 public:
     virtual void C03(); virtual void C04(); virtual void C05();
     virtual cCompositePart* GetRoot();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cITSUserTool : public cIGZMessageTarget2 {
@@ -678,4 +720,24 @@ bool IsFireplaceObject(cITSObject* object) {
     int type;
     if (!object || !GetObjectInfo(object, &first, &second, &type)) return false;
     return type == 4;
+}
+
+void cTSUserToolFireplace::RemoveTileOutlines() {
+    for (int i = 0, n = (int)mObjects.size(); i < n; i++) {
+        mObjects[i]->Clear();
+        mObjects[i]->Shutdown();
+    }
+    mObjects.clear();
+    mMap1ac.clear();
+    mMap1cc.clear();
+}
+
+void cTSUserToolFireplace::UpdateTileOutlines() {
+    cMessageRef message(new cTSWantMessage);
+    if (message.mPtr) {
+        message.mPtr->SetType(0xac4dffc4);
+        message.mPtr->SetSource(0x492def1c);
+        message.mPtr->SetData(0);
+        GetMessageServer()->Post(message.mPtr, 0);
+    }
 }

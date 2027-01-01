@@ -1,11 +1,7 @@
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 class cIGZMessage2;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSRouteManager : public cIGZMessageTarget2 {
 public:

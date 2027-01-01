@@ -2,6 +2,7 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cGZMessage.h"
 
 class cIGZWin;
 class cITSSimDescription : public cIGZUnknown {  // guess
@@ -46,13 +47,6 @@ public:
     virtual bool GetName(cIGZString* name);  // guess
 };
 
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
 #define WIN_V(n) virtual void Win##n();
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -93,7 +87,7 @@ public:
     WIN_V(245) WIN_V(246) WIN_V(247) WIN_V(248) WIN_V(249) WIN_V(250) WIN_V(251) WIN_V(252)
     WIN_V(253) WIN_V(254) WIN_V(255) WIN_V(256) WIN_V(257) WIN_V(258) WIN_V(259) WIN_V(260)
     WIN_V(261) WIN_V(262) WIN_V(263) WIN_V(264)
-    virtual void Call424(uint32 value);
+    virtual std::vector<uint16>* Call424(uint32 value);  // guess
 };
 #undef WIN_V
 
@@ -115,14 +109,14 @@ public:
     virtual void List16();
     virtual void List17();
     virtual void List18();
-    virtual void List19();
-    virtual void List20();
+    virtual int GetRowCount();  // guess
+    virtual void AddRow(void* image, void* data, uint32 id, int flags);  // guess
     virtual void List21();
     virtual void List22();
     virtual void List23();
-    virtual void List24();
+    virtual void SetCellText(int row, const cIGZString& text, uint32* style, int column, void* data);  // guess
     virtual void List25();
-    virtual void List26();
+    virtual void ClearRows(bool redraw);  // guess
     virtual void List27();
     virtual void List28();
     virtual void List29();
@@ -137,9 +131,27 @@ public:
     virtual void List38();
     virtual void List39();
     virtual void List40();
-    virtual void List41();
+    virtual void SelectRow(int row, bool select, bool notify, bool scroll);  // guess
     virtual void List42();
     virtual int GetSelection();                         // guess
+    virtual void List44();
+    virtual void List45();
+    virtual void List46();
+    virtual void List47();
+    virtual void List48();
+    virtual void List49();
+    virtual void List50();
+    virtual void List51();
+    virtual void List52();
+    virtual void List53();
+    virtual void List54();
+    virtual void List55();
+    virtual void List56();
+    virtual void List57();
+    virtual void List58();
+    virtual int GetFirstRow();  // guess
+    virtual void List60();
+    virtual void RefreshRows();  // guess
 };
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
@@ -194,6 +206,13 @@ void RegisterNotification(cIGZWin* window, uint32 id, void* data);  // guess
 void ReleaseManageExtra(cIGZUnknown* object, int extra);  // guess
 bool SetWindowVisible(cIGZWin* window, uint32 id, bool visible);  // guess
 
+class cTSResourceString : public cRZString {  // guess
+public:
+    cTSResourceString(uint32 table, uint32 index, uint32 group, uint32 type);  // guess
+    uint32 mUnknown20[5];  // guess
+};
+
+bool GetJobTitle(void* description, void* title);  // guess
 void SetWindowCaption(cIGZWin* window, uint32 id, const cIGZString& caption);
 
 class cITSObjectDialog : public cIGZUnknown {  // guess
@@ -236,6 +255,7 @@ public:
     void SetupColumn(cIGZWin* window, uint32 id, int column);  // guess
     bool CreateControls();                                     // guess
     bool FindCandidates();                                     // guess
+    void LoadCandidates();  // guess
     void UpdateButtons();                                      // guess
     void UpdateList();                                         // guess
     void ShowSim(uint32 id);                                   // guess
@@ -265,6 +285,15 @@ public:
     cRZAutoRefCount<cITSSimDescription> mDescription;    // guess
     uint32 mUnknownb0;                                   // guess
 };
+
+void cTSWinProcFindRoommateDialog::LoadCandidates() {
+    mCandidates.clear();
+    if (!mSelected) return;
+    std::vector<uint16>* list = mSelected->Call424(0);
+    if (!list) return;
+    if (list->empty()) return;
+    mCandidates.assign(list->begin(), list->end());
+}
 
 // The original destructor uses the shared exception prologue.
 cTSWinProcFindRoommateDialog::~cTSWinProcFindRoommateDialog() throw() {}
@@ -525,4 +554,44 @@ bool cTSWinProcFindRoommateDialog::OnOk() {
     ReleaseManageExtra(mWindow, 1);
     mUnknown94 = 2;
     return true;
+}
+
+void cTSWinProcFindRoommateDialog::ShowInfo() {
+    cRZString title;
+    if (mDescription && !GetJobTitle(mDescription, &title))
+        title = cTSResourceString(0x88, 8, 0x7f96c284, 0x2026960b);
+    cRZString caption;
+    if (!title.empty()) {
+        const cIGZString& format = mNotification;
+        caption.Sprintf(format.ToChar(), title.ToChar());
+    }
+    SetWindowCaption(mWindow, 0x1002, caption);
+}
+
+void cTSWinProcFindRoommateDialog::UpdateButtons() {
+    if (!mList) return;
+    LoadCandidates();
+    mList->ClearRows(true);
+    cIGZSimManager2* mgr = GetSimManager()->GetSimManager2();
+    if (!mgr) return;
+    for (auto it = mCandidates.begin(); it != mCandidates.end(); ++it) {
+        uint32 id = *it;
+        cITSSimDescription* sim = mgr->GetSimDescription(id, 1);
+        if (sim) {
+            mList->AddRow(0, 0, id, 0);
+            cRZString name;
+            sim->GetName(&name);
+            int row = mList->GetRowCount() - 1;
+            mList->SetCellText(row, name, mUnknown1c, 0, 0);
+        }
+    }
+    if (mList->GetRowCount()) {
+        mList->RefreshRows();
+        int row = mList->GetFirstRow();
+        mList->SelectRow(row, true, true, false);
+    }
+}
+
+cITSWinProcFindRoommateDialog* CreateTSWinProcFindRoommateDialog() {  // guess
+    return new cTSWinProcFindRoommateDialog;
 }

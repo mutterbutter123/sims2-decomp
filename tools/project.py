@@ -21,6 +21,10 @@ def local(key):
 TOOLCHAIN = pathlib.Path(os.environ.get("TS2_TOOLCHAIN") or local("toolchain") or ROOT / "toolchain")
 
 
+# Existing files may only move between these settings, and only if they keep every match and gain some.
+SWITCHES = {("cpp", "cpp_ob1")}
+
+
 def load(name):
     return json.loads((CONFIG / name).read_text(encoding="utf8"))
 
@@ -32,6 +36,11 @@ def save(name, value):
 def load_index():
     with open(CONFIG / "fingerprints.csv", newline="", encoding="utf8") as f:
         return {int(r["address"], 16): (int(r["size"]), r["code"], r["refs"]) for r in csv.DictReader(f)}
+
+
+def skipped():
+    """Functions the project leaves alone (config/skipped.txt). Work lists hide them; progress still counts them as open."""
+    return {int(s, 16) for s in (CONFIG / "skipped.txt").read_text(encoding="utf8").splitlines() if s and not s.startswith("#")}
 
 
 def save_index(index):

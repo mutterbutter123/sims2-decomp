@@ -1,13 +1,8 @@
 // cTSWinProcPanelRewards: the rewards sub-panel of the control panel.
 #include <set>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    long data;
-    long data2;
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -19,7 +14,7 @@ public:
     virtual void Win08();
     virtual void Win09();
     virtual void Win10();
-    virtual void Win11();
+    virtual cIGZWin* Win11();  // guess
     virtual void Win12();
     virtual void Win13();
     virtual void Win14();
@@ -35,7 +30,7 @@ public:
     virtual void Win24();
     virtual void Win25();
     virtual void Win26();
-    virtual void Win27();
+    virtual void Win27(int a, int b);  // guess
     virtual void Win28();
     virtual void Win29();
     virtual void Win30();
@@ -158,11 +153,6 @@ public:
     uint32 mUnknown0c[2];  // guess
 };
 
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZUnknown* message);
-};
-
 class cTSSimulator;
 class cTerrainMessageRegistration {
 public:
@@ -183,11 +173,36 @@ class cITSRewardSubPanel : public cIGZUnknown {  // guess
 public:
     virtual void Child03();
     virtual void SetExpanded(bool expanded);  // guess
-    virtual void Child05();
+    virtual void Child05(int value);  // guess
     virtual void SelectItem(int index);  // guess
     virtual bool IsChecked();  // guess
     virtual bool IsActive();  // guess
 };
+
+class cTSRewardsCatalogPart {  // guess
+public:
+    virtual void Part00();
+    virtual void Part01();
+    virtual void Part02();
+    virtual void Part03();
+    virtual void Part04();
+    virtual void Part05();
+};
+
+class cTSRewardsCatalogView {  // guess
+public:
+    virtual void View00();
+    virtual void View01();
+    virtual void View02();
+    virtual cTSRewardsCatalogPart* GetPart();
+};
+
+class cTSWinProcInventoryPanelBase {  // guess
+public:
+    void ClearItems();
+};
+
+void SendNotification(cIGZWin* window, uint32 a, uint32 b, uint32 c, uint32 d);  // guess
 
 class cITSRewardsCatalog : public cIGZUnknown {  // guess
 public:
@@ -236,9 +251,9 @@ public:
     virtual void Catalog45();
     virtual void Catalog46();
     virtual void SetReady(bool ready);  // guess
-    virtual void Catalog48();
+    virtual bool Catalog48();  // guess
     virtual void Catalog49();
-    virtual void Catalog50();
+    virtual void Catalog50(uint16 id);  // guess
     virtual void Catalog51();
     virtual void Catalog52();
     virtual void Catalog53();
@@ -247,8 +262,22 @@ public:
     virtual void Catalog56();
     virtual void Catalog57();
     virtual void SetOwnerID(bool visible, uint16 id);  // guess
-    void SetCurrentOwner(bool visible, uint16 id);  // guess
+    void SetCurrentOwner(bool visible, uint16 id);
     void SelectReward(long id);  // guess
+
+private:
+    void OnOwnerOpen();   // guess: work done when this catalog becomes the owner
+    void OnOwnerClose();  // guess: work done when this catalog stops being the owner
+
+    void RefreshOwnerState();         // guess
+    unsigned char mPad04[4];          // 0x04
+    cTSRewardsCatalogView mView;      // 0x08
+    unsigned char mPad0c[0x48];       // 0x0c
+    cIGZWin* mpWindow54;              // 0x54
+    unsigned char mPad58[0x120];      // 0x58
+    bool mbCurrentOwner;              // 0x178: whether this catalog is the current owner
+    unsigned char mPad179[0x17];      // 0x179
+    cTSRewardsCatalogView* mpView190; // 0x190
 };
 
 class cTSSimulatorListener {  // guess
@@ -259,6 +288,93 @@ public:
     virtual void Listener03();
     virtual void SaveValue(uint32 id, long value);  // guess
 };
+
+class cITSUndoManager : public cIGZUnknown {  // guess
+public:
+    virtual void Undo03();
+    virtual void Undo04();
+    virtual void Undo05();
+    virtual void Undo06();
+    virtual void Undo07();
+    virtual bool CanUndo();  // slot 8 (0x20)  guess
+    virtual bool CanRedo();  // slot 9 (0x24)  guess
+};
+
+class cITSShoppingCart : public cIGZUnknown {  // guess
+public:
+    virtual void Cart03();
+    virtual void Cart04();
+    virtual void Cart05();
+    virtual void Cart06();
+    virtual void Cart07();
+    virtual void Cart08();
+    virtual void Cart09();
+    virtual void Cart10();
+    virtual void Cart11();
+    virtual void Cart12();
+    virtual void Cart13();
+    virtual void Cart14();
+    virtual void Cart15();
+    virtual void Cart16();
+    virtual void Cart17();
+    virtual void Cart18();
+    virtual void Cart19();
+    virtual void Cart20();
+    virtual void Cart21();
+    virtual void Cart22();
+    virtual void Cart23();
+    virtual void Cart24();
+    virtual void Cart25();
+    virtual void Cart26();
+    virtual void Cart27();
+    virtual void Cart28();
+    virtual void Cart29();
+    virtual void Cart30();
+    virtual void Cart31();
+    virtual void Cart32();
+    virtual void Cart33();
+    virtual void Cart34();
+    virtual void Cart35();
+    virtual void Cart36();
+    virtual void Cart37();
+    virtual void Cart38();
+    virtual void Cart39();
+    virtual void Cart40();
+    virtual void Cart41();
+    virtual void Cart42();
+    virtual void Cart43();
+    virtual void Cart44();
+    virtual void Cart45();
+    virtual void Cart46();
+    virtual void Cart47();
+    virtual void Cart48();
+    virtual void Cart49();
+    virtual void Cart50();
+    virtual void Cart51();
+    virtual void Cart52();
+    virtual void Cart53();
+    virtual void Cart54();
+    virtual void Cart55();
+    virtual void Cart56();
+    virtual void Cart57();
+    virtual void Cart58();
+    virtual void Cart59();
+    virtual void Cart60();
+    virtual void Cart61();
+    virtual void Cart62();
+    virtual void Cart63();
+    virtual void Cart64();
+    virtual void Cart65();
+    virtual void Cart66();
+    virtual void Cart67();
+    virtual void Cart68();
+    virtual void Undo();  // guess
+    virtual void Redo();  // guess
+    virtual bool CanUndo();  // guess
+    virtual bool CanRedo();  // guess
+};
+
+bool SetWindowVisible(cIGZWin* window, uint32 id, bool visible);  // guess
 
 class cTSSimulatorMode {  // guess
 public:
@@ -309,7 +425,7 @@ public:
     virtual void Sim44();
     virtual void Sim45();
     virtual void Sim46();
-    virtual void Sim47();
+    virtual cITSUndoManager* GetUndoManager();  // guess
     virtual void SetRewardsEnabled(bool enabled);  // guess
     virtual void PlaceReward(uint32 id, bool inventory);  // guess
 };
@@ -365,7 +481,7 @@ public:
     cRZAutoRefCount<cITSRewardSubPanel> mCareerPanel;  // guess
     cRZAutoRefCount<cITSRewardSubPanel> mRewardsPanel;  // guess
     cRZAutoRefCount<cITSRewardSubPanel> mInventoryPanel;  // guess
-    cRZAutoRefCount<cIGZUnknown> mButtonPanel;  // guess
+    cRZAutoRefCount<cIGZWin> mButtonPanel;  // guess
 };
 
 cTSWinProcPanelRewards::cTSWinProcPanelRewards() {}  // guess
@@ -383,7 +499,7 @@ bool cTSWinProcPanelRewards::QueryInterface(uint32 id, void** out) {
 // Not matching yet
 bool cTSWinProcPanelRewards::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (CheckOwnerTree((cITSCatalogOwner*)window) && IsReady()) {
-        switch (message.m0) {
+        switch (message.mType) {
         case 0xcdb87338:
             if (mObjectPanel) {
                 bool checked = mObjectPanel->IsChecked();
@@ -420,12 +536,12 @@ bool cTSWinProcPanelRewards::Shutdown(cIGZWin* window, cGZMessage& message) {
 }
 
 bool cTSWinProcPanelRewards::onCommand(cIGZWin* window, cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData1) {
     case 0xef792723:
         if (mMode == 3) ShowAddToInventory(0, 0);
         break;
     case 0x8dacdcaf:
-        SelectTab(message.data2 ? message.data : 0, message.data2 != 0);
+        SelectTab(message.mData3 ? message.mData2 : 0, message.mData3 != 0);
         break;
     case 0x708d9e24:
         if (mMode == 4) RefreshUndoRedoStatus();
@@ -434,7 +550,7 @@ bool cTSWinProcPanelRewards::onCommand(cIGZWin* window, cGZMessage& message) {
         if (mMode == 3 && CheckWindowChild(GetWin(), 0x16000000)) {
             cRZAutoRefCount<cITSRewardsCatalog> catalog;
             if (mRewardsPanel && mRewardsPanel->QueryInterface(0xd25193b6, (void**)catalog.AsPPObj()))
-                catalog->SelectReward(message.data);
+                catalog->SelectReward(message.mData2);
             ShowRewards(mMode, false);
         }
         break;
@@ -552,6 +668,17 @@ void cTSWinProcPanelRewards::RefreshButtons() {
     if (GetWin()) Rewards().UpdateButtons(mExpanded, true);
 }
 
+void cTSWinProcPanelRewards::ShowAddToInventory(int a, int b) {
+    if (mMode != 3 || !IsReady()) return;
+    if (mObjectPanel) mObjectPanel->Child05(0);
+    if (mCareerPanel) mCareerPanel->Child05(0);
+    if (mRewardsPanel) mRewardsPanel->Child05(0);
+    if (!mButtonPanel) return;
+    mButtonPanel->Win27(a, b);
+    Rewards().UpdateButtons(mExpanded, false);
+    UpdateThumbnailButton(GetWin(), 0x16000000, true, false);
+}
+
 void cTSWinProcPanelRewards::SelectTab(long id, bool clearSelection) {
     if (IsReady()) {
         SetButtonEnabled(GetWin(), 0x70000000, id == 0);
@@ -564,4 +691,54 @@ void cTSWinProcPanelRewards::SelectTab(long id, bool clearSelection) {
     if (mObjectPanel) mObjectPanel->SelectItem(-1);
     if (mCareerPanel) mCareerPanel->SelectItem(-1);
     if (mRewardsPanel) mRewardsPanel->SelectItem(-1);
+}
+
+void cITSRewardsCatalog::SetCurrentOwner(bool visible, uint16 id) {
+    if (visible != mbCurrentOwner) {
+        mbCurrentOwner = visible;
+        if (visible) {
+            Catalog50(id);
+            OnOwnerOpen();
+        } else {
+            OnOwnerClose();
+            Catalog50(0);
+        }
+    }
+}
+
+void cITSRewardsCatalog::OnOwnerOpen() {
+    if (mpWindow54) {
+        if (mpView190) mpView190->GetPart()->Part05();
+        RefreshOwnerState();
+    }
+    mView.GetPart();
+    if (mpWindow54 && Catalog48()) {
+        SendNotification(mpWindow54->Win11(), 3, 0xef792723, 0, 0);
+    }
+    Catalog57();
+}
+
+void cITSRewardsCatalog::OnOwnerClose() {
+    if (mpView190) mpView190->GetPart()->Part05();
+    reinterpret_cast<cTSWinProcInventoryPanelBase*>(this)->ClearItems();
+    Catalog55();
+}
+
+void cTSWinProcPanelRewards::RefreshUndoRedoStatus() {
+    bool undo = false;
+    bool redo = false;
+    if (mMode == 4) {
+        if (mInventoryPanel) {
+            cRZAutoRefCount<cITSShoppingCart> cart;
+            if (mInventoryPanel->QueryInterface(0x5089e376, (void**)cart.AsPPObj())) {
+                undo = cart->CanUndo();
+                redo = cart->CanRedo();
+            }
+        }
+    } else if (GetSimulatorMode() && GetSimulatorMode()->GetUndoManager()) {
+        undo = GetSimulatorMode()->GetUndoManager()->CanUndo();
+        redo = GetSimulatorMode()->GetUndoManager()->CanRedo();
+    }
+    SetWindowVisible(GetWin(), 0x80000000, mEnabled && undo);
+    SetWindowVisible(GetWin(), 0x90000000, mEnabled && redo);
 }

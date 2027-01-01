@@ -5,10 +5,7 @@
 
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
-
-struct cRZRect {  // guess
-    long left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 struct cGZBufferColorType {
     enum eColorType { kColorType0, kColorType1, kColorType2, kColorType3, kColorType4,
@@ -257,8 +254,8 @@ struct cTransientCompare {  // guess
 
 inline uint32 BufferSize(cIGZBuffer* buffer) {  // guess
     const cRZRect& area = buffer->GetArea();
-    int width = area.right - area.left;
-    int height = area.bottom - area.top;
+    int width = area.mRight - area.mLeft;
+    int height = area.mBottom - area.mTop;
     return buffer->GetBytesPerPixel() * height * width;
 }
 

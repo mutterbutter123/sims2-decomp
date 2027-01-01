@@ -1,32 +1,9 @@
 // cTSToolTipManager: shows and hides tool tips.
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual void Win11();
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void Win20();
-    virtual bool DeleteChild(cIGZWin* child);  // guess
-};
-
-class cIGZMessageTarget : public cIGZUnknown {};  // guess
 
 class cIGZWinToolTipMgr : public cIGZMessageTarget {
 public:

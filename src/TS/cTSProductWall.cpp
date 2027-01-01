@@ -1,5 +1,6 @@
 // cTSProductWall: a wall product.
 #include "IGZUnknown.h"
+#include "cRZString.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -94,7 +95,7 @@ public:
     virtual void PartitionUnknown7();  // guess
     virtual void CloneProduct(cTSProductPartition* other);
 
-    char mUnknown108[0x50];  // guess
+    char mUnknown108[0x30];  // guess
 };
 
 class cITSProductWall : public virtual cITSProductPartition {
@@ -113,14 +114,25 @@ public:
     virtual void SetThickness(long thickness);
     virtual void CloneProduct(cTSProductWall* other);
 
-    char mUnknown158[4];  // guess
+    cRZString mDefaultPatternName;  // guess
+    long mThickness;                // guess
 };
 
 // guess: stands in for the constructor, so that the vtable and ??_G are emitted
 cTSProductWall::cTSProductWall() {}
 
+cTSProductWall::~cTSProductWall() {}
+
 void cTSProductWall::CloneProduct(cTSProductWall* other) {
     cTSProductPartition::CloneProduct(other);
     other->SetThickness(Thickness());
     other->SetDefaultPatternName(DefaultPatternName());
+}
+
+bool cTSProductWall::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x9da4246) return cTSProductPartition::QueryInterface(id, out);
+    *out = static_cast<cITSProductWall*>(this);
+    AddRef();
+    return true;
 }

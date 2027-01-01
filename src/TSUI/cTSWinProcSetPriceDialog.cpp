@@ -3,13 +3,7 @@
 #include <stdlib.h>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
 
 struct cRZRect;
 
@@ -30,7 +24,7 @@ public:
 class cIGZWin : public cIGZUnknown {  // guess
 public:
     virtual void Win03();
-    virtual void Win04();
+    virtual void Win04(cIGZString* text);  // guess
     virtual void Win05();
     virtual void Win06();
     virtual void SetWinProc(cIGZUnknown* proc);  // guess
@@ -190,6 +184,201 @@ public:
     T* mPtr;
 };
 
+class cIImageSource : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* AsIGZWin();  // guess
+    virtual void SetImage(cIGZUnknown* image);  // guess
+};
+
+class cITSPicturedKey : public cIGZUnknown {  // guess
+public:
+    virtual void Key03();
+    virtual void Key04();
+    virtual void Key05();
+    virtual void Key06();
+    virtual void Key07();
+    virtual void Key08();
+    virtual void Key09();
+    virtual void Key10();
+    virtual void Key11();
+    virtual void Key12();
+    virtual void Key13();
+    virtual void Key14();
+    virtual void Key15();
+    virtual void Key16();
+    virtual void Key17();
+    virtual void Key18();
+    virtual void Key19();
+    virtual void Key20();
+    virtual void Key21();
+    virtual void Key22();
+    virtual void Key23();
+    virtual void Key24();
+    virtual void Key25();
+    virtual void Key26();
+    virtual void Key27();
+    virtual uint32 GetPictureID();  // guess
+};
+
+class cITSPicturedObject : public cIGZUnknown {  // guess
+public:
+    virtual void Pictured03();
+    virtual void Pictured04();
+    virtual void Pictured05();
+    virtual void Pictured06();
+    virtual void Pictured07();
+    virtual void Pictured08();
+    virtual void Pictured09();
+    virtual void Pictured10();
+    virtual void Pictured11();
+    virtual void Pictured12();
+    virtual void Pictured13();
+    virtual void Pictured14();
+    virtual void Pictured15();
+    virtual void Pictured16();
+    virtual void Pictured17();
+    virtual void Pictured18();
+    virtual void Pictured19();
+    virtual void Pictured20();
+    virtual void Pictured21();
+    virtual void Pictured22();
+    virtual void Pictured23();
+    virtual void Pictured24();
+    virtual void Pictured25();
+    virtual void Pictured26();
+    virtual void Pictured27();
+    virtual void Pictured28();
+    virtual void Pictured29();
+    virtual void Pictured30();
+    virtual void Pictured31();
+    virtual void Pictured32();
+    virtual void Pictured33();
+    virtual void Pictured34();
+    virtual void Pictured35();
+    virtual void Pictured36();
+    virtual void Pictured37();
+    virtual void Pictured38();
+    virtual void Pictured39();
+    virtual void Pictured40();
+    virtual void Pictured41();
+    virtual void Pictured42();
+    virtual void Pictured43();
+    virtual void Pictured44();
+    virtual void Pictured45();
+    virtual void Pictured46();
+    virtual void Pictured47();
+    virtual void Pictured48();
+    virtual void Pictured49();
+    virtual void Pictured50();
+    virtual void Pictured51();
+    virtual void Pictured52();
+    virtual void Pictured53();
+    virtual void Pictured54();
+    virtual void Pictured55();
+    virtual void Pictured56();
+    virtual void Pictured57();
+    virtual void Pictured58();
+    virtual void Pictured59();
+    virtual void Pictured60();
+    virtual cITSPicturedKey* GetKey();  // guess
+    virtual void Pictured62();
+    virtual void Pictured63();
+    virtual void Pictured64();
+    virtual void Pictured65();
+    virtual void Pictured66();
+    virtual void Pictured67();
+    virtual void Pictured68();
+    virtual void Pictured69();
+    virtual void Pictured70();
+    virtual void Pictured71();
+    virtual void Pictured72();
+    virtual void Pictured73();
+    virtual void Pictured74();
+    virtual void Pictured75();
+    virtual void Pictured76();
+    virtual void Pictured77();
+    virtual void Pictured78();
+    virtual void Pictured79();
+    virtual void Pictured80();
+    virtual void Pictured81();
+    virtual void Pictured82();
+    virtual void Pictured83();
+    virtual void Pictured84();
+    virtual void Pictured85();
+    virtual void Pictured86();
+    virtual void Pictured87();
+    virtual void Pictured88();
+    virtual void Pictured89();
+    virtual void Pictured90();
+    virtual void Pictured91();
+    virtual void Pictured92();
+    virtual void Pictured93();
+    virtual void Pictured94();
+    virtual void Pictured95();
+    virtual void Pictured96();
+    virtual void Pictured97();
+    virtual int GetKind();  // guess
+};
+
+class cITSThumbnailMaker : public cIGZUnknown {  // guess
+public:
+    virtual void Maker03();
+    virtual void Maker04();
+    virtual void Maker05();
+    virtual void Maker06();
+    virtual void Maker07();
+    virtual void Maker08();
+    virtual void Maker09();
+    virtual void Maker10();
+    virtual void Maker11();
+    virtual void Maker12();
+    virtual void Maker13();
+    virtual void Maker14();
+    virtual void Maker15();
+    virtual void Maker16();
+    virtual bool GetPicture(uint32 id, int width, int height, uint32 iid, void** out, int a, int b);  // guess
+    virtual void Maker18();
+    virtual void Maker19();
+    virtual void Maker20();
+    virtual void Maker21();
+    virtual void Maker22();
+    virtual void Maker23();
+    virtual void Maker24();
+    virtual void Maker25();
+    virtual void Maker26();
+    virtual void Maker27();
+    virtual void Maker28();
+    virtual void Maker29();
+    virtual void Maker30();
+    virtual void Maker31();
+    virtual void Maker32();
+    virtual void Maker33();
+    virtual bool GetObjectPicture(cIGZUnknown* object, int width, int height, uint32 iid, void** out, int a, int b);  // guess
+    virtual void Maker35();
+    virtual void Maker36();
+    virtual bool GetSimplePicture(cIGZUnknown* object, int width, int height, uint32 iid, void** out);  // guess
+};
+
+class cITSModeSource : public cIGZUnknown {  // guess
+public:
+    virtual void Source03();
+    virtual cITSThumbnailMaker* GetMaker();  // guess
+};
+
+class cServiceRef {  // guess
+public:
+    void Release();
+};
+
+class cModeSourceRef : public cServiceRef {  // guess
+public:
+    cModeSourceRef();
+    ~cModeSourceRef();
+    // Not matching yet
+    cITSModeSource* operator->() const { return mPtr; }
+    cITSModeSource* mPtr;  // guess
+};
+
 class cITSWantDialog : public cIGZUnknown {  // guess
 public:
     virtual void Dialog03();
@@ -306,6 +495,7 @@ bool LoadWindow(uint32 id, int parent, cIGZUnknown* target, cIGZUnknown** out, i
 void ReleaseManageExtra(cIGZUnknown* window, int flags);                          // guess
 void UpdateThumbnailButton(cIGZWin* window, uint32 id, bool state, uint32 flags);  // guess
 bool IsPriceText(cRZString& text);                                                // guess
+cIGZString* GetSpeciesName(uint32 species);                                       // guess
 
 class cITSObjectDialog : public cIGZUnknown {  // guess
 public:
@@ -324,6 +514,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool DoWinProcMessage(cIGZWin* window, cGZMessage& message);      // guess
+    virtual bool onAttach(cIGZWin* window, const cGZMessage& message);        // guess
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);        // guess
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);       // guess
     virtual void InitData();                                                  // guess
@@ -341,7 +532,8 @@ public:
     void BtnPressed(int delta);                  // guess
     void SetGUI(uint32 flags);                   // guess
     void ToggleButton(uint32 id, bool state);    // guess
-    void SetPriceLevelButton(int level);         // guess
+    bool SetPriceLevelButton(int level);         // guess
+    void SetLevelPrice(int level);               // guess
     uint32 GetPriceLevel();                      // guess
     bool IsToolPaused();                         // guess
     int GetPrice();                              // guess
@@ -397,6 +589,44 @@ bool cTSWinProcSetPriceDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& mes
             SetNewPrice(atoi(text.ToChar()));
     }
     return cRZWinProc4::DoWinProcMessage(window, message);
+}
+
+// Not matching yet
+bool cTSWinProcSetPriceDialog::onAttach(cIGZWin* window, const cGZMessage& message) {
+    mWindow = window;
+    if (!mWindow) return false;
+    InitGUI();
+    if (mPage) {
+        mPage->GetChildAsRecursive(0xd06255dd, 0x212cdc1f, mPriceText.AsPPVoid());
+        mPage->GetChildAsRecursive(0xaa002, 0x231a1c57, mPriceEdit.AsPPVoid());
+        if (mPriceText) mPriceText->Win04(GetSpeciesName(GetPrice()));
+        if (mPriceEdit) {
+            cRZString text;
+            text.Sprintf("%d", GetPrice());
+            mPriceEdit->SetText(text, false);
+        }
+        cWinPtr<cIImageSource> picture;
+        if (mObject.mPtr && mPage->GetChildAsRecursive(0x30a3f2fa, 0xc12cea13, picture.AsPPVoid())) {
+            cWinPtr<cIGZUnknown> image;
+            cModeSourceRef source;
+            int width = picture->AsIGZWin()->GetWidth();
+            int height = picture->AsIGZWin()->GetHeight();
+            if (static_cast<cITSPicturedObject*>(mObject.mPtr)->GetKind() == 2) {
+                cITSPicturedKey* key = static_cast<cITSPicturedObject*>(mObject.mPtr)->GetKey();
+                source->GetMaker()->GetPicture(key->GetPictureID(), width, height, 0x20732180, image.AsPPVoid(), 1, 0);
+            } else if (mPictureKind == 5) {
+                source->GetMaker()->GetSimplePicture(mObject.mPtr, width, height, 0x20732180, image.AsPPVoid());
+            } else {
+                source->GetMaker()->GetObjectPicture(mObject.mPtr, width, height, 0x20732180, image.AsPPVoid(), 1, 0);
+            }
+            if (image) {
+                picture->SetImage(image);
+                picture->AsIGZWin()->Invalidate();
+            }
+        }
+        UpdateControls();
+    }
+    return true;
 }
 
 bool cTSWinProcSetPriceDialog::onDetach(cIGZWin* window, const cGZMessage& message) {
@@ -468,6 +698,17 @@ bool cTSWinProcSetPriceDialog::OnButtonClick(cIGZWin* window, const cGZMessage& 
     return false;
 }
 
+bool cTSWinProcSetPriceDialog::SetPriceLevelButton(int level) {
+    if (level < 1 || level > 8) return false;
+    if (level != 8) {
+        mLastLevel = level;
+        SetLevelPrice(level);
+    }
+    mSelection = level;
+    UpdateControls();
+    return true;
+}
+
 void cTSWinProcSetPriceDialog::UpdateControls() {
     uint32 level = GetPriceLevel();
     bool custom = level == 8;
@@ -483,19 +724,21 @@ void cTSWinProcSetPriceDialog::UpdateControls() {
     }
 }
 
-// Not matching yet
 bool cTSWinProcSetPriceDialog::Show() {
     if (!mWindow) {
         cWinPtr<cIGZWin> dialog;
-        if (LoadWindow(0xabba3900, 0, 0, reinterpret_cast<cIGZUnknown**>(dialog.AsPPVoid()), 1) && dialog) {
-            dialog->SetModalState(0);
-            cIGZWin* child = dialog->GetChild(0);
-            if (child) {
-                if (child->GetParentWindow()) child->GetParentWindow()->ChildRemove(child);
-                cRZAutoRefCount<cITSWantDialog> want;
-                if (child->QueryInterface(0x5386d516, reinterpret_cast<void**>(want.AsPPObj())))
-                    return want->Attach(static_cast<cRZWinProc4*>(this));
+        if (LoadWindow(0xabba3900, 0, 0, reinterpret_cast<cIGZUnknown**>(dialog.AsPPVoid()), 1)) {
+            if (dialog) {
+                dialog->SetModalState(0);
+                cIGZWin* child = dialog->GetChild(0);
+                if (child) {
+                    if (child->GetParentWindow()) child->GetParentWindow()->ChildRemove(child);
+                    cRZAutoRefCount<cITSWantDialog> want;
+                    if (child->QueryInterface(0x5386d516, reinterpret_cast<void**>(want.AsPPObj())))
+                        return want->Attach(static_cast<cRZWinProc4*>(this));
+                }
             }
+            return true;
         }
         return false;
     }
@@ -508,6 +751,16 @@ void cTSWinProcSetPriceDialog::AdjustPrice(int delta) {
     SetNewPrice(std::max(price, 0));
     text.Sprintf("%d", GetPrice());
     mPriceEdit->SetText(text, false);
+}
+
+void cTSWinProcSetPriceDialog::SetLevelPrice(int level) {
+    union {
+        float f;
+        uint32 i;
+    } bits;
+    bits.f = static_cast<float>(mBasePrice) * mMultipliers[level - 1] + 12582912.0f;
+    SetNewPrice(bits.i + 0xb4c00000);
+    if (mPriceText) mPriceText->Win04(GetSpeciesName(GetPrice()));
 }
 
 void cTSWinProcSetPriceDialog::Bind(cBindTarget* target, cBindInfo* info) {

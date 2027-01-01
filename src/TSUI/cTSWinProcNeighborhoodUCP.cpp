@@ -1,15 +1,9 @@
 // cTSWinProcNeighborhoodUCP: the neighborhood control panel.
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;    // guess
-    uint32 mData1;   // guess
-    uint32 mData2;   // guess
-    uint32 mData3;   // guess
-};
-
-class cIGZMessage2 : public cIGZUnknown {};  // guess
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cWinPtr.h"
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
@@ -20,11 +14,6 @@ public:
     virtual void Standard07();
     virtual bool HasValue();  // guess
     virtual int GetData1();   // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message);  // guess
 };
 
 class cTSMessageRegistration {  // guess
@@ -73,13 +62,26 @@ public:
     uint32 mData[10];  // guess
 };
 
+class cTSWaterDropMessage : public cIGZUnknown {  // guess
+public:
+    cTSWaterDropMessage();
+    static void* operator new(size_t size);
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Message03();
+    virtual void Message04();
+    virtual void SetType(uint32 type);  // guess
+    uint32 mData[10];  // guess
+};
+
 class cTSMessageServer {  // guess
 public:
     virtual void Server00();  // guess
     virtual void Server01();  // guess
     virtual void Server02();  // guess
     virtual void Server03();  // guess
-    virtual void Post(cTSWantMessage* message, void* target);              // guess
+    virtual void Post(cIGZUnknown* message, void* target);                 // guess
     virtual void AddNotification(cIGZMessageTarget2* target, uint32 id);     // guess
     virtual void RemoveNotification(cIGZMessageTarget2* target, uint32 id);  // guess
 };
@@ -492,7 +494,6 @@ public:
     virtual cIGZWin* GetWindow15();  // guess
 };
 
-
 class cITSButtonBar : public cIGZUnknown {  // guess
 public:
     virtual cIGZWin* AsIGZWin();  // guess
@@ -529,7 +530,7 @@ class cRZSettingKey {  // guess
 public:
     cRZSettingKey(const char* name);
     ~cRZSettingKey();
-    char mData[0x1c];  // guess
+    char mData[0x18];  // guess
 };
 
 class cITSSettingsServer {  // guess
@@ -633,15 +634,16 @@ public:
     virtual bool onBtnDepressionChanged(cIGZWin* window, const cGZMessage& message);  // guess
 
     void SetEffectAnchorVisibility(bool visible);  // guess
+    bool LoadPage(cIGZWin* parent, uint32 id, uint32 classID, uint32 iid, void** out);  // guess
 
     cRZAutoRefCount<cIGZWin> mWindow;                    // guess
     cTSMessageRegistration mRegistration;                // guess
     uint32 mCurrentPanel;                                // guess
-    cRZAutoRefCount<cITSButtonBar> mButton;              // guess
-    cRZAutoRefCount<cITSSubPanel> mFamilyPanel;          // guess
-    cRZAutoRefCount<cITSSubPanel> mLotPanel;             // guess
-    cRZAutoRefCount<cITSSubPanel> mToolPanel;        // guess
-    cRZAutoRefCount<cITSSubPanel> mObjectPanel;          // guess
+    cWinPtr<cITSButtonBar> mButton;              // guess
+    cWinPtr<cITSSubPanel> mFamilyPanel;          // guess
+    cWinPtr<cITSSubPanel> mLotPanel;             // guess
+    cWinPtr<cITSSubPanel> mToolPanel;        // guess
+    cWinPtr<cITSSubPanel> mObjectPanel;          // guess
 };
 
 cTSWinProcNeighborhoodUCP::cTSWinProcNeighborhoodUCP() {}  // guess
@@ -656,7 +658,29 @@ bool cTSWinProcNeighborhoodUCP::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-// Not matching yet
+bool cTSWinProcNeighborhoodUCP::Init(cIGZWin* window, cGZMessage& message) {
+    mWindow = window;
+    if (mWindow) {
+        mRegistration.Register(this, 0);
+        if (!GetTSGlobals()->GetProperties()->IsRestricted())
+            LoadPage(mWindow->GetParentWindow(), 0x49001004, 0x8c8d4566, 0x8c0450d8, mFamilyPanel.AsPPVoid());
+        LoadPage(mWindow->GetParentWindow(), 0x49001003, 0xc8ffd4a, 0x8c0450d8, mLotPanel.AsPPVoid());
+        LoadPage(mWindow->GetParentWindow(), 0x49001028, 0x57d98e37, 0xcbb39432, mToolPanel.AsPPVoid());
+        LoadPage(mWindow->GetParentWindow(), 0x4d517180, 0xad51adc0, 0x8c0450d8, mObjectPanel.AsPPVoid());
+        mWindow->GetChildAsRecursive(0x2bf08bed, 0x8810, mButton.AsPPVoid());
+        if (mButton) mButton->AsIGZWin()->SetFlag(2, false);
+        cCatalogServerRef server;
+        if (server.mPtr) {
+            cRZSettingKey key("allowCustomContent");
+            server.mPtr->Register(this, 0xcd878663, key, 0);
+        }
+        cTSSimulatorMode* mode = GetSimulatorMode();
+        if (mode) mode->SetNeighborhoodUCP(this);
+        return true;
+    }
+    return false;
+}
+
 bool cTSWinProcNeighborhoodUCP::Shutdown(cIGZWin* window, cGZMessage& message) {
     cRefLocal<cTSWantMessage> want(new cTSWantMessage);
     want->SetType(0xcd63f35c);
@@ -801,6 +825,16 @@ void cTSWinProcNeighborhoodUCP::SetCurrentPanel(uint32 panel) {
             if (mode) mode->Start(0x89628273, 0);
         }
     }
+}
+
+void cTSWinProcNeighborhoodUCP::SetEffectAnchorVisibility(bool visible) {
+    cTSMessageServer* server = GetMessageServer();
+    cRefLocal<cTSWaterDropMessage> message(new cTSWaterDropMessage);
+    if (visible)
+        message->SetType(0x2d5c6e19);
+    else
+        message->SetType(0xed5c6df0);
+    server->Post(message, 0);
 }
 
 void cTSWinProcNeighborhoodUCP::ShowWindow() {

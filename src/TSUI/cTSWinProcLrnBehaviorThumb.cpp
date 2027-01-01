@@ -1,61 +1,9 @@
-// cTSWinProcLearnedBehaviorThumbnail: the thumbnail of one learned behavior.
+// cTSWinProcLearnedBehaviorThumbnail: thumbnail of one learned behavior.
 #include "IGZUnknown.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cIGZWin;
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual bool SetWinProc(cIGZUnknown* proc);  // guess
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual void Win11();
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void Win20();
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
-    virtual void Win44();
-    virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
-};
 
 class cIGZBuffer : public cIGZUnknown {};  // guess
 
@@ -70,7 +18,9 @@ public:
 template <class T>
 class cWinPtr {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
+    cWinPtr(T* p = 0) : mPtr(p) {
+        if (mPtr) mPtr->AddRef();
+    }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -148,16 +98,19 @@ public:
     virtual void SetStyle(int style);      // guess
     virtual void SetMinimum(int minimum);  // guess
     virtual void SetMaximum(int maximum);  // guess
+    virtual void SetImage(uint32 image);   // guess: vtable slot +0x20
 };
 
 class cITSLearnedBehavior : public cIGZUnknown {  // guess
 public:
     virtual uint32 GetID();  // guess
+    virtual void BehaviorUnknown10();          // guess: vtable slot +0x10
+    virtual uint32 GetImage(uint32 a, uint32 b);  // guess: vtable slot +0x14
 };
 
 class cTSWinProcLearnedBehaviorThumbnail : public cTSWinProcGridThumbnail {
 public:
-    cTSWinProcLearnedBehaviorThumbnail();
+    cTSWinProcLearnedBehaviorThumbnail(bool describes);
     virtual ~cTSWinProcLearnedBehaviorThumbnail();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
@@ -166,16 +119,17 @@ public:
 
     void SetBehavior(cITSLearnedBehavior* behavior, bool refresh);
     void Refresh();  // guess
+    void ShowProgress();  // guess
 
     cWinPtr<cITSBehaviorBar> mBar;           // guess
     cWinPtr<cIGZBuffer> mBuffer;             // guess
-    uint32 mUnknown1C;                       // guess
+    bool mUnknown1C;                         // 0x1c  guess
     cWinPtr<cITSLearnedBehavior> mBehavior;  // guess
     cWinPtr<cIGZUnknown> mLevelButton;       // guess
 };
 
-// Not matching yet
-cTSWinProcLearnedBehaviorThumbnail::cTSWinProcLearnedBehaviorThumbnail() {}  // guess
+cTSWinProcLearnedBehaviorThumbnail::cTSWinProcLearnedBehaviorThumbnail(bool describes)
+    : mUnknown1C(describes) {}
 
 cTSWinProcLearnedBehaviorThumbnail::~cTSWinProcLearnedBehaviorThumbnail() {}
 
@@ -226,5 +180,11 @@ void cTSWinProcLearnedBehaviorThumbnail::SetBehavior(cITSLearnedBehavior* behavi
     mBehavior = behavior;
     if (refresh) {
         Refresh();
+    }
+}
+
+void cTSWinProcLearnedBehaviorThumbnail::ShowProgress() {
+    if (mBehavior && mBar) {
+        mBar->SetImage(mBehavior->GetImage(1, 0));
     }
 }

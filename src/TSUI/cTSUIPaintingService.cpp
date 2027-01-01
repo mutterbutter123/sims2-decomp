@@ -3,6 +3,7 @@
 #include <string>
 #include <unordered_map>
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 // guess: member and method names are inferred from behaviour and the Mac version.
 
@@ -165,12 +166,6 @@ public:
 
 cIGZUnitProvider* GZUnitProvider();
 
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    V(03)
-    virtual uint32 GetType();  // guess
-};
-
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
 public:
     V(03) V(04) V(05) V(06) V(07)
@@ -179,11 +174,6 @@ public:
     V(10) V(11) V(12)
     virtual bool HasData3();    // guess
     virtual long GetData3();    // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cTSMessageRegistration {

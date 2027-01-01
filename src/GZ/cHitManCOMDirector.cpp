@@ -40,11 +40,17 @@ public:
 
 class cRZCOMDllDirector : public cIGZCOMDirector, public cIGZFrameWorkHooks {
 public:
+    cRZCOMDllDirector();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+public:
     virtual void Dll08();
     virtual void Dll09();
     virtual void Dll10();
     virtual void Dll11();
     virtual cIGZCOM* GetCOM();  // guess
+    void RegisterClassObject(uint32 classID, void (*factory)());  // guess
 };
 
 class cServiceRef {
@@ -140,10 +146,36 @@ public:
 
 class cHitManCOMDirector : public cRZCOMDllDirector {
 public:
+    cHitManCOMDirector();
+    ~cHitManCOMDirector();
     virtual bool OnStart(cIGZCOM* com);
     virtual bool PreAppInit();
     virtual bool PreAppShutdown();
 };
+
+cIGZUnknown* CreateHitManClassA();  // guess
+cIGZUnknown* CreateHitManClassB();  // guess
+cIGZUnknown* CreateHitManClassC();  // guess
+cIGZUnknown* CreateHitManClassD();  // guess
+cIGZUnknown* CreateHitManClassE();  // guess
+cIGZUnknown* CreateHitManClassF();  // guess
+cIGZUnknown* CreateHitManClassG();  // guess
+cIGZUnknown* CreateHitManClassH();  // guess
+cIGZUnknown* CreateHitManClassI();  // guess
+cIGZUnknown* CreateHitManClassJ();  // guess
+
+cHitManCOMDirector::cHitManCOMDirector() {
+    RegisterClassObject(0x7b1bd993, reinterpret_cast<void (*)()>(CreateHitManClassA));
+    RegisterClassObject(0x3bc9e6e0, reinterpret_cast<void (*)()>(CreateHitManClassB));
+    RegisterClassObject(0x5b945038, reinterpret_cast<void (*)()>(CreateHitManClassC));
+    RegisterClassObject(0xdc45dcb1, reinterpret_cast<void (*)()>(CreateHitManClassD));
+    RegisterClassObject(0x2b2eb869, reinterpret_cast<void (*)()>(CreateHitManClassE));
+    RegisterClassObject(0xa3cd96cf, reinterpret_cast<void (*)()>(CreateHitManClassF));
+    RegisterClassObject(0x3b1ea5be, reinterpret_cast<void (*)()>(CreateHitManClassG));
+    RegisterClassObject(0x3d802d67, reinterpret_cast<void (*)()>(CreateHitManClassH));
+    RegisterClassObject(0xaba06ef4, reinterpret_cast<void (*)()>(CreateHitManClassI));
+    RegisterClassObject(0x7b1acfcd, reinterpret_cast<void (*)()>(CreateHitManClassJ));
+}
 
 bool cHitManCOMDirector::OnStart(cIGZCOM* com) {
     GetServiceManager()->AddHook(this);
@@ -183,4 +215,9 @@ bool cHitManCOMDirector::PreAppShutdown() {
     if (parser.mPtr)
         parser.mPtr->Shutdown();
     return true;
+}
+
+cIGZCOMDirector* GetAudioDirector2() {  // guess
+    static cHitManCOMDirector sDirector;
+    return &sDirector;
 }

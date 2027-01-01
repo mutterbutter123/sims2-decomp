@@ -4,40 +4,9 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;  // guess
-    long data;  // guess
-    uint32 type;  // guess
-    long data2;  // guess
-};
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
+#include "cIGZWin.h"
 
 struct cGZPersistResourceKey {  // guess
     cGZPersistResourceKey() : mType(0), mGroup(0), mInstance(0), mInstanceHigh(0) {}
@@ -52,26 +21,97 @@ typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> >
 
 class cRZWinProc4;
 
-class cIGZWin : public cIGZUnknown {  // guess
+class cITSStockMeter : public cIGZUnknown {  // guess
 public:
-    virtual void IGZWin_3();
-    virtual void IGZWin_4();
-    virtual void IGZWin_5();
-    virtual void IGZWin_6();
-    virtual void IGZWin_7();
-    virtual void IGZWin_8();
-    virtual void IGZWin_9();
-    virtual void IGZWin_10();
-    virtual cIGZWin* GetParentWin();  // guess
-    virtual void IGZWin_12();
-    virtual void IGZWin_13();
-    virtual void IGZWin_14();
-    virtual void IGZWin_15();
-    virtual void IGZWin_16();
-    virtual void IGZWin_17();
-    virtual void IGZWin_18();
-    virtual void IGZWin_19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
+    virtual void Meter_3();
+    virtual void Meter_4();
+    virtual void Meter_5();
+    virtual void Meter_6();
+    virtual void Meter_7();
+    virtual void SetValue(int value, bool update, bool animate);  // guess
+    virtual void Meter_9();
+    virtual void Meter_10();
+    virtual void Meter_11();
+    virtual void Meter_12();
+    virtual void Meter_13();
+    virtual void Meter_14();
+    virtual void Meter_15();
+    virtual void Meter_16();
+    virtual void Meter_17();
+    virtual void Meter_18();
+    virtual void Meter_19();
+    virtual void Meter_20();
+    virtual void Meter_21();
+    virtual void Meter_22();
+    virtual void Meter_23();
+    virtual cIGZWin* GetWindow();  // guess
+};
+
+class cITSNumberFormat : public cIGZUnknown {  // guess
+public:
+    virtual void Format_3();
+    virtual void Format_4();
+    virtual void Format_5();
+    virtual void Format_6();
+    virtual void Format_7();
+    virtual void Format_8();
+    virtual void Format_9();
+    virtual void Format_10();
+    virtual void Format_11();
+    virtual void Format_12();
+    virtual void Format_13();
+    virtual void Format_14();
+    virtual void Format_15();
+    virtual void Format_16();
+    virtual void Format_17();
+    virtual void FormatNumber(__int64 value, cRZString& text);  // guess
+};
+
+class cITSLanguageSystem : public cIGZUnknown {  // guess
+public:
+    virtual void Language_3();
+    virtual void Language_4();
+    virtual void Language_5();
+    virtual void Language_6();
+    virtual void Language_7();
+    virtual void Language_8();
+    virtual void Language_9();
+    virtual void Language_10();
+    virtual void Language_11();
+    virtual void Language_12();
+    virtual void Language_13();
+    virtual void Language_14();
+    virtual void Language_15();
+    virtual void Language_16();
+    virtual void Language_17();
+    virtual void Language_18();
+    virtual void Language_19();
+    virtual void Language_20();
+    virtual void Language_21();
+    virtual void Language_22();
+    virtual void Language_23();
+    virtual void Language_24();
+    virtual void Language_25();
+    virtual void Language_26();
+    virtual void Language_27();
+    virtual void Language_28();
+    virtual void Language_29();
+    virtual void Language_30();
+    virtual void Language_31();
+    virtual void Language_32();
+    virtual void Language_33();
+    virtual void Language_34();
+    virtual void Language_35();
+    virtual void Language_36();
+    virtual void Language_37();
+    virtual cITSNumberFormat* GetNumberFormat(int style);  // guess
+};
+
+class cLanguageSystemPtr {  // guess
+public:
+    cLanguageSystemPtr();
+    ~cLanguageSystemPtr();
+    cITSLanguageSystem* mPtr;  // guess
 };
 
 class cIGZDialogWindow : public cIGZUnknown {  // guess
@@ -457,7 +497,7 @@ public:
     cDialogPtr<cITSClothingGrid> mCartGrid;  // guess
     cRZAutoRefCount<cIGZCatalogResource> mPreview;  // guess
     uint32 mUnknown24;  // guess
-    cDialogPtr<cIGZUnknown> mHolder28;  // guess
+    cDialogPtr<cITSStockMeter> mStockMeter;  // guess
     uint32 mUnknown2C[18];  // guess
     uint32 mCategory;  // guess
     uint32 mUnknown78;  // guess
@@ -527,7 +567,7 @@ bool cTSWinProcClothingPurchaseDialog::QueryInterface(uint32 id, void** out) {
 
 bool cTSWinProcClothingPurchaseDialog::Shutdown(void* a, void* b) {
     mWindow = 0;
-    mHolder28 = 0;
+    mStockMeter = 0;
     mPreview = 0;
     mHolder10 = 0;
     mBinGrid = 0;
@@ -540,7 +580,7 @@ bool cTSWinProcClothingPurchaseDialog::Shutdown(void* a, void* b) {
 
 bool cTSWinProcClothingPurchaseDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (window) {
-        switch (message.type) {
+        switch (message.mData2) {
             case 0x200:
                 mAge = 1;
                 return ApplyDefault();
@@ -611,7 +651,7 @@ bool cTSWinProcClothingPurchaseDialog::Show() {
             dialog->SetVisible(0);
             cIGZWin* window = dialog->GetChild(0);
             if (window) {
-                if (window->GetParentWin()) window->GetParentWin()->ChildRemove(window);
+                if (window->GetParentWindow()) window->GetParentWindow()->RemoveChild(window);
                 cRZAutoRefCount<cIGZWinProcOwner> owner;
                 if (window->QueryInterface(0x5386d516, (void**)owner.AsPPObj())) result = owner->SetWinProc(this);
             }
@@ -819,5 +859,26 @@ void cTSWinProcClothingPurchaseDialog::Refresh(bool clear) {
         }
         SyncGrid(mCategory);
         Proc37();
+    }
+}
+
+void cTSWinProcClothingPurchaseDialog::UpdateTotal() {
+    if (!mObject || !mStockMeter) return;
+    if (mMaxItems > 0 && mbCommunityLot) {
+        cRZAutoRefCount<cIGZWin> label(mWindow->FindChildByID(0x507f4b5e));
+        int remaining = mMaxCount - mCartProc->GetCount();
+        if (label) {
+            cLanguageSystemPtr language;
+            cITSNumberFormat* format = language.mPtr->GetNumberFormat(0);
+            if (format) {
+                cRZString text;
+                format->FormatNumber(remaining, text);
+                label->SetCaption(text);
+            }
+        }
+        if (mStockMeter) mStockMeter->SetValue(remaining, true, false);
+        mStockMeter->GetWindow()->ShowWindow(1);
+    } else {
+        mStockMeter->GetWindow()->HideWindow();
     }
 }

@@ -311,10 +311,9 @@ void cTSTreeStack::Push(cITSTreeStackElem* elem, bool flag, cITSGlobals* globals
     mStack.push_back(cTreeRef<cITSTreeStackElem>(elem));
 }
 
-// Not matching yet
 void cTSTreeStack::Pop(bool flag, cITSGlobals* globals) {
     if (mStack.size() < 1) throw kSimErrorEmptyStack;
-    mStack.pop_back();
+    mStack.erase(mStack.end() - 1);
 }
 
 void cTSTreeStack::Reset() {

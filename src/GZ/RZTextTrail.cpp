@@ -23,7 +23,6 @@ unsigned int GetCharLength(unsigned int character, int inputType) {
 }
 
 // Whether the byte can start a character in the given encoding.
-// Not matching yet
 bool IsValidInputChar(char character, int inputType) {
     if (inputType == -2)
         inputType = GetInputMethodType();

@@ -1,5 +1,6 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: member and method names here are inferred from behaviour and from the Mac version.
 
@@ -40,8 +41,6 @@ uint32 HashNameHigh(const char* name, bool ignoreCase);  // guess
 
 class cITSAudioEventModifier : public cIGZUnknown {};
 
-class cIGZMessageTarget2 : public cIGZUnknown {};
-
 class cEventModifierBase : public cITSAudioEventModifier, public cIGZMessageTarget2 {
 public:
     cEventModifierBase();
@@ -63,7 +62,6 @@ public:
     cEMAliasModifier();
     virtual bool Shutdown();
     virtual bool ModifyEvent(cITSAudioEvent* event, uint32& value);
-    virtual ~cEMAliasModifier();
 
     cRZAutoRefCount<cIGZPropertySet> mAliases;  // guess
 };

@@ -2,17 +2,10 @@
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 class cIGZMessage2;
 class cIGZWin;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserToolUndoable : public cIGZUnknown {
 public:
@@ -163,5 +156,4 @@ bool cTSUserToolUndoableCurvedPool::RemovePool(int id) {
     return true;
 }
 
-// Not matching yet
 cTSUserToolUndoableCurvedPool::~cTSUserToolUndoableCurvedPool() {}

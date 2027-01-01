@@ -23,7 +23,7 @@ public:
 
 class cITSUIActionIcon : public cIGZUnknown {  // guess
 public:
-    virtual void Icon03();
+    virtual uint32 Icon03();
     virtual void Icon04();
     virtual void Show();                   // guess
     virtual void Hide();                   // guess
@@ -35,7 +35,11 @@ class cIGZMessageSink {  // guess
 public:
 #define V(n) virtual void Sink##n();
     V(00) V(01) V(02) V(03) V(04) V(05) V(06) V(07) V(08) V(09) V(10) V(11) V(12) V(13) V(14) V(15) V(16)
-    V(17) V(18) V(19) V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32) V(33)
+    V(17) V(18) V(19) V(20)
+#undef V
+    virtual void Sink21(uint32 value);  // guess
+#define V(n) virtual void Sink##n();
+    V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32) V(33)
 #undef V
     virtual void GetCursorPosition(int& x, int& y);  // guess
 };
@@ -93,6 +97,7 @@ public:
     virtual void SetSizeNeededBySimChooser(long size);
 
     void DestroyAllActionIcons();  // guess
+    void RecycleIcons();           // guess
     bool GetNewActionIcon(cITSInteraction* interaction, uint32 iid, void** out);
 
     std::list<cRefHolder<cITSUIActionIcon> > mIcons;         // guess
@@ -156,4 +161,24 @@ void cTSUIActionQueue::SetVisibility(bool visible) {
 void cTSUIActionQueue::SetSizeNeededBySimChooser(long size) {
     mSize = mMinSize;
     if (size + 8 > mSize) mSize = size + 8;
+}
+
+void cTSUIActionQueue::RecycleIcons() {
+    for (cRefHolder<cITSUIActionIcon> icon : mIcons) {
+        if (icon) {
+            icon->Hide();
+            mRemovedIcons.push_back(icon);
+        }
+    }
+    mIcons.clear();
+}
+
+void cTSUIActionQueue::DestroyAllActionIcons() {
+    RecycleIcons();
+    for (cRefHolder<cITSUIActionIcon> icon : mRemovedIcons) {
+        if (icon && GetGZMessageSink()) {
+            GetGZMessageSink()->Sink21(icon->Icon03());
+        }
+    }
+    mRemovedIcons.clear();
 }

@@ -1,36 +1,11 @@
 #include <unordered_set>
 #include <vector>
 #include "cRZString.h"
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
 
 typedef unsigned char uint8;
 typedef unsigned short uint16;
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
 
 // The engine's vector. It has no move constructor, so growing one of these copies its elements.
 template <class T>
@@ -99,6 +74,7 @@ struct tagRZPoint {
 };
 
 struct cGZPersistResourceKey {
+    cGZPersistResourceKey() : mType(0), mGroup(0), mInstance(0), mUnknown(0) {}
     uint32 mType;  // guess
     uint32 mGroup;  // guess
     uint32 mInstance;  // guess
@@ -256,11 +232,6 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     uint32 mExtra[10];  // guess
-};
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void Message03();
 };
 
 class cIGZMessage2Standard : public cIGZUnknown {
@@ -497,11 +468,6 @@ public:
     virtual cGZPersistResourceKey GetKey();
 };
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
-
 class cTerrainMessageRegistration {
 public:
     cTerrainMessageRegistration();
@@ -603,7 +569,6 @@ cITSNHoodOccupantManager* cTSNHoodOccupantManager::Create() {
     return new cTSNHoodOccupantManager;
 }
 
-// Not matching yet
 cTSNHoodOccupantManager::cTSNHoodOccupantManager()
     : mPending(), mbInit(false), mbBatch(false), mKey(), mRandom(-1) {
     mMessages.NeedsNotification(0x6c09445c);

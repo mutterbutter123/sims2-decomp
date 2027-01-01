@@ -1,5 +1,6 @@
 // cTSAudioCOMDirector: starts the audio library.
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 // guess: interface, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -37,11 +38,6 @@ public:
 class cRZCOMDllDirector : public cIGZCOMDirector, public cIGZFrameWorkHooks {
 public:
     uint32 mData[23];  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cTSMessageRegistration {

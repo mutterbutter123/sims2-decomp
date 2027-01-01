@@ -1,4 +1,5 @@
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 class cIGZSndEventStd : public cIGZUnknown {
 public:
@@ -33,15 +34,6 @@ public:
     virtual bool HasValue(const uint32& key);
     virtual void Unknown28();
     virtual void Unknown29();
-};
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void MessageUnknown03();
-    virtual void MessageUnknown04();
-    virtual void MessageUnknown05();
-    virtual void MessageUnknown06();
-    virtual void MessageUnknown07();
 };
 
 class cIGZMessage2Standard : public cIGZMessage2 {

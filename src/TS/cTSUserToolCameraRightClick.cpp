@@ -1,6 +1,7 @@
 // cTSUserToolCameraRightClick: camera tool driven by right-click input.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: class, member and method names are inferred from behaviour.
 class cIGZMessage2;
@@ -37,11 +38,6 @@ public:
     V(03) V(04) V(05) V(06) V(07) V(08) V(09) V(10) V(11) V(12) V(13) V(14)
 #undef V
     virtual cRightClickWindowA* GetWindow();  // offset 0x3c
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cITSUserTool : public cIGZMessageTarget2 {

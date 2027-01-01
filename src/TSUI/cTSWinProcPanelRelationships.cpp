@@ -2,13 +2,7 @@
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    long data;
-    long data2;
-};
+#include "cGZMessage.h"
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -171,11 +165,6 @@ public:
     virtual void Refresh() = 0;  // guess
 };
 
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
-};
-
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -211,13 +200,16 @@ public:
     void UpdateSelection();                                             // guess
     void Select(uint32 index, bool select, bool keep, bool notify);     // guess
 
-    std::vector<cThumbnailItem> mItems;  // guess
+    cThumbnailItem* mCells;  // guess
+    uint32 mField14;        // guess
+    uint32 mField18;        // guess
     uint32 mViewMode;       // guess
     uint32 mPageNumber;     // guess
     uint32 mItemsPerPage;   // guess
     uint32 mPageStep;       // guess
     uint32 mField2c;        // guess
-    uint32 mField30;        // guess
+    bool mFlag30;           // guess
+    char pad31[3];
     uint32 mField34[2];     // guess
     uint32 mField3c[2];     // guess
     uint32 mField44[2];     // guess
@@ -346,6 +338,7 @@ class cITSCatalogOwner;
 bool CheckOwnerTree(cITSCatalogOwner* owner);                  // guess
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* proc, cIGZUnknown** out, int flags);  // guess
 void PlayCatalogSound(int a, int b, uint32 id, int c, int d);  // guess
+bool UpdateThumbnailButton(cIGZWin* window, uint32 id, bool visible, bool flags);
 
 class cUIDragHelper {  // guess
 public:
@@ -358,6 +351,7 @@ class cITSWinProcUCPSubPanel : public cIGZUnknown {  // guess
 public:
     virtual void Panel03();
     virtual void RefreshPanel();  // guess
+    void UnidentifiedPanel10(bool look);
 };
 
 class cITSWinProcPanelRelationships : public cIGZUnknown {  // guess
@@ -419,7 +413,7 @@ bool cTSWinProcPanelRelationships::QueryInterface(uint32 id, void** out) {
 cTSWinProcPanelRelationships::~cTSWinProcPanelRelationships() {}
 
 bool cTSWinProcPanelRelationships::DoWinProcMessage0(cIGZWin* window, cGZMessage& message) {
-    if (message.m0 != 0x3abe8f7f) return cTSWinProcGrid::DoWinProcMessage0(window, message);
+    if (message.mType != 0x3abe8f7f) return cTSWinProcGrid::DoWinProcMessage0(window, message);
     if (CheckOwnerTree((cITSCatalogOwner*)window)) LoadRelationships(mFilter);
     return true;
 }
@@ -454,8 +448,8 @@ bool cTSWinProcPanelRelationships::Shutdown(void* a, void* b) {
 }
 
 bool cTSWinProcPanelRelationships::onCommand(cIGZWin* window, cGZMessage& message) {
-    if (message.type != 0x6d59a395) return cTSWinProcGrid::onCommand(window, message);
-    ShowRelationshipDescription(message.data);
+    if (message.mData1 != 0x6d59a395) return cTSWinProcGrid::onCommand(window, message);
+    ShowRelationshipDescription(message.mData2);
     return true;
 }
 
@@ -496,7 +490,7 @@ void cTSWinProcPanelRelationships::HideThumbnail(cThumbnailItem& item) {
 }
 
 bool cTSWinProcPanelRelationships::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    switch (message.data) {
+    switch (message.mData2) {
     case 0xba1677f:
         ShowFamilyTree();
         break;
@@ -545,4 +539,33 @@ void cTSWinProcPanelRelationships::onResize() {
 void cTSWinProcPanelRelationships::RefreshPanel() {
     HideRelationshipDescription();
     LoadRelationships(mFilter);
+}
+
+void cTSWinProcPanelRelationships::HideRelationshipDescription() {
+    if (mDescription) {
+        mDescription->GetWindow()->Description05();
+        mSelected = 0;
+        for (uint32 i = 0; i < mItemsPerPage; ++i) {
+            if (mCells[i].second) {
+                cRZAutoRefCount<cITSWinProcRelationshipThumbnail> thumbnail;
+                if (mCells[i].second->QueryInterface(0x6ba17dc8, (void**)thumbnail.AsPPObj()))
+                    thumbnail->SetSelected(false);
+            }
+        }
+    }
+}
+
+void cITSWinProcUCPSubPanel::UnidentifiedPanel10(bool look) {
+    cTSWinProcPanelRelationships* panel = reinterpret_cast<cTSWinProcPanelRelationships*>(
+        reinterpret_cast<char*>(this) - 0x160);
+    if (panel->mOwner) {
+        UpdateThumbnailButton(panel->mOwner, 0x10a1, look, false);
+        UpdateThumbnailButton(panel->mOwner, 0x10a3, look, false);
+        UpdateThumbnailButton(panel->mOwner, 0x20a1, look, false);
+        UpdateThumbnailButton(panel->mOwner, 0x20a3, look, false);
+        UpdateThumbnailButton(panel->mOwner, 0x1001, !look, false);
+        UpdateThumbnailButton(panel->mOwner, 0x1003, !look, false);
+        UpdateThumbnailButton(panel->mOwner, 0x2001, !look, false);
+        UpdateThumbnailButton(panel->mOwner, 0x2003, !look, false);
+    }
 }

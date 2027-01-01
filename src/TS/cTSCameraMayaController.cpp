@@ -1,11 +1,13 @@
+#include <map>
+
+#include "cAttributeIDList.h"
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 // Camera controller declarations as in cTSCameraMouseController.cpp.
 struct cVector3 {  // guess
     cVector3() {}
     cVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-
-
 
     cVector3 operator+(const cVector3& o) const { return cVector3(x + o.x, y + o.y, z + o.z); }
     cVector3 operator-(const cVector3& o) const { return cVector3(x - o.x, y - o.y, z - o.z); }
@@ -75,19 +77,13 @@ public:
 namespace nGZEvent {
 struct cIEventHeader;
 class cIInputDeviceMap;
-struct cAttributeIDList {  // guess
-    uint32 mUnknown[3];
-};
-struct cAttributeInfo {  // guess
-    uint32 mUnknown[4];
-};
 
 class cIAbstractBehaviorType : public cIGZUnknown {
 public:
     virtual void Behavior03(uint32, uint32, uint32, uint32) = 0;  // guess
     virtual bool HandleRequest(unsigned long, unsigned long, const cIEventHeader&) = 0;
     virtual void Behavior05(uint32, uint32, uint32) = 0;  // guess
-    virtual void Behavior06(uint32, uint32, uint32) = 0;  // guess
+    virtual bool Behavior06(uint32, uint32, uint32) = 0;  // guess
     virtual void Behavior07() = 0;                        // guess
     virtual void Behavior08(uint32, uint32, uint32) = 0;  // guess
     virtual void Behavior09(uint32, uint32, uint32) = 0;  // guess
@@ -128,11 +124,6 @@ public:
 
 class cGZMessage;
 
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage* message, void* context) = 0;  // guess
-};
-
 class cGenericControllerV : public virtual cITSCameraGenericController, public virtual cIGZMessageTarget2 {};
 
 namespace nGZEvent {
@@ -145,7 +136,7 @@ public:
     virtual uint32 Release();
     virtual void Behavior03(uint32, uint32, uint32, uint32);
     virtual void Behavior05(uint32, uint32, uint32);
-    virtual void Behavior06(uint32, uint32, uint32);
+    virtual bool Behavior06(uint32, uint32, uint32);
     virtual void Behavior07();
     virtual void Behavior08(uint32, uint32, uint32);
     virtual void Behavior09(uint32, uint32, uint32);
@@ -247,7 +238,43 @@ public:
     virtual nGZEvent::cAttributeInfo AttributeInfo(unsigned long);
     virtual void FillDeviceMap(nGZEvent::cIInputDeviceMap* map);
 
+    typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes(unsigned long id = 0,
+                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
+
     int mUnknownDC[5];  // guess
 };
 
 cTSCameraMayaController::cTSCameraMayaController() {}
+
+nGZEvent::cAttributeInfo gDefaultMayaAttributeInfo;  // guess
+
+void RegisterMayaAttributes();  // guess
+cTSCameraMayaController::tAttributeMap& InheritedMayaAttributes();  // guess
+
+// Not matching yet
+cTSCameraMayaController::tAttributeMap& cTSCameraMayaController::Attributes(
+    unsigned long id, const nGZEvent::cAttributeInfo& info) {
+    RegisterMayaAttributes();
+    static tAttributeMap sAttributes(InheritedMayaAttributes());
+    if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
+    return sAttributes;
+}
+
+uint32 cTSCameraMayaController::NumAttributes() {
+    return Attributes().size();
+}
+
+nGZEvent::cAttributeIDList cTSCameraMayaController::AttributeIDs() {
+    cRZAutoRefCount<nGZEvent::tAttributeIDs> ids(new nGZEvent::tAttributeIDs);
+    for (tAttributeMap::iterator it = Attributes().begin(); it != Attributes().end(); ++it) {
+        ids->push_back(it->first);
+    }
+    return nGZEvent::cAttributeIDList(new nGZEvent::cAttributeIDIterator(ids, ids->begin()),
+                                      new nGZEvent::cAttributeIDIterator(ids, ids->end()));
+}
+
+nGZEvent::cAttributeInfo cTSCameraMayaController::AttributeInfo(unsigned long id) {
+    tAttributeMap::iterator it = Attributes().find(id);
+    return it != Attributes().end() ? it->second : gDefaultMayaAttributeInfo;
+}

@@ -1,7 +1,32 @@
 // cTSWinAnimationRecorder: records the screen to a video file.
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
+#include "cRZString.h"
 
-class cIGZMessageTarget2 : public cIGZUnknown {};  // guess
+class cRZMessage2Standard : public cIGZMessage2 {  // guess
+public:
+    static void* operator new(size_t size);
+    cRZMessage2Standard();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void SetType(uint32 type);  // guess
+    uint32 mUnknown04[10];  // guess
+};
+
+class cIGZMessageServer : public cIGZUnknown {  // guess
+public:
+    virtual void Send(cRZMessage2Standard* message);  // guess
+};
+cIGZMessageServer* GetMessageServer();  // guess
+
+class cRZStopwatch {  // guess
+public:
+    ~cRZStopwatch();
+    void Stop();  // guess
+    void Start();  // guess
+    uint32 mData[8];  // guess
+};
 
 class cITSWinAnimationRecorder : public cIGZUnknown {  // guess
 public:
@@ -35,6 +60,7 @@ public:
     virtual void Win83(uint32 flag, bool value);  // guess
     virtual void Win84(uint32 value);
     virtual bool Shutdown();
+    virtual ~cGZWin();
 
     bool IsVisible();
     void HideWindow();  // guess
@@ -47,6 +73,7 @@ public:
 
 class cTSMessageRegistration {  // guess
 public:
+    ~cTSMessageRegistration();  // guess
     void Unregister(cIGZMessageTarget2* target, int priority);
     uint32 mData[2];  // guess
 };
@@ -85,13 +112,18 @@ public:
     void CaptureAndUpdate();                                 // guess
     bool ShowInternal();                                     // guess
     void ShowError();                                        // guess
+    virtual bool OnCommand(uint32 command, uint32 value);  // guess
+    void CloseWindow(bool close);  // guess
+    void PauseRecording();  // guess
+    void ResumeRecording();  // guess
     void UpdateReadout();                                    // guess
+    void UpdateControls();                                   // guess
 
     cRZAutoRefCount<cIGZUnknown> mUnknown100;  // guess
     cIGZUnknown* mUnknown104;                  // guess
-    char mUnknown108[0x20];
+    cRZString mString108;  // guess
     cIGZUnknown* mUnknown128;                  // guess
-    char mUnknown12c[0x20];
+    cRZString mString12c;  // guess
     cIGZUnknown* mUnknown14c;                  // guess
     cIGZUnknown* mUnknown150;                  // guess
     cIGZUnknown* mUnknown154;                  // guess
@@ -99,17 +131,23 @@ public:
     char mUnknown15c[4];                       // guess
     long mUnknown160;                          // guess
     long mUnknown164;                          // guess
-    char mUnknown168[0x24];                    // guess
+    cRZString mString168;  // guess
+    uint32 mUnknown188;  // guess
     cTSMessageRegistration mRegistration;      // guess
-    uint32 mFilename;                          // guess
-    char mUnknown198[0x81];
+    cRZString mFilename;  // guess
+    cRZString mString1b4;  // guess
+    cRZString mString1d4;  // guess
+    cRZString mString1f4;  // guess
+    uint32 mUnknown214;  // guess
+    bool mPaused;  // guess
     bool mRecording;                           // guess
     bool mFlag21a;                             // guess
     char mUnknown21b;                          // guess
     uint32 mUnknown21c;                        // guess
     char mUnknown220[0x10];                    // guess
     uint32 mUnknown230;                        // guess
-    char mUnknown234[0x24];                    // guess
+    uint32 mUnknown234;  // guess
+    cRZStopwatch mClock;  // guess
     cRZAutoRefCount<cIGZUnknown> mUnknown258;  // guess
     cRZAutoRefCount<cIGZVideoCapture> mCapture;  // guess
 };
@@ -204,11 +242,9 @@ bool cTSWinAnimationRecorder::OnMouseMove(long x, long y, long unknown) {
     if (IsOnTop()) {
         long oldX = mUnknown160;
         long oldY = mUnknown164;
-        long dx = x - oldX;
-        long dy = y - oldY;
-        Win67(dx, dy);
-        mUnknown160 = oldX;
+        Win67(x - oldX, y - oldY);
         mUnknown164 = oldY;
+        mUnknown160 = oldX;
     }
     return true;
 }
@@ -230,4 +266,52 @@ void cTSWinAnimationRecorder::CaptureAndUpdate() {
         static_cast<cGZWin*>(this)->Shutdown();  // virtual call, as in the game
     }
     UpdateReadout();
+}
+
+cTSWinAnimationRecorder::~cTSWinAnimationRecorder() {}
+
+void cTSWinAnimationRecorder::PauseRecording() {
+    mClock.Stop();
+    if (mRecording && !mPaused && mUnknown258) {
+        static_cast<cIGZCaptureClock*>(mUnknown258.mPtr)->Clock07();
+        mPaused = true;
+    }
+    UpdateControls();
+}
+
+void cTSWinAnimationRecorder::ResumeRecording() {
+    mClock.Start();
+    if (mPaused && mUnknown258) {
+        static_cast<cIGZCaptureClock*>(mUnknown258.mPtr)->Clock08();
+        mPaused = false;
+    }
+    UpdateControls();
+}
+
+bool cTSWinAnimationRecorder::OnCommand(uint32 command, uint32 value) {
+    if (command == 0x287259f6) {
+        switch (value) {
+        case 0xad9123ff:
+        case 0x4cbde9f4:
+            if (mRecording) {
+                if (mPaused) ResumeRecording();
+                else PauseRecording();
+            }
+            break;
+        case 0x80293a4:
+            CloseWindow(true);
+            break;
+        case 0x80293a3:
+            if (mRecording) {
+                cIGZMessageServer* server = GetMessageServer();
+                if (server) {
+                    cRZAutoRefCount<cRZMessage2Standard> message(new cRZMessage2Standard);
+                    message->SetType(0xccf2ce5);
+                    server->Send(message);
+                }
+            }
+            break;
+        }
+    }
+    return true;
 }

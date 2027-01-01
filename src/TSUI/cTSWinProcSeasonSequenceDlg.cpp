@@ -1,15 +1,9 @@
 // cTSWinProcSeasonSequenceUIDialog: chooses the season for each quarter of a neighborhood's year.
 #include "cRZAutoRefCount.h"
+#include "cGZMessage.h"
 #include <vector>
 
 typedef unsigned char uint8;
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
 
 // Owning pointer to a window.
 template <class T>
@@ -313,7 +307,6 @@ bool cTSWinProcSeasonSequenceUIDialog::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-// Not matching yet
 bool cTSWinProcSeasonSequenceUIDialog::onAttach(cIGZWin* window, const cGZMessage& message) {
     if (!cTSWinProcBaseDialog::onAttach(window, message)) return false;
     cWinRef<cIGZWin> owner(GetOwner());
@@ -321,9 +314,9 @@ bool cTSWinProcSeasonSequenceUIDialog::onAttach(cIGZWin* window, const cGZMessag
     for (uint32 i = 0; i < 4; i++) {
         cWinRef<cIGZWin> button(owner->GetChildWindowFromID(0x40000 + (1 << i)));
         if (!button) return false;
-        uint32 first = 1 << (i * 4);
-        uint32 last = 8 << (i * 4);
-        mButtons[i].Init(button, first + 0x10000, last + 0x10000, 0);
+        uint32 first = (1 << (i * 4)) + 0x10000;
+        uint32 last = (8 << (i * 4)) + 0x10000;
+        mButtons[i].Init(button, first, last, 0);
         cWinRef<cIGZWin> popout(owner->GetChildWindowFromID(0x80000 + (1 << i)));
         if (!popout) return false;
         mPopouts[i] = popout;

@@ -2,12 +2,14 @@
 #include <map>
 
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 
 struct cWallPattern {  // guess
     long mID;
 };
 struct cWallLocator {  // guess
-    long mData[7];
+    long mData[6];
+    cWallPattern mPattern;
     bool operator<(const cWallLocator& other) const;
 };
 struct cWallPatternChangeEntry {  // guess
@@ -101,13 +103,73 @@ public:
 };
 cTSGameStateController* GetGameStateController();  // guess
 
-class cIGZMessage2 : public cIGZUnknown {
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
+class cITSApplication {  // guess
 public:
-    virtual bool DoMessage(cIGZMessage2* message);
+    virtual void App000();
+    virtual void App001();
+    virtual void App002();
+    virtual void App003();
+    virtual void App004();
+    virtual void App005();
+    virtual void App006();
+    virtual void App007(cWallPattern* pattern, const cWallLocator* locator, bool otherSide);  // guess
+    virtual void App008();
+    virtual void App009(cWallPattern* pattern, const cWallLocator* locator);  // guess
+    virtual void App010();
+    virtual void App011();
+    virtual void App012();
+    virtual void App013();
+    virtual void App014();
+    virtual void App015();
+    virtual void App016();
+    virtual void App017();
+    virtual void App018();
+    virtual void App019();
+    virtual void App020();
+    virtual void App021();
+    virtual void App022();
+    virtual void App023();
+    virtual void App024();
+    virtual void App025();
+    virtual void App026();
+    virtual void App027();
+    virtual void App028();
+    virtual void App029();
+    virtual void App030();
+    virtual void App031();
+    virtual void App032();
+    virtual void App033();
+    virtual cITSApplication* App034();  // guess
+    virtual void App035();
+    virtual void App036();
+    virtual void App037();
+    virtual void App038();
+    virtual void App039();
+    virtual void App040();
+    virtual void App041();
+    virtual void App042();
+    virtual void App043();
+    virtual void App044();
+    virtual void App045();
+    virtual void App046();
+    virtual void App047();
+    virtual void App048();
+    virtual void App049();
+    virtual void App050();
+    virtual void App051();
+    virtual void App052();
+    virtual void App053();
+    virtual void App054();
+    virtual void App055();
+    virtual void App056();
+    virtual void App057();
+    virtual void App058();
+    virtual void App059();
+    virtual void App060();
+    virtual void App061();
+    virtual cITSApplication* App062();  // guess
 };
+cITSApplication* GetApplication();  // guess
 
 class cITSUserToolUndoable : public cIGZUnknown {
 public:
@@ -172,6 +234,7 @@ public:
     void UndoChanges();  // guess
     void RedoChanges();  // guess
     void SwapPattern(const cWallLocator* locator);  // guess
+    void ApplyPattern(cWallPattern* pattern, const cWallLocator* locator, bool otherSide);  // guess
 
     typedef std::map<cWallLocator, cWallPatternChangeEntry> tChanges;  // guess
     tChanges mChanges;  // guess
@@ -224,5 +287,31 @@ void cTSUserToolUndoableWallpaper::UndoChanges() {
 void cTSUserToolUndoableWallpaper::RedoChanges() {
     for (tChanges::iterator it = mChanges.begin(); it != mChanges.end(); ++it) {
         SwapPattern(&it->first);
+    }
+}
+
+void cTSUserToolUndoableWallpaper::SwapPattern(const cWallLocator* locator) {
+    cWallLocator* wall = const_cast<cWallLocator*>(locator);
+    cWallPatternChangeEntry* change = reinterpret_cast<cWallPatternChangeEntry*>(wall + 1);
+    cWallPattern oldPattern = wall->mPattern;
+    cWallPattern newPattern = change->mPattern;
+    ApplyPattern(&oldPattern, locator, change->mbOtherSide);
+    wall->mPattern = newPattern;
+    change->mPattern = oldPattern;
+}
+
+void cTSUserToolUndoableWallpaper::ApplyPattern(cWallPattern* pattern, const cWallLocator* locator, bool otherSide) {
+    cTSWallWorld* world = GetGameStateController()->GetWallWorld();
+    if (mbCommitted) {
+        if (otherSide)
+            world->SetPatternBack(*pattern, *locator);
+        else
+            world->SetPatternFront(*pattern, *locator);
+    } else {
+        cITSApplication* app = GetApplication();
+        app->App034()->App007(pattern, locator, otherSide);
+        if (!otherSide) {
+            GetApplication()->App062()->App009(pattern, locator);
+        }
     }
 }

@@ -1,5 +1,6 @@
 #include <windows.h>
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 class cRZCriticalSection {  // guess
 public:
@@ -68,8 +69,6 @@ public:
 };
 
 void SleepMicroseconds(long microseconds);
-
-class cIGZMessageTarget2 : public cIGZUnknown {};  // guess: opaque
 
 // Smart pointer whose assignment is inline.
 template <class T>

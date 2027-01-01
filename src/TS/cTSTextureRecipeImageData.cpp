@@ -2,6 +2,7 @@
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cSGStream.h"
 
 struct cColorARGB {  // guess
     cColorARGB(float a, float r, float g, float b) : mA(a), mR(r), mG(g), mB(b) {}
@@ -28,6 +29,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     virtual uint32 Width(uint32 level);   // guess
     virtual uint32 Height(uint32 level);  // guess
     virtual uint32 Pitch(uint32 level);   // guess
@@ -74,4 +76,9 @@ uint32 cTSTextureRecipeImageData::DataSize() {
 
 cColorARGB cTSTextureRecipeImageData::PixelARGB(uint32 x, uint32 y, uint32 level) {
     return cColorARGB(0, 0, 0, 0);
+}
+
+// Type record: the class returns its name, resource ID and version.
+cResourceTypeInfo cTSTextureRecipeImageData::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cTSTextureRecipeImageData"), 0x6aede879, 1);
 }

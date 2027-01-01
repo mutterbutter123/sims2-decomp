@@ -2,8 +2,8 @@
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
-
-class cIGZWin : public cIGZUnknown {};  // guess
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 class cITSProduct : public virtual cIGZUnknown {  // guess
 public:
@@ -46,15 +46,7 @@ public:
     T* mPtr;
 };
 
-
 typedef std::pair<cRZAutoRefCount<cIGZWin>, cRZAutoRefCount<cIGZUnknown> > cThumbnailItem;  // guess
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
@@ -87,7 +79,6 @@ public:
 };
 
 class cITSWinProcGrid : public cIGZUnknown {};    // guess
-class cIGZMessageTarget : public cIGZUnknown {};  // guess
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {  // guess
 public:

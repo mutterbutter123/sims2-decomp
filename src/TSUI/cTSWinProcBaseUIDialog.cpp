@@ -22,6 +22,10 @@ public:
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
+    // The constructor is defined out of line in the game (cRZWinProc4.cpp),
+    // so this translation unit only declares it and the derived constructor
+    // makes an external call to it.
+    cRZWinProc4();
     virtual bool DoWinProcMessage();
     virtual void Proc04();
     virtual ~cRZWinProc4();
@@ -70,8 +74,11 @@ public:
     bool mUnknown10;                          // guess
 };
 
-// guess: stands in for the constructor, so the vtable is emitted here
-cTSWinProcBaseUIDialog::cTSWinProcBaseUIDialog() {}
+// The empty body still default-constructs the two owning pointers and the
+// flag; the out-of-line cRZWinProc4 base constructor can throw, so the game's
+// constructor carries an EH frame.
+cTSWinProcBaseUIDialog::cTSWinProcBaseUIDialog()
+    : mUnknown0c(0), mUnknown10(false) {}
 
 long cTSWinProcBaseUIDialog::Display(uint32 placement) {
     long result = 0;

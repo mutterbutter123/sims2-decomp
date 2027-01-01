@@ -8,6 +8,8 @@
 
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
+#include "cIGZWin.h"
 
 class cIGZString;
 class cIGZWin;
@@ -38,112 +40,6 @@ struct cGZMessage {  // guess
     long mData1;
     long mData2;
     uint32 mData3;
-};
-
-class cIGZWin : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);  // guess
-    virtual void Init();                          // guess
-    virtual void Shutdown();                      // guess
-    virtual void Win6();
-    virtual void Win7();
-    virtual void Win8();
-    virtual void Win9();
-    virtual void Win10();
-    virtual cIGZWin* GetParent();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void Win20();
-    virtual void Win21();
-    virtual bool Win22(cIGZWin* window);  // guess
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual bool IsChildOf(cIGZWin* window);  // guess
-    virtual void Win27();
-    virtual void BringToFront();  // guess
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual void Win45();
-    virtual void Win46();
-    virtual cIGZWin* GetWindowFromPoint(long x, long y);  // guess
-    virtual void Win48();
-    virtual void Win49();
-    virtual void Win50();
-    virtual void Win51();
-    virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void SetArea(long x, long y, long width, long height);  // guess
-    virtual void Win65();
-    virtual void Win66();
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void ScreenToClient(long& x, long& y);  // guess
-    virtual void Win75();
-    virtual void Win76();
-    virtual bool IsPointInside(long x, long y);  // guess
-    virtual void Win78();
-    virtual void Win79();
-    virtual uint32 GetSerial();            // guess
-    virtual void SetSerial(uint32 serial);  // guess
-    virtual bool HasFlag(uint32 flag);      // guess
-    virtual void Win83();
-    virtual void Win84();
-    virtual void Win85();
-    virtual bool IsVisible();  // guess
-    virtual void Win87();
-    virtual bool IsEnabled();  // guess
-    virtual void Win89();
-    virtual void Win90();
-    virtual void Win91();
-    virtual void Win92();
-    virtual void Win93();
-    virtual void Win94();
-    virtual void Win95();
-    virtual bool DispatchMouseMessage(cGZMessage& message);  // guess
-    virtual void Win97();
-    virtual void Win98();
-    virtual void Win99();
-    virtual cIGZWin* GetFocusParent();  // guess
-    virtual void Win101();
-    virtual void Plot();  // guess
-    virtual void Win103();  // guess
-    virtual void Win104();  // guess
 };
 
 class cIGZWinMessageFilter : public cIGZUnknown {
@@ -399,7 +295,6 @@ public:
     bool mTrackMouseWindow;                     // 0x1e1
 };
 
-
 class cRZVariant {  // guess
 public:
     cRZVariant();
@@ -423,8 +318,6 @@ uint32 ConvertKeyFlags(uint32 flags) {
         result |= 0x10;
     return result;
 }
-
-class cIGZMessageTarget2 : public cIGZUnknown {};
 
 class cIGZMessageServer2 : public cIGZUnknown {  // guess
 public:
@@ -546,6 +439,7 @@ public:
     virtual void LoadUIScaleSetting();  // guess
     virtual bool Init();  // guess
     virtual bool Shutdown();  // guess
+    virtual long RunModalLoop(uint32 a1, cIGZWin* window, uint32 a3, long a4);  // guess
 
     char mUnknown1e4[0x10];                 // guess
     cGZWinMgrMessageTarget mKeyTarget;      // 0x1f4  guess
@@ -572,7 +466,7 @@ bool cGZWinMgrW32::SetMainWindow(cIGZWin* window) {
                     cRect area;
                     mpCanvas->GetArea(area);
                     UnscaleRect(area);
-                    mMainWindow->SetArea(0, 0, area.mRight - area.mLeft, area.mBottom - area.mTop);
+                    mMainWindow->SetBounds(0, 0, area.mRight - area.mLeft, area.mBottom - area.mTop);
                 }
                 mMainWindow->Init();
                 GZSetFocus(mMainWindow);
@@ -702,14 +596,14 @@ void cGZWinMgrW32::SetUIScaleHeight(float height) {
     cRect area;
     GetCanvas()->GetArea(area);
     UnscaleRect(area);
-    GetMainWindow()->SetArea(0, 0, area.mRight - area.mLeft, area.mBottom - area.mTop);
+    GetMainWindow()->SetBounds(0, 0, area.mRight - area.mLeft, area.mBottom - area.mTop);
 }
 
 void cGZWinMgrW32::ResizeMainWindow() {
     cRect area;
     GetCanvas()->GetArea(area);
     UnscaleRect(area);
-    GetMainWindow()->SetArea(0, 0, area.mRight - area.mLeft, area.mBottom - area.mTop);
+    GetMainWindow()->SetBounds(0, 0, area.mRight - area.mLeft, area.mBottom - area.mTop);
 }
 
 void cGZWinMgrW32::LoadUIScaleSetting() {
@@ -783,4 +677,27 @@ bool cGZWinMgrW32::Shutdown() {
         mInitialized = false;
     }
     return true;
+}
+
+long cGZWinMgrW32::RunModalLoop(uint32 a1, cIGZWin* window, uint32 a3, long a4) {
+    uint32 type = ConvertMessageType(0xf);
+    uint32 frame = 0;
+    MSG msg;
+    while (true) {
+        if (window) window->Window16();
+        if ((frame++ & 3) == 0) Sleep(0);
+        while (PeekMessageA(&msg, 0, 0, 0, PM_REMOVE)) {
+            if (msg.message == WM_QUIT) {
+                PostMessageA(msg.hwnd, WM_QUIT, msg.wParam, msg.lParam);
+                return a4;
+            }
+            if (msg.message == type) {
+                if (msg.wParam == a1) return msg.lParam;
+                Mgr72(msg.wParam, msg.lParam);
+                continue;
+            }
+            TranslateMessage(&msg);
+            DispatchMessageA(&msg);
+        }
+    }
 }

@@ -1,5 +1,6 @@
 // cTSWinProcSceneGraph: the window that holds the game's scene graph views.
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
 
@@ -31,7 +32,7 @@ public:
     virtual void Win16();
     virtual void Win17();
     virtual void Win18();
-    virtual void Win19();
+    virtual bool Win19(cIGZWin* window);  // guess
     virtual void Win20();
     virtual void Win21();
     virtual void Win22();
@@ -47,7 +48,7 @@ public:
     virtual void Win32();
     virtual void Win33();
     virtual void Win34();
-    virtual void Win35();
+    virtual void Win35(cIGZWin* window, int unknown);  // guess
     virtual void Win36();
     virtual void Win37();
     virtual void BringToFront(cIGZWin* window);  // guess
@@ -137,11 +138,19 @@ public:
 
 void SetWindowStyle(cIGZWin* window, uint32 style, bool enable);
 void CenterWindow(cIGZWin* window, int x, int y);
+bool LoadWindow(uint32 id, int flags, cIGZUnknown* target, cIGZUnknown** out, int show);  // guess
+
+class cITSResourceFactory : public cIGZUnknown {  // guess
+public:
+    virtual bool CreateResource(uint32 clsid, uint32 instance, void** out);  // guess
+};
+cITSResourceFactory* GetResourceFactory();  // guess
 
 class cITSDebugDisplay : public cIGZUnknown {  // guess
 public:
-    virtual void Debug03();
+    virtual cIGZUnknown* Debug03();  // guess
     virtual cIGZWin* GetWindow();  // guess
+    virtual bool Show();  // guess
 };
 
 class cITSUCP : public cIGZUnknown {  // guess
@@ -184,8 +193,18 @@ public:
     virtual void Update();  // guess
     virtual void View07();
     virtual void View08();
-    virtual void View09();
+    virtual bool View09(cIGZWin* window);  // guess
     virtual void Close();  // guess
+    virtual cIGZWin* GetWindow();  // guess
+};
+
+class cITSUCPController : public cIGZUnknown {  // guess
+public:
+    virtual void Ucp03(); virtual void Ucp04(); virtual void Ucp05(); virtual void Ucp06();
+    virtual void Ucp07(); virtual void Ucp08();
+    virtual bool AttachWindow(cIGZWin* window);  // guess
+    virtual void Ucp10();
+    virtual cIGZWin* GetWindow();  // guess
 };
 
 class cTSSimulatorMode : public cIGZUnknown {  // guess
@@ -197,9 +216,9 @@ public:
     virtual void Mode07();
     virtual void Mode08();
     virtual void Mode09();
-    virtual void Mode10();
+    virtual void Mode10(cIGZWin* window);  // guess
     virtual void Mode11();
-    virtual void Mode12();
+    virtual void Mode12(cIGZWin* window);  // guess
     virtual void Mode13();
     virtual void Mode14();
     virtual void Mode15();
@@ -210,7 +229,7 @@ public:
     virtual void Mode20();
     virtual void Mode21();
     virtual void Mode22();
-    virtual void Mode23();
+    virtual long Mode23();  // guess
     virtual void Mode24();
     virtual void Mode25();
     virtual void Mode26();
@@ -271,7 +290,7 @@ public:
     virtual void Mode81();
     virtual void Mode82();
     virtual cITSUserAreaListener* GetAreaListener();  // guess
-    virtual void Mode84();
+    virtual cITSUCPController* Mode84();  // guess
     virtual cITSModeView* GetView();  // guess
 };
 cTSSimulatorMode* GetSimulatorMode();
@@ -327,19 +346,9 @@ public:
 };
 cIGZMessageSink* GetGZMessageSink();
 
-class cIGZMessage2 : public cIGZUnknown {  // guess
-public:
-    virtual void Message03();  // guess
-    virtual uint32 GetType();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
-
 class cTSMessageRegistration {
 public:
+    ~cTSMessageRegistration();
     void Register(cIGZMessageTarget2* target, int flags);
     void Unregister(cIGZMessageTarget2* target, int flags);
     uint32 mData[2];  // guess
@@ -395,9 +404,9 @@ public:
 
     void AddGameVersion();   // guess
     void AddDebugDisplay();  // guess
-    void AddSceneGraph();    // guess
+    bool AddSceneGraph();    // guess
     void AddSimChooser();    // guess
-    void AddUCP();           // guess
+    bool AddUCP();           // guess
 
     cTSMessageRegistration mRegistration;               // guess
     cRZAutoRefCount<cIGZWin> mWindow;                   // guess
@@ -411,6 +420,42 @@ public:
 cTSWinProcSceneGraph::cTSWinProcSceneGraph() {}
 
 cTSWinProcSceneGraph::~cTSWinProcSceneGraph() {}
+
+bool cTSWinProcSceneGraph::AddSceneGraph() {
+    if (!mWindow) return false;
+    cITSResourceFactory* factory = GetResourceFactory();
+    if (mSimChooser.mPtr) {
+        cITSSimChooser* old = mSimChooser.mPtr;
+        mSimChooser.mPtr = 0;
+        old->Release();
+    }
+    if (!factory->CreateResource(0x854450ff, 0x854450ee,
+            reinterpret_cast<void**>(mSimChooser.AsPPObj())))
+        return false;
+    mSimChooser->AsIGZWin()->SetFlags(0x800, false);
+    mSimChooser->AsIGZWin()->SetFlags(1, true);
+    mSimChooser->AsIGZWin()->SetColor(0, 0, 0);
+    if (!mWindow->Win19(mSimChooser->AsIGZWin())) return false;
+    if (GetSimulatorMode())
+        GetSimulatorMode()->Mode12(mSimChooser->AsIGZWin());
+    return true;
+}
+
+bool cTSWinProcSceneGraph::AddUCP() {
+    if (!mWindow) return false;
+    if (!GetSimulatorMode()) return false;
+    if (GetSimulatorMode()->Mode23() == 1) return true;
+    cITSModeView* view = GetSimulatorMode()->GetView();
+    if (!view) return false;
+    if (!view->View09(mWindow)) return false;
+    cIGZWin* window = view->GetWindow();
+    if (window && mDebugDisplay) {
+        window->SetFlags(0x800, true);
+        window->Win35(mDebugDisplay->GetWindow(), 0);
+        window->SetFlags(0x800, false);
+    }
+    return true;
+}
 
 bool cTSWinProcSceneGraph::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

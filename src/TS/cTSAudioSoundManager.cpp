@@ -1,8 +1,10 @@
 // cTSAudioSoundManager: plays sounds and handles the audio events.
 #include <cstddef>
 #include <list>
+#include <unordered_map>
 
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 // guess: member and most method names here are inferred from behaviour and from the Mac version.
 
@@ -18,7 +20,7 @@ class cITSAudioEvent : public cIGZSndEventStd {  // guess
 public:
     virtual void Event1c();
     virtual void Event20();
-    virtual void Event24();
+    virtual void SetFloat(uint32 key, float value);  // guess
     virtual void Event28();
     virtual void Event2c();
     virtual void SetUint32(uint32 key, uint32 value);  // guess
@@ -102,7 +104,7 @@ public:
     virtual void Audio16();  // guess
     virtual void PostEvent(cITSAudioEvent* event) = 0;  // guess
     virtual void Audio18();  // guess
-    virtual void Audio19();  // guess
+    virtual void Request19(uint32 value, float amount) = 0;  // guess
     virtual void Audio20();  // guess
     virtual void Audio21();  // guess
     virtual void Audio22();  // guess
@@ -127,12 +129,12 @@ public:
     virtual void Audio41();  // guess
     virtual void Audio42();  // guess
     virtual void Audio43();  // guess
-    virtual void Audio44();  // guess
+    virtual void Request44(uint32 value, float amount) = 0;  // guess
     virtual void Audio45();  // guess
-    virtual void Audio46();  // guess
-    virtual void Audio47();  // guess
-    virtual void Audio48();  // guess
-    virtual void Audio49();  // guess
+    virtual void Request46(uint32 value, float amount) = 0;  // guess
+    virtual void Request47(uint32 value, float amount) = 0;  // guess
+    virtual void Request48(uint32 value, float amount) = 0;  // guess
+    virtual void Request49(uint32 value, float amount) = 0;  // guess
     virtual void Audio50();  // guess
     virtual void Audio51();  // guess
     virtual void Request52(uint32 value) = 0;  // guess
@@ -187,8 +189,8 @@ public:
     virtual void Snd20();
     virtual void Snd21();
     virtual void Snd22();
-    virtual void Snd23();
-    virtual void Snd24();
+    virtual void SetLowPassLevel(float value);   // guess
+    virtual void SetHighPassLevel(float value);  // guess
     virtual void Snd25();
     virtual void Snd26();
     virtual void Snd27();
@@ -197,7 +199,7 @@ public:
     virtual void Snd30();
     virtual void Snd31();
     virtual void Snd32();
-    virtual void Snd33();
+    virtual uint32 GetSoundId();  // guess
     virtual void Snd34();
     virtual void Snd35();
     virtual uint32 GetGroupIndex();  // guess
@@ -248,6 +250,7 @@ public:
     virtual void Snd81();
     virtual void Snd82();
     virtual void Update(long elapsed);  // guess
+    virtual void Snd84(uint32 value);   // guess
 };
 
 class cIGZSndEventHandler : public cIGZUnknown {
@@ -263,11 +266,6 @@ public:
 class cIGZSndCompletionFunctionObject : public cIGZUnknown {
 public:
     virtual void DoCompletionFunction(cIGZSnd* sound) = 0;
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(class cIGZMessage2* message) = 0;
 };
 
 class cIGZSystemService : public cIGZUnknown {
@@ -329,6 +327,7 @@ public:
     virtual void Queue49();
     virtual void Queue50();
     virtual uint32 GetThreadID();  // guess
+    virtual void Queue52(uint32 value);  // guess
 };
 
 struct cIEventHeader {  // guess
@@ -370,6 +369,12 @@ public:
     virtual void HandleNotification(uint32 id, uint32 sender, const cIEventHeader& header, void* behaviorType);
     virtual void PostEvent(cITSAudioEvent* event);  // guess
     virtual void Request33(uint32 value);  // guess
+    virtual void Request19(uint32 value, float amount);  // guess
+    virtual void Request44(uint32 value, float amount);  // guess
+    virtual void Request46(uint32 value, float amount);  // guess
+    virtual void Request47(uint32 value, float amount);  // guess
+    virtual void Request48(uint32 value, float amount);  // guess
+    virtual void Request49(uint32 value, float amount);  // guess
     virtual void Request37();  // guess
     virtual void Request52(uint32 value);  // guess
     virtual void Request53(bool value);  // guess
@@ -393,14 +398,35 @@ public:
 
     void DispatchDelayedEvents();       // guess
     void UpdateAllSounds(long elapsed);  // guess
-    void HandleRequest33(uint32 value);  // guess
+    bool HandleRequest33(uint32 value);  // guess
+    bool HandleRequest19(uint32 value, float amount);  // guess
+    void HandleRequest44(uint32 value, float amount);  // guess
+    void HandleRequest46(uint32 value, float amount);  // guess
+    void HandleRequest47(uint32 value, float amount);  // guess
+    void HandleRequest48(uint32 value, float amount);  // guess
+    void HandleRequest49(uint32 value, float amount);  // guess
     void HandleRequest52(uint32 value);  // guess
     void HandleRequest53(bool value);  // guess
+    void ForgetSound(cIGZSnd* sound);    // guess
+
+    uint32 GetServicePriority();         // guess
+    unsigned char Get2C1();              // guess
+    float Get2B8();                      // guess
+    float Get2C4();                      // guess
+    float Get2D4();                      // guess
+    float Get2D8();                      // guess
+    bool Get209();                       // guess
+    unsigned char Get20A();              // guess
+    bool Get20B();                       // guess
+    float Get33C();                      // guess
+    float Get340();                      // guess
+    uint32 Get344();                     // guess
 
     uint32 mUnknown1c[2];            // guess
     long mTime;                      // guess
     long mUpdateDepth;               // 0x28, guess
-    uint32 mUnknown2c[13];           // 0x2c, guess
+    uint32 mUnknown2c[5];            // 0x2c, guess
+    std::unordered_map<uint32, cIGZSnd*> mSoundMap;  // 0x40, guess
     std::list<cIGZSnd*> mSounds;     // 0x60, guess
     long mUpdateCount;               // 0x68, guess
     long mWaitingCount;              // 0x6c, guess
@@ -421,7 +447,14 @@ public:
     cTSResponseCurve mCurve1b0;      // guess
     uint32 mUnknown1c0[16];          // 0x1c0, guess
     std::list<cRefHolder<cITSAudioEvent> > mPendingEvents;  // 0x200, guess
-    uint32 mUnknown208[53];          // 0x208, guess
+    unsigned char mUnknown208;       // 0x208
+    bool mUnknown209;                // 0x209, guess
+    unsigned char mUnknown20a;       // 0x20a
+    bool mUnknown20b;                // 0x20b, guess
+    unsigned char mUnknown20c[0xa0]; // 0x20c
+    uint32 mQueueVolumes[4];         // 0x2ac, guess
+    uint32 mPerformanceLevel;        // 0x2bc, guess
+    unsigned char mUnknown2c0[0x1c]; // 0x2c0
     float mUnknown2dc;               // guess
     uint32 mUnknown2e0[6];
     bool mbEnabled;                  // guess
@@ -660,4 +693,252 @@ void cTSAudioSoundManager::Request53(bool value) {
             PostEvent(event);
         }
     }
+}
+
+void cTSAudioSoundManager::Request19(uint32 value, float amount) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest19(value, amount);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0x8bc77093));
+            event->SetUint32(0x8bd63087, value);
+            event->SetFloat(0x0bd63084, amount);
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::Request44(uint32 value, float amount) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest44(value, amount);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0xcc488a33));
+            event->SetUint32(0x6bd63081, value);
+            event->SetFloat(0xec488a52, amount);
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::Request46(uint32 value, float amount) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest46(value, amount);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0xac5a4651));
+            event->SetUint32(0x6bd63081, value);
+            event->SetFloat(0x8c5a463d, amount);
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::Request47(uint32 value, float amount) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest47(value, amount);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0xac5a4657));
+            event->SetUint32(0x6bd63081, value);
+            event->SetFloat(0x8c5a463d, amount);
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::Request48(uint32 value, float amount) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest48(value, amount);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0x2c5b9799));
+            event->SetUint32(0x6bd63081, value);
+            event->SetFloat(0x8c5a463d, amount);
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::Request49(uint32 value, float amount) {
+    if (mQueue) {
+        uint32 thread;
+        GetCurrentThreadID(thread);
+        if (mQueue->GetThreadID() == thread) {
+            HandleRequest49(value, amount);
+        } else {
+            cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0x2c5b979e));
+            event->SetUint32(0x6bd63081, value);
+            event->SetFloat(0x8c5a463d, amount);
+            PostEvent(event);
+        }
+    }
+}
+
+void cTSAudioSoundManager::HandleRequest52(uint32 value) {
+    mPerformanceLevel = value;
+    if (mQueue) {
+        mQueue->Queue52(mQueueVolumes[value]);
+    }
+    switch (value) {
+    case 0:
+        mUnknown209 = false;
+        mUnknown20b = false;
+        break;
+    case 1:
+        mUnknown209 = true;
+        mUnknown20b = false;
+        break;
+    case 2:
+        mUnknown209 = true;
+        mUnknown20b = true;
+        break;
+    }
+}
+
+bool cTSAudioSoundManager::HandleRequest33(uint32 value) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(value);
+    if (it == mSoundMap.end()) return false;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->Snd84(0);
+    ForgetSound(sound);
+    mSoundMap.erase(it);
+    sound->Snd05();
+    sound->Release();
+    return true;
+}
+
+void cTSAudioSoundManager::ForgetSound(cIGZSnd* sound) {
+    mUpdateDepth++;
+    for (std::list<cIGZSnd*>::iterator it = mSounds.begin(); it != mSounds.end(); ++it) {
+        if (*it == sound) {
+            mSounds.erase(it);
+            mUpdateDepth--;
+            return;
+        }
+    }
+    mUpdateDepth--;
+}
+
+uint32 cTSAudioSoundManager::GetServicePriority() {
+    return 0xffd23940;  // guess
+}
+
+unsigned char cTSAudioSoundManager::Get2C1() {
+    return mUnknown2c0[1];  // guess
+}
+
+float cTSAudioSoundManager::Get2B8() {
+    return *reinterpret_cast<float*>(&mQueueVolumes[3]);  // guess
+}
+
+float cTSAudioSoundManager::Get2C4() {
+    return *reinterpret_cast<float*>(&mUnknown2c0[4]);  // guess
+}
+
+float cTSAudioSoundManager::Get2D4() {
+    return *reinterpret_cast<float*>(&mUnknown2c0[0x14]);  // guess
+}
+
+float cTSAudioSoundManager::Get2D8() {
+    return *reinterpret_cast<float*>(&mUnknown2c0[0x18]);  // guess
+}
+
+bool cTSAudioSoundManager::Get209() {
+    return mUnknown209;  // guess
+}
+
+unsigned char cTSAudioSoundManager::Get20A() {
+    return mUnknown20a;  // guess
+}
+
+bool cTSAudioSoundManager::Get20B() {
+    return mUnknown20b;  // guess
+}
+
+float cTSAudioSoundManager::Get33C() {
+    return *reinterpret_cast<float*>(&mUnknown33c[0]);  // guess
+}
+
+float cTSAudioSoundManager::Get340() {
+    return *reinterpret_cast<float*>(&mUnknown33c[1]);  // guess
+}
+
+uint32 cTSAudioSoundManager::Get344() {
+    return mUnknown33c[2];  // guess
+}
+
+bool cTSAudioSoundManager::HandleRequest19(uint32 value, float amount) {
+    if (value >= 9) return false;
+    mGroupVolumes[value] = amount;
+    if (value != 0) {
+        if (value == 4)
+            mGroupVolumes[3] = amount;
+    } else {
+        mGroupVolumes[5] = amount;
+        mGroupVolumes[7] = amount;
+        mGroupVolumes[8] = amount;
+    }
+    return true;
+}
+
+void cTSAudioSoundManager::HandleRequest46(uint32 value, float amount) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(value);
+    if (it == mSoundMap.end()) return;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->SetLowPassLevel(amount);
+}
+
+void cTSAudioSoundManager::HandleRequest47(uint32 value, float amount) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(value);
+    if (it == mSoundMap.end()) return;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->SetHighPassLevel(amount);
+}
+
+void cTSAudioSoundManager::HandleRequest48(uint32 value, float amount) {
+    for (cIGZSnd* sound : mSounds) {
+        if (sound->GetSoundId() == value)
+            sound->SetLowPassLevel(amount);
+    }
+}
+
+void cTSAudioSoundManager::HandleRequest49(uint32 value, float amount) {
+    for (cIGZSnd* sound : mSounds) {
+        if (sound->GetSoundId() == value)
+            sound->SetHighPassLevel(amount);
+    }
+}
+
+void cTSAudioSoundManager::UpdateAllSounds(long elapsed) {
+    mUpdateDepth++;
+    mUpdateCount = 0;
+    mWaitingCount = 0;
+    mPlayingCount = 0;
+    for (int i = 0; i < 9; i++) mGroupCounts[i] = 0;
+    for (cIGZSnd* sound : mSounds) {
+        sound->Update(elapsed);
+        if (sound->GetState() != 0) continue;
+        if (!sound->IsAudible()) continue;
+        if (sound->IsExcluded(-1)) continue;
+        mUpdateCount++;
+        if (sound->IsAllowed(9)) {
+            mPlayingCount++;
+        } else {
+            mWaitingCount++;
+            long group = sound->GetGroupIndex();
+            mGroupCounts[group]++;
+        }
+    }
+    mUpdateDepth--;
 }

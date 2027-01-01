@@ -1,67 +1,10 @@
 // cTSWinProcFamilyDescription: popup where a family is described and renamed.
 #include "cRZString.h"
+#include "cGZMessage.h"
+#include "cRZRect.h"
+#include "cIGZWin.h"
 
 struct cRZRect;
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void WinUnknown03();
-    virtual void WinUnknown04();
-    virtual void WinUnknown05();
-    virtual void WinUnknown06();
-    virtual void WinUnknown07();
-    virtual void WinUnknown08();
-    virtual void WinUnknown09();
-    virtual void WinUnknown10();
-    virtual void WinUnknown11();
-    virtual void WinUnknown12();
-    virtual void WinUnknown13();
-    virtual void WinUnknown14();
-    virtual void WinUnknown15();
-    virtual void WinUnknown16();
-    virtual void WinUnknown17();
-    virtual void WinUnknown18();
-    virtual void WinUnknown19();
-    virtual void WinUnknown20();
-    virtual void WinUnknown21();
-    virtual void WinUnknown22();
-    virtual void WinUnknown23();
-    virtual void WinUnknown24();
-    virtual void WinUnknown25();
-    virtual void WinUnknown26();
-    virtual void WinUnknown27();
-    virtual void WinUnknown28();
-    virtual void WinUnknown29();
-    virtual void WinUnknown30();
-    virtual void WinUnknown31();
-    virtual void WinUnknown32();
-    virtual void WinUnknown33();
-    virtual void WinUnknown34();
-    virtual void WinUnknown35();
-    virtual void WinUnknown36();
-    virtual void WinUnknown37();
-    virtual void WinUnknown38();
-    virtual void WinUnknown39();
-    virtual void WinUnknown40();
-    virtual void WinUnknown41();
-    virtual void WinUnknown42();
-    virtual void WinUnknown43();
-    virtual void WinUnknown44();
-    virtual void WinUnknown45();
-    virtual void WinUnknown46();
-    virtual void WinUnknown47();
-    virtual void WinUnknown48();
-    virtual void WinUnknown49();
-    virtual void WinUnknown50();
-    virtual void WinUnknown51();
-    virtual void WinUnknown52();
-    virtual void WinUnknown53();
-    virtual void WinUnknown54();
-    virtual void WinUnknown55();
-    virtual void WinUnknown56();
-    virtual void WinUnknown57();
-    virtual void WinUnknown58();
-    virtual const cRZRect& GetArea();  // guess
-};
 
 class cIGZWinTextEdit : public cIGZUnknown {  // guess
 public:
@@ -198,13 +141,6 @@ public:
 };
 cIGZMessageSink* GetGZMessageSink();
 
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
 // Owning pointer whose out-parameter accessor drops the old reference.
 template <class T>
 class cWinPtr {  // guess
@@ -261,12 +197,6 @@ public:
     virtual void Proc23();
     virtual void Proc24();
     uint32 mRefCount;  // guess
-};
-struct cRZRect {  // guess
-    int left;
-    int top;
-    int right;
-    int bottom;
 };
 
 class cITSWinProcPopup : public cIGZUnknown {  // guess
@@ -353,7 +283,7 @@ bool cTSWinProcFamilyDescription::DoWinProcMessage(cIGZWin* window, cGZMessage& 
             return cRZWinProc4::DoWinProcMessage(window, message);
         case 0x9b1552da: {
             mSavedHoverArea = mHoverArea;
-            SetHoverArea(cRZRect(GetGZMessageSink()->GetMainWindow()->GetArea()));
+            SetHoverArea(cRZRect(GetGZMessageSink()->GetMainWindow()->GetScreenArea()));
             break;
         }
         case 0x9b1552d9:

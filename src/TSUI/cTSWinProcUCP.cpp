@@ -3,46 +3,15 @@
 #include <string>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
+#include "cIGZMessage2.h"
 
 typedef std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > cRZAllocString;  // guess
 
 class cRZSettingKey : public cRZAllocString {  // guess
 public:
     cRZSettingKey(const char* name);
-};
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    long data;
-    long data2;
 };
 
 struct cRZRect;
@@ -101,11 +70,6 @@ public:
     virtual void UCP04();  // guess
     virtual bool Deactivate();                   // guess
     virtual cIGZWin* GetCachedWindow(uint32 id);  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cITSWinProcUCPSubPanel : public cIGZUnknown {  // guess
@@ -357,7 +321,6 @@ void SetWindowVisible(cIGZWin* window, uint32 id, bool visible);  // guess
 void SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);  // guess
 bool IsBuildLocked();                                             // guess
 
-
 class cTSWinProcUCP : public cRZWinProc4, public cITSWinProcUCP, public cIGZMessageTarget2 {
 public:
     virtual ~cTSWinProcUCP();
@@ -428,7 +391,7 @@ bool cTSWinProcUCP::QueryInterface(uint32 id, void** out) {
 }
 
 bool cTSWinProcUCP::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    switch (message.m0) {
+    switch (message.mType) {
     case 0x5ab4fe71:
         onSelectedPersonChanged();
         return true;
@@ -456,7 +419,7 @@ bool cTSWinProcUCP::onUserAreaChanged(cIGZWin* window, const cRZRect& area) {
 }
 
 bool cTSWinProcUCP::onCommand(cIGZWin* window, const cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData1) {
     default:
         return false;
     case 0x8953bb69:
@@ -471,7 +434,7 @@ bool cTSWinProcUCP::onCommand(cIGZWin* window, const cGZMessage& message) {
         onFundsChanged();
         break;
     case 0x0d938d92: {
-        long data = message.data;
+        long data = message.mData2;
         bool hasData = data != 0;
         if (mWindow) {
             bool hasLot = false;

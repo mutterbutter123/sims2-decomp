@@ -2,6 +2,7 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 class cRZFile {
 public:
@@ -26,17 +27,6 @@ public:
 };
 
 typedef std::vector<cRZAutoRefCount<cIGZString>, cRZAllocator<cRZAutoRefCount<cIGZString> > > tFileList;  // guess
-
-class cIGZMessage2 : public cIGZUnknown {
-public:
-    virtual void MessageUnknown03();
-    virtual uint32 GetType();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cTSMessageServer : public cIGZUnknown {  // guess
 public:
@@ -350,15 +340,14 @@ bool cTSCustomContentSupport::PackageLot(const cIGZString& source, const cIGZStr
     return result;
 }
 
-// Not matching yet
 uint32 cTSCustomContentSupport::GetUploadLotSize() {
     uint32 size = 0;
-    size_t count = mUploadFiles.size();
-    for (size_t i = 0; i < count; i++) {
+    uint32 count = static_cast<uint32>(mUploadFiles.size());
+    for (uint32 i = 0; i < count; ++i) {
         size += cRZFile::GetLength(mUploadFiles[i]);
     }
     if (mThumbnail.Strlen() && cRZFile::FileExists(mThumbnail)) {
-        return size + cRZFile::GetLength(mThumbnail);
+        size += cRZFile::GetLength(mThumbnail);
     }
     return size;
 }
@@ -378,7 +367,6 @@ void cTSCustomContentSupport::GetNameForContentType(unsigned long type, cIGZStri
         name = kContentTypeNames[0];
     }
 }
-
 
 uint32 GetCustomContentSupportServiceID() {  // guess
     return 0xec59ab08;

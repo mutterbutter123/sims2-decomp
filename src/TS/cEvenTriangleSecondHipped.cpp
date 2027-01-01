@@ -1,12 +1,9 @@
 #include <algorithm>
 #include <vector>
 #include "IGZUnknown.h"
+#include "cVector3.h"
 
 // guess: class layout and member names are inferred from behaviour.
-
-struct cVector3 {  // guess
-    float x, y, z;
-};
 
 class cFlagSet {
 public:
@@ -131,7 +128,6 @@ int cEvenTriangleSecondHipped::UpdateDiagonalInfo() {
     return count;
 }
 
-// Not matching yet
 void cEvenTriangleSecondHipped::UpdateTextureMirrorForOneDiagonalVertex() {
     int peak = UpdatePeakInfo();
     if (peak == 3) {

@@ -1,15 +1,11 @@
 // cGZWinRTDGraphEntry: graph window of the realtime debug display.
 #include "cRZString.h"
+#include "cGZMessage.h"
 
 class cGZRTDEntry {  // guess
 public:
     virtual uint32 AddRef();
     virtual uint32 Release();
-};
-
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(void* message);  // guess
 };
 
 class cGZWin : public cIGZMessageTarget {

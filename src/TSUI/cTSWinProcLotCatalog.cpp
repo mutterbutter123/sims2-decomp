@@ -3,13 +3,8 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;
-    uint32 type;
-    long data;
-    long data2;
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
@@ -172,11 +167,6 @@ public:
     virtual void Refresh() = 0;  // guess
 };
 
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cGZMessage& message);
-};
-
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
 public:
     virtual ~cTSWinProcGrid() throw();
@@ -246,13 +236,6 @@ public:
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
     T* mPtr;
-};
-
-class cIGZMessage2 : public cIGZUnknown {};
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cTerrainMessageRegistration {  // guess
@@ -704,12 +687,12 @@ bool cTSWinProcLotCatalog::Shutdown(void* a, void* b) {
 }
 
 bool cTSWinProcLotCatalog::onCommand(cIGZWin* window, cGZMessage& message) {
-    if (message.type != 0x8c8ffdc1) return cTSWinProcGrid::onCommand(window, message);
-    if (message.data != mSelected)
-        SetSelectedLotIndex(message.data);
+    if (message.mData1 != 0x8c8ffdc1) return cTSWinProcGrid::onCommand(window, message);
+    if (message.mData2 != mSelected)
+        SetSelectedLotIndex(message.mData2);
     else
         RefreshThumbnailSelection();
-    ShowDescription(mSelected, message.data2);
+    ShowDescription(mSelected, message.mData3);
     return true;
 }
 

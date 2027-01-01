@@ -431,7 +431,6 @@ void* cTSWantInstance::operator new(uint32 size) {
     return ptr;
 }
 
-// Not matching yet
 void cTSWantInstance::operator delete(void* ptr) {
     if (ptr) {
         cRZPage* page = reinterpret_cast<cRZPage*>(reinterpret_cast<uint32>(ptr) & 0xfffff000);

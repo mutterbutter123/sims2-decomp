@@ -2,28 +2,10 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cGZMessage.h"
+#include "cWinPtr.h"
 
 class cIGZWin;
-
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 
 typedef bool (*tWindowCallback)(cIGZWin* window, uint32 id, void* data);  // guess
 
@@ -275,13 +257,6 @@ struct cTabSearch {  // guess
     uint32 mIID;                     // guess
     cIGZWin* mFocus;                 // guess
     std::vector<cIGZWin*> mWindows;  // guess
-};
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
 };
 
 class cRZWinProc4 : public cIGZUnknown {  // guess

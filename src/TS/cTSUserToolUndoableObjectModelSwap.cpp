@@ -1,14 +1,7 @@
 // cTSUserToolUndoableObjectModelSwap: undoable step that swaps object models.
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 #include <vector>
-
-class cIGZMessage2 : public cIGZUnknown {
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSObject : public cIGZUnknown {
 public:
@@ -62,7 +55,7 @@ public:
     virtual void Object223(); virtual void Object224(); virtual void Object225(); virtual void Object226(); virtual void Object227();
     virtual void Object228(); virtual void Object229(); virtual void Object230(); virtual void Object231(); virtual void Object232();
     virtual void Object233(); virtual void Object234(); virtual void Object235(); virtual void Object236(); virtual void Object237();
-    virtual void Object238(int a, short model, int b, int c, int d);  // guess
+    virtual void Object238(int a, short model, const void* data, int c, int d);  // guess
 };
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
@@ -131,7 +124,6 @@ public:
     ~cVariantRef() {
         if (mObject) mObject->Release();
     }
-    cVariantRef& operator=(cIGZUnknown* other);
 
     cITSObject* mObject;  // guess
     int mOldModel;        // guess
@@ -160,10 +152,12 @@ public:
 
 class cTSUserToolUndoableObjectModelSwap : public cTSUserToolUndoable {
 public:
+    static cTSUserToolUndoableObjectModelSwap* Create();  // guess
     virtual ~cTSUserToolUndoableObjectModelSwap();
     virtual uint32 CommitSelf();
     virtual bool DoMessage(cIGZMessage2* message);
     virtual bool SwapModel(cITSObject* object, short oldModel, short newModel, long cost);
+    virtual long UndoSelf();  // guess
 
     short GetModel(cITSObject* object);  // guess
     void SetModel(cITSObject* object, short model);  // guess
@@ -172,7 +166,6 @@ public:
     std::vector<cVariantRef> mSwaps;  // guess
 };
 
-// Not matching yet
 cTSUserToolUndoableObjectModelSwap::~cTSUserToolUndoableObjectModelSwap() {
 }
 
@@ -182,9 +175,35 @@ uint32 cTSUserToolUndoableObjectModelSwap::CommitSelf() {
     return 0;
 }
 
+long cTSUserToolUndoableObjectModelSwap::UndoSelf() {
+    ReverseAll();
+    return 0;
+}
+
+// Not matching yet
+cTSUserToolUndoableObjectModelSwap* cTSUserToolUndoableObjectModelSwap::Create() {
+    cTSUserToolUndoableObjectModelSwap* result = new cTSUserToolUndoableObjectModelSwap();
+    return result;
+}
+
 short cTSUserToolUndoableObjectModelSwap::GetModel(cITSObject* object) {
     object->Object238(0x30, object->GetID(), 0, 0, 0);
     return object->Object19(0);
+}
+
+void cTSUserToolUndoableObjectModelSwap::SetModel(cITSObject* object, short model) {
+    // Writes the model into the object via its Object238 message.
+    struct Local {  // guess
+        short value;
+        short first;
+        short second;
+        short third;
+    } local;
+    local.value = model;
+    local.first = 0;
+    local.second = 0;
+    local.third = 0;
+    object->Object238(0x2f, object->GetID(), &local, 0, 0);
 }
 
 void cTSUserToolUndoableObjectModelSwap::ReverseAll() {
@@ -195,6 +214,20 @@ void cTSUserToolUndoableObjectModelSwap::ReverseAll() {
         SetModel(object, oldModel);
         it->mOldModel = currentModel;
     }
+}
+
+// Not matching yet
+bool cTSUserToolUndoableObjectModelSwap::SwapModel(cITSObject* object, short oldModel, short newModel, long cost) {
+    if (!object) return false;
+    if (oldModel < 0) return false;
+    if (newModel < 0) return false;
+    SetModel(object, newModel);
+    cVariantRef local;
+    local.mObject = object;
+    local.mOldModel = oldModel;
+    mSwaps.push_back(local);
+    SetCost(Cost() + cost);
+    return true;
 }
 
 bool cTSUserToolUndoableObjectModelSwap::DoMessage(cIGZMessage2* message) {

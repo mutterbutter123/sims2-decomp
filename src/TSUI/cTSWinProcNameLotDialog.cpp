@@ -1,34 +1,7 @@
 // cTSWinProcNameLotDialog: the dialog for naming a lot.
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
+#include "cGZMessage.h"
+#include "cWinPtr.h"
 
 // Reference held for the length of one scope.
 template <class T>
@@ -310,7 +283,7 @@ public:
     virtual void Edit31();
     virtual void Edit32();
     virtual void Edit33();
-    virtual void Edit34();
+    virtual uint32 GetMaxLength();  // guess
     virtual void SetMaxLength(uint32 length);  // guess
     virtual void Edit36();
     virtual void Edit37();
@@ -327,13 +300,68 @@ public:
     virtual void Edit48();
     virtual void Edit49();
     virtual void SetText(const cIGZString& text, int notify);  // guess
+    virtual void Edit51();
+    virtual void Edit52();
+    virtual void Edit53();
+    virtual void Edit54();
+    virtual void Edit55();
+    virtual void Edit56();
+    virtual void Edit57();
+    virtual void Edit58();
+    virtual void Edit59();
+    virtual void Edit60();
+    virtual void Edit61();
+    virtual void Edit62();
+    virtual void Edit63();
+    virtual void Edit64();
+    virtual void Edit65();
+    virtual void Edit66();
+    virtual void Edit67();
+    virtual void Edit68();
+    virtual void Edit69();
+    virtual void Edit70();
+    virtual void Edit71();
+    virtual void Edit72();
+    virtual void Edit73();
+    virtual void Edit74();
+    virtual void Edit75();
+    virtual void Edit76();
+    virtual void Edit77();
+    virtual void Edit78();
+    virtual void Edit79();
+    virtual void Edit80();
+    virtual void Edit81();
+    virtual void SetStyle(uint32 flag);  // guess
 };
 class cIGZWinBtn : public cIGZUnknown {  // guess
 public:
     virtual cIGZWin* AsIGZWin();  // guess
 };
 
-class cIGZScriptableControlSet : public cIGZUnknown {};  // guess
+class cIGZScriptableControlSet : public cIGZUnknown {  // guess
+public:
+    virtual void Set03();
+    virtual void Set04();
+    virtual void Set05();
+    virtual void Set06();
+    virtual void Set07();
+    virtual void SetName(const cIGZString& name);  // guess
+    virtual void Set09();
+    virtual void SetDescription(const cIGZString& text);  // guess
+    virtual void AddControl(uint32 type, uint32 id, int flags, const cIGZString& name, const cIGZString& text);  // guess
+};
+
+class cIGZScriptableControls : public cIGZUnknown {  // guess
+public:
+    virtual cIGZScriptableControlSet* GetControlSet();  // guess
+    virtual bool Attach(cIGZWin* window, int flags);    // guess
+};
+
+class cIGZCOM : public cIGZUnknown {  // guess
+public:
+    virtual bool GetClassObject(uint32 classID, uint32 iid, void** out);  // guess
+};
+cIGZCOM* GetCOM();
 
 class cIGZModeSource : public cIGZUnknown {  // guess
 public:
@@ -375,6 +403,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool DoWinProcMessage(cIGZWin* window, cGZMessage& message);
+    virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool Initialize(cIGZScriptableControlSet** controls);
@@ -453,6 +482,29 @@ bool cTSWinProcNameLotDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& mess
         return true;
     }
     return cRZWinProc4::DoWinProcMessage(window, message);
+}
+
+bool cTSWinProcNameLotDialog::onAttach(cIGZWin* window, const cGZMessage& message) {
+    mDialog = window;
+    mDialog->GetChildAsRecursive(0xa000, 0x8810, mOkButton.AsPPVoid());
+    mDialog->GetChildAsRecursive(3, 0x231a1c57, mNameEdit.AsPPVoid());
+    if (mNameEdit) {
+        mNameEdit->SetStyle(0x20000);
+        mNameEdit->SetStyle(0x400);
+        mMaxLength = mNameEdit->GetMaxLength();
+    }
+    cWinPtr<cIGZScriptableControls> controls;
+    if (GetCOM()->GetClassObject(0x2c3388bb, 0x2c3388b7, controls.AsPPVoid()) && controls->Attach(mDialog, 0)) {
+        mControls = controls->GetControlSet();
+        if (mControls) {
+            mControls->SetName(cRZString("Place Lot Dialog"));
+            mControls->SetDescription(cRZString("Allows the user to place a new lot. Prompts for name. Provides Ok and Cancel buttons."));
+            mControls->AddControl(0x4c34d4a9, 0xa000, 0, cRZString("Ok"), cRZString("Clicks the OK button"));
+            mControls->AddControl(0x4c34d4a9, 0xa001, 0, cRZString("Cancel"), cRZString("Clicks the Cancel button"));
+            mControls->AddControl(0xec338576, 3, 0, cRZString("String"), cRZString("Sets the name of the lot"));
+        }
+    }
+    return true;
 }
 
 bool cTSWinProcNameLotDialog::onDetach(cIGZWin* window, const cGZMessage& message) {

@@ -1,61 +1,12 @@
 // cTSWinProcPickNeighborhoodLocationDialog: the dialog for picking a place in the neighborhood.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cIGZWin;
 class cRZWinProc4;
-
-// Owning pointer whose out-parameter accessor drops the old reference.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    T** AsPPObj() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return &mPtr;
-    }
-    void** AsPPVoid() { return reinterpret_cast<void**>(AsPPObj()); }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual cIGZWin* GetChild(int index);  // guess
-    virtual void SetModalState(int state);  // guess
-    virtual void Win10();
-    virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
-};
 
 class cIGZWinProc : public cIGZUnknown {};  // guess
 
@@ -388,7 +339,7 @@ bool cTSWinProcPickNeighborhoodLocationDialog::Show() {
                 dialog->SetModalState(0);
                 cIGZWin* child = dialog->GetChild(0);
                 if (child) {
-                    if (child->GetParentWindow()) child->GetParentWindow()->ChildRemove(child);
+                    if (child->GetParentWindow()) child->GetParentWindow()->RemoveChild(child);
                     cWinPtr<cITSWantDialog> want;
                     if (child->QueryInterface(0x5386d516, want.AsPPVoid())) result = want->Attach(this);
                 }

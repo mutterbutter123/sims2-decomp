@@ -6,6 +6,7 @@
 #include <unordered_map>
 #include <vector>
 #include "cRZString.h"
+#include "cIGZMessage2.h"
 
 struct cGZPersistResourceKey {
     uint32 mType;
@@ -211,10 +212,6 @@ public:
 };
 
 class cIGZMessage2;
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
 
 class cTSWantMessage : public cIGZUnknown {  // guess
 public:
@@ -600,8 +597,6 @@ void cTSEffectsManagerCheat::AddParserCommand(const char* text) {  // guess
     mUnknown10.AddCommand(GetCommandName(), text);
 }
 
-
-
 const float kMaxLOD = 4.9999f;  // guess
 
 inline int FloorToInt(float value) {  // guess
@@ -664,7 +659,7 @@ void cTSEffectsManager::SetFilePaths(const char* effects, const char* particles)
     cTSEffectsManager::AddFilePaths(effects, particles);
 }
 
-void cTSEffectsManager::AddFilePaths(const char* effects, const char* particles) {
+inline void cTSEffectsManager::AddFilePaths(const char* effects, const char* particles) {
     if (effects) mEffectPaths.push_back(cRZString(effects));
     if (particles) mParticlePaths.push_back(cRZString(particles));
 }
@@ -876,8 +871,6 @@ void cTSEffectsManager::SendWantMessage(const char* name) {
         server->Post(message, 0);
     }
 }
-
-
 
 void cTSEffectsManager::UpdateEffectMessage() {
     mParser->SetPaused(mFlags[1]);

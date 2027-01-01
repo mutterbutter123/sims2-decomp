@@ -1,13 +1,9 @@
 // cTSWinProcNeighborhoodName: the neighborhood name banner and its buttons.
 #include <unordered_map>
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZMessage2.h"
+#include "cRZRect.h"
 
 class cIGZWin;
 
@@ -46,7 +42,7 @@ public:
     virtual void Win07();
     virtual void Win08();
     virtual void Win09();
-    virtual void Win10();
+    virtual cIGZWin* Win10();  // guess
     virtual void Win11();
     virtual void Win12();
     virtual void Win13();
@@ -86,7 +82,7 @@ public:
     virtual void Win47();
     virtual void Win48();
     virtual void Win49();
-    virtual void Win50();
+    virtual long Win50();  // guess
     virtual void Win51();
     virtual void Win52();
     virtual void Win53();
@@ -95,7 +91,7 @@ public:
     virtual void Win56();
     virtual void Win57();
     virtual void Win58();
-    virtual void Win59();
+    virtual cRZRect* Win59();  // guess
     virtual void Win60();
     virtual void Win61();
     virtual void Win62();
@@ -160,6 +156,11 @@ public:
     virtual void Btn34();
     virtual void SetCaption(const cIGZString& caption);  // guess
     virtual void GetCaption(cIGZString& caption);  // guess
+};
+
+class cIGZWinText : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* Text03();  // guess
 };
 
 class cITSNeighborhoodMenu : public cIGZUnknown {  // guess
@@ -432,13 +433,6 @@ public:
     virtual long GetData();  // guess
 };
 
-class cIGZMessage2 : public cIGZUnknown {};  // guess
-
-class cIGZMessageTarget2 : public cIGZUnknown {  // guess
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
-};
-
 class cTSMessageRegistration {  // guess
 public:
     ~cTSMessageRegistration();  // guess
@@ -511,6 +505,22 @@ public:
 cTSWinProcNeighborhoodName::cTSWinProcNeighborhoodName() {}  // guess
 
 cTSWinProcNeighborhoodName::~cTSWinProcNeighborhoodName() throw() {}
+
+void cTSWinProcNeighborhoodName::Refresh() {
+    if (mWindow) {
+        cWinPtr<cIGZWinText> text;
+        if (mWindow->GetChildAs(3, 0x212cdc1f, text.AsPPVoid())) {
+            mField24 = text->Text03()->Win50();
+            cIGZWin* window = mWindow->Win10();
+            if (window) {
+                cIGZWin* textWindow = text->Text03();
+                cRZRect* first = window->Win59();
+                cRZRect* second = textWindow->Win59();
+                mField20 = first->mRight - second->mLeft - 0x28;
+            }
+        }
+    }
+}
 
 bool cTSWinProcNeighborhoodName::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

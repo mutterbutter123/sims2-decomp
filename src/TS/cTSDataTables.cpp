@@ -79,9 +79,19 @@ public:
 };
 
 struct cGenericData {  // guess
+    cGenericData();
+    cGenericData(const char* text);  // guess
+    ~cGenericData();                 // guess
     bool operator==(const cGenericData& other) const;
+    void Assign(const cGenericData& other);       // guess
+    bool Equals(const cGenericData& other) const; // guess
+    float AsFloat() const;                        // guess
     uint32 mType;   // guess
-    uint32 mValue;  // guess
+    union {
+        uint32 mValue;  // guess
+        float mFloat;   // guess
+        bool mFlag;     // guess
+    };
 };
 
 struct cGenericDataHash {  // guess
@@ -117,6 +127,10 @@ public:
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
     virtual uint32 GetGZCLSID();
+    virtual bool GetValue(long tableId, const cGenericData& key, cGenericData& value);  // guess
+    virtual bool SetValue(long tableId, const cGenericData& key, const cGenericData& value);  // guess
+    virtual bool GetFlagValue(long tableId, const char* key);   // guess
+    virtual float GetFloatValue(long tableId, const char* key); // guess
 
     bool ReadTable(cIGZIStream& stream, tDataMap& data);          // guess
     bool WriteTable(cIGZOStream& stream, const tDataMap& data);  // guess
@@ -204,3 +218,45 @@ bool cTSDataTables::Read(cIGZIStream& stream) {
 }
 
 uint32 cTSDataTables::GetGZCLSID() { return 0x3053cf74; }
+
+bool cTSDataTables::GetValue(long tableId, const cGenericData& key, cGenericData& value) {
+    tTableMap::iterator table = mTables.find(tableId);
+    if (table == mTables.end())
+        return false;
+    tDataMap::iterator it = table->second.mData.find(key);
+    if (it == table->second.mData.end())
+        return false;
+    value.Assign(it->second);
+    return true;
+}
+
+bool cTSDataTables::SetValue(long tableId, const cGenericData& key, const cGenericData& value) {
+    tTableMap::iterator table = mTables.find(tableId);
+    if (table != mTables.end()) {
+        if (!table->second.mData[key].Equals(value)) {
+            table->second.mData[key].Assign(value);
+            mDirty = true;
+        }
+        return true;
+    }
+    return false;
+}
+
+bool cTSDataTables::GetFlagValue(long tableId, const char* key) {
+    tTableMap::iterator table = mTables.find(tableId);
+    if (table != mTables.end()) {
+        cGenericData& found = table->second.mData[cGenericData(key)];
+        return found.mFlag;
+    }
+    return false;
+}
+
+// Not matching yet
+float cTSDataTables::GetFloatValue(long tableId, const char* key) {
+    tTableMap::iterator table = mTables.find(tableId);
+    if (table != mTables.end()) {
+        cGenericData& found = table->second.mData[cGenericData(key)];
+        return found.AsFloat();
+    }
+    return 0.0f;
+}

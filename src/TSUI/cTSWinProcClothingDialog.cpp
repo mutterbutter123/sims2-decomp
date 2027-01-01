@@ -5,40 +5,10 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;     // guess
-    uint32 type;   // guess
-    uint32 data;   // guess
-    uint32 data2;  // guess
-};
-
-class cIGZAllocator : public cIGZUnknown {  // guess
-public:
-    virtual void* Allocate(size_t size);  // guess
-    virtual void Free(void* ptr);  // guess
-};
-
-cIGZAllocator* GetAllocator();  // guess
-
-__forceinline cIGZAllocator* Allocator() {  // guess
-    static cIGZAllocator* sAllocator = GetAllocator();
-    return sAllocator;
-}
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
-};
+#include "cGZMessage.h"
+#include "cRZAllocator.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 struct cGZPersistResourceKey {  // guess
     bool operator==(const cGZPersistResourceKey& other) const;  // guess
@@ -50,27 +20,6 @@ struct cGZPersistResourceKey {  // guess
 bool operator<(const cGZPersistResourceKey& a, const cGZPersistResourceKey& b);  // guess
 
 typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> > cKeyList;  // guess
-
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    void** AsPPVoid() {
-        if (mPtr) {
-            T* old = mPtr;
-            mPtr = 0;
-            old->Release();
-        }
-        return reinterpret_cast<void**>(&mPtr);
-    }
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
-};
 
 template <class T>
 class cRefLocal {  // guess
@@ -127,58 +76,6 @@ public:
     virtual void Owner05();
     virtual void Owner06();
     virtual bool SetWinProc(class cRZWinProc4* proc);  // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual cIGZWin* GetChild(int index);  // guess
-    virtual void SetVisible(int visible);   // guess
-    virtual void Win10();
-    virtual cIGZWin* GetParentWin();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual void Win45();
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual int GetWidth();   // guess
-    virtual int GetHeight();  // guess
 };
 
 class cIGZCatalogResource : public cIGZUnknown {  // guess
@@ -532,11 +429,6 @@ public:
     virtual void Rebuild() = 0;  // guess
 };
 
-class cIGZMessageTarget : public cIGZUnknown {
-public:
-    virtual void Target03() = 0;
-};
-
 typedef std::pair<cRZAutoRefCount<cIGZWin>, cWinPtr<cIGZUnknown> > cThumbnailPair;  // guess
 typedef std::vector<cThumbnailPair, cRZAllocator<cThumbnailPair> > cThumbnailList;  // guess
 
@@ -705,12 +597,12 @@ bool cTSWinProcClothingDialog::Shutdown(cIGZWin* window, cGZMessage& message) {
 }
 
 bool cTSWinProcClothingDialog::onCommand(cIGZWin* window, cGZMessage& message) {
-    switch (message.type) {
+    switch (message.mData1) {
         case 0x287259f6:
             return DoWinProcMessage(window, message);
         case 0x6ccdffca: {
-            uint32 index = message.data;
-            uint32 state = message.data2;
+            uint32 index = message.mData2;
+            uint32 state = message.mData3;
             uint32* selected = &mSelectedTop;
             switch (mCategory) {
                 case 4:
@@ -805,21 +697,21 @@ bool cTSWinProcClothingDialog::CreateThumbnail(cIGZWin* parent, cThumbnailPair& 
 
 bool cTSWinProcClothingDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (window) {
-        switch (message.data) {
+        switch (message.mData2) {
             case 0x6cc7318b:
                 return OnOk();
             case 0x6cc73195:
                 return OnCancel();
             case 0xecc70000:
-                SetRadioButtons(mWindow, 0xecc70000, 3, message.data);
+                SetRadioButtons(mWindow, 0xecc70000, 3, message.mData2);
                 SetCategory(4);
                 return true;
             case 0xecc70001:
-                SetRadioButtons(mWindow, 0xecc70000, 3, message.data);
+                SetRadioButtons(mWindow, 0xecc70000, 3, message.mData2);
                 SetCategory(0x10);
                 return true;
             case 0xecc70002:
-                SetRadioButtons(mWindow, 0xecc70000, 3, message.data);
+                SetRadioButtons(mWindow, 0xecc70000, 3, message.mData2);
                 SetCategory(8);
                 return true;
         }
@@ -874,10 +766,10 @@ bool cTSWinProcClothingDialog::Show() {
     if (!mWindow) {
         cRefLocal<cIGZWin> dialog;
         if (LoadWindow(0x8c159250, 0, 0, reinterpret_cast<cIGZUnknown**>(&dialog.mPtr), 1) && dialog) {
-            dialog->SetVisible(0);
+            dialog->SetModalState(0);
             cIGZWin* window = dialog->GetChild(0);
             if (window) {
-                if (window->GetParentWin()) window->GetParentWin()->ChildRemove(window);
+                if (window->GetParentWindow()) window->GetParentWindow()->RemoveChild(window);
                 cRefLocal<cIGZWinProcOwner> owner;
                 if (window->QueryInterface(0x5386d516, reinterpret_cast<void**>(&owner.mPtr)))
                     result = owner->SetWinProc(this);

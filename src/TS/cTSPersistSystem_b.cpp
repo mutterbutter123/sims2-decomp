@@ -9,6 +9,7 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZAllocator.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -60,20 +61,6 @@ public:
     }
 
     T* mPtr;
-};
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {  // guess
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 class cIGZMutex {  // guess
@@ -911,6 +898,31 @@ tSegmentList* cTSPersistSystem::BuildGroupMap(uint32 group) {
     EnumDBSegments(RescanGroupEnum, &rescan);
     std::stable_sort(rescan.mSegments->begin(), rescan.mSegments->end(), cTSSegmentOrder());
     return rescan.mSegments;
+}
+
+// Not matching yet: one instruction differs on the mismatch return.
+// Not matching yet
+uint16 cTSPersistSystem::GetProductID(uint32 group) {
+    uint16 product = 0xffff;
+    tGroupMap::iterator found = mGroupSegments.find(group);
+    tSegmentList* list = found != mGroupSegments.end() ? &found->second : 0;
+    if (list && !list->empty()) {
+        for (tSegmentList::iterator it = list->begin(); it != list->end(); ++it) {
+            cIGZPersistDBSegment* segment = *it;
+            if (segment) {
+                cITSPackagedSegment* packaged = QuerySegment<cITSPackagedSegment>(segment, 0x286d4a6a);
+                if (packaged) {
+                    uint32 info = packaged->GetProductFlags();
+                    if (info & 0x10000) {
+                        uint16 id = static_cast<uint16>(info);
+                        if (product == 0xffff) product = id;
+                        else if (id != 0xffff && id != product) return 0xffff;
+                    }
+                }
+            }
+        }
+    }
+    return product;
 }
 
 void cTSPersistSystem::ClearSegmentList() {

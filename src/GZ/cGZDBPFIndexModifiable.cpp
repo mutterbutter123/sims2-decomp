@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "cRZString.h"
+#include "cRZAllocator.h"
 
 struct cGZPersistResourceKey {
     cGZPersistResourceKey() {}
@@ -45,20 +46,6 @@ public:
     }
     bool operator==(const cRZFastSTLAllocatorThreadSafe&) const { return true; }
     bool operator!=(const cRZFastSTLAllocatorThreadSafe&) const { return false; }
-};
-
-// The engine's allocator for standard containers.
-template <class T>
-class cRZAllocator {
-public:
-    typedef T value_type;
-    cRZAllocator() {}
-    template <class U>
-    cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
-    bool operator==(const cRZAllocator&) const { return true; }
-    bool operator!=(const cRZAllocator&) const { return false; }
 };
 
 typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> > tKeyList;

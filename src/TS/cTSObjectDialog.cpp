@@ -1,5 +1,6 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZWin.h"
 
 class cServiceRef {
 public:
@@ -24,30 +25,6 @@ class cWinMgrRef : public cServiceRef {  // guess
 public:
     cWinMgrRef();
     cIGZWinMgr* Get() const { return static_cast<cIGZWinMgr*>(mPtr); }
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03(); virtual void Win04();
-    virtual void DoModal();  // guess
-    virtual void Win06(); virtual void Win07(); virtual void Win08(); virtual void Win09(); virtual void Win10();
-    virtual cIGZWin* GetParent();  // guess
-    virtual void Win12(); virtual void Win13(); virtual void Win14(); virtual void Win15();
-    virtual void Win16(); virtual void Win17(); virtual void Win18(); virtual void Win19(); virtual void Win20();
-    virtual void RemoveChild(cIGZWin* child);  // guess
-    virtual void Win22(); virtual void Win23(); virtual void Win24(); virtual void Win25(); virtual void Win26();
-    virtual void Win27(); virtual void Win28(); virtual void Win29(); virtual void Win30(); virtual void Win31();
-    virtual void Win32(); virtual void Win33(); virtual void Win34(); virtual void Win35(); virtual void Win36();
-    virtual void Win37(); virtual void Win38(); virtual void Win39(); virtual void Win40(); virtual void Win41();
-    virtual void Win42(); virtual void Win43(); virtual void Win44(); virtual void Win45(); virtual void Win46();
-    virtual void Win47(); virtual void Win48(); virtual void Win49(); virtual void Win50(); virtual void Win51();
-    virtual void Win52(); virtual void Win53(); virtual void Win54(); virtual void Win55(); virtual void Win56();
-    virtual void Win57(); virtual void Win58(); virtual void Win59(); virtual void Win60(); virtual void Win61();
-    virtual void Win62(); virtual void Win63(); virtual void Win64(); virtual void Win65(); virtual void Win66();
-    virtual void Win67(); virtual void Win68(); virtual void Win69(); virtual void Win70(); virtual void Win71();
-    virtual void Win72(); virtual void Win73(); virtual void Win74(); virtual void Win75(); virtual void Win76();
-    virtual void Win77(); virtual void Win78();
-    virtual void SetNotificationID(uint32 id);  // guess
 };
 
 class cTextControl {  // guess
@@ -154,6 +131,16 @@ public:
     cITSObjectDialog* mPtr;  // guess
 };
 
+class cVariantRef {  // guess
+public:
+    // Not matching yet
+    ~cVariantRef() {
+        if (mPtr) mPtr->Release();
+    }
+    cVariantRef& operator=(cIGZUnknown* other);
+    cIGZUnknown* mPtr;
+};
+
 class cTSObjectDialog : public cITSObjectDialog {
 public:
     cTSObjectDialog();
@@ -174,9 +161,15 @@ public:
     uint32 mRefCount;                                  // +0x04 // guess
     cITSObject* mObject;                               // +0x08 // guess
     cITSObjectSelector* mSelector;                     // +0x0c // guess
-    char mUnknown10[0xa4];                             // +0x10 // guess
-    std::string mResultText;                           // +0xb4 // guess
-    char mUnknownCC[0x1c];                             // +0xcc // guess
+    cRZString mUnknown10;                              // +0x10 // guess
+    cRZString mUnknown30;                              // +0x30 // guess
+    cRZString mUnknown50;                              // +0x50 // guess
+    cRZString mUnknown70;                              // +0x70 // guess
+    cRZString mUnknown90;                              // +0x90 // guess
+    cRZString mResultText;                             // +0xb0 // guess
+    char mUnknownD0[4];                                // +0xd0 // guess
+    cVariantRef mUnknownD4;                            // +0xd4 // guess
+    char mUnknownD8[0x10];                             // +0xd8 // guess
     bool mbUseButtonFive;                              // +0xe8 // guess
     bool mbModeless;                                   // +0xe9 // guess
     uint32 mUnknownEC;                                 // +0xec // guess
@@ -187,10 +180,10 @@ public:
 // guess: stands in for the constructor, so the vtable is emitted here
 cTSObjectDialog::cTSObjectDialog() {}
 
-// Defining the destructor emits the deleting destructor matched here; the
-// destructor body itself is not matched yet.
-// Not matching yet
-cTSObjectDialog::~cTSObjectDialog() {}
+cTSObjectDialog::~cTSObjectDialog() {
+    mUnknownD4 = 0;
+    mDialog = 0;
+}
 
 bool cTSObjectDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -227,9 +220,9 @@ void cTSObjectDialog::BtnPressed(int button) {
     }
     if (!mbModeless) {
         mDialog->Hide();
-        if (mDialog->GetWindow()->GetParent()) {
+        if (mDialog->GetWindow()->GetParentWindow()) {
             cITSUIObjectDialog* dialog = mDialog;
-            dialog->GetWindow()->GetParent()->RemoveChild(dialog->GetWindow());
+            dialog->GetWindow()->GetParentWindow()->DeleteChild(dialog->GetWindow());
         } else {
             cWinMgrRef winMgr;
             if (winMgr.Get()) winMgr.Get()->RemoveWindow(mDialog->GetWindow());
@@ -253,7 +246,7 @@ bool cTSObjectDialog::Show() {
     if (factory->GetClassObject(0x1797f002, 0x2797f007, reinterpret_cast<void**>(mDialog.AsPPObj()))) {
         mDialog->SetOwner(this);
         mDialog->GetTextControl()->SetModeless(!mbModeless);
-        mDialog->GetWindow()->SetNotificationID(0xec360e31);
+        mDialog->GetWindow()->SetID(0xec360e31);
         SetupDialog();
         mState = 1;
         cTSSimulatorMode* mode = GetSimulatorMode();
@@ -261,7 +254,7 @@ bool cTSObjectDialog::Show() {
         cDialogHold self(this);
         if (mode) {
             mode->ShowDialog(mDialog->GetWindow(), mbModeless, 2);
-            if (modeless) mDialog->GetWindow()->DoModal();
+            if (modeless) mDialog->GetWindow()->Shutdown();
         }
         return modeless;
     }
@@ -272,9 +265,9 @@ void cTSObjectDialog::Abort() {
     mState = 5;
     if (mDialog && !mbModeless) {
         mDialog->Hide();
-        if (mDialog->GetWindow()->GetParent()) {
+        if (mDialog->GetWindow()->GetParentWindow()) {
             cITSUIObjectDialog* dialog = mDialog;
-            dialog->GetWindow()->GetParent()->RemoveChild(dialog->GetWindow());
+            dialog->GetWindow()->GetParentWindow()->DeleteChild(dialog->GetWindow());
         } else {
             cWinMgrRef winMgr;
             if (winMgr.Get()) winMgr.Get()->RemoveWindow(mDialog->GetWindow());

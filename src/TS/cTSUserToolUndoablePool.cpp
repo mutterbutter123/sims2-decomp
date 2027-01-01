@@ -3,14 +3,10 @@
 
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 class cIGZMessage2;
 class cIGZWin;
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSUserToolUndoable : public cIGZUnknown {
 public:
@@ -188,5 +184,4 @@ bool cTSUserToolUndoablePool::RemovePool(int id) {
     return true;
 }
 
-// Not matching yet
 cTSUserToolUndoablePool::~cTSUserToolUndoablePool() {}

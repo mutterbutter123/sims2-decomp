@@ -1,18 +1,11 @@
+#include "cRZFixedPool.h"
 #include <list>
 #include <vector>
 #include "IGZUnknown.h"
+#include "cWinPtr.h"
 
 class cITSObject;
 class cITSPerson : public cIGZUnknown {};  // guess
-
-template <class T>
-class cWinPtr {  // guess
-public:
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    T* mPtr;
-};
 
 cWinPtr<cITSPerson> QueryPerson(cITSObject* object, uint32 iid, int unknown);
 
@@ -108,7 +101,14 @@ public:
 struct cTSMetaParticle {  // guess
     char mUnknown00[0x70];
     cITSVisualEffect* mEffect;  // guess
+
+    static void* Allocate();    // guess
+    static cRZFixedPool sPool;  // guess
 };
+
+void* cTSMetaParticle::Allocate() {
+    return sPool.Allocate();
+}
 
 class cTSMetaParticlesEffect {
 public:

@@ -2,101 +2,9 @@
 #include <string>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 m0;     // guess
-    uint32 type;   // guess
-    uint32 data;   // guess
-    uint32 data2;  // guess
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
-    virtual void Win11();
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void Win20();
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
-    virtual void Win43();
-    virtual void Win44();
-    virtual void Win45();
-    virtual void Win46();
-    virtual void Win47();
-    virtual void Win48();
-    virtual void Win49();
-    virtual void Win50();
-    virtual void Win51();
-    virtual void Win52();
-    virtual void Win53();
-    virtual void Win54();
-    virtual void Win55();
-    virtual void Win56();
-    virtual void Win57();
-    virtual void Win58();
-    virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
-    virtual void Win62();
-    virtual void Win63();
-    virtual void Win64();
-    virtual void Win65();
-    virtual void Win66();
-    virtual void Win67();
-    virtual void Win68();
-    virtual void Win69();
-    virtual void Win70();
-    virtual void Win71();
-    virtual void Win72();
-    virtual void Win73();
-    virtual void Win74();
-    virtual void Win75();
-    virtual void Win76();
-    virtual void Win77();
-    virtual void Win78();
-    virtual void Win79();
-    virtual void Win80();
-    virtual void Win81();
-    virtual void Win82();
-    virtual void Win83();
-    virtual void Win84();
-    virtual void Win85();
-    virtual bool IsVisible();  // guess
-};
+#include "cGZMessage.h"
+#include "cWinPtr.h"
+#include "cIGZWin.h"
 
 class cIGZWinBar : public cIGZUnknown {  // guess
 public:
@@ -105,7 +13,7 @@ public:
     virtual void Bar05();
     virtual void Bar06();
     virtual void Bar07();
-    virtual void Bar08();
+    virtual void SetBarLevel(int value, int flags, int notify);  // guess
     virtual void Bar09();
     virtual void Bar10();
     virtual void SetDelta(int delta);  // guess
@@ -186,27 +94,47 @@ public:
     virtual short GetData(int index, int flags);  // guess
     virtual void SetData(int index, int value, bool notify);  // guess
     virtual void Person12();
-    virtual void Person13();
+    virtual float GetMotive(int index);  // guess
     virtual void SetMotive(int index, float value);  // guess
-};
-
-// Owning pointer whose setter is out of line.
-template <class T>
-class cWinPtr {  // guess
-public:
-    cWinPtr() : mPtr(0) {}
-    ~cWinPtr() {
-        if (mPtr) mPtr->Release();
-    }
-    cWinPtr& operator=(T* other);
-    T* operator->() const { return mPtr; }
-    operator T*() const { return mPtr; }
-    T* mPtr;
 };
 
 class cITSCatalogOwner;
 bool CheckOwnerTree(cITSCatalogOwner* owner);  // guess
 bool IsPet(cITSPerson* person);                // guess
+
+class cIGZWinMgr;  // guess
+
+class cIGZSim : public cIGZUnknown {  // guess: the interface GetSim returns
+public:
+    virtual void Sim03();
+    virtual void Sim04();
+    virtual void Sim05();
+    virtual void Sim06();
+    virtual void Sim07();
+    virtual void Sim08();
+    virtual cITSPerson* GetPerson();  // guess: slot 0x24
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void Manager03();
+    virtual void Manager04();
+    virtual void Manager05();
+    virtual void Manager06();
+    virtual void Manager07();
+    virtual void Manager08();
+    virtual void Manager09();
+    virtual void Manager10();
+    virtual void Manager11();
+    virtual void Manager12();
+    virtual void Manager13();
+    virtual void Manager14();
+    virtual cIGZSim* GetSim();  // guess: slot 0x3c
+    virtual void Manager16();
+    virtual void Manager17();
+};
+
+cIGZSimManager* GetSimManager();  // guess
 
 class cIGZMessage2 : public cIGZUnknown {};  // guess
 
@@ -312,6 +240,9 @@ public:
     void SetCaptionAndTooltip();  // guess
     void SampleMotiveValue();     // guess
     void UpdateDeltas();          // guess
+    void HideArrows();            // guess
+    int Trend();                  // guess
+    void UpdateCaptionTooltip();  // guess: a0623483, no symbol entry
 
     cUIDragHelper mDragHelper;                  // guess
     cTerrainMessageRegistration mRegistration;  // guess
@@ -324,14 +255,22 @@ public:
     cRZAutoRefCount<cIGZWin> mWindow;           // guess
     cWinPtr<cITSPerson> mPerson;                // guess
     cRZAutoRefCount<cIGZWinBar> mBar;           // guess
-    uint32 mUnknown78[8];                       // guess
+    int* mLevelsBegin;      // guess
+    int* mLevelsEnd;        // guess
+    int* mLevelsCapacity;   // guess
+    int* mAveragesBegin;    // guess
+    int* mAveragesEnd;      // guess
+    int* mAveragesCapacity; // guess
+    int mLevelSum;          // guess
+    uint32 mUnknown94;      // guess: gap the game leaves before the stopwatch
     cRZStopwatch mStopwatch;                    // guess
-    uint32 mUnknownB0[8];                       // guess
+    int mShownTrend;                            // guess
+    cIGZWin* mArrows[6];                        // guess: [0..2] falling, [3..5] rising, contiguous
+    uint32 mUnknownCC;                          // guess: the game object is 0xd0 bytes
 };
 
-cTSWinProcMotiveBar::cTSWinProcMotiveBar() {}  // guess
-
-cTSWinProcMotiveBar::~cTSWinProcMotiveBar() {}
+// Not matching yet
+cTSWinProcMotiveBar::cTSWinProcMotiveBar() {}  // guess: stands in for the constructor, so the vtable is emitted here
 
 bool cTSWinProcMotiveBar::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -350,7 +289,7 @@ bool cTSWinProcMotiveBar::QueryInterface(uint32 id, void** out) {
 }
 
 bool cTSWinProcMotiveBar::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    if (CheckOwnerTree((cITSCatalogOwner*)window) && message.m0 == 0x7ab56431) {
+    if (CheckOwnerTree((cITSCatalogOwner*)window) && message.mType == 0x7ab56431) {
         OnPersonChanged();
         return true;
     }
@@ -367,7 +306,7 @@ bool cTSWinProcMotiveBar::onDetach(cIGZWin* window, const cGZMessage& message) {
 }
 
 bool cTSWinProcMotiveBar::onCommand(cIGZWin* window, const cGZMessage& message) {
-    if (message.type != 0x2c43a897) return false;
+    if (message.mData1 != 0x2c43a897) return false;
     if (mBar && mPerson && mBar->IsReady()) {
         mBar->SetDelta(0);
         if (mbIsMotive)
@@ -475,6 +414,116 @@ void cTSWinProcMotiveBar::SetPersonDataAsMotiveID(uint32 data) {
 
 void cTSWinProcMotiveBar::Refresh() {
     if (CheckOwnerTree((cITSCatalogOwner*)mWindow.mPtr)) Update();
+}
+
+void cTSWinProcMotiveBar::Update() {
+    // The game returns early and calls GetSimManager() again for each check instead of
+    // keeping one pointer.
+    if (GetSimManager() == 0) return;
+    if (GetSimManager()->GetSim() == 0) return;
+    mPerson = GetSimManager()->GetSim()->GetPerson();
+    if (mLevelsBegin != mLevelsEnd) mLevelsEnd = mLevelsBegin;
+    if (mAveragesBegin != mAveragesEnd) mAveragesEnd = mAveragesBegin;
+    mLevelSum = 0;
+    mShownTrend = 0;
+    HideArrows();
+    mStopwatch.Restart();
+    UpdateCaptionTooltip();
+    OnPersonChanged();
+}
+
+void cTSWinProcMotiveBar::OnPersonChanged() {
+    // Updates the bar from the current person's motive/need value.
+    if (mPerson && mBar) {
+        short value;
+        if (mbIsMotive)
+            value = (short)(int)mPerson->GetMotive(mMotiveID);
+        else
+            value = mPerson->GetData(mMotiveID, 1);
+        mBar->SetBarLevel(value, 0, 0);
+    }
+}
+
+void cTSWinProcMotiveBar::HideArrows() {
+    for (int i = 0; i < 6; i++) {
+        if (mArrows[i]) mArrows[i]->HideWindow();
+    }
+}
+
+// Not matching yet
+int cTSWinProcMotiveBar::Trend() {
+    // The game checks the averages count with a 4-byte mask, i.e. count == 0.
+    if (((char*)mAveragesEnd - (char*)mAveragesBegin) & 0xfffffffc) {
+        float delta = (float)(mAveragesEnd[-1] - mAveragesBegin[0]);
+        if (0.0f <= delta)
+            delta += 0.5f;
+        else
+            delta -= 0.5f;
+        int n = (int)delta;
+        if (n != 0) {
+            if (n < 0) {
+                if (n >= -2) return -1;
+                if (n >= -4) return -2;
+                return -3;
+            }
+            if (n <= 2) return 1;
+            if (n <= 4) return 2;
+            return 3;
+        }
+    }
+    return 0;
+}
+
+// Not matching yet
+void cTSWinProcMotiveBar::UpdateDeltas() {
+    // The game recomputes the trend and shows or hides the arrow rows that changed.
+    int oldTrend = mShownTrend;
+    int newTrend = Trend();
+    if (newTrend != 0) {
+        mShownTrend = newTrend;
+    } else {
+        mShownTrend = 0;  // The game zeroes the member even when it is already zero.
+        HideArrows();
+    }
+    int absOld = oldTrend < 0 ? -oldTrend : oldTrend;
+    int absNew = newTrend < 0 ? -newTrend : newTrend;
+    int diff = absNew - absOld;
+    // The game tests the sign bits of both trends at once: al is 1 when either trend is
+    // zero or the two have opposite signs.
+    int sign;
+    if (newTrend != 0 && oldTrend != 0)
+        sign = (oldTrend * newTrend) >> 31;
+    else
+        sign = 1;
+    if (diff == 0 && sign == 0) return;
+    if (sign != 0) {
+        // The trends disagree: hide the old arrows, then show the new ones.
+        for (int i = 0; i < absOld; i++) {
+            cIGZWin* arrow = oldTrend < 0 ? mArrows[i] : mArrows[i + 3];
+            arrow->HideWindow();
+        }
+        for (int i = 0; i < absNew; i++) {
+            cIGZWin* arrow = mShownTrend < 0 ? mArrows[i] : mArrows[i + 3];
+            arrow->ShowWindow(1);
+        }
+        return;
+    }
+    if (diff > 0) {
+        // More arrows than before: show the ones between the old and the new count.
+        int start = absOld > 0 ? absOld - 1 : 0;
+        if (start >= absNew) return;
+        for (int i = start; i < absNew; i++) {
+            cIGZWin* arrow = mShownTrend < 0 ? mArrows[i] : mArrows[i + 3];
+            arrow->ShowWindow(1);
+        }
+        return;
+    }
+    // Fewer arrows than before: hide the ones between the new and the old count.
+    if (absOld - 1 < absNew) return;
+    for (int i = absNew; i < absOld; i++) {
+        cIGZWin* arrow = mShownTrend < 0 ? mArrows[i] : mArrows[i + 3];
+        arrow->HideWindow();
+    }
 }
 
 bool cTSWinProcMotiveBar::DoMessage(cIGZMessage2* message) {

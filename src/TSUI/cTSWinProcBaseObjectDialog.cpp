@@ -1,13 +1,8 @@
 // cTSWinProcBaseObjectDialog: the base of the dialogs that an object's script can open.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-
-struct cGZMessage {  // guess
-    uint32 mType;   // guess
-    uint32 mData1;  // guess
-    uint32 mData2;  // guess
-    uint32 mData3;  // guess
-};
+#include "cGZMessage.h"
+#include "cIGZWin.h"
 
 enum eSimError {  // guess
     kSimError10 = 10
@@ -94,7 +89,9 @@ public:
 template <class T>
 class cWinPtr {  // guess
 public:
-    cWinPtr() : mPtr(0) {}
+    cWinPtr(T* ptr = 0) : mPtr(ptr) {
+        if (ptr) ptr->AddRef();
+    }
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -110,47 +107,6 @@ public:
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
     T* mPtr;
-};
-
-class cIGZWin : public cIGZUnknown {  // guess
-public:
-    virtual void ZWin03();
-    virtual void ZWin04();
-    virtual void ZWin05();
-    virtual void ZWin06();
-    virtual void ZWin07();
-    virtual void ZWin08();
-    virtual void ZWin09();
-    virtual void ZWin10();
-    virtual cIGZWin* GetParentWin();  // guess
-    virtual void ZWin12();
-    virtual void ZWin13();
-    virtual void ZWin14();
-    virtual void ZWin15();
-    virtual void ZWin16();
-    virtual void ZWin17();
-    virtual void ZWin18();
-    virtual void ZWin19();
-    virtual bool ChildRemove(cIGZWin* child);  // guess
-    virtual void ZWin21();
-    virtual void ZWin22();
-    virtual void ZWin23();
-    virtual void ZWin24();
-    virtual void ZWin25();
-    virtual void ZWin26();
-    virtual void ZWin27();
-    virtual void ZWin28();
-    virtual void ZWin29();
-    virtual void ZWin30();
-    virtual void ZWin31();
-    virtual void ZWin32();
-    virtual void ZWin33();
-    virtual void ZWin34();
-    virtual void ZWin35();
-    virtual void ZWin36();
-    virtual void ZWin37();
-    virtual void ZWin38();
-    virtual cIGZWin* GetChildByID(uint32 id);  // guess
 };
 
 bool UpdateThumbnailButton(cIGZWin* window, uint32 id, bool a, bool b);  // guess
@@ -183,6 +139,7 @@ class cIGZWinProc : public cIGZUnknown {};  // guess
 
 class cRZWinProc4 : public cIGZWinProc {  // guess
 public:
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -225,7 +182,7 @@ public:
     bool SetChildEnabled(uint32 id, bool enabled);  // guess
     cIGZWin* GetControl(uint32 id, bool value);  // guess
 
-    cRZAutoRefCount<cIGZWin> mDialog;  // guess
+    cWinPtr<cIGZWin> mDialog;  // guess
 };
 
 class cITSObject : public cIGZUnknown {  // guess
@@ -283,6 +240,9 @@ public:
     uint32 mUnknown18;  // guess
     uint32 mUnknown1c;  // guess
 };
+
+cTSWinProcBaseObjectDialog::cTSWinProcBaseObjectDialog()
+    : mUnknown10(false), mStatus(0), mUnknown18(0), mUnknown1c(0) {}
 
 cTSWinProcBaseObjectDialog::~cTSWinProcBaseObjectDialog() {}
 
@@ -357,7 +317,7 @@ bool cTSWinProcBaseDialog::OnButtonPressed(uint32 id) {
 
 cIGZWin* cTSWinProcBaseDialog::GetControl(uint32 id, bool value) {
     if (!mDialog) return 0;
-    return mDialog->GetChildByID(id);
+    return mDialog->FindChildByID(id);
 }
 
 bool cTSWinProcBaseDialog::SetChildButtonOn(uint32 id, bool on) {
@@ -398,7 +358,7 @@ bool cTSWinProcBaseObjectDialog::Show() {
     controls->SetVisible(0);
     cIGZWin* window = controls->GetWindow(0);
     if (!window) return result;
-    if (window->GetParentWin()) window->GetParentWin()->ChildRemove(window);
+    if (window->GetParentWindow()) window->GetParentWindow()->RemoveChild(window);
     cWinPtr<cIGZWinCustom> custom;
     if (window->QueryInterface(0x5386d516, custom.AsPPVoid())) result = custom->SetWinProc(this);
     return result;

@@ -1,6 +1,7 @@
 // cTSNHoodUserToolBase: the base class of the neighborhood tools.
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessage2.h"
 
 struct cRZPoint {
     int x, y;
@@ -353,11 +354,6 @@ public:
     virtual void Owner13();  // guess
     virtual void Owner14();  // guess
     virtual cTSToolKeyboard* GetKeyboard();  // guess
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
 class cITSUserTool : public cIGZMessageTarget2 {

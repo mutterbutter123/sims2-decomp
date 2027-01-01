@@ -2,6 +2,8 @@
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cRZRect.h"
+#include "cVector3.h"
 
 typedef unsigned char uint8;
 
@@ -9,16 +11,8 @@ struct cRZPoint {
     int x, y;
 };
 
-struct cRZRect {  // guess
-    int left, top, right, bottom;
-};
-
 struct cVector2 {  // guess
     float x, y;
-};
-
-struct cVector3 {  // guess
-    float x, y, z;
 };
 
 class cIGZIStream : public cIGZUnknown {
@@ -174,7 +168,6 @@ cTSNHoodRoadOccupant::cTSNHoodRoadOccupant() : mFlags(0) {
     mAlphaBlendingNeeded = false;
 }
 
-// Not matching yet
 bool cTSNHoodRoadOccupant::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 0xabd4c3f4:
@@ -303,10 +296,10 @@ void cTSNHoodRoadOccupant::GetSameHeightVertices(const cRZPoint& point, std::vec
     vertices.clear();
     cRZRect bounds;
     GetBounds(bounds);
-    cRZPoint corners[4] = {{bounds.left, bounds.top},
-                           {bounds.left, bounds.bottom},
-                           {bounds.right, bounds.bottom},
-                           {bounds.right, bounds.top}};
+    cRZPoint corners[4] = {{bounds.mLeft, bounds.mTop},
+                           {bounds.mLeft, bounds.mBottom},
+                           {bounds.mRight, bounds.mBottom},
+                           {bounds.mRight, bounds.mTop}};
     int index = -1;
     for (int i = 0; i < 4; i++) {
         const cRZPoint& corner = corners[i];
