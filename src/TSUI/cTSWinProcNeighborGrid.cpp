@@ -977,6 +977,8 @@ public:
 
 class cTSWinProcCustomerThumbnail : public cTSWinProcSimThumbnail {  // guess
 public:
+    cTSWinProcCustomerThumbnail();
+    virtual ~cTSWinProcCustomerThumbnail();
     virtual bool Shutdown(void* a, void* b);
     virtual void Refresh();
     virtual void SetSim(int id, uint32 group);
@@ -1707,6 +1709,10 @@ bool cTSWinProcSimThumbnail::CheckChildWindow(uint32 id, cIGZWinMessageFilter* f
     cIGZWin* child = mWindow->GetChildByID(id);
     return child && child->CheckFilter(filter);
 }
+
+// guess: stub, needed so that the vtable and deleting destructor are emitted
+// Not matching yet
+cTSWinProcCustomerThumbnail::cTSWinProcCustomerThumbnail() {}
 
 void cTSWinProcCustomerThumbnail::SetSim(int id, uint32 group) {
     m14 = 0;
