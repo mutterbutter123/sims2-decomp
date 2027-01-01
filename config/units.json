@@ -17404,6 +17404,29 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSDecalCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSDecalDescription@@QAE@XZ": "a0beb410",
+   "??4cTSDecalDescription@@QAEAAU0@$$QAU0@@Z": "a0beb5a0",
+   "??4cTSDecalDescription@@QAEAAU0@ABU0@@Z": "a0beb760",
+   "??_G?$cTSCompDescriptionBaseT@UcTSDecalDescription@@$02@@UAEPAXI@Z": "a0beb8a0",
+   "?EndBlock@cDecalEffectCommand@nDecalCommands@@UAEXXZ": "a0bec260",
+   "?Execute@cDecalAspectCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0bebb40",
+   "?Execute@cDecalEffectCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0bebdb0",
+   "?Execute@cDecalLifeCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0bebf30",
+   "?Execute@cDecalRotateCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0bebff0",
+   "?Execute@cDecalSizeCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0bec050",
+   "?Execute@cDecalTextureCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0bec0d0",
+   "?Execute@cGroupDecalCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bec210",
+   "?_Tidy@?$vector@UcEffectColor@@V?$allocator@UcEffectColor@@@std@@@std@@AAEXXZ": "a029b310"
+  },
+  "locals": {
+   "__ehhandler$?EndBlock@cDecalEffectCommand@nDecalCommands@@UAEXXZ": "a0d81ca2",
+   "__ehhandler$?Execute@cDecalEffectCommand@nDecalCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81c6d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSDecalEffect.cpp": {
   "category": "game",
   "functions": {
@@ -20929,6 +20952,53 @@
   },
   "profile": "cpp_ob1"
  },
+ "src/TS/cTSParticleCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "??1?$_Uninitialized_backout_al@V?$allocator@UcTSParticleCollider@@@std@@@std@@QAE@XZ": "a0be18f0",
+   "??_G?$cTSCompDescriptionBaseT@VcTSParticlesDescription@@$00@@UAEPAXI@Z": "a0be2b20",
+   "?EndBlock@cParticleEffectCommand@nParticleCommands@@UAEXXZ": "a0be59b0",
+   "?EndBlock@cParticlePathCommand@nParticleCommands@@UAEXXZ": "a0be5a90",
+   "?Execute@cGroupParticlesCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0be2c10",
+   "?Execute@cParticleAlignmentCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be2c40",
+   "?Execute@cParticleAlphaCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be2c70",
+   "?Execute@cParticleAspectCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be2c90",
+   "?Execute@cParticleAttractorCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be2cc0",
+   "?Execute@cParticleCollideCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be2da0",
+   "?Execute@cParticleColorCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be2ed0",
+   "?Execute@cParticleDeathEffectCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be2ef0",
+   "?Execute@cParticleEffectCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be2f30",
+   "?Execute@cParticleEmitCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be30c0",
+   "?Execute@cParticleFramesCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be39c0",
+   "?Execute@cParticleInjectCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be3a60",
+   "?Execute@cParticleLifeCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be3ab0",
+   "?Execute@cParticleMaintainCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be3ad0",
+   "?Execute@cParticleMaterialCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be3b20",
+   "?Execute@cParticlePlaneCollisionCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be3ca0",
+   "?Execute@cParticleRateCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be3fc0",
+   "?Execute@cParticleShapeCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be4300",
+   "?Execute@cParticleSizeCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be43c0",
+   "?Execute@cParticleStretchCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be4b40",
+   "?Execute@cParticleTerrainRepelCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be4d30",
+   "?Execute@cPathDeltaPointCommand@cParticlePathCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be5730",
+   "?Execute@cPathDeltaTimeCommand@cParticlePathCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be5770",
+   "?Execute@cPathPointCommand@cParticlePathCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be57b0",
+   "?Execute@cPathSpeedCommand@cParticlePathCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be57f0",
+   "?Execute@cPathTimeCommand@cParticlePathCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be5830",
+   "?Execute@cPathVelocityCommand@cParticlePathCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0be5870",
+   "?Init@cParticlePathCommand@nParticleCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0be6a30",
+   "?_Change_array@?$vector@UcTSParticleCollider@@V?$allocator@UcTSParticleCollider@@@std@@@std@@AAEXQAUcTSParticleCollider@@II@Z": "a0be8450"
+  },
+  "locals": {
+   "__ehhandler$?EndBlock@cParticleEffectCommand@nParticleCommands@@UAEXXZ": "a0d81812",
+   "__ehhandler$?Execute@cParticleAttractorCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0d8173d",
+   "__ehhandler$?Execute@cParticleCollideCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81760",
+   "__ehhandler$?Execute@cParticleEffectCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0d81788",
+   "__ehhandler$?Execute@cParticlePlaneCollisionCommand@nParticleCommands@@UAEXPAVcICommandArguments@@@Z": "a0d817e0",
+   "__ehhandler$?Init@cParticlePathCommand@nParticleCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d81ad9"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSParticleEffectDescr.cpp": {
   "category": "game",
   "functions": {
@@ -23254,6 +23324,29 @@
    "__ehhandler$??0cTSSaveLotController@@QAE@XZ": "a0d87639"
   },
   "profile": "cpp_size"
+ },
+ "src/TS/cTSScreenCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSScreenDescription@@QAE@XZ": "a0bf7320",
+   "??4cTSScreenDescription@@QAEAAU0@ABU0@@Z": "a0bf73c0",
+   "??_G?$cTSCompDescriptionBaseT@UcTSScreenDescription@@$0L@@@UAEPAXI@Z": "a0bf7460",
+   "?EndBlock@cScreenEffectCommand@nScreenCommands@@UAEXXZ": "a0bf7c10",
+   "?Execute@cGroupScreenCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bf7550",
+   "?Execute@cScreenEffectCommand@nScreenCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf7830",
+   "?Execute@cScreenLengthCommand@nScreenCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf7ac0",
+   "?Execute@cScreenModeCommand@nScreenCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf7b60",
+   "?Execute@cScreenStrengthCommand@nScreenCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf7b90",
+   "?Execute@cScreenTextureCommand@nScreenCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf7bb0",
+   "?Init@cScreenEffectCommand@nScreenCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0bf7d40",
+   "?_Tidy@?$vector@UcEffectColor@@V?$allocator@UcEffectColor@@@std@@@std@@AAEXXZ": "a029b310"
+  },
+  "locals": {
+   "__ehhandler$?EndBlock@cScreenEffectCommand@nScreenCommands@@UAEXXZ": "a0d8247f",
+   "__ehhandler$?Execute@cScreenEffectCommand@nScreenCommands@@UAEXPAVcICommandArguments@@@Z": "a0d823bd",
+   "__ehhandler$?Init@cScreenEffectCommand@nScreenCommands@@UAEXPAXPAVcICommandParser@@@Z": "a0d8250d"
+  },
+  "profile": "cpp"
  },
  "src/TS/cTSScreenEffect.cpp": {
   "category": "game",
@@ -26801,6 +26894,16 @@
    "__ehhandler$?DoMessage@cTSWantTreeManager@@UAE_NPAVcIGZMessage2@@@Z": "a0d39178",
    "__ehhandler$?Read@cTSWantTreeManager@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBRecord@@@Z": "a0d47cf4"
   },
+  "profile": "cpp"
+ },
+ "src/TS/cTSWaterCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cGroupWaterCommand@nEffectGroup@@UAEXPAVcICommandArguments@@@Z": "a0bf6860",
+   "?Execute@cWaterDropCommand@nWaterCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf6890",
+   "?Execute@cWaterSurfaceCommand@nWaterCommands@@UAEXPAVcICommandArguments@@@Z": "a0bf6ab0"
+  },
+  "locals": {},
   "profile": "cpp"
  },
  "src/TS/cTSWaterEffect.cpp": {
