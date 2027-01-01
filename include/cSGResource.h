@@ -3,8 +3,14 @@
 #pragma once
 
 #include "cAbstractBehaviorTypeT.h"
+#include "cSGStream.h"
 
-class cIGZPersistSerializable2 : public cIGZUnknown {};
+class cIGZPersistSerializable2 : public cIGZUnknown {
+public:
+    virtual void Read(cSGReader& reader);     // guess
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
+    virtual void Write(cSGStream& stream);    // guess
+};
 
 class cIGZPersistSerializableReferent : public cIGZPersistSerializable2 {};
 
@@ -30,8 +36,6 @@ public:
     uint32 mField5;  // guess
     uint32 mField6;  // guess
 };
-
-struct cResourceTypeInfo;
 
 namespace nGZSceneGraph {
 

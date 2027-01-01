@@ -12,7 +12,7 @@ class cIGZPersistSerializable2 : public cIGZUnknown {  // guess
 public:
     virtual bool Read(cSGStream& stream);            // guess
     virtual cResourceTypeInfo GetTypeInfo();         // guess
-    virtual bool Write(cSGStream& stream);           // guess
+    virtual void Write(cSGStream& stream);           // guess
 };
 
 namespace nGZSceneGraph {
@@ -27,7 +27,7 @@ class cGeometryBuilder :
 public:
     cGeometryBuilder();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
-    virtual bool Write(cSGStream& stream);
+    virtual void Write(cSGStream& stream);
 
     int mUnknown10;  // guess
 };
@@ -45,7 +45,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual cResourceTypeInfo GetTypeInfo();  // guess
-    virtual bool Write(cSGStream& stream);
+    virtual void Write(cSGStream& stream);
     virtual void AlphaSortBuilderMethod();    // guess
 
     std::map<std::string, uint32> mGroups;  // guess
