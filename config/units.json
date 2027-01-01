@@ -27391,6 +27391,14 @@
   },
   "profile": "cpp"
  },
+ "src/TSSG/cEventHandlerCinematics.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcEventHandlerCinematics@nTSSG@@UAEPAXI@Z": "a02bafb0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSSG/cEventHandlerReach.cpp": {
   "category": "game",
   "functions": {
