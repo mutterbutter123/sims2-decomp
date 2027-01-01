@@ -28154,8 +28154,11 @@
   },
   "functions": {
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@JPAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@J@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@JPAX@std@@@1@PAU?$_Tree_node@JPAX@1@@Z": "a015abe0",
+   "??1?$vector@V?$cRZAutoRefCount@VcIGZImage@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZImage@@@@@std@@@std@@QAE@XZ": "a014c060",
    "??1cImageGroup@nTSSG@@QAE@XZ": "a02c50c0",
+   "??_GcLightMapManager@nTSSG@@UAEPAXI@Z": "a02c5310",
    "?Advance@cLightMapManager@nTSSG@@UAEXM@Z": "a02c7540",
+   "?Clear@cImageGroup@nTSSG@@QAEXXZ": "a02c7ea0",
    "?ComputeInsets@cLightMapManager@nTSSG@@QAEXXZ": "a02c80f0",
    "?CutoutSubsetName@nTSSG@@YGXPAX@Z": "a025f210",
    "?FenceManagerClassId@nTSSG@@YAIXZ": "a0307c10",
@@ -28171,10 +28174,13 @@
    "?UnregisterRenderTargetResources@@YAXXZ": "a0cbf720",
    "?Update@cLightMapManager@nTSSG@@UAEXXZ": "a02c7cd0",
    "?WindowStyle@nTSSG@@YAXPAVcIGZWin@@@Z": "a03726f0",
-   "?clear@?$_Tree@V?$_Tset_traits@JU?$less@J@std@@V?$allocator@J@2@$0A@@std@@@std@@QAEXXZ": "a020a780"
+   "?clear@?$_Tree@V?$_Tset_traits@JU?$less@J@std@@V?$allocator@J@2@$0A@@std@@@std@@QAEXXZ": "a020a780",
+   "?clear@?$vector@V?$cRZAutoRefCount@VcIGZImage@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZImage@@@@@std@@@std@@QAEXXZ": "a0176f00"
   },
   "locals": {
-   "__ehhandler$??1cImageGroup@nTSSG@@QAE@XZ": "a0d18a50"
+   "__ehhandler$??1?$vector@V?$cRZAutoRefCount@VcIGZImage@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZImage@@@@@std@@@std@@QAE@XZ": "a0d18e90",
+   "__ehhandler$??1cImageGroup@nTSSG@@QAE@XZ": "a0d18a50",
+   "__ehhandler$?clear@?$vector@V?$cRZAutoRefCount@VcIGZImage@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZImage@@@@@std@@@std@@QAEXXZ": "a0d18e90"
   },
   "profile": "cpp_ob1"
  },
