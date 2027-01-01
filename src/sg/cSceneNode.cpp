@@ -120,6 +120,7 @@ void NodeBoundFlagChanged(cISceneMember* node);
 
 class cSceneNode : public cPartitionNodeBase, public cSGResource {
 public:
+    virtual ~cSceneNode();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -167,6 +168,10 @@ cBoundingBox cSceneNode::GetBoundBoxIn(uint32 space) {
 
 cBoundingBox cSceneNode::GetBoundBox() {
     return cBoundingBox();
+}
+
+// Not matching yet
+cSceneNode::~cSceneNode() {
 }
 
 void cSceneNode::Clear() {
