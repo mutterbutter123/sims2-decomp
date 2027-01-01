@@ -28818,6 +28818,7 @@
    "?GetShadowMatrix@cShadowManager@nTSSG@@UAE_NHPAUcShadowMatrix@@PAI@Z": "a02e9480",
    "?GetShadowScale@cShadowManager@nTSSG@@UAEXHPAUcShadowVector2@@0@Z": "a02e95a0",
    "?Init@cShadowManager@nTSSG@@UAE_NXZ": "a02e7c10",
+   "?Release@cShadowManager@nTSSG@@UAEIXZ": "a02e8a10",
    "?ReleaseResources@cShadowManager@nTSSG@@QAEXXZ": "a02e8e30",
    "?ResetResources@cShadowManager@nTSSG@@QAEXXZ": "a02e8a00",
    "?SetOption@cShadowManager@nTSSG@@UAEXI_N@Z": "a02e8d80",
