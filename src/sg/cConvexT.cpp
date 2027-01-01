@@ -113,16 +113,19 @@ bool cConvexT<I>::IntersectsTranslatedConeIn(const cTransform3& frame, const cTr
     return nGZCompGeom::Intersects(mShape, mShape.mFrame * frame, cone, cTransform3(cone.mFrame));
 }
 
+// Not matching yet for the oriented cuboid, translated cuboid and translated sphere.
 template <class I>
 bool cConvexT<I>::IntersectsTranslatedSphereIn(const cTransform3& frame, const cTranslatedSphere& sphere) {
     return nGZCompGeom::Intersects(mShape, mShape.mFrame * frame, sphere, cTransform3(sphere.mFrame));
 }
 
+// Not matching yet for the translated sphere.
 template <class I>
 bool cConvexT<I>::IntersectsOrientedCuboidIn(const cTransform3& frame, const cOrientedCuboid& cuboid) {
     return nGZCompGeom::Intersects(mShape, mShape.mFrame * frame, cuboid, cTransform3(cuboid.mFrame));
 }
 
+// Not matching yet for the translated sphere.
 template <class I>
 bool cConvexT<I>::IntersectsTranslatedCuboidIn(const cTransform3& frame, const cTranslatedCuboid& cuboid) {
     return nGZCompGeom::Intersects(mShape, mShape.mFrame * frame, cuboid, cTransform3(cuboid.mFrame));
@@ -143,11 +146,13 @@ bool cConvexT<I>::IntersectsAt(const cCone& cone, const cTransform3& at) {
     return nGZCompGeom::Intersects(mShape, cTransform3(mShape.mFrame), cone, at);
 }
 
+// Not matching yet for the oriented cuboid, translated cuboid and translated sphere.
 template <class I>
 bool cConvexT<I>::IntersectsAt(const cSphere& sphere, const cTransform3& at) {
     return nGZCompGeom::Intersects(mShape, cTransform3(mShape.mFrame), sphere, at);
 }
 
+// Not matching yet for the translated sphere.
 template <class I>
 bool cConvexT<I>::IntersectsAt(const cCuboid& cuboid, const cTransform3& at) {
     return nGZCompGeom::Intersects(mShape, cTransform3(mShape.mFrame), cuboid, at);
@@ -168,11 +173,13 @@ bool cConvexT<I>::IntersectsInAt(const cTransform3& frame, const cCone& cone, co
     return nGZCompGeom::Intersects(mShape, mShape.mFrame * frame, cone, at);
 }
 
+// Not matching yet for the oriented cuboid, translated cuboid and translated sphere.
 template <class I>
 bool cConvexT<I>::IntersectsInAt(const cTransform3& frame, const cSphere& sphere, const cTransform3& at) {
     return nGZCompGeom::Intersects(mShape, mShape.mFrame * frame, sphere, at);
 }
 
+// Not matching yet for the translated sphere.
 template <class I>
 bool cConvexT<I>::IntersectsInAt(const cTransform3& frame, const cCuboid& cuboid, const cTransform3& at) {
     return nGZCompGeom::Intersects(mShape, mShape.mFrame * frame, cuboid, at);
@@ -288,6 +295,7 @@ cVector3 cConvexT<I>::SupportPointRigid(const cRigidTransform3& frame, const cVe
     return mShape.GetPlacedSupportPoint(frame, direction);
 }
 
+// Not matching yet for the translated cone, translated cuboid and translated sphere.
 template <class I>
 cVector3 cConvexT<I>::SupportPoint(const cVector3& direction) {
     return mShape.GetPlacedSupportPoint(direction);

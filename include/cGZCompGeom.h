@@ -308,20 +308,20 @@ struct cCuboid {  // guess
 // A shape with its own position (cVector3) or frame (cRigidTransform3).
 template <class S, class F>
 struct cPlacedShapeT : S {  // guess
-    // guess
+    // Not matching yet
     template <class T>
     cBoundBox GetPlacedBoundBox(const T& frame) const {
         return this->GetBoundBox(mFrame * frame);
     }
-    // guess
+    // Not matching yet
     cBoundBox GetPlacedBoundBox() const { return this->GetBoundBox(mFrame); }
-    // guess
+    // Not matching yet
     template <class T>
     cVector3 GetPlacedSupportPoint(const T& frame, const cVector3& direction) const {
         T placed = mFrame * frame;
         return this->GetSupportPoint(ToLocal(direction, placed)).MoveBy(placed);
     }
-    // guess
+    // Not matching yet
     cVector3 GetPlacedSupportPoint(const cVector3& direction) const {
         return this->GetSupportPoint(ToLocal(direction, mFrame)).MoveBy(mFrame);
     }
