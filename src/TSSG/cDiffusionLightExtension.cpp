@@ -3,55 +3,15 @@
 #include "cAbstractBehaviorTypeT.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cSGStream.h"
 
 // guess: class, member and method names are inferred from behaviour.
-
-// guess: include/cSGStream.h with the writing slots this file uses named
-struct cResourceTypeInfo {  // guess
-    cResourceTypeInfo(cRZString* name, uint32 id, uint32 version) : mName(name), mID(id), mVersion(version) {}
-
-    cRZAutoRefCount<cRZString> mName;
-    uint32 mID;
-    uint32 mVersion;
-};
-
-class cSGStream {  // guess
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual bool WriteBool(bool value);  // guess
-    virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10();
-    virtual bool WriteFloat(float value);  // guess
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual bool WriteFloats(const float* values, uint32 count);  // guess
-    virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
-    virtual void WriteTypeInfo(const cResourceTypeInfo& info);  // guess
-};
-
-class cSGReader {  // guess
-public:
-    virtual void Reader00(); virtual void Reader01(); virtual void Reader02(); virtual void Reader03();
-    virtual bool ReadBool();  // guess
-    virtual void Reader05(); virtual void Reader06(); virtual void Reader07();
-    virtual void Reader08(); virtual void Reader09();
-    virtual uint32 ReadUint32();  // guess
-    virtual float ReadFloat();    // guess
-    virtual void Reader12(); virtual void Reader13(); virtual void Reader14(); virtual void Reader15();
-    virtual void Reader16(); virtual void Reader17(); virtual void Reader18(); virtual void Reader19();
-    virtual void ReadFloats(float* values, uint32 count);  // guess
-    virtual void Reader21();
-    virtual void ReadString(cIGZString& text);  // guess
-    virtual void Reader23(); virtual void Reader24(); virtual void Reader25();
-    virtual cResourceTypeInfo ReadTypeInfo();  // guess
-};
 
 class cIGZPersistSerializable2 : public cIGZUnknown {  // guess
 public:
     virtual void Read(cSGReader& reader);     // guess
     virtual cResourceTypeInfo GetTypeInfo();  // guess
-    virtual bool Write(cSGStream& stream);    // guess
+    virtual void Write(cSGStream& stream);    // guess
 };
 
 class cIGZPersistSerializableReferent : public cIGZPersistSerializable2 {};
@@ -68,7 +28,7 @@ public:
     cExtension();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void Read(cSGReader& reader);
-    virtual bool Write(cSGStream& stream);
+    virtual void Write(cSGStream& stream);
     virtual ~cExtension();
 
     char mUnknown10[8];  // guess
@@ -91,7 +51,7 @@ public:
     virtual uint32 Release();
     virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();  // guess
-    virtual bool Write(cSGStream& stream);
+    virtual void Write(cSGStream& stream);
     static cIGZUnknown* Create();  // guess
 
     float mUnknown18[2];  // guess
@@ -120,32 +80,32 @@ bool cDiffusionLightExtension::QueryInterface(uint32 id, void** out) {
 void cDiffusionLightExtension::Read(cSGReader& reader) {
     cResourceTypeInfo info = reader.ReadTypeInfo();
     cExtension::Read(reader);
-    reader.ReadFloats(mUnknown18, 2);
-    reader.ReadFloats(mUnknown20, 2);
-    mUnknown28 = reader.ReadFloat();
-    reader.ReadFloats(mUnknown2c, 3);
-    mUnknown38 = reader.ReadBool();
-    mUnknown3c = reader.ReadFloat();
-    mUnknown40 = reader.ReadFloat();
-    mUnknown44 = reader.ReadFloat();
-    mUnknown48 = reader.ReadFloat();
-    mUnknown4c = reader.ReadFloat();
+    reader.SReadFloat32Array(mUnknown18, 2);
+    reader.SReadFloat32Array(mUnknown20, 2);
+    mUnknown28 = reader.SReadFloat32();
+    reader.SReadFloat32Array(mUnknown2c, 3);
+    mUnknown38 = reader.SReadBool();
+    mUnknown3c = reader.SReadFloat32();
+    mUnknown40 = reader.SReadFloat32();
+    mUnknown44 = reader.SReadFloat32();
+    mUnknown48 = reader.SReadFloat32();
+    mUnknown4c = reader.SReadFloat32();
 }
 
 // Not matching yet
-bool cDiffusionLightExtension::Write(cSGStream& stream) {
+void cDiffusionLightExtension::Write(cSGStream& stream) {
     stream.WriteTypeInfo(cDiffusionLightExtension::GetTypeInfo());
     cExtension::Write(stream);
-    stream.WriteFloats(mUnknown18, 2);
-    stream.WriteFloats(mUnknown20, 2);
-    stream.WriteFloat(mUnknown28);
-    stream.WriteFloats(mUnknown2c, 3);
-    stream.WriteBool(mUnknown38);
-    stream.WriteFloat(mUnknown3c);
-    stream.WriteFloat(mUnknown40);
-    stream.WriteFloat(mUnknown44);
-    stream.WriteFloat(mUnknown48);
-    return stream.WriteFloat(mUnknown4c);
+    stream.SWriteFloat32Array(mUnknown18, 2);
+    stream.SWriteFloat32Array(mUnknown20, 2);
+    stream.SWriteFloat32(mUnknown28);
+    stream.SWriteFloat32Array(mUnknown2c, 3);
+    stream.SWriteBool(mUnknown38);
+    stream.SWriteFloat32(mUnknown3c);
+    stream.SWriteFloat32(mUnknown40);
+    stream.SWriteFloat32(mUnknown44);
+    stream.SWriteFloat32(mUnknown48);
+    stream.SWriteFloat32(mUnknown4c);
 }
 
 }  // namespace nTSSG

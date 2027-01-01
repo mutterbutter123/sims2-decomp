@@ -14,7 +14,7 @@ class cIGZPersistSerializable2 : public cIGZUnknown {  // guess
 public:
     virtual void Read(cSGReader& reader);     // guess
     virtual cResourceTypeInfo GetTypeInfo();  // guess
-    virtual bool Write(cSGStream& stream);    // guess
+    virtual void Write(cSGStream& stream);    // guess
 };
 
 class cIGZPersistSerializableReferent : public cIGZPersistSerializable2 {};
@@ -31,7 +31,7 @@ public:
     cExtension();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void Read(cSGReader& reader);
-    virtual bool Write(cSGStream& stream);
+    virtual void Write(cSGStream& stream);
     virtual ~cExtension();
 
     uint32 mUnknown10;                    // guess
@@ -55,7 +55,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual cResourceTypeInfo GetTypeInfo();
-    virtual bool Write(cSGStream& stream);
+    virtual void Write(cSGStream& stream);
     virtual void AnimManagerMethod();  // guess
 
     std::vector<int> mUnknown18;           // guess

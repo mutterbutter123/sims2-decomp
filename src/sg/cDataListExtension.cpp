@@ -42,7 +42,7 @@ public:
     virtual void Unknown0C();  // guess
     virtual void Unknown10();  // guess
     virtual void Unknown14();  // guess
-    virtual bool Write(cSGStream& stream);  // guess
+    virtual void Write(cSGStream& stream);  // guess
     virtual bool Read(cSGStream& stream);  // guess
     virtual void Unknown20();  // guess
     virtual void Unknown24();  // guess
@@ -83,7 +83,7 @@ class cIGZPersistSerializable2 : public cIGZUnknown {  // guess
 public:
     virtual bool Read(cSGStream& stream);            // guess
     virtual cResourceTypeInfo GetTypeInfo();         // guess
-    virtual bool Write(cSGStream& stream);           // guess
+    virtual void Write(cSGStream& stream);           // guess
 };
 
 class cIGZPersistSerializableReferent : public cIGZPersistSerializable2 {};
@@ -99,7 +99,7 @@ class cExtension : public nGZEvent::cAbstractBehaviorTypeT<cExtensionV, nGZEvent
 public:
     cExtension();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
-    virtual bool Write(cSGStream& stream);
+    virtual void Write(cSGStream& stream);
     virtual ~cExtension();
 
     char mUnknown10[8];  // guess
@@ -123,7 +123,7 @@ public:
     virtual ~cDataListExtension();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual cResourceTypeInfo GetTypeInfo();
-    virtual bool Write(cSGStream& stream);
+    virtual void Write(cSGStream& stream);
     virtual void SetBool(const cIGZString& name, bool value);  // guess
     virtual void SetQuaternion(const cIGZString& name, const cGZQuaternion& value);  // guess
     virtual void SetSint32(const cIGZString& name, int value);  // guess
@@ -157,10 +157,10 @@ cResourceTypeInfo cDataListExtension::GetTypeInfo() {
 }
 
 // Not matching yet
-bool cDataListExtension::Write(cSGStream& stream) {
+void cDataListExtension::Write(cSGStream& stream) {
     stream.WriteTypeInfo(cDataListExtension::GetTypeInfo());
     cExtension::Write(stream);
-    return mList->Write(stream);
+    mList->Write(stream);
 }
 
 void cDataListExtension::SetBool(const cIGZString& name, bool value) {

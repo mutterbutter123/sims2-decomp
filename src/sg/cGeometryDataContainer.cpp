@@ -57,7 +57,6 @@ struct cGroupInfo {  // guess
 
 class cIGeometryDataContainer : public cIGZPersistSerializableReferent {
 public:
-    virtual void Slot03() = 0; virtual void Slot04() = 0; virtual void Slot05() = 0;
     virtual void Slot06() = 0; virtual void Slot07() = 0; virtual void Slot08() = 0;
     virtual uint32 AddElement(uint32 a, uint32 b, uint32 c, uint32 d) = 0;
     virtual void Slot10() = 0; virtual void Slot11() = 0;
