@@ -10318,6 +10318,7 @@
  "?ImportTrack@cTSWinProcEditCustomPlaylistDialog@@QAEXXZ": "a0719882",
  "?IncrementTypeAndGroupUse@cGZDBSegmentPackedFile@@QAEXII_N@Z": "a09ad0f0",
  "?IncrementUpAxisRotation@cTSWinSceneDBShape@@UAEXM@Z": "a05ccb71",
+ "?IndexBin@cTSBinCatalog@nTSCASCore@@QAEXPAVcITSBin@2@@Z": "a0b8f370",
  "?IndexOf@cTSWinProcRadioGroup@@QAEHI@Z": "a07cec68",
  "?IndexOfBin@cTSBinCatalog@nTSCASCore@@QAEHPAVcITSBin@2@@Z": "a0b8ad20",
  "?Init@cBlockCommand@@UAEXPAXPAVcICommandParser@@@Z": "a0af7bd0",
