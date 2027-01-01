@@ -38,8 +38,8 @@ public:
     virtual void CanvasW3220();  // guess
     virtual uint32 SetPowerFlags(uint32 flags);  // guess, slot 21
     virtual void CanvasW3222();  // guess
-    virtual void CanvasW3223();  // guess
-    virtual void CanvasW3224();  // guess
+    virtual void LockPaint();  // guess, slot 23
+    virtual void UnlockPaint();  // guess, slot 24
     virtual void Repaint();  // guess, slot 25
     virtual void FillBackground();  // guess, slot 26
     virtual void CanvasW3227();  // guess
@@ -47,10 +47,10 @@ public:
     virtual cRZRect* GetClientRect(cRZRect* rect);  // guess, slot 29
     virtual void GetMinSize(long* size);  // guess, slot 30
     virtual void CanvasW3231();  // guess
-    virtual void CanvasW3232();  // guess
-    virtual void CanvasW3233();  // guess
-    virtual void CanvasW3234();  // guess
-    virtual bool CanvasW3235();  // guess
+    virtual bool IsActiveWindow();  // guess, slot 32
+    virtual bool IsMinimized();  // guess, slot 33
+    virtual bool IsMaximized();  // guess, slot 34
+    virtual bool IsCaptionless();  // guess, slot 35
     virtual void CanvasW3236();  // guess
     virtual void CanvasW3237();  // guess
     virtual void CanvasW3238();  // guess
@@ -74,6 +74,12 @@ public:
     virtual cRZRect* GetClientRect(cRZRect* rect);
     virtual void GetMinSize(long* size);
     virtual bool OnTick(uint32 time);
+    virtual void LockPaint();
+    virtual void UnlockPaint();
+    virtual bool IsActiveWindow();
+    virtual bool IsMinimized();
+    virtual bool IsMaximized();
+    virtual bool IsCaptionless();
 
     void Resize();  // guess
 
@@ -114,7 +120,7 @@ cRZRect* cCanvasW32::GetClientRect(cRZRect* rect) {
 }
 
 void cCanvasW32::SetTopmost(bool topmost) {
-    if (CanvasW3235() && topmost)
+    if (IsCaptionless() && topmost)
         ::SetWindowPos(mHwnd, HWND_TOPMOST, 0, 0, 0, 0, 0x503);
     else
         ::SetWindowPos(mHwnd, HWND_NOTOPMOST, 0, 0, 0, 0, 0x503);
@@ -166,6 +172,35 @@ uint32 cCanvasW32::SetPowerFlags(uint32 flags) {
     if (flags & 2)
         return ::SetThreadExecutionState(ES_CONTINUOUS);
     return ::SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED);
+}
+
+bool cCanvasW32::IsActiveWindow() {
+    return ::GetForegroundWindow() == mHwnd;
+}
+
+bool cCanvasW32::IsMinimized() {
+    return ::IsIconic(::GetAncestor(mHwnd, GA_ROOTOWNER)) != 0;
+}
+
+bool cCanvasW32::IsMaximized() {
+    return ::IsZoomed(::GetAncestor(mHwnd, GA_ROOTOWNER)) != 0;
+}
+
+bool cCanvasW32::IsCaptionless() {
+    return (::GetWindowLongA(mHwnd, GWL_STYLE) & WS_CAPTION) == 0;
+}
+
+void cCanvasW32::LockPaint() {
+    if (mField64 == 0 && mRepaintPending)
+        ::ValidateRect(mHwnd, 0);
+    mField64++;
+}
+
+void cCanvasW32::UnlockPaint() {
+    if (mField64 != 0 && --mField64 == 0) {
+        mRepaintPending = true;
+        ::InvalidateRect(mHwnd, 0, FALSE);
+    }
 }
 
 }  // namespace nGZGraphic4
