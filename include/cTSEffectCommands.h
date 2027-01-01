@@ -172,6 +172,7 @@ struct cEffectColor {  // guess
 struct cTSEffectCurve {
     cTSEffectCurve();
     void SetConstant(float value);  // guess
+    void ScaleToRange(float value);  // guess
 
     uint32 mFlags;               // guess
     std::vector<float> mValues;  // guess
@@ -367,7 +368,10 @@ public:
     float mSizeVary;                                // 0x84  guess
     cTSEffectCurve mAspect;                         // 0x88  guess
     float mAspectVary;                              // 0x98  guess
-    char mUnknown98[0x50];                          // 0x9c  guess
+    char mUnknown9c[0x18];                          // 0x9c  guess
+    cTSEffectCurve mAlpha;                          // 0xb4  guess
+    float mAlphaVary;                               // 0xc4  guess
+    char mUnknownc8[0x24];                          // 0xc8  guess
     unsigned char mAlignment;                       // 0xec  guess
     char mUnknowned[0x1b];                          // 0xed  guess
     float mTerrainRepelForce;                       // 0x108 guess

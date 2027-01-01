@@ -161,16 +161,16 @@ public:
 template <class T>
 class cSkinEntryRef {  // guess
 public:
-    cSkinEntryRef() : mPtr(0) {}
-    cSkinEntryRef(T* other) : mPtr(other) {
+    cSkinEntryRef(T* other = 0) : mPtr(other) {
         if (mPtr) mPtr->AddRef();
     }
+    // Not matching yet for the entry types used here
     ~cSkinEntryRef() {
         if (mPtr) mPtr->Release();
     }
     cSkinEntryRef& operator=(T* other) {
-        T* old = mPtr;
-        if (other != old) {
+        if (other != mPtr) {
+            T* old = mPtr;
             if (other) other->AddRef();
             mPtr = other;
             if (old) old->Release();
@@ -349,6 +349,15 @@ public:
 
     void SelectObject(cITSObject* object);  // guess
     void EnsureLoaded();  // guess
+    void InsertTextureOverlay(cITSTextureOverlay* entry);  // guess
+    void InsertMeshOverlay(cITSMeshOverlay* entry);  // guess
+    void InsertSkinTone(cITSSkinTone* entry);  // guess
+    void InsertHairTone(cITSHairTone* entry);  // guess
+    void InsertNeutralPart(cITSNeutralPart* entry);  // guess
+    void InsertPartRegionMask(cITSPartRegionMask* entry);  // guess
+    void InsertPartArchetype(cITSPartArchetype* entry);  // guess
+    void InsertPartModifier(cITSPartModifier* entry);  // guess
+    void InsertBodyOption(cITSBodyOption* entry);  // guess
 
     bool mbLoaded;  // guess
     uint32 mLoadedCount;  // guess
