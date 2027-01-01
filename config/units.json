@@ -14625,6 +14625,16 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSBaseParticlesDescription.cpp": {
+  "category": "game",
+  "functions": {
+   "??1?$vector@UcElement148@@V?$allocator@UcElement148@@@std@@@std@@QAE@XZ": "a014bf70",
+   "??1?$vector@UcElement9c@@V?$allocator@UcElement9c@@@std@@@std@@QAE@XZ": "a029b310",
+   "??1cTSBaseParticlesDescription@@UAE@XZ": "a0bfb990"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSBehavior.cpp": {
   "category": "game",
   "functions": {
