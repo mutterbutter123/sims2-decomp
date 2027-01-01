@@ -18,6 +18,8 @@ cDiagonalHalfHippedRoofType::cDiagonalHalfHippedRoofType(uint32 id, float* corne
     mUseLength = mCountU < mCountV;
 }
 
+cDiagonalHalfHippedRoofType::~cDiagonalHalfHippedRoofType() {}
+
 unsigned char cDiagonalHalfHippedRoofType::RoofType12(float x, float y) {
     float u, v;
     ToDiagonal(x, y, &u, &v);
