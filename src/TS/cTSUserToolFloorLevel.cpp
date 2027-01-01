@@ -119,6 +119,23 @@ extern const uint32 gFloorLevelSoundId;  // guess
 cTSLocation* TileToLocation(cTSLocation* out, const cTSTileLocation& tile);  // guess
 cVector3* WithGroundHeight(cVector3* out, const cTSLocation& location);  // guess
 
+namespace nTSUICAS {
+class cVariantRef {  // guess
+public:
+    // Not matching yet
+    ~cVariantRef() {
+        if (mPtr) mPtr->Release();
+    }
+    cVariantRef& operator=(cIGZUnknown* other);
+    // Not matching yet
+    cIGZEffect* operator->() const { return mPtr; }
+    // Not matching yet
+    operator cIGZEffect*() const { return mPtr; }
+
+    cIGZEffect* mPtr;
+};
+}
+
 class cTSUserToolFloorElevation {  // guess
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
@@ -164,7 +181,7 @@ public:
 class cTSUserToolFloorLevel : public cTSUserToolFloorElevation {
 public:
     virtual bool Init(uint32 a1);
-    virtual ~cTSUserToolFloorLevel();
+    virtual ~cTSUserToolFloorLevel() throw();
     virtual void OnDeactivateTool();
     virtual void UnidentifiedSlot55(const cTSLocation& location);
     virtual void UnidentifiedSlot56(const cTSLocation& location);
@@ -178,15 +195,19 @@ public:
 
     bool mbFlag50;  // guess
     uint32 mUnknown54[7];  // guess
-    cRZAutoRefCount<cIGZEffect> mCursor;  // guess
+    nTSUICAS::cVariantRef mCursor;  // guess
     cTSTileLocation mTile1;  // guess
     cTSTileLocation mTile2;  // guess
     float mGroundHeight;  // guess
     uint32 mUnknown90;  // guess
 };
 
-// Not matching yet
-cTSUserToolFloorLevel::~cTSUserToolFloorLevel() {}
+cTSUserToolFloorLevel::~cTSUserToolFloorLevel() throw() {
+    if (mCursor) {
+        if (mCursor->IsRunning()) mCursor->Stop(0);
+        mCursor = 0;
+    }
+}
 
 bool cTSUserToolFloorLevel::Init(uint32 a1) {
     InitBase(a1);
