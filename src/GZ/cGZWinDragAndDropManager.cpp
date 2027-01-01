@@ -5,7 +5,65 @@
 #include "cRZAutoRefCount.h"
 #include "cGZMessage.h"
 
-class cIGZBuffer : public cIGZUnknown {};  // guess
+struct cCellRect {  // guess
+    int left, top, right, bottom;
+};
+
+class cIGZBuffer : public cIGZUnknown {  // guess
+public:
+    virtual void Buffer03();
+    virtual void Buffer04();
+    virtual void Buffer05();
+    virtual void Buffer06();
+    virtual void Buffer07();
+    virtual void Buffer08();
+    virtual void Buffer09();
+    virtual void Buffer10();
+    virtual void Buffer11();
+    virtual const cCellRect* GetRect();  // vtable 0x30, guess
+};
+
+class cGZWinDrawSurface : public cIGZUnknown {  // guess
+public:
+    virtual void Surface03();
+    virtual void Surface04();
+    virtual void Surface05();
+    virtual void Surface06();
+    virtual void Surface07();
+    virtual void Surface08();
+    virtual void Surface09();
+    virtual void Surface10();
+    virtual void Surface11();
+    virtual void Surface12();
+    virtual void Surface13();
+    virtual void Surface14();
+    virtual void Surface15();
+    virtual void Surface16();
+    virtual void Surface17();
+    virtual void Surface18();
+    virtual void Surface19();
+    virtual void Surface20();
+    virtual void Surface21();
+    virtual void Surface22();
+    virtual void Surface23();
+    virtual void Surface24();
+    virtual void Surface25();
+    virtual void Surface26();
+    virtual void Surface27();
+    virtual void Surface28();
+    virtual void Surface29();
+    virtual void Surface30();
+    virtual void Surface31();
+    virtual void Surface32();
+    virtual void Surface33();
+    virtual void Surface34();
+    virtual void Surface35();
+    virtual void Surface36();
+    virtual void Surface37();
+    virtual void Surface38();
+    virtual void DrawImage(cIGZBuffer* buffer, const cCellRect& source,
+                           const cCellRect& dest);  // vtable 0x9c, guess
+};
 
 class cIGZWinMessageFilter;
 
@@ -109,7 +167,7 @@ public:
     virtual void Win98();
     virtual void Win99();
     virtual void Win100();
-    virtual void Win101();
+    virtual bool Draw();
     virtual void Win102();
     virtual void Win103();
     virtual void Win104();
@@ -191,13 +249,56 @@ public:
     virtual uint32 Release();
     virtual bool Init();
     virtual bool Shutdown();
+    virtual bool Draw();
     bool IsOnTop();
     void BringToTop();
     void SendToBottom();
     void ReleaseCapture();  // guess
 
     uint32 mWinRefCount;     // 0x04  guess
-    char mUnknown08[0xf0];   // guess
+    uint32 mUnknown08[0x0b]; // guess
+    int mWindowX;            // 0x34  guess
+    int mWindowY;            // 0x38  guess
+    uint32 mUnknown3c[0x13]; // guess
+    cGZWinDrawSurface* mSurface;  // 0x88  guess
+    uint32 mUnknown8c[0x1b]; // guess
+};
+
+class cIGZWinMgr : public cIGZUnknown {  // guess
+public:
+    virtual void Mgr03();
+    virtual void Mgr04();
+    virtual void Mgr05();
+    virtual void Mgr06();
+    virtual void Mgr07();
+    virtual void Mgr08();
+    virtual void Mgr09();
+    virtual void Mgr10();
+    virtual void Mgr11();
+    virtual void Mgr12();
+    virtual void Mgr13();
+    virtual void Mgr14();
+    virtual void Mgr15();
+    virtual void Mgr16();
+    virtual void Mgr17();
+    virtual void Mgr18();
+    virtual void Mgr19();
+    virtual void Mgr20();
+    virtual void Mgr21();
+    virtual bool CheckWindow(cIGZWin* window);  // vtable 0x58, guess
+};
+
+class cServiceRef {  // guess
+public:
+    void Release();
+    void* mPtr;
+};
+
+class cWinMgrRef : public cServiceRef {  // guess
+public:
+    cWinMgrRef();
+    // Not matching yet
+    ~cWinMgrRef() { Release(); }
 };
 
 class cIGZSystemService : public cIGZUnknown {
@@ -355,6 +456,7 @@ public:
     virtual ~cGZWinDragAndDropManager();
 
     void DispatchToWindows(cIGZWin* source, cIGZWin* target, cGZMessage& message);  // guess
+    void DetachFromParent();  // guess
     void SendMessageAE(cIGZWin* source, cIGZWin* target, uint32 type, void* data, uint32 data2, uint32 data3);
     void ClearDragData();
     void StartCaptureSourceWindowImage();
@@ -607,4 +709,50 @@ void cGZWinDragAndDropManager::ClearDragData() {
     mpDragData->mpSource = 0;
     mpDragData->mpImage = 0;
     mpDragData->mpDragImage = 0;
+}
+
+void cGZWinDragAndDropManager::DispatchToWindows(cIGZWin* source, cIGZWin* destination, cGZMessage& message) {
+    cIGZMessageTarget* messageTarget = 0;
+    {
+        cWinMgrRef winMgr;
+        if (winMgr.mPtr) {
+            if (source && static_cast<cIGZWinMgr*>(winMgr.mPtr)->CheckWindow(source)) {
+                if (messageTarget) messageTarget->Release();
+                if (source->QueryInterface(0xe98b2f57, reinterpret_cast<void**>(&messageTarget)))
+                    messageTarget->DoMessage(message);
+            }
+            if (destination && static_cast<cIGZWinMgr*>(winMgr.mPtr)->CheckWindow(destination)) {
+                if (messageTarget) {
+                    cIGZMessageTarget* old = messageTarget;
+                    messageTarget = 0;
+                    old->Release();
+                }
+                if (destination->QueryInterface(0xe98b2f57, reinterpret_cast<void**>(&messageTarget)))
+                    messageTarget->DoMessage(message);
+            }
+        }
+    }
+    if (messageTarget) messageTarget->Release();
+}
+
+// Not matching yet
+bool cGZWin::Draw() {
+    cGZWinDragAndDropManager* manager = reinterpret_cast<cGZWinDragAndDropManager*>(
+        reinterpret_cast<char*>(this) - 0x24);
+    if (manager->IsDragging()) {
+        cDragData* data = manager->mpDragData;
+        cIGZBuffer* buffer = data->mUnknown38 == 1 ? data->mpDragImage.mPtr : data->mpImage.mPtr;
+        if (buffer) {
+            cCellRect sourceRect = *buffer->GetRect();
+            cCellRect destRect;
+            destRect.left = mWindowX;
+            destRect.top = mWindowY;
+            destRect.right = mWindowX - sourceRect.left + sourceRect.right;
+            destRect.bottom = mWindowY - sourceRect.top + sourceRect.bottom;
+            mSurface->DrawImage(buffer, sourceRect, destRect);
+        }
+    } else {
+        manager->DetachFromParent();
+    }
+    return true;
 }
