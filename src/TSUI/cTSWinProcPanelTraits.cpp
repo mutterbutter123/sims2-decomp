@@ -394,7 +394,8 @@ bool cTSWinProcPanelTraits::QueryInterface(uint32 id, void** out) {
 
 bool cTSWinProcPanelTraits::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (CheckOwnerTree((cITSCatalogOwner*)window) && message.mType == 0x114a895b) {
-        HideBiography();
+        // The game refreshes the trait buttons here, it does not hide the biography popup.
+        ShowTraits();
         return true;
     }
     return cTSWinProcUCPSubPanel::DoWinProcMessage(window, message);
