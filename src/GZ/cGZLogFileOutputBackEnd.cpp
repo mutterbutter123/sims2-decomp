@@ -56,7 +56,7 @@ public:
 
 class cGZLogFileOutputBackEnd : public cDefaultOutputBackEnd {
 public:
-    cGZLogFileOutputBackEnd();  // guess
+    cGZLogFileOutputBackEnd(const char* name, const char* path, long first, long second);  // guess
     virtual void Output(const char* text);  // guess
     virtual void Reopen();  // guess
     virtual ~cGZLogFileOutputBackEnd();
@@ -70,7 +70,7 @@ public:
 };
 
 // Not matching yet
-cGZLogFileOutputBackEnd::cGZLogFileOutputBackEnd() {}
+cGZLogFileOutputBackEnd::cGZLogFileOutputBackEnd(const char* name, const char* path, long first, long second) {}
 
 void cGZLogFileOutputBackEnd::Output(const char* text) {
     if (mEnabled && !mStream.mPtr) {
