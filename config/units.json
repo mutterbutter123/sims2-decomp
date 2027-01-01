@@ -16263,6 +16263,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSBaseParticlesDescription.cpp": {
+  "category": "game",
+  "functions": {
+   "?ParseSize@cTSBaseParticlesDescription@@QAEXPAVcICheatParser@@PAVcICommandArguments@@@Z": "a0bfc150"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSBehavior.cpp": {
   "category": "game",
   "functions": {
