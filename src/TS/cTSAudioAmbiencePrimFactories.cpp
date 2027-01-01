@@ -3,6 +3,23 @@
 #include "cTSAudioAmbiencePrimitive.h"
 
 // guess: class and method names are inferred from behaviour.
+class cITSPrimitiveState : public cIGZUnknown {
+public:
+    virtual void State03(); virtual void State04(); virtual void State05(); virtual void State06();
+    virtual void State07(); virtual void State08(); virtual void State09(); virtual void State10();
+    virtual void State11(); virtual void State12(); virtual void State13(); virtual void State14();
+    virtual void State15(); virtual void State16(); virtual void State17();
+    virtual long State18();  // guess, slot 18 (+0x48)
+};
+
+class cITSGlobals : public cIGZUnknown {
+public:
+    virtual void Globals03();
+    virtual void Globals04();
+    virtual void Globals05();
+    virtual cITSPrimitiveState* Globals06();  // guess, slot 6 (+0x18)
+};
+cITSGlobals* GetTSGlobals();
 class cITSWeather : public cIGZUnknown {
 public:
     virtual void Weather03(); virtual void Weather04(); virtual void Weather05(); virtual void Weather06();
@@ -545,5 +562,15 @@ float cTSAudioAmbienceGlobalPrimitiveIsSpring::GetValue() {
         if (weather->GetSeason() == 0)
             return 1.0f;
     }
+    return 0.0f;
+}
+
+// Not matching yet
+cTSAudioAmbienceGlobalPrimitiveIsTropicalNHD::~cTSAudioAmbienceGlobalPrimitiveIsTropicalNHD() {}
+
+float cTSAudioAmbienceGlobalPrimitiveIsTropicalNHD::GetValue() {
+    cITSPrimitiveState* state = GetTSGlobals()->Globals06();
+    if (state && state->State18() == 7)
+        return 1.0f;
     return 0.0f;
 }
