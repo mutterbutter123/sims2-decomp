@@ -74,6 +74,32 @@ public:
     virtual cITSObjectManager* GetObjectManager();  // guess
 };
 
+template <class T>
+class cRefHolder {  // guess
+public:
+    // Not matching yet
+    cRefHolder() : mPtr(0) {}
+    // Not matching yet
+    ~cRefHolder() {
+        if (mPtr) mPtr->Release();
+    }
+    // Not matching yet
+    cRefHolder& operator=(T* p) {
+        if (p != mPtr) {
+            T* old = mPtr;
+            if (p) p->AddRef();
+            mPtr = p;
+            if (old) old->Release();
+        }
+        return *this;
+    }
+    // Not matching yet
+    T* operator->() const { return mPtr; }
+    // Not matching yet
+    operator T*() const { return mPtr; }
+    T* mPtr;
+};
+
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 extern cITSObjectSelector* gEdithPrimarySelector;  // guess
 extern cITSObjectSelector* gEdithSecondarySelector;  // guess
@@ -118,7 +144,7 @@ public:
     virtual ~cEdithLanguage();
 
     uint32 mRefCount;                          // +0x04 // guess
-    cITSObjectSelector* mSelector;             // +0x08 // guess
+    cRefHolder<cITSObjectSelector> mSelector;  // +0x08 // guess
 };
 
 // guess: stands in for the constructor, so the vtable is emitted here
@@ -143,13 +169,13 @@ uint32 cEdithLanguage::Release() {
     return --mRefCount;
 }
 
+// Not matching yet
+cEdithLanguage::~cEdithLanguage() {
+    mSelector = 0;
+}
+
 bool cEdithLanguage::Init(cITSObjectSelector* selector) {
-    if (selector != mSelector) {
-        cITSObjectSelector* old = mSelector;
-        if (selector) selector->AddRef();
-        mSelector = selector;
-        if (old) old->Release();
-    }
+    mSelector = selector;
     return true;
 }
 

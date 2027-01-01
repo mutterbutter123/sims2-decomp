@@ -12156,6 +12156,7 @@
  "src/TS/cEdithLanguage.cpp": {
   "category": "game",
   "functions": {
+   "??_GcEdithLanguage@@UAEPAXI@Z": "a0438480",
    "?DecodeConstant@cEdithLanguage@@UAE_NFAAGAAH@Z": "a0449e40",
    "?DecodeTree@cEdithLanguage@@UAE_NFAAG0@Z": "a0449ea0",
    "?GetPrimName@cEdithLanguage@@UAEXJAAVcIGZString@@@Z": "a044aca0",
@@ -12169,6 +12170,7 @@
    "?SetSecondarySelector@cEdithLanguage@@UAEXI@Z": "a044b100"
   },
   "locals": {
+   "__ehhandler$??_GcEdithLanguage@@UAEPAXI@Z": "a0d1e040",
    "__ehhandler$?GetPrimName@cEdithLanguage@@UAEXJAAVcIGZString@@@Z": "a0d22ead",
    "__ehhandler$?GetTreeTypeName@cEdithLanguage@@UAEXJAAVcIGZString@@@Z": "a0d22ead"
   },
