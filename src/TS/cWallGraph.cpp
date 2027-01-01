@@ -283,4 +283,162 @@ void cWallGraph::MarkTile(cWallSegment* section) {
     }
 }
 
+void cWallGraph::ToggleTile(cWallSegment* section) {
+    if (mTiles) {
+        int x, y, level, flags;
+        GetSectionTile(section, &x, &y, &level, &flags);  // guess: helper not in the index
+        // The game adds the data pointer to the index before adding y.
+        unsigned char* tiles = mTiles->mData;
+        tiles[(mTiles->mUnknown08 * level + x) * mTiles->mSize0c + y] ^= flags;
+    }
+}
+
+// --- batch candidates, all guesses ---
+
+class cQFaceNode {  // guess: vtable slots 0x10 and 0x24 are used by QueueFaceSegment
+public:
+    virtual void QFN00(); virtual void QFN01(); virtual void QFN02(); virtual void QFN03();
+    virtual unsigned short QFN04();  // slot 0x10
+    virtual void QFN05(); virtual void QFN06(); virtual void QFN07(); virtual void QFN08();
+    virtual void QFN09(cQFaceNode* node, unsigned short flags);  // slot 0x24
+};
+
+void QueueFaceSegment(cQFaceNode* a, cQFaceNode* b, cQFaceNode* c) {  // guess
+    c->QFN04();  // the game calls this twice; the first result is discarded
+    unsigned short w = c->QFN04();
+    a->QFN09(b, w);
+}
+
+const float kRoofDiagScale = 0.7071067811865476f;  // guess: sqrt(2)/2
+
+// 14.40 orders the two float stores of the -45/135 cases by value-readiness,
+// while the game stores them in address order; no source spelling changes that
+// scheduler policy.
+// Not matching yet
+void __stdcall Rotate2D(float* v, int angle) {  // guess
+    if (angle == 0)
+        return;
+    float x = v[0];
+    float y = v[1];
+    switch (angle) {
+        case -135: {
+            float nx = (y - x) * kRoofDiagScale;
+            float ny = (-x - y) * kRoofDiagScale;
+            v[0] = nx;
+            v[1] = ny;
+            break;
+        }
+        case -90:
+            v[0] = y;
+            v[1] = -x;
+            break;
+        case -45: {
+            float nx = (y + x) * kRoofDiagScale;
+            float ny = (y - x) * kRoofDiagScale;
+            v[0] = nx;
+            v[1] = ny;
+            break;
+        }
+        case 45:
+            v[0] = (x - y) * kRoofDiagScale;
+            v[1] = (x + y) * kRoofDiagScale;
+            break;
+        case 90:
+            v[0] = -y;
+            v[1] = x;
+            break;
+        case 135: {
+            float nx = (-x - y) * kRoofDiagScale;
+            float ny = (x - y) * kRoofDiagScale;
+            v[0] = nx;
+            v[1] = ny;
+            break;
+        }
+        case 180:
+            v[0] = -x;
+            v[1] = -y;
+            break;
+    }
+}
+
+void OrderRoofCorners(float* a, float* b, float* o1, float* o2, float* o3,
+                      float* o4) {  // guess
+    bool first;
+    if (fabsf(a[0] - b[0]) < fabsf(a[1] - b[1]))
+        first = b[1] > a[1];
+    else
+        first = b[0] > a[0];
+    if (first) {
+        *o1 = a[0];
+        *o2 = a[1];
+        *o3 = b[0];
+        *o4 = b[1];
+    } else {
+        *o3 = a[0];
+        *o4 = a[1];
+        *o1 = b[0];
+        *o2 = b[1];
+    }
+}
+
+// Roof tile classification helpers (names/signatures guessed). The first
+// parameter of RoofHipEdges is unused by the game's code; it is kept because
+// the caller passes four arguments. The game keeps an explicit "return 0"
+// block that materializes zero in a different register at each site; MSVC
+// 14.40 merges those blocks and if-converts some of them, so these cannot be
+// matched byte for byte.
+
+// Not matching yet
+unsigned char __cdecl RoofHipEdges(unsigned a, unsigned x, unsigned y, unsigned n) {  // guess
+    unsigned h = (n >> 1) < (y >> 1) ? (n >> 1) : (y >> 1);
+    if (x <= h) {
+        if (y > h) {
+            if (x == n - y - 1)
+                return 6;
+            return 0;
+        }
+        if (x == y)
+            return 10;
+        return 0;
+    }
+    int d = (int)y - (int)x;
+    if (y > h) {
+        if (n - y == (unsigned)d)
+            return 5;
+        return 0;
+    }
+    if (y == (unsigned)(d - 1))
+        return 9;
+    return 0;
+}
+
+// Not matching yet
+unsigned char __cdecl MansardHipEdges(int x, int y, int w, int h) {  // guess
+    int m = (w >> 1) < (h >> 1) ? (w >> 1) : (h >> 1);
+    m -= 1;
+    if (m > 7)
+        m = 7;
+    if (m == 0)
+        m = 1;
+    if (x > (unsigned)m) {
+        int e = w - x - 1;
+        if (y <= (unsigned)m) {
+            if (y == e)
+                return 9;
+            return 0;
+        }
+        if (e == h - y - 1)
+            return e <= 7 ? 5 : 0;
+        return 0;
+    }
+    if (y > (unsigned)m) {
+        if (x == h - y - 1)
+            return 6;
+        return 0;
+    }
+    if (x == y)
+        return 10;
+    return 0;
+}
+
 }  // namespace nTSWorld
