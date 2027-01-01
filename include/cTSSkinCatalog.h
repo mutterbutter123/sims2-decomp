@@ -181,19 +181,54 @@ public:
     T* mPtr;
 };
 
+// Owning pointer that takes its own reference when copied.
+template <class T>
+class cRefHolder {  // guess
+public:
+    cRefHolder(T* other) : mPtr(other) {
+        if (mPtr) mPtr->AddRef();
+    }
+    cRefHolder(const cRefHolder& other) : mPtr(other.mPtr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    ~cRefHolder() {
+        if (mPtr) mPtr->Release();
+    }
+    T* operator->() const { return mPtr; }
+    T* mPtr;
+};
+
+// An object the catalog keeps a list of.
+class cITSObject : public cIGZUnknown {  // guess
+public:
+    virtual void Object03();
+    virtual void Object04();
+    virtual void Object05();
+    virtual void Object06();
+    virtual void Object07();
+    virtual void Object08();
+    virtual void Object09();
+    virtual void Object10();
+    virtual void Apply(uint32 value);  // guess
+    virtual void Object12();
+    virtual void Object13();
+    virtual void Object14();
+    virtual uint32 GetGUID();  // guess
+};
+
 class cITSSkinCatalog : public cIGZUnknown {  // guess
 public:
-    virtual void Catalog03();
-    virtual void Catalog04();
-    virtual void Catalog05();
-    virtual void Catalog06();
+    virtual uint32 GetResourceCount(uint32 type);  // guess
+    virtual uint32 GetTotalResourceCount();        // guess
+    virtual cITSSkinEntry* FindEntry94(uint32 key);  // guess
+    virtual cITSSkinEntry* FindEntry9c(uint32 key);  // guess
     virtual void Catalog07();
     virtual bool RemoveResource(cITSSkinResource* resource);  // guess
     virtual void Catalog09();
     virtual void Catalog10();
     virtual void Catalog11();
-    virtual void Catalog12();
-    virtual void Catalog13();
+    virtual void FindEntries(std::vector<cITSSkinEntry*, cRZAllocator<cITSSkinEntry*> >& found, cITSSkinFilter* filter, bool append, uint32 limit);  // guess
+    virtual void FindResources(std::vector<cITSSkinResource*, cRZAllocator<cITSSkinResource*> >& found, cITSSkinFilter* filter, bool append, uint32 limit);  // guess
     virtual void QuerySkinTones(std::vector<cITSSkinTone*, cRZAllocator<cITSSkinTone*> >& found, unsigned char ages, unsigned char genders, unsigned char species,
                                uint32 products, const cSkinID* family);  // guess
     virtual void FindSkinTones(std::vector<cITSSkinTone*, cRZAllocator<cITSSkinTone*> >& found,
@@ -205,7 +240,7 @@ public:
             cITSSkinFilter* filter, bool append, uint32 limit);  // guess
     virtual bool HasHairTone(const cSkinID& id);  // guess
     virtual void Catalog20();
-    virtual void Catalog21();
+    virtual void FindOverlays(std::vector<cITSSkinResource*, cRZAllocator<cITSSkinResource*> >& found, cITSSkinFilter* filter, bool append, uint32 limit);  // guess
     virtual void Catalog22();
     virtual void Catalog23();
     virtual void FindMeshOverlays(std::vector<cITSMeshOverlay*, cRZAllocator<cITSMeshOverlay*> >& found,
@@ -233,11 +268,21 @@ public:
                                uint16 parts, const cSkinID* family);  // guess
     virtual void FindBodyOptions(std::vector<cITSBodyOption*, cRZAllocator<cITSBodyOption*> >& found,
             cITSSkinFilter* filter, bool append, uint32 limit);  // guess
+    virtual void Catalog37();
+    virtual bool PickRandomEntry(cGZPersistResourceKey& key, cITSSkinFilter* filter);     // guess
+    virtual bool PickRandomResource(cGZPersistResourceKey& key, cITSSkinFilter* filter);  // guess
+    virtual bool AddObject(cITSObject* object, bool select);  // guess
+    virtual bool RemoveObject(cITSObject* object);            // guess
+    virtual bool HasObject(cITSObject* object);               // guess
+    virtual void Catalog43();
+    virtual bool ApplyToCurrentObject(uint32 value);  // guess
 };
 
 class cTSSkinCatalogService {  // guess
 public:
-    virtual void Service00();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
 };
 
 class cTSSkinCatalogTarget {  // guess
@@ -290,23 +335,42 @@ public:
     virtual bool HasSkinTone(const cSkinID& id);
     virtual bool HasHairTone(const cSkinID& id);
     virtual bool RemoveResource(cITSSkinResource* resource);
+    virtual uint32 GetResourceCount(uint32 type);
+    virtual uint32 GetTotalResourceCount();
+    virtual cITSSkinEntry* FindEntry94(uint32 key);
+    virtual cITSSkinEntry* FindEntry9c(uint32 key);
+    virtual void FindOverlays(std::vector<cITSSkinResource*, cRZAllocator<cITSSkinResource*> >& found, cITSSkinFilter* filter, bool append, uint32 limit);
+    virtual bool PickRandomEntry(cGZPersistResourceKey& key, cITSSkinFilter* filter);
+    virtual bool PickRandomResource(cGZPersistResourceKey& key, cITSSkinFilter* filter);
+    virtual bool AddObject(cITSObject* object, bool select);
+    virtual bool RemoveObject(cITSObject* object);
+    virtual bool HasObject(cITSObject* object);
+    virtual bool ApplyToCurrentObject(uint32 value);
 
+    void SelectObject(cITSObject* object);  // guess
     void EnsureLoaded();  // guess
 
     bool mbLoaded;  // guess
     uint32 mLoadedCount;  // guess
-    uint32 mUnknown28[5];  // guess
+    uint32 mUnknown28;  // guess
+    std::vector<cRefHolder<cITSObject> > mObjects;  // 0x2c, guess
+    int mCurrentObject;  // 0x38, guess
     std::map<cGZPersistResourceKey, cSkinEntryRef<cITSTextureOverlay> > mTextureOverlays;  // guess
     std::map<cGZPersistResourceKey, cSkinEntryRef<cITSMeshOverlay> > mMeshOverlays;  // guess
     std::map<cGZPersistResourceKey, cSkinEntryRef<cITSSkinTone> > mSkinTones;  // guess
     std::map<cGZPersistResourceKey, cSkinEntryRef<cITSHairTone> > mHairTones;  // guess
-    uint32 mUnknown5c[4];  // guess
+    std::map<cGZPersistResourceKey, cSkinEntryRef<cITSSkinEntry> > mBodyParts;  // 0x5c, guess
+    uint32 mUnknown64[2];  // guess
     std::map<cGZPersistResourceKey, cSkinEntryRef<cITSNeutralPart> > mNeutralParts;  // guess
     std::map<cGZPersistResourceKey, cSkinEntryRef<cITSPartRegionMask> > mPartRegionMasks;  // guess
     std::map<cGZPersistResourceKey, cSkinEntryRef<cITSPartArchetype> > mPartArchetypes;  // guess
     std::map<cGZPersistResourceKey, cSkinEntryRef<cITSPartModifier> > mPartModifiers;  // guess
     std::map<cGZPersistResourceKey, cSkinEntryRef<cITSBodyOption> > mBodyOptions;  // guess
-    uint32 mUnknown94[13];  // guess
+    std::map<uint32, cITSSkinEntry*> mEntries94;  // 0x94, guess
+    std::map<uint32, cITSSkinEntry*> mEntries9c;  // 0x9c, guess
+    uint32 mUnknownA4[3];  // guess
+    cRZRandom mRandom;     // 0xb0, guess
+    uint32 mUnknownBc[3];  // guess
 };
 
 }  // namespace nTSCASCore
