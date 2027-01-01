@@ -22,10 +22,10 @@ public:
     std::string mUnknown180;  // guess: non-trivial base member
 };
 
-// guess
-cTSBaseParticlesDescription::cTSBaseParticlesDescription() {}
-// guess
-cTSBaseParticlesDescription::~cTSBaseParticlesDescription() {}
+// The base constructor and destructor are declared only: the game has a real
+// base destructor (called by the derived destructor below), but it is not
+// recorded in units.json, so no body is defined here.  The derived destructor
+// emits a call to the declared base destructor, matching the game.
 
 namespace nTS {
 
@@ -73,7 +73,8 @@ public:
     std::string mUnknown26C;                        // guess: 0x26c
 };
 
-// guess
+// guess: stands in for the constructor, so the vtable is emitted here (which is
+// what makes the compiler emit the complete-object destructor in this file).
 cTSParticlesDescription::cTSParticlesDescription() {}
 
 // The game's complete-object destructor ??1cTSParticlesDescription@@UAE@XZ is the
