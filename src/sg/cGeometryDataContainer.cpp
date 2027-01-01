@@ -37,7 +37,27 @@ struct cLinkageHeader {  // guess
 };
 
 struct cTransform {  // guess
-    float mValues[7];  // guess
+    tVector3 mPosition;  // guess
+    tVector4 mRotation;  // guess
+};
+
+struct cSubsetMesh {  // guess
+    std::vector<tVector3> mVertices;  // guess
+    std::vector<uint16> mIndices;    // guess
+};
+
+// A simplified mesh that stands for the whole container or for one subset of it.
+class cISubsetMesh : public cIGZUnknown {  // guess
+public:
+    virtual void Slot03(); virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
+    virtual void Slot08(); virtual void Slot09(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12();
+    virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17();
+    virtual void Slot18(); virtual void Slot19(); virtual void Slot20(); virtual void Slot21(); virtual void Slot22();
+    virtual void Slot23(); virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27();
+    virtual void Slot28(); virtual void Slot29(); virtual void Slot30(); virtual void Slot31(); virtual void Slot32();
+    virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36(); virtual void Slot37();
+    virtual void Slot38(); virtual void Slot39(); virtual void Slot40();
+    virtual const cSubsetMesh* GetData();  // guess
 };
 
 struct cNameEntry {  // guess
@@ -100,7 +120,8 @@ public:
     virtual const char* GetNameSecond(uint32 index) = 0;  // guess
     virtual void Slot53() = 0;
     virtual cIGZUnknown* GetSubsetMesh(uint32 index) = 0;
-    virtual void Slot55() = 0; virtual void Slot56() = 0;
+    virtual void Compact() = 0;  // guess
+    virtual void Slot56() = 0;
     virtual void CopyLinkageTo(uint32 linkage, cIGeometryDataContainer* other, uint32 destLinkage) = 0;
     virtual void CopyGroupTo(uint32 group, cIGeometryDataContainer* other, uint32 unknown) = 0;
 };
@@ -135,6 +156,8 @@ public:
     };
 
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual void Write(cSGStream& stream);
     virtual uint32 AddElement(uint32 a, uint32 b, uint32 c, uint32 d);
     virtual void SetElementData(uint32 index, uint32 type, const unsigned char* data, uint32 size,
                                 const uint16* indices, uint32 indexCount);
@@ -173,7 +196,7 @@ public:
     std::vector<cTransform> mTransforms;                      // guess
     std::vector<cNameEntry> mUnknown60;                       // guess
     std::vector<cRZAutoRefCount<cIGZUnknown> > mSubsetMeshes;  // guess
-    uint32 mUnknown78;                                        // guess
+    cISubsetMesh* mMesh;                                      // guess
 };
 
 bool cGeometryDataContainer::QueryInterface(uint32 id, void** out) {
@@ -182,6 +205,102 @@ bool cGeometryDataContainer::QueryInterface(uint32 id, void** out) {
     *out = static_cast<cIGeometryDataContainer*>(this);
     static_cast<cISGResource&>(*this).AddRef();
     return true;
+}
+
+void cGeometryDataContainer::Write(cSGStream& stream) {
+    Compact();
+    stream.WriteTypeInfo(cGeometryDataContainer::GetTypeInfo());
+    cSGResource::Write(stream);
+
+    stream.SWriteUint32(mElements.size());
+    for (uint32 i = 0; i < mElements.size(); ++i) {
+        const cElement& element = mElements[i];
+        stream.SWriteUint32(element.mHeader.mUnknown04[0]);
+        stream.SWriteUint32(element.mHeader.mUnknown04[1]);
+        stream.SWriteUint32(element.mHeader.mUnknown04[2]);
+        stream.SWriteUint32(element.mHeader.mUnknown04[3]);
+        stream.SWriteUint32(element.mHeader.mIndexSet);
+        stream.SWriteUint32(element.mData.size());
+        stream.SWriteUint8Array(element.mData.data(), element.mData.size());
+        stream.SWriteUint32(element.mIndices.size());
+        stream.SWriteUint16Array(element.mIndices.data(), element.mIndices.size());
+    }
+
+    stream.SWriteUint32(mLinkages.size());
+    for (uint32 i = 0; i < mLinkages.size(); ++i) {
+        const cLinkage& linkage = mLinkages[i];
+        stream.SWriteUint32(linkage.mElements.size());
+        stream.SWriteUint16Array(linkage.mElements.data(), linkage.mElements.size());
+        stream.SWriteUint32(linkage.mHeader.mReferencedSize);
+        stream.SWriteUint32(linkage.mHeader.mElementCount);
+        stream.SWriteUint32(linkage.mAliases0.size());
+        stream.SWriteUint16Array(linkage.mAliases0.data(), linkage.mAliases0.size());
+        stream.SWriteUint32(linkage.mAliases1.size());
+        stream.SWriteUint16Array(linkage.mAliases1.data(), linkage.mAliases1.size());
+        stream.SWriteUint32(linkage.mAliases2.size());
+        stream.SWriteUint16Array(linkage.mAliases2.data(), linkage.mAliases2.size());
+    }
+
+    stream.SWriteUint32(mGroups.size());
+    for (uint32 i = 0; i < mGroups.size(); ++i) {
+        const cGroup& group = mGroups[i];
+        stream.SWriteUint32(group.mInfo.mUnknown04);
+        stream.SWriteUint32(group.mInfo.mUnknown0c);
+        stream.SWriteString(group.mName.c_str());
+        stream.SWriteUint32(group.mVertexIndices.size());
+        stream.SWriteUint16Array(group.mVertexIndices.data(), group.mVertexIndices.size());
+        stream.SWriteSint32(group.mInfo.mDrawOrder);
+        stream.SWriteUint32(group.mInfo.mBoneCount);
+        if (group.mInfo.mBoneCount > 0)
+            stream.SWriteUint16Array(group.mBones.data(), group.mBones.size());
+    }
+
+    stream.SWriteUint32(mTransforms.size());
+    for (uint32 i = 0; i < mTransforms.size(); ++i) {
+        tVector4 rotation = mTransforms[i].mRotation;
+        stream.SWriteFloat32Array(rotation.mValues, 4);
+        stream.SWriteFloat32Array(mTransforms[i].mPosition.mValues, 3);
+    }
+
+    stream.SWriteUint32(mUnknown60.size());
+    for (uint32 i = 0; i < mUnknown60.size(); ++i) {
+        const cNameEntry& entry = mUnknown60[i];
+        stream.SWriteString(entry.mNameFirst.c_str());
+        stream.SWriteString(entry.mName.c_str());
+    }
+
+    if (mMesh) {
+        uint32 vertexCount = mMesh->GetData()->mVertices.size();
+        stream.SWriteUint32(vertexCount);
+        uint32 indexCount = mMesh->GetData()->mIndices.size();
+        stream.SWriteUint32(indexCount);
+        for (uint32 j = 0; j < vertexCount; ++j) {
+            tVector3 vertex = mMesh->GetData()->mVertices[static_cast<uint16>(j)];
+            stream.SWriteFloat32Array(vertex.mValues, 3);
+        }
+        for (uint32 j = 0; j < indexCount; ++j)
+            stream.SWriteUint16(mMesh->GetData()->mIndices[j]);
+    } else {
+        stream.SWriteUint32(0);
+    }
+
+    stream.SWriteUint32(mSubsetMeshes.size());
+    for (uint32 i = 0; i < mSubsetMeshes.size(); ++i) {
+        if (mSubsetMeshes[i]) {
+            uint32 vertexCount = static_cast<cISubsetMesh*>(mSubsetMeshes[i].mPtr)->GetData()->mVertices.size();
+            stream.SWriteUint32(vertexCount);
+            uint32 indexCount = static_cast<cISubsetMesh*>(mSubsetMeshes[i].mPtr)->GetData()->mIndices.size();
+            stream.SWriteUint32(indexCount);
+            for (uint32 j = 0; j < vertexCount; ++j) {
+                tVector3 vertex = static_cast<cISubsetMesh*>(mSubsetMeshes[i].mPtr)->GetData()->mVertices[static_cast<uint16>(j)];
+                stream.SWriteFloat32Array(vertex.mValues, 3);
+            }
+            for (uint32 j = 0; j < indexCount; ++j)
+                stream.SWriteUint16(static_cast<cISubsetMesh*>(mSubsetMeshes[i].mPtr)->GetData()->mIndices[j]);
+        } else {
+            stream.SWriteUint32(0);
+        }
+    }
 }
 
 void cGeometryDataContainer::SetLinkageElement(uint32 linkage, uint32 element, uint16 value) {

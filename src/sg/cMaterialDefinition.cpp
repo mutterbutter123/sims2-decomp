@@ -3,28 +3,14 @@
 #include <algorithm>
 #include <utility>
 #include <vector>
+#include "cMaterialName.h"
 #include "cSGResource.h"
 #include "cSGStream.h"
 #include "cSceneHandle.h"
 
-class cMaterialName {  // guess
-public:
-    cMaterialName();
-    ~cMaterialName();
-    cMaterialName& operator=(const cMaterialName& other);
-    void Clear();
-    const char* GetName() const;  // guess
-    bool IsBusy();  // guess
-// Not matching yet
-    bool operator==(const cMaterialName& other) const { return mPtr == other.mPtr; }
-// Not matching yet
-    bool operator!=(const cMaterialName& other) const { return mPtr != other.mPtr; }
-
-    void* mPtr;  // guess
-};
-
 cMaterialName GetMaterialName(const char* name);  // guess
 cMaterialName GetMaterialTypeName(const char* name);  // guess
+bool ResolveResourceName(cRZString* out, const char* name, uint32 group, uint32 type);  // guess
 
 namespace nGZSceneGraph {
 
@@ -92,6 +78,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual cResourceTypeInfo GetTypeInfo();
+    virtual void Write(cSGStream& stream);
     virtual cIMaterialDefinition* Clone();
     virtual void SetMaterialName(const char* name);
     virtual void ClearProperties();
@@ -136,6 +123,28 @@ cIMaterialDefinition* cMaterialDefinition::Clone() {
     copy->mProperties = mProperties;
     copy->mTextures = mTextures;
     return copy;
+}
+
+void cMaterialDefinition::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cMaterialDefinition::GetTypeInfo());
+    cSGResource::Write(stream);
+    const char* name = mName.GetName();
+    stream.SWriteString(name);
+    const char* type = mType.GetName();
+    stream.SWriteString(type);
+    stream.SWriteUint32(mProperties.size());
+    for (std::vector<cMaterialProperty>::iterator it = mProperties.begin(); it != mProperties.end(); ++it) {
+        const char* property = it->first.GetName();
+        stream.SWriteString(property);
+        cRZString value;
+        ResolveResourceName(&value, it->second.GetName(), 0, 0);
+        stream.SWriteString(value.c_str());
+    }
+    stream.SWriteUint32(mTextures.size());
+    for (std::vector<cMaterialTexture>::iterator it = mTextures.begin(); it != mTextures.end(); ++it) {
+        const char* texture = it->first.GetName();
+        stream.SWriteString(texture);
+    }
 }
 
 void cMaterialDefinition::SetMaterialName(const char* name) {

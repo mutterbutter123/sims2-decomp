@@ -1,15 +1,9 @@
 // nGZSceneGraph::cSpotLight: a light that can project a map within its cone.
+#include "cMaterialName.h"
 #include "cSGResource.h"
 #include "cSGStream.h"
 
 // guess: member and method names are inferred from behaviour.
-
-class cMaterialName {  // guess
-public:
-    cMaterialName& operator=(const cMaterialName& other);
-
-    void* mPtr;  // guess
-};
 
 namespace nGZSceneGraph {
 
@@ -30,11 +24,13 @@ public:
     cStandardLightBase();
     virtual ~cStandardLightBase();
     virtual void Update();  // guess
+    virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();  // guess
+    virtual void Write(cSGStream& stream);
     void CopyTo(cStandardLightBase* copy, uint32 mode);  // guess
 
-    uint32 mUnknown4c;           // 0x4c, guess
-    uint32 mUnknown50;           // 0x50, guess
+    float mUnknown4c;            // 0x4c, guess
+    float mUnknown50;            // 0x50, guess
     cLightDirection mUnknown54;  // 0x54, guess
     cMaterialName mMaterial;     // 0x60, guess
 };
@@ -43,7 +39,9 @@ class cSpotLight : public cStandardLightBase {
 public:
     cSpotLight();
     virtual ~cSpotLight();
+    virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();  // guess
+    virtual void Write(cSGStream& stream);
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cSpotLight* copy, uint32 mode);  // guess
