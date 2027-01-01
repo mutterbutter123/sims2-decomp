@@ -12,14 +12,66 @@ struct cResourceTypeInfo {  // guess
     uint32 mVersion;
 };
 
-class cSGStream {  // guess
+// The reader and writer a scene graph object loads from and saves to. Slots, names and types are those of
+// cIGZPersistReader and cIGZPersistWriter (src/GZ/cGZPersistBinaryReader.cpp, src/GZ/cGZPersistBinaryWriter.cpp).
+class cSGReader : public cIGZUnknown {  // guess: the class name
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
-    virtual void WriteTypeInfo(const cResourceTypeInfo& info);  // guess
+    virtual void Reader03();  // guess
+    virtual bool SReadBool();
+    virtual char SReadSint8();
+    virtual unsigned char SReadUint8();
+    virtual short SReadSint16();
+    virtual unsigned short SReadUint16();
+    virtual long SReadSint32();
+    virtual uint32 SReadUint32();
+    virtual float SReadFloat32();
+    virtual double SReadFloat64();
+    virtual void SReadBoolArray(bool* values, uint32 count);
+    virtual void Reader14();  // guess
+    virtual void Reader15();  // guess
+    virtual void SReadSint16Array(short* values, uint32 count);
+    virtual void SReadUint16Array(unsigned short* values, uint32 count);
+    virtual void SReadSint32Array(long* values, uint32 count);
+    virtual void SReadUint32Array(uint32* values, uint32 count);
+    virtual void SReadFloat32Array(float* values, uint32 count);
+    virtual void SReadFloat64Array(double* values, uint32 count);
+    virtual void SReadString(cIGZString* value);
+    virtual void SSkipBytes(uint32 count);
+    virtual void SReadObject(uint32 riid, void** out);
+    virtual void SReadObjectRef(uint32 riid, void** out);
+    virtual cResourceTypeInfo ReadTypeInfo();
+};
+
+class cIGZPersistSerializable2;
+class cIGZPersistSerializableReferent;
+
+class cSGStream : public cIGZUnknown {  // guess: the class name
+public:
+    virtual void Writer03();  // guess
+    virtual void SWriteBool(bool value);
+    virtual void SWriteSint8(char value);
+    virtual void SWriteUint8(unsigned char value);
+    virtual void SWriteSint16(short value);
+    virtual void SWriteUint16(unsigned short value);
+    virtual void SWriteSint32(long value);
+    virtual void SWriteUint32(uint32 value);
+    virtual void SWriteFloat32(float value);
+    virtual void SWriteFloat64(double value);
+    virtual void SWriteBoolArray(const bool* values, uint32 count);
+    virtual void SWriteSint8Array(const char* values, uint32 count);
+    virtual void SWriteUint8Array(const unsigned char* values, uint32 count);
+    virtual void SWriteSint16Array(const short* values, uint32 count);
+    virtual void SWriteUint16Array(const unsigned short* values, uint32 count);
+    virtual void SWriteSint32Array(const long* values, uint32 count);
+    virtual void SWriteUint32Array(const uint32* values, uint32 count);
+    virtual void SWriteFloat32Array(const float* values, uint32 count);
+    virtual void SWriteFloat64Array(const double* values, uint32 count);
+    virtual void SWriteRZCharArray(const char* values, uint32 count);
+    // Overloads get their slots in reverse declaration order.
+    virtual void SWriteString(const cIGZString* value);
+    virtual void SWriteString(const char* value);
+    virtual void SWriteObject(const cIGZPersistSerializable2* object);
+    virtual void SWriteObjectRef(const cIGZPersistSerializableReferent* object);
+    virtual void SWriteObjectRef(const cIGZUnknown* object);
+    virtual void WriteTypeInfo(const cResourceTypeInfo& info);
 };
