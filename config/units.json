@@ -37941,6 +37941,7 @@
    "??1cTSWinProcRadioGroup@@UAE@XZ": "a075e18a",
    "??_G?$cRefHolder@VcIGZWinButton@@@@QAEPAXI@Z": "a021450d",
    "??_GcTSWinProcRadioGroup@@UAEPAXI@Z": "a075e236",
+   "?GetSelected@cTSWinProcRadioGroup@@QAEHXZ": "a07cecf1",
    "?IndexOf@cTSWinProcRadioGroup@@QAEHI@Z": "a07cec68",
    "?OnButtonClicked@cTSWinProcRadioGroup@@UAEXI@Z": "a07cee30",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
