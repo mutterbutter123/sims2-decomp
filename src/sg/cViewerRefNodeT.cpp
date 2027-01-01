@@ -193,6 +193,14 @@ void cViewerRefNodeImpl::SetNearFar(uint32 mode, float nearest, float farthest) 
     entry[0xc8] = 1;                                       // guess
 }
 
+void cViewerRefNodeImpl::SetPixelAspect(uint32 mode, float aspect) {
+    // The game keeps a table of 0xcc-byte entries at offset 0xe8, one per mode (guess).
+    char* table = reinterpret_cast<char*>(reinterpret_cast<uint32*>(mUnknownb0)[(0xe8 - 0xb0) / 4]);
+    char* entry = table + mode * 0xcc;
+    *reinterpret_cast<float*>(entry + 0x30) = aspect;  // guess
+    entry[0xc8] = 1;                                   // guess
+}
+
 void cViewerRefNodeImpl::SetPerspective(uint32 mode, float amount) {
     // The game keeps a table of 0xcc-byte entries at offset 0xe8, one per mode (guess).
     char* table = reinterpret_cast<char*>(reinterpret_cast<uint32*>(mUnknownb0)[(0xe8 - 0xb0) / 4]);
