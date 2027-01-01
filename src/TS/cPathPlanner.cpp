@@ -72,7 +72,8 @@ public:
     std::deque<cPath*> mPaths;     // guess
     char mUnknown18[0x18];         // guess
     std::vector<void*> mRequests;  // guess
-    char mUnknown3c[0x18];         // guess
+    char mUnknown3c[0x14];         // guess
+    uint32 mRefCount;              // guess, offset 0x50
     float mStartX, mStartY;        // guess
     float mGoalX, mGoalY;          // guess
     float mStartAngle, mGoalAngle;  // guess
@@ -83,6 +84,19 @@ public:
 
 // Not matching yet
 cPathPlanner::cPathPlanner() {}
+
+uint32 cPathPlanner::Release() {
+    if (mRefCount <= 1) {
+        delete this;
+        return 0;
+    }
+    return --mRefCount;
+}
+
+bool cPathPlanner::IsValidLevel(int level) {
+    int first = mFirstLevel;
+    return level >= first && level < first + GetLevelCount();
+}
 
 void cPathPlanner::SetPoints(float startX, float startY, float goalX, float goalY, int first, int second, float startAngle,
                              float goalAngle) {

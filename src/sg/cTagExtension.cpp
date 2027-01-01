@@ -44,6 +44,7 @@ public:
     virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();
     virtual void Write(cSGStream& stream);
+    virtual ~cTagExtension();
     virtual void SetTag(const char* tag);  // guess
     virtual const char* GetTag();          // guess
 
@@ -63,6 +64,8 @@ void cTagExtension::Read(cSGReader& reader) {
     else
         mTagHash = 0;
 }
+
+cTagExtension::~cTagExtension() {}
 
 void cTagExtension::Write(cSGStream& stream) {
     stream.WriteTypeInfo(cTagExtension::GetTypeInfo());
