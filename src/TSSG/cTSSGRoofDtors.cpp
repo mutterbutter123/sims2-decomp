@@ -1,9 +1,10 @@
 // Constructors and destructors of the neighborhood's roof classes. Class names are from RTTI.
 #include "IGZUnknown.h"
-#include "cRZAutoRefCount.h"
+#include "cRZAutoRefCountAssign.h"
 
 class cRZUnknown : public cIGZUnknown {
 public:
+    cRZUnknown();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -161,6 +162,75 @@ public:
 
 typedef cServicePtr<cITSWorldSystem, 0x4a037ee3, 0x49ff7d6f> tWorldSystemPtr;  // guess
 
+class cITSResourceFactory : public cIGZUnknown {  // guess
+public:
+    virtual bool CreateInstance(uint32 type, uint32 iid, void** out);  // guess
+};
+cITSResourceFactory* GetResourceFactory();
+
+class cIRoofLotObject : public cIGZUnknown {  // guess
+public:
+    virtual void Object03(); virtual void Object04(); virtual void Object05(); virtual void Object06();
+    virtual void Object07(); virtual void Object08(); virtual void Object09(); virtual void Object10();
+    virtual void Object11(); virtual void Object12(); virtual void Object13(); virtual void Object14();
+    virtual void Object15(); virtual void Object16(); virtual void Object17(); virtual void Object18();
+    virtual void Object19(); virtual void Object20(); virtual void Object21(); virtual void Object22();
+    virtual void Object23(); virtual void Object24(); virtual void Object25(); virtual void Object26();
+    virtual void Object27(); virtual void Object28(); virtual void Object29(); virtual void Object30();
+    virtual void Object31(); virtual void Object32(); virtual void Object33(); virtual void Object34();
+    virtual void Object35(); virtual void Object36(); virtual void Object37(); virtual void Object38();
+    virtual void Object39(); virtual void Object40(); virtual void Object41(); virtual void Object42();
+    virtual void Object43(); virtual void Object44(); virtual void Object45(); virtual void Object46();
+    virtual void Object47(); virtual void Object48(); virtual void Object49(); virtual void Object50();
+    virtual void Object51(); virtual void Object52(); virtual void Object53(); virtual void Object54();
+    virtual void Object55(); virtual void Object56(); virtual void Object57(); virtual void Object58();
+    virtual void Object59(); virtual void Object60(); virtual void Object61(); virtual void Object62();
+    virtual void Object63(); virtual void Object64(); virtual void Object65(); virtual void Object66();
+    virtual void Object67(); virtual void Object68(); virtual void Object69(); virtual void Object70();
+    virtual void Object71(); virtual void Object72(); virtual void Object73(); virtual void Object74();
+    virtual void Object75(); virtual void Object76(); virtual void Object77(); virtual void Object78();
+    virtual void Object79(); virtual void Object80(); virtual void Object81(); virtual void Object82();
+    virtual void Object83(); virtual void Object84(); virtual void Object85(); virtual void Object86();
+    virtual void Object87(); virtual void Object88(); virtual void Object89(); virtual void Object90();
+    virtual void Object91(); virtual void Object92(); virtual void Object93(); virtual void Object94();
+    virtual void SetMesh(cIGZUnknown* mesh);  // guess
+};
+
+class cIRoofLotObjects {  // guess
+public:
+    virtual void Objects00(); virtual void Objects01(); virtual void Objects02(); virtual void Objects03();
+    virtual void Objects04(); virtual void Objects05(); virtual void Objects06(); virtual void Objects07();
+    virtual void Objects08();
+    virtual cIRoofLotObject* GetObject(uint32 id);  // guess
+};
+
+class cITSSimSystem {  // guess
+public:
+    virtual void Sim00(); virtual void Sim01(); virtual void Sim02(); virtual void Sim03();
+    virtual void Sim04(); virtual void Sim05(); virtual void Sim06(); virtual void Sim07();
+    virtual void Sim08(); virtual void Sim09(); virtual void Sim10(); virtual void Sim11();
+    virtual void Sim12(); virtual void Sim13(); virtual void Sim14(); virtual void Sim15();
+    virtual void Sim16(); virtual void Sim17(); virtual void Sim18(); virtual void Sim19();
+    virtual void Sim20(); virtual void Sim21(); virtual void Sim22(); virtual void Sim23();
+    virtual void Sim24(); virtual void Sim25(); virtual void Sim26(); virtual void Sim27();
+    virtual void Sim28(); virtual void Sim29(); virtual void Sim30(); virtual void Sim31();
+    virtual void Sim32(); virtual void Sim33(); virtual void Sim34(); virtual void Sim35();
+    virtual void Sim36(); virtual void Sim37(); virtual void Sim38(); virtual void Sim39();
+    virtual void Sim40(); virtual void Sim41(); virtual void Sim42(); virtual void Sim43();
+    virtual void Sim44(); virtual void Sim45(); virtual void Sim46(); virtual void Sim47();
+    virtual void Sim48(); virtual void Sim49(); virtual void Sim50(); virtual void Sim51();
+    virtual void Sim52(); virtual void Sim53(); virtual void Sim54(); virtual void Sim55();
+    virtual void Sim56(); virtual void Sim57();
+    virtual cIRoofLotObjects* GetObjects();  // guess
+};
+
+typedef cServicePtr<cITSSimSystem, 0x9a353ce8, 0xfa353cdb> tSimSystemPtr;  // guess
+
+struct cRoofInfo {  // guess
+    uint32 mUnknown00[4];
+    uint32 mObjectId;  // guess
+};
+
 namespace nTSSG {
 
 class cIRoofPiece {  // guess: name
@@ -178,6 +248,12 @@ public:
     virtual void Roof06();   // guess
     virtual void Roof07();   // guess
     virtual void Shutdown();  // guess (slot 8)
+    virtual void Roof09(); virtual void Roof10(); virtual void Roof11(); virtual void Roof12();  // guess
+    virtual void Roof13(); virtual void Roof14(); virtual void Roof15(); virtual void Roof16();  // guess
+    virtual void Roof17();               // guess
+    virtual const cRoofInfo* GetInfo();  // guess (slot 18)
+    virtual void Roof19(); virtual void Roof20();  // guess
+    virtual void BindMesh();             // guess (slot 21)
 
     cRZAutoRefCount<cIRoofResource> mResource;  // guess
     cRZAutoRefCount<cIGZUnknown> mUnknown0c;    // guess
@@ -188,6 +264,24 @@ class cBaseSGRoofSnow : public cBaseSGRoof {
 public:
     cBaseSGRoofSnow();
 };
+
+// Not matching yet
+cBaseSGRoof::cBaseSGRoof() {}
+
+void cBaseSGRoof::Roof06() {
+    cITSResourceFactory* factory = GetResourceFactory();
+    mUnknown0c = 0;
+    factory->CreateInstance(0xfc6eb1f7, 0x3c6eb1f0, (void**)mUnknown0c.AsPPObj());
+    factory = GetResourceFactory();
+    mUnknown10 = 0;
+    factory->CreateInstance(0x7ba3838c, 0x5ba38381, (void**)mUnknown10.AsPPObj());
+}
+
+void cBaseSGRoof::BindMesh() {
+    const cRoofInfo* info = GetInfo();
+    cRZAutoRefCount<cIRoofLotObject> object = tSimSystemPtr::Get()->GetObjects()->GetObject(info->mObjectId);
+    if (object) object->SetMesh(mUnknown0c);
+}
 
 class cConicalRoof : public cBaseSGRoof, public nTSWorld::cConicalRoofType {
 public:

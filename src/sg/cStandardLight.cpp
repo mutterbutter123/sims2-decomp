@@ -3,6 +3,22 @@
 #include "cSGResource.h"
 #include "cSGStream.h"
 
+namespace nGZEvent {
+
+struct cEmptyEventHeader : public cIEventHeader {  // guess
+    // Not matching yet
+    virtual ~cEmptyEventHeader() {}
+};
+
+struct cBoolEventHeader : public cIEventHeader {  // guess
+    // Not matching yet
+    cBoolEventHeader(bool value) : mValue(value) {}
+
+    bool mValue;  // guess
+};
+
+}  // namespace nGZEvent
+
 class cMaterialName {  // guess
 public:
     cMaterialName& operator=(const cMaterialName& other);
@@ -25,6 +41,13 @@ struct cLightColor {  // guess
 
 struct cLightDirection {  // guess
     float x, y, z;
+};
+
+class cLightValue {  // guess
+public:
+    cLightValue& operator=(const cLightValue& other);
+
+    char mUnknown00[0x18];  // guess
 };
 
 class cStandardLightBase : public cLightT<cIStandardLight, 0> {
@@ -103,8 +126,12 @@ public:
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cPointLight* copy, uint32 mode);  // guess
 
-    uint32 mUnknown64[3];   // guess
-    char mUnknown70[0x18];  // guess
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
+
+    float mUnknown64;        // 0x64, guess
+    float mUnknown68;        // 0x68, guess
+    float mUnknown6c;        // 0x6c, guess
+    cLightValue mUnknown70;  // 0x70, guess
 };
 
 class cSpotLight : public cStandardLightBase {
@@ -128,6 +155,9 @@ public:
     virtual uint32 Release();
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cShape* copy, uint32 mode);  // guess
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
+    virtual void Behavior03(uint32 message, uint32 data1, uint32 data2, uint32 data3);  // guess
+    void Update();  // guess
 
     uint32 mUnknown3c[22];  // guess
 };
@@ -164,6 +194,36 @@ void cStandardLightBase::CopyTo(cStandardLightBase* copy, uint32 mode) {
     copy->mUnknown50 = mUnknown50;
     copy->mUnknown54 = mUnknown54;
     copy->mMaterial = mMaterial;
+}
+
+void cPointLight::CopyTo(cPointLight* copy, uint32 mode) {
+    cStandardLightBase::CopyTo(copy, mode);
+    copy->mUnknown64 = mUnknown64;
+    copy->mUnknown68 = mUnknown68;
+    copy->mUnknown6c = mUnknown6c;
+    copy->mUnknown70 = mUnknown70;
+}
+
+cResourceTypeInfo cPointLight::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cPointLight"), 0xc9c81ba9, 5);
+}
+
+cResourceTypeInfo cShape::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cShape"), 0xfc6eb1f7, 8);
+}
+
+void cShape::Behavior03(uint32 message, uint32 data1, uint32 data2, uint32 data3) {
+    cReferentNodeT<cIShape, cReferentNodeImpl>::Behavior03(message, data1, data2, data3);
+    switch (message) {
+    case 0x9bb24282:
+        Update();
+        break;
+    case 0x1d05597b:
+        Behavior05(0xdd041f30, 0, nGZEvent::cEmptyEventHeader());
+        Behavior05(0x3d44b140, 0, nGZEvent::cBoolEventHeader(true));
+        Behavior05(0xedf79966, 0, nGZEvent::cEmptyEventHeader());
+        break;
+    }
 }
 
 void* cAmbientLight::Create() {
