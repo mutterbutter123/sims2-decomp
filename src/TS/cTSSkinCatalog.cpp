@@ -306,4 +306,115 @@ bool cTSSkinCatalog::RemoveResource(cITSSkinResource* resource) {
     return true;
 }
 
+bool cTSSkinCatalog::QueryInterface(uint32 id, void** out) {
+    if (id != 0xbcf1b58) return cTSSkinCatalogService::QueryInterface(id, out);
+    *out = static_cast<cITSSkinCatalog*>(this);
+    AddRef();
+    return true;
+}
+
+bool cTSSkinCatalog::ApplyToCurrentObject(uint32 value) {
+    if (mCurrentObject >= 0) {
+        mObjects[mCurrentObject]->Apply(value);
+        return true;
+    }
+    return false;
+}
+
+uint32 cTSSkinCatalog::GetTotalResourceCount() {
+    uint32 count = 0;
+    for (int type = 0; type < 11; type++)
+        count += GetResourceCount(type);
+    return count;
+}
+
+uint32 cTSSkinCatalog::GetResourceCount(uint32 type) {
+    switch (type) {
+    case 1:
+        return mBodyParts.size();
+    case 2:
+        return mSkinTones.size();
+    case 3:
+        return mHairTones.size();
+    case 4:
+        return mTextureOverlays.size();
+    case 5:
+        return mMeshOverlays.size();
+    case 6:
+        return mNeutralParts.size();
+    case 7:
+        return mPartRegionMasks.size();
+    case 8:
+        return mPartArchetypes.size();
+    case 9:
+        return mPartModifiers.size();
+    case 10:
+        return mBodyOptions.size();
+    }
+    return 0;
+}
+
+bool cTSSkinCatalog::HasObject(cITSObject* object) {
+    if (object) {
+        uint32 guid = object->GetGUID();
+        for (std::vector<cRefHolder<cITSObject> >::iterator it = mObjects.begin(); it != mObjects.end(); ++it) {
+            if ((*it)->GetGUID() == guid) return true;
+        }
+    }
+    return false;
+}
+
+bool cTSSkinCatalog::AddObject(cITSObject* object, bool select) {
+    if (!object) return false;
+    if (!HasObject(object)) {
+        mObjects.push_back(cRefHolder<cITSObject>(object));
+        if (select) SelectObject(object);
+    }
+    return true;
+}
+
+// Not matching yet
+bool cTSSkinCatalog::PickRandomResource(cGZPersistResourceKey& key, cITSSkinFilter* filter) {
+    std::vector<cITSSkinResource*, cRZAllocator<cITSSkinResource*> > found;
+    FindResources(found, filter, false, -1);
+    cITSSkinResource* entry = 0;
+    if (!found.empty())
+        entry = found[mRandom.RandomUint32Uniform(found.size())];
+    if (!entry) return false;
+    key = entry->GetKey();
+    return true;
+}
+
+// Not matching yet
+bool cTSSkinCatalog::PickRandomEntry(cGZPersistResourceKey& key, cITSSkinFilter* filter) {
+    std::vector<cITSSkinEntry*, cRZAllocator<cITSSkinEntry*> > found;
+    FindEntries(found, filter, false, -1);
+    cITSSkinEntry* entry = 0;
+    if (!found.empty())
+        entry = found[mRandom.RandomUint32Uniform(found.size())];
+    if (!entry) return false;
+    key = entry->GetResource()->GetKey();
+    return true;
+}
+
+void cTSSkinCatalog::FindOverlays(std::vector<cITSSkinResource*, cRZAllocator<cITSSkinResource*> >& found, cITSSkinFilter* filter, bool append, uint32 limit) {
+    if (!append) found.clear();
+    EnsureLoaded();
+    if (mMeshOverlays.empty() && mTextureOverlays.empty()) return;
+    for (std::map<cGZPersistResourceKey, cSkinEntryRef<cITSMeshOverlay> >::iterator it = mMeshOverlays.begin(); it != mMeshOverlays.end() && limit; ++it) {
+        cITSMeshOverlay* entry = it->second;
+        if (filter->Matches(entry->GetResource())) {
+            found.push_back(entry->GetResource());
+            limit--;
+        }
+    }
+    for (std::map<cGZPersistResourceKey, cSkinEntryRef<cITSTextureOverlay> >::iterator it = mTextureOverlays.begin(); it != mTextureOverlays.end() && limit; ++it) {
+        cITSTextureOverlay* entry = it->second;
+        if (filter->Matches(entry->GetResource())) {
+            found.push_back(entry->GetResource());
+            limit--;
+        }
+    }
+}
+
 }  // namespace nTSCASCore
