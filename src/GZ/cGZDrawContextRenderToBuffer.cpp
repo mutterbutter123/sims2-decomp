@@ -13,24 +13,26 @@ struct cGZBufferColorType {  // guess
 
 class cIGZBuffer : public cIGZUnknown {  // guess
 public:
-    virtual void Buffer03(); virtual void Buffer04(); virtual void Buffer05();
-    virtual bool Lock(uint32 flags);  // guess
-    virtual void Buffer07(); virtual void Buffer08();
-    virtual uint32 Width();   // guess
-    virtual uint32 Height();  // guess
+    // cIGZUnknown contributes vtable slots 0-2 (QueryInterface/AddRef/Release).
+    virtual void Buffer00(); virtual void Buffer01(); virtual void Buffer02();
+    virtual bool Lock(uint32 flags);  // guess: vtable offset 0x18, used by UpdateLock
+    virtual void Unlock(uint32 flags);  // guess: vtable offset 0x1c, used by UpdateLock
+    virtual void Buffer05();
+    virtual uint32 Width();   // guess: vtable offset 0x24, used by UpdateLock
+    virtual uint32 Height();  // guess: vtable offset 0x28, used by UpdateLock
     virtual void Flush();     // guess
-    virtual void Buffer12(); virtual void Buffer13(); virtual void Buffer14();
-    virtual cGZBufferColorType GetColorType();  // guess
-    virtual void Buffer16();
-    virtual uint32 GetPitch();  // guess
-    virtual void Buffer18(); virtual void Buffer19(); virtual void Buffer20(); virtual void Buffer21();
-    virtual void Buffer22(); virtual void Buffer23(); virtual void Buffer24(); virtual void Buffer25();
-    virtual void Buffer26(); virtual void Buffer27(); virtual void Buffer28(); virtual void Buffer29();
-    virtual void Buffer30(); virtual void Buffer31();
-    virtual uint32 MapColor(uint8 r, uint8 g, uint8 b, uint8 a);  // guess
-    virtual void Buffer33();
-    virtual uint32 GetBits();      // guess
-    virtual uint32 GetLineStep();  // guess
+    virtual void Buffer08(); virtual void Buffer09(); virtual void Buffer10();
+    virtual cGZBufferColorType GetColorType();  // guess: vtable offset 0x3c, returns struct by value (sret)
+    virtual void Buffer12();
+    virtual uint32 GetPitch();  // guess: vtable offset 0x44, used by UpdateLock
+    virtual void Buffer13(); virtual void Buffer14(); virtual void Buffer15(); virtual void Buffer16();
+    virtual void Buffer17(); virtual void Buffer18(); virtual void Buffer19(); virtual void Buffer20();
+    virtual void Buffer21(); virtual void Buffer22(); virtual void Buffer23(); virtual void Buffer24();
+    virtual void Buffer25(); virtual void Buffer26();
+    virtual uint32 MapColor(uint8 r, uint8 g, uint8 b, uint8 a);  // guess: vtable offset 0x80, used by SetColorTable
+    virtual void Buffer27();
+    virtual uint32 GetBits();      // guess: vtable offset 0x88, used by UpdateLock
+    virtual uint32 GetLineStep();  // guess: vtable offset 0x8c, used by UpdateLock
 };
 
 // Smart pointer whose assignment is inline.
@@ -120,7 +122,7 @@ public:
     virtual void SetBltModulate(bool enabled) = 0;                   // guess
     virtual void SetAntialiasing(bool enabled) = 0;
     virtual void Engine12() = 0;
-    virtual bool SetGradientTransform(const float (*matrix)[4], float x, float y) = 0;
+    virtual bool SetGradient(const float (*matrix)[4], float x, float y) = 0;
     virtual void Engine14() = 0;
     virtual void ClearBltTiling() = 0;
     virtual void SetBltTiling(const cRZRect& area) = 0;
@@ -149,7 +151,7 @@ public:
     virtual void SetAlphaMode(bool enabled);
     virtual void SetBltModulate(bool enabled);
     virtual void SetAntialiasing(bool enabled);
-    virtual bool SetGradientTransform(const float (*matrix)[4], float x, float y);
+    virtual bool SetGradient(const float (*matrix)[4], float x, float y);
     virtual void ClearBltTiling();
     virtual void SetBltTiling(const cRZRect& area);
     virtual void Suspend();
@@ -188,6 +190,20 @@ public:
     uint32 mColors[4];                       // 0xc4  guess
     uint32 mNativeColors[4];                 // 0xd4  guess
 };
+
+cGZDrawContextRenderToBuffer::cGZDrawContextRenderToBuffer()
+    : mRefCount(0),
+      mBuffer(),
+      mSource(),
+      mbAlphaBlend(false),
+      mbAntialiasing(false),
+      mbGradient(false),
+      mLockState(0),
+      mSuspendState(0),
+      mLockRequest(0),
+      mpFiller(0)
+{
+}
 
 bool cGZDrawContextRenderToBuffer::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -299,13 +315,13 @@ void cGZDrawContextRenderToBuffer::SetAntialiasing(bool enabled) {
 }
 
 // Not matching yet
-bool cGZDrawContextRenderToBuffer::SetGradientTransform(const float (*matrix)[4], float x, float y) {
+bool cGZDrawContextRenderToBuffer::SetGradient(const float (*matrix)[4], float x, float y) {
     if (matrix) {
         for (long i = 0; i < 4; i++) {
             mGradientDx[i] = (long)(float)(matrix[1][i] * 16711680.0);
-            mGradientDy[i] = (long)(float)(matrix[2][i] * 16711680.0);
-            long base = (long)(float)(matrix[0][i] * 16711680.0);
-            mGradientBase[i] = (long)((float)(base + 0x8000) - ((float)mGradientDx[i] * x + (float)mGradientDy[i] * y));
+            mGradientDy[i] = (long)(float)(matrix[0][i] * 16711680.0);
+            long base = (long)(float)(matrix[2][i] * 16711680.0) + 0x8000;
+            mGradientBase[i] = (int)((float)base - ((float)mGradientDx[i] * x + (float)mGradientDy[i] * y));
         }
         mbGradient = true;
         return true;
@@ -331,6 +347,35 @@ void cGZDrawContextRenderToBuffer::Suspend() {
 void cGZDrawContextRenderToBuffer::Resume() {
     mSuspendState = 2;
     UpdateLock();
+}
+
+// Not matching yet
+void cGZDrawContextRenderToBuffer::UpdateLock() {
+    long level = mSuspendState;
+    if (mLockRequest > level)
+        level = mLockRequest;
+    if (level == mLockState)
+        return;
+
+    if (mLockState == 1)
+        mBuffer->Unlock(0x40);
+    else if (mLockState == 2)
+        mBuffer->Unlock(0x8040);
+    mLockState = level;
+    if (!level)
+        return;
+
+    if (level == 1)
+        mBuffer->Lock(0x40);
+    else if (level == 2)
+        mBuffer->Lock(0x8040);
+
+    mDesc.mWidth = mBuffer->Width();
+    mDesc.mHeight = mBuffer->Height();
+    mDesc.mColorType = mBuffer->GetColorType().mType;
+    mDesc.mBits = mBuffer->GetBits();
+    mDesc.mLineStep = mBuffer->GetLineStep();
+    mDesc.mPitch = mBuffer->GetPitch();
 }
 
 bool cGZDrawContextRenderToBuffer::LockTarget(cGZBufferSurfaceDesc& desc, bool write) {
