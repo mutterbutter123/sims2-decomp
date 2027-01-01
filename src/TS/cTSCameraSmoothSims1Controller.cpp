@@ -3,6 +3,7 @@
 #include <set>
 #include <string>
 #include <vector>
+#include "cTSCameraAttributes.h"
 #include "cAttributeIDList.h"
 #include "IGZUnknown.h"
 #include "cGZMessage.h"
@@ -753,7 +754,49 @@ uint32 cTSCameraSmoothSims1Controller::Release() {
 
 nGZEvent::cAttributeInfo gDefaultSmoothSims1AttributeInfo;  // guess
 
-void RegisterSmoothSims1Attributes();                        // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1Axis1;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1Axis2;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1Axis7;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1StartTransMovement;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1ContinueTransMovement;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1StartZoomMovement;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1ContinueZoomMovement;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1StartRotMovement;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1ContinueRotMovement;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1EndRotMovement;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1ZoomInMax;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1ZoomOutMax;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1SavePosition;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1RestorePosition;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothSims1RestorePositionWithoutInterpolation;  // guess
+
+struct cSmoothSims1Attributes : public cCameraAttributes {  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0xbb6c7808, kSmoothSims1Axis1> mAxis1;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0x3b6c780f, kSmoothSims1Axis2> mAxis2;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0xdb6600d0, kSmoothSims1Axis7> mAxis7;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0x5c17e3eb, kSmoothSims1StartTransMovement> mStartTransMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0x1c17e40e, kSmoothSims1ContinueTransMovement> mContinueTransMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0xbc17e412, kSmoothSims1StartZoomMovement> mStartZoomMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0x9c17e415, kSmoothSims1ContinueZoomMovement> mContinueZoomMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0x9c17e418, kSmoothSims1StartRotMovement> mStartRotMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0xbc17e41c, kSmoothSims1ContinueRotMovement> mContinueRotMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0xcbc63aab, kSmoothSims1EndRotMovement> mEndRotMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0xcbbd0c23, kSmoothSims1ZoomInMax> mZoomInMax;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0xcbbd0c3a, kSmoothSims1ZoomOutMax> mZoomOutMax;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0xebbd1a55, kSmoothSims1SavePosition> mSavePosition;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0x4bbd1a98, kSmoothSims1RestorePosition> mRestorePosition;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothSims1Controller, 0xedd2f89e, kSmoothSims1RestorePositionWithoutInterpolation> mRestorePositionWithoutInterpolation;  // guess
+};
+
+// Creates the entries once; their constructors fill the attribute map.
+void RegisterSmoothSims1Attributes() {  // guess
+    static bool sbRegistered = false;
+    if (!sbRegistered) {
+        sbRegistered = true;
+        static cSmoothSims1Attributes* sEntries = new cSmoothSims1Attributes();
+    }
+}
+
 cTSCameraSmoothSims1Controller::tAttributeMap& InheritedSmoothSims1Attributes();  // guess
 
 cTSCameraSmoothSims1Controller::tAttributeMap& InheritedSmoothSims1Attributes() {  // guess
@@ -764,7 +807,6 @@ uint32 cTSCameraSmoothSims1Controller::ClassId() {  // guess
     return 0xaf75334;
 }
 
-// Not matching yet
 cTSCameraSmoothSims1Controller::tAttributeMap& cTSCameraSmoothSims1Controller::Attributes(
     unsigned long id, const nGZEvent::cAttributeInfo& info) {
     RegisterSmoothSims1Attributes();

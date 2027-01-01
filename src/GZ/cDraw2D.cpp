@@ -5,6 +5,7 @@
 #include "cRZRect.h"
 #include "cRZAutoRefCount.h"
 #include "cAbstractBehaviorTypeT.h"
+#include "cAbstractBehaviorTypeTEntries.h"
 #include "cAbstractBehaviorTypeTImpl.h"
 
 // guess: member, slot and method names are inferred from behaviour.
@@ -349,3 +350,28 @@ void cDraw2D::SetViewport(const cRZRect& rect) {
 }
 
 }  // namespace nGZGraphic4
+
+namespace nGZEvent {
+template <>
+cAbstractBehaviorTypeT<nGZGraphic4::cIDraw2D, cRefSingleThreaded>::tAttributeMap& cAbstractBehaviorTypeT<nGZGraphic4::cIDraw2D, cRefSingleThreaded>::Attributes(
+    unsigned long id, const cAttributeInfo& info);
+
+cEventBehaviorTraits::tAttributeMap& InheritedDraw2DAttributes();  // guess
+
+extern const cAttributeInfo kDraw2DCurrentDeviceEvent;  // guess
+
+struct cDraw2DAttributes : public nGZSceneGraph::cEventAttributes {  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cIDraw2D, cRefSingleThreaded>, 0xca7ccbbc, kDraw2DCurrentDeviceEvent> mCurrentDeviceEvent;  // guess
+};
+
+template <>
+cAbstractBehaviorTypeT<nGZGraphic4::cIDraw2D, cRefSingleThreaded>::tAttributeMap& cAbstractBehaviorTypeT<nGZGraphic4::cIDraw2D, cRefSingleThreaded>::Attributes(
+    unsigned long id, const cAttributeInfo& info) {
+    RegisterAttributes<cDraw2DAttributes>();
+    static tAttributeMap sAttributes(InheritedDraw2DAttributes());
+    if (id) sAttributes[id] = cAttributeInfo(info);
+    return sAttributes;
+}
+
+template uint32 cAbstractBehaviorTypeT<nGZGraphic4::cIDraw2D, cRefSingleThreaded>::NumAttributes();
+}
