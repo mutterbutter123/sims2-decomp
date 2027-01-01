@@ -127,9 +127,15 @@ public:
 };
 cITSGraphics* GetGraphics();
 
-struct cShadowSubset {  // guess
-    void* mMaterial;
-    char mUnknown04[0x1c];
+struct cShadowSubset {  // guess: one subset of the shadow caster with its text and bound material
+    void* mVtable;       // 0x00 guess
+    union {              // 0x04 guess: the subset text, old MSVC std::string layout
+        char* mText;     // heap-allocated text when mTextSize >= 16
+        char mTextBuf[16];  // inline text buffer
+    };
+    uint32 mTextSize;    // 0x14 guess: length of the text, 0 while unbound
+    uint32 mTextCapacity; // 0x18 guess: capacity of the text buffer
+    uint32 mUnknown1c;   // 0x1c guess
 };
 
 namespace nTSSG {
@@ -170,7 +176,7 @@ public:
 
     uint32 mRefCount;                            // 0x04 guess
     bool mInitialized;                           // 0x08 guess
-    bool mUnknown09;                             // guess
+    bool mBound;                                 // 0x09 guess: materials are bound
     bool mActive;                                // 0x0a guess
     bool mShown;                                 // 0x0b guess
     bool mReady;                                 // 0x0c guess
@@ -186,11 +192,11 @@ public:
     cIShadowProjector* mProjector;               // 0x48 guess
     cIShadowProjector* mSecondProjector;         // 0x4c guess
     int mLevel;                                  // 0x50 guess
-    uint32 mUnknown54[9];                        // guess
-    cShadowSubset mSubsets[6];                   // 0x78 guess
-    uint32 mUnknown138[4];                       // guess
+    uint32 mUnknown54[4];                        // guess
+    cShadowSubset mSubsets[6];                   // 0x64 guess
+    uint32 mUnknown124[9];                       // 0x124 guess
     int mGroundLevel;                            // 0x148 guess
-    uint32 mUnknown14c;                          // guess
+    uint32 mUnknown14c;                          // 0x14c guess
 };
 
 // Not matching yet
@@ -280,7 +286,29 @@ void cShadow::Refresh() {
 
 void cShadow::RestoreMaterials() {
     for (int i = 0; i < 6; i++) {
-        if (mSubsets[i].mMaterial) BindMaterial(i, true, false);
+        if (mSubsets[i].mTextSize) BindMaterial(i, true, false);
+    }
+}
+
+void cShadow::UnbindMaterials() {
+    if (mBound) {
+        int i = 0;
+        char* p = (char*)mSubsets + 0x18;  // anchor the loop pointer at the first subset's capacity field
+        do {
+            uint32* textSize = (uint32*)(p - 4);
+            uint32* textCapacity = (uint32*)p;
+            char** textBuf = (char**)(p - 0x14);
+            if (*textSize) {
+                BindMaterial(i, true, false);
+                *textSize = 0;
+                char* text = (char*)textBuf;
+                if (*textCapacity > 15) text = *textBuf;
+                text[0] = 0;
+            }
+            i++;
+            p += 0x20;
+        } while (i < 6);
+        mBound = false;
     }
 }
 
