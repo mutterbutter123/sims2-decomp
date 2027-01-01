@@ -104,6 +104,16 @@ bool cITSBusinessObject::IsNeighborEmployee(cITSPerson* person) {
     return id == static_cast<int>(GetID());
 }
 
+void cITSBusinessObject::Unload() {
+    mLotNumber = 0;
+    cIGZUnknown** slot = &mInfo.mPtr;
+    if (*slot) {
+        cIGZUnknown* old = *slot;
+        *slot = 0;
+        old->Release();
+    }
+}
+
 bool cITSBusinessObject::Load(uint32 lot) {
     if (Business03()) {
         if (GetID() == lot) return true;
