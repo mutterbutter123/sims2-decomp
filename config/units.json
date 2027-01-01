@@ -17594,6 +17594,17 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSMetaParticlesDescription.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSMetaParticlesDescription@@UAE@XZ": "a0bed140",
+   "?FinishParsing@cTSMetaParticlesDescription@@QAEXXZ": "a0befb90"
+  },
+  "locals": {
+   "?s_UnknownDefaultFloat@@3MA": "a0e91178"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSMetaParticlesEffect.cpp": {
   "category": "game",
   "functions": {
