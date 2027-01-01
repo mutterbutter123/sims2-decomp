@@ -67,6 +67,7 @@ public:
 class cPrintCompositionTree : public cCompositionTreeReadOnlyTraversalT<cIPrintCompositionTree> {
 public:
     cPrintCompositionTree();
+    virtual ~cPrintCompositionTree();
     virtual bool QueryInterface(uint32 id, void** out);
     void SetFilter(cIGZUnknown* filter);
     void Visit(cPrintableNode* node);
