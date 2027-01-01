@@ -261,6 +261,9 @@ cAwningLevel* cAwningManager::GetLevel(int level) {  // guess
     return &mLevels[level - world->GetBaseLevel()];
 }
 
+// The game checks the ready flag, looks the level up and hides the awning's
+// node through the scene-graph helper; the two calls are the level lookup
+// (a0319f10) and the hide-node helper (a0313690).
 void cAwningManager::SetLevelHidden(int level, bool hidden) {
     if (mReady) {
         cAwningLevel* awning = GetLevel(level);

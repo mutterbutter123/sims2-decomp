@@ -148,6 +148,9 @@ public:
     virtual void Slot20();
     virtual bool GetWallRect(const cWallKey& wall, int& x0, int& y0, int& x1, int& y1, int& image);  // guess
     virtual cIGZImage* GetImage(uint32 group, int index);    // guess
+    // The virtual destructor makes the compiler emit the scalar deleting
+    // destructor ??_G for this class; it is declared but not defined here, so
+    // ??_G just calls the game's real ??1 and then operator delete.
     virtual ~cLightMapManager();  // declared but not defined: ??_G emits a call to the external ??1
 
     void Upload(cImageGroup& group);  // guess
