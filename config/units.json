@@ -645,6 +645,17 @@
   },
   "profile": "cpp_size"
  },
+ "src/GZ/cColorBrush.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcColorBrush@nGZGraphic4@@UAEPAXI@Z": "a0152f00",
+   "?QueryInterface@cColorBrush@nGZGraphic4@@UAE_NIPAPAX@Z": "a0153ec0",
+   "?Release@cColorBrush@nGZGraphic4@@UAEIXZ": "a0153f50",
+   "?SetColor@cColorBrush@nGZGraphic4@@UAEXIPBI@Z": "a0153fb0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cDeviceEnumDX.cpp": {
   "category": "game",
   "functions": {
@@ -653,6 +664,20 @@
    "?QueryInterface@cDeviceEnumDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a0178af0"
   },
   "locals": {},
+  "profile": "cpp"
+ },
+ "src/GZ/cDraw2DBufferHardwareCache.cpp": {
+  "category": "game",
+  "functions": {
+   "?Attach@cDraw2DBufferHardwareCache@nGZGraphic4@@UAE_NPAVcIGZDrawContext@@@Z": "a01501b0",
+   "?Detach@cDraw2DBufferHardwareCache@nGZGraphic4@@UAEXXZ": "a01520d0",
+   "?IsStale@cDraw2DBufferHardwareCache@nGZGraphic4@@UAE_NXZ": "a0150ed0",
+   "?QueryInterface@cDraw2DBufferHardwareCache@nGZGraphic4@@UAE_NIPAPAX@Z": "a0151420",
+   "?Unload@cDraw2DBufferHardwareCache@nGZGraphic4@@UAEXXZ": "a0152160"
+  },
+  "locals": {
+   "?gDrawSystem@@3PAVcIGZDrawSystem@@A": "a10c95dc"
+  },
   "profile": "cpp"
  },
  "src/GZ/cFreshCell.cpp": {
@@ -7681,6 +7706,15 @@
    "__ehhandler$?GetShaderFragments@@YAPAVcIShaderFragments@@XZ": "a0d18bbd",
    "__ehhandler$?GetVertexDeclarations@@YAPAVcVertexDeclarations@@XZ": "a0d18bbd"
   },
+  "profile": "cpp"
+ },
+ "src/GZ/cGraphicSystemDX.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetDevice@cGraphicSystemDX@nGZGraphic4@@UAEPAVcITSObject@2@I@Z": "a0159670",
+   "?GetDeviceCount@cGraphicSystemDX@nGZGraphic4@@UAEIXZ": "a015a1b0"
+  },
+  "locals": {},
   "profile": "cpp"
  },
  "src/GZ/cHTMLAnchor.cpp": {
@@ -21391,6 +21425,18 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSSimFragment.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetProduct@cTSSimFragment@nTSCASCore@@UAEGXZ": "a0b8dce0",
+   "?QueryInterface@cTSSimFragment@nTSCASCore@@UAE_NIPAPAX@Z": "a0b8dd80",
+   "?Release@cTSSimFragment@nTSCASCore@@UAEIXZ": "a0b8fd90",
+   "?SetObjectKey@cTSSimFragment@nTSCASCore@@UAEXPBUcGZPersistResourceKey@2@@Z": "a0b907f0",
+   "?SetProduct@cTSSimFragment@nTSCASCore@@UAEXG@Z": "a0b90900"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSSimLoopProbe.cpp": {
   "category": "game",
   "functions": {
@@ -21615,6 +21661,14 @@
   },
   "locals": {},
   "profile": "cpp_noeh"
+ },
+ "src/TS/cTSSkinBaseFilter.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSSkinBaseFilter@nTSCASCore@@UAE_NIPAPAX@Z": "a0b65460"
+  },
+  "locals": {},
+  "profile": "cpp"
  },
  "src/TS/cTSSkinCatalog.cpp": {
   "category": "game",
@@ -25379,6 +25433,26 @@
    "__ehhandler$??1cOctogonalRoofSnow@nTSSG@@UAE@XZ": "a0d18b00",
    "__ehhandler$??1cTallGableRoof@nTSSG@@UAE@XZ": "a0d18b00",
    "__ehhandler$??1cTallGableRoofSnow@nTSSG@@UAE@XZ": "a0d18b00"
+  },
+  "profile": "cpp"
+ },
+ "src/TSSG/cVideoBroadcastSoundEmitterProxy.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetDataSource@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAEPAVcIGZSndDataSource@@XZ": "a0404b40",
+   "?GetElapsedTime@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NPAI@Z": "a0404b90",
+   "?IsPlaying@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NXZ": "a0404c60",
+   "?QueryInterface@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NIPAPAX@Z": "a0404ce0",
+   "?Release@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAEIXZ": "a0404d60",
+   "?SetDataSource@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NPAVcIGZSndDataSource@@I@Z": "a0404da0",
+   "?Shutdown@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NXZ": "a0404ec0"
+  },
+  "locals": {
+   "__ehhandler$?GetDataSource@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAEPAVcIGZSndDataSource@@XZ": "a0d18d70",
+   "__ehhandler$?GetElapsedTime@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NPAI@Z": "a0d20225",
+   "__ehhandler$?IsPlaying@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NXZ": "a0d1b9ed",
+   "__ehhandler$?SetDataSource@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NPAVcIGZSndDataSource@@I@Z": "a0d1cbad",
+   "__ehhandler$?Shutdown@cVideoBroadcastSoundEmitterProxy@nTSSG@@UAE_NXZ": "a0d1b9ed"
   },
   "profile": "cpp"
  },
