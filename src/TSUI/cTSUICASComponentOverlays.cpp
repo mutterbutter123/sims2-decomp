@@ -338,6 +338,14 @@ bool cTSUICASComponentOverlays::DoMessage(cGZMessage& message) {
     return cTSUICASComponent::DoMessage(message);
 }
 
+bool cTSUICASComponentOverlays::CheckFlags(uint32 flags) {
+    for (std::set<uint32>::const_iterator it = mOverlays.begin(); it != mOverlays.end(); ++it) {
+        if (flags == *it)
+            return true;
+    }
+    return false;
+}
+
 int cTSUICASComponentOverlays::GetOpacity() {
     if (mSliderWindow) {
         int opacity = 0;
@@ -365,6 +373,41 @@ bool cTSUICASComponentOverlays::SetOpacity(int opacity, bool show) {
         }
     }
     return false;
+}
+
+// Free helper functions of the Create A Sim (nTSUICAS) module. These are not
+// members of cTSUICASComponentOverlays; they live here because this unit is the
+// CAS-overlays area and the harness matches the whole file at once.
+// guess: the names below are inferred from the code and the TS2Decomp lookup.
+
+uint32 CustomContentGroup() {  // guess
+    return 0xd1eb1ec7;
+}
+
+// guess: base used to index the product badge images.
+uint32 gProductBadgeBase;  // guess
+
+// Returns the image for product badge number `badge` (1-based); badge 1 has no image.
+uint32 ProductBadgeImage(uint16 badge) {  // guess
+    uint32 index = badge - 1;
+    if (index != 0) return gProductBadgeBase + index;
+    return 0;
+}
+
+// Writes the valid range of a shape into *lo and *hi.
+void RangeOfShape(uint32 shape, float* lo, float* hi) {  // guess
+    *lo = -0.5f;
+    *hi = 1.0f;
+    if (shape == 0x51e50005) *lo = -1.0f;
+}
+
+// Fills in the outfit parts described by the outfit bits; the game's body is a
+// larger routine that is not reproduced here, so only the declaration is needed
+// for the wrapper below.
+void DescribeOutfitParts(uint32 outfit, uint32 limit, uint32 a, uint32 b);  // guess
+
+void DescribeOutfit(uint32 outfit, uint32 a, uint32 b) {  // guess
+    DescribeOutfitParts(outfit, 0x3fff, a, b);
 }
 
 }  // namespace nTSUICAS
