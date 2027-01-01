@@ -5202,6 +5202,7 @@
  "??_7cCameraEffectsSupport@nTSSG@@6B?$cAbstractBehaviorTypeT@VcICameraEffectsSupport@nTSSG@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@@": "a0dbb2a4",
  "??_7cCameraEffectsSupport@nTSSG@@6BcIGZMessageTarget2@@@": "a0dbb2f8",
  "??_7cCameraTarget@@6B@": "a0db5e70",
+ "??_7cCanvasSizeMoveEvent@nGZGraphic4@@6B@": "a0d9cacc",
  "??_7cCatalogTextIndexCommand@@6B@": "a0e938ec",
  "??_7cCatalogTextIndicesCommand@@6B@": "a0e9394c",
  "??_7cCatalogTextResourceCommand@@6B@": "a0e93890",

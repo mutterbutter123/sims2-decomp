@@ -781,6 +781,15 @@
   "locals": {},
   "profile": "cpp_ob1"
  },
+ "src/GZ/cCanvasSizeMoveEvent.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcCanvasSizeMoveEvent@nGZGraphic4@@UAEPAXI@Z": "a0154d10",
+   "?CloneInto@cCanvasSizeMoveEvent@nGZGraphic4@@UAEXPAV12@@Z": "a0155920"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cCanvasW32.cpp": {
   "category": "game",
   "functions": {
