@@ -16,14 +16,27 @@ class cExtension : public nGZEvent::cAbstractBehaviorTypeT<cExtensionV, nGZEvent
 public:
     cExtension();
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual void Read(cSGReader& reader);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual void Write(cSGStream& stream);
     virtual ~cExtension();
 
-    char mUnknown10[8];  // guess
+    uint32 mUnknown10;                    // guess
+    cRZAutoRefCount<cIGZUnknown> mOwner;  // guess
 };
 
 class cIBoneDataExtension : public virtual cIExtension {
 public:
-    virtual void BoneDataExtensionMethod();  // guess: it has methods of its own
+    virtual void BoneDataExtension00();      // guess
+    virtual void BoneDataExtension01();      // guess
+    virtual void BoneDataExtension02();      // guess
+    virtual void BoneDataExtension03();      // guess
+    virtual void BoneDataExtension04();      // guess
+    virtual long GetBoneKind();              // guess
+    virtual long GetBoneIndex();             // guess
+    virtual long GetBoneCount();             // guess
+    virtual float GetWeight();               // guess
+    virtual const float* GetRotation();      // guess
 };
 
 struct cBoneRotation {  // guess
@@ -39,7 +52,14 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual void BoneDataExtensionMethod();  // guess
+    virtual void Read(cSGReader& reader);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual void Write(cSGStream& stream);
+    virtual long GetBoneKind();          // guess
+    virtual long GetBoneIndex();         // guess
+    virtual long GetBoneCount();         // guess
+    virtual float GetWeight();           // guess
+    virtual const float* GetRotation();  // guess
 
     uint32 mBoneKind;        // 0x18, guess
     uint32 mBoneIndex;       // 0x1c, guess
@@ -58,6 +78,21 @@ bool cBoneDataExtension::QueryInterface(uint32 id, void** out) {
     *out = static_cast<cIBoneDataExtension*>(this);
     static_cast<cIGZPersistSerializableReferent&>(*this).AddRef();
     return true;
+}
+
+void cBoneDataExtension::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cBoneDataExtension::GetTypeInfo());
+    cExtension::Write(stream);
+    long kind = GetBoneKind();
+    stream.SWriteSint32(kind);
+    long index = GetBoneIndex();
+    stream.SWriteSint32(index);
+    long count = GetBoneCount();
+    stream.SWriteSint32(count);
+    float weight = GetWeight();
+    stream.SWriteFloat32(weight);
+    const float* rotation = GetRotation();
+    stream.SWriteFloat32Array(rotation, 4);
 }
 
 }  // namespace nGZSceneGraph
