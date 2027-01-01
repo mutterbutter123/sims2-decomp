@@ -7554,6 +7554,7 @@
    "?GetOutlineColors@cGZWinSpinner@@UAE_NAAK000@Z": "a095ce91",
    "?GetStepSize@cGZWinSpinner@@UAE_NAAJ@Z": "a095cefa",
    "?GetTextAlignment@cGZWinSpinner@@UAE_NAAJ@Z": "a095cf08",
+   "?HitTestPart@cGZWinSpinner@@QAE_NAAJJJ@Z": "a095d56b",
    "?Init@cGZWinSpinner@@UAE_NXZ": "a095cf42",
    "?OnKeyDown@cGZWinSpinner@@UAE_NJJ@Z": "a095c892",
    "?QueryInterface@cGZWinSpinner@@UAE_NIPAPAX@Z": "a095d021",

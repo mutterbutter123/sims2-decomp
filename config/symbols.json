@@ -10676,6 +10676,7 @@
  "?HitTestCharIndex@cGZWinLineInput@@QAEIJ@Z": "a095db92",
  "?HitTestElement@cGZWinHTML@@QAE_NJJJ@Z": "a097a2da",
  "?HitTestPart@cGZWinSpinner@@QAEXAAJJJ@Z": "a095d56b",
+ "?HitTestPart@cGZWinSpinner@@QAE_NAAJJJ@Z": "a095d56b",
  "?HitTrackCallback@@YAXXZ": "a0b2d697",
  "?HookAbortiveQuit@cGZFramework@@QAEXXZ": "a0142957",
  "?I@cTSUI58Target@@QAEXHPAVcStreamVersion@@@Z": "a061b61e",
