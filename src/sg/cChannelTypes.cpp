@@ -1,5 +1,6 @@
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cSGStream.h"
 
 // The shared animation channel type objects. Class names are from RTTI; member and
 // method names are guesses.
@@ -125,6 +126,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIChannelTypeXYZ* Instance();
 
     static cRZAutoRefCount<cIChannelTypeXYZ> sInstance;  // guess
@@ -143,6 +145,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIChannelTypeQ* Instance();
 
     static cRZAutoRefCount<cIChannelTypeQ> sInstance;  // guess
@@ -151,6 +154,19 @@ public:
 cIChannelTypeQ* cChannelTypeQ::Instance() {
     if (!sInstance) sInstance = new cChannelTypeQ;
     return sInstance;
+}
+
+}  // namespace nGZSceneDBAnim
+
+// Type records: each class returns its name, resource ID and version.
+namespace nGZSceneDBAnim {
+
+cResourceTypeInfo cChannelTypeXYZ::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cChannelTypeXYZ"), 0x5b0aff38, 1);
+}
+
+cResourceTypeInfo cChannelTypeQ::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cChannelTypeQ"), 0x1b115b24, 1);
 }
 
 }  // namespace nGZSceneDBAnim

@@ -74,6 +74,7 @@ struct tagRZPoint {
 };
 
 struct cGZPersistResourceKey {
+    cGZPersistResourceKey() : mType(0), mGroup(0), mInstance(0), mUnknown(0) {}
     uint32 mType;  // guess
     uint32 mGroup;  // guess
     uint32 mInstance;  // guess
@@ -568,7 +569,6 @@ cITSNHoodOccupantManager* cTSNHoodOccupantManager::Create() {
     return new cTSNHoodOccupantManager;
 }
 
-// Not matching yet
 cTSNHoodOccupantManager::cTSNHoodOccupantManager()
     : mPending(), mbInit(false), mbBatch(false), mKey(), mRandom(-1) {
     mMessages.NeedsNotification(0x6c09445c);

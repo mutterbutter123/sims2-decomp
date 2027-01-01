@@ -31,11 +31,14 @@ public:
     uint32 mField6;  // guess
 };
 
+struct cResourceTypeInfo;
+
 namespace nGZSceneGraph {
 
 class cReferentNodeImpl {
 public:
     cReferentNodeImpl();
+    cResourceTypeInfo GetTypeInfo();  // guess
 
     char mUnknown00[4];  // guess
 };

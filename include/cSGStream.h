@@ -5,6 +5,8 @@
 
 // guess: the class name record a scene graph object writes ahead of its data, and the stream's method for it.
 struct cResourceTypeInfo {  // guess
+    cResourceTypeInfo(cRZString* name, uint32 id, uint32 version) : mName(name), mID(id), mVersion(version) {}
+
     cRZAutoRefCount<cRZString> mName;
     uint32 mID;
     uint32 mVersion;

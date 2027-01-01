@@ -123,7 +123,7 @@ public:
     virtual void SetSelected(bool selected);                        // guess
     virtual void SetIndex(uint32 index);                            // guess
     virtual void SetWindowID(uint32 id);                            // guess
-    virtual void WinProcRewardThumbnail07();
+    virtual uint32 GetIndex();                                      // guess
     virtual cIGZWin* GetWindow();  // guess
 };
 
@@ -196,7 +196,7 @@ public:
     virtual void Rewards03();              // guess
     virtual void Rewards04();              // guess
     virtual void Rewards05();              // guess
-    virtual void Rewards06();              // guess
+    virtual void SelectItem(uint32 index); // guess
     virtual bool HasAvailableItem();       // guess
     virtual void Rewards08();              // guess
 };
@@ -211,6 +211,7 @@ public:
     virtual bool SetThumbnailItem(cThumbnailItem& item, uint32 index);
     virtual bool CreateThumbnail(cIGZWin* parent, cThumbnailItem& item);
     virtual void SetThumbnailID(cThumbnailItem& item, uint32 id);
+    virtual void SelectItem(uint32 index);
     virtual bool HasAvailableItem();
 
     void OnThumbnailClicked(uint32 index, uint32 data);  // guess
@@ -293,6 +294,21 @@ void cTSWinProcCareerRewardsCatalog::Refresh() {
             cTSWinProcGrid::Refresh();
         } else {
             SetPage(mPageNumber);
+        }
+    }
+}
+
+void cTSWinProcCareerRewardsCatalog::SelectItem(uint32 index) {
+    mSelected = index;
+    for (uint32 i = 0; i < mItemsPerPage; ++i) {
+        if (mItems[i].second) {
+            cRefLocal<cITSWinProcRewardThumbnail> thumbnail;
+            if (mItems[i].second->QueryInterface(0x2d9b72d2, thumbnail.AsPPVoid())) {
+                if (thumbnail->GetIndex() == mSelected)
+                    thumbnail->SetSelected(true);
+                else
+                    thumbnail->SetSelected(false);
+            }
         }
     }
 }
