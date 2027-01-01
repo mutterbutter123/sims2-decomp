@@ -1,28 +1,11 @@
 // The half hipped roof type. Class names are from RTTI.
-#include "cBaseRoofType.h"
+#include "cRoofTypes.h"
 
 #include <algorithm>
 #include <cmath>
 #include <vector>
 
 namespace nTSWorld {
-
-// Roof geometry helpers used by the roof types. The game's code compares the
-// grid coordinates against the half extents as unsigned values, so the
-// parameters are declared unsigned to keep the same comparisons.
-unsigned char RoofHalfHipEdges(unsigned x, unsigned y, unsigned w, unsigned h, unsigned x1, unsigned y1);  // guess
-unsigned char RoofHipEdges(unsigned x, unsigned y, unsigned w, unsigned h);  // guess
-unsigned char MansardHipEdges(unsigned x, unsigned y, unsigned w, unsigned h);  // guess
-void BuildHipHeights(unsigned w, unsigned h, std::vector<float>& heights);  // guess
-void BuildMansardHeights(unsigned w, unsigned h, std::vector<float>& heights);  // guess
-
-class cHalfHippedRoofType : public cBaseRoofType {
-public:
-    cHalfHippedRoofType(uint32 id, float* corner0, float* corner1);
-    virtual ~cHalfHippedRoofType();
-    virtual void RoofType06();   // guess
-    virtual float RoofType14();  // guess
-};
 
 cHalfHippedRoofType::cHalfHippedRoofType(uint32 id, float* corner0, float* corner1)
     : cBaseRoofType(id, corner0, corner1, 2, true) {
