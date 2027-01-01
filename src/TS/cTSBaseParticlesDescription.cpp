@@ -13,11 +13,17 @@
 // out-of-line routines, and one shared element type would bind a single vector destructor symbol
 // to several of those routines at once.
 //
-// The rest of the BATCH Parse* methods (ParseAspect, ParseAlpha, ParseLife, ParseTerrainRepel,
-// ParseColor) are deliberately NOT reconstructed here. Each one funnels its input through an
-// unknown parser/converter vtable interface (a virtual call whose slot and type-information
-// operand are not identified anywhere in this checkout). ParseSize is the one exception: its
-// helpers and their prototypes are known, so it is reconstructed from the game's code.
+// ParseSize and ParseTerrainRepel are reconstructed from the game's code: both of their
+// converter interfaces are identified (cICommandArguments::GetSwitchValues at vtable slot 3 and
+// GetValues at slot 11, cICheatParser::ParseFloat at slot 31), so the placeholder virtuals below
+// pad the two interfaces to those slots. The rest of the BATCH Parse* methods (ParseAspect,
+// ParseAlpha, ParseLife, ParseColor) are deliberately NOT reconstructed here: each one funnels its
+// input through a parser/converter vtable interface whose slots are not identified anywhere in
+// this checkout.
+//
+// The merge of upstream main also added the terrain-repel members (the five floats at 0x108,
+// 0x10c, 0x110, 0x114 and 0x118, surrounded by padding so the offsets of every following member
+// are unchanged); they are trivial, so the complete-object destructor is unaffected by them.
 //
 // The shared class declaration in cTSEffectCommands.h cannot be included here: it declares the
 // same global class name with a guessed layout that does not reproduce the game's destructor, so
@@ -72,17 +78,59 @@ struct cElement9c {  // guess
     char mData[0xc];  // guess
 };
 
-// guess: the script words that follow a command; only the vtable slots ParseSize uses matter.
+// guess: the script words that follow a command; only the vtable slots the Parse methods use
+// matter (GetSwitchValues at slot 3, GetValues at slot 11).
 class cICommandArguments {  // guess
 public:
     virtual void Arguments00();
     virtual bool HasFlag(const char* name);                                                             // guess
     virtual char** GetOptionalSwitchValues(const char* name, int& count, int minimum, int maximum);   // guess
     virtual char** GetSwitchValues(const char* name, int count);                                      // guess
+    virtual char** GetValue();                                                                        // guess
+    virtual void Arguments05();                                                                        // guess
+    virtual void Arguments06();                                                                        // guess
+    virtual int GetCount();                                                                           // guess
+    virtual void Arguments08();                                                                        // guess
+    virtual void Arguments09();                                                                        // guess
+    virtual char** GetOptionalValues();                                                               // guess
+    virtual char** GetValues(int count);                                                              // guess
 };
 
-// guess: the script parser; only used as an opaque pointer by ParseSize.
+// guess: the script parser; only the vtable slot ParseFloat uses matters (slot 31).
 class cICheatParser {  // guess
+public:
+    virtual void Parser00();
+    virtual void Parser01();
+    virtual void Parser02();
+    virtual void Parser03();
+    virtual void Parser04();
+    virtual void Parser05();
+    virtual void Parser06();
+    virtual void Parser07();
+    virtual void Parser08();
+    virtual void Parser09();
+    virtual void Parser10();
+    virtual void Parser11();
+    virtual void IncludeFile();
+    virtual void IncludeFiles();
+    virtual void Parser14();
+    virtual void RunCommand();
+    virtual void SetCommand();
+    virtual void BeginCondition();
+    virtual void EndCondition();
+    virtual void DefineVariable();
+    virtual void BeginNamespace();
+    virtual void Parser21();
+    virtual void Parser22();
+    virtual void Parser23();
+    virtual void Parser24();
+    virtual void Parser25();
+    virtual void Parser26();
+    virtual void Parser27();
+    virtual void GetNamespace();
+    virtual void Parser29();
+    virtual bool ParseBool();
+    virtual float ParseFloat(const char* text);                                                       // guess
 };
 
 // guess: the curve state a command fills in; the flags word and the value vector, as the game's
@@ -103,6 +151,7 @@ public:
     virtual ~cTSBaseParticlesDescription();
 
     void ParseSize(cICheatParser* parser, cICommandArguments* arguments);  // guess
+    void ParseTerrainRepel(cICheatParser* parser, cICommandArguments* arguments);  // guess
 
     char mPad04[0x10];                   // guess: POD fields written by ParseLife
     std::vector<float> mVec14;           // 0x14  guess: inlined 4-byte-element vector
@@ -117,7 +166,13 @@ public:
     std::vector<float> mVecb8;           // 0xb8  guess
     char mPadc4[0x30];                   // guess
     std::vector<cElement148> mVecf4;     // 0xf4  guess: out-of-line element destructor
-    char mPad100[0x30];                  // guess: floats written by ParseTerrainRepel
+    char mPad100[0x8];                   // guess
+    float mTerrainRepelForce;            // 0x108 guess: written by ParseTerrainRepel
+    float mTerrainRepelHeight;           // 0x10c guess: written by ParseTerrainRepel
+    float mTerrainRepelScout;            // 0x110 guess: written by ParseTerrainRepel
+    float mTerrainRepelVertical;         // 0x114 guess: written by ParseTerrainRepel
+    float mTerrainRepelKillHeight;       // 0x118 guess: written by ParseTerrainRepel
+    char mPad11c[0x14];                  // guess: keeps the vector members at 0x130 and beyond
     std::vector<cElement130> mVec130;    // 0x130 guess: out-of-line element destructor
     std::vector<cElement13c> mVec13c;    // 0x13c guess: out-of-line element destructor
     std::vector<cElement148> mVec148;    // 0x148 guess: out-of-line element destructor
@@ -151,3 +206,17 @@ void keepOut67(std::vector<cElement9c>) {}
 void keepOut117(std::vector<cElement130>) {}
 // Not matching yet
 void keepOut119(std::vector<cElement13c>) {}
+
+// Parses the "terrainRepel" script entry: the force/height pair plus the
+// optional "scout", "vertical" and "killHeight" switch values.
+void cTSBaseParticlesDescription::ParseTerrainRepel(cICheatParser* parser, cICommandArguments* arguments) {
+    char** values = arguments->GetValues(2);  // guess
+    mTerrainRepelForce = parser->ParseFloat(values[0]);  // guess
+    mTerrainRepelHeight = parser->ParseFloat(values[1]);  // guess
+    values = arguments->GetSwitchValues("scout", 1);
+    if (values) mTerrainRepelScout = parser->ParseFloat(values[0]);
+    values = arguments->GetSwitchValues("vertical", 1);
+    if (values) mTerrainRepelVertical = parser->ParseFloat(values[0]);
+    values = arguments->GetSwitchValues("killHeight", 1);
+    if (values) mTerrainRepelKillHeight = parser->ParseFloat(values[0]);
+}
