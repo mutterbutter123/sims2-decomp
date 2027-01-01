@@ -24197,7 +24197,8 @@
    "?QueryInterface@cTSSkinBase@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7bbe0",
    "?QueryInterface@cTSSkinBase@nTSCASCore@@W3AE_NIPAPAX@Z": "a0b7bc54",
    "?QueryInterface@cTSSkinBase@nTSCASCore@@W7AE_NIPAPAX@Z": "a0b7bc5c",
-   "?Release@cTSSkinBase@nTSCASCore@@UAEIXZ": "a0b814e0"
+   "?Release@cTSSkinBase@nTSCASCore@@UAEIXZ": "a0b814e0",
+   "?SetProduct@cTSSkinBase@nTSCASCore@@UAEXG@Z": "a0b81c10"
   },
   "locals": {
    "__ehhandler$?GetDescription@cTSSkinBase@nTSCASCore@@UAE_NAAVcIGZString@@@Z": "a0d1967d"
