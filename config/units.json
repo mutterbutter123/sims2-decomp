@@ -43465,6 +43465,7 @@
    "?IntersectsBound@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAE_NII@Z": "a0ae0d00",
    "?IntersectsLinear@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAE_NI@Z": "a0ae0d20",
    "?IsKindOf@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAE_NI@Z": "a0a696c0",
+   "?IsKindOf@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAE_NI@Z": "a0ae19e0",
    "?IsKindOf@cViewerRefNodeImpl@nGZSceneGraph@@QAE_NI@Z": "a0a67be0",
    "?QueryInterface@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0a688e0",
    "?QueryInterface@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@W7AE_NIPAPAX@Z": "a0a68912",
