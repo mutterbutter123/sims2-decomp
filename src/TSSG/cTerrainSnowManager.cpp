@@ -72,6 +72,7 @@ struct cSnowAnimationEntry {  // guess
 
 class cTerrainSnowManager : public cITerrainSnowManager, public cIGZMessageTarget2 {
 public:
+    cTerrainSnowManager();  // Not matching yet
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -81,6 +82,8 @@ public:
     virtual void ClearSnow();
     virtual void Update();
     virtual bool DoMessage(cIGZMessage2* message);
+
+    virtual ~cTerrainSnowManager();  // guess
 
     void BindTerrainSnowMaterials();
     void BindLightSnowMaterials(int level);
@@ -114,6 +117,18 @@ void cTerrainSnowManager::Update() {
         BindLightSnowMaterials(i);
         mAnimations[i].mPlaying = false;
     }
+}
+
+// Not matching yet
+cTerrainSnowManager::cTerrainSnowManager() {}
+
+uint32 cTerrainSnowManager::Release() {
+    mUnknown1c--;
+    if (mUnknown1c == 0) {
+        delete this;
+        return 0;
+    }
+    return mUnknown1c;
 }
 
 bool cTerrainSnowManager::DoMessage(cIGZMessage2* message) {
