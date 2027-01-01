@@ -169,6 +169,8 @@ cTSUIThumbnailFactoryCANHObjects::cTSUIThumbnailFactoryCANHObjects() {}
 
 cTSUIThumbnailFactoryAwning::cTSUIThumbnailFactoryAwning() {}
 
+cTSUIThumbnailFactoryAwning::~cTSUIThumbnailFactoryAwning() {}
+
 cTSUIThumbnailFactoryObject::cTSUIThumbnailFactoryObject() {}
 
 cTSUIThumbnailFactorySimHeadShadow::cTSUIThumbnailFactorySimHeadShadow() {}

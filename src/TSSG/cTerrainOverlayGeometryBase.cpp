@@ -79,6 +79,22 @@ public:
 
 cGeometryManager* GeometryManager();  // guess
 
+class cRenderSystem;
+
+namespace nGZGraphic4 {
+class cVertexDeclarationList {  // guess
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void CreateShader(cRenderSystem* renderSystem, cIOverlayShader* defaultShader,
+                              cRZAutoRefCount<cIOverlayShader>* out);
+};
+cVertexDeclarationList* GetVertexDeclarationsManager();  // guess
+}
+
+cRenderSystem* RenderSystem();  // guess
+
 namespace nTSSG {
 
 class cITerrainOverlayGeometryBase : public cIGZUnknown {};  // guess
@@ -126,6 +142,20 @@ public:
 };
 
 cTerrainOverlayGeometryBase::~cTerrainOverlayGeometryBase() {}
+
+bool cTerrainOverlayGeometryBase::IsSupported(uint32 unused) {
+    if (!mShader || !mShader->IsValid()) {
+        nGZGraphic4::cVertexDeclarationList* declarations =
+            nGZGraphic4::GetVertexDeclarationsManager();
+        if (mShader.mPtr) {
+            cIOverlayShader* old = mShader.mPtr;
+            mShader.mPtr = 0;
+            old->Release();
+        }
+        declarations->CreateShader(RenderSystem(), mDefaultShader.mPtr, &mShader);
+    }
+    return mShader && mShader->IsValid();
+}
 
 void cTerrainOverlayGeometryBase::CreateVertexFormat() {
     cGeometryManager* manager = GeometryManager();
