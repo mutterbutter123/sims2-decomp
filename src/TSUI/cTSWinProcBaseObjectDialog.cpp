@@ -168,6 +168,40 @@ public:
     uint32 mRefCount;                      // guess
 };
 
+class cTSResourceString : public cRZString {  // guess
+public:
+    cTSResourceString(uint32 set, uint32 index, uint32 group, uint32 flags);
+    int mUnknown20[5];  // guess
+};
+
+class cTSSimulatorMode {  // guess
+public:
+    virtual void Mode00(); virtual void Mode01(); virtual void Mode02(); virtual void Mode03();
+    virtual void Mode04(); virtual void Mode05(); virtual void Mode06(); virtual void Mode07();
+    virtual void Mode08(); virtual void Mode09(); virtual void Mode10(); virtual void Mode11();
+    virtual void Mode12(); virtual void Mode13(); virtual void Mode14(); virtual void Mode15();
+    virtual void Mode16(); virtual void Mode17(); virtual void Mode18(); virtual void Mode19();
+    virtual void Mode20(); virtual void Mode21(); virtual void Mode22(); virtual void Mode23();
+    virtual void Mode24(); virtual void Mode25(); virtual void Mode26(); virtual void Mode27();
+    virtual void Mode28(); virtual void Mode29(); virtual void Mode30(); virtual void Mode31();
+    virtual void Mode32(); virtual void Mode33(); virtual void Mode34(); virtual void Mode35();
+    virtual void Mode36(); virtual void Mode37(); virtual void Mode38(); virtual void Mode39();
+    virtual void Mode40(); virtual void Mode41(); virtual void Mode42(); virtual void Mode43();
+    virtual void Mode44(); virtual void Mode45(); virtual void Mode46(); virtual void Mode47();
+    virtual void Mode48(); virtual void Mode49(); virtual void Mode50(); virtual void Mode51();
+    virtual void Mode52(); virtual void Mode53(); virtual void Mode54(); virtual void Mode55();
+    virtual void Mode56(); virtual void Mode57(); virtual void Mode58(); virtual void Mode59();
+    virtual void Mode60(); virtual void Mode61(); virtual void Mode62(); virtual void Mode63();
+    virtual void Mode64(); virtual void Mode65(); virtual void Mode66(); virtual void Mode67();
+    virtual void Mode68(); virtual void Mode69(); virtual void Mode70(); virtual void Mode71();
+    virtual void Mode72(); virtual void Mode73(); virtual void Mode74(); virtual void Mode75();
+    virtual void Mode76(); virtual void Mode77(); virtual void Mode78(); virtual void Mode79();
+    virtual void Mode80(); virtual void Mode81();
+    virtual void ShowMessage(const cTSResourceString& text, const cTSResourceString& title,
+                             int a, int b, int c);  // guess
+};
+cTSSimulatorMode* GetSimulatorMode();
+
 class cTSWinProcBaseDialog : public cRZWinProc4 {  // guess
 public:
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);   // guess
@@ -181,9 +215,21 @@ public:
     bool SetChildButtonOn(uint32 id, bool on);  // guess
     bool SetChildEnabled(uint32 id, bool enabled);  // guess
     cIGZWin* GetControl(uint32 id, bool value);  // guess
+    bool ShowNotice(uint32 set, uint32 index, uint32 group, int a, int b, int c);  // guess
 
     cWinPtr<cIGZWin> mDialog;  // guess
 };
+
+bool cTSWinProcBaseDialog::ShowNotice(uint32 set, uint32 index, uint32 group, int a, int b, int c) {
+    cTSSimulatorMode* mode = GetSimulatorMode();
+    if (mode) {
+        cTSResourceString title(a, b, c, 0x2026960b);
+        cTSResourceString text(set, index, group, 0x2026960b);
+        mode->ShowMessage(text, title, 0, 0, 0);
+        return true;
+    }
+    return false;
+}
 
 class cITSObject : public cIGZUnknown {  // guess
 public:
