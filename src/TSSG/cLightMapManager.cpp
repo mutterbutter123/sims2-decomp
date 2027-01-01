@@ -4,6 +4,7 @@
 #include <unordered_set>
 #include <vector>
 #include "cTSConfigTargets.h"
+#include "cGZWinIMEWindows.h"
 
 class cTSMessageRegistration {  // guess
 public:
@@ -162,7 +163,9 @@ public:
     bool mLoaded;                               // 0x38 guess
     char mUnknown39[0x13];
     int mWallHeight;                            // 0x4c guess
-    char mUnknown50[0x28];
+    char mUnknown50[0xc];
+    int mWallTexSize;                           // 0x5c guess
+    char mUnknown60[0x18];
     cImageGroup mLit;                           // 0x78 guess
     cImageGroup mShown;                         // 0xa8 guess
     std::set<long> mDirtyFloors;                // 0xd8 guess
@@ -175,7 +178,11 @@ public:
     float mHalfTexel;                           // 0x14c guess
     std::unordered_map<uint32, uint32> mWalls;  // 0x150 guess
     std::vector<cRectAllocator> mAtlases;       // 0x170 guess
-    char mUnknown17c[0x14];
+    float mInset0;                               // 0x17c guess
+    float mInset1;                               // 0x180 guess
+    float mInset2;                               // 0x184 guess
+    float mInset3;                               // 0x188 guess
+    char mUnknown18c[4];
     int mFramesLeft;                            // 0x190 guess
     int mFrames;                                // 0x194 guess
     float mStartAmount;                         // 0x198 guess
@@ -277,6 +284,15 @@ bool cLightMapManager::GetFloorRect(const cFloorTile& tile, int& x0, int& y0, in
     return true;
 }
 
+void cLightMapManager::ComputeInsets() {
+    float texSize = (float)mWallTexSize;
+    float height = (float)mWallHeight;
+    mInset0 = texSize / height;
+    mInset1 = mInset0;
+    mInset2 = texSize * 0.5f / height;
+    mInset3 = mInset2;
+}
+
 bool cLightMapManager::GetWallRect(const cWallKey& wall, int& x0, int& y0, int& x1, int& y1, int& image) {
     cWallRegion region = FindWall(wall);
     if (region.atlas >= 0 && region.atlas < mAtlases.size()) {
@@ -295,4 +311,61 @@ bool cLightMapManager::GetWallRect(const cWallKey& wall, int& x0, int& y0, int& 
     return false;
 }
 
+// guess: class-id helpers for the object factories, listed in the batch.
+uint32 FenceManagerClassId() { return 0xeab6b59e; }
+uint32 FloorManagerClassId() { return 0xe9945f8d; }
+uint32 TerrainSnowManagerClassId() { return 0x5224dfdf; }
+uint32 LotImposterClassId() { return 0x4d892b0b; }
+
+// guess
+bool RoofKindIsGreenhouse(int kind) { return kind == 15; }
+
+// Not matching yet: the game's branch form (cwde/jns) is an old-MSVC idiom;
+// MSVC 14.40 turns this into cmov.
+int SkySampleKey(short key) {
+    if (key < 0) {
+        return 0x8000;
+    }
+    return key;
+}
+
+// guess
+bool IsNoCeilingDataId(uint32 id) { return id == 0xf37e5ae0 || id == 0xecbbdc6f; }
+
+struct cRoofMemberBind {  // guess
+    void* mFunc;   // 0x00 guess
+    int mPad04;    // guess
+    int mArg08;    // guess
+    int mArg0c;    // guess
+};
+
+// guess: the game's helper at a025b810, unnamed in symbols.json; it looks the
+// name up on the object and compares it.
+bool MatchObjectName(void* object, const char* name);
+
+// guess
+void __stdcall CutoutSubsetName(void* object) {
+    MatchObjectName(object, "cutoutSubset");
+}
+
+// Not matching yet: the old MSVC scheduler preloads the arguments differently
+// than MSVC 14.40 does.
+void BindRoofMemberFunc(cRoofMemberBind* bind, void* func, int arg0c, int arg08) {
+    bind->mFunc = func;
+    bind->mArg0c = arg0c;
+    bind->mArg08 = arg08;
+}
+
+// guess
+void WindowStyle(cIGZWin* window) {
+    window->Win80();  // guess: the game tail-calls vtable+0x140
+}
+
 }  // namespace nTSSG
+
+// guess: the game's helper at a0b397b0, unnamed in symbols.json.
+void UnregisterManagerByName(const char* name);
+
+void UnregisterRenderTargetResources() {
+    UnregisterManagerByName("rttManager");
+}
