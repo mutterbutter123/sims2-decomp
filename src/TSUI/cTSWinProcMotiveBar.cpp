@@ -13,7 +13,7 @@ public:
     virtual void Bar05();
     virtual void Bar06();
     virtual void Bar07();
-    virtual void Bar08();
+    virtual void SetBarLevel(int value, int flags, int notify);  // guess
     virtual void Bar09();
     virtual void Bar10();
     virtual void SetDelta(int delta);  // guess
@@ -94,13 +94,47 @@ public:
     virtual short GetData(int index, int flags);  // guess
     virtual void SetData(int index, int value, bool notify);  // guess
     virtual void Person12();
-    virtual void Person13();
+    virtual float GetMotive(int index);  // guess
     virtual void SetMotive(int index, float value);  // guess
 };
 
 class cITSCatalogOwner;
 bool CheckOwnerTree(cITSCatalogOwner* owner);  // guess
 bool IsPet(cITSPerson* person);                // guess
+
+class cIGZWinMgr;  // guess
+
+class cIGZSim : public cIGZUnknown {  // guess: the interface GetSim returns
+public:
+    virtual void Sim03();
+    virtual void Sim04();
+    virtual void Sim05();
+    virtual void Sim06();
+    virtual void Sim07();
+    virtual void Sim08();
+    virtual cITSPerson* GetPerson();  // guess: slot 0x24
+};
+
+class cIGZSimManager : public cIGZUnknown {  // guess
+public:
+    virtual void Manager03();
+    virtual void Manager04();
+    virtual void Manager05();
+    virtual void Manager06();
+    virtual void Manager07();
+    virtual void Manager08();
+    virtual void Manager09();
+    virtual void Manager10();
+    virtual void Manager11();
+    virtual void Manager12();
+    virtual void Manager13();
+    virtual void Manager14();
+    virtual cIGZSim* GetSim();  // guess: slot 0x3c
+    virtual void Manager16();
+    virtual void Manager17();
+};
+
+cIGZSimManager* GetSimManager();  // guess
 
 class cIGZMessage2 : public cIGZUnknown {};  // guess
 
@@ -206,25 +240,37 @@ public:
     void SetCaptionAndTooltip();  // guess
     void SampleMotiveValue();     // guess
     void UpdateDeltas();          // guess
+    void HideArrows();            // guess
+    int Trend();                  // guess
+    void UpdateCaptionTooltip();  // guess: a0623483, no symbol entry
 
     cUIDragHelper mDragHelper;                  // guess
     cTerrainMessageRegistration mRegistration;  // guess
     bool mbIsMotive;                            // guess
     uint32 mMotiveID;                           // guess
-    uint32 mUnknown2c;                          // guess
-    std::string mCaption;                       // guess
-    std::string mTooltip;                       // guess
-    uint32 mUnknown60[3];                       // guess
+    cRZString mCaption;                         // guess
+    cRZString mTooltip;                         // guess
     cRZAutoRefCount<cIGZWin> mWindow;           // guess
     cWinPtr<cITSPerson> mPerson;                // guess
     cRZAutoRefCount<cIGZWinBar> mBar;           // guess
-    uint32 mUnknown78[8];                       // guess
+    int* mLevelsBegin;      // guess
+    int* mLevelsEnd;        // guess
+    int* mLevelsCapacity;   // guess
+    int* mAveragesBegin;    // guess
+    int* mAveragesEnd;      // guess
+    int* mAveragesCapacity; // guess
+    int mLevelSum;          // guess
+    uint32 mUnknown94;      // guess: gap the game leaves before the stopwatch
     cRZStopwatch mStopwatch;                    // guess
-    uint32 mUnknownB0[8];                       // guess
+    int mShownTrend;                            // guess
+    cIGZWin* mArrows[6];                        // guess: [0..2] falling, [3..5] rising, contiguous
+    uint32 mUnknownCC;                          // guess: the game object is 0xd0 bytes
 };
 
-cTSWinProcMotiveBar::cTSWinProcMotiveBar() {}  // guess
+// Not matching yet
+cTSWinProcMotiveBar::cTSWinProcMotiveBar() {}  // guess: stands in for the constructor, so the vtable is emitted here
 
+// Not matching yet
 cTSWinProcMotiveBar::~cTSWinProcMotiveBar() {}
 
 bool cTSWinProcMotiveBar::QueryInterface(uint32 id, void** out) {
@@ -369,6 +415,60 @@ void cTSWinProcMotiveBar::SetPersonDataAsMotiveID(uint32 data) {
 
 void cTSWinProcMotiveBar::Refresh() {
     if (CheckOwnerTree((cITSCatalogOwner*)mWindow.mPtr)) Update();
+}
+
+void cTSWinProcMotiveBar::Update() {
+    // The game returns early and calls GetSimManager() again for each check instead of
+    // keeping one pointer.
+    if (GetSimManager() == 0) return;
+    if (GetSimManager()->GetSim() == 0) return;
+    mPerson = GetSimManager()->GetSim()->GetPerson();
+    if (mLevelsBegin != mLevelsEnd) mLevelsEnd = mLevelsBegin;
+    if (mAveragesBegin != mAveragesEnd) mAveragesEnd = mAveragesBegin;
+    mLevelSum = 0;
+    mShownTrend = 0;
+    HideArrows();
+    mStopwatch.Restart();
+    UpdateCaptionTooltip();
+    OnPersonChanged();
+}
+
+void cTSWinProcMotiveBar::OnPersonChanged() {
+    if (mPerson && mBar) {
+        short value;
+        if (mbIsMotive)
+            value = (short)(int)mPerson->GetMotive(mMotiveID);
+        else
+            value = mPerson->GetData(mMotiveID, 1);
+        mBar->SetBarLevel(value, 0, 0);
+    }
+}
+
+void cTSWinProcMotiveBar::HideArrows() {
+    for (int i = 0; i < 6; i++) {
+        if (mArrows[i]) mArrows[i]->HideWindow();
+    }
+}
+
+// Not matching yet
+int cTSWinProcMotiveBar::Trend() {
+    // The game checks the averages count with a 4-byte mask, i.e. count == 0.
+    if (mAveragesEnd - mAveragesBegin == 0) return 0;
+    float delta = (float)(mAveragesEnd[-1] - mAveragesBegin[0]);
+    if (0.0f <= delta)
+        delta += 1.0f;
+    else
+        delta -= 1.0f;
+    int n = (int)delta;
+    if (n == 0) return 0;
+    if (n < 0) {
+        if (n >= -2) return -1;
+        if (n >= -4) return -2;
+        return -3;
+    }
+    if (n <= 2) return 1;
+    if (n <= 4) return 2;
+    return 3;
 }
 
 bool cTSWinProcMotiveBar::DoMessage(cIGZMessage2* message) {
