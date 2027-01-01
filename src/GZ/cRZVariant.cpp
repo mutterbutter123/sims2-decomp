@@ -162,6 +162,7 @@ struct tagRZVariant {
 class cRZVariant : public cIGZVariant, public tagRZVariant {
 public:
     cRZVariant();
+    cRZVariant(const cIGZString& str);
     cRZVariant(const cRZVariant& that);
     cRZVariant(bool val);
     cRZVariant(uint8 val);
@@ -322,6 +323,15 @@ public:
 };
 
 void ConvertVariantToString(const cRZVariant& variant, cRZString& out, unsigned long flags, char delimiter);  // guess
+
+cRZVariant::cRZVariant(const cIGZString& str) {
+    mValue.words[0] = 0;
+    mValue.words[1] = 0;
+    mRefCount = 0;
+    mType = 0;
+    mCount = 0;
+    RefRZChar(str.Data(), str.Strlen());
+}
 
 cRZVariant::cRZVariant(const cRZVariant& that) {
     mValue.words[0] = 0;
