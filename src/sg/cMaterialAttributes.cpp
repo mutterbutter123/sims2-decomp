@@ -38,7 +38,7 @@ public:
     virtual uint32 Release();
     virtual void Unidentified0C();
     virtual void Unidentified10();
-    virtual void Unidentified14();
+    virtual const char* GetName();
     virtual void Unidentified18();
     virtual void Unidentified1C();
     virtual uint32 GetType(uint32 index);                              // guess
@@ -58,6 +58,11 @@ public:
 cMaterialAttributes::cMaterialAttributes() : mRefCount(0) {}
 
 cMaterialAttributes::~cMaterialAttributes() {}
+
+const char* cMaterialAttributes::GetName() {
+    if (mName.size()) return mName.c_str();
+    return 0;
+}
 
 uint32 cMaterialAttributes::GetType(uint32 index) {
     std::map<uint32, std::vector<cMaterialAttribute> >::const_iterator it = mAttributes.begin();
