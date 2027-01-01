@@ -28,9 +28,16 @@ public:
     cGeometryBuilder();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void Read(cSGReader& reader);
+    virtual cResourceTypeInfo GetTypeInfo();
     virtual void Write(cSGStream& stream);
 
     int mUnknown10;  // guess
+};
+
+// Orders names without regard to case.
+struct cNameLess {  // guess
+    // Not matching yet
+    bool operator()(const cRZString& a, const cRZString& b) const { return _stricmp(a.ToChar(), b.ToChar()) < 0; }
 };
 
 class cITangentSpaceBuilder : public virtual cIGeometryBuilder {
@@ -45,14 +52,36 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();  // guess
     virtual void Write(cSGStream& stream);
     virtual void TangentSpaceBuilderMethod();  // guess
 
-    std::set<std::string> mNames;  // guess
+    typedef std::set<std::string, cNameLess> tNames;  // guess
+
+    tNames mNames;  // guess
 };
 
 cTangentSpaceBuilder::cTangentSpaceBuilder() {}
 
+
+void cTangentSpaceBuilder::Read(cSGReader& reader) {
+    cResourceTypeInfo info = reader.ReadTypeInfo();
+    cGeometryBuilder::Read(reader);
+    int count = reader.SReadUint32();
+    for (int i = 0; i < count; ++i) {
+        cRZString name;
+        reader.SReadString(&name);
+        mNames.insert(name.ToChar());
+    }
+}
+
+void cTangentSpaceBuilder::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cTangentSpaceBuilder::GetTypeInfo());
+    cGeometryBuilder::Write(stream);
+    stream.SWriteUint32(mNames.size());
+    for (tNames::iterator it = mNames.begin(); it != mNames.end(); ++it)
+        stream.SWriteString(it->c_str());
+}
 
 }  // namespace nGZSceneGraph

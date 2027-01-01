@@ -25,13 +25,15 @@ class cExtensionV : public virtual cIExtension {};
 class cExtension : public nGZEvent::cAbstractBehaviorTypeT<cExtensionV, nGZEvent::cRefSingleThreaded>,
                    public cIGZPersistSerializableReferent {
 public:
-    cExtension();  // guess
+    cExtension();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void Read(cSGReader& reader);
+    virtual cResourceTypeInfo GetTypeInfo();
     virtual void Write(cSGStream& stream);
     virtual ~cExtension();
 
-    char mUnknown10[8];  // guess
+    uint32 mUnknown10;                    // guess
+    cRZAutoRefCount<cIGZUnknown> mOwner;  // guess
 };
 
 }  // namespace nGZSceneGraph
@@ -92,7 +94,6 @@ void cDiffusionLightExtension::Read(cSGReader& reader) {
     mUnknown4c = reader.SReadFloat32();
 }
 
-// Not matching yet
 void cDiffusionLightExtension::Write(cSGStream& stream) {
     stream.WriteTypeInfo(cDiffusionLightExtension::GetTypeInfo());
     cExtension::Write(stream);

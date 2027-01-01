@@ -17,6 +17,9 @@ class cExtension : public nGZEvent::cAbstractBehaviorTypeT<cExtensionV, nGZEvent
 public:
     cExtension();
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual void Read(cSGReader& reader);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual void Write(cSGStream& stream);
     virtual ~cExtension();
 
     uint32 mUnknown10;                    // guess
@@ -24,5 +27,13 @@ public:
 };
 
 cExtension::~cExtension() {}
+
+void cExtension::Read(cSGReader& reader) {
+    cResourceTypeInfo info = reader.ReadTypeInfo();
+}
+
+void cExtension::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cExtension::GetTypeInfo());
+}
 
 }  // namespace nGZSceneGraph

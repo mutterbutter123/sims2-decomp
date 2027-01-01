@@ -3,7 +3,9 @@
 #pragma once
 
 #include "cAbstractBehaviorTypeT.h"
+#include "cMaterialName.h"
 #include "cSGStream.h"
+#include "cWinPtr.h"
 
 class cIGZPersistSerializable2 : public cIGZUnknown {
 public:
@@ -14,9 +16,11 @@ public:
 
 class cIGZPersistSerializableReferent : public cIGZPersistSerializable2 {};
 
+struct cGZPersistResourceKey;
+
 class cIGZPersistResource : public cIGZUnknown {
 public:
-    virtual void Resource03(); virtual void Resource04(); virtual void Resource05(); virtual void Resource06();
+    virtual cGZPersistResourceKey GetKey(); virtual void Resource04(); virtual void Resource05(); virtual void Resource06();
     virtual void Resource07(); virtual void Resource08(); virtual void Resource09(); virtual void Resource10();
     virtual void Resource11();
 };
@@ -24,7 +28,7 @@ public:
 class cGZPersistResource : public cIGZPersistResource {
 public:
     cGZPersistResource();
-    ~cGZPersistResource();
+    virtual ~cGZPersistResource();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -39,19 +43,21 @@ public:
 
 namespace nGZSceneGraph {
 
-class cReferentNodeImpl {
-public:
-    cReferentNodeImpl();
-    cResourceTypeInfo GetTypeInfo();  // guess
-
-    char mUnknown00[4];  // guess
-};
-
 class cObjectGraphNodeImpl {
 public:
     cObjectGraphNodeImpl();
+    void Read(cIObjectGraphNode* node, cSGReader& reader);   // guess
+    void Write(cIObjectGraphNode* node, cSGStream& stream);  // guess
 
     char mUnknown00[8];  // guess
+};
+
+class cReferentNodeImpl : public cObjectGraphNodeImpl {
+public:
+    cReferentNodeImpl();
+    void Read(cIObjectGraphNode* node, cSGReader& reader);   // guess
+    cResourceTypeInfo GetTypeInfo();                         // guess
+    void Write(cIObjectGraphNode* node, cSGStream& stream);  // guess
 };
 
 template <class I, class Impl>
@@ -62,6 +68,8 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual void Read(cSGReader& reader);   // reads only the cObjectGraphNodeImpl part of Impl
+    virtual void Write(cSGStream& stream);  // writes only the cObjectGraphNodeImpl part of Impl
 
     Impl mImpl;  // guess
 };
@@ -70,18 +78,33 @@ template <class I, class Impl>
 class cReferentNodeT : public cObjectGraphNodeT<I, Impl> {
 public:
     cReferentNodeT();
+    virtual void Read(cSGReader& reader);
+    virtual void Write(cSGStream& stream);
 };
 
-class cISGResource : public cIGZPersistSerializableReferent {};  // guess: its own methods are left out
+class cISGResource : public cIGZPersistSerializableReferent {  // guess: the methods after slot 17 are left out
+public:
+    virtual void SGResource06(); virtual void SGResource07(); virtual void SGResource08(); virtual void SGResource09();
+    virtual void SGResource10(); virtual void SGResource11(); virtual void SGResource12(); virtual void SGResource13();
+    virtual void SGResource14(); virtual void SGResource15(); virtual void SGResource16();
+    virtual const char* GetResourceName();  // guess
+};
 
 class cSGResource : public virtual cISGResource, public cGZPersistResource {
 public:
     cSGResource();
+    virtual ~cSGResource();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual void Read(cSGReader& reader);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual void Write(cSGStream& stream);
+    virtual const char* GetResourceName();  // guess
 
-    uint32 mUnknown20[3];  // guess
+    cMaterialName mName;           // 0x20, guess
+    cWinPtr<cIGZUnknown> mSource;  // 0x24, guess
+    bool mUnknown28;               // 0x28, guess
 };
 
 // ID is the number of the light's kind.
@@ -92,9 +115,12 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual void Read(cSGReader& reader);
+    virtual cResourceTypeInfo GetTypeInfo();
+    virtual void Write(cSGStream& stream);
     void CopyTo(cLightT* copy, uint32 mode);  // guess
 
-    uint32 mUnknown3c[4];  // guess
+    uint32 mUnknown40[3];  // guess
 };
 
 }  // namespace nGZSceneGraph
