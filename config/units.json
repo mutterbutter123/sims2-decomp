@@ -12656,6 +12656,12 @@
   "category": "game",
   "functions": {
    "?Add@cExpenseReport@nTSBusiness@@UAEXJJ@Z": "a050cf90",
+   "?Clear@cExpenseReport@nTSBusiness@@UAEXXZ": "a050cbb0",
+   "?GetMetric@cExpenseReport@nTSBusiness@@UAEJH@Z": "a050cd40",
+   "?Merge@cExpenseReport@nTSBusiness@@UAEXPAVcITSBusinessExpenseReport@@@Z": "a050cbf0",
+   "?QueryInterface@cExpenseReport@nTSBusiness@@UAE_NIPAPAX@Z": "a050ce10",
+   "?Read@cExpenseReport@nTSBusiness@@UAE_NAAVcIGZIStream@@@Z": "a050ce70",
+   "?Refresh@cExpenseReport@nTSBusiness@@QAEXXZ": "a050cfc0",
    "?Set@cExpenseReport@nTSBusiness@@UAEXJJ@Z": "a050cf60"
   },
   "locals": {},
@@ -18076,6 +18082,17 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSHairToneEntry.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSHairToneEntry@nTSCASCore@@UAE@XZ": "a0b72900",
+   "?CopyFrom@cTSHairToneEntry@nTSCASCore@@UAEXPAVcTSSimOutfitData@2@@Z": "a0b75df0"
+  },
+  "locals": {
+   "__ehhandler$?CopyFrom@cTSHairToneEntry@nTSCASCore@@UAEXPAVcTSSimOutfitData@2@@Z": "a0d18c5d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSInteraction.cpp": {
   "category": "game",
   "functions": {
@@ -23343,6 +23360,16 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSSkinToneEntry.cpp": {
+  "category": "game",
+  "functions": {
+   "?CopyFrom@cTSSkinToneEntry@nTSCASCore@@UAEXPAVcTSSimOutfitData@2@@Z": "a0b767e0"
+  },
+  "locals": {
+   "__ehhandler$?CopyFrom@cTSSkinToneEntry@nTSCASCore@@UAEXPAVcTSSimOutfitData@2@@Z": "a0d18c5d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSSlot.cpp": {
   "category": "game",
   "functions": {
@@ -27115,6 +27142,19 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TSSG/cAnimationRecorder.cpp": {
+  "category": "game",
+  "functions": {
+   "?DoMessage@cAnimationRecorder@nTSSG@@UAE_NPAVcIGZMessage2@@@Z": "a037b5c0",
+   "?Pause@cAnimationRecorder@nTSSG@@UAE_NXZ": "a037e280",
+   "?QueryInterface@cAnimationRecorder@nTSSG@@UAE_NIPAPAX@Z": "a037e320",
+   "?Resume@cAnimationRecorder@nTSSG@@UAE_NXZ": "a037e640"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cAnimationRecorder@nTSSG@@UAE_NPAVcIGZMessage2@@@Z": "a0d1ff9d"
+  },
+  "profile": "cpp_ob1"
+ },
  "src/TSSG/cAwningDataExtension.cpp": {
   "category": "game",
   "functions": {
@@ -27181,6 +27221,17 @@
   },
   "locals": {
    "__ehhandler$?Load@cCurvedPoolManager@nTSSG@@UAEXXZ": "a0d1bd7d"
+  },
+  "profile": "cpp_ob1"
+ },
+ "src/TSSG/cDiffusionLightExtension.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cDiffusionLightExtension@nTSSG@@UAE_NIPAPAX@Z": "a02ea5d0",
+   "?Read@cDiffusionLightExtension@nTSSG@@UAEXAAVcSGReader@@@Z": "a02ea630"
+  },
+  "locals": {
+   "__ehhandler$?Read@cDiffusionLightExtension@nTSSG@@UAEXAAVcSGReader@@@Z": "a0d26a0d"
   },
   "profile": "cpp_ob1"
  },
@@ -27974,6 +28025,21 @@
   },
   "profile": "cpp_ob1"
  },
+ "src/TSSG/cTerrainOverlayGeometryBase.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTerrainOverlayGeometryBase@nTSSG@@UAE@XZ": "a03aea20",
+   "?Attach@cTerrainOverlayGeometryBase@nTSSG@@UAE_NPAVcIOverlayTerrain@@@Z": "a03af360",
+   "?Begin@cTerrainOverlayGeometryBase@nTSSG@@UAEXIPAUcOverlayDrawContext@@I@Z": "a03af140",
+   "?Detach@cTerrainOverlayGeometryBase@nTSSG@@UAE_NXZ": "a03b17d0",
+   "?GetDrawInfo@cTerrainOverlayGeometryBase@nTSSG@@UAEPAXI@Z": "a03af590",
+   "?GetFlags@cTerrainOverlayGeometryBase@nTSSG@@UAEPAIXZ": "a03af180"
+  },
+  "locals": {
+   "__ehhandler$??1cTerrainOverlayGeometryBase@nTSSG@@UAE@XZ": "a0d1a890"
+  },
+  "profile": "cpp_ob1"
+ },
  "src/TSSG/cTerrainShadeLight.cpp": {
   "category": "game",
   "functions": {
@@ -28517,6 +28583,30 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cAlbumManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Reallocate_for@V<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@IV<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@Z": "a0141a25",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z": "a014205a",
+   "?DeleteAlbum@cAlbumManager@nTSUI@@UAE_NI@Z": "a0609967",
+   "?SelectAlbum@cAlbumManager@nTSUI@@UAE_NI@Z": "a060cb43",
+   "?Shutdown@cAlbumManager@nTSUI@@UAE_NXZ": "a060cffe",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402"
+  },
+  "locals": {
+   "__ehhandler$?DeleteAlbum@cAlbumManager@nTSUI@@UAE_NI@Z": "a0d4f7b2"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cCASTabs_GetSelected.cpp": {
   "category": "game",
   "functions": {
@@ -28533,6 +28623,22 @@
   },
   "locals": {},
   "profile": "cpp"
+ },
+ "src/TSUI/cSimEditorData.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Try_emplace@ABI$$V@?$map@IUcRZRect@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcRZRect@@@std@@@3@@std@@AAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBIUcRZRect@@@std@@PAX@std@@_N@1@ABI@Z": "a0752c42",
+   "??$_Try_emplace@I$$V@?$map@IUcRZRect@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcRZRect@@@std@@@3@@std@@AAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBIUcRZRect@@@std@@PAX@std@@_N@1@$$QAI@Z": "a0752c42",
+   "?SetGenderCode@SimEditorData@@QAE_NI@Z": "a0754cec",
+   "?SetHairKey@SimEditorData@@QAEXIPBUcRZRect@@I@Z": "a0754db9",
+   "?SetNeighborById@SimEditorData@@QAEXJ@Z": "a0754b50",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+  },
+  "locals": {
+   "?piecewise_construct@std@@3Upiecewise_construct_t@1@B": "a0df75fd",
+   "__ehhandler$?SetNeighborById@SimEditorData@@QAEXJ@Z": "a0d18c5d"
+  },
+  "profile": "cpp_size"
  },
  "src/TSUI/cSkillBars.cpp": {
   "category": "game",
@@ -40368,6 +40474,19 @@
    "__ehhandler$?GetTypeInfo@cSpotLight@nGZSceneGraph@@UAE?AUcResourceTypeInfo@@XZ": "a0d26514",
    "__ehhandler$?GetTypeInfo@cStandardLightBase@nGZSceneGraph@@UAE?AUcResourceTypeInfo@@XZ": "a0d26514"
   },
+  "profile": "cpp_ob1"
+ },
+ "src/sg/cStringPool.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRefHandle@cStringPool@nGZSceneGraph@@UAEXI@Z": "a0adf710",
+   "?GetCrc@cStringPool@nGZSceneGraph@@UAEII@Z": "a0adfb20",
+   "?GetHash@cStringPool@nGZSceneGraph@@UAEII@Z": "a0adfba0",
+   "?GetLength@cStringPool@nGZSceneGraph@@UAEII@Z": "a0adfbd0",
+   "?GetText@cStringPool@nGZSceneGraph@@UAEPBDI@Z": "a0adfae0",
+   "?Shutdown@cStringPool@nGZSceneGraph@@UAEXXZ": "a0adfab0"
+  },
+  "locals": {},
   "profile": "cpp_ob1"
  },
  "src/sg/cTransformNodeT.cpp": {
