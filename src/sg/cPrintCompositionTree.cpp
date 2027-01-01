@@ -48,7 +48,9 @@ public:
     virtual void Unknown35(); virtual void Unknown36(); virtual void Unknown37(); virtual void Unknown38();
     virtual void Unknown39(); virtual void Unknown40(); virtual void Unknown41(); virtual void Unknown42();
     virtual void Unknown43(); virtual void Unknown44(); virtual void Unknown45(); virtual void Unknown46();
-    virtual void Unknown47(); virtual void Unknown48(); virtual void Unknown49(); virtual void Unknown50();
+    virtual void Unknown47();
+    virtual bool Unknown48(int kind);  // guess: vtable slot 48, a per-kind query taking the kind index
+    virtual void Unknown49(); virtual void Unknown50();
     virtual void Unknown51(); virtual void Unknown52(); virtual void Unknown53(); virtual void Unknown54();
     virtual void Unknown55(); virtual void Unknown56(); virtual void Unknown57(); virtual void Unknown58();
     virtual void Unknown59(); virtual void Unknown60(); virtual void Unknown61(); virtual void Unknown62();
@@ -115,6 +117,14 @@ bool cPrintCompositionTree::QueryInterface(uint32 id, void** out) {
             return true;
     }
     return cCompositionTreeReadOnlyTraversalT<cIPrintCompositionTree>::QueryInterface(id, out);
+}
+
+void cPrintCompositionTree::CountNode(cPrintableNode* node) {
+    mTotalNodes++;
+    for (uint32 i = 0; i < 10; i++) {
+        if (node->Unknown48(i))
+            mNodesByKind[i]++;
+    }
 }
 
 void cPrintCompositionTree::SetFilter(cIGZUnknown* filter) {
