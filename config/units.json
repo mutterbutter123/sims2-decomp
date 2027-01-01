@@ -12946,6 +12946,7 @@
   "category": "game",
   "functions": {
    "??0cHalfHippedRoofType@nTSWorld@@QAE@IPAM0@Z": "a07f5240",
+   "??1cHalfHippedRoofType@nTSWorld@@UAE@XZ": "a07f5a90",
    "??_GcHalfHippedRoofType@nTSWorld@@UAEPAXI@Z": "a07f5d10",
    "?RoofType14@cHalfHippedRoofType@nTSWorld@@UAEMXZ": "a07f8490"
   },
