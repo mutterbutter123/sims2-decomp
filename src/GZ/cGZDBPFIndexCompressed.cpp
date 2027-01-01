@@ -52,7 +52,7 @@ struct cGZDBPFIndexRecordTGI {  // guess
 
 class cIGZDBPFIndex {
 public:
-    virtual void IndexUnknown00();
+    virtual ~cIGZDBPFIndex() {}
     virtual void IndexUnknown01();
     virtual bool IsEmpty() = 0;
     virtual uint32 GetRecordCount() = 0;
@@ -171,13 +171,11 @@ uint32 cGZDBPFIndexCompressed::GetMemoryFootprint() {
         + mGroups.size() * sizeof(tGroup);
 }
 
-// Not matching yet
 void cGZDBPFIndexCompressed::GetTypes(std::set<uint32>& types) {
     for (tGroup& group : mGroups)
         types.insert(group.mType);
 }
 
-// Not matching yet
 void cGZDBPFIndexCompressed::GetGroups(std::set<uint32>& groups) {
     for (tGroup& group : mGroups)
         groups.insert(group.mGroup);

@@ -52,7 +52,7 @@ struct cGZDBPFIndexRecordTGI {  // guess
 
 class cIGZDBPFIndex {
 public:
-    virtual void IndexUnknown00();
+    virtual ~cIGZDBPFIndex() {}
     virtual void IndexUnknown01();
     virtual bool IsEmpty() = 0;
     virtual uint32 GetRecordCount() = 0;
@@ -140,13 +140,11 @@ uint32 cGZDBPFIndexStatic::GetFarthestFileExtent() {
     return extent;
 }
 
-// Not matching yet
 void cGZDBPFIndexStatic::GetTypes(std::set<uint32>& types) {
     for (cGZDBPFIndexRecordTGI& record : mRecords)
         types.insert(record.mKey.mType);
 }
 
-// Not matching yet
 void cGZDBPFIndexStatic::GetGroups(std::set<uint32>& groups) {
     for (cGZDBPFIndexRecordTGI& record : mRecords)
         groups.insert(record.mKey.mGroup);
