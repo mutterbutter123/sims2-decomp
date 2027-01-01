@@ -9300,6 +9300,7 @@
  "?CheckSurface@@YA_NPBUcVector3@@MHH@Z": "a07900f0",
  "?CheckToolState@cTSUserToolBase@@QAE_NH@Z": "a078e121",
  "?CheckWindowChild@@YA_NPAVcIGZWin@@I@Z": "a0935195",
+ "?CheckWindowChild@nTSUICAS@@YA_NPAVcIGZWin@@I@Z": "a0935195",
  "?ChooseArrayUsagePool@nGZGraphic4@@YAXPAUcArrayUsage@@II@Z": "a0167020",
  "?ChooseArrayUsagePool@nGZGraphic4@@YAXPAUcArrayUsage@@PAVcVertexDeclarationManager@1@I@Z": "a0167020",
  "?Clamp@@YAXAAMMM@Z": "a076ec20",

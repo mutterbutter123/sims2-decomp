@@ -29577,6 +29577,7 @@
   "category": "game",
   "functions": {
    "?DoMessage@cTSUICASComponentPetGenetics@nTSUICAS@@UAE_NAAUcGZMessage@@@Z": "a05ffb6d",
+   "?IsSecondParent@cTSUICASComponentPetGenetics@nTSUICAS@@QAE_NXZ": "a0600cdd",
    "?NotifyPanels@cTSUICASComponentPetGenetics@nTSUICAS@@UAEXI@Z": "a06015c3"
   },
   "locals": {},
