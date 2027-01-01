@@ -43,7 +43,7 @@ If the compiler reports that a path is too long, add `"toolchain": "C:/ts2-toolc
 ## Match a function
 
 1. Pick a candidate with `python tools/claim.py list`. The offline `ts2.py next` command ignores reservations.
-   For the quickest matches, `python tools/ts2.py repeats --solved` lists open functions with the same shape as a matched one, and names the source to follow.
+   For the quickest matches, `python tools/ts2.py repeats --solved` lists open functions with the same shape as a matched one, and names the source to follow. Add `--loose` to include functions that differ only in constants and offsets, and leave out `--solved` for repeated shapes that nobody has solved yet: one solution there opens up all its copies.
    The lists hide the functions in `config/skipped.txt`. The project leaves those alone, so don't match, reserve or describe them.
 2. Reserve it as described above. Replace the example address and symbols below with yours.
 3. Read it: `python tools/ts2.py show a0123450`. The first lines name matched functions of the same shape, if there are any. Read those sources first.

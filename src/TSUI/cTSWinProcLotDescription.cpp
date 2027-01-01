@@ -167,7 +167,6 @@ public:
 
 cTSWinProcLotDescription::cTSWinProcLotDescription() {}
 
-// Not matching yet
 cTSWinProcLotDescription::~cTSWinProcLotDescription() throw() {}
 
 bool cTSWinProcLotDescription::QueryInterface(uint32 id, void** out) {
