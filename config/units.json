@@ -26781,9 +26781,11 @@
  "src/TSSG/cLightingManager.cpp": {
   "category": "game",
   "functions": {
+   "??$_Copy_memmove@PAUcLightSample@nTSSG@@PAU12@@std@@YAPAUcLightSample@nTSSG@@PAU12@00@Z": "a0146090",
    "??$_Emplace_reallocate@UcLightSample@nTSSG@@@?$vector@UcLightSample@nTSSG@@V?$allocator@UcLightSample@nTSSG@@@std@@@std@@AAEPAUcLightSample@nTSSG@@QAU23@$$QAU23@@Z": "a02c91d0",
    "??_GcLightingManager@nTSSG@@UAEPAXI@Z": "a02cbc40",
    "?AddSample@cLightingManager@nTSSG@@UAEXPBMM@Z": "a02cbd40",
+   "?GetCurrentSet@cLightingManager@nTSSG@@QAEPBUcLightSet@2@XZ": "a02d37c0",
    "?GetLight@cLightingManager@nTSSG@@UAEXABUcVector3@@0AAU3@@Z": "a02d7930",
    "?GetLuminance@cLightingManager@nTSSG@@UAEMI@Z": "a02ded50",
    "?GetSunFactor@cLightingManager@nTSSG@@UAEMABUcVector3@@@Z": "a02e31d0",
@@ -26791,7 +26793,8 @@
    "?Refresh@cLightingManager@nTSSG@@UAEXXZ": "a02d8370",
    "?ResetObjectLighting@cLightingManager@nTSSG@@UAEXPAVcILightingObject@@@Z": "a02d39f0",
    "?SetLightSet@cLightingManager@nTSSG@@UAEXPBD@Z": "a02e1020",
-   "?SetObjectStrength@cLightingManager@nTSSG@@UAEXPAVcILightingObject@@PAVcILightingMaterial@@MH@Z": "a02d2720"
+   "?SetObjectStrength@cLightingManager@nTSSG@@UAEXPAVcILightingObject@@PAVcILightingMaterial@@MH@Z": "a02d2720",
+   "?_Xlength@?$vector@UcLightSample@nTSSG@@V?$allocator@UcLightSample@nTSSG@@@std@@@std@@CAXXZ": "a01443b0"
   },
   "locals": {},
   "profile": "cpp_ob1"
