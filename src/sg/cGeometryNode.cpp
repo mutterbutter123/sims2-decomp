@@ -13,9 +13,31 @@ public:
 };
 
 struct cGeometryElement {  // guess
-    char mUnknown00[0x38];
+    uint32 mField00;
+    uint32 mField04;
+    char mUnknown08[0x30];
     cNameSource mName;  // +0x38
-    char mUnknown3c[0x40];
+    char mUnknown3c[0x10];
+    uint32 mField4c;
+    uint32 mField50;
+    uint32 mField54;
+    uint32 mField58;
+    char mUnknown5c[8];
+    uint32 mField64;
+    uint32 mField68;
+    uint32 mField6c;
+    uint32 mField70;
+    uint32 mField74;
+    uint32 mField78;
+};
+
+struct cGeometryRenderView {  // guess: overlay at the cIGeometryRender base
+    char mUnknown00[0x38];
+    cGeometryElement* mElements;
+    char mUnknown3c[0x3c];
+    uint32 mField78;
+    uint32 mField7c;
+    uint32 mField80;
 };
 
 class cIGeometryNodeUnknown34 : public cIGZUnknown {  // guess: dispatch only
@@ -30,7 +52,12 @@ public:
     virtual void Unknown31(); virtual void Unknown32(); virtual void Unknown33(); virtual void Unknown34();
 };
 
-class cIGeometryRender : public cIGZUnknown {};  // guess
+class cIGeometryRender : public cIGZUnknown {  // guess
+public:
+    virtual void Render03(); virtual void Render04(); virtual void Render05();
+    virtual void Render06(); virtual void Render07();
+    virtual uint32 Render(uint32 index, void* context, unsigned char hardware, unsigned char flag);  // guess
+};
 
 class cGeometryNode : public cObjectGraphNodeT<cIGeometryNode, cObjectGraphNodeImpl>,
                       public cSGResource,
@@ -57,6 +84,36 @@ public:
     cNameSource* mNames118;                                      // 0x118, guess
     char mUnknown11c[8];                                         // guess
     uint32 mUnknown124;                                          // 0x124, guess
+};
+
+class cGeometryDevice : public cIGZUnknown {  // guess
+public:
+    virtual void Device03(); virtual void Device04(); virtual void Device05(); virtual void Device06();
+    virtual void Device07(); virtual void Device08(); virtual void Device09(); virtual void Device10();
+    virtual void Device11(uint32 value);
+    virtual void Device12(); virtual void Device13(); virtual void Device14(); virtual void Device15();
+    virtual void Device16(uint32 value);
+    virtual void Device17(uint32 a, uint32 b, uint32 c, uint32 d);
+    virtual void Device18(uint32 value);
+};
+
+class cGeometryBatch : public cIGZUnknown {  // guess
+public:
+    virtual void Batch03(); virtual void Batch04(); virtual void Batch05(); virtual void Batch06();
+    virtual void Batch07(); virtual void Batch08(); virtual void Batch09(); virtual void Batch10();
+    virtual void Batch11(); virtual void Batch12(); virtual void Batch13(); virtual void Batch14();
+    virtual void Batch15(); virtual void Batch16(); virtual void Batch17(); virtual void Batch18();
+    virtual void Batch19(); virtual void Batch20(); virtual void Batch21(); virtual void Batch22();
+    virtual void Batch23(); virtual void Batch24(); virtual void Batch25(); virtual void Batch26();
+    virtual void Batch27(); virtual void Batch28(); virtual void Batch29(); virtual void Batch30();
+    virtual void Batch31();
+    virtual void Batch32(uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);
+};
+
+struct cGeometryRenderContext {  // guess
+    char mUnknown00[0x2a8];
+    cGeometryBatch* mBatch;
+    cGeometryDevice* mDevice;
 };
 
 bool cGeometryNode::QueryInterface(uint32 id, void** out) {
@@ -119,6 +176,32 @@ const char* cGeometryNode::GetName47(uint32 index) {
 
 const char* cGeometryNode::GetName48(uint32 index) {
     return mNames118[index].GetName();
+}
+
+uint32 cIGeometryRender::Render(uint32 index, void* context, unsigned char hardware, unsigned char flag) {
+    cGeometryElement* element = &reinterpret_cast<cGeometryRenderView*>(this)->mElements[index];
+    cGeometryRenderContext* ctx = reinterpret_cast<cGeometryRenderContext*>(context);
+    uint32 result;
+    if (hardware) {
+        if (flag)
+            ctx->mDevice->Device11(element->mField64);
+        else
+            ctx->mDevice->Device11(element->mField68);
+        result = element->mField70;
+    } else {
+        if (flag) {
+            ctx->mDevice->Device16(element->mField54);
+            if (reinterpret_cast<cGeometryRenderView*>(this)->mField80 && element->mField78)
+                ctx->mDevice->Device17(1, reinterpret_cast<cGeometryRenderView*>(this)->mField80, element->mField78, 0);
+        } else {
+            ctx->mDevice->Device16(element->mField58);
+        }
+        ctx->mDevice->Device17(0, reinterpret_cast<cGeometryRenderView*>(this)->mField7c, element->mField74, 0);
+        ctx->mDevice->Device18(reinterpret_cast<cGeometryRenderView*>(this)->mField78);
+        result = element->mField6c;
+    }
+    ctx->mBatch->Batch32(element->mField4c, element->mField04, result, 0, element->mField00, element->mField50);
+    return result;
 }
 
 }  // namespace nGZSceneGraph
