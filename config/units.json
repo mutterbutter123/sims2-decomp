@@ -29326,8 +29326,14 @@
  "src/TSUI/cTSUICASComponentPetCoatColors.cpp": {
   "category": "game",
   "functions": {
+   "?CategoryNameToText@nTSUICAS@@YAXHPAVcCASCategoryTextSink@1@@Z": "a074ca54",
+   "?CustomContentGroup@nTSUICAS@@YAIXZ": "a0b5d160",
+   "?DescribeOutfit@nTSUICAS@@YAXIII@Z": "a074cb15",
    "?DoMessage@cTSUICASComponentPetCoatColors@nTSUICAS@@UAE_NAAUcGZMessage@@@Z": "a06020c9",
    "?NotifyPanels@cTSUICASComponentPetCoatColors@nTSUICAS@@UAEXI@Z": "a06038d9",
+   "?OnCoatChanged@cTSUICASComponentPetCoatColors@nTSUICAS@@QAEXXZ": "a0602864",
+   "?ProductBadgeImage@nTSUICAS@@YAPAXG@Z": "a074e919",
+   "?RangeOfShape@nTSUICAS@@YAXIPAM0@Z": "a05ffc70",
    "?Shutdown@cTSUICASComponentPetCoatColors@nTSUICAS@@UAE_NXZ": "a0603270",
    "?Update@cTSUICASComponentPetCoatColors@nTSUICAS@@UAE_NI@Z": "a0602ed3"
   },
