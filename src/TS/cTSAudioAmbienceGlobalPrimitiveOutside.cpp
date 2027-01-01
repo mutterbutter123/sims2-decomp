@@ -1,7 +1,14 @@
 // cTSAudioAmbienceGlobalPrimitiveOutside: outside-dependent global ambience value.
+#include <vector>
+
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
 
 // guess: class, member and method names are inferred from behaviour.
+
+struct cCurvePoint {  // guess
+    float mValue[3];
+};
 
 class cITSAudioAmbiencePrimitive : public cIGZUnknown {
 public:
@@ -31,9 +38,14 @@ public:
     cTSAudioAmbienceGlobalPrimitiveOutside();
     virtual ~cTSAudioAmbienceGlobalPrimitiveOutside();
 
-    char mUnknown08[0x18];  // guess
+    uint32 mUnknown08;                            // guess
+    std::vector<cCurvePoint> mCurvePoints;        // guess
+    uint32 mUnknown18;                            // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown1C;      // guess
 };
 
 // guess: stub, needed so that the vtable and deleting destructor are emitted
 // Not matching yet
 cTSAudioAmbienceGlobalPrimitiveOutside::cTSAudioAmbienceGlobalPrimitiveOutside() {}
+
+cTSAudioAmbienceGlobalPrimitiveOutside::~cTSAudioAmbienceGlobalPrimitiveOutside() {}

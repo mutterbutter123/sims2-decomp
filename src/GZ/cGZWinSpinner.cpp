@@ -221,7 +221,7 @@ public:
     virtual void Win131();
     virtual void Win132();
     virtual void Win133();
-    virtual void Win134();
+    virtual bool Win134(long x, long y);
     virtual void Win135();
     virtual void Win136();
     virtual void Win137();
@@ -421,7 +421,7 @@ public:
     bool set_caption_from_value();
     void calc_image_area();
     void requery_area();
-    void HitTestPart(long& part, long x, long y);  // guess
+    bool HitTestPart(long& part, long x, long y);  // guess
 
     uint32 mFlags;  // guess
     long mType;
@@ -829,6 +829,34 @@ bool cGZWinSpinner::set_spinner_flag(long flag, bool value) {
 
 cGZWinSpinner::~cGZWinSpinner() {
     Shutdown();
+}
+
+bool cGZWinSpinner::HitTestPart(long& part, long x, long y) {
+    if (!Win134(x, y)) {
+        part = 0;
+        return false;
+    }
+    int half = GetH() / 2;
+    bool result = true;
+    long type = mType;
+    if (type == 0) {
+        part = (y >= half ? 1 : 0) + 1;
+        return result;
+    }
+    if (type == 1) {
+        if (x < GetW() - mImageWidth) {
+            part = 0;
+            return result;
+        }
+        part = (y >= half ? 1 : 0) + 1;
+        return result;
+    }
+    if (x <= mImageWidth) {
+        part = (y >= half ? 1 : 0) + 1;
+        return result;
+    }
+    part = 0;
+    return result;
 }
 
 bool cGZWinSpinner::OnKeyDown(long key, long modifiers) {
