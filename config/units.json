@@ -963,6 +963,8 @@
   "functions": {
    "?AddRefRecord@cDraw2D@nGZGraphic4@@UAEXI@Z": "a014eec0",
    "?CreateEngine@cDraw2D@nGZGraphic4@@UAE_NPAVcIGZUnknown@@PAPAVcIDraw2DEngine@2@@Z": "a014ea70",
+   "?GetClipOrigin@cDraw2D@nGZGraphic4@@UAEXPAUcSize@2@@Z": "a014e740",
+   "?GetClipRect@cDraw2D@nGZGraphic4@@UAEXPAUcRZRect@@@Z": "a014e6f0",
    "?PushClipRect@cDraw2D@nGZGraphic4@@UAEXIIM@Z": "a01511c0",
    "?QueryInterface@cDraw2D@nGZGraphic4@@UAE_NIPAPAX@Z": "a0151390",
    "?SelectTile@cDraw2D@nGZGraphic4@@UAEXIII@Z": "a014fb10",
@@ -10982,6 +10984,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZStdAdapter.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZStdAdapter@nGZLog@@UAEPAXI@Z": "a0c9ca79"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZStopwatch.cpp": {
   "category": "game",
   "functions": {
@@ -11653,6 +11663,14 @@
    "?SetQuality@cTextureDX@nGZGraphic4@@UAEXM@Z": "a01642a0",
    "?SurvivesModeChange@cTextureDX@nGZGraphic4@@UAE_NXZ": "a0164530",
    "?SurvivesReset@cTextureDX@nGZGraphic4@@UAE_NXZ": "a0164440"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/GZ/cTranslatedSphereShape.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTranslatedSphereShape@nGZCompGeom@@UAEPAXI@Z": "a0192120"
   },
   "locals": {},
   "profile": "cpp"
@@ -13684,7 +13702,9 @@
    "?AddRequest@cPathPlanner@nPathPlanner@@UAE_NPAX@Z": "a0203660",
    "?FindStep@cPathPlanner@nPathPlanner@@UAE_NHH@Z": "a02036a0",
    "?HasRoute@cPathPlanner@nPathPlanner@@UAE_NHH@Z": "a01fef90",
+   "?IsValidLevel@cPathPlanner@nPathPlanner@@UAE_NH@Z": "a01ffc40",
    "?Refresh@cPathPlanner@nPathPlanner@@UAEXXZ": "a0203a10",
+   "?Release@cPathPlanner@nPathPlanner@@UAEIXZ": "a0203450",
    "?Reset@cPathPlanner@nPathPlanner@@UAEXXZ": "a0203a50",
    "?SegmentBlocked@cPathPlanner@nPathPlanner@@UAEXPAXABUcPathLocation@2@ABUcPathPoint@2@M@Z": "a01ffc60",
    "?SetPoints@cPathPlanner@nPathPlanner@@UAEXMMMMHHMM@Z": "a01ff810",
@@ -25493,6 +25513,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolDebug.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolDebug@@UAEPAXI@Z": "a0684637"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolElevator.cpp": {
   "category": "game",
   "functions": {
@@ -25679,6 +25707,14 @@
    "__ehhandler$?OnRelease@cTSUserToolFireplace@@UAEXABUcTSLocation@@@Z": "a0d58e41",
    "__ehhandler$?UpdateTileOutlines@cTSUserToolFireplace@@QAEXXZ": "a0d1b5b4"
   },
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSUserToolFlattenLot.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolFlattenLot@@UAEPAXI@Z": "a06abab4"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolFloorLevel.cpp": {
@@ -26199,6 +26235,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolSelectSim.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolSelectSim@@UAEPAXI@Z": "a068b4da"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolSledgeHammer.cpp": {
   "category": "game",
   "functions": {
@@ -26601,6 +26645,14 @@
    "?CommitSelf@cTSUserToolUndoableRoof@@UAEIXZ": "a06be34f",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Tidy@?$vector@UcRoofChange@@V?$allocator@UcRoofChange@@@std@@@std@@AAEXXZ": "a06becbb"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSUserToolUndoableRoofAngle.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolUndoableRoofAngle@@UAEPAXI@Z": "a06c0cc9"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -42087,6 +42139,8 @@
  "src/sg/cTagExtension.cpp": {
   "category": "game",
   "functions": {
+   "??1cTagExtension@nGZSceneGraph@@UAE@XZ": "a0a96390",
+   "??_GcTagExtension@nGZSceneGraph@@UAEPAXI@Z": "a0a963f0",
    "?Read@cTagExtension@nGZSceneGraph@@UAEXAAVcSGReader@@@Z": "a0a965a0",
    "?Write@cTagExtension@nGZSceneGraph@@UAEXAAVcSGStream@@@Z": "a0a968a0"
   },
