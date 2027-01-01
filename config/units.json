@@ -27766,6 +27766,14 @@
   },
   "profile": "cpp"
  },
+ "src/TSSG/cPagodaGableRoof.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcPagodaGableRoof@nTSSG@@UAEPAXI@Z": "a03d4790"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSSG/cPagodaGableRoofSnow.cpp": {
   "category": "game",
   "functions": {
