@@ -645,6 +645,16 @@
   },
   "profile": "cpp_size"
  },
+ "src/GZ/cDeviceEnumDX.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetAdapterIdentifier@cDeviceEnumDX@nGZGraphic4@@UAEXPAX@Z": "a0177fc0",
+   "?GetCaps@cDeviceEnumDX@nGZGraphic4@@UAEPAUcDeviceCaps@@_N@Z": "a0178010",
+   "?QueryInterface@cDeviceEnumDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a0178af0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cFreshCell.cpp": {
   "category": "game",
   "functions": {
@@ -10673,6 +10683,25 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cStaticVertexIndexArrayDX.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cStaticVertexIndexArrayDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a0166c10",
+   "?SurvivesModeChange@cStaticVertexIndexArrayDX@nGZGraphic4@@UAE_NXZ": "a0167120"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/GZ/cVertexDeclarationDX.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetMemorySize@cVertexDeclarationDX@nGZGraphic4@@UAEIXZ": "a016e910",
+   "?QueryInterface@cVertexDeclarationDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a016e810",
+   "?ReleaseResource@cVertexDeclarationDX@nGZGraphic4@@UAEXXZ": "a016e8b0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cWaveXA.cpp": {
   "category": "game",
   "functions": {
@@ -11806,6 +11835,15 @@
   },
   "locals": {},
   "profile": "cpp_size"
+ },
+ "src/TS/cGlassGableRoofType.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGlassGableRoofType@nTSWorld@@UAEPAXI@Z": "a07f5cd0",
+   "?vf20@cGlassGableRoofType@nTSWorld@@UAEMHH@Z": "a07f7c20"
+  },
+  "locals": {},
+  "profile": "cpp"
  },
  "src/TS/cGraphicsCheats.cpp": {
   "category": "game",
@@ -13428,6 +13466,7 @@
   "category": "game",
   "functions": {
    "??_GcTSAudioAmbienceGlobalPrimitiveIsHailingLight@@UAEPAXI@Z": "a0234e00",
+   "??_GcTSAudioAmbienceGlobalPrimitiveIsSpring@@UAEPAXI@Z": "a0235050",
    "?Create@cTSAudioAmbienceGlobalPrimitiveInCAS@@SAPAV1@XZ": "a02351e1",
    "?Create@cTSAudioAmbienceGlobalPrimitiveInLot@@SAPAV1@XZ": "a0235227",
    "?Create@cTSAudioAmbienceGlobalPrimitiveInNeighborhood@@SAPAV1@XZ": "a023526d",
@@ -13466,7 +13505,8 @@
    "?Create@cTSAudioAmbiencePartitionPrimitiveIsOutside@@SAPAV1@XZ": "a0234a7e",
    "?Create@cTSAudioAmbiencePartitionPrimitiveIsTombstone@@SAPAV1@XZ": "a0234ac4",
    "?Create@cTSAudioAmbiencePartitionPrimitiveIsWater@@SAPAV1@XZ": "a0234b0a",
-   "?GetValue@cTSAudioAmbienceGlobalPrimitiveIsHailingLight@@UAEMXZ": "a0235eae"
+   "?GetValue@cTSAudioAmbienceGlobalPrimitiveIsHailingLight@@UAEMXZ": "a0235eae",
+   "?GetValue@cTSAudioAmbienceGlobalPrimitiveIsSpring@@UAEMXZ": "a0236187"
   },
   "locals": {
    "__ehhandler$?Create@cTSAudioAmbienceGlobalPrimitiveInCAS@@SAPAV1@XZ": "a0d21dbf",
@@ -14350,7 +14390,12 @@
    "?GetMixerVolume@cTSAudioSoundManager@@UAEMXZ": "a021a206",
    "?GetServiceID@cTSAudioSoundManager@@UAEIXZ": "a021a225",
    "?GetServicePriority@cTSAudioSoundManager@@QAEIXZ": "a021a22b",
+   "?HandleRequest19@cTSAudioSoundManager@@QAE_NIM@Z": "a0220062",
    "?HandleRequest33@cTSAudioSoundManager@@QAE_NI@Z": "a021db90",
+   "?HandleRequest46@cTSAudioSoundManager@@QAEXIM@Z": "a02201f9",
+   "?HandleRequest47@cTSAudioSoundManager@@QAEXIM@Z": "a02200ae",
+   "?HandleRequest48@cTSAudioSoundManager@@QAEXIM@Z": "a02207ea",
+   "?HandleRequest49@cTSAudioSoundManager@@QAEXIM@Z": "a02207ac",
    "?HandleRequest52@cTSAudioSoundManager@@QAEXI@Z": "a021ff2c",
    "?NewInstanceId@cTSAudioSoundManager@@UAEIXZ": "a021a1bd",
    "?PostEvent@cTSAudioSoundManager@@UAEXPAVcITSAudioEvent@@@Z": "a021b0a9",
@@ -14371,12 +14416,15 @@
    "?Request52@cTSAudioSoundManager@@UAEXI@Z": "a021b65d",
    "?Request53@cTSAudioSoundManager@@UAEX_N@Z": "a021c2f9",
    "?SetSpeakerModeName@cTSAudioSoundManager@@UAEXABVcIGZString@@@Z": "a021be44",
-   "?Update@cTSAudioSoundManager@@UAEXJ@Z": "a021d15c"
+   "?Update@cTSAudioSoundManager@@UAEXJ@Z": "a021d15c",
+   "?UpdateAllSounds@cTSAudioSoundManager@@QAEXJ@Z": "a0222147"
   },
   "locals": {
    "__ehhandler$??_G?$cRefHolder@VcITSAudioEvent@@@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?DoCompletionFunction@cTSAudioSoundManager@@UAEXPAVcIGZSnd@@@Z": "a0d20589",
    "__ehhandler$?HandleRequest33@cTSAudioSoundManager@@QAE_NI@Z": "a0d1ff9d",
+   "__ehhandler$?HandleRequest46@cTSAudioSoundManager@@QAEXIM@Z": "a0d1ff9d",
+   "__ehhandler$?HandleRequest47@cTSAudioSoundManager@@QAEXIM@Z": "a0d1ff9d",
    "__ehhandler$?PostEvent@cTSAudioSoundManager@@UAEXPAVcITSAudioEvent@@@Z": "a0d1ff9d",
    "__ehhandler$?Request19@cTSAudioSoundManager@@UAEXIM@Z": "a0d1ff12",
    "__ehhandler$?Request33@cTSAudioSoundManager@@UAEXI@Z": "a0d1ff12",
@@ -14648,6 +14696,15 @@
    "?SetCacheableTemps@cTSBehaviorTree@@UAEXE@Z": "a046e0d0",
    "?SetLocalsCount@cTSBehaviorTree@@UAEXE@Z": "a046e150",
    "?SetParameterCount@cTSBehaviorTree@@UAEXE@Z": "a046e260"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cTSBinInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSBinInfo@nTSCASCore@@UAE_NIPAPAX@Z": "a0b8dd50",
+   "?Release@cTSBinInfo@nTSCASCore@@UAEIXZ": "a0b8fd60"
   },
   "locals": {},
   "profile": "cpp"
@@ -20140,6 +20197,7 @@
  "src/TS/cTSProductDtors.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??0cITSProductDeckFoundation@@QAE@XZ": "a0c22e64",
    "??0cITSProductFireplace@@QAE@XZ": "a0c23bce",
    "??0cITSProductModularStairs@@QAE@XZ": "a0c23766",
@@ -20150,6 +20208,7 @@
    "??0cITSProductRoofPattern@@QAE@XZ": "a0c1652a",
    "??0cITSProductTerrainPaint@@QAE@XZ": "a0c16048",
    "??0cITSProductTerrainSculptBrush@@QAE@XZ": "a0c20ca0",
+   "??1cTSProductNeighborhoodObject@@UAE@XZ": "a0c16cbb",
    "??1cTSProductPartition@@UAE@XZ": "a0c1fdcb",
    "??_GcTSProductDeckFoundation@@UAEPAXI@Z": "a0c230ad",
    "??_GcTSProductFence@@UAEPAXI@Z": "a0c15ad9",
@@ -20190,7 +20249,9 @@
    "?QueryInterface@cTSProductTerrainPaint@@UAE_NIPAPAX@Z": "a0c16367",
    "?QueryInterface@cTSProductTerrainSculptBrush@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a0c21010",
    "?QueryInterface@cTSProductTerrainSculptBrush@@UAE_NIPAPAX@Z": "a0c21018",
-   "?QueryInterface@cTSProductUserToolProxy@@UAE_NIPAPAX@Z": "a0c24dcb"
+   "?QueryInterface@cTSProductUserToolProxy@@UAE_NIPAPAX@Z": "a0c24dcb",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -25059,6 +25120,27 @@
   },
   "profile": "cpp"
  },
+ "src/TSSG/cAnimatable.cpp": {
+  "category": "game",
+  "functions": {
+   "?RefreshQueueNodes@cAnimatable@nTSSG@@UAEXXZ": "a0274200",
+   "?SendEvent@cAnimatable@nTSSG@@UAEXPAX@Z": "a0276060"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/TSSG/cIgnoreRenderGroupsVisibilityQueryFilter.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcIgnoreRenderGroupsVisibilityQueryFilter@nTSSG@@UAEPAXI@Z": "a0257f00",
+   "?Accept@cIgnoreRenderGroupsVisibilityQueryFilter@nTSSG@@UAE_NPAX0@Z": "a0267660",
+   "?QueryInterface@cIgnoreRenderGroupsVisibilityQueryFilter@nTSSG@@UAE_NIPAPAX@Z": "a0263950"
+  },
+  "locals": {
+   "__ehhandler$?Accept@cIgnoreRenderGroupsVisibilityQueryFilter@nTSSG@@UAE_NPAX0@Z": "a0d190bd"
+  },
+  "profile": "cpp"
+ },
  "src/TSSG/cTSSGAnimFactories.cpp": {
   "category": "game",
   "functions": {
@@ -26158,6 +26240,11 @@
   "category": "game",
   "functions": {
    "?ChangeListedPartFlags@cTSUICASComponent@nTSUICAS@@UAEXI_N@Z": "a07592cd",
+   "?FilterMessage@cTSUICASComponent@nTSUICAS@@UAE_NPAVcIGZUnknown@@PAX@Z": "a075739a",
+   "?GetListedPartFlags@cITSUICASComponent@nTSUICAS@@UAEIXZ": "a07576d8",
+   "?GetText@cITSUICASComponent@nTSUICAS@@UAE_NPAVcRZCallbackTimer@2@PAVcTextReceiver@2@@Z": "a0757ee4",
+   "?NotifyPanels@cITSUICASComponent@nTSUICAS@@UAEXI@Z": "a07594a3",
+   "?OnCollectionSelected@cTSUICASComponent@nTSUICAS@@UAEXI@Z": "a075843e",
    "?QueryInterface@cTSUICASComponent@nTSUICAS@@UAE_NIPAPAX@Z": "a075907f",
    "?QueryInterface@cTSUICASComponentAccessories@nTSUICAS@@UAE_NIPAPAX@Z": "a05f1471",
    "?QueryInterface@cTSUICASComponentArchetypes@nTSUICAS@@UAE_NIPAPAX@Z": "a05f67bc",
@@ -26171,9 +26258,12 @@
    "?QueryInterface@cTSUICASComponentPersonality@nTSUICAS@@UAE_NIPAPAX@Z": "a05ee467",
    "?QueryInterface@cTSUICASComponentPetCoatColors@nTSUICAS@@UAE_NIPAPAX@Z": "a0602f00",
    "?QueryInterface@cTSUICASComponentPetGenetics@nTSUICAS@@UAE_NIPAPAX@Z": "a0600f33",
-   "?QueryInterface@cTSUICASComponentSimBin@nTSUICAS@@UAE_NIPAPAX@Z": "a05f1f44"
+   "?QueryInterface@cTSUICASComponentSimBin@nTSUICAS@@UAE_NIPAPAX@Z": "a05f1f44",
+   "?Shutdown@cITSUICASComponent@nTSUICAS@@UAE_NXZ": "a075935c"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?FilterMessage@cTSUICASComponent@nTSUICAS@@UAE_NPAVcIGZUnknown@@PAX@Z": "a0d4bd6d"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSUICASComponentPetCoatLayerEntry.cpp": {
@@ -26203,6 +26293,17 @@
    "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402"
   },
   "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSUICASComponentPetCoatLayersGrid.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUICASComponentPetCoatLayersGrid@nTSUICAS@@UAEPAXI@Z": "a0601eb5",
+   "?CreateThumbnail@cTSUICASComponentPetCoatLayersGrid@nTSUICAS@@UAEPAXXZ": "a0602092"
+  },
+  "locals": {
+   "__ehhandler$?CreateThumbnail@cTSUICASComponentPetCoatLayersGrid@nTSUICAS@@UAEPAXXZ": "a0d2226f"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSUICollegeMajorInfo.cpp": {
@@ -35155,6 +35256,18 @@
    "__ehhandler$?DoMessage@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZMessage2@@@Z": "a0d20bad",
    "__ehhandler$?onAttach@cTSWinProcViewPhotoAlbum@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d5ed15"
   },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSWinProcViewStoryAlbum.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcViewStoryAlbum@nTSUI@@UAEPAXI@Z": "a060e9df",
+   "?Hide@cTSWinProcViewStoryAlbum@nTSUI@@UAE_NXZ": "a060fa4d",
+   "?OnCommand@cTSWinProcViewStoryAlbum@nTSUI@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0611ad9",
+   "?QueryInterface@cTSWinProcViewStoryAlbum@nTSUI@@UAE_NIPAPAX@Z": "a060fb29",
+   "?RemoveWindow@cTSWinProcViewStoryAlbum@nTSUI@@UAE_NXZ": "a060f295"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcWallChooser.cpp": {

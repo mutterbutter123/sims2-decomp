@@ -189,8 +189,8 @@ public:
     virtual void Snd20();
     virtual void Snd21();
     virtual void Snd22();
-    virtual void Snd23();
-    virtual void Snd24();
+    virtual void SetLowPassLevel(float value);   // guess
+    virtual void SetHighPassLevel(float value);  // guess
     virtual void Snd25();
     virtual void Snd26();
     virtual void Snd27();
@@ -199,7 +199,7 @@ public:
     virtual void Snd30();
     virtual void Snd31();
     virtual void Snd32();
-    virtual void Snd33();
+    virtual uint32 GetSoundId();  // guess
     virtual void Snd34();
     virtual void Snd35();
     virtual uint32 GetGroupIndex();  // guess
@@ -399,7 +399,7 @@ public:
     void DispatchDelayedEvents();       // guess
     void UpdateAllSounds(long elapsed);  // guess
     bool HandleRequest33(uint32 value);  // guess
-    void HandleRequest19(uint32 value, float amount);  // guess
+    bool HandleRequest19(uint32 value, float amount);  // guess
     void HandleRequest44(uint32 value, float amount);  // guess
     void HandleRequest46(uint32 value, float amount);  // guess
     void HandleRequest47(uint32 value, float amount);  // guess
@@ -876,4 +876,69 @@ float cTSAudioSoundManager::Get340() {
 
 uint32 cTSAudioSoundManager::Get344() {
     return mUnknown33c[2];  // guess
+}
+
+bool cTSAudioSoundManager::HandleRequest19(uint32 value, float amount) {
+    if (value >= 9) return false;
+    mGroupVolumes[value] = amount;
+    if (value != 0) {
+        if (value == 4)
+            mGroupVolumes[3] = amount;
+    } else {
+        mGroupVolumes[5] = amount;
+        mGroupVolumes[7] = amount;
+        mGroupVolumes[8] = amount;
+    }
+    return true;
+}
+
+void cTSAudioSoundManager::HandleRequest46(uint32 value, float amount) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(value);
+    if (it == mSoundMap.end()) return;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->SetLowPassLevel(amount);
+}
+
+void cTSAudioSoundManager::HandleRequest47(uint32 value, float amount) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(value);
+    if (it == mSoundMap.end()) return;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->SetHighPassLevel(amount);
+}
+
+void cTSAudioSoundManager::HandleRequest48(uint32 value, float amount) {
+    for (cIGZSnd* sound : mSounds) {
+        if (sound->GetSoundId() == value)
+            sound->SetLowPassLevel(amount);
+    }
+}
+
+void cTSAudioSoundManager::HandleRequest49(uint32 value, float amount) {
+    for (cIGZSnd* sound : mSounds) {
+        if (sound->GetSoundId() == value)
+            sound->SetHighPassLevel(amount);
+    }
+}
+
+void cTSAudioSoundManager::UpdateAllSounds(long elapsed) {
+    mUpdateDepth++;
+    mUpdateCount = 0;
+    mWaitingCount = 0;
+    mPlayingCount = 0;
+    for (int i = 0; i < 9; i++) mGroupCounts[i] = 0;
+    for (cIGZSnd* sound : mSounds) {
+        sound->Update(elapsed);
+        if (sound->GetState() != 0) continue;
+        if (!sound->IsAudible()) continue;
+        if (sound->IsExcluded(-1)) continue;
+        mUpdateCount++;
+        if (sound->IsAllowed(9)) {
+            mPlayingCount++;
+        } else {
+            mWaitingCount++;
+            long group = sound->GetGroupIndex();
+            mGroupCounts[group]++;
+        }
+    }
+    mUpdateDepth--;
 }
