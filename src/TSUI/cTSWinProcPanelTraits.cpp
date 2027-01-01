@@ -1,9 +1,11 @@
 // cTSWinProcPanelTraits: the personality traits sub-panel of the control panel.
+#include <map>
 #include "cRZAutoRefCount.h"
 #include "cGZMessage.h"
 #include "cIGZMessage2.h"
 #include "cWinPtr.h"
 #include "cIGZWin.h"
+#include "cRZRect.h"
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
@@ -55,6 +57,7 @@ public:
 
 class cTSWinProcUCPSubPanel : public cRZWinProc4, public cITSWinProcUCPSubPanel {  // guess
 public:
+    cTSWinProcUCPSubPanel();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -70,16 +73,27 @@ class cIGZMessage2;
 class cTSSimulator;
 class cTerrainMessageRegistration {
 public:
+    cTerrainMessageRegistration();  // guess
+    ~cTerrainMessageRegistration();  // guess
     void Attach(cIGZMessageTarget2* target, int flags);
     void RemoveAll(cIGZMessageTarget2* target, int flags);
+    void NeedsNotification(uint32 id);  // guess
     uint32 mData[2];
 };
 
-class cUIDragHelper {  // guess
+class cUIDragHelperBase {  // guess
+public:
+    cUIDragHelperBase();  // guess
+    virtual void Attach(int flags, cIGZWin* window);  // guess
+    virtual void Detach(int flags, cIGZWin* window);  // guess
+    std::map<short, short> mMap;                      // guess
+};
+
+class cUIDragHelper : public cUIDragHelperBase {  // guess
 public:
     virtual void Attach(int flags, cIGZWin* window);  // guess
     virtual void Detach(int flags, cIGZWin* window);  // guess
-    uint32 mData[2];
+    void ListenForWindowMessage(uint32 id);           // guess
 };
 
 class cITSSimObject {  // guess
@@ -174,6 +188,8 @@ public:
     virtual void Person06();
     virtual void Person07();
     virtual cITSSimObject* GetSimObject();  // guess
+    virtual void Person09();
+    virtual short GetParam(uint32 id, int flags);  // guess
 };
 
 class cIGZMessage2Standard : public cIGZUnknown {  // guess
@@ -187,18 +203,107 @@ public:
     virtual long GetData();  // guess
 };
 
-class cITSPanelPopupWindow {  // guess
+class cITSAnimation {  // guess
 public:
-    virtual void Popup00();
-    virtual void Popup01();
-    virtual void Popup02();
-    virtual void Popup03();
-    virtual void Close();  // guess
+    virtual void Animation00();
+    virtual void Animation01();
+    virtual void Animation02();
+    virtual bool Init();  // guess
+    virtual void Stop();  // guess
+    virtual void Hide();  // guess
+    virtual void Show();  // guess
+    virtual void Animation07();
+    virtual void Animation08();
+    virtual void SetParent(cIGZWin* parent);  // guess
+    virtual void SetArea(const cRZRect& area);  // guess
 };
 
-class cITSPanelPopup : public cIGZUnknown {  // guess
+class cITSAnimationOwner : public cIGZUnknown {  // guess
 public:
-    virtual cITSPanelPopupWindow* GetWindow();  // guess
+    virtual cITSAnimation* GetAnimation();  // guess
+    virtual void SetPerson(cITSPerson* person);  // guess
+};
+
+// The two sign widgets UpdateSign finds under children 0x1006 and 0x1007.
+// Their vtable layouts are guessed from the calls UpdateSign makes.
+class cITSWinProcSign1 : public cIGZUnknown {  // guess
+public:
+    virtual void Sign1_03();  // guess
+    virtual void SetSign(int value);  // guess
+};
+
+class cITSWinProcSign2 : public cIGZUnknown {  // guess
+public:
+    virtual void Sign2_03();  // guess
+    virtual void Sign2_04();  // guess
+    virtual void Sign2_05();  // guess
+    virtual void Sign2_06();  // guess
+    virtual void Sign2_07();  // guess
+    virtual void Sign2_08();  // guess
+    virtual void Sign2_09();  // guess
+    virtual void Sign2_10();  // guess
+    virtual void Sign2_11();  // guess
+    virtual void Sign2_12();  // guess
+    virtual void Sign2_13();  // guess
+    virtual void Sign2_14();  // guess
+    virtual void Sign2_15();  // guess
+    virtual void Sign2_16();  // guess
+    virtual void Sign2_17();  // guess
+    virtual void Sign2_18();  // guess
+    virtual void Sign2_19();  // guess
+    virtual void Sign2_20();  // guess
+    virtual void Sign2_21();  // guess
+    virtual void Sign2_22();  // guess
+    virtual void Sign2_23();  // guess
+    virtual void Sign2_24();  // guess
+    virtual void Sign2_25();  // guess
+    virtual void Sign2_26();  // guess
+    virtual void Sign2_27();  // guess
+    virtual void Sign2_28();  // guess
+    virtual void Sign2_29();  // guess
+    virtual void Sign2_30();  // guess
+    virtual void Sign2_31();  // guess
+    virtual void Sign2_32();  // guess
+    virtual void Sign2_33();  // guess
+    virtual void Sign2_34();  // guess
+    virtual void SetSign2(int value);  // guess
+};
+
+// The biography popup; its cITSAnimationOwner base sits at offset 0x90,
+// which is why ShowBiography adjusts the new'd pointer by 0x90. The
+// constructor is declared but not defined here: the game's code provides it.
+class cTSWinProcPopupStub : public cIGZUnknown {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    char mPopupData[0x8c];  // guess
+};
+
+class cTSWinProcSimBioPopup : public cTSWinProcPopupStub, public cITSAnimationOwner {  // guess
+public:
+    cTSWinProcSimBioPopup();  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual cITSAnimation* GetAnimation();  // guess
+    virtual void SetPerson(cITSPerson* person);  // guess
+    uint32 mUnknown94[3];  // guess
+};
+
+// Holds one reference for as long as it lives.
+template <class T>
+class cRefLocal {  // guess
+public:
+    cRefLocal(T* ptr = 0) : mPtr(ptr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    ~cRefLocal() {
+        if (mPtr) mPtr->Release();
+    }
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
+    T* mPtr;
 };
 
 class cITSCatalogOwner;
@@ -206,16 +311,30 @@ bool CheckOwnerTree(cITSCatalogOwner* owner);  // guess
 
 class cTSTraitButtons {  // guess
 public:
+    cTSTraitButtons();  // guess
+    ~cTSTraitButtons();  // guess
     virtual void Buttons00();
     void Init(cIGZWin* window, uint32 id);  // guess
     void Clear();                           // guess
+    void ShowTraits(cITSPerson* person);    // guess
     char mData[0x14];                       // guess
+};
+
+// One element of the trait-bar array in cTSTraitBars; its constructor and
+// destructor live in the game's code (0xa065c5b4 / 0xa065c6ec).
+class cTSTraitBar {  // guess
+public:
+    cTSTraitBar();   // guess
+    ~cTSTraitBar();  // guess
+    char mData[0x24];  // guess
 };
 
 class cTSTraitBars {  // guess
 public:
     void Init();  // guess
-    char mData[0x1d4];  // guess
+    int GetSign1(short value);  // guess
+    int GetSign2(short value);  // guess
+    cTSTraitBar mBars[13];    // guess
 };
 
 class cITSWinProcPanelTraits : public cIGZUnknown {};  // guess
@@ -236,21 +355,24 @@ public:
     virtual void RefreshPanel();
     virtual bool DoMessage(cIGZMessage2* message);
 
-    cUIDragHelper mDragHelper;                  // guess
-    cTerrainMessageRegistration mRegistration;  // guess
-    cTSTraitButtons mButtons;             // guess
-    cWinPtr<cITSPerson> mPerson;                // guess
-    cRZAutoRefCount<cITSPanelPopup> mBioPopup;  // guess
-    cTSTraitBars mTraitBars;                    // guess
+    cUIDragHelper mDragHelper;                      // guess
+    cTerrainMessageRegistration mRegistration;      // guess
+    cTSTraitButtons mButtons;                       // guess
+    cWinPtr<cITSPerson> mPerson;                    // guess
+    cRZAutoRefCount<cITSAnimationOwner> mBioPopup;  // guess
+    cTSTraitBars mTraitBars;                        // guess
 
-    void HideBioPopup();   // guess
-    void ShowBioPopup();   // guess
     void HideBiography();  // guess
+    void ShowBiography();  // guess
+    void ShowTraits();     // guess
     void UpdateSign();     // guess
     bool UpdateTraits();   // guess
 };
 
-cTSWinProcPanelTraits::cTSWinProcPanelTraits() {}  // guess
+cTSWinProcPanelTraits::cTSWinProcPanelTraits() {
+    mDragHelper.ListenForWindowMessage(0x114a895b);
+    mRegistration.NeedsNotification(0x82);
+}
 
 cTSWinProcPanelTraits::~cTSWinProcPanelTraits() {}
 
@@ -272,7 +394,8 @@ bool cTSWinProcPanelTraits::QueryInterface(uint32 id, void** out) {
 
 bool cTSWinProcPanelTraits::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (CheckOwnerTree((cITSCatalogOwner*)window) && message.mType == 0x114a895b) {
-        HideBioPopup();
+        // The game refreshes the trait buttons here, it does not hide the biography popup.
+        ShowTraits();
         return true;
     }
     return cTSWinProcUCPSubPanel::DoWinProcMessage(window, message);
@@ -293,7 +416,7 @@ bool cTSWinProcPanelTraits::Shutdown(cIGZWin* window, cGZMessage& message) {
     mPerson = 0;
     mButtons.Clear();
     if (mBioPopup) {
-        mBioPopup->GetWindow()->Close();
+        mBioPopup->GetAnimation()->Stop();
         mBioPopup = 0;
     }
     mDragHelper.Detach(0, window);
@@ -303,7 +426,7 @@ bool cTSWinProcPanelTraits::Shutdown(cIGZWin* window, cGZMessage& message) {
 
 bool cTSWinProcPanelTraits::onCommand(cIGZWin* window, cGZMessage& message) {
     if (message.mData1 == 0x287259f6 && message.mData2 == 0x100d) {
-        ShowBioPopup();
+        ShowBiography();
         return true;
     }
     return false;
@@ -322,13 +445,49 @@ bool cTSWinProcPanelTraits::DoMessage(cIGZMessage2* message) {
     return true;
 }
 
+void cTSWinProcPanelTraits::HideBiography() {
+    if (mBioPopup) mBioPopup->GetAnimation()->Hide();
+}
+
+// The existing symbol name is a guess. This opens the biography popup.
+// Not matching yet
+void cTSWinProcPanelTraits::ShowBiography() {
+    if (!GetWin() || !mPerson) return;
+    if (!mBioPopup) {
+        mBioPopup = new cTSWinProcSimBioPopup;
+        if (mBioPopup && !mBioPopup->GetAnimation()->Init())
+            mBioPopup = 0;
+    }
+    if (!mBioPopup) return;
+    cRefLocal<cIGZWin> button(GetWin()->GetChildByID(0x100d));
+    if (button) mBioPopup->GetAnimation()->SetArea(button->GetScreenArea());
+    mBioPopup->SetPerson(mPerson);
+    mBioPopup->GetAnimation()->SetParent(GetWin());
+    mBioPopup->GetAnimation()->Show();
+}
+
+// The existing symbol name is a guess. This updates the sign bars of the selected sim.
+// Not matching yet
+void cTSWinProcPanelTraits::UpdateSign() {
+    if (!GetWin() || !mPerson) return;
+    short value = mPerson->GetParam(0x46, 1);
+    cRZAutoRefCount<cITSWinProcSign1> bar1;
+    if (GetWin()->GetChildAs(0x1006, 0xc12cea13, (void**)bar1.AsPPObj())) {
+        bar1->SetSign(mTraitBars.GetSign1(value));
+    }
+    cRZAutoRefCount<cITSWinProcSign2> bar2;
+    if (GetWin()->GetChildAs(0x1007, 0x8810, (void**)bar2.AsPPObj())) {
+        bar2->SetSign2(mTraitBars.GetSign2(value));
+    }
+}
+
 bool cTSWinProcPanelTraits::UpdateTraits() {
     cIGZSimManager* manager = GetSimManager();
     if (manager) {
         cITSSelectedPerson* selected = manager->GetSelectedPersonSource();
         if (selected) mPerson = selected->GetSelectedPerson();
     }
-    HideBioPopup();
+    ShowTraits();
     UpdateSign();
     HideBiography();
     return true;

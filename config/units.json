@@ -36373,9 +36373,11 @@
  "src/TSUI/cTSWinProcPanelTraits.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcPanelTraits@@QAE@XZ": "a078bc6c",
    "??_GcTSWinProcPanelTraits@@UAEPAXI@Z": "a078bdd5",
    "?DoMessage@cTSWinProcPanelTraits@@UAE_NPAVcIGZMessage2@@@Z": "a078bdf7",
    "?DoWinProcMessage@cTSWinProcPanelTraits@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a078beac",
+   "?HideBiography@cTSWinProcPanelTraits@@QAEXXZ": "a078bee4",
    "?Init@cTSWinProcPanelTraits@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a078c22e",
    "?QueryInterface@cTSWinProcPanelTraits@@UAE_NIPAPAX@Z": "a078bf44",
    "?QueryInterface@cTSWinProcPanelTraits@@W7AE_NIPAPAX@Z": "a078bf90",
@@ -36387,6 +36389,7 @@
    "?onCommand@cTSWinProcPanelTraits@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a078c29c"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcPanelTraits@@QAE@XZ": "a0d674fb",
    "__ehhandler$?DoMessage@cTSWinProcPanelTraits@@UAE_NPAVcIGZMessage2@@@Z": "a0d2101d"
   },
   "profile": "cpp_size"
