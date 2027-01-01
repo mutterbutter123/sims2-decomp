@@ -410,42 +410,4 @@ void OrderRoofCorners(float* a, float* b, float* o1, float* o2, float* o3,
     }
 }
 
-// Roof tile classification helpers (names/signatures guessed). The game keeps
-// an explicit "return 0" block that materializes zero in a different register
-// at each site, and its diagonal cases store in address order while 14.40
-// reorders the float stores by value-readiness; MSVC 14.40 also merges and
-// if-converts some of the zero blocks. None of that can be spelled from
-// source, so these cannot be matched byte for byte. The matching-signature
-// versions live in this file's neighbours (cHalfHippedRoofType.cpp); the
-// guesses below are left unregistered.
-
-// Not matching yet
-unsigned char __cdecl MansardHipEdges(int x, int y, int w, int h) {  // guess
-    int m = (w >> 1) < (h >> 1) ? (w >> 1) : (h >> 1);
-    m -= 1;
-    if (m > 7)
-        m = 7;
-    if (m == 0)
-        m = 1;
-    if (x > (unsigned)m) {
-        int e = w - x - 1;
-        if (y <= (unsigned)m) {
-            if (y == e)
-                return 9;
-            return 0;
-        }
-        if (e == h - y - 1)
-            return e <= 7 ? 5 : 0;
-        return 0;
-    }
-    if (y > (unsigned)m) {
-        if (x == h - y - 1)
-            return 6;
-        return 0;
-    }
-    if (x == y)
-        return 10;
-    return 0;
-}
-
 }  // namespace nTSWorld
