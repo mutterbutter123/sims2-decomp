@@ -137,6 +137,8 @@ cITSUIThumbnailFactory* cTSUIThumbnailFactoryWallPattern::Create() {
 
 cTSUIThumbnailFactoryTerrainPattern::cTSUIThumbnailFactoryTerrainPattern() {}
 
+cTSUIThumbnailFactoryTerrainPattern::~cTSUIThumbnailFactoryTerrainPattern() {}
+
 cTSUIThumbnailFactoryRoofPattern::cTSUIThumbnailFactoryRoofPattern() {}
 
 cTSUIThumbnailFactoryModularStairs::cTSUIThumbnailFactoryModularStairs() {}
