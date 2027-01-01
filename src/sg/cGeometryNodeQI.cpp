@@ -426,3 +426,24 @@ bool nTSSG::cAwningGeometryNode::QueryInterface(uint32 id, void** out) {
     AddRef();
     return true;
 }
+
+// Type records: each class returns its name, resource ID and version.
+namespace nTSSG {
+
+cResourceTypeInfo cRugGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cRugGeometryNode"), 0x2f5e4ee0, 1);
+}
+
+cResourceTypeInfo cCurvedPoolGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cCurvedPoolGeometryNode"), 0x916df106, 1);
+}
+
+cResourceTypeInfo cTerrainCutoutObjectGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cTerrainCutoutObjectGeometryNode"), 0x71883050, 1);
+}
+
+cResourceTypeInfo cAwningGeometryNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cAwningGeometryNode"), 0x904d1b6a, 1);
+}
+
+}  // namespace nTSSG
