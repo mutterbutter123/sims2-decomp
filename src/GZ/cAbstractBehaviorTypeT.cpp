@@ -1,4 +1,5 @@
 #include "cAbstractBehaviorTypeTImpl.h"
+#include "cIDeviceDX.h"
 #include "cIGeometryNode.h"
 #include "cIObjectV.h"
 
@@ -36,43 +37,6 @@ public:
     virtual void Draw2D40();
     virtual void Draw2D41();
     virtual void Draw2D42();
-};
-class cIDeviceDX : public nGZEvent::cIAbstractBehaviorType {
-public:
-    virtual void DeviceDX15();
-    virtual void DeviceDX16();
-    virtual void DeviceDX17();
-    virtual void DeviceDX18();
-    virtual void DeviceDX19();
-    virtual void DeviceDX20();
-    virtual void DeviceDX21();
-    virtual void DeviceDX22();
-    virtual void DeviceDX23();
-    virtual void DeviceDX24();
-    virtual void DeviceDX25();
-    virtual void DeviceDX26();
-    virtual void DeviceDX27();
-    virtual void DeviceDX28();
-    virtual void DeviceDX29();
-    virtual void DeviceDX30();
-    virtual void DeviceDX31();
-    virtual void DeviceDX32();
-    virtual void DeviceDX33();
-    virtual void DeviceDX34();
-    virtual void DeviceDX35();
-    virtual void DeviceDX36();
-    virtual void DeviceDX37();
-    virtual void DeviceDX38();
-    virtual void DeviceDX39();
-    virtual void DeviceDX40();
-    virtual void DeviceDX41();
-    virtual void DeviceDX42();
-    virtual void DeviceDX43();
-    virtual void DeviceDX44();
-    virtual void DeviceDX45();
-    virtual void DeviceDX46();
-    virtual void DeviceDX47();
-    virtual void DeviceDX48();
 };
 class cICanvasW32 : public nGZEvent::cIAbstractBehaviorType {
 public:
@@ -411,53 +375,19 @@ public:
 
 namespace nGZEvent {
 
-// The attributes that every behavior type has; each entry registers one when it is constructed.
 template <class Behavior>
-struct cConnectionChangedEntry {  // guess
-    // Not matching yet
-    cConnectionChangedEntry() {
-        cAttributeInfo info(0x5b51e806, "ConnectionChanged", 1, 0xdb27d6d4, 2, 4);
-        Behavior::Attributes(0x5b51e806, info);
-    }
+struct cBehaviorEntries {  // guess
+    typedef cBehaviorAttributes<Behavior> tEntries;
 };
-
 template <class Behavior>
-struct cAttributeInfosUpdatedEntry {  // guess
-    cAttributeInfosUpdatedEntry() {
-        cAttributeInfo info(0xe9dd42cf, "AttributeInfosUpdated", 1, 0x7b256782, 2, 0xc);
-        Behavior::Attributes(0xe9dd42cf, info);
-    }
-};
-
-template <class Behavior>
-struct cBehaviorAttributes {  // guess
-    cConnectionChangedEntry<Behavior> mConnectionChanged;          // guess
-    cAttributeInfosUpdatedEntry<Behavior> mAttributeInfosUpdated;  // guess
-};
-
-// Creates the entries of a behavior type once; their constructors fill its attribute map.
-template <class Entries>
-// Not matching yet
-void RegisterAttributes() {  // guess
-    static bool sbRegistered = false;
-    if (!sbRegistered) {
-        sbRegistered = true;
-        static Entries* sEntries = new Entries();
-    }
-}
-
-// Not matching yet
-inline std::map<unsigned long, cAttributeInfo>& InheritedEventAttributes() {  // guess
-    static std::map<unsigned long, cAttributeInfo> sAttributes;
-    return sAttributes;
-}
+typename Behavior::tAttributeMap& InheritedAttributes();  // guess
 
 template <class T, class Ref>
-// Not matching yet
 typename cAbstractBehaviorTypeT<T, Ref>::tAttributeMap& cAbstractBehaviorTypeT<T, Ref>::Attributes(
     unsigned long id, const cAttributeInfo& info) {
-    RegisterAttributes<cBehaviorAttributes<cAbstractBehaviorTypeT<T, Ref> > >();
-    static tAttributeMap sAttributes(InheritedEventAttributes());
+    typedef cAbstractBehaviorTypeT<T, Ref> tBehavior;
+    RegisterAttributes<typename cBehaviorEntries<tBehavior>::tEntries>();
+    static tAttributeMap sAttributes(InheritedAttributes<tBehavior>());
     if (id) sAttributes[id] = cAttributeInfo(info);
     return sAttributes;
 }
@@ -493,6 +423,133 @@ struct cConfigurationChangeManagerAttributes : public nGZSceneGraph::cEventAttri
     nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<cITSConfigurationChangeManager, cRefSingleThreaded>, 0xca7ccbbc,
                                            kConfigurationChangeManagerObserved> mObserved;  // guess
 };
+
+extern const cAttributeInfo kSceneGraphSystemCurrentDeviceEvent;  // guess
+extern const cAttributeInfo kSceneGraphSystemCurrentDeviceRenderSceneEvent;  // guess
+
+struct cSceneGraphSystemAttributes : public nGZSceneGraph::cEventAttributes {  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nTSSG::cITSSGSystem, cRefMultiThreaded>, 0xca7ccbbc, kSceneGraphSystemCurrentDeviceEvent> mCurrentDeviceEvent;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nTSSG::cITSSGSystem, cRefMultiThreaded>, 0x2b5745f8, kSceneGraphSystemCurrentDeviceRenderSceneEvent> mCurrentDeviceRenderSceneEvent;  // guess
+};
+
+extern const cAttributeInfo kCameraEffectsMouseEvent;  // guess
+extern const cAttributeInfo kCameraEffectsKeyEvent;  // guess
+extern const cAttributeInfo kCameraEffectsCurrentDeviceRenderSceneEvent;  // guess
+
+struct cCameraEffectsSupportAttributes : public nGZSceneGraph::cEventAttributes {  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nTSSG::cICameraEffectsSupport, cRefSingleThreaded>, 0x1b637482, kCameraEffectsMouseEvent> mMouseEvent;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nTSSG::cICameraEffectsSupport, cRefSingleThreaded>, 0x5b63748b, kCameraEffectsKeyEvent> mKeyEvent;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nTSSG::cICameraEffectsSupport, cRefSingleThreaded>, 0x2b5745f8, kCameraEffectsCurrentDeviceRenderSceneEvent> mCurrentDeviceRenderSceneEvent;  // guess
+};
+
+extern const cAttributeInfo kCameraManagerViewerUpdated;  // guess
+extern const cAttributeInfo kCameraManagerCanvasEvent;  // guess
+
+struct cCameraControllerManagerAttributes : public nGZSceneGraph::cEventAttributes {  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<cITSCameraControllerManager, cRefSingleThreaded>, 0xeb0ec49a, kCameraManagerViewerUpdated, 0xc> mViewerUpdated;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<cITSCameraControllerManager, cRefSingleThreaded>, 0x1b637474, kCameraManagerCanvasEvent> mCanvasEvent;  // guess
+};
+
+extern const cAttributeInfo kLightBoundsUpdated;  // guess
+
+struct cLightBoundsAttributes : public nGZSceneGraph::cObjectGraphNodeAttributes {  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZSceneGraph::cILight, cRefSingleThreaded>, 0xdd041f30, kLightBoundsUpdated> mBoundsUpdated;  // guess
+};
+
+extern const cAttributeInfo kStandardLightBoundsUpdated;  // guess
+
+struct cStandardLightBoundsAttributes : public nGZSceneGraph::cObjectGraphNodeAttributes {  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZSceneGraph::cILight, cRefSingleThreaded>, 0xdd041f30, kStandardLightBoundsUpdated> mBoundsUpdated;  // guess
+};
+
+extern const cAttributeInfo kStandardLightLightDependentAttributesChanged;  // guess
+
+struct cStandardLightAttributes : public cStandardLightBoundsAttributes {  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZSceneGraph::cIStandardLight, cRefSingleThreaded>, 0x69f75eba, kStandardLightLightDependentAttributesChanged> mLightDependentAttributesChanged;  // guess
+};
+
+extern const cAttributeInfo kShapeBoundsUpdated;  // guess
+
+struct cShapeBoundsAttributes : public nGZSceneGraph::cObjectGraphNodeAttributes {  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZSceneGraph::cILight, cRefSingleThreaded>, 0xdd041f30, kShapeBoundsUpdated> mBoundsUpdated;  // guess
+};
+
+extern const cAttributeInfo kShapeGeometryNodeUpdated;  // guess
+extern const cAttributeInfo kShapeHandleGeometryNodeUpdated;  // guess
+extern const cAttributeInfo kShapeMaterialBindingsUpdated;  // guess
+extern const cAttributeInfo kShapePartCountUpdated;  // guess
+
+struct cShapeAttributes : public cShapeBoundsAttributes {  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nGZSceneGraph::cIShape, cRefSingleThreaded>, 0x9bb24282, kShapeGeometryNodeUpdated> mGeometryNodeUpdated;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nGZSceneGraph::cIShape, cRefSingleThreaded>, 0x2a7e3a48, kShapeHandleGeometryNodeUpdated, 0xc> mHandleGeometryNodeUpdated;  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZSceneGraph::cIShape, cRefSingleThreaded>, 0x3d44b140, kShapeMaterialBindingsUpdated> mMaterialBindingsUpdated;  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZSceneGraph::cIShape, cRefSingleThreaded>, 0xedf79966, kShapePartCountUpdated> mPartCountUpdated;  // guess
+};
+
+// Types without entries of their own only have the ones that every behavior type has.
+template <>
+struct cBehaviorEntries<cAbstractBehaviorTypeT<nTSSG::cITSSGSystem, cRefMultiThreaded> > {
+    typedef cSceneGraphSystemAttributes tEntries;
+};
+template <>
+struct cBehaviorEntries<cAbstractBehaviorTypeT<nTSSG::cICameraEffectsSupport, cRefSingleThreaded> > {
+    typedef cCameraEffectsSupportAttributes tEntries;
+};
+template <>
+struct cBehaviorEntries<cAbstractBehaviorTypeT<cITSCameraControllerManager, cRefSingleThreaded> > {
+    typedef cCameraControllerManagerAttributes tEntries;
+};
+template <>
+struct cBehaviorEntries<cAbstractBehaviorTypeT<nGZSceneGraph::cIDisplayList, cRefSingleThreaded> > {
+    typedef cDisplayListAttributes tEntries;
+};
+template <>
+struct cBehaviorEntries<cAbstractBehaviorTypeT<nGZSceneGraph::cIMaterialManager, cRefSingleThreaded> > {
+    typedef cMaterialManagerAttributes tEntries;
+};
+template <>
+struct cBehaviorEntries<cAbstractBehaviorTypeT<nGZSceneGraph::cITextureManager, cRefSingleThreaded> > {
+    typedef cTextureManagerAttributes tEntries;
+};
+template <>
+struct cBehaviorEntries<cAbstractBehaviorTypeT<cITSConfigDeviceSettings, cRefSingleThreaded> > {
+    typedef cConfigDeviceSettingsAttributes tEntries;
+};
+template <>
+struct cBehaviorEntries<cAbstractBehaviorTypeT<cITSConfigurationChangeManager, cRefSingleThreaded> > {
+    typedef cConfigurationChangeManagerAttributes tEntries;
+};
+template <>
+struct cBehaviorEntries<cAbstractBehaviorTypeT<nGZSceneGraph::cIStandardLight, cRefSingleThreaded> > {
+    typedef cStandardLightAttributes tEntries;
+};
+template <>
+struct cBehaviorEntries<cAbstractBehaviorTypeT<nGZSceneGraph::cIShape, cRefSingleThreaded> > {
+    typedef cShapeAttributes tEntries;
+};
+template <>
+struct cBehaviorEntries<cAbstractBehaviorTypeT<nGZSceneGraph::cILight, cRefSingleThreaded> > {
+    typedef cLightBoundsAttributes tEntries;
+};
+
+// The attributes of the base interface, which a behavior type starts from.
+// Not matching yet
+template <class Behavior>
+typename Behavior::tAttributeMap& InheritedAttributes() {  // guess
+    return cEventBehaviorTraits::Attributes();
+}
+template <>
+cAbstractBehaviorTypeT<nGZSceneGraph::cILight, cRefSingleThreaded>::tAttributeMap& InheritedAttributes<cAbstractBehaviorTypeT<nGZSceneGraph::cILight, cRefSingleThreaded> >() {
+    return cAbstractBehaviorTypeT<nGZSceneGraph::cIObjectGraphNode, cRefSingleThreaded>::Attributes();
+}
+template <>
+cAbstractBehaviorTypeT<nGZSceneGraph::cIStandardLight, cRefSingleThreaded>::tAttributeMap& InheritedAttributes<cAbstractBehaviorTypeT<nGZSceneGraph::cIStandardLight, cRefSingleThreaded> >() {
+    return cAbstractBehaviorTypeT<nGZSceneGraph::cILight, cRefSingleThreaded>::Attributes();
+}
+template <>
+cAbstractBehaviorTypeT<nGZSceneGraph::cIShape, cRefSingleThreaded>::tAttributeMap& InheritedAttributes<cAbstractBehaviorTypeT<nGZSceneGraph::cIShape, cRefSingleThreaded> >() {
+    return cAbstractBehaviorTypeT<nGZSceneGraph::cILight, cRefSingleThreaded>::Attributes();
+}
 
 template void RegisterAttributes<cDisplayListAttributes>();
 template void RegisterAttributes<cMaterialManagerAttributes>();
