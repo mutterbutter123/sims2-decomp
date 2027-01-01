@@ -134,8 +134,10 @@ bool cGraphicSystemDX::QueryInterface(uint32 id, void** out) {
 // Not matching yet
 bool cGraphicSystemDX::Init() {
     cWindowServiceRef window(0xbb6377fa);
-    window.mPtr->Connect(0x3b6decd1, this, 0x3b6decd1);
-    window.mPtr->Connect(0x1b637474, this, 0x1b637474);
+    if (window.mPtr) {
+        window.mPtr->Connect(0x3b6decd1, this, 0x3b6decd1);
+        window.mPtr->Connect(0x1b637474, this, 0x1b637474);
+    }
     CreateDevices();
     if (!mDirect3D) throw cError(1);
     if (!mDirect3D->GetAdapterCount() || mDevices.empty() || mCurrentDevice < 0) throw cError(2);
