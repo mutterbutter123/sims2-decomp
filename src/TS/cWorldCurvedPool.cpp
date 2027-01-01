@@ -177,7 +177,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cWorldCurvedPool() {}
+    virtual ~cWorldCurvedPool();
 
     virtual bool Init();
     virtual bool Save(cIGZOStream* stream);
@@ -221,6 +221,8 @@ bool cWorldCurvedPool::Clear() {
 
 // guess: stands in for the constructor, so the vtables and the deleting destructor are emitted here
 cWorldCurvedPool::cWorldCurvedPool() {}
+
+cWorldCurvedPool::~cWorldCurvedPool() {}
 
 uint32 cWorldCurvedPool::Add(const cCurvedPoolTile& tile, uint32 type, uint32 id) {
     uint32 newId = AddPool(tile, type, id);
