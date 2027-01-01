@@ -37,6 +37,26 @@ public:
     uint32 mData[3];  // guess
 };
 
+// guess: the lot the imposter manager mirrors; only the name slot (0x4c) is used here.
+class cITSLotImposterSource : public cIGZUnknown {
+public:
+    virtual void Source03(); virtual void Source04(); virtual void Source05(); virtual void Source06();
+    virtual void Source07(); virtual void Source08(); virtual void Source09(); virtual void Source10();
+    virtual void Source11(); virtual void Source12(); virtual void Source13(); virtual void Source14();
+    virtual void Source15(); virtual void Source16(); virtual void Source17(); virtual void Source18();
+    virtual const cIGZString* GetName();  // guess: offset 0x4c
+};
+
+// guess: the shared services; only the current-lot slot (0x24) is used here.
+class cITSGlobals : public cIGZUnknown {
+public:
+    virtual void Globals03(); virtual void Globals04(); virtual void Globals05(); virtual void Globals06();
+    virtual void Globals07(); virtual void Globals08();
+    virtual cITSLotImposterSource* GetCurrentLot();  // guess: offset 0x24
+};
+
+cITSGlobals* GetTSGlobals();
+
 namespace nTSSG {
 
 class cILotImposterManager : public cIGZUnknown {};  // guess
@@ -134,6 +154,15 @@ void cLotImposterManager::LoadCurrentLot() {
 void cLotImposterManager::LoadNamedLot(const char* text) {
     cRZString name(text);
     Load(name);
+}
+
+bool cLotImposterManager::GetCurrentLotName(cRZString& name) {
+    cITSLotImposterSource* lot = GetTSGlobals()->GetCurrentLot();
+    if (lot) {
+        name.Copy(*lot->GetName());
+        return true;
+    }
+    return false;
 }
 
 }  // namespace nTSSG

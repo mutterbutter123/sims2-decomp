@@ -27472,6 +27472,7 @@
   "functions": {
    "??_GcLotImposterManager@nTSSG@@UAEPAXI@Z": "a03630f0",
    "?DoMessage@cLotImposterManager@nTSSG@@UAE_NPAVcIGZMessage2@@@Z": "a03668d0",
+   "?GetCurrentLotName@cLotImposterManager@nTSSG@@QAE_NAAVcRZString@@@Z": "a0368de0",
    "?Init@cLotImposterManager@nTSSG@@UAE_NXZ": "a0369140",
    "?LoadCurrentLot@cLotImposterManager@nTSSG@@UAEXXZ": "a0369a30",
    "?LoadNamedLot@cLotImposterManager@nTSSG@@UAEXPBD@Z": "a0369960",
