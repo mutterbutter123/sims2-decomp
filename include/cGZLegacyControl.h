@@ -456,7 +456,11 @@ public:
     virtual bool GetArea(cRZRect& rect) = 0;  // guess
 };
 
-class cIGZWinProc : public cIGZUnknown {};  // guess
+class cIGZWinProc : public cIGZUnknown {
+public:
+    virtual bool DoWinProcMessage(cIGZWin* window, cGZMessage& message);  // guess
+    virtual bool DoWinMsg(cIGZWin* window, uint32 id, uint32 data1, uint32 data2, uint32 data3);  // guess
+};
 
 namespace LegacyScript {
 bool WriteWindowScript(cIGZWin* window, cIGZString* script);  // guess
@@ -731,15 +735,15 @@ public:
     virtual void Edit83(uint32 flags);  // guess
     virtual void ClearFlag(long flag);  // guess
     virtual bool Extra85(uint32 flags);  // guess
-    virtual void Extra86();  // guess
+    virtual uint32 Extra86();  // guess
     virtual void Extra87(uint32 value);  // guess
     virtual void Extra88();  // guess
     virtual bool Undo();  // guess
     virtual bool Redo();  // guess
     virtual bool Extra91(long& value, cGZExtraOut& out);  // guess
     virtual bool Extra92(long& value, cGZExtraOut& out);  // guess
-    virtual bool Extra93(cIGZBuffer* image, const cGZExtraOut& out);  // guess
-    virtual bool Extra94(cIGZBuffer* image, const cGZExtraOut& out);  // guess
+    virtual bool Extra93(cIGZBuffer* image, const cRZRect& area);  // guess
+    virtual bool Extra94(cIGZBuffer* image, const cRZRect& area);  // guess
     virtual bool Extra95(cIGZWinScrollbar2* bar);  // guess
     virtual bool Extra96(cIGZWinScrollbar2* bar);  // guess
     virtual bool Extra97();  // guess
@@ -1004,7 +1008,7 @@ public:
     virtual void Line26();
     virtual void Line27();
     virtual bool SetEditable(bool editable) = 0;
-    virtual void Line29();
+    virtual bool SetCharacterLimit(unsigned long limit) = 0;  // guess
     virtual bool GetCharacterLimit(unsigned long& limit) = 0;
     virtual bool SetSelection(unsigned long start, unsigned long count) = 0;
     virtual bool GetSelection(unsigned long& start, unsigned long& count) = 0;
@@ -1067,7 +1071,7 @@ public:
     virtual bool SetValue(long value) = 0;
     virtual bool SetMinMax(long minimum, long maximum) = 0;
     virtual bool GetMinMax(long& minimum, long& maximum) = 0;
-    virtual void Spinner12();
+    virtual bool SetStepSize(long step) = 0;  // guess
     virtual bool GetStepSize(long& step) = 0;
     virtual bool SetImage(cIGZBuffer* buffer, cRZRect* rect) = 0;
     virtual bool SetButtonImage(cIGZBuffer* buffer) = 0;

@@ -62,6 +62,7 @@ class cTSMessageRegistration {  // guess
 public:
     cTSMessageRegistration();  // guess
     ~cTSMessageRegistration();
+    bool Add(unsigned int id);  // guess
     void Register(cIGZMessageTarget2* target, int flags);    // guess
     void Unregister(cIGZMessageTarget2* target, int flags);  // guess
 
@@ -156,6 +157,12 @@ public:
 };
 
 struct cRugLevel {  // guess
+    // Not matching yet
+    cRugLevel() : mUnknown00(0), mNode(0), mRugs(0), mUnknown0c(0), mDirty(false) {}
+    // Not matching yet
+    cRugLevel(const cRugLevel& other)
+        : mUnknown00(other.mUnknown00.mPtr), mNode(other.mNode.mPtr), mRugs(other.mRugs.mPtr), mUnknown0c(other.mUnknown0c.mPtr), mDirty(other.mDirty) {}
+
     cRZAutoRefCount<cIGZUnknown> mUnknown00;
     cRZAutoRefCount<cIAwningNode> mNode;
     cRZAutoRefCount<cIRugNode> mRugs;
@@ -167,6 +174,8 @@ struct cStringLessNoCase {  // guess
     // Not matching yet
     bool operator()(const std::string& a, const std::string& b) const { return _stricmp(a.c_str(), b.c_str()) < 0; }
 };
+
+void SomeGlobalUpdate();  // guess
 
 namespace nTSSG {
 
@@ -181,7 +190,7 @@ public:
     virtual bool Shutdown();  // guess
     virtual void Clear();     // guess
     virtual void Update();    // guess
-    virtual void Slot07();
+    virtual void SetLevels(int baseLevel, int topLevel);  // guess
     virtual void Load();                                    // guess
     virtual cIGZUnknown* FindObjectByName(const char* name);  // guess
     virtual ~cRugManager();
@@ -189,6 +198,7 @@ public:
 
     void BindLevelMaterials(uint32 level);  // guess
     void CreateLevel(int level);            // guess
+    void ClearLevels();                     // guess
 
     std::deque<cRugLevel> mLevels;                           // guess
     std::multimap<int, cITSObject*> mPending;                // guess
@@ -224,6 +234,39 @@ void cRugManager::Update() {
             BindLevelMaterials(i);
             mLevels[i].mDirty = false;
         }
+    }
+}
+
+void cRugManager::SetLevels(int baseLevel, int topLevel) {
+    int count = mLevels.size();
+    int first = mBaseLevel;
+    int last = first + count - 1;
+    int end = last + 1;
+    if (last == topLevel && first == baseLevel) return;
+    mBaseLevel = baseLevel;
+    int baseDelta = baseLevel - first;
+    int topDelta = topLevel - last;
+    SomeGlobalUpdate();
+    if (end > first && topLevel >= first && baseLevel <= end - 1) {
+        if (baseDelta < 0) {
+            baseDelta = -baseDelta;
+            for (int i = 0; i < baseDelta; i++) mLevels.push_front(cRugLevel());
+            for (int i = 0; i < baseDelta; i++) CreateLevel(first - 1 - i);
+        } else {
+            for (int i = 0; i < baseDelta; i++) mLevels.pop_front();
+        }
+        if (topDelta > 0) {
+            for (int i = 0; i < topDelta; i++) mLevels.push_back(cRugLevel());
+            for (int i = 0; i < topDelta; i++) CreateLevel(end + i);
+        } else if (topDelta < 0) {
+            topDelta = -topDelta;
+            for (int i = 0; i < topDelta; i++) mLevels.pop_back();
+        }
+    } else {
+        ClearLevels();
+        count = topLevel - baseLevel + 1;
+        mLevels.resize(count);
+        for (int i = 0; i < count; i++) CreateLevel(baseLevel + i);
     }
 }
 

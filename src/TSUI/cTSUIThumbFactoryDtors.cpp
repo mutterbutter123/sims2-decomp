@@ -141,7 +141,11 @@ cTSUIThumbnailFactoryTerrainPattern::~cTSUIThumbnailFactoryTerrainPattern() {}
 
 cTSUIThumbnailFactoryRoofPattern::cTSUIThumbnailFactoryRoofPattern() {}
 
+cTSUIThumbnailFactoryRoofPattern::~cTSUIThumbnailFactoryRoofPattern() {}
+
 cTSUIThumbnailFactoryModularStairs::cTSUIThumbnailFactoryModularStairs() {}
+
+cTSUIThumbnailFactoryModularStairs::~cTSUIThumbnailFactoryModularStairs() {}
 
 cTSUIThumbnailFactoryFloorPattern::cTSUIThumbnailFactoryFloorPattern() {}
 

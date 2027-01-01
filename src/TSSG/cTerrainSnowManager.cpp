@@ -17,13 +17,14 @@ public:
     bool mValue;  // guess
 };
 
-class cTSMessageRegistration {
+class cTSMessageRegistration {  // guess
 public:
-    cTSMessageRegistration();
+    cTSMessageRegistration();  // guess
     ~cTSMessageRegistration();
-    bool Add(unsigned int id);
-    void Attach(cIGZMessageTarget2* target, int flags);
-    void Detach(cIGZMessageTarget2* target, int flags);
+    bool Add(unsigned int id);  // guess
+    void Register(cIGZMessageTarget2* target, int flags);    // guess
+    void Unregister(cIGZMessageTarget2* target, int flags);  // guess
+
     uint32 mData[2];  // guess
 };
 
@@ -48,6 +49,8 @@ public:
     virtual cVariantBool* GetProperty();  // guess
 };
 
+void SomeGlobalUpdate();  // guess
+
 namespace nTSSG {
 
 class cITerrainSnowManager : public cIGZUnknown {  // guess
@@ -59,10 +62,16 @@ public:
     virtual void ClearSnow();      // guess
     virtual void Update();         // guess
     virtual void Unknown09();
-    virtual void SetSnow(int terrain, int level);  // guess
+    virtual void SetLevels(int baseLevel, int topLevel);  // guess
 };
 
 struct cSnowAnimationEntry {  // guess
+    // Not matching yet
+    cSnowAnimationEntry() : mMaterial(0), mAnimation(0), mTexture(0), mPreviousTexture(0), mPlaying(false) {}
+    // Not matching yet
+    cSnowAnimationEntry(const cSnowAnimationEntry& other)
+        : mMaterial(other.mMaterial.mPtr), mAnimation(other.mAnimation.mPtr), mTexture(other.mTexture.mPtr), mPreviousTexture(other.mPreviousTexture.mPtr), mPlaying(other.mPlaying) {}
+
     cRZAutoRefCount<cIGZUnknown> mMaterial;           // guess
     cRZAutoRefCount<cITSSnowAnimation> mAnimation;    // guess
     cRZAutoRefCount<cIGZUnknown> mTexture;            // guess
@@ -81,6 +90,7 @@ public:
     virtual void LoadLightSnow();
     virtual void ClearSnow();
     virtual void Update();
+    virtual void SetLevels(int baseLevel, int topLevel);  // guess
     virtual bool DoMessage(cIGZMessage2* message);
 
     virtual ~cTerrainSnowManager();  // guess
@@ -88,18 +98,20 @@ public:
     void BindTerrainSnowMaterials();
     void BindLightSnowMaterials(int level);
     void UpdateSnow();
+    void CreateLightSnowLevel(int level);  // guess
+    void ClearLightSnowLevels();           // guess
 
     std::deque<cSnowAnimationEntry> mAnimations;  // guess
     int mUnknown1c;                               // guess
     bool mInitialized;                            // guess
-    int mUnknown24;                               // guess
+    int mBaseLevel;                               // guess
     cTSMessageRegistration mRegistration;         // guess
     cSnowAnimationEntry mTerrainAnimation;        // guess
 };
 
 bool cTerrainSnowManager::Shutdown() {
     if (mInitialized) {
-        mRegistration.Detach(this, 0);
+        mRegistration.Unregister(this, 0);
         mInitialized = false;
     }
     return true;
@@ -121,6 +133,39 @@ void cTerrainSnowManager::Update() {
 
 // Not matching yet
 cTerrainSnowManager::cTerrainSnowManager() {}
+
+void cTerrainSnowManager::SetLevels(int baseLevel, int topLevel) {
+    int count = mAnimations.size();
+    int first = mBaseLevel;
+    int last = first + count - 1;
+    int end = last + 1;
+    if (last == topLevel && first == baseLevel) return;
+    mBaseLevel = baseLevel;
+    int baseDelta = baseLevel - first;
+    int topDelta = topLevel - last;
+    SomeGlobalUpdate();
+    if (end > first && topLevel >= first && baseLevel <= end - 1) {
+        if (baseDelta < 0) {
+            baseDelta = -baseDelta;
+            for (int i = 0; i < baseDelta; i++) mAnimations.push_front(cSnowAnimationEntry());
+            for (int i = 0; i < baseDelta; i++) CreateLightSnowLevel(first - 1 - i);
+        } else {
+            for (int i = 0; i < baseDelta; i++) mAnimations.pop_front();
+        }
+        if (topDelta > 0) {
+            for (int i = 0; i < topDelta; i++) mAnimations.push_back(cSnowAnimationEntry());
+            for (int i = 0; i < topDelta; i++) CreateLightSnowLevel(end + i);
+        } else if (topDelta < 0) {
+            topDelta = -topDelta;
+            for (int i = 0; i < topDelta; i++) mAnimations.pop_back();
+        }
+    } else {
+        ClearLightSnowLevels();
+        count = topLevel - baseLevel + 1;
+        mAnimations.resize(count);
+        for (int i = 0; i < count; i++) CreateLightSnowLevel(baseLevel + i);
+    }
+}
 
 uint32 cTerrainSnowManager::Release() {
     mUnknown1c--;
