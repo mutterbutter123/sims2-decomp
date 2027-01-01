@@ -77,11 +77,13 @@ cBoundingBox cViewerRefNodeT<I, Impl>::GetBoundBox() {
     return this->mImpl.GetBoundBox(this);
 }
 
+// Not matching yet
 template <class I, class Impl>
 bool cViewerRefNodeT<I, Impl>::IntersectsBound(uint32 query, uint32 shape) {
     return this->mImpl.IntersectsBound(query, shape);
 }
 
+// Not matching yet
 template <class I, class Impl>
 bool cViewerRefNodeT<I, Impl>::IntersectsLinear(uint32 query) {
     return this->mImpl.IntersectsLinear(query);
