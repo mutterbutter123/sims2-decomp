@@ -42655,6 +42655,7 @@
    "?Cull@?$cShapeRefNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@UAEXII@Z": "a0a548b0",
    "?Draw@?$cLightRefNodeT@VcILightRefNode@nGZSceneGraph@@VcLightRefNodeImpl@2@@nGZSceneGraph@@UAEXII@Z": "a0a611a0",
    "?Draw@?$cShapeRefNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@UAEXII@Z": "a0a548d0",
+   "?Draw@cLightRefNodeImpl@nGZSceneGraph@@QAEXPAVcILightRefNode@2@II@Z": "a0a61d70",
    "?FirstHitLinear@?$cLightRefNodeT@VcILightRefNode@nGZSceneGraph@@VcLightRefNodeImpl@2@@nGZSceneGraph@@UAE_NPAMI@Z": "a0a63290",
    "?FirstHitLinear@?$cShapeRefNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@UAE_NPAMI@Z": "a0a57f30",
    "?GetBoundBox@?$cLightRefNodeT@VcILightRefNode@nGZSceneGraph@@VcLightRefNodeImpl@2@@nGZSceneGraph@@UAE?AUcBoundingBox@2@XZ": "a0a632e0",
