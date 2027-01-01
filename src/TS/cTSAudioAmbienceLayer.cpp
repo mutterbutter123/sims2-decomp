@@ -145,7 +145,6 @@ bool cTSAudioAmbienceLayer::Init() {
     return false;
 }
 
-// Not matching yet
 cTSAudioAmbienceLayer::~cTSAudioAmbienceLayer() {}
 
 void cTSAudioAmbienceLayer::SetActive(bool active) {

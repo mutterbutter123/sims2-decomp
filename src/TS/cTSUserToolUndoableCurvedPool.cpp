@@ -156,5 +156,4 @@ bool cTSUserToolUndoableCurvedPool::RemovePool(int id) {
     return true;
 }
 
-// Not matching yet
 cTSUserToolUndoableCurvedPool::~cTSUserToolUndoableCurvedPool() {}

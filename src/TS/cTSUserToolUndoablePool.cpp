@@ -184,5 +184,4 @@ bool cTSUserToolUndoablePool::RemovePool(int id) {
     return true;
 }
 
-// Not matching yet
 cTSUserToolUndoablePool::~cTSUserToolUndoablePool() {}

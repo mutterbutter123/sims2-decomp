@@ -1319,7 +1319,6 @@ bool cTSAudioSoundInstance::Unknown67() {
     return mManager->U78() < 2;
 }
 
-// Not matching yet
 cTSAudioSoundInstance::~cTSAudioSoundInstance() {}
 
 void ThrowInvalidBitsetPosition() {

@@ -447,7 +447,6 @@ cITSNeighborhoodInfo* cTSNeighborhoodManager::FirstNeighborhoodInfo() {
     return NextNeighborhoodInfo();
 }
 
-// Not matching yet
 cITSNeighborhoodInfo* cTSNeighborhoodManager::NextNeighborhoodInfo() {
     while (mIterator != mIDMap.end()) {
         cITSNeighborhoodInfo* result = mIterator->second;

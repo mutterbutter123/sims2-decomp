@@ -287,7 +287,6 @@ public:
     cWinPtr<cIListBox> mDurationBox;        // guess
 };
 
-// Not matching yet
 cTSWinProcGoOnHoneymoonDialog::~cTSWinProcGoOnHoneymoonDialog() throw() {}
 
 bool cTSWinProcGoOnHoneymoonDialog::QueryInterface(uint32 id, void** out) {

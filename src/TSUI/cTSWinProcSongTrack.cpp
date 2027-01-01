@@ -504,7 +504,6 @@ void cTSWinProcSongTrack::SetX(int x) {
     mWindow->SetPosition(x, mWindow->GetTop());
 }
 
-// Not matching yet
 void cTSWinProcSongTrack::Refresh() {
     int x = 0;
     int y = 0;

@@ -496,7 +496,6 @@ void cTSVisualEffect::Init(cITSEffectsManager* manager) {
     mbHidden = detail == 3;
 }
 
-// Not matching yet
 bool cTSVisualEffect::SetFloatParams(int type, const float* data, int count) {
     if (mDescription && mDescription->IgnoresParams()) return false;
     if (count <= 0) return false;
@@ -559,7 +558,6 @@ void cTSVisualEffect::Update(float time, cTSEffectStats& stats) {
     }
 }
 
-// Not matching yet
 void cTSVisualEffect::Shutdown() {
     if (mbStarted) Stop(1);
     mManager = 0;

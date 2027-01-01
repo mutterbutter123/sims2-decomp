@@ -1122,7 +1122,6 @@ public:
     cQuaternion mDirection;  // guess
 };
 
-// Not matching yet
 cTSWinProcPIP::~cTSWinProcPIP() throw() {}
 
 bool cTSWinProcPIP::QueryInterface(uint32 id, void** out) {

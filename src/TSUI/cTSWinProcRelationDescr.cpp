@@ -87,7 +87,6 @@ public:
 // Not matching yet (guess: stands in for the constructor, so the vtables are emitted here)
 cTSWinProcRelationshipDescription::cTSWinProcRelationshipDescription() {}
 
-// Not matching yet
 cTSWinProcRelationshipDescription::~cTSWinProcRelationshipDescription() throw() {}
 
 bool cTSWinProcRelationshipDescription::QueryInterface(uint32 id, void** out) {
