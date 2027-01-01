@@ -12940,6 +12940,7 @@
    "?AddTexCoordIndicesToPolygon@cEvenTriangleFirstGable@@UAEXXZ": "a07a3022",
    "?ComputeBaseTextureIndex@cEvenTriangleFirstGable@@UAEXXZ": "a07a52b1",
    "?GetMaxElevation@cEvenTriangleFirstGable@@UAEMXZ": "a07a7906",
+   "?HasPeakFlags@cEvenTriangleFirstGable@nTSSG@@QBE_NXZ": "a0414810",
    "?SetTextureSelectionNormal@cEvenTriangleFirstGable@@UAEXUcVector3@@@Z": "a07a8bd3",
    "?TexCoordIndex@cBasePolygon@@QAEJJ_N@Z": "a07a7b92",
    "?TexCoordIndicesForNormalNegativeX@cEvenTriangleFirstGable@@UAEXXZ": "a07a8be4",

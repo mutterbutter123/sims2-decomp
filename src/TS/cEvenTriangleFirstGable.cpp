@@ -6,6 +6,8 @@
 class cFlagSet {
 public:
     void Set(unsigned int index, bool value);
+    // Not matching yet
+    bool Get(uint32 index) const { return (mBits >> index) & 1; }  // guess
 
     uint32 mBits;  // guess
 };
@@ -250,6 +252,24 @@ void cOddTriangleFirstGable::TexCoordIndicesForNormalPositiveY() {
     mPolygon->AddTexCoordIndex(TexCoordIndex(0, mbFlip) + mBaseTextureIndex, 0);
     mPolygon->AddTexCoordIndex(TexCoordIndex(11, mbFlip) + mBaseTextureIndex, 0);
 }
+
+namespace nTSSG {
+
+class cEvenTriangleFirstGable {  // guess: separate namespaced class sharing the name
+public:
+    bool HasPeakFlags() const;  // guess
+
+    uint32 mUnknown00[16];  // 0x00
+    cFlagSet mFlag40;       // 0x40
+    uint32 mUnknown44;      // 0x44
+    cFlagSet mFlag48;       // 0x48
+};
+
+bool cEvenTriangleFirstGable::HasPeakFlags() const {
+    return mFlag40.Get(2) && mFlag48.Get(2);
+}
+
+}  // namespace nTSSG
 
 int cOddTriangleFirstGable::UpdatePeakInfo() {
     float peak = GetMaxElevation();
