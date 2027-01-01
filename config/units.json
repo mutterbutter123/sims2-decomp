@@ -15669,6 +15669,20 @@
   },
   "profile": "cpp_ob1"
  },
+ "src/TS/cTSCASBodyPartSystem_meshes.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetBreedBinKey@nTSCASCore@@YA?AUcGZPersistResourceKey@@XZ": "a0b5e0a0",
+   "?OutfitPartMapKey@nTSCASCore@@YAIII@Z": "a0b9be30",
+   "?PartIdCategoryMask@nTSCASCore@@YAII@Z": "a0b5fd30",
+   "?PartSubKindCode@nTSCASCore@@YAHH@Z": "a0b5fd20",
+   "?Rebuild@cTSCASBodyPartSystem@nTSCASCore@@QAEXXZ": "a0cebb70",
+   "?SkinWordOf@nTSCASCore@@YAII@Z": "a0b5fce0",
+   "?TakenOffEarlier@nTSCASCore@@YA_NPAUcSnapshotRecord@1@0@Z": "a0ba9f60"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSCASSystem.cpp": {
   "category": "game",
   "functions": {

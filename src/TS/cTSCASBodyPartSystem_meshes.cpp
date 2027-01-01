@@ -67,17 +67,18 @@ cGZPersistResourceKey GetBreedBinKey() {  // guess
     return key;
 }
 
-class cBodyMeshNode;  // guess
-
-// One of the two body-mesh trees the system keeps. The game's out-of-line tree
-// destroy helpers take the container twice: once as the thiscall pointer and once
-// as their first stack argument.  // guess
+// The two body-mesh trees the system keeps. Each tree has its own out-of-line destroy
+// helper in the game (the helpers differ in which node-destroy function they call), so
+// each tree gets its own type here. The helpers take the container twice: once as the
+// thiscall pointer and once as their first stack argument. They have no body in this
+// file; the game's definitions live elsewhere.  // guess
+template <class TNode>
 class cBodyMeshTree {  // guess
 public:
-    void Clear(cBodyMeshTree* tree, cBodyMeshNode* root);  // guess
+    void Clear(cBodyMeshTree<TNode>* tree, TNode* root);  // guess
 
-    cBodyMeshNode* mHead;  // +0x00, guess
-    cBodyMeshNode* mRoot;  // +0x04, guess
+    TNode* mHead;  // +0x00, guess
+    TNode* mRoot;  // +0x04, guess
 };
 
 class cBodyMeshNode {  // guess
@@ -87,20 +88,30 @@ public:
     cBodyMeshNode* mChild;  // +0x08, guess
 };
 
+class cPartMeshNode {  // guess: the second tree's nodes, destroyed by a different helper
+public:
+    cPartMeshNode* mNext;   // +0x00, guess
+    cPartMeshNode* mRoot;   // +0x04, guess
+    cPartMeshNode* mChild;  // +0x08, guess
+};
+
+typedef cBodyMeshTree<cBodyMeshNode> tBodyMeshTree;   // guess
+typedef cBodyMeshTree<cPartMeshNode> tPartMeshTree;   // guess
+
 class cTSCASBodyPartSystem {  // guess: the object's real layout, repeated here so
                               // Rebuild's member offsets line up with the game
 public:
     void Rebuild();
 
     char mUnknown00[0x2c];
-    cBodyMeshTree* mBodyMeshesA;  // +0x2c, guess
+    tBodyMeshTree* mBodyMeshes;  // +0x2c, guess
     char mUnknown30[0x18];
-    cBodyMeshTree* mBodyMeshesB;  // +0x48, guess
+    tPartMeshTree* mPartMeshes;  // +0x48, guess
 };
 
 void cTSCASBodyPartSystem::Rebuild() {
     // The game destroys each mesh tree and reinitializes its head node in place.
-    cBodyMeshTree* tree = mBodyMeshesA;
+    tBodyMeshTree* tree = mBodyMeshes;
     cBodyMeshNode* head = tree->mHead;
     tree->Clear(tree, head->mRoot);
     head->mRoot = head;
@@ -108,13 +119,13 @@ void cTSCASBodyPartSystem::Rebuild() {
     head->mChild = head;
     tree->mRoot = 0;
 
-    tree = mBodyMeshesB;
-    head = tree->mHead;
-    tree->Clear(tree, head->mRoot);
-    head->mRoot = head;
-    head->mNext = head;
-    head->mChild = head;
-    tree->mRoot = 0;
+    tPartMeshTree* partTree = mPartMeshes;
+    cPartMeshNode* partHead = partTree->mHead;
+    partTree->Clear(partTree, partHead->mRoot);
+    partHead->mRoot = partHead;
+    partHead->mNext = partHead;
+    partHead->mChild = partHead;
+    partTree->mRoot = 0;
 }
 
 }  // namespace nTSCASCore
