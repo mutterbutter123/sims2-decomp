@@ -26578,6 +26578,7 @@
    "?QueryInterface@cWallGraph@nTSWorld@@W3AE_NIPAPAX@Z": "a0806cbd",
    "?QueueFaceSegment@nTSWorld@@YAXPAVcQFaceNode@1@00@Z": "a0805f50",
    "?RemoveWall@cWallGraph@nTSWorld@@UAEXABUcWallLocator@@@Z": "a0806b50",
+   "?SetDefaultName@cWallGraph@nTSWorld@@QAEXXZ": "a0806ab0",
    "?ShiftLevels@cWallGraph@nTSWorld@@UAEXH_N@Z": "a0805f20",
    "?ToggleTile@cWallGraph@nTSWorld@@QAEXPAVcWallSegment@2@@Z": "a0807260"
   },
