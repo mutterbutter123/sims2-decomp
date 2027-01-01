@@ -35350,6 +35350,7 @@
    "??1cTSWinProcSimThumbnail@@UAE@XZ": "a06f12a4",
    "??4?$vector@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z": "a06f1301",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
+   "??_GcTSWinProcCustomerThumbnail@@UAEPAXI@Z": "a06f141f",
    "??_GcTSWinProcNeighborGrid@@UAEPAXI@Z": "a06f14a1",
    "?CheckChildWindow@cTSWinProcSimThumbnail@@QAE_NIPAVcIGZWinMessageFilter@@@Z": "a06f31ed",
    "?ClearId@cTSWinProcManageBusiness@@QAEXI@Z": "a06f2185",
