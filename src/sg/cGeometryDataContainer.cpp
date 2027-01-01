@@ -41,8 +41,8 @@ struct cTransform {  // guess
 };
 
 struct cNameEntry {  // guess
-    unsigned char mUnknown00[0x18];  // guess
-    std::string mName;               // guess
+    std::string mNameFirst;  // guess
+    std::string mName;       // guess
 };
 
 struct cGroupInfo {  // guess
@@ -96,7 +96,8 @@ public:
     virtual cElementRange<unsigned short> GetGroupBones(uint32 group) = 0;
     virtual void Slot48() = 0;
     virtual cTransform GetTransform(uint32 index) = 0;  // guess
-    virtual void Slot50() = 0; virtual void Slot51() = 0;
+    virtual void Slot50() = 0;
+    virtual const char* GetNameFirst(uint32 index) = 0;  // guess
     virtual const char* GetNameSecond(uint32 index) = 0;  // guess
     virtual void Slot53() = 0;
     virtual cIGZUnknown* GetSubsetMesh(uint32 index) = 0;
@@ -161,6 +162,7 @@ public:
     virtual cElementRange<unsigned short> GetGroupVertexIndices(uint32 group);
     virtual cElementRange<unsigned short> GetGroupBones(uint32 group);
     virtual cTransform GetTransform(uint32 index);
+    virtual const char* GetNameFirst(uint32 index);  // guess
     virtual const char* GetNameSecond(uint32 index);  // guess
     virtual cIGZUnknown* GetSubsetMesh(uint32 index);
     virtual void CopyLinkageTo(uint32 linkage, cIGeometryDataContainer* other, uint32 destLinkage);
@@ -303,6 +305,10 @@ cElementRange<unsigned short> cGeometryDataContainer::GetGroupBones(uint32 group
 
 cTransform cGeometryDataContainer::GetTransform(uint32 index) {
     return mTransforms[index];
+}
+
+const char* cGeometryDataContainer::GetNameFirst(uint32 index) {
+    return mUnknown60[index].mNameFirst.c_str();
 }
 
 const char* cGeometryDataContainer::GetNameSecond(uint32 index) {

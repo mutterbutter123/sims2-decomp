@@ -31,7 +31,10 @@ struct cShaderPass {  // guess
     cRZAutoRefCount<cIGZUnknown> mStencilState;                    // 0x28, guess
     char mUnknown2C[0x18];
     cShaderTextureStage mStages[16];  // 0x44, guess
-    char mUnknownC4[0x4];
+    bool mUnknownC4;  // guess
+    bool mUnknownC5;  // guess
+    bool mUnknownC6;  // guess
+    bool mUnknownC7;  // guess
 };
 
 class cShaderParameters {  // guess
@@ -69,11 +72,11 @@ public:
     virtual void SetTexture(int pass, int stage, const char* name, uint32 flags);  // guess
     virtual void SetRasterState(int pass, cIGZUnknown* state);                     // guess
     virtual void SetStencilState(int pass, cIGZUnknown* state);                    // guess
-    virtual void Method16();
-    virtual void Method17();
-    virtual void Method18();
-    virtual void Method19();
-    virtual void Method20();
+    virtual void vf16(int pass, bool value);
+    virtual void vf17(int pass, bool value);
+    virtual void vf18(int pass, bool value);
+    virtual void vf19(int pass, bool value);
+    virtual void vf20(int index, uint32 first, uint32 second);
     virtual void Method21();
     virtual bool QueryVertexExtension(int pass, uint32 id, void** out);  // guess
     virtual bool QueryPixelExtension(int pass, uint32 id, void** out);   // guess
@@ -142,6 +145,27 @@ void cShaderInit::SetRasterState(int pass, cIGZUnknown* state) {
 
 void cShaderInit::SetStencilState(int pass, cIGZUnknown* state) {
     if (pass >= 0) GetPass(pass)->mStencilState = state;
+}
+
+void cShaderInit::vf16(int pass, bool value) {
+    if (pass >= 0) GetPass(pass)->mUnknownC4 = value;
+}
+
+void cShaderInit::vf17(int pass, bool value) {
+    if (pass >= 0) GetPass(pass)->mUnknownC5 = value;
+}
+
+void cShaderInit::vf18(int pass, bool value) {
+    if (pass >= 0) GetPass(pass)->mUnknownC6 = value;
+}
+
+void cShaderInit::vf19(int pass, bool value) {
+    if (pass >= 0) GetPass(pass)->mUnknownC7 = value;
+}
+
+void cShaderInit::vf20(int index, uint32 first, uint32 second) {
+    mData.mConstants[index].first = first;
+    mData.mConstants[index].second = second;
 }
 
 bool cShaderInit::QueryVertexExtension(int pass, uint32 id, void** out) {

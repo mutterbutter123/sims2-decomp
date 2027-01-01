@@ -32,6 +32,22 @@ public:
 
 nGZSceneGraph::cTextureManager* GetTextureManager();  // guess
 
+namespace nGZGraphic4 {
+class cDraw2DCache : public cIGZUnknown {  // guess
+public:
+    virtual void Cache03(); virtual void Cache04(); virtual void Cache05(); virtual void Cache06();
+    virtual void Cache07(); virtual void Cache08(); virtual void Cache09(); virtual void Cache10();
+    virtual void Cache11(); virtual void Cache12(); virtual void Cache13(); virtual void Cache14();
+    virtual void Cache15(); virtual void Cache16(); virtual void Cache17(); virtual void Cache18();
+    virtual void Cache19(); virtual void Cache20(); virtual void Cache21(); virtual void Cache22();
+    virtual void Cache23(); virtual void Cache24(); virtual void Cache25(); virtual void Cache26();
+    virtual void Cache27(); virtual void Cache28(); virtual void Cache29(); virtual void Cache30();
+    virtual void Cache31(); virtual void Cache32(); virtual void Cache33();
+    virtual void ReleaseCached(uint32 handle);  // guess
+};
+cDraw2DCache* GetDraw2DCached();  // guess
+}
+
 class cSceneHandle {  // guess
 public:
     cSceneHandle(const char* name);
@@ -39,6 +55,8 @@ public:
     cSceneHandle& operator=(const cSceneHandle& other);
     void Clear();
     cSceneTexture* GetTexture();
+    void ResetBusy();  // guess
+    cSceneHandle* Create(uint32 handle);  // guess
 
     uint32 mHandle;  // guess
 };
@@ -67,4 +85,17 @@ cSceneTexture* cSceneHandle::GetTexture() {
         return 0;
     }
     return GetTextureManager()->GetTexture(mHandle);
+}
+
+void cSceneHandle::ResetBusy() {
+    if (mHandle != 0xffffffff) {
+        nGZGraphic4::GetDraw2DCached()->ReleaseCached(mHandle);
+        mHandle = 0xffffffff;
+    }
+}
+
+cSceneHandle* cSceneHandle::Create(uint32 handle) {
+    mHandle = handle;
+    GetTextureManager()->AddRefTexture(mHandle);
+    return this;
 }

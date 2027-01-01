@@ -103,7 +103,8 @@ public:
     virtual void Clear();                                  // guess
     virtual void RemovePartition(cISceneMember* member);   // guess
     virtual void RemoveObject(cISceneMember* member);      // guess
-    virtual void Node80(); virtual void Node81(); virtual void Node82(); virtual void Node83();
+    virtual bool RemovePartitionFalse(cISceneMember* member);  // guess
+    virtual void Node81(); virtual void Node82(); virtual void Node83();
     virtual int QueryShape(void* result, cIShapeQuery* query, uint32 value);  // guess
     virtual int QueryLinear(void* result, cIShapeQuery* query);              // guess
 
@@ -152,6 +153,7 @@ public:
     virtual bool IntersectsLinearValue(cIShapeQuery* query, uint32 value);
     virtual void Clear();
     virtual void RemovePartition(cISceneMember* member);
+    virtual bool RemovePartitionFalse(cISceneMember* member);  // guess
     virtual bool FirstHitLinear(float* best, cIShapeQuery* query);
     virtual int QueryShape(void* result, cIShapeQuery* query, uint32 value);
     virtual int QueryLinear(void* result, cIShapeQuery* query);
@@ -271,6 +273,11 @@ void cLooseOctreePartitionNode::RemovePartition(cISceneMember* member) {
     mFreeIndices.push_back(index);
     mMembers[index] = 0;
     member->SetPartition(0, 0);
+}
+
+bool cLooseOctreePartitionNode::RemovePartitionFalse(cISceneMember* member) {
+    RemovePartition(member);
+    return false;
 }
 
 }  // namespace nGZSceneGraph
