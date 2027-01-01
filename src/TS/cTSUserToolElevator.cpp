@@ -46,7 +46,8 @@ public:
     virtual void Tool08();
     virtual void Marker09(); virtual void Marker10(); virtual void Marker11(); virtual void Marker12();
     virtual void Marker13(); virtual void Marker14(); virtual void Marker15(); virtual void Marker16();
-    virtual void Marker17(); virtual void Marker18(); virtual void Marker19(); virtual void Marker20();
+    virtual void Marker17(); virtual void Marker18(); virtual void Marker19(const char* name);
+    virtual void Marker20();
     virtual void Marker21(); virtual void Marker22(); virtual void Marker23(); virtual void Marker24();
     virtual void Marker25(); virtual void Marker26(); virtual void Marker27(); virtual void Marker28();
     virtual void Marker29(); virtual void Marker30(); virtual void Marker31(); virtual void Marker32();
@@ -1441,6 +1442,10 @@ void cTSUserToolElevator::CallHost19() {
     SetNodeName(mMarkerRoot, "placementMarkerRoot");
     GetScene()->AddNode(mMarkerRoot);
     CreatePlacementMarkers();
+}
+
+void SetNodeName(cMarkerNode* node, const char* name) {
+    node->Marker19(name);  // guess: the game calls vtable slot 0x4c
 }
 
 void cTSUserToolElevator::Cancel() {
