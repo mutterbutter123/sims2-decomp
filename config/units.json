@@ -16820,6 +16820,7 @@
   "functions": {
    "??$_Destroy_range@V?$allocator@UcCamera@@@std@@@std@@YAXPAUcCamera@@QAU1@AAV?$allocator@UcCamera@@@0@@Z": "a0be09b0",
    "??$destroy@UcCameraType@@@?$_Default_allocator_traits@V?$allocator@UcCameraType@@@std@@@std@@SAXAAV?$allocator@UcCameraType@@@1@QAUcCameraType@@@Z": "a0314db0",
+   "??0cTSCameraParserState@@QAE@XZ": "a0b43540",
    "??1cCameraType@@QAE@XZ": "a0318a30",
    "??_GcTSCameraParserState@@UAEPAXI@Z": "a0b43b70",
    "?CreateNewSmoothSims1Controller@cTSCameraParserState@@UAEXPAPAX@Z": "a0b43fb0",
