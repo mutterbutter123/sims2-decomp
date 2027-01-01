@@ -235,6 +235,12 @@ struct cDraw2DState {  // guess
     uint32 mUnknown2C[4];
 };
 
+struct cClipRecord {  // guess
+    cSize mOrigin;
+    cRZRect mRect;
+    long mUnknown18;
+};
+
 class cDraw2D : public nGZEvent::cAbstractBehaviorTypeT<cIDraw2D, nGZEvent::cRefSingleThreaded>,
                 public cIDraw2DEngine,
                 public cIDraw2DFactory {
@@ -250,6 +256,8 @@ public:
     virtual void SelectTile(uint32 tile, uint32 unused1, uint32 unused2);
     virtual void PushClipRect(uint32 a, uint32 b, float c);  // guess
     virtual void AddRefRecord(uint32 index);  // guess
+    virtual void GetClipOrigin(cSize* origin);  // guess
+    virtual void GetClipRect(cRZRect* rect);  // guess
 
     cIDraw2DRenderer* mRenderer;            // 0x104  guess
     cIDraw2DDevice* mDevice;                // 0x108  guess
@@ -262,7 +270,7 @@ public:
     uint32 mUnknown190[3];                  // guess
     std::vector<cDraw2DState> mStates;      // 0x19c  guess
     uint32 mUnknown1A8[3];                  // guess
-    std::vector<float> mDepths;             // 0x1b4  guess
+    std::vector<cClipRecord> mDepths;       // 0x1b4  guess
 };
 
 void cDraw2D::PushClipRect(uint32 a, uint32 b, float c) {
@@ -318,6 +326,14 @@ bool cDraw2D::CreateEngine(cIGZUnknown* target, cIDraw2DEngine** out) {
         return true;
     }
     return false;
+}
+
+void cDraw2D::GetClipOrigin(cSize* origin) {
+    *origin = mDepths.back().mOrigin;
+}
+
+void cDraw2D::GetClipRect(cRZRect* rect) {
+    *rect = mDepths.back().mRect;
 }
 
 void cDraw2D::SetViewport(const cRZRect& rect) {
