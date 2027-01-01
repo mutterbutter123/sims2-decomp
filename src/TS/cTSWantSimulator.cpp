@@ -1474,7 +1474,6 @@ int cTSWantSimulator::ForwardA() {
     return mForward->Forward05();
 }
 
-// Not matching yet
 void cTSWantSimulator::Unknown45(short id) {
     if (!id) return;
     std::map<short, long>& pending = *reinterpret_cast<std::map<short, long>*>(mUnknownF8 + 4);
@@ -1742,6 +1741,7 @@ void cTSWantSimulator::Unknown46(short id) {
     mUnknown104 = !mUnknown104;
 }
 
+// Not matching yet: one argument push is ordered differently.
 void cTSWantSimulator::Unknown31(cITSPerson* person, int value) {  // guess
     short amount = value / 10;
     short current = person->GetData(0xa1, 1);
@@ -1890,16 +1890,12 @@ int cTSWantSimulator::Unknown43(int ageStage, int score) {
     } else {
         value = 0;
     }
-    int minValue = -1000;
-    int maxValue = 16000;
-    if (thresholds.size() != 0) {
-        minValue = thresholds[0];
-        if (thresholds.size() >= 7) maxValue = thresholds[6];
-    }
-    if (value < minValue) value = minValue;
-    if (value > maxValue) value = maxValue;
-    if (value < -327680) value = -327680;
-    if (value > 327670) value = 327670;
+    int minValue = thresholds.size() != 0 ? thresholds[0] : -1000;
+    int maxValue = thresholds.size() > 6 ? thresholds[6] : 16000;
+    value = value < minValue ? minValue : value;
+    value = value > maxValue ? maxValue : value;
+    if (value < -327680) return -327680;
+    if (value > 327670) return 327670;
     return value;
 }
 

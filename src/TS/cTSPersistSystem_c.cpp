@@ -222,13 +222,77 @@ public:
     virtual uint32 GetProductInfo();   // guess
 };
 
-class cIGZPersistDBRecord : public cIGZUnknown {
+class cIGZPersistDBStream : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+};
+
+class cIGZPersistDBRecord : public cIGZUnknown {
+public:
+    virtual cIGZPersistDBStream* GetOStream();  // guess
+    virtual cIGZPersistDBStream* GetIStream();  // guess
+    virtual void Unknown05();
     virtual void Close();  // guess
     virtual void Abort();  // guess
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual void Unknown19();
+    virtual void Unknown20();
+    virtual void Unknown21();
+    virtual void Unknown22();
+    virtual void Unknown23();
+    virtual void Unknown24();
+    virtual void SetKey(const cGZPersistResourceKey& key);  // guess
+};
+
+class cITSStreamable {  // guess
+public:
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual bool Write(cIGZPersistDBStream* stream);  // guess
+    virtual bool Read(cIGZPersistDBStream* stream);   // guess
+    virtual uint32 GetType();                         // guess
+};
+
+class cITSAnimTable : public cIGZUnknown {  // guess
+public:
+    virtual void Unknown03();
+    virtual int Load(uint32 group, uint16 instance);  // guess
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual uint32 GetGroupID();  // guess
 };
 
 class cIGZPersistResource : public cIGZUnknown {
@@ -281,6 +345,24 @@ public:
     virtual void Unknown09();
     virtual void Unknown10();
     virtual uint32 GetGroupID();  // guess
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual bool OpenRecord(uint32 type, uint16 instance, cIGZPersistDBRecord** record);  // guess
+    virtual void Unknown20();
+    virtual void Unknown21();
+    virtual void Unknown22();
+    virtual void Unknown23();
+    virtual void Unknown24();
+    virtual void Unknown25();
+    virtual void Unknown26();
+    virtual int CommitRecord(cIGZPersistDBRecord* record, uint32 type, uint16 instance, const cIGZString* name, bool flag);  // guess
+    virtual int CreateRecord(cIGZPersistDBRecord* record);  // guess
+    virtual void AbortRecord(cIGZPersistDBRecord* record);  // guess
 };
 
 class cIGZServiceManager : public cIGZUnknown {
@@ -320,10 +402,10 @@ public:
     virtual bool GetPrivateResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner) = 0;
     virtual void RM06();
     virtual void RM07();
-    virtual void RM08();
+    virtual void RM08(uint32 group);  // guess
     virtual void RM09();
     virtual void RM10(const cGZPersistResourceKey& key);  // guess
-    virtual void RM11();
+    virtual bool RM11(const cGZPersistResourceKey& key);  // guess
     virtual void RM12();
     virtual void RM13();
     virtual void RM14();
@@ -564,12 +646,12 @@ public:
     virtual uint32 PS66();  // guess
     virtual void PS67();  // guess
     virtual void PS68();  // guess
-    virtual void PS69();  // guess
-    virtual void PS70();  // guess
-    virtual void PS71();  // guess
-    virtual void PS72();  // guess
-    virtual void PS73();  // guess
-    virtual void PS74();  // guess
+    virtual bool PS69(cITSObjectFileRef* ref, uint32 type, uint16 instance, uint32 id, void** out, int* error);  // guess
+    virtual bool PS70(uint32 id, void** out);  // guess
+    virtual bool PS71(cITSObjectFileRef* ref, cIGZPersistDBRecord* record, uint32 type, uint16 instance, const cIGZString* name);  // guess
+    virtual int PS72(cITSStreamable* object, cITSObjectFileRef* ref, uint16 instance);  // guess
+    virtual int PS73(cITSStreamable* object, cITSObjectFileRef* ref, short instance, uint32 version);  // guess
+    virtual bool PS74(const cGZPersistResourceKey& key, uint32 id, void** out);  // guess
 };
 
 class cIGZFrameWorkHooks : public cIGZUnknown {
@@ -830,6 +912,11 @@ public:
     virtual void PS62(cITSPersistSystemProfiler* profiler);
     virtual uint32 PS66();
     virtual bool PreAppShutdown();
+    virtual bool PS69(cITSObjectFileRef* ref, uint32 type, uint16 instance, uint32 id, void** out, int* error);
+    virtual bool PS71(cITSObjectFileRef* ref, cIGZPersistDBRecord* record, uint32 type, uint16 instance, const cIGZString* name);
+    virtual int PS72(cITSStreamable* object, cITSObjectFileRef* ref, uint16 instance);
+    virtual int PS73(cITSStreamable* object, cITSObjectFileRef* ref, short instance, uint32 version);
+    virtual bool PS74(const cGZPersistResourceKey& key, uint32 id, void** out);
 
     cITSPersistSystem& AsITSPersistSystem() { return *this; }  // guess
     void ProcessSegmentMap(const cGZPersistResourceKey& key);  // guess
@@ -890,30 +977,6 @@ inline cRZAutoRefCount<T> QuerySegment(cIGZPersistDBSegment* segment, uint32 id)
     return result;
 }
 
-// Not matching yet: one instruction differs on the mismatch return.
-uint16 cTSPersistSystem::GetProductID(uint32 group) {
-    uint16 product = 0xffff;
-    tGroupMap::iterator found = mGroupSegments.find(group);
-    tSegmentList* list = found != mGroupSegments.end() ? &found->second : 0;
-    if (list && !list->empty()) {
-        for (tSegmentList::iterator it = list->begin(); it != list->end(); ++it) {
-            cIGZPersistDBSegment* segment = *it;
-            if (segment) {
-                cITSPackagedSegment* packaged = QuerySegment<cITSPackagedSegment>(segment, 0x286d4a6a);
-                if (packaged) {
-                    uint32 info = packaged->GetProductFlags();
-                    if (info & 0x10000) {
-                        uint16 id = static_cast<uint16>(info);
-                        if (product == 0xffff) product = id;
-                        else if (id != 0xffff && id != product) return static_cast<uint16>(-1);
-                    }
-                }
-            }
-        }
-    }
-    return product;
-}
-
 bool cTSPersistSystem::PS16(cIGZPersistResource* resource, cIGZPersistDBSegment* segment) {
     cGZPersistResourceKey key = resource->GetKey();
     RM10(key);
@@ -956,8 +1019,7 @@ void cTSPersistSystem::PS26(cIGZPersistDBSegment* segment) {
 // Not matching yet: the two loop registers are swapped.
 void cTSPersistSystem::PS29(tSegmentList& out) {
     cRZAutoLock lock(mSegmentMutex);
-    for (tProductPtr<cIGZPersistDBSegment>& item : mSegments) {
-        cIGZPersistDBSegment* segment = item;
+    for (cIGZPersistDBSegment* segment : mSegments) {
         if (PS28(segment)) out.push_back(segment);
     }
 }
@@ -1126,4 +1188,43 @@ bool cTSPersistSystem::PS28(cIGZPersistDBSegment* segment) {
         return true;
     }
     return false;
+}
+
+bool cTSPersistSystem::PS71(cITSObjectFileRef* ref, cIGZPersistDBRecord* record, uint32 type, uint16 instance, const cIGZString* name) {
+    if (ref && record) {
+        cRZString recordName;
+        if (name) recordName = *name;
+        if (ref->CommitRecord(record, type, instance, &recordName, true) == 0) {
+            if (ref->CreateRecord(record) != 0) {
+                ref->AbortRecord(record);
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+int cTSPersistSystem::PS72(cITSStreamable* object, cITSObjectFileRef* ref, uint16 instance) {
+    tProductPtr<cIGZPersistDBRecord> record;
+    PS70(0x3b2271c0, record.AsPPVoid());
+    cGZPersistResourceKey key(object->GetType(), ref->GetGroupID(), instance);
+    record->SetKey(key);
+    DispatchProfilingEvent(14, key);
+    bool ok = object->Write(record->GetOStream());
+    DispatchProfilingEvent(ok ? 15 : 16, key);
+    if (!ok) return -1;
+    if (!PS71(ref, record, object->GetType(), instance, 0)) return -1;
+    return 0;
+}
+
+bool cTSPersistSystem::PS74(const cGZPersistResourceKey& key, uint32 id, void** out) {
+    if (RM11(key)) return cGZPersistResourceManager::GetResource(key, id, out, 0, 0);
+    tProductPtr<cITSAnimTable> table;
+    cITSResourceFactory* factory = GetResourceFactory();
+    factory->CreateObject(0x5b561442, 0x3b56143a, table.AsPPVoid());
+    if (table->Load(key.mGroup, key.mInstance) != 0) return false;
+    RM08(table->GetGroupID());
+    return table->QueryInterface(id, out);
 }
