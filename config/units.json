@@ -12308,7 +12308,9 @@
  "src/TS/cEvenTriangleSecondGable.cpp": {
   "category": "game",
   "functions": {
+   "?CountCornerFlags@cEvenTriangleSecondGable@nTSSG@@UAEHXZ": "a0414780",
    "?GetMaxElevation@cEvenTriangleSecondGable@@UAEMXZ": "a07a7a63",
+   "?HasCornerFlags@cEvenTriangleSecondGable@nTSSG@@UAE_NXZ": "a0414830",
    "?UpdatePeakInfo@cEvenTriangleSecondGable@@UAEHXZ": "a07a97e7"
   },
   "locals": {},

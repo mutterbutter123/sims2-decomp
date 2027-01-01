@@ -7,6 +7,8 @@
 
 class cFlagSet {
 public:
+    // Not matching yet
+    bool Get(uint32 index) const { return (mBits >> index) & 1; }  // guess
     void Set(unsigned int index, bool value);
 
     uint32 mBits;  // guess
@@ -124,3 +126,34 @@ float cEvenTriangleSecondGable::GetMaxElevation() {
     float width = (float)(mWidth / 2);
     return !mbUsesMaximum ? (std::min)(width, height) : (std::max)(width, height);
 }
+
+namespace nTSSG {
+
+class cBasePolygon {
+public:
+    virtual void Polygon00() = 0;  // guess
+
+    char mPadding04[0x3c];    // guess: layout padding
+};
+
+class cEvenTriangleSecondGable : public cBasePolygon {
+public:
+    virtual int CountCornerFlags();  // guess
+    virtual bool HasCornerFlags();   // guess
+
+    cFlagSet mFlags[6];      // 0x40, guess
+};
+
+int cEvenTriangleSecondGable::CountCornerFlags() {
+    int count = 0;
+    if (mFlags[1].Get(2)) count++;
+    if (mFlags[3].Get(2)) count++;
+    if (mFlags[5].Get(2)) count++;
+    return count;
+}
+
+bool cEvenTriangleSecondGable::HasCornerFlags() {
+    return mFlags[1].Get(2) && mFlags[5].Get(2);
+}
+
+}  // namespace nTSSG
