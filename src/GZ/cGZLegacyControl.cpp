@@ -1,11 +1,232 @@
 // cGZLegacyControl: a scripted control that wraps an ordinary window.
+#include <map>
+#include <stdio.h>
+#include <vector>
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 #include "cRZString.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
-struct cRZRect;
-class cIGZScriptVocab : public cIGZUnknown {};  // guess
+typedef signed char int8;
+typedef unsigned char uint8;
+typedef __int64 int64;
+typedef unsigned __int64 uint64;
+
+class cIGZFont;
+class cIGZBuffer;
+
+class cIGZVariant : public cIGZUnknown {
+public:
+    virtual uint32 GetType() const = 0;  // guess
+    virtual void Unknown10() = 0;
+    virtual bool IsUndefined() const = 0;
+    virtual bool Erase() = 0;
+    virtual bool CopyFrom(const cIGZVariant& that) = 0;
+    virtual bool CreateCopy(cIGZVariant** out) const = 0;
+    virtual void Unknown24() = 0;
+    virtual bool GetValBool(bool& val) const = 0;
+    virtual bool GetValBool() const = 0;
+    virtual void Unknown30() = 0;
+    virtual bool GetValUint8(uint8& val) const = 0;
+    virtual uint8 GetValUint8() const = 0;
+    virtual void Unknown3C() = 0;
+    virtual bool GetValSint8(int8& val) const = 0;
+    virtual int8 GetValSint8() const = 0;
+    virtual void Unknown48() = 0;
+    virtual bool GetValUint16(uint16& val) const = 0;
+    virtual uint16 GetValUint16() const = 0;
+    virtual void Unknown54() = 0;
+    virtual bool GetValSint16(short& val) const = 0;
+    virtual short GetValSint16() const = 0;
+    virtual void Unknown60() = 0;
+    virtual bool GetValUint32(unsigned long& val) const = 0;
+    virtual unsigned long GetValUint32() const = 0;
+    virtual void Unknown6C() = 0;
+    virtual bool GetValSint32(long& val) const = 0;
+    virtual long GetValSint32() const = 0;
+    virtual void Unknown78() = 0;
+    virtual bool GetValUint64(uint64& val) const = 0;
+    virtual uint64 GetValUint64() const = 0;
+    virtual void SetValUint64(uint64 val) = 0;
+    virtual bool GetValSint64(int64& val) const = 0;
+    virtual int64 GetValSint64() const = 0;
+    virtual void SetValSint64(int64 val) = 0;
+    virtual bool GetValFloat32(float& val) const = 0;
+    virtual float GetValFloat32() const = 0;
+    virtual void SetValFloat32(float val) = 0;
+    virtual bool GetValFloat64(double& val) const = 0;
+    virtual double GetValFloat64() const = 0;
+    virtual void SetValFloat64(double val) = 0;
+    virtual bool GetValChar(char& val) const = 0;
+    virtual char GetValChar() const = 0;
+    virtual void UnknownB4() = 0;
+    virtual bool GetValRZUnicodeChar(uint16& val) const = 0;
+    virtual uint16 GetValRZUnicodeChar() const = 0;
+    virtual void UnknownC0() = 0;
+    virtual bool GetValRZChar(char& val) const = 0;
+    virtual char GetValRZChar() const = 0;
+    virtual void UnknownCC() = 0;
+    virtual bool GetValVoidPtr(void*& val) const = 0;
+    virtual void* GetValVoidPtr() const = 0;
+    virtual void UnknownD8() = 0;
+    virtual bool CreateValString(cIGZString** out, unsigned long flags, char delimiter) const = 0;
+    virtual bool GetValString(cIGZString& text, uint32 flags, char delimiter) const = 0;  // guess
+    virtual void SetValString(const cIGZString& str) = 0;
+    virtual bool SetFromString(const cIGZString& str, unsigned long type, unsigned long count, char delimiter) = 0;
+    virtual bool GetValVoid(void* val, unsigned long& count) const = 0;
+    virtual void SetValVoid(const void* val, unsigned long count) = 0;
+    virtual cIGZUnknown* GetValUnknown() const = 0;
+    virtual void UnknownF8() = 0;
+    virtual void UnknownFC() = 0;
+    virtual bool operator==(const cIGZVariant& that) const = 0;
+    virtual bool operator!=(const cIGZVariant& that) const = 0;
+    virtual cIGZVariant& operator=(const cIGZVariant& that) = 0;
+    virtual void Unknown10C() = 0;
+    virtual void Unknown110() = 0;
+    virtual void Unknown114() = 0;
+    virtual void Unknown118() = 0;
+    virtual void Unknown11C() = 0;
+    virtual void Unknown120() = 0;
+    virtual void Unknown124() = 0;
+    virtual void Unknown128() = 0;
+    virtual void Unknown12C() = 0;
+    virtual void Unknown130() = 0;
+    virtual void Unknown134() = 0;
+    virtual const unsigned long* GetRefUint32() const = 0;  // guess
+    virtual void Unknown13C() = 0;
+    virtual const long* GetRefSint32() const = 0;  // guess
+    virtual void Unknown144() = 0;
+    virtual void Unknown148() = 0;
+    virtual void Unknown14C() = 0;
+    virtual void Unknown150() = 0;
+    virtual void Unknown154() = 0;
+    virtual void Unknown158() = 0;
+    virtual void Unknown15C() = 0;
+    virtual void Unknown160() = 0;
+    virtual void Unknown164() = 0;
+    virtual void Unknown168() = 0;
+    virtual void Unknown16C() = 0;
+    virtual void Unknown170() = 0;
+    virtual void Unknown174() = 0;
+    virtual void Unknown178() = 0;
+    virtual void Unknown17C() = 0;
+    virtual void Unknown180() = 0;
+    virtual void RefBool(const bool* val, unsigned long count) = 0;
+    virtual void Unknown188() = 0;
+    virtual void RefUint8(const uint8* val, unsigned long count) = 0;
+    virtual void Unknown190() = 0;
+    virtual void RefSint8(const int8* val, unsigned long count) = 0;
+    virtual void Unknown198() = 0;
+    virtual void RefUint16(const uint16* val, unsigned long count) = 0;
+    virtual void Unknown1A0() = 0;
+    virtual void RefSint16(const short* val, unsigned long count) = 0;
+    virtual void Unknown1A8() = 0;
+    virtual void RefUint32(const unsigned long* val, unsigned long count) = 0;
+    virtual void Unknown1B0() = 0;
+    virtual void RefSint32(const long* val, unsigned long count) = 0;
+    virtual void Unknown1B8() = 0;
+    virtual void RefUint64(const uint64* val, unsigned long count) = 0;
+    virtual void Unknown1C0() = 0;
+    virtual void RefSint64(const int64* val, unsigned long count) = 0;
+    virtual void Unknown1C8() = 0;
+    virtual void RefFloat32(const float* val, unsigned long count) = 0;
+    virtual void Unknown1D0() = 0;
+    virtual void RefFloat64(const double* val, unsigned long count) = 0;
+    virtual void Unknown1D8() = 0;
+    virtual void RefChar(const char* val, unsigned long count) = 0;
+    virtual void Unknown1E0() = 0;
+    virtual void RefRZUnicodeChar(const uint16* val, unsigned long count) = 0;
+    virtual void Unknown1E8() = 0;
+    virtual void RefRZChar(const char* val, unsigned long count) = 0;
+    virtual void Unknown1F0() = 0;
+    virtual void RefVoidPtr(void* const* val, unsigned long count) = 0;
+    virtual void Unknown1F8() = 0;
+    virtual void RefVoid(const void* val, unsigned long count) = 0;
+    virtual void Unknown200() = 0;
+    virtual void Unknown204() = 0;
+    virtual void Unknown208() = 0;
+    virtual void Unknown20C() = 0;
+};
+
+class cIGZFontSys : public cIGZUnknown {  // guess
+public:
+    virtual void Sys3();
+    virtual void Sys4();
+    virtual cIGZFont* GetFont(uint32 style);  // guess
+    virtual void Sys6();
+    virtual cIGZBuffer* GetBuffer(uint32 id);  // guess
+    virtual void Sys8();
+    virtual void Sys9();
+    virtual void Sys10();
+    virtual void Sys11();
+    virtual void Sys12();
+    virtual void Sys13();
+    virtual void Sys14();
+    virtual void Sys15();
+    virtual void Sys16();
+    virtual void Sys17();
+    virtual void Sys18();
+    virtual void Sys19();
+    virtual void Sys20();
+    virtual void Sys21();
+    virtual void Sys22();
+    virtual void Sys23();
+    virtual void Sys24();
+    virtual void Sys25();
+    virtual void Sys26();
+    virtual void Sys27();
+    virtual void Sys28();
+    virtual uint32 GetSoundID(long index);  // guess
+    virtual void Sys30();
+    virtual void Sys31();
+    virtual uint32 GetColor(uint32 id);  // guess
+    virtual void Sys33();
+    virtual void Sys34();
+    virtual void Sys35();
+    virtual void Sys36();
+    virtual void Sys37();
+    virtual uint32 GetStyle(const cIGZString& name);  // guess
+};
+
+cIGZFontSys* GZFontSys();  // guess
+
+class cIGZCOM : public cIGZUnknown {  // guess
+public:
+    virtual bool GetClassObject(uint32 classID, uint32 interfaceID, void** out);  // guess
+    virtual uint32 GetVersion();  // guess
+};
+
+cIGZCOM* GetCOM();
+
+uint32 ParseSndDataSourceDef(const char* text);  // guess: name; reads a decimal or 0x number
+uint32 HexStringToUint32(const char* text);
+
+namespace rztext {  // guess
+bool SplitText(const char* text, uint32 size, char separator, cRZString* parts, uint32* count);  // guess
+}
+
+struct cGZScriptAttribute {  // guess
+    uint32 mID;
+    cIGZVariant* mValue;
+};
+typedef std::vector<cGZScriptAttribute> cGZScriptAttributes;  // guess
+
+struct cGZScriptFlag {  // guess: an attribute that sets or clears window flags
+    uint32 mID;
+    uint32 mFlag;
+};
+
+class cIGZScriptVocab : public cIGZUnknown {
+public:
+    // overloads get their slots in reverse declaration order
+    virtual bool AddTranslation(const cIGZString& name, cIGZVariant* value) = 0;
+    virtual bool AddTranslation(const cIGZString& name, unsigned long value) = 0;
+    virtual bool RemoveTranslation(const cIGZString& name) = 0;
+    virtual bool GetTranslation(const cIGZString& name, cIGZVariant** value) = 0;
+    virtual bool Clear() = 0;
+};
 class cIGZWinProc;
 
 class cIGZWin : public cIGZUnknown {
@@ -63,6 +284,40 @@ namespace LegacyScript {
 bool WriteWindowScript(cIGZWin* window, cIGZString* script);  // guess
 }
 
+class cIGZWinGen : public cIGZUnknown {
+public:
+    enum BGBltType { kBGBltType0 };  // guess
+    virtual cIGZWin* AsIGZWin();  // guess
+    virtual uint32 GetCLSID() = 0;
+    virtual bool GetWinGenFlag(long flag) = 0;
+    virtual bool SetWinGenFlag(long flag, bool value) = 0;
+    virtual bool SetWinProc(cIGZWinProc* proc) = 0;
+    virtual void Gen8();
+    virtual bool GetWinProcAs(uint32 iid, void** out) = 0;
+    virtual bool GetUserArea(cRZRect& area) = 0;
+    virtual bool SetUserArea(const cRZRect& area) = 0;
+    virtual bool SetBackgroundBitmap(BGBltType type, cIGZBuffer* buffer) = 0;
+    virtual bool SetBackgroundBitmap(cIGZBuffer* buffer) = 0;
+    virtual bool GetBackgroundBitmap(BGBltType& type, cIGZBuffer*& buffer) = 0;
+    virtual bool GetBackgroundBitmap(cIGZBuffer** buffer) = 0;
+    virtual void Gen16();
+    virtual bool GetBackgroundBlitType(BGBltType& type) = 0;
+    virtual bool SetUserData(uint32 id, uint32 value) = 0;
+    virtual bool SetUserData(uint32 value) = 0;
+    virtual void SetUserData(uint32 id, cIGZUnknown* data) = 0;
+    virtual bool GetUserData(uint32 id, uint32& value) = 0;
+    virtual uint32 GetUserData() = 0;
+    virtual bool GetUserData(uint32 id, uint32 iid, void** out) = 0;
+    virtual void RemoveUserData(uint32 id) = 0;
+    virtual bool SetGutters(unsigned char x, unsigned char y) = 0;
+    virtual bool SetGutters(signed char left, signed char top, signed char right, signed char bottom) = 0;
+    virtual bool GetGutters(long& x, long& y) = 0;
+    virtual bool GetGutters(long& left, long& top, long& right, long& bottom) = 0;
+    virtual bool AddColorBar(long id, long style, long secondStyle, const cRZRect& area) = 0;
+    virtual bool AddDividerH(long id, long y) = 0;
+    virtual bool RemoveColorBar(long id) = 0;
+};
+
 class cIGZLegacyControl : public cIGZUnknown {
 public:
     virtual cIGZWin* AsIGZWin();  // guess
@@ -95,7 +350,61 @@ public:
     virtual void SetWinProc(cIGZWinProc* proc);  // guess
     virtual bool GetScript(cIGZString** out);  // guess
 
+    // guess: applies the attributes of a script to a window of one class
+    typedef void (*tApplyAttributes)(cIGZWin* window, cGZScriptAttributes* attributes, bool create);
+    typedef std::map<uint32, tApplyAttributes> tApplyMap;
+    typedef std::map<uint32, uint32> tInterfaceMap;
+
+    void HandWinProc(cIGZUnknown* window, bool create);  // guess
+
+    static void RegisterBitmap();  // guess
+    static void RegisterButton();  // guess
+    static void RegisterCombo();  // guess
+    static void RegisterCommonNames();  // guess
+    static void RegisterCustom();  // guess
+    static void RegisterFileBrowser();  // guess
+    static void RegisterFlatRect();  // guess
+    static void RegisterFolders();  // guess
+    static void RegisterGrid();  // guess
+    static void RegisterLineInput();  // guess
+    static void RegisterListBox();  // guess
+    static void RegisterOptionGroup();  // guess
+    static void RegisterOutline();  // guess
+    static void RegisterScrollbar2();  // guess
+    static void RegisterScrollbar();  // guess
+    static void RegisterSlider();  // guess
+    static void RegisterSpinner();  // guess
+    static void RegisterText();  // guess
+    static void RegisterTextEdit();  // guess
+    static void RegisterTextTicker();  // guess
+    static void RegisterTreeView();  // guess
+    static void RegisterGen();  // guess
+
+    static void ApplyBitmapAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyButtonAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyComboAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyCustomAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyFileBrowserAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyFlatRectAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyFoldersAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyGridAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyLineInputAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyListBoxAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyOptionGroupAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyOutlineAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyScrollbar2Attributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyScrollbarAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplySliderAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplySpinnerAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyTextAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyTextEditAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyTextTickerAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyTreeViewAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+    static void ApplyGenAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create);  // guess
+
     static cIGZScriptVocab* spLocalVocab;
+    static tApplyMap sApplyFunctions;     // guess: by interface id
+    static tInterfaceMap sInterfaceIDs;   // guess: interface id by class id
 
     uint32 mRefCount;        // 0x0c  guess
     cIGZWin* mpWin;          // 0x10  guess
@@ -104,8 +413,38 @@ public:
     bool mUnknown1c;         // 0x1c  guess
 };
 
-// guess: stands in for the constructor, so the vtables are emitted here
-cGZLegacyControl::cGZLegacyControl() {}
+cGZLegacyControl::cGZLegacyControl()
+    : mRefCount(0), mpWin(0), mpParentWin(0), mpWinProc(0), mUnknown1c(false) {
+    if (!spLocalVocab) {
+        GetCOM()->GetClassObject(0xba2e7954, 0x1a2bdebb, reinterpret_cast<void**>(&spLocalVocab));
+        if (spLocalVocab) {
+            RegisterCommonNames();
+            RegisterFlatRect();
+            RegisterText();
+            RegisterTextEdit();
+            RegisterListBox();
+            RegisterCombo();
+            RegisterButton();
+            RegisterBitmap();
+            RegisterSlider();
+            RegisterScrollbar();
+            RegisterLineInput();
+            RegisterOptionGroup();
+            RegisterSpinner();
+            RegisterOutline();
+            RegisterTextTicker();
+            RegisterFileBrowser();
+            RegisterTreeView();
+            RegisterFolders();
+            RegisterGrid();
+            RegisterCustom();
+            RegisterScrollbar2();
+            RegisterGen();
+        }
+    } else {
+        spLocalVocab->AddRef();
+    }
+}
 
 cGZLegacyControl::~cGZLegacyControl() {
     if (mpWin) {
@@ -232,4 +571,342 @@ bool cGZLegacyControl::GetScript(cIGZString** out) {
         script->Release();
     }
     return false;
+}
+
+void cGZLegacyControl::RegisterBitmap() {
+    spLocalVocab->AddTranslation(cRZString("GZWinBMP"), 0x82fe68c4);
+    spLocalVocab->AddTranslation(cRZString("IGZWinBMP"), 0xc12cea13);
+    sApplyFunctions.insert(std::make_pair(0xc12cea13u, &ApplyBitmapAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x82fe68c4u, 0xc12cea13u));
+    spLocalVocab->AddTranslation(cRZString("alpha"), 0xb00);
+    spLocalVocab->AddTranslation(cRZString("transparentbkg"), 0xb01);
+    spLocalVocab->AddTranslation(cRZString("edgeimage"), 0xb02);
+}
+
+void cGZLegacyControl::RegisterButton() {
+    spLocalVocab->AddTranslation(cRZString("GZWinBtn"), 0x22ecfc47);
+    spLocalVocab->AddTranslation(cRZString("IGZWinBtn"), 0x8810);
+    sApplyFunctions.insert(std::make_pair(0x8810u, &ApplyButtonAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x22ecfc47u, 0x8810u));
+    spLocalVocab->AddTranslation(cRZString("toggle"), 0xa00);
+    spLocalVocab->AddTranslation(cRZString("triggerondown"), 0xa01);
+    spLocalVocab->AddTranslation(cRZString("showcaption"), 0xa02);
+    spLocalVocab->AddTranslation(cRZString("autosize"), 0xa03);
+    spLocalVocab->AddTranslation(cRZString("wrapcaption"), 0xa04);
+    spLocalVocab->AddTranslation(cRZString("shiftcaption"), 0xa05);
+    spLocalVocab->AddTranslation(cRZString("tips"), 0xa06);
+    spLocalVocab->AddTranslation(cRZString("tipsdelay"), 0xa07);
+    spLocalVocab->AddTranslation(cRZString("tipstimeout"), 0xa08);
+    spLocalVocab->AddTranslation(cRZString("label"), 0xa09);
+    spLocalVocab->AddTranslation(cRZString("standard"), 0xa0a);
+    spLocalVocab->AddTranslation(cRZString("standardfixed"), 0xa0b);
+    spLocalVocab->AddTranslation(cRZString("togglebtn"), 0xa0c);
+    spLocalVocab->AddTranslation(cRZString("togglebtnfixed"), 0xa0d);
+    spLocalVocab->AddTranslation(cRZString("checkbox"), 0xa0e);
+    spLocalVocab->AddTranslation(cRZString("radiobtn"), 0xa0f);
+    spLocalVocab->AddTranslation(cRZString("tiptext"), 0xa10);
+    spLocalVocab->AddTranslation(cRZString("tipoffsets"), 0xa11);
+    spLocalVocab->AddTranslation(cRZString("tipres"), 0xa12);
+    spLocalVocab->AddTranslation(cRZString("noimage"), 0xa13);
+    spLocalVocab->AddTranslation(cRZString("standardhilite"), 0xa14);
+    spLocalVocab->AddTranslation(cRZString("standardhilitefixed"), 0xa15);
+    spLocalVocab->AddTranslation(cRZString("radiocheckall"), 0xa16);
+    spLocalVocab->AddTranslation(cRZString("radio"), 0xa17);
+    spLocalVocab->AddTranslation(cRZString("tipflag"), 0xa18);
+    spLocalVocab->AddTranslation(cRZString("btnclicksnd"), 0xa19);
+    spLocalVocab->AddTranslation(cRZString("btnupsnd"), 0xa1a);
+    spLocalVocab->AddTranslation(cRZString("radiocheck"), 0xa1b);
+}
+
+void cGZLegacyControl::RegisterCombo() {
+    spLocalVocab->AddTranslation(cRZString("GZWinCombo"), 0x59b);
+    spLocalVocab->AddTranslation(cRZString("IGZWinCombo"), 0x412ce496);
+    sApplyFunctions.insert(std::make_pair(0x412ce496u, &ApplyComboAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x59bu, 0x412ce496u));
+    spLocalVocab->AddTranslation(cRZString("combodownarrowimage"), 0x800);
+    spLocalVocab->AddTranslation(cRZString("combodownarrowrect"), 0x801);
+    spLocalVocab->AddTranslation(cRZString("combodowncolor"), 0x802);
+    spLocalVocab->AddTranslation(cRZString("buttongutter"), 0x803);
+}
+
+void cGZLegacyControl::RegisterCustom() {
+    spLocalVocab->AddTranslation(cRZString("GZWinCustom"), 0x478d1e6f);
+    spLocalVocab->AddTranslation(cRZString("IGZWinCustom"), 0x678d1e84);
+    sApplyFunctions.insert(std::make_pair(0x678d1e84u, &ApplyCustomAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x478d1e6fu, 0x678d1e84u));
+}
+
+void cGZLegacyControl::RegisterFlatRect() {
+    spLocalVocab->AddTranslation(cRZString("GZWinFlatRect"), 0xc2afa76e);
+    spLocalVocab->AddTranslation(cRZString("IGZWinFlatRect"), 0xc2afa76f);
+    sApplyFunctions.insert(std::make_pair(0xc2afa76fu, &ApplyFlatRectAttributes));
+    sInterfaceIDs.insert(std::make_pair(0xc2afa76eu, 0xc2afa76fu));
+    spLocalVocab->AddTranslation(cRZString("colorleft"), 0x200);
+    spLocalVocab->AddTranslation(cRZString("colortop"), 0x201);
+    spLocalVocab->AddTranslation(cRZString("colorright"), 0x202);
+    spLocalVocab->AddTranslation(cRZString("colorbottom"), 0x203);
+    spLocalVocab->AddTranslation(cRZString("top"), 0x204);
+    spLocalVocab->AddTranslation(cRZString("bottom"), 0x205);
+    spLocalVocab->AddTranslation(cRZString("all"), 0x206);
+    spLocalVocab->AddTranslation(cRZString("lrb"), 0x207);
+    spLocalVocab->AddTranslation(cRZString("trb"), 0x208);
+}
+
+void cGZLegacyControl::RegisterFolders() {
+    spLocalVocab->AddTranslation(cRZString("GZWinFolders"), 0x78e8055);
+    spLocalVocab->AddTranslation(cRZString("IGZWinFolders"), 0xa13351b8);
+    sApplyFunctions.insert(std::make_pair(0xa13351b8u, &ApplyFoldersAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x78e8055u, 0xa13351b8u));
+}
+
+void cGZLegacyControl::RegisterLineInput() {
+    spLocalVocab->AddTranslation(cRZString("GZWinLineInput"), 0x21335c5a);
+    spLocalVocab->AddTranslation(cRZString("IGZWinLineInput"), 0x21335c59);
+    sApplyFunctions.insert(std::make_pair(0x21335c59u, &ApplyLineInputAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x21335c5au, 0x21335c59u));
+    spLocalVocab->AddTranslation(cRZString("filled"), 0xe00);
+    spLocalVocab->AddTranslation(cRZString("outline3d"), 0xe01);
+    spLocalVocab->AddTranslation(cRZString("outline3dex"), 0xe02);
+    spLocalVocab->AddTranslation(cRZString("colorlt"), 0xe03);
+    spLocalVocab->AddTranslation(cRZString("colorrb"), 0xe04);
+    spLocalVocab->AddTranslation(cRZString("colorltinside"), 0xe05);
+    spLocalVocab->AddTranslation(cRZString("colorrbinside"), 0xe06);
+    spLocalVocab->AddTranslation(cRZString("fillcolorhilite"), 0xe07);
+    spLocalVocab->AddTranslation(cRZString("fillalphahilite"), 0xe08);
+    spLocalVocab->AddTranslation(cRZString("caretpos"), 0xe09);
+    spLocalVocab->AddTranslation(cRZString("charlimit"), 0xe0a);
+    spLocalVocab->AddTranslation(cRZString("selection"), 0xe0b);
+}
+
+void cGZLegacyControl::RegisterListBox() {
+    spLocalVocab->AddTranslation(cRZString("GZWinListBox"), 0x598);
+    spLocalVocab->AddTranslation(cRZString("IGZWinListBox"), 0x4132242b);
+    sApplyFunctions.insert(std::make_pair(0x4132242bu, &ApplyListBoxAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x598u, 0x4132242bu));
+    spLocalVocab->AddTranslation(cRZString("scrollbargutters"), 0x500);
+    spLocalVocab->AddTranslation(cRZString("initselection"), 0x501);
+    spLocalVocab->AddTranslation(cRZString("sort"), 0x503);
+    spLocalVocab->AddTranslation(cRZString("drop"), 0x504);
+    spLocalVocab->AddTranslation(cRZString("setlinevisible"), 0x505);
+    spLocalVocab->AddTranslation(cRZString("setlineontop"), 0x506);
+    spLocalVocab->AddTranslation(cRZString("listelement"), 0x502);
+}
+
+void cGZLegacyControl::RegisterOutline() {
+    spLocalVocab->AddTranslation(cRZString("GZWinOutline"), 0x4303e5b6);
+    spLocalVocab->AddTranslation(cRZString("IGZWinOutline"), 0xe303e5ae);
+    sApplyFunctions.insert(std::make_pair(0xe303e5aeu, &ApplyOutlineAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x4303e5b6u, 0xe303e5aeu));
+    spLocalVocab->AddTranslation(cRZString("colordark"), 0x1100);
+    spLocalVocab->AddTranslation(cRZString("colorlight"), 0x1101);
+    spLocalVocab->AddTranslation(cRZString("node"), 0x1102);
+}
+
+void cGZLegacyControl::RegisterScrollbar2() {
+    spLocalVocab->AddTranslation(cRZString("GZWinScrollbar2"), 0x4b42da5d);
+    spLocalVocab->AddTranslation(cRZString("IGZWinScrollbar2"), 0x4b42da53);
+    sApplyFunctions.insert(std::make_pair(0x4b42da53u, &ApplyScrollbar2Attributes));
+    sInterfaceIDs.insert(std::make_pair(0x4b42da5du, 0x4b42da53u));
+    spLocalVocab->AddTranslation(cRZString("orientation"), 0x1700);
+    spLocalVocab->AddTranslation(cRZString("value"), 0x1701);
+    spLocalVocab->AddTranslation(cRZString("minvalue"), 0x1702);
+    spLocalVocab->AddTranslation(cRZString("maxvalue"), 0x1703);
+    spLocalVocab->AddTranslation(cRZString("visiblerange"), 0x1704);
+    spLocalVocab->AddTranslation(cRZString("pageoverlap"), 0x1705);
+    spLocalVocab->AddTranslation(cRZString("increment"), 0x1706);
+    spLocalVocab->AddTranslation(cRZString("arrowsimage"), 0x1707);
+    spLocalVocab->AddTranslation(cRZString("containerimage"), 0x1708);
+    spLocalVocab->AddTranslation(cRZString("thumbimage"), 0x1709);
+    spLocalVocab->AddTranslation(cRZString("horizontal"), 0xc02);
+    spLocalVocab->AddTranslation(cRZString("vertical"), 0xc03);
+}
+
+void cGZLegacyControl::RegisterScrollbar() {
+    spLocalVocab->AddTranslation(cRZString("GZWinScrollbar"), 0x61325a2e);
+    spLocalVocab->AddTranslation(cRZString("IGZWinScrollbar"), 0x61325a2d);
+    sApplyFunctions.insert(std::make_pair(0x61325a2du, &ApplyScrollbarAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x61325a2eu, 0x61325a2du));
+    spLocalVocab->AddTranslation(cRZString("pagesize"), 0xd00);
+    spLocalVocab->AddTranslation(cRZString("linesize"), 0xd01);
+    spLocalVocab->AddTranslation(cRZString("linepagecount"), 0xd02);
+}
+
+void cGZLegacyControl::RegisterSlider() {
+    spLocalVocab->AddTranslation(cRZString("GZWinSlider"), 0x21325208);
+    spLocalVocab->AddTranslation(cRZString("IGZWinSlider"), 0x21325207);
+    sApplyFunctions.insert(std::make_pair(0x21325207u, &ApplySliderAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x21325208u, 0x21325207u));
+    spLocalVocab->AddTranslation(cRZString("minmaxvalue"), 0xc00);
+    spLocalVocab->AddTranslation(cRZString("direction"), 0xc01);
+    spLocalVocab->AddTranslation(cRZString("horizontal"), 0xc02);
+    spLocalVocab->AddTranslation(cRZString("vertical"), 0xc03);
+}
+
+void cGZLegacyControl::RegisterSpinner() {
+    spLocalVocab->AddTranslation(cRZString("GZWinSpinner"), 0x612ce0c4);
+    spLocalVocab->AddTranslation(cRZString("IGZWinSpinner"), 0x612ce0c3);
+    sApplyFunctions.insert(std::make_pair(0x612ce0c3u, &ApplySpinnerAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x612ce0c4u, 0x612ce0c3u));
+    spLocalVocab->AddTranslation(cRZString("digits"), 0x1000);
+    spLocalVocab->AddTranslation(cRZString("autonumber"), 0x1001);
+    spLocalVocab->AddTranslation(cRZString("autonumbercomma"), 0x1002);
+    spLocalVocab->AddTranslation(cRZString("autonumbercurrency"), 0x1003);
+    spLocalVocab->AddTranslation(cRZString("minmax"), 0x1004);
+    spLocalVocab->AddTranslation(cRZString("stepsize"), 0x1005);
+    spLocalVocab->AddTranslation(cRZString("coloroutline"), 0x1006);
+    spLocalVocab->AddTranslation(cRZString("coloroutlinel"), 0x1007);
+    spLocalVocab->AddTranslation(cRZString("coloroutlinet"), 0x1008);
+    spLocalVocab->AddTranslation(cRZString("coloroutliner"), 0x1009);
+    spLocalVocab->AddTranslation(cRZString("coloroutlineb"), 0x100a);
+}
+
+void cGZLegacyControl::RegisterText() {
+    spLocalVocab->AddTranslation(cRZString("GZWinText"), 0x592);
+    spLocalVocab->AddTranslation(cRZString("IGZWinText"), 0x212cdc1f);
+    sApplyFunctions.insert(std::make_pair(0x212cdc1fu, &ApplyTextAttributes));
+    sInterfaceIDs.insert(std::make_pair(0x592u, 0x212cdc1fu));
+    spLocalVocab->AddTranslation(cRZString("wrapped"), 0x300);
+    spLocalVocab->AddTranslation(cRZString("opaque"), 0x301);
+    spLocalVocab->AddTranslation(cRZString("defcolor"), 0x302);
+    spLocalVocab->AddTranslation(cRZString("dbgdrawarea"), 0x303);
+    spLocalVocab->AddTranslation(cRZString("autofit"), 0x304);
+    spLocalVocab->AddTranslation(cRZString("lefttop"), 0ul);
+    spLocalVocab->AddTranslation(cRZString("leftcenter"), 1);
+    spLocalVocab->AddTranslation(cRZString("leftbottom"), 2);
+    spLocalVocab->AddTranslation(cRZString("centertop"), 3);
+    spLocalVocab->AddTranslation(cRZString("center"), 4);
+    spLocalVocab->AddTranslation(cRZString("centerbottom"), 5);
+    spLocalVocab->AddTranslation(cRZString("righttop"), 6);
+    spLocalVocab->AddTranslation(cRZString("rightcenter"), 7);
+    spLocalVocab->AddTranslation(cRZString("rightbottom"), 8);
+    spLocalVocab->AddTranslation(cRZString("textoffsets"), 0x305);
+}
+
+void cGZLegacyControl::RegisterTextTicker() {
+    spLocalVocab->AddTranslation(cRZString("GZWinTextTicker"), 0xe32f0b31);
+    spLocalVocab->AddTranslation(cRZString("IGZWinTextTicker"), 0x32f0b3c);
+    sApplyFunctions.insert(std::make_pair(0x32f0b3cu, &ApplyTextTickerAttributes));
+    sInterfaceIDs.insert(std::make_pair(0xe32f0b31u, 0x32f0b3cu));
+    spLocalVocab->AddTranslation(cRZString("speed"), 0x1200);
+    spLocalVocab->AddTranslation(cRZString("frequency"), 0x1201);
+    spLocalVocab->AddTranslation(cRZString("message"), 0x1202);
+}
+
+void cGZLegacyControl::HandWinProc(cIGZUnknown* window, bool create) {
+    if (create) {
+        cRZAutoRefCount<cIGZWinGen> general;
+        if (window->QueryInterface(0x5386d516, reinterpret_cast<void**>(general.AsPPObj())) && mpWinProc) {
+            general->SetWinProc(mpWinProc);
+            mpWinProc->Release();
+            mpWinProc = 0;
+        }
+    }
+}
+
+// guess: the functions below read the attributes of a control's script
+
+namespace LegacyScript {
+bool FindUint32Attribute(const cGZScriptAttributes& attributes, uint32 id, uint32& value) {
+    uint32 count = attributes.size();
+    for (uint32 i = 0; i < count; i++) {
+        if (attributes[i].mID == id && attributes[i].mValue && attributes[i].mValue->GetType() == 6) {
+            value = *attributes[i].mValue->GetRefUint32();
+            return true;
+        }
+    }
+    return false;
+}
+
+bool FindSint32Attribute(const cGZScriptAttributes& attributes, uint32 id, long& value) {
+    uint32 count = attributes.size();
+    for (uint32 i = 0; i < count; i++) {
+        if (attributes[i].mID == id && attributes[i].mValue && attributes[i].mValue->GetType() == 6) {
+            value = *attributes[i].mValue->GetRefSint32();
+            return true;
+        }
+    }
+    return false;
+}
+
+bool FindTextAttribute(const cGZScriptAttributes& attributes, uint32 id, cRZString& text) {
+    text.clear();
+    uint32 count = attributes.size();
+    for (uint32 i = 0; i < count; i++) {
+        if (attributes[i].mID == id && attributes[i].mValue && attributes[i].mValue->GetType() == 0x800e) {
+            return attributes[i].mValue->GetValString(text, 0, ' ');
+        }
+    }
+    return false;
+}
+
+bool FindColorAttribute(const cGZScriptAttributes& attributes, uint32 id, uint8& red, uint8& green, uint8& blue) {
+    cRZString text;
+    if (FindTextAttribute(attributes, id, text)) {
+        int r, g, b;
+        if (sscanf(text.c_str(), "(%d,%d,%d)", &r, &g, &b) == 3) {
+            red = r;
+            green = g;
+            blue = b;
+            return true;
+        }
+    }
+    return false;
+}
+
+bool FindPairAttribute(const cGZScriptAttributes& attributes, uint32 id, long& first, long& second) {
+    cRZString text;
+    if (FindTextAttribute(attributes, id, text)) {
+        return sscanf(text.c_str(), "(%d,%d)", &first, &second) == 2;
+    }
+    return false;
+}
+
+bool FindRectAttribute(const cGZScriptAttributes& attributes, uint32 id, cRZRect& rect) {
+    cRZString text;
+    if (FindTextAttribute(attributes, id, text)) {
+        return sscanf(text.c_str(), "(%d,%d,%d,%d)", &rect.mLeft, &rect.mTop, &rect.mRight, &rect.mBottom) == 4;
+    }
+    return false;
+}
+
+uint32 ApplyFlagTable(const cGZScriptFlag* table, const cGZScriptAttributes& attributes, uint32 flags) {
+    for (; table->mID; table++) {
+        uint32 value = 0;
+        if (FindUint32Attribute(attributes, table->mID, value)) {
+            flags &= ~table->mFlag;
+            if (value == 1) flags |= table->mFlag;
+        }
+    }
+    return flags;
+}
+
+bool ParseGridCell(const cRZString& line, uint32& column, uint32& row, uint32& flags, cRZString& text, uint32& style,
+                   uint32& value1, uint32& value2, uint32& value3, uint32& value4, uint32& value5) {
+    cRZString parts[11];
+    uint32 count = 11;
+    rztext::SplitText(line.c_str(), line.size(), ',', parts, &count);
+    if (count >= 4) {
+        column = ParseSndDataSourceDef(parts[0].ToChar());
+        row = ParseSndDataSourceDef(parts[1].ToChar());
+        flags = HexStringToUint32(parts[2].ToChar());
+        uint32 next = 3;
+        if (flags & 0x40000) {
+            text = parts[next++];
+        } else {
+            // without the flag the text is a pair of numbers
+            text.Sprintf("%s,%s", parts[3].c_str(), parts[4].c_str());
+            next += 2;
+        }
+        if (flags & 0x1000) {
+            style = GZFontSys()->GetStyle(parts[next++]);
+            value1 = ParseSndDataSourceDef(parts[next++].ToChar());
+            value2 = ParseSndDataSourceDef(parts[next++].ToChar());
+            value3 = ParseSndDataSourceDef(parts[next++].ToChar());
+            value4 = ParseSndDataSourceDef(parts[next++].ToChar());
+            value5 = ParseSndDataSourceDef(parts[next++].ToChar());
+        }
+        return true;
+    }
+    return false;
+}
 }
