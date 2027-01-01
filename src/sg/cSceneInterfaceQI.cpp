@@ -459,4 +459,24 @@ cResourceTypeInfo cExtension::GetTypeInfo() {
     return cResourceTypeInfo(new cRZString("cExtension"), 0, 3);
 }
 
+cResourceTypeInfo cGeometryBuilder::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cGeometryBuilder"), 0, 3);
+}
+
+cResourceTypeInfo cProcessDeformationsBuilder::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cProcessDeformationsBuilder"), 0x5ce7e026, 1);
+}
+
+cResourceTypeInfo cLooseOctreePartitionNode::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cLooseOctreePartitionNode"), 0xebfda967, 1);
+}
+
 }  // namespace nGZSceneGraph
+
+namespace nTSSG {
+
+cResourceTypeInfo cWaterGeometryBuilder::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cWaterGeometryBuilder"), 0x2b6efb38, 1);
+}
+
+}  // namespace nTSSG
