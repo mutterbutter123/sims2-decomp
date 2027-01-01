@@ -55,10 +55,13 @@ If the compiler reports that a path is too long, add `"toolchain": "C:/ts2-toolc
    | What you see | Profile |
    |---|---|
    | Starts on an address ending in 0 | `cpp`, or `cpp_noeh` for engine classes (`cGZ*`, `cRZ*`) |
+   | Starts on an address ending in 0, and calls a small function of the same file that `cpp` would merge into it. Or it builds a `cRZString` from more than 15 characters and the allocation is written out | `cpp_ob1` |
    | Any other address, or `pop ecx` used to clean up after a call | `cpp_size`, or `cpp_size_noeh` for engine classes |
    | Web or sound class where even tiny functions start with `push ebp; mov ebp, esp` | `cpp_size_noeh_fp` |
 
-   If the function uses `fs:[0]`, it handles exceptions, so it needs `cpp` or `cpp_size` whatever its class.
+   If the function uses `fs:[0]`, it handles exceptions, so it needs `cpp`, `cpp_ob1` or `cpp_size` whatever its class.
+
+   A file recorded with `cpp` can switch to `cpp_ob1`: `python tools/ts2.py add src/file.cpp "NAME=ADDRESS" --profile cpp_ob1`. The tool refuses unless every recorded function still matches and at least one is added. No other settings of an existing file can change.
 6. Run `python tools/check.py`, then open a pull request.
 
 Stuck on a few bytes? See the [matching notes](docs/matching-notes.md) and
