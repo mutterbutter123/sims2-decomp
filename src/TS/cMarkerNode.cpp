@@ -3,6 +3,7 @@
 // game's code calls it out of line.
 #include "cMarkerNode.h"
 
+// Not matching yet
 void SetNodeName(cMarkerNode* node, const char* name) {
     node->Marker19(name);  // guess: the game calls vtable slot 0x4c
 }
