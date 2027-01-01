@@ -44103,6 +44103,7 @@
    "__ehhandler$?AttributeIDs@?$cCompositionTreeNodeT@VcICompositionTreeNode@nGZSceneGraph@@VcCompositionTreeNodeImpl@2@@nGZSceneGraph@@UAE?AUcAttributeIDList@nGZEvent@@XZ": "a0d18b9e",
    "__ehhandler$?AttributeIDs@?$cLightRefNodeT@VcILightRefNode@nGZSceneGraph@@VcLightRefNodeImpl@2@@nGZSceneGraph@@UAE?AUcAttributeIDList@nGZEvent@@XZ": "a0d18b9e",
    "__ehhandler$?AttributeIDs@?$cShapeRefNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@UAE?AUcAttributeIDList@nGZEvent@@XZ": "a0d18b9e",
+   "__ehhandler$?AttributeIDs@?$cTransformNodeT@VcITransformNode@nGZSceneGraph@@VcTransformNodeImpl@2@@nGZSceneGraph@@UAE?AUcAttributeIDList@nGZEvent@@XZ": "a0d18b9e",
    "__ehhandler$?AttributeIDs@?$cTransformNodeT@VcIViewerRefNodeRecursive@nGZSceneGraph@@VcViewerRefNodeRecursiveImpl@2@@nGZSceneGraph@@UAE?AUcAttributeIDList@nGZEvent@@XZ": "a0d18b9e",
    "__ehhandler$?AttributeIDs@?$cViewerRefNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@UAE?AUcAttributeIDList@nGZEvent@@XZ": "a0d18b9e",
    "__ehhandler$?Attributes@cCompositionTreeNodeBehaviorTraits@nGZSceneGraph@@SAAAV?$map@KUcAttributeInfo@nGZEvent@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUcAttributeInfo@nGZEvent@@@std@@@4@@std@@KABUcAttributeInfo@nGZEvent@@@Z": "a0d25121",
