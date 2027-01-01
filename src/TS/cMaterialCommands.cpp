@@ -695,6 +695,7 @@ void cShaderProgramCommand::Init(void* name, cICommandParser* parser) {
 
 class cStageCommand : public cBlockCommandT<cMaterialParser> {
 public:
+    virtual void Init(void* name, cICommandParser* parser);
     virtual void Execute(cICommandArguments* arguments);
     virtual const char* GetName();
 };
@@ -769,4 +770,375 @@ void cMaterialCommand::Execute(cICommandArguments* arguments) {
 
 const char* cMaterialCommand::GetName() {
     return "material";
+}
+
+// The commands that only the blocks below create.
+class cColorWriteEnableCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cFFScaleModelTransformCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cFFLightingCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cNonStandardLightCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cRenderTargetCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cFFPerVertexColorCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cAlphaBlendCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cAlphaTestCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cDepthTestCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cForceDepthTestFailConditionCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cApplyStencilStateForOverlappingReflectionsCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cStencilCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cStencilFunctionCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cStencilOperationCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cFogCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cColorScalarCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cAddSpecularCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cTexCoordInterpolationCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cFFMaterialCoefCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cTextureMatrixAnimationCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cTextureTileAnimationCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cFFDepthOffsetCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cValidateRenderShaderContextCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cVertexFormatPredicateCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cNumLightsPredicateCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cFlagPredicateCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cNumPoseTransformsPredicateCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cNumMorphTargetsPredicateCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cViewerRenderTypePredicateCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cSupportedRenderShaderContextsCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cSendNotifyStringCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cTextureAddressingCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cTextureCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cTextureFilterCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cTextureMipFilterHintCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cTextureMipFilterCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cFFTextureCoordsSourceCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cFFTextureMatrixCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cTextureTransformTypeCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cTextureBlendCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cPassCommand : public cBlockCommandT<cMaterialParser> {
+public:
+    virtual void Init(void* name, cICommandParser* parser);
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cShaderCommand : public cBlockCommandT<cMaterialParser> {
+public:
+    virtual void Init(void* name, cICommandParser* parser);
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cDefaultStateCommand : public cBlockCommandT<cMaterialParser> {
+public:
+    virtual void Init(void* name, cICommandParser* parser);
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cSamplerCommand : public cBlockCommandT<cMaterialParser> {
+public:
+    virtual void Init(void* name, cICommandParser* parser);
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+void cPassCommand::Init(void* name, cICommandParser* parser) {
+    cBlockCommand::Init(name, parser);
+    mParser = static_cast<cMaterialParser*>(parser);
+    AddCommand(new cOutputVertexFormatCommand);
+    AddCommand(new cStageCommand);
+    AddCommand(new cSamplerCommand);
+    AddCommand(new cCullModeCommand);
+    AddCommand(new cFillModeCommand);
+    AddCommand(new cShadingCommand);
+    AddCommand(new cColorWriteEnableCommand);
+    AddCommand(new cFFIdentityModelTransformCommand);
+    AddCommand(new cFFScaleModelTransformCommand);
+    AddCommand(new cFFLightingCommand);
+    AddCommand(new cNonStandardLightCommand);
+    AddCommand(new cRenderTargetCommand);
+    AddCommand(new cFFPerVertexColorCommand);
+    AddCommand(new cAlphaBlendCommand);
+    AddCommand(new cAlphaTestCommand);
+    AddCommand(new cAlphaTestFunctionCommand);
+    AddCommand(new cDepthTestCommand);
+    AddCommand(new cDepthTestFunctionCommand);
+    AddCommand(new cForceDepthTestFailConditionCommand);
+    AddCommand(new cApplyStencilStateForOverlappingReflectionsCommand);
+    AddCommand(new cStencilCommand);
+    AddCommand(new cStencilFunctionCommand);
+    AddCommand(new cStencilOperationCommand);
+    AddCommand(new cFogCommand);
+    AddCommand(new cColorScalarCommand);
+    AddCommand(new cAddSpecularCommand);
+    AddCommand(new cTexCoordInterpolationCommand);
+    AddCommand(new cFFMaterialCoefCommand);
+    AddCommand(new cRenderClipSpaceRectCommand);
+    AddCommand(new cTextureMatrixAnimationCommand);
+    AddCommand(new cTextureTileAnimationCommand);
+    AddCommand(new cFFDepthOffsetCommand);
+}
+
+void cShaderCommand::Init(void* name, cICommandParser* parser) {
+    cBlockCommand::Init(name, parser);
+    mParser = static_cast<cMaterialParser*>(parser);
+    AddCommand(new cPassCommand);
+    AddCommand(new cValidateRenderShaderContextCommand);
+    AddCommand(new cVertexFormatPredicateCommand);
+    AddCommand(new cNumLightsPredicateCommand);
+    AddCommand(new cFlagPredicateCommand);
+    AddCommand(new cNumPoseTransformsPredicateCommand);
+    AddCommand(new cNumMorphTargetsPredicateCommand);
+    AddCommand(new cViewerRenderTypePredicateCommand);
+    AddCommand(new cSupportedRenderShaderContextsCommand);
+    AddCommand(new cSendNotifyStringCommand);
+}
+
+void cDefaultStateCommand::Init(void* name, cICommandParser* parser) {
+    cBlockCommand::Init(name, parser);
+    mParser = static_cast<cMaterialParser*>(parser);
+    AddCommand(new cRenderTargetCommand);
+    AddCommand(new cFFPerVertexColorCommand);
+    AddCommand(new cCullModeCommand);
+    AddCommand(new cFillModeCommand);
+    AddCommand(new cShadingCommand);
+    AddCommand(new cColorWriteEnableCommand);
+    AddCommand(new cAlphaBlendCommand);
+    AddCommand(new cAlphaTestCommand);
+    AddCommand(new cAlphaTestFunctionCommand);
+    AddCommand(new cDepthTestCommand);
+    AddCommand(new cDepthTestFunctionCommand);
+    AddCommand(new cStencilCommand);
+    AddCommand(new cStencilFunctionCommand);
+    AddCommand(new cStencilOperationCommand);
+    AddCommand(new cFogCommand);
+    AddCommand(new cAddSpecularCommand);
+    AddCommand(new cTextureAddressingCommand);
+    AddCommand(new cTexCoordInterpolationCommand);
+    AddCommand(new cValidateRenderShaderContextCommand);
+}
+
+void cSamplerCommand::Init(void* name, cICommandParser* parser) {
+    cBlockCommand::Init(name, parser);
+    mParser = static_cast<cMaterialParser*>(parser);
+    AddCommand(new cTextureCommand);
+    AddCommand(new cTextureAddressingCommand);
+    AddCommand(new cTextureFilterHintCommand);
+    AddCommand(new cTextureFilterCommand);
+    AddCommand(new cTextureMipFilterHintCommand);
+    AddCommand(new cTextureMipFilterCommand);
+}
+
+void cStageCommand::Init(void* name, cICommandParser* parser) {
+    cBlockCommand::Init(name, parser);
+    mParser = static_cast<cMaterialParser*>(parser);
+    AddCommand(new cTextureCommand);
+    AddCommand(new cFFTextureCoordsSourceCommand);
+    AddCommand(new cTextureAddressingCommand);
+    AddCommand(new cTextureFilterHintCommand);
+    AddCommand(new cTextureFilterCommand);
+    AddCommand(new cTextureMipFilterHintCommand);
+    AddCommand(new cTextureMipFilterCommand);
+    AddCommand(new cFFTextureMatrixCommand);
+    AddCommand(new cTextureTransformTypeCommand);
+    AddCommand(new cTextureBlendCommand);
 }

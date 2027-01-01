@@ -27,6 +27,9 @@ struct cTSWaterDescription : public cICommandParser {
 };
 
 extern cKeywordTable kWaterStyles;  // guess
+extern const char* gWaterDropKeyword;  // guess: "drop"
+extern const char* gWaterControlKeyword;  // guess: "control"
+extern const char* gWaterSurfaceKeyword;  // guess: "surface"
 
 namespace nEffectGroup {  // guess: unnamed in the game
 
@@ -79,6 +82,34 @@ void cWaterSurfaceCommand::Execute(cICommandArguments* arguments) {
     if (values) mParser->mStopResidual = mOwner->ParseFloat(values[0]);
     values = arguments->GetSwitchValues("dropScale", 1);
     if (values) mParser->mDropScale = mOwner->ParseFloat(values[0]);
+}
+
+class cWaterEffectCommand : public cTSEffectsBlockCommandT<cTSEffectsParser> {
+public:
+    virtual void Init(void* name, cICommandParser* parser);
+    virtual void Execute(cICommandArguments* arguments);
+    virtual void EndBlock();
+
+    cTSWaterDescription mEffect;  // guess
+    std::string mEffectName;  // guess
+};
+
+void cWaterEffectCommand::Init(void* name, cICommandParser* parser) {
+    cBlockCommand::Init(name, parser);
+    mParser = static_cast<cTSEffectsParser*>(parser);
+    SetState(&mEffect);
+
+    cWaterDropCommand* drop = new cWaterDropCommand;
+    drop->mName.assign(gWaterDropKeyword, strlen(gWaterDropKeyword));
+    AddCommand(drop);
+
+    cWaterDropCommand* control = new cWaterDropCommand;
+    control->mName.assign(gWaterControlKeyword, strlen(gWaterControlKeyword));
+    AddCommand(control);
+
+    cWaterSurfaceCommand* surface = new cWaterSurfaceCommand;
+    surface->mName.assign(gWaterSurfaceKeyword, strlen(gWaterSurfaceKeyword));
+    AddCommand(surface);
 }
 
 }  // namespace nWaterCommands
