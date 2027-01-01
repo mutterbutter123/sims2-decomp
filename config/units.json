@@ -2654,6 +2654,16 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZLogFilterGroupLevels.cpp": {
+  "category": "game",
+  "functions": {
+   "?Accept@cGZLogFilterGroupLevels@nGZLog@@UAE_NPAVcIGZLogEntry@2@@Z": "a0c9dbfb",
+   "?Clone@cGZLogFilterGroupLevels@nGZLog@@UAEPAVcIGZLogFilter@2@XZ": "a0c9cf67",
+   "?QueryInterface@cGZLogFilterGroupLevels@nGZLog@@UAE_NIPAPAX@Z": "a0c9dff2"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZLua5.cpp": {
   "category": "game",
   "functions": {
@@ -13452,7 +13462,8 @@
    "?Create@cTSAudioAmbiencePartitionPrimitiveIsInside@@SAPAV1@XZ": "a0234a38",
    "?Create@cTSAudioAmbiencePartitionPrimitiveIsOutside@@SAPAV1@XZ": "a0234a7e",
    "?Create@cTSAudioAmbiencePartitionPrimitiveIsTombstone@@SAPAV1@XZ": "a0234ac4",
-   "?Create@cTSAudioAmbiencePartitionPrimitiveIsWater@@SAPAV1@XZ": "a0234b0a"
+   "?Create@cTSAudioAmbiencePartitionPrimitiveIsWater@@SAPAV1@XZ": "a0234b0a",
+   "?GetValue@cTSAudioAmbienceGlobalPrimitiveIsHailingLight@@UAEMXZ": "a0235eae"
   },
   "locals": {
    "__ehhandler$?Create@cTSAudioAmbienceGlobalPrimitiveInCAS@@SAPAV1@XZ": "a0d21dbf",
