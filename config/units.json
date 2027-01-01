@@ -12951,6 +12951,52 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/TS/cPartitionManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddPost@cPartitionManager@nTSWorld@@UAE_NABUcWallLocator@@I@Z": "a0814260",
+   "?AddWall@cPartitionManager@nTSWorld@@UAE_NIABUcWallLocator@@@Z": "a08144f0",
+   "?FindDiagonal@cPartitionManager@nTSWorld@@UAE?AUcWallLocator@@ABU3@@Z": "a0819720",
+   "?FindFence@cPartitionManager@nTSWorld@@UAE?AUcWallLocator@@ABU3@@Z": "a0815f80",
+   "?FindFoundation@cPartitionManager@nTSWorld@@UAE?AUcWallLocator@@ABU3@@Z": "a08157c0",
+   "?FindWall@cPartitionManager@nTSWorld@@UAE?AUcWallLocator@@ABU3@@Z": "a081a5d0",
+   "?GetDiagonal@cPartitionManager@nTSWorld@@UAE?AUcWallLocator@@I@Z": "a0819470",
+   "?GetDiagonalDegree@cPartitionManager@nTSWorld@@UAEIABUcTSLocation@@@Z": "a08169e0",
+   "?GetFlagsTile@cPartitionManager@nTSWorld@@UAE?AUcTileRef@@ABU3@I@Z": "a0816d40",
+   "?GetFoundation@cPartitionManager@nTSWorld@@UAE?AUcWallLocator@@I@Z": "a0815700",
+   "?GetFoundationDegree@cPartitionManager@nTSWorld@@UAEIABUcTSLocation@@@Z": "a08166d0",
+   "?GetFoundationId@cPartitionManager@nTSWorld@@UAEIABUcWallLocator@@@Z": "a0815830",
+   "?GetFoundationKindAt@cPartitionManager@nTSWorld@@UAEIABUcTSLocation@@@Z": "a0815370",
+   "?GetHoleTop@cPartitionManager@nTSWorld@@UAEMI@Z": "a0816b90",
+   "?GetKindAt@cPartitionManager@nTSWorld@@UAEIABUcTSLocation@@@Z": "a0819790",
+   "?GetRoomPair@cPartitionManager@nTSWorld@@UAEXIII@Z": "a08158b0",
+   "?GetRoomTile@cPartitionManager@nTSWorld@@UAE?AUcTileRef@@ABU3@I@Z": "a0815860",
+   "?GetWall@cPartitionManager@nTSWorld@@UAE?AUcWallLocator@@I@Z": "a081a130",
+   "?GetWallCount@cPartitionManager@nTSWorld@@UAEIXZ": "a0816a10",
+   "?GetWallDegree@cPartitionManager@nTSWorld@@UAEIABUcTSLocation@@@Z": "a0816a40",
+   "?GetWallFrom@cPartitionManager@nTSWorld@@UAE?AUcWallLocator@@ABUcTSLocation@@I@Z": "a081a1d0",
+   "?GetWallKind@cPartitionManager@nTSWorld@@UAEIABUcWallLocator@@@Z": "a081a670",
+   "?GraphForKind@cPartitionManager@nTSWorld@@UAEPAVcITSWallGraph@2@H@Z": "a081a6b0",
+   "?HasDiagonalInTile@cPartitionManager@nTSWorld@@UAE_NABUcTSTileLocation@@@Z": "a08193f0",
+   "?HasFenceInTile@cPartitionManager@nTSWorld@@UAE_NABUcTSTileLocation@@@Z": "a081a080",
+   "?HasWallId@cPartitionManager@nTSWorld@@UAE_NABUcWallLocator@@@Z": "a081a100",
+   "?QueryInterface@cPartitionManager@nTSWorld@@UAE_NIPAPAX@Z": "a0816c40",
+   "?Rebuild@cPartitionManager@nTSWorld@@UAEXXZ": "a0817410",
+   "?RebuildRooms@cPartitionManager@nTSWorld@@UAEXXZ": "a08158e0",
+   "?RemoveWall@cPartitionManager@nTSWorld@@UAE_NABUcWallLocator@@@Z": "a0817c70",
+   "?SetFlags@cPartitionManager@nTSWorld@@UAEXABUcTileRef@@II@Z": "a0815f30",
+   "?SetHole@cPartitionManager@nTSWorld@@UAEXIABUcBox3@2@_N@Z": "a0818920",
+   "?SetRoom@cPartitionManager@nTSWorld@@UAEXABUcTileRef@@II@Z": "a0818610",
+   "?SetRoomAt@cPartitionManager@nTSWorld@@UAEXABUcTSLocation@@II@Z": "a0818640",
+   "?UpdateGraphs@cPartitionManager@nTSWorld@@UAEXI@Z": "a0814650",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+  },
+  "locals": {
+   "__ehhandler$?RemoveWall@cPartitionManager@nTSWorld@@UAE_NABUcWallLocator@@@Z": "a0d1fdfd",
+   "__ehhandler$?SetHole@cPartitionManager@nTSWorld@@UAEXIABUcBox3@2@_N@Z": "a0d2c0cd"
+  },
+  "profile": "cpp_ob1"
+ },
  "src/TS/cPatternParsingFilter.cpp": {
   "category": "game",
   "functions": {
