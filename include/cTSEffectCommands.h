@@ -355,7 +355,13 @@ public:
     float mSizeVary;                                // 0x84  guess
     char mUnknown88[0x64];                          // 0x88  guess
     unsigned char mAlignment;                       // 0xec  guess
-    char mUnknowned[0x43];                          // guess
+    char mUnknowned[0x1b];                          // 0xed  guess
+    float mTerrainRepelForce;                       // 0x108 guess
+    float mTerrainRepelHeight;                      // 0x10c guess
+    float mTerrainRepelScout;                       // 0x110 guess
+    float mTerrainRepelVertical;                    // 0x114 guess
+    float mTerrainRepelKillHeight;                  // 0x118 guess
+    char mUnknown11c[0x14];                         // guess
     std::vector<cTSParticleCollider> mColliders;    // 0x130  guess
     std::vector<cTSParticleAttractor> mAttractors;  // 0x13c  guess
     cTSParticlePath mPath;                          // 0x148  guess
