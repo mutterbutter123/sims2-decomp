@@ -51,4 +51,11 @@ bool cEventHandlerCinematics::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
+// The game's destructor resets the vftables of the virtual bases, clears the two
+// self pointers and tail-calls the cCustomEventHandler2 destructor. It lives in
+// this file, not in the one that emits the vtable, so that ??_G there keeps
+// calling the external ??1 as in the game.
+cEventHandlerCinematics::~cEventHandlerCinematics() {
+}
+
 }  // namespace nTSSG
