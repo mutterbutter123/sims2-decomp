@@ -870,6 +870,21 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/GZ/cDraw2D.cpp": {
+  "category": "game",
+  "functions": {
+   "?CreateEngine@cDraw2D@nGZGraphic4@@UAE_NPAVcIGZUnknown@@PAPAVcIDraw2DEngine@2@@Z": "a014ea70",
+   "?QueryInterface@cDraw2D@nGZGraphic4@@UAE_NIPAPAX@Z": "a0151390",
+   "?SelectTile@cDraw2D@nGZGraphic4@@UAEXIII@Z": "a014fb10",
+   "?SetViewport@cDraw2D@nGZGraphic4@@UAEXABUcRZRect@@@Z": "a014fc20",
+   "?UpdateFiltering@cDraw2D@nGZGraphic4@@UAEXXZ": "a0151a60"
+  },
+  "locals": {
+   "__ehhandler$?CreateEngine@cDraw2D@nGZGraphic4@@UAE_NPAVcIGZUnknown@@PAPAVcIDraw2DEngine@2@@Z": "a0d190bd",
+   "__ehhandler$?SetViewport@cDraw2D@nGZGraphic4@@UAEXABUcRZRect@@@Z": "a0d1914d"
+  },
+  "profile": "cpp"
+ },
  "src/GZ/cDraw2DBufferHardwareCache.cpp": {
   "category": "game",
   "functions": {
@@ -8126,9 +8141,14 @@
   "category": "game",
   "functions": {
    "?GetDevice@cGraphicSystemDX@nGZGraphic4@@UAEPAVcITSObject@2@I@Z": "a0159670",
-   "?GetDeviceCount@cGraphicSystemDX@nGZGraphic4@@UAEIXZ": "a015a1b0"
+   "?GetDeviceCount@cGraphicSystemDX@nGZGraphic4@@UAEIXZ": "a015a1b0",
+   "?QueryInterface@cGraphicSystemDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a015a1d0",
+   "?QueryInterface@cGraphicSystemDX@nGZGraphic4@@W7AE_NIPAPAX@Z": "a015a23a",
+   "?Shutdown@cGraphicSystemDX@nGZGraphic4@@UAE_NXZ": "a015a800"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?Shutdown@cGraphicSystemDX@nGZGraphic4@@UAE_NXZ": "a0d18bbd"
+  },
   "profile": "cpp"
  },
  "src/GZ/cHTMLAnchor.cpp": {
@@ -9106,6 +9126,37 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cImageManipDX.cpp": {
+  "category": "game",
+  "functions": {
+   "?CopySurface@cImageManipDX@nGZGraphic4@@UAE_NPAVcIImageSurface@2@0@Z": "a016b4c0",
+   "?LoadSurfaceFromFileInMemory@cImageManipDX@nGZGraphic4@@UAE_NPBXIPAVcIImageSurface@2@ABI@Z": "a016af30",
+   "?LoadSurfaceFromMemory@cImageManipDX@nGZGraphic4@@UAE_NPBXIIIIPAVcIImageSurface@2@@Z": "a016b060",
+   "?SaveSurfaceToFile@cImageManipDX@nGZGraphic4@@UAE_NPBDPAVcIImageSurface@2@I@Z": "a016aed0"
+  },
+  "locals": {
+   "?$TSS0@?1??LoadSurfaceFromFileInMemory@cImageManipDX@nGZGraphic4@@UAE_NPBXIPAVcIImageSurface@3@ABI@Z@4HA": "a10ca288",
+   "?sPalette@?1??LoadSurfaceFromFileInMemory@cImageManipDX@nGZGraphic4@@UAE_NPBXIPAVcIImageSurface@3@ABI@Z@4PBUPALETTEENTRY@@B": "a10ca284",
+   "__ehhandler$?LoadSurfaceFromFileInMemory@cImageManipDX@nGZGraphic4@@UAE_NPBXIPAVcIImageSurface@2@ABI@Z": "a0d1a469"
+  },
+  "profile": "cpp"
+ },
+ "src/GZ/cImageSurfaceDX.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcImageSurfaceDX@nGZGraphic4@@UAEPAXI@Z": "a0160c80",
+   "?Lock@?$cSurfaceDX@VcIImageSurface@nGZGraphic4@@@nGZGraphic4@@UAEXAAUcSurfaceLock@2@_N@Z": "a0162750",
+   "?QueryInterface@cImageSurfaceDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a0162a90",
+   "?QueryInterface@cImageSurfaceDX@nGZGraphic4@@W3AE_NIPAPAX@Z": "a0162b14",
+   "?SurvivesModeChange@cImageSurfaceDX@nGZGraphic4@@UAE_NXZ": "a0163060",
+   "?Unlock@?$cSurfaceDX@VcIImageSurface@nGZGraphic4@@@nGZGraphic4@@UAEXAAUcSurfaceLock@2@@Z": "a0162ff0"
+  },
+  "locals": {
+   "?__global_delete@@YAXPAXI@Z": "a0140fe0",
+   "__ehhandler$??_GcImageSurfaceDX@nGZGraphic4@@UAEPAXI@Z": "a0d18d70"
+  },
+  "profile": "cpp"
+ },
  "src/GZ/cManifestXMLHandler.cpp": {
   "category": "game",
   "functions": {
@@ -9201,6 +9252,21 @@
   },
   "locals": {},
   "profile": "cpp_size_noeh"
+ },
+ "src/GZ/cPixelFormatIterator.cpp": {
+  "category": "game",
+  "functions": {
+   "?CloneFormatIterator@cPixelFormatIterator@nGZGraphic4@@UAEPAV12@XZ": "a015e590",
+   "?Insert@cPixelFormatIterator@nGZGraphic4@@UAEXPAVcIPixelFormat@2@@Z": "a015e3f0",
+   "?Prev@cPixelFormatIterator@nGZGraphic4@@UAEXXZ": "a015f910",
+   "?SetFilter@cPixelFormatIterator@nGZGraphic4@@UAEXI@Z": "a015fcc0",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+  },
+  "locals": {
+   "__ehhandler$?CloneFormatIterator@cPixelFormatIterator@nGZGraphic4@@UAEPAV12@XZ": "a0d19d90",
+   "__ehhandler$?Insert@cPixelFormatIterator@nGZGraphic4@@UAEXPAVcIPixelFormat@2@@Z": "a0d19d6d"
+  },
+  "profile": "cpp"
  },
  "src/GZ/cPropertySetU32XmlReader_c.cpp": {
   "category": "game",
@@ -40047,6 +40113,19 @@
   },
   "locals": {},
   "profile": "cpp"
+ },
+ "src/sg/cShaderDynamicRectStrategy.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cShaderDynamicRectPreRenderStrategy@nGZSceneGraph@@QAE@XZ": "a0aa8810",
+   "??_GcShaderDynamicRectPreRenderStrategy@nGZSceneGraph@@UAEPAXI@Z": "a0aa8970",
+   "?MapKey@cShaderDynamicRectPreRenderStrategy@nGZSceneGraph@@UAE?AUcShaderKey@2@ABU32@@Z": "a0aa8ac0",
+   "?QueryInterface@cShaderDynamicRectPreRenderStrategy@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0aa8c00"
+  },
+  "locals": {
+   "__ehhandler$??0cShaderDynamicRectPreRenderStrategy@nGZSceneGraph@@QAE@XZ": "a0d7577a"
+  },
+  "profile": "cpp_ob1"
  },
  "src/sg/cShaderInit.cpp": {
   "category": "game",
