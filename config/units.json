@@ -39838,6 +39838,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/sg/cEventHandler.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcEventHandler@nGZSceneDBAnim@@UAEPAXI@Z": "a09d1320"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cExtension.cpp": {
   "category": "game",
   "functions": {
