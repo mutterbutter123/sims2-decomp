@@ -233,10 +233,22 @@ struct cTSEffectComponent {  // guess
 
     std::string mEffectName;  // guess
     int mType;                // 0x18  guess
-    char mUnknown1c[0x5c];    // guess
+    uint32 mFlags;            // 0x1c  guess
+    char mUnknown20[4];       // 0x20  guess (zero)
+    float mUnknown24;         // 0x24  guess (1.0f)
+    float mUnknown28[3];      // 0x28  guess (0)
+    float mUnknown34;         // 0x34  guess (1.0f)
+    float mUnknown38[3];      // 0x38  guess (0)
+    float mUnknown44;         // 0x44  guess (1.0f)
+    float mUnknown48;         // 0x48  guess (1.0f)
+    float mUnknown4c[3];      // 0x4c  guess (0)
+    char mUnknown58[4];       // 0x58  guess (word zero at 0x58)
+    float mUnknown5c[6];      // 0x5c  guess (1.0f)
+    float mUnknown74;         // 0x74  guess (0)
     uint32 mAppFlags;         // 0x78  guess
     uint16 mSelectGroup;      // 0x7c  guess
-    char mUnknown7e[0xa];     // guess
+    float mUnknown7e;         // 0x7e  guess (1.0f at 0x80, -1 at 0x84)
+    float mUnknown82;         // guess
 };
 
 class cScopeBase {  // guess
