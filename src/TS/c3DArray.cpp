@@ -1,5 +1,5 @@
 // The scalar deleting destructors of c3DArray, the world's per-tile arrays.
-#include <vector>
+#include "c3DArray.h"
 
 namespace nTSWorld {
 
@@ -23,16 +23,6 @@ public:
     public:
         int mUnknown00[2];  // guess
     };
-};
-
-template <class T>
-class c3DArray {
-public:
-    // Not matching yet
-    virtual ~c3DArray() {}
-
-    int mUnknown04[4];  // guess: dimensions
-    std::vector<T> mData;  // guess
 };
 
 template class c3DArray<float>;
