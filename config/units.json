@@ -16591,6 +16591,7 @@
   "category": "game",
   "functions": {
    "?ParseAlpha@cTSBaseParticlesDescription@@QAEXPAVcICheatParser@@PAVcICommandArguments@@@Z": "a0bfbb60",
+   "?ParseAspect@cTSBaseParticlesDescription@@QAEXPAVcICheatParser@@PAVcICommandArguments@@@Z": "a0bfbbf0",
    "?ParseSize@cTSBaseParticlesDescription@@QAEXPAVcICheatParser@@PAVcICommandArguments@@@Z": "a0bfc150",
    "?ParseTerrainRepel@cTSBaseParticlesDescription@@QAEXPAVcICheatParser@@PAVcICommandArguments@@@Z": "a0bfc1b0"
   },
