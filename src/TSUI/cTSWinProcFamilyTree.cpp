@@ -224,6 +224,7 @@ class cIGZWinProc : public cIGZUnknown {};  // guess
 
 class cRZWinProc4 : public cIGZWinProc {  // guess
 public:
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -313,6 +314,7 @@ class cTSWinProcFamilyTree : public cRZWinProc4, public cITSWinProcFamilyTree {
 public:
     typedef bool (cRZWinProc4::*cButtonHandler)(cIGZWin* window, uint32 id);  // guess
 
+    cTSWinProcFamilyTree();
     virtual ~cTSWinProcFamilyTree();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -355,6 +357,10 @@ public:
     uint32 mUnknown98[2];           // guess
     cRZAutoRefCount<cTSFamilyTreeMessageMap> mMessageMap;  // guess
 };
+
+cTSWinProcFamilyTree::cTSWinProcFamilyTree()
+    : mWindow(0), mView(0), mOwner(0), mUnknown68(true), mUnknown69(true),
+      mUnknown6a(false), mDragFlag(false), mCurrentSim(-1) {}
 
 cTSWinProcFamilyTree::~cTSWinProcFamilyTree() {}
 
