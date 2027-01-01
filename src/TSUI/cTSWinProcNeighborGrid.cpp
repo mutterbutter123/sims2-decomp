@@ -4,8 +4,11 @@
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cRZAllocator.h"
 #include "cGZMessage.h"
 #include "cIGZMessage2.h"
+
+typedef std::vector<short, cRZAllocator<short> > tShortList;  // guess
 
 class cOffsetC4 {  // guess
 public:
@@ -711,6 +714,59 @@ public:
     virtual cIGZUnknown* GetValue();
 };
 
+class cITSBusinessData : public cIGZUnknown {  // guess
+public:
+    virtual void Data03();
+    virtual void Data04();
+    virtual void Data05();
+    virtual void Data06();
+    virtual void Data07();
+    virtual void Data08();
+    virtual void Data09();
+    virtual void Data10();
+    virtual void Data11();
+    virtual void Data12();
+    virtual void Data13();
+    virtual void Data14();
+    virtual void Data15();
+    virtual void Data16();
+    virtual void Data17();
+    virtual void Data18();
+    virtual void Data19();
+    virtual void Data20();
+    virtual void Data21();
+    virtual void Data22();
+    virtual void GetCustomers(tShortList& customers);  // guess, slot 0x5c
+    virtual void Data24();
+    virtual void Data25();
+    virtual void Data26();
+    virtual void Data27();
+    virtual void Data28();
+    virtual void GetEmployees(tShortList& employees);  // guess, slot 0x74
+};
+
+class cTSWinProcCustomerPanel : public cIGZUnknown {  // guess
+public:
+    virtual void C00(); virtual void C01(); virtual void C02(); virtual void C03();
+    virtual void C04(); virtual void C05(); virtual void C06(); virtual void C07();
+    virtual void C08(); virtual void C09(); virtual void C10(); virtual void C11();
+    virtual void C12(); virtual void C13(); virtual void C14(); virtual void C15();
+    virtual void C16(); virtual void C17(); virtual void C18(); virtual void C19();
+    virtual void C20(); virtual void C21(); virtual void C22(); virtual void C23();
+    virtual void C24(); virtual void C25(); virtual void C26(); virtual void C27();
+    virtual void C28(); virtual void C29(); virtual void C30(); virtual void C31();
+    virtual void C32(); virtual void C33(); virtual void C34(); virtual void C35();
+    virtual void C36(); virtual void C37(); virtual void C38(); virtual void C39();
+    virtual void C40(); virtual void C41(); virtual void C42(); virtual void C43();
+    virtual void SetCustomers(const tShortList& customers);  // guess, slot 0xbc
+    cIGZWin* GetOwnerWindow();  // guess
+};
+
+class cTSWinProcEmployeePanel : public cIGZUnknown {  // guess
+public:
+    void SetEmployees(const tShortList& employees);  // guess
+};
+
 class cTSWinProcManageBusiness : public cITSWinProcManageBusiness, public cIGZMessageTarget2, public cRZWinProc4 {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -738,6 +794,7 @@ public:
     void ClearId(uint32 id);  // guess
     void RefreshState();  // guess
     void UpdateState();   // guess
+    cITSBusinessData* GetBusinessData();  // guess
 
     char pad10[0x60];
     cRZStopwatch mTimer;  // guess
@@ -815,6 +872,11 @@ bool NotifyMessage(cIGZWin* window, cGZMessage& message);  // guess
 void ShowNeighborInfo(uint32 id);   // guess
 bool IsSimulatorModeActive();       // guess
 bool __stdcall CompareSimHandles(int id1, int id2);  // guess
+
+struct cCompareSimHandles {  // guess
+    // Not matching yet
+    bool operator()(short a, short b) const { return CompareSimHandles(a, b); }
+};
 
 class cTSWinProcNeighborGrid : public cTSWinProcGrid, public cIGZWinMessageFilter {
 public:
@@ -1692,6 +1754,30 @@ void ShowNeighborInfo(uint32 id) {
     int value = window->Win08()->Win61()->Redraw();
     bool different = value != mode->GetCurrentSim();
     mode->SomeA4(window, different);
+}
+
+void cTSWinProcManageBusiness::ShowPage3() {
+    cCompareSimHandles compare;
+    cITSBusinessData* business = GetBusinessData();
+    if (mPtr170 && business) {
+        tShortList employees;
+        business->GetEmployees(employees);
+        std::stable_sort(employees.begin(), employees.end(), compare);
+        ((cTSWinProcEmployeePanel*)(cIGZUnknown*)mPtr170)->SetEmployees(employees);
+    }
+}
+
+void cTSWinProcManageBusiness::ShowPage4() {
+    cCompareSimHandles compare;
+    cITSBusinessData* business = GetBusinessData();
+    if (mPtr174 && business) {
+        tShortList customers;
+        business->GetCustomers(customers);
+        std::stable_sort(customers.begin(), customers.end(), compare);
+        ((cTSWinProcCustomerPanel*)(cIGZUnknown*)mPtr174)->SetCustomers(customers);
+        cIGZWin* window = ((cTSWinProcCustomerPanel*)(cIGZUnknown*)mPtr174)->GetOwnerWindow();
+        UpdateThumbnailButton(window, 0x100a, customers.empty(), false);
+    }
 }
 
 void cTSWinProcManageBusiness::UpdateInternal() {
