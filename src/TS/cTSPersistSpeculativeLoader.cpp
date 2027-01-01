@@ -75,6 +75,8 @@ class cRZSemaphore {  // guess
 public:
     virtual ~cRZSemaphore();
     virtual void Signal();
+    virtual void V02();
+    virtual void Wait(int timeout);  // guess
 
     uint32 mData;  // guess
 };
@@ -83,7 +85,7 @@ class cRZThread {
 public:
     virtual void Thread00();
     virtual void Thread01();
-    virtual bool Start(void (*function)(void*), void* argument);  // guess
+    virtual bool Start(int (*function)(void*), void* argument);  // guess
     virtual void Thread03();
     virtual void Thread04();
     virtual void Thread05();
@@ -177,6 +179,7 @@ class cTSPreloadQueue {  // guess
 public:
     ~cTSPreloadQueue();
     bool IsQueued(const cGZPersistResourceKey& key);
+    bool Process(uint32 time);  // guess
     bool Add(cTSPreloadRequest& request);
 
     uint32 mUnknown00[2];
@@ -236,7 +239,7 @@ public:
                                         unsigned long& d);
     virtual ~cTSPersistSpeculativeLoader();
 
-    static void physicalLayerDriver(void* queue);
+    static int physicalLayerDriver(void* queue);  // guess
 
     uint32 mRefCount;            // guess
     cTSPreloadQueue mQueue;      // guess
@@ -379,6 +382,16 @@ bool cTSPersistSpeculativeLoader::GetPerformanceCounters(unsigned long& hits, un
     c = mLate;
     d = mMisses;
     return true;
+}
+
+int cTSPersistSpeculativeLoader::physicalLayerDriver(void* queue) {
+    cTSPreloadQueue* layer = static_cast<cTSPreloadQueue*>(queue);
+    if (!layer) return -1;
+    do {
+        layer->mSignal.Wait(-1);
+        if (layer->mbQuit) break;
+    } while (layer->Process(SND_clock()));
+    return 0;
 }
 
 cTSPersistSpeculativeLoader::~cTSPersistSpeculativeLoader() {}

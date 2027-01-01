@@ -699,6 +699,10 @@ public:
     virtual bool KeyCommand(cIGZMessage2* message, bool handled);
     virtual void StateChange(uint32 state);
     virtual uint32 GetID();
+    virtual bool OnMouseEventInternal(uint32 flags, uint32 type, const cRZPoint& point);
+    void OnMouseDown(const cRZ2DPointFloat32& position);
+    void UpdatePreviewPosition(const cRZ2DPointFloat32& position, bool flag);  // guess
+    void UpdatePlacementHighlight();                                            // guess
     virtual ~cTSUserToolPlopNeighborhoodObject();
 
     void RotateOccupant(bool clockwise);            // guess
@@ -729,7 +733,7 @@ public:
     cTerrainMessageRegistration mRegistration;
     uint32 mUnknownc4;
     uint32 mUnknownc8;
-    uint32 mUnknowncc[2];
+    cRZ2DPointFloat32 mUnknowncc;  // guess
     cRefHolder<cITSNeighborhoodTerrainSystem> mTerrain;  // guess
     cRefHolder<cIGZUnknown> mOccupantManager;            // guess
     cRefHolder<cITSLotManager> mLotManager;              // guess
@@ -738,6 +742,17 @@ public:
     cRefHolder<cIGZUnknown> mMode;                       // guess
     cRefHolder<cITSPlacementPreview> mPreview;           // guess
 };
+
+void cTSUserToolPlopNeighborhoodObject::OnMouseDown(const cRZ2DPointFloat32& position) {
+    if (!mHasOccupant) {
+        if (mOccupant) mNeighborhood->SetCursorMode(0x1a);
+        return;
+    }
+    mUnknowna9 = true;
+    mUnknowncc = position;
+    UpdatePreviewPosition(position, true);
+    UpdatePlacementHighlight();
+}
 
 void cTSUserToolPlopNeighborhoodObject::SetHighlight(bool highlight) {
     if (mNeighborhood) {
@@ -1004,5 +1019,24 @@ void cTSUserToolPlopNeighborhoodObject::NotifyOccupantChanged() {
         message->SetType(0x4c095286);
         message->SetOccupant(mOccupant);
         GetMessageServer()->Send(message, 0);
+    }
+}
+
+bool cTSUserToolPlopNeighborhoodObject::OnMouseEventInternal(uint32 flags, uint32 type, const cRZPoint& point) {
+    cRZ2DPointFloat32 position;
+    if (!GetTerrainPosition(point.x, point.y, &position))
+        return false;
+    switch (type) {
+    case 3:
+        OnMouseMove(point, position);
+        return true;
+    case 4:
+        OnMouseDown(position);
+        return true;
+    case 5:
+        OnMouseUp(position);
+        return true;
+    default:
+        return false;
     }
 }

@@ -165,9 +165,13 @@ cTSUIThumbnailFactoryDormer::cTSUIThumbnailFactoryDormer() {}
 
 cTSUIThumbnailFactoryDeckFoundation::cTSUIThumbnailFactoryDeckFoundation() {}
 
+cTSUIThumbnailFactoryDeckFoundation::~cTSUIThumbnailFactoryDeckFoundation() {}
+
 cTSUIThumbnailFactoryCANHObjects::cTSUIThumbnailFactoryCANHObjects() {}
 
 cTSUIThumbnailFactoryAwning::cTSUIThumbnailFactoryAwning() {}
+
+cTSUIThumbnailFactoryAwning::~cTSUIThumbnailFactoryAwning() {}
 
 cTSUIThumbnailFactoryObject::cTSUIThumbnailFactoryObject() {}
 

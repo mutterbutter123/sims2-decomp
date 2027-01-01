@@ -1,4 +1,5 @@
 // cTSSkinBase: the shared base of the Create-a-Sim skin catalog entries.
+#include <cstring>
 #include <string>
 #include <vector>
 
@@ -25,6 +26,8 @@ typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> >
 typedef std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > tEntryName;  // guess
 
 class cITSPropertySet;
+
+const cGZPersistResourceKey& GetZeroResourceKey();  // guess
 
 // guess: the entry that CopyFrom reads from; only the getters it calls are named
 class cTSSimOutfitData {  // guess
@@ -75,7 +78,8 @@ public:
     virtual void Skin15();
     virtual const cGZPersistResourceKey& GetCreator();      // guess
     virtual void Skin17(); virtual void Skin18(); virtual void Skin19(); virtual void Skin20();
-    virtual void Skin21(); virtual void Skin22(); virtual void Skin23(); virtual void Skin24();
+    virtual void Skin21();
+    virtual void Skin22(); virtual void Skin23(); virtual void Skin24();
     virtual void Skin25(); virtual void Skin26();
     virtual void SetProduct(uint16 product);                // guess
     virtual void WriteToPropertySet(cITSPropertySet* properties, tKeyList& keys);  // guess
@@ -134,6 +138,15 @@ uint32 cTSSkinBase::Release() {
         return 0;
     }
     return --mUnknown0c;
+}
+
+void cTSSkinBase::SetProduct(uint16 product) {
+    const cGZPersistResourceKey& creator = GetCreator();
+    const cGZPersistResourceKey& zero = GetZeroResourceKey();
+    if (memcmp(&creator, &zero, sizeof(cGZPersistResourceKey)) == 0)
+        mProduct = product;
+    else
+        mProduct = 0;
 }
 
 // Not matching yet

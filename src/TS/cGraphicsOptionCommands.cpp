@@ -135,10 +135,58 @@ void cLogSystemInfoCommand::Execute(cICommandArguments* arguments) {
     mParser->mLog.push_back(std::string(arguments->GetValues(1)[0]));
 }
 
-class cOptionBlockCommand : public cBlockCommandT<cGraphicsOptionState> {
+class cOptionSettingCommand : public cCommandT<cGraphicsOptionState> {
 public:
     virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
 };
+
+class cOptionBoolPropertyCommand : public cCommandT<cGraphicsOptionState> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cOptionIntPropertyCommand : public cCommandT<cGraphicsOptionState> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cOptionSintPropertyCommand : public cCommandT<cGraphicsOptionState> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cOptionUintPropertyCommand : public cCommandT<cGraphicsOptionState> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cOptionFloatPropertyCommand : public cCommandT<cGraphicsOptionState> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cOptionBlockCommand : public cBlockCommandT<cGraphicsOptionState> {
+public:
+    virtual void Init(void* name, cICommandParser* parser);
+    virtual void Execute(cICommandArguments* arguments);
+};
+
+void cOptionBlockCommand::Init(void* name, cICommandParser* parser) {
+    cBlockCommand::Init(name, parser);
+    mParser = reinterpret_cast<cGraphicsOptionState*>(parser);
+    AddCommand(new cOptionSettingCommand);
+    AddCommand(new cOptionBoolPropertyCommand);
+    AddCommand(new cOptionIntPropertyCommand);
+    AddCommand(new cOptionSintPropertyCommand);
+    AddCommand(new cOptionUintPropertyCommand);
+    AddCommand(new cOptionFloatPropertyCommand);
+}
 
 void cOptionBlockCommand::Execute(cICommandArguments* arguments) {
     mOwner->SetCommand(this);

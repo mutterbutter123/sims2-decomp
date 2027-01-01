@@ -4,6 +4,11 @@
 
 namespace nGZSceneGraph {
 
+bool cViewerRefNodeBaseImpl::IsKindOf(uint32 id) {
+    // The game checks its own id first, then defers to the renderable base.
+    return id == 0xc0c0c0b || cRenderableNodeImpl::IsKindOf(id);
+}
+
 bool cViewerRefNodeImpl::IsKindOf(uint32 id) {
     return id == 0x5ca76db6 || cViewerRefNodeBaseImpl::IsKindOf(id);
 }
@@ -182,6 +187,71 @@ cVector3 cViewerRefNodeT<I, Impl>::ScreenToWorld(uint32 mode, const cVector3& po
 template <class I, class Impl>
 cVector3 cViewerRefNodeT<I, Impl>::ClipToWorld(uint32 mode, const cVector3& point) {
     return this->mImpl.ClipToWorld(this, mode, point);
+}
+
+void cViewerRefNodeImpl::SetViewport(uint32 mode, float left, float top, float right, float bottom) {
+    // The game keeps a table of 0xcc-byte entries at offset 0xe8, one per mode (guess).
+    char* table = reinterpret_cast<char*>(reinterpret_cast<uint32*>(mUnknownb0)[(0xe8 - 0xb0) / 4]);
+    char* entry = table + mode * 0xcc;
+    *reinterpret_cast<float*>(entry + 0x8) = left;    // guess
+    *reinterpret_cast<float*>(entry + 0xc) = top;     // guess
+    *reinterpret_cast<float*>(entry + 0x10) = right;  // guess
+    *reinterpret_cast<float*>(entry + 0x14) = bottom; // guess
+    entry[0xc8] = 1;                                   // guess
+}
+
+void cViewerRefNodeImpl::SetDepthRange(uint32 mode, float nearest, float farthest) {
+    // The game keeps a table of 0xcc-byte entries at offset 0xe8, one per mode (guess).
+    char* table = reinterpret_cast<char*>(reinterpret_cast<uint32*>(mUnknownb0)[(0xe8 - 0xb0) / 4]);
+    char* entry = table + mode * 0xcc;
+    *reinterpret_cast<float*>(entry + 0x34) = nearest;    // guess
+    *reinterpret_cast<float*>(entry + 0x38) = farthest;   // guess
+}
+
+void cViewerRefNodeImpl::SetNearFar(uint32 mode, float nearest, float farthest) {
+    // The game keeps a table of 0xcc-byte entries at offset 0xe8, one per mode (guess).
+    char* table = reinterpret_cast<char*>(reinterpret_cast<uint32*>(mUnknownb0)[(0xe8 - 0xb0) / 4]);
+    char* entry = table + mode * 0xcc;
+    *reinterpret_cast<float*>(entry + 0x28) = nearest;    // guess
+    *reinterpret_cast<float*>(entry + 0x2c) = farthest;   // guess
+    entry[0xc8] = 1;                                       // guess
+}
+
+void cViewerRefNodeImpl::SetSubrect(uint32 mode, float left, float top, float right, float bottom) {
+    // The game keeps a table of 0xcc-byte entries at offset 0xe8, one per mode (guess).
+    char* table = reinterpret_cast<char*>(reinterpret_cast<uint32*>(mUnknownb0)[(0xe8 - 0xb0) / 4]);
+    char* entry = table + mode * 0xcc;
+    *reinterpret_cast<float*>(entry + 0x18) = left;      // guess
+    *reinterpret_cast<float*>(entry + 0x1c) = top;       // guess
+    *reinterpret_cast<float*>(entry + 0x20) = right;     // guess
+    *reinterpret_cast<float*>(entry + 0x24) = bottom;    // guess
+    entry[0xc8] = 1;                                      // guess
+}
+
+void cViewerRefNodeImpl::SetPixelAspect(uint32 mode, float aspect) {
+    // The game keeps a table of 0xcc-byte entries at offset 0xe8, one per mode (guess).
+    char* table = reinterpret_cast<char*>(reinterpret_cast<uint32*>(mUnknownb0)[(0xe8 - 0xb0) / 4]);
+    char* entry = table + mode * 0xcc;
+    *reinterpret_cast<float*>(entry + 0x30) = aspect;  // guess
+    entry[0xc8] = 1;                                   // guess
+}
+
+void cViewerRefNodeImpl::SetPerspective(uint32 mode, float amount) {
+    // The game keeps a table of 0xcc-byte entries at offset 0xe8, one per mode (guess).
+    char* table = reinterpret_cast<char*>(reinterpret_cast<uint32*>(mUnknownb0)[(0xe8 - 0xb0) / 4]);
+    char* entry = table + mode * 0xcc;
+    *reinterpret_cast<uint32*>(entry) = 0;                  // guess
+    *reinterpret_cast<float*>(entry + 0x3c) = amount;       // guess
+    entry[0xc8] = 1;                                         // guess
+}
+
+void cViewerRefNodeImpl::SetOffsets(uint32 mode, float x, float y) {
+    // The game keeps a table of 0xcc-byte entries at offset 0xe8, one per mode (guess).
+    char* table = reinterpret_cast<char*>(reinterpret_cast<uint32*>(mUnknownb0)[(0xe8 - 0xb0) / 4]);
+    char* entry = table + mode * 0xcc;
+    *reinterpret_cast<float*>(entry + 0x40) = x;  // guess
+    *reinterpret_cast<float*>(entry + 0x44) = y;  // guess
+    entry[0xc8] = 1;                               // guess
 }
 
 template class cViewerRefNodeT<cIViewerRefNode, cViewerRefNodeImpl>;

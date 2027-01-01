@@ -171,7 +171,8 @@ public:
     cIGZMessageServer2* operator->() const { return static_cast<cIGZMessageServer2*>(mPtr); }
 };
 
-extern bool gbDebugDisplayShown;  // guess
+extern bool gbDebugDisplayShown;     // guess
+extern bool gbDebugDisplayGrowsUp;   // guess
 
 struct cGZDebugTextEntry {  // guess
     uint32 mUnknown00;  // guess
@@ -283,6 +284,19 @@ bool cGZWinDebugDisplay::Draw() {
 // reverse declaration order (mWindows, mFontName, mText) and the tail call to the
 // cGZWin destructor, exactly like the game's code.
 cGZWinDebugDisplay::~cGZWinDebugDisplay() {
+}
+
+bool cGZWinDebugDisplay::OnKeyDown(uint32 key, cIGZWin* window) {
+    switch (key) {
+    case 0x1b:
+        HideWindow();
+        return true;
+    case 0x52:
+        gbDebugDisplayGrowsUp = !gbDebugDisplayGrowsUp;
+        return true;
+    default:
+        return false;
+    }
 }
 
 void cGZWinDebugDisplay::Unidentified173(const cGZDebugTextEntry& entry) {

@@ -53,8 +53,7 @@ public:
     uint32 mID;                        // guess
 };
 
-// Not matching yet
-cTSWinProcTurnOnOffDialogThumbnail::cTSWinProcTurnOnOffDialogThumbnail() : mID(0xffffffff) {}  // guess
+cTSWinProcTurnOnOffDialogThumbnail::cTSWinProcTurnOnOffDialogThumbnail() : mWindow(0), mID(-1) {}  // guess
 
 cTSWinProcTurnOnOffDialogThumbnail::~cTSWinProcTurnOnOffDialogThumbnail() {}
 

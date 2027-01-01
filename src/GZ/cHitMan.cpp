@@ -289,7 +289,7 @@ public:
 class cHitControlGroup : public cIGZUnknown, public cIHitControlGroup {  // guess
 public:
     cHitControlGroup(uint32 unknown);
-    virtual void HitControlGroup03(uint32 unknown);  // guess
+    virtual void HitControlGroup03(long unknown);  // guess
     virtual void HitControlGroup04();  // guess
     virtual ~cHitControlGroup();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -927,6 +927,10 @@ uint32 cHitControlGroup::Release() {
     }
     --mRefCount;
     return mRefCount;
+}
+
+void cHitControlGroup::HitControlGroup03(long unknown) {
+    reinterpret_cast<std::set<long>&>(mSet).insert(unknown);
 }
 
 int cHitControlGroup::HitControlGroup16(uint32 unknown) {
