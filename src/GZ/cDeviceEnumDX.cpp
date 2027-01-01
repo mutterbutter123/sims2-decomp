@@ -1,7 +1,25 @@
 // DirectX device enumeration: display format wrappers and device caps.
 #include "IGZUnknown.h"
+#include <map>
 
 // guess: class, member and method names are inferred from the code.
+
+class cGZPropertySetString {  // guess
+public:
+    virtual ~cGZPropertySetString();
+    char mData[0x20];  // guess
+};
+
+template <int N>
+struct Blob {  // guess
+    char mData[N];
+};
+
+class cBlobMap {  // guess
+public:
+    ~cBlobMap();
+    std::map<int, Blob<16> > mMap;
+};
 
 class cIGZGraphicSystem2;
 
@@ -190,7 +208,6 @@ public:
     virtual void Slot26();
     virtual void GetAdapterIdentifier(void* out);
     virtual void Slot28();
-    virtual ~cIDeviceEnumDX();
 
     uint32 mRefCount;                   // +0x04, guess
     char mUnknown08[4];                 // +0x08, guess
@@ -217,7 +234,18 @@ public:
     virtual cDeviceCaps* GetCaps(bool hardware);
     virtual cDeviceCaps* GetCurrentCaps();
     virtual void GetAdapterIdentifier(void* out);
+    virtual ~cDeviceEnumDX();
+
+    cGZPropertySetString mProperties;                  // +0x6cc, guess
+    cBlobMap mBlobs;                                    // +0x6f0, guess
+    unsigned char mHasProcessingCap[0x0c];              // +0x6f8, guess
+    uint16 mLimits[0x36];                               // +0x704, guess
+    unsigned char mHasFeature[0x08];                    // +0x770, guess
+    uint16 mSettings[0x06];                             // +0x778, guess
 };
+
+// Not matching yet
+cDeviceEnumDX::~cDeviceEnumDX() {}
 
 bool cDeviceEnumDX::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
