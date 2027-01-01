@@ -106,9 +106,16 @@ public:
     virtual void World51(); virtual void World52(); virtual void World53(); virtual void World54();
     virtual void World55(); virtual void World56(); virtual void World57(); virtual void World58();
     virtual void World59(); virtual void World60(); virtual void World61(); virtual void World62();
-    virtual void World63(); virtual void World64(); virtual void World65(); virtual void World66();
-    virtual void World67(); virtual void World68(); virtual void World69(); virtual void World70();
-    virtual bool IsTileInLot(const cTSTileLocation& tile);  // guess
+    virtual void World63();
+    virtual float GetGroundHeight(int x, int y);  // guess
+    virtual void World65(); virtual void World66(); virtual void World67(); virtual void World68();
+    virtual void World69(); virtual void World70(); virtual bool IsTileInLot(const cTSTileLocation& tile);  // guess
+    virtual void World72();
+    virtual void World73(); virtual void World74(); virtual void World75(); virtual void World76();
+    virtual void World77(); virtual void World78(); virtual void World79(); virtual void World80();
+    virtual void World81(); virtual void World82(); virtual void World83(); virtual void World84();
+    virtual uint32 GetLotWidth();   // guess
+    virtual uint32 GetLotHeight();  // guess
 };
 
 typedef cServicePtr<cITSWorldSystem, 0x4a037ee3, 0x49ff7d6f> tWorldSystemPtr;
@@ -307,7 +314,7 @@ public:
     virtual void SetFlags(const cTileRef& tile, uint32 kind, uint32 value);      // guess
     virtual bool GetHoleRect(uint32 id, const cVector3& offset, cHoleRect* rect);  // guess
     virtual float GetHoleTop(uint32 id);                                // guess
-    virtual void Refresh(uint32 id);                                    // guess
+    virtual void Refresh(int id);                                    // guess
 
     int GetRoomIndex(uint32 kind);                                   // guess
     cWallSegment* FindNamedWall(const cWallLocator& wall);           // guess
@@ -324,7 +331,7 @@ public:
     std::map<uint32, cHole> mHoles;  // guess
     cITSRoomManager* mRoomManagers[3];  // guess
     cITSWallGraph* mWallGraphs[12];     // guess
-    std::set<uint32> mDirtyIds;         // guess
+    std::set<int> mDirtyIds;         // guess
     bool mDirty;                        // guess
     cWallLayer* mWallLayerA;            // guess
     cWallIdMap* mIdMapA;                // guess
@@ -753,8 +760,7 @@ float cPartitionManager::GetHoleTop(uint32 id) {
     return -1.0f;
 }
 
-// Not matching yet
-void cPartitionManager::Refresh(uint32 id) {
+void cPartitionManager::Refresh(int id) {
     if (mDirty) {
         mDirty = false;
         RebuildAdjacency();
