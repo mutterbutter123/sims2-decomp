@@ -1,5 +1,6 @@
 // cTSUIBitmapManager: caches the bitmaps the UI scripts ask for.
 #include <list>
+#include <unordered_map>
 #include <utility>
 
 #include "cRZString.h"
@@ -394,10 +395,12 @@ public:
     virtual bool GZUIScriptLoadString(const cGZPersistResourceKey& key, cIGZString& string);
 
     tBitmapList mBitmaps;  // guess
-    char mUnknown14[0x20]; // guess
+    std::unordered_map<unsigned long long, cGZPersistResourceKey> mUnknown14;  // guess
 };
 
 cTSUIBitmapManager::cTSUIBitmapManager() {}  // guess
+
+cTSUIBitmapManager::~cTSUIBitmapManager() {}
 
 bool cTSUIBitmapManager::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

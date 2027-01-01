@@ -34,13 +34,20 @@ cITSStateRegistryOwner* GetStateRegistry();
 
 namespace nTSWorld {
 
-struct cRoomQuad;    // guess
+struct cRoomQuad {  // guess
+    int x;
+    int y;
+    int level;
+    unsigned char mask;
+};
+
 struct cRoomTile {  // guess
     uint16 room[4];
 };
 
 class cRoomManager : public cIGZUnknown {
 public:
+    cRoomManager();  // guess: stub, emits the vtable and deleting destructor
     virtual bool Read(cIGZIStream* stream, uint32 instance);   // guess
     virtual void Write(cIGZOStream* stream, uint32 instance);  // guess
     virtual bool Reset();                                      // guess
@@ -51,6 +58,8 @@ public:
     virtual void ApplyChanges();  // guess
     virtual void Slot11();
     virtual void SetRoom(uint16 room, const cRoomQuad& quad);  // guess
+    virtual short RoomAt(const cRoomQuad& quad, unsigned char outsideIsMinusOne);  // guess
+    virtual ~cRoomManager();
 
     void Rebuild();                                                           // guess
     short RoomAtUnchecked(const cRoomQuad& quad);                             // guess
@@ -64,7 +73,11 @@ public:
     int mOriginY;    // guess
     int mOriginLevel;  // guess
     c3DArray<cRoomTile>* mTiles;  // guess
+    char mPad1c[0x4c - 0x1c];  // guess
 };
+
+// Not matching yet
+cRoomManager::cRoomManager() {}
 
 bool cRoomManager::Read(cIGZIStream* stream, uint32 instance) {
     if (!GetStateRegistry()->Load((cIGZUnknown*)mTiles, stream, instance, 0)) {
@@ -76,6 +89,25 @@ bool cRoomManager::Read(cIGZIStream* stream, uint32 instance) {
 
 void cRoomManager::Write(cIGZOStream* stream, uint32 instance) {
     GetStateRegistry()->Save((cIGZUnknown*)mTiles, stream, instance);
+}
+
+short cRoomManager::RoomAt(const cRoomQuad& quad, unsigned char outsideIsMinusOne) {
+    cRoomTile tile;
+    do {
+        if (!mTiles) break;
+        int x = quad.x - mOriginX;
+        if (x < 0 || x >= mTiles->mSizeX) break;
+        int y = quad.y - mOriginY;
+        if (y < 0 || y >= mTiles->mSizeY) break;
+        int level = quad.level - mOriginLevel;
+        if (level < 0 || level >= mTiles->mLevels) break;
+        tile = mTiles->mData[(level * mTiles->mSizeX + x) * mTiles->mSizeY + y];
+        for (int i = 0; i < 4; i++) {
+            if (quad.mask & static_cast<unsigned char>(1 << i)) return tile.room[i];
+        }
+        return static_cast<short>(-1);
+    } while (0);
+    return outsideIsMinusOne ? -1 : 0;
 }
 
 }  // namespace nTSWorld

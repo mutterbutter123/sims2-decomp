@@ -1,5 +1,6 @@
 // cTSWinProcPOVFamilyTree: the family tree seen from one sim's point of view.
 #include <unordered_map>
+#include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 #include "cGZMessage.h"
@@ -7,6 +8,7 @@
 #include "cIGZWin.h"
 
 class cIGZWin;
+class cITSReagent : public cIGZUnknown {};  // guess
 
 // Reference held for the length of one scope.
 template <class T>
@@ -114,6 +116,7 @@ class cIGZWinProc : public cIGZUnknown {};  // guess
 
 class cRZWinProc4 : public cIGZWinProc {  // guess
 public:
+    cRZWinProc4();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -177,7 +180,8 @@ public:
     cRZString mName;                                      // guess
     std::unordered_map<uint32, ButtonHandler> mHandlers;  // guess
     long mSimID;                                          // guess
-    uint32 mUnknown68[6];                                 // guess
+    std::vector<cRZAutoRefCount<cITSReagent> > mUnknown68;  // guess
+    std::vector<cRZAutoRefCount<cITSReagent> > mUnknown74;  // guess
     cRZAutoRefCount<cIGZWin> mTree;                       // guess
     std::unordered_map<long, long> mSims;                 // guess
     uint32 mUnknowna4[2];                                 // guess
@@ -196,7 +200,8 @@ __forceinline void cTSWinProcPOVFamilyTree::CenterWindow() {
     if (x != mWindow->GetLeft() || y != mWindow->GetTop()) mWindow->SetPosition(x, y);
 }
 
-cTSWinProcPOVFamilyTree::cTSWinProcPOVFamilyTree() {}  // guess
+cTSWinProcPOVFamilyTree::cTSWinProcPOVFamilyTree()
+    : mWindow(0), mRoot(0), mSimID(-1) {}
 
 bool cTSWinProcPOVFamilyTree::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

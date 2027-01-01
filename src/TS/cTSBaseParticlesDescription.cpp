@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // cTSBaseParticlesDescription: the base particle-system resource description.
 //
 // This translation unit reconstructs the full member layout so the compiler emits the real
@@ -111,3 +112,15 @@ void keepOut67(std::vector<cElement9c>) {}
 void keepOut117(std::vector<cElement130>) {}
 // Not matching yet
 void keepOut119(std::vector<cElement13c>) {}
+=======
+#include "cTSEffectCommands.h"
+
+// Parses the "size" script entry: the size curve, plus an optional "vary" amount.
+void cTSBaseParticlesDescription::ParseSize(cICheatParser* parser, cICommandArguments* arguments) {
+    ParseEffectCurve(mSize, arguments, parser, 0);
+    char** values = arguments->GetSwitchValues("vary", 1);  // guess
+    if (values) {
+        mSizeVary = ParseFloatInRange(parser, values[0], 0.0f, 1.0f);
+    }
+}
+>>>>>>> refs/remotes/sims2-upstream/main
