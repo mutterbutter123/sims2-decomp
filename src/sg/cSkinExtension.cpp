@@ -25,18 +25,34 @@ class cExtensionV : public virtual cIExtension {};
 class cExtension : public nGZEvent::cAbstractBehaviorTypeT<cExtensionV, nGZEvent::cRefSingleThreaded>,
                    public cIGZPersistSerializableReferent {
 public:
-    cExtension();  // guess
+    cExtension();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void Read(cSGReader& reader);
+    virtual cResourceTypeInfo GetTypeInfo();
     virtual void Write(cSGStream& stream);
     virtual ~cExtension();
 
-    char mUnknown10[8];  // guess
+    uint32 mUnknown10;                    // guess
+    cRZAutoRefCount<cIGZUnknown> mOwner;  // guess
 };
 
 class cISkinExtension : public virtual cIExtension {
 public:
-    virtual void SkinExtensionMethod();  // guess: it has methods of its own
+    virtual void SkinExtension00();  // guess
+    virtual void SkinExtension01();  // guess
+    virtual void SkinExtension02();  // guess
+    virtual void SkinExtension03();  // guess
+    virtual void SkinExtension04();  // guess
+    virtual void SkinExtension05();  // guess
+    virtual void SkinExtension06();  // guess
+    virtual void SkinExtension07();  // guess
+    virtual void SkinExtension08();  // guess
+    virtual void SkinExtension09();  // guess
+    virtual void SkinExtension10();  // guess
+    virtual void SkinExtension11();  // guess
+    virtual void SkinExtension12();  // guess
+    virtual const char* GetName();   // guess
+    virtual uint32 GetUnknown38();   // guess
 };
 
 class cSkinExtension : public cExtension, public virtual cISkinExtension {
@@ -48,7 +64,9 @@ public:
     virtual uint32 Release();
     virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();
-    virtual void SkinExtensionMethod();  // guess
+    virtual void Write(cSGStream& stream);
+    virtual const char* GetName();  // guess
+    virtual uint32 GetUnknown38();  // guess
 
     cRZString mName;                  // 0x18, guess
     uint32 mUnknown38;                // 0x38, guess
@@ -68,6 +86,15 @@ void cSkinExtension::Read(cSGReader& reader) {
 
 cResourceTypeInfo cSkinExtension::GetTypeInfo() {
     return cResourceTypeInfo(new cRZString("cSkinExtension"), 0xfca0e8b3, 1);
+}
+
+void cSkinExtension::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cSkinExtension::GetTypeInfo());
+    cExtension::Write(stream);
+    const char* name = GetName();
+    stream.SWriteString(name);
+    uint32 unknown38 = GetUnknown38();
+    stream.SWriteUint32(unknown38);
 }
 
 }  // namespace nGZSceneGraph

@@ -1,5 +1,6 @@
 // The light classes, the shape and the old viewer: their factory functions and copying.
 // Class names and base classes come from the game's type information.
+#include "cMaterialName.h"
 #include "cSGResource.h"
 #include "cSGStream.h"
 
@@ -19,13 +20,6 @@ struct cBoolEventHeader : public cIEventHeader {  // guess
 
 }  // namespace nGZEvent
 
-class cMaterialName {  // guess
-public:
-    cMaterialName& operator=(const cMaterialName& other);
-
-    void* mPtr;  // guess
-};
-
 class cSceneHandle {  // guess
 public:
     cSceneHandle& operator=(const cSceneHandle& other);
@@ -34,6 +28,24 @@ public:
 };
 
 namespace nGZSceneGraph {
+
+struct cTextureInfo {  // guess
+    const char* mName;  // guess
+    uint32 mUnknown04;  // guess
+};
+
+class cTextureManager : public cIGZUnknown {  // guess
+public:
+    virtual void Manager03(); virtual void Manager04(); virtual void Manager05(); virtual void Manager06();
+    virtual void Manager07(); virtual void Manager08(); virtual void Manager09(); virtual void Manager10();
+    virtual void Manager11(); virtual void Manager12(); virtual void Manager13(); virtual void Manager14();
+    virtual void Manager15(); virtual void Manager16(); virtual void Manager17(); virtual void Manager18();
+    virtual void Manager19(); virtual void Manager20(); virtual void Manager21(); virtual void Manager22();
+    virtual void Manager23();
+    virtual cTextureInfo GetTextureInfo(uint32 id);  // guess
+};
+
+cTextureManager* GetTextureManager();
 
 struct cLightColor {  // guess
     float r, g, b, a;
@@ -53,11 +65,15 @@ public:
 class cStandardLightBase : public cLightT<cIStandardLight, 0> {
 public:
     cStandardLightBase();
+    virtual ~cStandardLightBase();
+    virtual void Update();  // guess
+    virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();  // guess
+    virtual void Write(cSGStream& stream);
     void CopyTo(cStandardLightBase* copy, uint32 mode);  // guess
 
-    uint32 mUnknown4c;           // 0x4c, guess
-    uint32 mUnknown50;           // 0x50, guess
+    float mUnknown4c;            // 0x4c, guess
+    float mUnknown50;            // 0x50, guess
     cLightDirection mUnknown54;  // 0x54, guess
     cMaterialName mMaterial;     // 0x60, guess
 };
@@ -65,6 +81,7 @@ public:
 class cAmbientLight : public cStandardLightBase {
 public:
     cAmbientLight();
+    virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
@@ -76,6 +93,7 @@ public:
 class cDirectionalLight : public cStandardLightBase {
 public:
     cDirectionalLight();
+    virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
@@ -87,6 +105,7 @@ public:
 class cDrawStateLight : public cLightT<cIDrawStateLight, 3000> {
 public:
     cDrawStateLight();
+    virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
@@ -99,17 +118,19 @@ class cEnvironmentCubeLight : public cLightT<cITextureLight, 1000> {
 public:
     cEnvironmentCubeLight();
     virtual cResourceTypeInfo GetTypeInfo();  // guess
+    virtual void Write(cSGStream& stream);
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cEnvironmentCubeLight* copy, uint32 mode);  // guess
 
     cSceneHandle mTexture;  // 0x4c, guess
-    char mUnknown50[0x40];  // guess
+    cLightColor mColors[4];  // 0x50, guess
 };
 
 class cLinearFogLight : public cLightT<cILinearFogLight, 2000> {
 public:
     cLinearFogLight();
+    virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
@@ -126,7 +147,9 @@ public:
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cPointLight* copy, uint32 mode);  // guess
 
+    virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();  // guess
+    virtual void Write(cSGStream& stream);
 
     float mUnknown64;        // 0x64, guess
     float mUnknown68;        // 0x68, guess
@@ -134,16 +157,33 @@ public:
     cLightValue mUnknown70;  // 0x70, guess
 };
 
+class cSpotMap {  // guess
+public:
+    virtual ~cSpotMap();
+    cSpotMap& operator=(const cSpotMap& other);
+
+    char mUnknown04[0x18];  // guess
+};
+
 class cSpotLight : public cStandardLightBase {
 public:
     cSpotLight();
+    virtual ~cSpotLight();
+    virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();  // guess
+    virtual void Write(cSGStream& stream);
     static void* Create();  // guess
     virtual void Clone(uint32 mode, uint32 id, void** out, cICloneContext* context);  // guess
     void CopyTo(cSpotLight* copy, uint32 mode);  // guess
 
-    uint32 mUnknown64[7];   // guess
-    char mUnknown80[0x1c];  // guess
+    float mUnknown64;   // 0x64, guess
+    float mUnknown68;   // 0x68, guess
+    float mUnknown6c;   // 0x6c, guess
+    float mUnknown70;   // 0x70, guess
+    uint32 mUnknown74;  // 0x74, guess
+    uint32 mUnknown78;  // 0x78, guess
+    uint32 mUnknown7c;  // 0x7c, guess
+    cSpotMap mMap;      // 0x80, guess
 };
 
 class cShape : public cSGResource, public cReferentNodeT<cIShape, cReferentNodeImpl> {
@@ -159,7 +199,7 @@ public:
     virtual void Behavior03(uint32 message, uint32 data1, uint32 data2, uint32 data3);  // guess
     void Update();  // guess
 
-    uint32 mUnknown3c[22];  // guess
+    uint32 mUnknown40[21];  // guess
 };
 
 class cViewer_LEGACY : public cSGResource, public cObjectGraphNodeT<cIObjectGraphNode, cObjectGraphNodeImpl> {
@@ -187,6 +227,125 @@ public:
 
     uint32 mUnknown30[8];  // guess
 };
+
+template <class I, class Impl>
+void cObjectGraphNodeT<I, Impl>::Read(cSGReader& reader) {
+    mImpl.cObjectGraphNodeImpl::Read(this, reader);
+}
+
+template <class I, class Impl>
+void cObjectGraphNodeT<I, Impl>::Write(cSGStream& stream) {
+    mImpl.cObjectGraphNodeImpl::Write(this, stream);
+}
+
+template <class I, class Impl>
+void cReferentNodeT<I, Impl>::Read(cSGReader& reader) {
+    this->mImpl.Read(this, reader);
+}
+
+template <class I, class Impl>
+void cReferentNodeT<I, Impl>::Write(cSGStream& stream) {
+    this->mImpl.Write(this, stream);
+}
+
+template <class I, int ID>
+void cLightT<I, ID>::Read(cSGReader& reader) {
+    cResourceTypeInfo info = reader.ReadTypeInfo();
+    cSGResource::Read(reader);
+    cReferentNodeT<I, cReferentNodeImpl>::Read(reader);
+}
+
+template <class I, int ID>
+cResourceTypeInfo cLightT<I, ID>::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cLightT"), 0, 1);
+}
+
+template <class I, int ID>
+void cLightT<I, ID>::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cLightT::GetTypeInfo());
+    cSGResource::Write(stream);
+    cReferentNodeT<I, cReferentNodeImpl>::Write(stream);
+}
+
+void cStandardLightBase::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cStandardLightBase::GetTypeInfo());
+    cSGResource::Write(stream);
+    cLightT<cIStandardLight, 0>::Write(stream);
+    const char* name = mMaterial.GetName();
+    stream.SWriteString(name);
+    stream.SWriteFloat32(mUnknown4c);
+    stream.SWriteFloat32(mUnknown50);
+    stream.SWriteFloat32(mUnknown54.x);
+    stream.SWriteFloat32(mUnknown54.y);
+    stream.SWriteFloat32(mUnknown54.z);
+}
+
+void cAmbientLight::Read(cSGReader& reader) {
+    cResourceTypeInfo info = reader.ReadTypeInfo();
+    cStandardLightBase::Read(reader);
+}
+
+void cDirectionalLight::Read(cSGReader& reader) {
+    cResourceTypeInfo info = reader.ReadTypeInfo();
+    cStandardLightBase::Read(reader);
+}
+
+void cDrawStateLight::Read(cSGReader& reader) {
+    cResourceTypeInfo info = reader.ReadTypeInfo();
+    cLightT<cIDrawStateLight, 3000>::Read(reader);
+}
+
+void cLinearFogLight::Read(cSGReader& reader) {
+    cResourceTypeInfo info = reader.ReadTypeInfo();
+    cLightT<cILinearFogLight, 2000>::Read(reader);
+}
+
+void cEnvironmentCubeLight::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cEnvironmentCubeLight::GetTypeInfo());
+    cLightT<cITextureLight, 1000>::Write(stream);
+    const char* name = GetTextureManager()->GetTextureInfo(mTexture.mHandle).mName;
+    stream.SWriteString(name ? name : "");
+    for (int i = 0; i < 4; ++i) {
+        stream.SWriteFloat32(mColors[i].r);
+        stream.SWriteFloat32(mColors[i].g);
+        stream.SWriteFloat32(mColors[i].b);
+        stream.SWriteFloat32(mColors[i].a);
+    }
+}
+
+void cPointLight::Read(cSGReader& reader) {
+    cResourceTypeInfo info = reader.ReadTypeInfo();
+    cStandardLightBase::Read(reader);
+    mUnknown64 = reader.SReadFloat32();
+    mUnknown68 = reader.SReadFloat32();
+    Update();
+}
+
+void cPointLight::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cPointLight::GetTypeInfo());
+    cStandardLightBase::Write(stream);
+    stream.SWriteFloat32(mUnknown64);
+    stream.SWriteFloat32(mUnknown68);
+}
+
+void cSpotLight::Read(cSGReader& reader) {
+    cResourceTypeInfo info = reader.ReadTypeInfo();
+    cStandardLightBase::Read(reader);
+    mUnknown64 = reader.SReadFloat32();
+    mUnknown6c = reader.SReadFloat32();
+    mUnknown70 = reader.SReadFloat32();
+    mUnknown68 = reader.SReadFloat32();
+    Update();
+}
+
+void cSpotLight::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cSpotLight::GetTypeInfo());
+    cStandardLightBase::Write(stream);
+    stream.SWriteFloat32(mUnknown64);
+    stream.SWriteFloat32(mUnknown6c);
+    stream.SWriteFloat32(mUnknown70);
+    stream.SWriteFloat32(mUnknown68);
+}
 
 void cStandardLightBase::CopyTo(cStandardLightBase* copy, uint32 mode) {
     cLightT<cIStandardLight, 0>::CopyTo(copy, mode);

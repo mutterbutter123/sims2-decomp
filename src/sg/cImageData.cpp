@@ -36,7 +36,6 @@ namespace nGZSceneGraph {
 // The pixels of one frame of one level.
 class cImageBuffer : public cSGResource {  // guess
 public:
-    virtual void Buffer12();
     virtual void Buffer13();
     virtual void* Lock();                // guess
     virtual void Unlock(uint32 flags);   // guess
