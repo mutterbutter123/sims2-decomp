@@ -43549,6 +43549,14 @@
   },
   "profile": "cpp_ob1"
  },
+ "src/sg/cTransformNodeImpl.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetTransform@cTransformNodeImpl@nGZSceneGraph@@QAEXPAVcITransformNode@2@ABUcTransform@2@@Z": "a0a3abb0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cTransformNodeT.cpp": {
   "category": "game",
   "functions": {
