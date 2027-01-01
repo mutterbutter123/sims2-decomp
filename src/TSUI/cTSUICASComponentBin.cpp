@@ -229,7 +229,10 @@ public:
     uint32 GetProperty(const char* name);  // guess
 };
 
-class cITSUICASComponentBin : public cIGZUnknown {};  // guess
+class cITSUICASComponentBin : public cIGZUnknown {
+public:
+    virtual void SetShowsWholeSims(bool whole);  // guess
+};  // guess
 
 class cCASBinEntry : public cIGZUnknown {};  // guess
 
@@ -244,6 +247,8 @@ public:
     virtual void Bin181();
     virtual void Bin182();
     virtual void SelectEntry(cCASBinEntry* entry);  // guess, slot 183
+    virtual ~cTSUICASComponentBin();
+    virtual void SetShowsWholeSims(bool whole);  // guess
 
     cCASBinEntry* FindEntry(uint32 id);  // guess
 
@@ -252,6 +257,7 @@ public:
     cViewHolder mView;  // guess, 0x2b8
     char mUnknown2bc[4];  // guess
     bool mUnknown2c0;  // guess
+    char mUnknown2c1[7];  // guess: only the total size is known
 };
 
 bool cTSUICASComponentBin::Close() {
@@ -286,5 +292,13 @@ bool cTSUICASComponentBin::Component14(uint32 id) {
     }
     return result;
 }
+
+void cTSUICASComponentBin::SetShowsWholeSims(bool whole) {
+    mUnknown2c0 = whole;
+    SetItemsChanged(true);
+}
+
+// Not matching yet
+cTSUICASComponentBin::~cTSUICASComponentBin() {}
 
 }  // namespace nTSUICAS

@@ -63,12 +63,14 @@ public:
 cITSResourceFactory* GetResourceFactory();
 cIGZSimManager* GetSimManager();
 cITSPerson* LookupSimHandle(int id);
+uint32 SpeciesCodeToFlags(uint32 code);
 
 class SimEditorData {  // guess
 public:
     void SetNeighborById(long id);
     void SetSim(cITSPerson* person);  // guess
     cOutfit* OutfitFor(uint32 age, uint32 gender, uint32 create);
+    bool SetSpecies(uint32 species);
     void SetHairKey(uint32 slot, const cRZRect* rect, uint32 kind);
     bool SetGenderCode(uint32 code);
 
@@ -101,12 +103,22 @@ cOutfit* SimEditorData::OutfitFor(uint32 age, uint32 gender, uint32 create) {
                 outfit.mPtr = 0;
                 old->Release();
             }
-            factory->CreateInstance(0xac598eac, 0xac598ea8, reinterpret_cast<void**>(outfit.AsPPObj()));
-            if (outfit && mOutfit) outfit->SetSpecies(mOutfit->GetSpecies());
+            factory->CreateInstance(0xac598eac, 0xac598ea8, reinterpret_cast<void**>(&outfit.mPtr));
+            if (mOutfit) outfit->SetSpecies(mOutfit->GetSpecies());
         }
         return outfit;
     }
     return 0;
+}
+
+bool SimEditorData::SetSpecies(uint32 species) {
+    bool changed = false;
+    if (mOutfit) {
+        uint32 flags = SpeciesCodeToFlags(species);
+        changed = flags != mOutfit->GetSpecies();
+        mOutfit->SetSpecies(flags);
+    }
+    return changed;
 }
 
 void SimEditorData::SetHairKey(uint32 slot, const cRZRect* rect, uint32 kind) {

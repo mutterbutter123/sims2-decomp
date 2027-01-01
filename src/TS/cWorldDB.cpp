@@ -518,6 +518,12 @@ void cWorldDB::SetBounds(int minX, int minY, int maxX, int maxY) {
     ResizeGrids();
 }
 
+void cWorldDB::SubtractOrigin(const cTSTileLocation& location, int& x, int& y, int& level) {
+    x = location.x - mMinX;
+    y = location.y - mMinY;
+    level = location.level - mMinLevel;
+}
+
 bool cWorldDB::GetByteTile(const cTSTileLocation& location) {
     int x, y, level;
     SubtractOrigin(location, x, y, level);

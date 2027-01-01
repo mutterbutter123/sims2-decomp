@@ -227,10 +227,21 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool Shutdown();
     virtual void NotifyPanels(uint32 event);
+    virtual bool Close(); // guess
+    virtual ~cTSUICASComponentSkinTone();
 
     cWinPtr<cIGZUnknown> mUnknown294;  // guess
     std::unordered_map<std::string, std::pair<uint32, uint32> > mMap298;  // guess
+    uint32 mUnknown2b8;  // guess
 };
+
+// Not matching yet
+cTSUICASComponentSkinTone::~cTSUICASComponentSkinTone() {}
+
+bool cTSUICASComponentSkinTone::Close() {
+    static_cast<cTSUICASComponent*>(this)->Primary85();
+    return cITSUICASComponent::Close();
+}
 
 bool cTSUICASComponentSkinTone::Shutdown() {
     mMap298.clear();

@@ -256,6 +256,7 @@ public:
     virtual bool Shutdown();
     virtual bool Close();
     virtual void NotifyPanels(uint32 event);
+    virtual ~cTSUICASComponentModifiers();
     virtual void SetModifierList(const std::list<long>& ids);
     virtual void SetModifier(uint32 instance);
 
@@ -273,6 +274,9 @@ public:
     char mUnknown30c[0x1c];  // guess
     bool mSliderUsed;  // guess, 0x328
 };
+
+// Not matching yet
+cTSUICASComponentModifiers::~cTSUICASComponentModifiers() {}
 
 bool cTSUICASComponentModifiers::Close() {
     mFirstCache.Clear();
