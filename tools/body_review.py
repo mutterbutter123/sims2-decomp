@@ -4,6 +4,7 @@ import re
 
 from check_rules import TOKEN
 from coverage_guard import addresses, git, units_at
+import tidy
 
 BODY = re.compile(
     r"(?m)^[ \t]*(?:[\w:<>,*&~]+[ \t]+)*?"
@@ -152,12 +153,20 @@ def check(base, head="HEAD"):
             print(f"Review: {path} adds __forceinline. The reviewer often holds this: remove it if the match survives.")
         previous = old.get(path, {}).get("functions", {})
         registered = new.get(path, {}).get("functions", {})
+        if path.endswith(".cpp"):
+            known = {name for _, name in tidy.wrong_labels(before, previous)}
+            errors.extend(f"{path}:{line} {name} is recorded as matching. Remove '{tidy.LABEL}' above it."
+                          for line, name in tidy.wrong_labels(after, registered) if name not in known)
+            errors.extend(f"{path}:{after.count(chr(10), 0, start) + 1} nothing uses {name}. Remove it."
+                          for start, _, name in tidy.unused_types(before, after))
         for line, name, uncertain in diagnose(before, after, registered.keys()-previous.keys()):
             msg = f"{path}:{line} {name} - verify registration or put // Not matching yet directly above the definition."
             if uncertain or path not in old or path not in new:
                 print("Review:", msg)
             else:
                 errors.append(msg)
+    for name, paths in tidy.clashes(previous_files, current_files):
+        print(f"Review: {name} has different members in {', '.join(paths)}. Use one definition, in a header in include/ if needed.")
     added = set()
     for path, text in current_files.items():
         prior = dict(special_members(previous_files[path]))
@@ -175,4 +184,25 @@ def check(base, head="HEAD"):
             previous_files[path] = git("show", base+":"+path).decode("utf8", "replace")
     errors.extend(duplicates(previous_files, current_files))
     if errors:
-        raise SystemExit("\n".join(errors))
+        raise SystemExit("\n".join(errors) + "\npython tools/tidy.py fixes unused classes and wrong labels.")
+
+
+def throws(base, head="HEAD"):
+    """Needs the game: throw() is only for destructors whose game version sets up exception handling."""
+    old, new = units_at(base), units_at(head)
+    sources = {}
+    for path, unit in new.items():
+        before = old.get(path, {}).get("functions", {})
+        added = {n: a for n, a in unit["functions"].items() if n not in before and n.startswith("??1")}
+        if added:
+            sources[path] = added
+    texts = {p: git("show", f"{head}:{p}").decode("utf8", "replace") for p in sources}
+    if not any("throw" in text for text in texts.values()):
+        return
+    from game import Game
+    game = Game()
+    bad = [f"{path}: {name}" for path, text in texts.items() for name in tidy.bare_throws(
+        git("show", f"{base}:{path}").decode("utf8", "replace") if path in old else "", text, sources[path], game)]
+    if bad:
+        raise SystemExit("throw() is only for destructors that set up exception handling in the game:\n" + "\n".join(bad)
+                         + "\nRemove it. If the match needs it, use the noeh profile in another source.")
