@@ -27071,6 +27071,7 @@
    "?SetFloorPatternQuiet@cWorldDB@nTSWorld@@UAE_NABVcIGZString@@ABUcTSQuadrantLocation@@@Z": "a0d0ef50",
    "?SetPatternId@cWorldDB@nTSWorld@@UAEXGABUcTSQuadrantLocation@@@Z": "a0d12f50",
    "?SetPatternIdB@cWorldDB@nTSWorld@@UAEXGABUcTSQuadrantLocation@@@Z": "a0d12910",
+   "?SubtractOrigin@cWorldDB@nTSWorld@@QAEXABUcTSTileLocation@@AAH11@Z": "a0d13780",
    "?TerrainSlot13@cWorldDB@nTSWorld@@UAE_NABUcTSTileLocation@@@Z": "a0d0fae0"
   },
   "locals": {},
