@@ -2,7 +2,9 @@
 #include <string.h>
 #include <string>
 #include <map>
+#include <set>
 #include <vector>
+#include "cRZAutoRefCount.h"
 #include "IGZUnknown.h"
 #include "cRZString.h"
 
@@ -187,6 +189,8 @@ public:
     virtual void SetKeyB(const cGZPersistResourceKey& key);  // guess
 };
 
+class cIBodyPartResource : public cIGZUnknown {};  // guess
+
 class cTSCASBodyPartSystem : public cRZSystemService, public cITSCASBodyPartSystem {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -231,14 +235,14 @@ public:
     std::vector<cBodyPart>* mPartList;                 // guess
     std::map<int, cRZString>* mKeys;                              // +0x0c, guess
     uint32 mUnknown10;                                 // guess
-    std::map<uint32, cRZString>* mRegionMasks;                      // +0x14, guess
+    std::map<uint32, std::map<uint32, std::set<uint32>>>* mRegionMasks;                      // +0x14, guess
     std::vector<cMorphRecord>* mRedoStack;             // +0x18, guess
     std::vector<cMorphRecord>* mUndoStack;             // +0x1c, guess
     cRegionTree* mRegionTree;                          // +0x20, guess
     uint32 mUnknown24;                                 // guess
     std::map<long, cBodySnapshot>* mSnapshots;         // +0x28, guess
     uint32 mUnknown4c;                                 // guess
-    std::map<uint32, cRZString> mCache;                        // +0x30, guess
+    std::map<uint32, cRZAutoRefCount<cIBodyPartResource>> mCache;                        // +0x30, guess
     std::map<cRZString, cRZString> mAgeNames[4];       // +0x38, guess
     std::map<uint32, cRZString> mMorphs;                 // +0x58, guess
     uint32 mUnknown7c[6];                              // guess
@@ -297,7 +301,6 @@ void cTSCASBodyPartSystem::RemoveAll() {
     }
 }
 
-// Not matching yet
 void cTSCASBodyPartSystem::ClearRegionMasks() {
     mRegionMasks->clear();
 }
@@ -409,7 +412,6 @@ void cTSCASBodyPartSystem::PushName(const cRZString& name) {
     mUndoStack->push_back(cMorphRecord(name, 0, 0, 1.0f));
 }
 
-// Not matching yet
 void cTSCASBodyPartSystem::SetAge(uint32 flags) {
     uint32 species = SpeciesFlagsToCode(flags);
     if (species != mSpecies) {

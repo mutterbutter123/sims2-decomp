@@ -176,7 +176,7 @@ public:
     uint32 mUnknown144;
     float mTileSize;                            // 0x148 guess
     float mHalfTexel;                           // 0x14c guess
-    std::unordered_map<uint32, uint32> mWalls;  // 0x150 guess
+    std::unordered_map<uint32, int> mWalls;  // 0x150 guess
     std::vector<cRectAllocator> mAtlases;       // 0x170 guess
     float mInset0;                               // 0x17c guess
     float mInset1;                               // 0x180 guess
