@@ -813,6 +813,15 @@
   "locals": {},
   "profile": "cpp_ob1"
  },
+ "src/GZ/cCanvasSizeMoveEvent.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcCanvasSizeMoveEvent@nGZGraphic4@@UAEPAXI@Z": "a0154d10",
+   "?CloneInto@cCanvasSizeMoveEvent@nGZGraphic4@@UAEXPAV12@@Z": "a0155920"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cCanvasW32.cpp": {
   "category": "game",
   "functions": {
@@ -1010,6 +1019,15 @@
   "functions": {
    "?Lock@cDynamicVertexIndexArrayDX@nGZGraphic4@@UAEPAX_NII@Z": "a0166990",
    "?QueryInterface@cDynamicVertexIndexArrayDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a0166b60"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/GZ/cFFEnabledLights.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcFFEnabledLights@nGZGraphic4@@UAEPAXI@Z": "a014c8a0",
+   "?CloneInto@cFFEnabledLights@nGZGraphic4@@UAEXPAV12@@Z": "a0187130"
   },
   "locals": {},
   "profile": "cpp"
@@ -3980,6 +3998,7 @@
  "src/GZ/cGZPersistResourceFactory.cpp": {
   "category": "game",
   "functions": {
+   "??0cGZPersistResourceFactory@@QAE@XZ": "a09b6010",
    "??1cGZPersistResourceFactory@@UAE@XZ": "a09b6040",
    "??_GcGZPersistResourceFactory@@UAEPAXI@Z": "a09b6080",
    "?CreateInstance@cGZPersistResourceFactory@@UAE_NAAVcIGZPersistDBRecord@@IPAPAX@Z": "a01f62f0",
@@ -28495,6 +28514,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TSSG/cPagodaHippedRoof.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcPagodaHippedRoof@nTSSG@@UAEPAXI@Z": "a03d4810"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSSG/cPagodaHippedRoofSnow.cpp": {
   "category": "game",
   "functions": {
@@ -30193,8 +30220,10 @@
    "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@PAX@std@@@1@PAU01@@Z": "a05ebbca",
    "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@std@@@std@@@0@0ABV10@@Z": "a0141b97",
    "??_GcTSUICASComponentBin@nTSUICAS@@UAEPAXI@Z": "a05fc18d",
+   "?Accept@cTSUICASComponentBin@nTSUICAS@@UAEXI@Z": "a05fca39",
    "?Close@cTSUICASComponentBin@nTSUICAS@@UAE_NXZ": "a05fc857",
    "?NotifyPanels@cTSUICASComponentBin@nTSUICAS@@UAEXI@Z": "a05fcf79",
+   "?SelectOutfit@cTSUICASComponentBin@nTSUICAS@@UAEXPAX@Z": "a05fccde",
    "?SetShowsWholeSims@cTSUICASComponentBin@nTSUICAS@@UAEX_N@Z": "a05fcd54",
    "?Shutdown@cTSUICASComponentBin@nTSUICAS@@UAE_NXZ": "a05fcdd3",
    "?clear@?$_Hash@V?$_Umap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@V?$_Uhash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@II@2@@std@@@2@$0A@@std@@@std@@QAEXXZ": "a05ed303",
@@ -40284,6 +40313,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/sg/cActiveAnimEvent.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcActiveAnimEvent@nGZSceneDBAnim@@UAEPAXI@Z": "a0a093e0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cActiveAnimLoco.cpp": {
   "category": "game",
   "functions": {
@@ -40438,8 +40475,13 @@
  "src/sg/cApplyRenderTarget.cpp": {
   "category": "game",
   "functions": {
+   "?HashParams@cApplyRenderTarget@nGZSceneGraph@@QAEIXZ": "a0ac3540",
    "?IsEqual@cApplyRenderTarget@nGZSceneGraph@@QAE_NABV12@@Z": "a0ac5350",
+   "?SetClearColor@cApplyRenderTarget@nGZSceneGraph@@QAEX_NABUcClearColor@@@Z": "a0ac61f0",
+   "?SetClearDepth@cApplyRenderTarget@nGZSceneGraph@@QAEX_NMI@Z": "a0ac6210",
+   "?SetTarget@cApplyRenderTarget@nGZSceneGraph@@QAEXII@Z": "a0ac6420",
    "?SetTarget@cApplyRenderTarget@nGZSceneGraph@@QAEXPBDI@Z": "a0ac6440",
+   "?Slot10@cApplyRenderTarget@nGZSceneGraph@@QBEIXZ": "a0ac2b00",
    "?Validate@cApplyRenderTarget@nGZSceneGraph@@QAEXXZ": "a0ac6720"
   },
   "locals": {
