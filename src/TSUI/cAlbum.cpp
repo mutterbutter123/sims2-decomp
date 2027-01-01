@@ -1,4 +1,5 @@
 // cAlbum: the photo album that keeps a list of playlist-track entries.
+#include <list>
 #include <string>
 #include <vector>
 #include "IGZUnknown.h"
@@ -14,6 +15,12 @@ public:
 cITSResourceFactory* GetResourceFactory();  // guess
 
 namespace nTSUI {
+
+class cAlbumItem {  // guess
+public:
+    ~cAlbumItem();
+    char mUnknown00[0x38];
+};
 
 class cIAlbum : public cIGZUnknown {  // guess
 public:
@@ -62,7 +69,8 @@ public:
 
     std::vector<cRZAutoRefCount<cITSPlaylistTrack> > mEntries;  // 0x08, guess
     uint32 mCount;                                              // 0x14, guess
-    char mUnknown18[0x14];                                      // guess
+    std::list<cAlbumItem> mUnknown18;                           // guess
+    char mUnknown20[0xc];                                       // guess
     cRZString mString2c;                                        // guess
     char mPad4c[4];                                             // guess
     cRZString mString50;                                        // guess
@@ -142,7 +150,6 @@ bool cAlbum::ClearEntries() {
     return true;
 }
 
-// Not matching yet
 cAlbum::~cAlbum() {}
 
 }  // namespace nTSUI

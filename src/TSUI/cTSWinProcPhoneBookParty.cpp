@@ -483,7 +483,6 @@ public:
 
 void SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);  // guess
 
-// Not matching yet
 cTSWinProcPhoneBookParty::cTSWinProcPhoneBookParty() {
     mScriptInstance = 0x8c159242;
 }
