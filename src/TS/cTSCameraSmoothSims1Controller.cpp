@@ -824,9 +824,16 @@ void cTSCameraSmoothSims1Controller::SetZoomLevels(const cRZFloatVector& distanc
 void cTSCameraSmoothSims1Controller::SetCurrentZoomLevel(unsigned long level) {
     mMode = level;
     uint32 last = mZoomDistances.size() - 1;
-    if ((long)level < 0) mMode = 0;
-    if (mMode > last) mMode = last;
-    mbFlag200 = false;
+    if ((long)level < 0) {
+        mMode = 0;
+    }
+    if (mMode > last) {
+        mMode = last;
+    }
+    // The game emits the mbFlag200 store after the clamp; go through a pointer
+    // so 14.40 doesn't hoist it above the clamp.
+    bool* pFlag = &mbFlag200;
+    *pFlag = false;
 }
 
 void cTSCameraSmoothSims1Controller::SetClipPlanes(const cRZFloatVector& nearClips, const cRZFloatVector& farClips) {
