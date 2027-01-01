@@ -1,7 +1,10 @@
 // Anonymous nTSWorld functions from the open batch list. They have no entries in the game's
 // symbol table and no existing source unit, so they are collected in this new file. The claim
 // profile (cpp) applies; each body is a best-effort reconstruction of the game's disassembly.
+// None of them match under MSVC 14.40: the game was built with an older compiler whose
+// if-conversion, cmov operand order and store scheduling differ (see the per-function notes).
 #include <cstdint>
+#include <math.h>
 #include <cmath>
 
 namespace nTSWorld {
@@ -72,7 +75,9 @@ unsigned char MansardHipEdges(int a, int b, int c, int d) {
 }
 
 // guess: orders two roof corner points by their dominant-axis separation; the larger
-// separation decides which point comes first. The game has no symbol for it.
+// separation decides which point comes first. The game has no symbol for it. The old compiler
+// kept the two result branches separate and copied the y/x components through GPR registers,
+// while MSVC 14.40 merges the branches and shuffles in XMM registers, so this cannot match.
 // Not matching yet
 void OrderRoofCorners(const float* p, const float* q, float* out0, float* out1, float* out2, float* out3) {
     float ax = p[0];
@@ -112,13 +117,10 @@ void __stdcall Rotate2D(float* point, int angle) {
             point[0] = (x - y) * k;
             point[1] = (x + y) * k;
             break;
-        case -45: {
-            float ny = (y - x) * k;
-            float nx = (x + y) * k;
-            point[0] = nx;
-            point[1] = ny;
+        case -45:
+            point[0] = (x + y) * k;
+            point[1] = (y - x) * k;
             break;
-        }
         case 90:
             point[0] = -y;
             point[1] = x;
@@ -127,13 +129,10 @@ void __stdcall Rotate2D(float* point, int angle) {
             point[0] = y;
             point[1] = -x;
             break;
-        case 135: {
-            float ny = (x - y) * k;
-            float nx = (-x - y) * k;
-            point[0] = nx;
-            point[1] = ny;
+        case 135:
+            point[0] = (-x - y) * k;
+            point[1] = (x - y) * k;
             break;
-        }
         case -135:
             point[0] = (y - x) * k;
             point[1] = (-x - y) * k;
