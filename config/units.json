@@ -19104,6 +19104,18 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSParticlesDescription.cpp": {
+  "category": "game",
+  "functions": {
+   "??1?$vector@UcTSResourceID12@nTS@@V?$allocator@UcTSResourceID12@nTS@@@std@@@std@@QAE@XZ": "a029b310",
+   "??1cTSParticlesArrayElement@nTS@@QAE@XZ": "a0be1b80",
+   "??1cTSParticlesDescription@@UAE@XZ": "a0be1be0"
+  },
+  "locals": {
+   "__ehhandler$??1cTSParticlesDescription@@UAE@XZ": "a0d18a50"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSParticlesEffect.cpp": {
   "category": "game",
   "functions": {
