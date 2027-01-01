@@ -11,11 +11,6 @@ public:
     char mWinData[0x164];  // guess
 };
 
-class cRelationFilter {  // guess
-public:
-    void* GetButtons() const;
-};
-
 namespace nTSUICAS {
 
 class cITSUICASComponent : public cIGZUnknown {};  // guess
