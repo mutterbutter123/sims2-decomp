@@ -1,5 +1,6 @@
 // QueryInterface of classes that have no other recorded source. Class names are from the vtables.
 #include "IGZUnknown.h"
+#include "cSGStream.h"
 
 namespace nGZGraphic4 {
 
@@ -604,6 +605,7 @@ namespace nGZSceneDBAnim {
 
 class cEventChannelConstProxy : public cIGZUnknown {
 public:
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
 };
 
@@ -623,6 +625,7 @@ bool cEventChannelConstProxy::QueryInterface(uint32 id, void** out) {
 
 class cAnimTargetConstProxy : public cIGZUnknown {
 public:
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
 };
 
@@ -642,6 +645,7 @@ bool cAnimTargetConstProxy::QueryInterface(uint32 id, void** out) {
 
 class cIKTargetConstProxy : public cIGZUnknown {
 public:
+    virtual cResourceTypeInfo GetTypeInfo();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
 };
 
@@ -657,6 +661,23 @@ bool cIKTargetConstProxy::QueryInterface(uint32 id, void** out) {
         return true;
     }
     return false;
+}
+
+}  // namespace nGZSceneDBAnim
+
+// Type records: each class returns its name, resource ID and version.
+namespace nGZSceneDBAnim {
+
+cResourceTypeInfo cEventChannelConstProxy::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cEventChannelConstProxy"), 0xbb426c5e, 1);
+}
+
+cResourceTypeInfo cAnimTargetConstProxy::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cAnimTargetConstProxy"), 0xa9de45bb, 3);
+}
+
+cResourceTypeInfo cIKTargetConstProxy::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cIKTargetConstProxy"), 0xeb2a8e03, 2);
 }
 
 }  // namespace nGZSceneDBAnim
