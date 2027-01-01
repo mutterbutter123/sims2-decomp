@@ -23,6 +23,8 @@ cIGZMessageServer* GetMessageServer();  // guess
 class cRZStopwatch {  // guess
 public:
     ~cRZStopwatch();
+    void Stop();  // guess
+    void Start();  // guess
     uint32 mData[8];  // guess
 };
 
@@ -115,6 +117,7 @@ public:
     void PauseRecording();  // guess
     void ResumeRecording();  // guess
     void UpdateReadout();                                    // guess
+    void UpdateControls();                                   // guess
 
     cRZAutoRefCount<cIGZUnknown> mUnknown100;  // guess
     cIGZUnknown* mUnknown104;                  // guess
@@ -239,11 +242,9 @@ bool cTSWinAnimationRecorder::OnMouseMove(long x, long y, long unknown) {
     if (IsOnTop()) {
         long oldX = mUnknown160;
         long oldY = mUnknown164;
-        long dx = x - oldX;
-        long dy = y - oldY;
-        Win67(dx, dy);
-        mUnknown160 = oldX;
+        Win67(x - oldX, y - oldY);
         mUnknown164 = oldY;
+        mUnknown160 = oldX;
     }
     return true;
 }
@@ -268,6 +269,24 @@ void cTSWinAnimationRecorder::CaptureAndUpdate() {
 }
 
 cTSWinAnimationRecorder::~cTSWinAnimationRecorder() {}
+
+void cTSWinAnimationRecorder::PauseRecording() {
+    mClock.Stop();
+    if (mRecording && !mPaused && mUnknown258) {
+        static_cast<cIGZCaptureClock*>(mUnknown258.mPtr)->Clock07();
+        mPaused = true;
+    }
+    UpdateControls();
+}
+
+void cTSWinAnimationRecorder::ResumeRecording() {
+    mClock.Start();
+    if (mPaused && mUnknown258) {
+        static_cast<cIGZCaptureClock*>(mUnknown258.mPtr)->Clock08();
+        mPaused = false;
+    }
+    UpdateControls();
+}
 
 bool cTSWinAnimationRecorder::OnCommand(uint32 command, uint32 value) {
     if (command == 0x287259f6) {

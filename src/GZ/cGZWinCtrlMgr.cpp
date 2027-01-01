@@ -571,6 +571,7 @@ public:
 
 class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {
 public:
+    virtual ~cRZSystemService();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -635,6 +636,10 @@ public:
 
 // guess: stands in for the constructor
 cGZWinCtrlMgr::cGZWinCtrlMgr() {}
+
+cGZWinCtrlMgr::~cGZWinCtrlMgr() {
+    Shutdown();
+}
 
 bool cGZWinCtrlMgr::Init() {
     if (!mInitialized) {
