@@ -1,5 +1,27 @@
-// The members that every shader controller shares: QueryInterface and IsEquivalent.
+// The members that every shader controller shares: QueryInterface, Release, IsEquivalent and the hash of the parameters.
 #include "IGZUnknown.h"
+
+namespace nGZSceneGraph {
+
+class cIShaderController;
+
+}  // namespace nGZSceneGraph
+
+class cITSMaterialSystem : public cIGZUnknown {  // guess
+public:
+    virtual void System03(); virtual void System04(); virtual void System05(); virtual void System06();
+    virtual void System07(); virtual void System08(); virtual void System09(); virtual void System10();
+    virtual void System11(); virtual void System12(); virtual void System13(); virtual void System14();
+    virtual void System15(); virtual void System16(); virtual void System17(); virtual void System18();
+    virtual void System19(); virtual void System20(); virtual void System21(); virtual void System22();
+    virtual void System23(); virtual void System24(); virtual void System25(); virtual void System26();
+    virtual void RemoveController(cIGZUnknown* controller);  // guess
+};
+
+cITSMaterialSystem* GetMaterialSystem();
+
+uint32 HashValue(uint32 value);               // guess
+uint32 HashValue(unsigned long long value);  // guess
 
 namespace nGZSceneGraph {
 
@@ -13,14 +35,12 @@ public:
     virtual void Method05() = 0;  // guess
     virtual uint32 GetKind() = 0;  // guess
     virtual bool IsEquivalent(cIShaderController* other) = 0;  // guess
-    virtual void Method08() = 0;  // guess
+    virtual bool Initialize(uint32, uint32, uint32, uint32) = 0;  // guess
     virtual void Method09() = 0;  // guess
     virtual void Method10() = 0;  // guess
     virtual void Method11() = 0;  // guess
     virtual void Method12() = 0;  // guess
     virtual void Method13() = 0;  // guess
-    virtual void Method14() = 0;  // guess
-    virtual ~cIShaderController() = 0;  // guess
 };
 
 }  // namespace nGZSceneGraph
@@ -197,12 +217,13 @@ template <class I>
 class cShaderComponentT : public I {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 Release();
 
     cShaderComponentT();
     virtual ~cShaderComponentT();
 
-    uint32 mUnknown04;
-    uint32 mUnknown08;
+    uint32 mRefCount;  // guess
+    bool mShared;      // guess: the material system keeps it
 };
 
 template <class I>
@@ -210,6 +231,8 @@ class cShaderControllerT : public cShaderComponentT<I> {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool IsEquivalent(cIShaderController* other);
+    virtual bool Initialize(uint32, uint32, uint32, uint32);  // guess
+    virtual uint32 HashParameters() = 0;  // guess
     virtual bool HasSameParameters(cShaderControllerT* other) = 0;  // guess
     cShaderControllerT();
     virtual ~cShaderControllerT();
@@ -240,6 +263,28 @@ bool cShaderControllerT<I>::QueryInterface(uint32 id, void** out) {
             return true;
     }
     return cShaderComponentT<I>::QueryInterface(id, out);
+}
+
+template <class I>
+uint32 cShaderComponentT<I>::Release() {
+    mRefCount -= 1;
+    if (mRefCount == 0) {
+        if (mShared) GetMaterialSystem()->RemoveController(this);
+        delete this;
+        return 0;
+    }
+    return mRefCount;
+}
+
+// The kind also tells two controllers of one class with different parameters apart.
+template <class I>
+bool cShaderControllerT<I>::Initialize(uint32, uint32, uint32, uint32) {
+    uint32 parameters = this->HashParameters();
+    unsigned long long key = HashValue(static_cast<uint32>(I::kControllerID) - 1);
+    key <<= 32;
+    key |= HashValue(parameters);
+    this->mKind = HashValue(key);
+    return true;
 }
 
 template <class I>
@@ -289,6 +334,34 @@ template bool cShaderControllerT<cIFFApplyTransforms>::IsEquivalent(cIShaderCont
 template bool cShaderControllerT<cIFFDepthOffset>::IsEquivalent(cIShaderController*);
 template bool cShaderControllerT<cIShaderControllerNotify>::IsEquivalent(cIShaderController*);
 template bool cShaderControllerT<cIValidateRenderShaderContext>::IsEquivalent(cIShaderController*);
+
+template bool cShaderControllerT<nTSSG::cIApplyUserLightState>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIAnimColorScalarAlpha>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIAnimatedTextureMatrix>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIAnimatedTiledTexture>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIApplyColorScalarRadiance>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIApplyFFLightStates>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIApplyForceDepthTestFailCondition>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIApplyNonStandardLightState>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIApplyRenderTarget>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIApplyShaderProgramConstants>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIApplyStencilStateForOverlappingReflections>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIAttributeColorScalar>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIAttributeFFMaterial>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIAttributeFFScaleModelToViewTransform>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIAttributeFFTextureMatrix>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIFFApplyTransforms>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIFFDepthOffset>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIShaderControllerNotify>::Initialize(uint32, uint32, uint32, uint32);
+template bool cShaderControllerT<cIValidateRenderShaderContext>::Initialize(uint32, uint32, uint32, uint32);
+
+template uint32 cShaderComponentT<cIAnimatedTextureMatrix>::Release();
+template uint32 cShaderComponentT<cIAnimatedTiledTexture>::Release();
+template uint32 cShaderComponentT<cIApplyForceDepthTestFailCondition>::Release();
+template uint32 cShaderComponentT<cIApplyShaderProgramConstants>::Release();
+template uint32 cShaderComponentT<cIAttributeColorScalar>::Release();
+template uint32 cShaderComponentT<cIAttributeFFMaterial>::Release();
+template uint32 cShaderComponentT<cIValidateRenderShaderContext>::Release();
 
 template cShaderControllerT<cIAttributeEdithShapeColor>::cShaderControllerT();
 template cShaderControllerT<nTSSG::cIApplyUserLightState>::cShaderControllerT();
