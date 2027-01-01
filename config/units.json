@@ -15567,6 +15567,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSBinCatalogRebuild.cpp": {
+  "category": "game",
+  "functions": {
+   "?RebuildIndex@cTSBinCatalog@nTSCASCore@@QAEXXZ": "a0b8f3d0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSBinInfo.cpp": {
   "category": "game",
   "functions": {

@@ -139,19 +139,4 @@ bool cTSBinCatalog::SaveFragment(cITSBinFragment* fragment) {
     return saved;
 }
 
-void cTSBinCatalog::RebuildIndex() {
-    if (mIndexed) {
-        EnsureLoaded();
-        ClearIndex();
-        // The game reaches SortBins through the catalog interface vtable stored at +0x1c
-        // (the cITSBinCatalog subobject), not through the primary vtable.
-        if (mDirty) static_cast<cITSBinCatalog&>(*this).SortBins();
-        tBinList::iterator it = mOrder.begin();
-        tBinList::iterator end = mOrder.end();
-        for (; it != end; ++it) {
-            IndexBin(*it);
-        }
-    }
-}
-
 }  // namespace nTSCASCore
