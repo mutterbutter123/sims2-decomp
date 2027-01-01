@@ -90,6 +90,11 @@ public:
     virtual void Unknown06();  // guess
     virtual bool Pause();      // guess
     virtual bool Resume();     // guess
+    virtual void Unknown09();  // guess
+    virtual void Unknown10();  // guess
+    virtual void Unknown11();  // guess
+    virtual void Unknown12();  // guess
+    virtual void Unknown13();  // guess
 };
 
 class cAnimationRecorder : public cIAnimationRecorder, public cIGZMessageTarget2 {
@@ -100,8 +105,11 @@ public:
     virtual bool Pause();
     virtual bool Resume();
     virtual bool DoMessage(cIGZMessage2* message);
+    virtual ~cAnimationRecorder();
 
-    char mUnknown08[0x38];    // guess
+    char mUnknown08[8];       // guess
+    uint32 mRefCount;         // 0x10, guess
+    char mUnknown14[0x2c];    // guess
     uint32 mSavedMode;        // guess
     uint32 mViewID;           // guess
     char mUnknown48[0x24];    // guess
@@ -110,7 +118,19 @@ public:
     cRZStopwatch mStopwatch;  // guess
     char mUnknownE8[4];       // guess
     bool mPaused;             // guess
+    char mUnknownED[0xc3];    // guess
 };
+
+// Not matching yet
+cAnimationRecorder::~cAnimationRecorder() {}
+
+uint32 cAnimationRecorder::Release() {
+    if (mRefCount == 1) {
+        delete this;
+        return 0;
+    }
+    return --mRefCount;
+}
 
 bool cAnimationRecorder::QueryInterface(uint32 id, void** out) {
     switch (id) {
