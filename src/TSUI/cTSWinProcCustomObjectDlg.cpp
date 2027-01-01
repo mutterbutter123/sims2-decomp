@@ -326,7 +326,6 @@ public:
     cUIParams mParams;                            // guess
 };
 
-// Not matching yet
 cTSWinProcCustomObjectDialog::~cTSWinProcCustomObjectDialog() throw() {}
 
 // Not matching yet

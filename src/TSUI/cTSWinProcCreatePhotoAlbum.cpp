@@ -535,7 +535,6 @@ cTSWinProcCreatePhotoAlbum::cTSWinProcCreatePhotoAlbum()
     mRegistration.Add(0x8ca297e2);
 }
 
-// Not matching yet
 cTSWinProcCreatePhotoAlbum::~cTSWinProcCreatePhotoAlbum() throw() {
     mPreview = 0;
     mCover = 0;
