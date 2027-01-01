@@ -26958,20 +26958,25 @@
  "src/TSSG/cAwningManager.cpp": {
   "category": "game",
   "functions": {
+   "??$_Copy_memmove@PAPAUcAwningLevel@@PAPAU1@@std@@YAPAPAUcAwningLevel@@PAPAU1@00@Z": "a0146090",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBHUcAwningStyle@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHUcAwningStyle@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBHUcAwningStyle@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBHUcAwningStyle@@@std@@PAX@1@@Z": "a02f2610",
    "??$_Uninitialized_value_construct_n_unchecked1@PAPAUcAwningLevel@@I@std@@YAPAPAUcAwningLevel@@PAPAU1@I@Z": "a01fc8b0",
+   "??$_Zero_range@PAPAUcAwningLevel@@@std@@YAPAPAUcAwningLevel@@QAPAU1@0@Z": "a0152e90",
    "??$uninitialized_copy@PAPAUcAwningLevel@@PAPAU1@@std@@YAPAPAUcAwningLevel@@QAPAU1@0PAPAU1@@Z": "a01fc9d0",
    "??1cAwningLevel@@QAE@XZ": "a030bbf0",
    "??1cAwningStyle@@QAE@XZ": "a037fc80",
    "??_GcAwningManager@nTSSG@@UAEPAXI@Z": "a0333900",
    "?Clear@cAwningManager@nTSSG@@UAEXXZ": "a03350a0",
    "?DoMessage@cAwningManager@nTSSG@@UAE_NPAVcIGZMessage2@@@Z": "a03341f0",
+   "?GetLevel@cAwningManager@nTSSG@@QAEPAUcAwningLevel@@H@Z": "a0319f10",
    "?Init@cAwningManager@nTSSG@@UAE_NXZ": "a03343c0",
    "?Load@cAwningManager@nTSSG@@UAEXXZ": "a0334140",
+   "?SetLevelHidden@cAwningManager@nTSSG@@QAEXH_N@Z": "a0335010",
    "?Shutdown@cAwningManager@nTSSG@@UAE_NXZ": "a0335050",
    "?Update@cAwningManager@nTSSG@@UAEXXZ": "a0334980",
    "?_Growmap@?$deque@UcAwningLevel@@V?$allocator@UcAwningLevel@@@std@@@std@@AAEXI@Z": "a031a450",
-   "?_Tidy@?$deque@UcAwningLevel@@V?$allocator@UcAwningLevel@@@std@@@std@@AAEXXZ": "a031a5b0"
+   "?_Tidy@?$deque@UcAwningLevel@@V?$allocator@UcAwningLevel@@@std@@@std@@AAEXXZ": "a031a5b0",
+   "?_Xlen@?$deque@UcAwningLevel@@V?$allocator@UcAwningLevel@@@std@@@std@@CAXXZ": "a01ac030"
   },
   "locals": {
    "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBHUcAwningStyle@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHUcAwningStyle@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBHUcAwningStyle@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBHUcAwningStyle@@@std@@PAX@1@@Z": "a0d18e90",
