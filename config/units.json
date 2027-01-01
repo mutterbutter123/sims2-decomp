@@ -26573,11 +26573,14 @@
    "?ClearFlags@cWallGraph@nTSWorld@@UAEXXZ": "a08065a0",
    "?FindSegment@cWallGraph@nTSWorld@@UAEPAVcWallSegment@2@ABUcWallLocator@@@Z": "a0808130",
    "?MarkTile@cWallGraph@nTSWorld@@QAEXPAVcWallSegment@2@@Z": "a0805f80",
+   "?OrderRoofCorners@nTSWorld@@YAXPAM00000@Z": "a07df5a0",
    "?QueryInterface@cWallGraph@nTSWorld@@UAE_NIPAPAX@Z": "a0806c70",
    "?QueryInterface@cWallGraph@nTSWorld@@W3AE_NIPAPAX@Z": "a0806cbd",
+   "?QueueFaceSegment@nTSWorld@@YAXPAVcQFaceNode@1@00@Z": "a0805f50",
    "?RemoveWall@cWallGraph@nTSWorld@@UAEXABUcWallLocator@@@Z": "a0806b50",
    "?SetDefaultName@cWallGraph@nTSWorld@@QAEXXZ": "a0806ab0",
-   "?ShiftLevels@cWallGraph@nTSWorld@@UAEXH_N@Z": "a0805f20"
+   "?ShiftLevels@cWallGraph@nTSWorld@@UAEXH_N@Z": "a0805f20",
+   "?ToggleTile@cWallGraph@nTSWorld@@QAEXPAVcWallSegment@2@@Z": "a0807260"
   },
   "locals": {
    "__ehhandler$??0cWallGraph@nTSWorld@@QAE@XZ": "a0d6cfc7",
