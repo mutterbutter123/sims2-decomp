@@ -243,6 +243,7 @@ public:
     void EnsureLoaded();                                     // guess
     void UpdatePositions();                                  // guess
     void RebuildIndex();                                     // guess
+    void IndexBin(cITSBin* bin);                             // guess
     void ClearIndex();                                       // guess
     int IndexOfBin(cITSBin* bin);                            // guess
     cITSBinFragment* FindFragment(void* object, void* bin);  // guess
