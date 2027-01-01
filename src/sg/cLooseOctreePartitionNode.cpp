@@ -159,7 +159,7 @@ public:
     virtual int QueryLinear(void* result, cIShapeQuery* query);
 
     cOctreePosition mPosition;                // 0xa0, guess
-    std::vector<int> mFreeIndices;            // 0xac, guess
+    std::vector<unsigned long> mFreeIndices;            // 0xac, guess
     std::vector<cISceneMember*> mMembers;     // 0xb8, guess
     uint32 mUnknownc4;                        // guess
     float mSize;                              // 0xc8, guess
@@ -267,9 +267,8 @@ void cLooseOctreePartitionNode::Clear() {
     }
 }
 
-// Not matching yet
 void cLooseOctreePartitionNode::RemovePartition(cISceneMember* member) {
-    int index = member->GetPartitionIndex();
+    unsigned long index = member->GetPartitionIndex();
     mFreeIndices.push_back(index);
     mMembers[index] = 0;
     member->SetPartition(0, 0);
