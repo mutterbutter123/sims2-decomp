@@ -1,4 +1,5 @@
 // cTSWinProcPanelHobbyEnthusiasm: the hobby enthusiasm sub-panel of the control panel.
+#include <map>
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
@@ -67,6 +68,8 @@ public:
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
 public:
+    cTSWinProcGrid();
+    virtual ~cTSWinProcGrid();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool DoWinProcMessage0(cIGZWin* window, cGZMessage& message);
     virtual uint32 AddRef();
@@ -185,11 +188,19 @@ public:
 };
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
-class cUIDragHelper {  // guess
+class cUIDragHelperBase {  // guess
+public:
+    cUIDragHelperBase();
+    virtual void Attach(int flags, cIGZWin* window);  // guess
+    virtual void Detach(int flags, cIGZWin* window);  // guess
+    std::map<short, short> mMap;                      // guess
+};
+
+class cUIDragHelper : public cUIDragHelperBase {  // guess
 public:
     virtual void Attach(int flags, cIGZWin* window);  // guess
     virtual void Detach(int flags, cIGZWin* window);  // guess
-    uint32 mData[2];
+    void ListenForWindowMessage(uint32 id);           // guess
 };
 
 class cITSWinProcUCPSubPanel : public cIGZUnknown {  // guess
@@ -241,6 +252,8 @@ public:
 };
 
 cTSWinProcPanelHobbyEnthusiasm::cTSWinProcPanelHobbyEnthusiasm() {}  // guess
+
+cTSWinProcPanelHobbyEnthusiasm::~cTSWinProcPanelHobbyEnthusiasm() {}  // guess
 
 bool cTSWinProcPanelHobbyEnthusiasm::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
