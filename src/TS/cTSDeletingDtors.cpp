@@ -167,8 +167,11 @@ class cICustomStatisticsTraversal;
 }
 
 namespace nRZGraphic4 {
-class cGZBufferStub {
+class cGZBufferStub : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cGZBufferStub();
     virtual ~cGZBufferStub();
 
@@ -217,8 +220,13 @@ cCustomCGReadOnlyTraversalT<T0>::cCustomCGReadOnlyTraversalT() {}
 }
 
 namespace nTSSG {
-class cShadowViewerFilter {
+class cIShadowViewerFilter : public cIGZUnknown {};  // guess
+
+class cShadowViewerFilter : public cIShadowViewerFilter {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cShadowViewerFilter();
     virtual ~cShadowViewerFilter();
 
@@ -319,8 +327,13 @@ cIntervalTree::cIntervalTree() {}
 }
 
 namespace nTSWorld {
-class cWallLayer {
+class cIWallLayer : public cIGZUnknown {};  // guess
+
+class cWallLayer : public cIWallLayer {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cWallLayer();
     virtual ~cWallLayer();
 
@@ -333,8 +346,13 @@ cWallLayer::cWallLayer() {}
 }
 
 namespace nTSWorld {
-class cFencePostLayer {
+class cIFencePostLayer : public cIGZUnknown {};  // guess
+
+class cFencePostLayer : public cIFencePostLayer {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cFencePostLayer();
     virtual ~cFencePostLayer();
 
@@ -431,8 +449,11 @@ cMemBlockAsSurface::cMemBlockAsSurface() {}
 }
 
 namespace nTSSG {
-class cObjectShadowQueryFilter {
+class cObjectShadowQueryFilter : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cObjectShadowQueryFilter();
     virtual ~cObjectShadowQueryFilter();
 
@@ -445,8 +466,11 @@ cObjectShadowQueryFilter::cObjectShadowQueryFilter() {}
 }
 
 namespace nGZSceneGraph {
-class cQueryAnyStrategy {
+class cQueryAnyStrategy : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cQueryAnyStrategy();
     virtual ~cQueryAnyStrategy();
 
@@ -545,8 +569,11 @@ public:
 cTSSoundEffect::cTSSoundEffect() {}
 
 namespace nGZGraphic4 {
-class cVertexDeclarationsManagerDX {
+class cVertexDeclarationsManagerDX : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cVertexDeclarationsManagerDX();
     virtual ~cVertexDeclarationsManagerDX();
 
@@ -797,8 +824,13 @@ cOrientedConeShape::cOrientedConeShape() {}
 }
 
 namespace nTSSG {
-class cBlurBrush {
+class cIBlurBrush : public cIGZUnknown {};  // guess
+
+class cBlurBrush : public cIBlurBrush {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cBlurBrush();
     virtual ~cBlurBrush();
 
@@ -881,8 +913,13 @@ cMemBlockAsTextureImpl::cMemBlockAsTextureImpl() {}
 }
 
 namespace nTSSG {
-class cRayQueryNearerStrategy {
+class cIRayQueryNearerStrategy : public cIGZUnknown {};  // guess
+
+class cRayQueryNearerStrategy : public cIRayQueryNearerStrategy {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cRayQueryNearerStrategy();
     virtual ~cRayQueryNearerStrategy();
 
@@ -995,8 +1032,11 @@ cSkinBaseFilter::cSkinBaseFilter() {}
 }
 
 namespace nGZGraphic4 {
-class cOutlineColorBrush {
+class cOutlineColorBrush : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cOutlineColorBrush();
     // Not matching yet
     virtual ~cOutlineColorBrush() {}
@@ -1025,8 +1065,13 @@ template <class T0, class T1>
 cRZMemPtrIterator<T0, T1>::cRZMemPtrIterator() {}
 
 namespace nTSSG {
-class cTerrainOverlayGeometryBase {
+class cITerrainOverlayGeometryBase : public cIGZUnknown {};  // guess
+
+class cTerrainOverlayGeometryBase : public cITerrainOverlayGeometryBase {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cTerrainOverlayGeometryBase();
     virtual ~cTerrainOverlayGeometryBase();
 
@@ -1039,13 +1084,37 @@ cTerrainOverlayGeometryBase::cTerrainOverlayGeometryBase() {}
 }
 
 namespace nTSCASCore {
-class cTSPartArchetypeEntry {
+// guess: the shared base of the CAS catalog entries; only its size and QueryInterface are used
+class cTSCASEntry : public cIGZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+
+    char mUnknown04[0x74];  // guess
+};
+
+class cITSPartArchetypeEntry {  // guess
+public:
+    virtual void Method00();  // guess
+};
+
+class cTSPartArchetypeEntry : public cTSCASEntry, public cITSPartArchetypeEntry {
 public:
     cTSPartArchetypeEntry();
+    virtual bool QueryInterface(uint32 id, void** out);
     virtual ~cTSPartArchetypeEntry();
 
-    char mUnknown04[0x98];  // guess
+    char mUnknown7c[0x20];  // guess
 };
+
+bool cTSPartArchetypeEntry::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+        case 0x8c93e358:
+            *out = static_cast<cITSPartArchetypeEntry*>(this);
+            AddRef();
+            return true;
+    }
+    return cTSCASEntry::QueryInterface(id, out);
+}
 
 // guess
 // Not matching yet
@@ -1053,13 +1122,29 @@ cTSPartArchetypeEntry::cTSPartArchetypeEntry() {}
 }
 
 namespace nTSCASCore {
-class cTSTextureOverlayEntry {
+class cITSTextureOverlayEntry {  // guess
+public:
+    virtual void Method00();  // guess
+};
+
+class cTSTextureOverlayEntry : public cTSCASEntry, public cITSTextureOverlayEntry {
 public:
     cTSTextureOverlayEntry();
+    virtual bool QueryInterface(uint32 id, void** out);
     virtual ~cTSTextureOverlayEntry();
 
-    char mUnknown04[0xcc];  // guess
+    char mUnknown7c[0x54];  // guess
 };
+
+bool cTSTextureOverlayEntry::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+        case 0x2c1fd89d:
+            *out = static_cast<cITSTextureOverlayEntry*>(this);
+            AddRef();
+            return true;
+    }
+    return cTSCASEntry::QueryInterface(id, out);
+}
 
 // guess
 // Not matching yet
@@ -1171,8 +1256,11 @@ cTSFragmentFilterBase::cTSFragmentFilterBase() {}
 }
 
 namespace nGZGraphic4 {
-class cImageManipDX {
+class cImageManipDX : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cImageManipDX();
     // Not matching yet
     virtual ~cImageManipDX() {}
@@ -1227,13 +1315,29 @@ cGlassGableRoof::cGlassGableRoof() {}
 }
 
 namespace nTSCASCore {
-class cTSHairToneEntry {
+class cITSHairToneEntry {  // guess
+public:
+    virtual void Method00();  // guess
+};
+
+class cTSHairToneEntry : public cTSCASEntry, public cITSHairToneEntry {
 public:
     cTSHairToneEntry();
+    virtual bool QueryInterface(uint32 id, void** out);
     virtual ~cTSHairToneEntry();
 
-    char mUnknown04[0xa0];  // guess
+    char mUnknown7c[0x28];  // guess
 };
+
+bool cTSHairToneEntry::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+        case 0x8c1580ae:
+            *out = static_cast<cITSHairToneEntry*>(this);
+            AddRef();
+            return true;
+    }
+    return cTSCASEntry::QueryInterface(id, out);
+}
 
 // guess
 // Not matching yet
@@ -1297,8 +1401,13 @@ cTSRenderTextureSurface::cTSRenderTextureSurface() {}
 }
 
 namespace nGZSceneDBAnim {
-class cChannelUber {
+class cIChannelUber : public cIGZUnknown {};  // guess
+
+class cChannelUber : public cIChannelUber {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cChannelUber();
     virtual ~cChannelUber();
 
@@ -1311,13 +1420,29 @@ cChannelUber::cChannelUber() {}
 }
 
 namespace nTSCASCore {
-class cTSPartModifierEntry {
+class cITSPartModifierEntry {  // guess
+public:
+    virtual void Method00();  // guess
+};
+
+class cTSPartModifierEntry : public cTSCASEntry, public cITSPartModifierEntry {
 public:
     cTSPartModifierEntry();
+    virtual bool QueryInterface(uint32 id, void** out);
     virtual ~cTSPartModifierEntry();
 
-    char mUnknown04[0xc0];  // guess
+    char mUnknown7c[0x48];  // guess
 };
+
+bool cTSPartModifierEntry::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+        case 0x0c93e3da:
+            *out = static_cast<cITSPartModifierEntry*>(this);
+            AddRef();
+            return true;
+    }
+    return cTSCASEntry::QueryInterface(id, out);
+}
 
 // guess
 // Not matching yet
@@ -1325,13 +1450,29 @@ cTSPartModifierEntry::cTSPartModifierEntry() {}
 }
 
 namespace nTSCASCore {
-class cTSMeshOverlayEntry {
+class cITSMeshOverlayEntry {  // guess
+public:
+    virtual void Method00();  // guess
+};
+
+class cTSMeshOverlayEntry : public cTSCASEntry, public cITSMeshOverlayEntry {
 public:
     cTSMeshOverlayEntry();
+    virtual bool QueryInterface(uint32 id, void** out);
     virtual ~cTSMeshOverlayEntry();
 
-    char mUnknown04[0xf4];  // guess
+    char mUnknown7c[0x7c];  // guess
 };
+
+bool cTSMeshOverlayEntry::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+        case 0x0c1fe23e:
+            *out = static_cast<cITSMeshOverlayEntry*>(this);
+            AddRef();
+            return true;
+    }
+    return cTSCASEntry::QueryInterface(id, out);
+}
 
 // guess
 // Not matching yet
@@ -1339,8 +1480,13 @@ cTSMeshOverlayEntry::cTSMeshOverlayEntry() {}
 }
 
 namespace nTSGenetics {
-class cTSGeneticsManager {
+class cITSGeneticsManager : public cIGZUnknown {};  // guess
+
+class cTSGeneticsManager : public cITSGeneticsManager {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cTSGeneticsManager();
     // Not matching yet
     virtual ~cTSGeneticsManager() {}
@@ -1396,3 +1542,299 @@ cTerrainGeometryData::cTerrainGeometryData() {}
 }
 
 template cTSTriple<short >::cTSTriple();
+
+namespace nGZGraphic4 {
+
+bool cOutlineColorBrush::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id == 1 || id == 0xdc004962 || id == 0xfc1d3c6b) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+bool cVertexDeclarationsManagerDX::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id == 1 || id == 0x0b620947 || id == 0xcb8d837a) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+bool cImageManipDX::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x1b954bf1:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+}  // namespace nGZGraphic4
+
+namespace nTSSG {
+
+bool cObjectShadowQueryFilter::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id == 1 || id == 0x0a884d22 || id == 0x8a67504e) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+bool cRayQueryNearerStrategy::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+            *out = static_cast<cIGZUnknown*>(this);
+            AddRef();
+            return true;
+        case 0xca674e91:
+            *out = static_cast<cIRayQueryNearerStrategy*>(this);
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cShadowViewerFilter::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+            *out = static_cast<cIGZUnknown*>(this);
+            AddRef();
+            return true;
+        case 0x8a67504e:
+            *out = static_cast<cIShadowViewerFilter*>(this);
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cTerrainOverlayGeometryBase::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+            *out = static_cast<cIGZUnknown*>(this);
+            AddRef();
+            return true;
+        case 0x89d39f12:
+            *out = static_cast<cITerrainOverlayGeometryBase*>(this);
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cBlurBrush::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+            *out = static_cast<cIGZUnknown*>(this);
+            AddRef();
+            return true;
+        case 0xdc004962:
+            *out = static_cast<cIBlurBrush*>(this);
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+}  // namespace nTSSG
+
+namespace nGZSceneGraph {
+
+bool cQueryAnyStrategy::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id == 1 || id == 0x2a5fe3e2 || id == 0xea5f7522) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+}  // namespace nGZSceneGraph
+
+namespace nTSGenetics {
+
+bool cTSGeneticsManager::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+            *out = static_cast<cIGZUnknown*>(this);
+            AddRef();
+            return true;
+        case 0xac4761be:
+            *out = static_cast<cITSGeneticsManager*>(this);
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+}  // namespace nTSGenetics
+
+namespace nTSWorld {
+
+bool cWallLayer::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+            *out = static_cast<cIGZUnknown*>(this);
+            AddRef();
+            return true;
+        case 0x8a84d7b0:
+            *out = static_cast<cIWallLayer*>(this);
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cFencePostLayer::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+            *out = static_cast<cIGZUnknown*>(this);
+            AddRef();
+            return true;
+        case 0xab4ba572:
+            *out = static_cast<cIFencePostLayer*>(this);
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+}  // namespace nTSWorld
+
+namespace nGZSceneDBAnim {
+
+bool cChannelUber::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+            *out = static_cast<cIGZUnknown*>(this);
+            AddRef();
+            return true;
+        case 0xec70498e:
+            *out = static_cast<cIChannelUber*>(this);
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+}  // namespace nGZSceneDBAnim
+
+namespace nRZGraphic4 {
+
+bool cGZBufferStub::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x20732180:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+}  // namespace nRZGraphic4
+
+namespace nTSCASCore {
+
+class cITSPartNeutralEntry {  // guess
+public:
+    virtual void Method00();  // guess
+};
+
+class cTSPartNeutralEntry : public cTSCASEntry, public cITSPartNeutralEntry {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+};
+
+bool cTSPartNeutralEntry::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+        case 0x6c93b561:
+            *out = static_cast<cITSPartNeutralEntry*>(this);
+            AddRef();
+            return true;
+    }
+    return cTSCASEntry::QueryInterface(id, out);
+}
+
+class cITSPartRegionMaskEntry {  // guess
+public:
+    virtual void Method00();  // guess
+};
+
+class cTSPartRegionMaskEntry : public cTSCASEntry, public cITSPartRegionMaskEntry {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+};
+
+bool cTSPartRegionMaskEntry::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+        case 0x6c93bf64:
+            *out = static_cast<cITSPartRegionMaskEntry*>(this);
+            AddRef();
+            return true;
+    }
+    return cTSCASEntry::QueryInterface(id, out);
+}
+
+class cITSSkinEntry {  // guess
+public:
+    virtual void Method00();  // guess
+};
+
+class cTSSkinEntry : public cTSCASEntry, public cITSSkinEntry {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+};
+
+bool cTSSkinEntry::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+        case 0xebcf3e20:
+            *out = static_cast<cITSSkinEntry*>(this);
+            AddRef();
+            return true;
+    }
+    return cTSCASEntry::QueryInterface(id, out);
+}
+
+class cITSSkinToneEntry {  // guess
+public:
+    virtual void Method00();  // guess
+};
+
+class cTSSkinToneEntry : public cTSCASEntry, public cITSSkinToneEntry {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+};
+
+bool cTSSkinToneEntry::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+        case 0x4c15807c:
+            *out = static_cast<cITSSkinToneEntry*>(this);
+            AddRef();
+            return true;
+    }
+    return cTSCASEntry::QueryInterface(id, out);
+}
+
+}  // namespace nTSCASCore

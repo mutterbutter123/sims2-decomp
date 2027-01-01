@@ -1,5 +1,6 @@
 // Factory functions of classes that are only constructed here: allocate and construct one object.
 // Class names come from the vtable each constructor writes, sizes from the operator new argument.
+#include "IGZUnknown.h"
 
 namespace nGZSceneDBAnim {
 
@@ -31,28 +32,39 @@ public:
     char mUnknown00[0x44];  // guess: only the size is known
 };
 
-class cFrameCache {
+class cFrameCache : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cFrameCache();
     static cFrameCache* Create();  // guess
 
-    char mUnknown00[0x160];  // guess: only the size is known
+    char mUnknown04[0x15c];  // guess: only the size is known
 };
 
-class cRenderGroupManager {
+class cIRenderGroupManager : public cIGZUnknown {};  // guess
+
+class cRenderGroupManager : public cIRenderGroupManager {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cRenderGroupManager();
     static cRenderGroupManager* Create();  // guess
 
-    char mUnknown00[0x1c];  // guess: only the size is known
+    char mUnknown04[0x18];  // guess: only the size is known
 };
 
-class cShaderInit {
+class cShaderInit : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cShaderInit();
     static cShaderInit* Create();  // guess
 
-    char mUnknown00[0xa4];  // guess: only the size is known
+    char mUnknown04[0xa0];  // guess: only the size is known
 };
 
 class cShaderDynamicRectPreRenderStrategy {
@@ -63,12 +75,15 @@ public:
     char mUnknown00[0x54];  // guess: only the size is known
 };
 
-class cMaterialAttributes {
+class cMaterialAttributes : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cMaterialAttributes();
     static cMaterialAttributes* Create();  // guess
 
-    char mUnknown00[0x28];  // guess: only the size is known
+    char mUnknown04[0x24];  // guess: only the size is known
 };
 
 class cProceduralTexture {
@@ -87,12 +102,15 @@ public:
     char mUnknown00[0x58];  // guess: only the size is known
 };
 
-class cLODLevelsStore {
+class cLODLevelsStore : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cLODLevelsStore();
     static cLODLevelsStore* Create();  // guess
 
-    char mUnknown00[0x1c];  // guess: only the size is known
+    char mUnknown04[0x18];  // guess: only the size is known
 };
 
 class cAttributeColorScalar {
@@ -228,42 +246,51 @@ cTextureImage* cTextureImage::NewTexture() {
 
 namespace nGZSceneDBAnim {
 
-class cChannelUberQ {
+class cChannelUberQ : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cChannelUberQ();
     static void* operator new(size_t size);  // allocates from the pool of this class
     static void operator delete(void* object);
     static cChannelUberQ* Create();  // guess
 
-    char mUnknown00[0x164];  // guess: only the size is known
+    char mUnknown04[0x160];  // guess: only the size is known
 };
 
 cChannelUberQ* cChannelUberQ::Create() {
     return new cChannelUberQ;
 }
 
-class cChannelUberXYZ {
+class cChannelUberXYZ : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cChannelUberXYZ();
     static void* operator new(size_t size);  // allocates from the pool of this class
     static void operator delete(void* object);
     static cChannelUberXYZ* Create();  // guess
 
-    char mUnknown00[0xd4];  // guess: only the size is known
+    char mUnknown04[0xd0];  // guess: only the size is known
 };
 
 cChannelUberXYZ* cChannelUberXYZ::Create() {
     return new cChannelUberXYZ;
 }
 
-class cChannelUberAttribute {
+class cChannelUberAttribute : public cIGZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     cChannelUberAttribute();
     static void* operator new(size_t size);  // allocates from the pool of this class
     static void operator delete(void* object);
     static cChannelUberAttribute* Create();  // guess
 
-    char mUnknown00[0xdc];  // guess: only the size is known
+    char mUnknown04[0xd8];  // guess: only the size is known
 };
 
 cChannelUberAttribute* cChannelUberAttribute::Create() {
@@ -368,6 +395,107 @@ public:
 
 cViewerRefNodeRecursive* cViewerRefNodeRecursive::Create() {
     return new cViewerRefNodeRecursive;
+}
+
+}  // namespace nGZSceneGraph
+
+namespace nGZSceneDBAnim {
+
+bool cChannelUberQ::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id == 1 || id == 0xac704952 || id == 0xec70498e) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+bool cChannelUberXYZ::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id == 1 || id == 0xcc70496e || id == 0xec70498e) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+bool cChannelUberAttribute::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id == 1 || id == 0x6ce2e072 || id == 0xec70498e) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+}  // namespace nGZSceneDBAnim
+
+namespace nGZSceneGraph {
+
+bool cRenderGroupManager::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+            *out = static_cast<cIGZUnknown*>(this);
+            AddRef();
+            return true;
+        case 0xc9737f2c:
+            *out = static_cast<cIRenderGroupManager*>(this);
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cFrameCache::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x4bcf4f66:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cShaderInit::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x5c17ff18:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cMaterialAttributes::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x0ace5c2b:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
+}
+
+bool cLODLevelsStore::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 1:
+        case 0x2c674b25:
+            *out = this;
+            AddRef();
+            return true;
+    }
+    return false;
 }
 
 }  // namespace nGZSceneGraph

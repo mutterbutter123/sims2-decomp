@@ -35,7 +35,7 @@ cINHoodTerrain* cNHoodTerrain::Create() {
 
 class cINHoodOccupantManager : public cIGZUnknown {};  // guess: methods not declared
 
-class cNHoodOccupantManager : public cRZUnknown, public cINHoodOccupantManager {
+class cNHoodOccupantManager : public cRZUnknown, public cINHoodOccupantManager, public cIGZMessageTarget2 {
 public:
     cNHoodOccupantManager();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -43,8 +43,23 @@ public:
     virtual uint32 Release();
     static cINHoodOccupantManager* Create();  // guess: name
 
-    char mUnknown0c[0xc8];  // guess
+    char mUnknown10[0xc4];  // guess
 };
+
+bool cNHoodOccupantManager::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 0x452294aa:
+            *out = static_cast<cIGZMessageTarget2*>(this);
+            AddRef();
+            return true;
+        case 0xebd4927b:
+            *out = static_cast<cINHoodOccupantManager*>(this);
+            AddRef();
+            return true;
+    }
+    return cRZUnknown::QueryInterface(id, out);
+}
 
 cINHoodOccupantManager* cNHoodOccupantManager::Create() {
     return new cNHoodOccupantManager;
@@ -69,7 +84,7 @@ cIVideoBroadcastManager* cVideoBroadcastManager::Create() {
 
 class cILotImposterDisplay : public cIGZUnknown {};  // guess: methods not declared
 
-class cLotImposterDisplay : public cRZUnknown, public cILotImposterDisplay {
+class cLotImposterDisplay : public cRZUnknown, public cILotImposterDisplay, public cIGZMessageTarget2 {
 public:
     cLotImposterDisplay();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -77,8 +92,23 @@ public:
     virtual uint32 Release();
     static cILotImposterDisplay* Create();  // guess: name
 
-    char mUnknown0c[0x54];  // guess
+    char mUnknown10[0x50];  // guess
 };
+
+bool cLotImposterDisplay::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 0x452294aa:
+            *out = static_cast<cIGZMessageTarget2*>(this);
+            AddRef();
+            return true;
+        case 0x6c360cec:
+            *out = static_cast<cILotImposterDisplay*>(this);
+            AddRef();
+            return true;
+    }
+    return cRZUnknown::QueryInterface(id, out);
+}
 
 cILotImposterDisplay* cLotImposterDisplay::Create() {
     return new cLotImposterDisplay;
@@ -86,7 +116,7 @@ cILotImposterDisplay* cLotImposterDisplay::Create() {
 
 class cINHoodAutomata : public cIGZUnknown {};  // guess: methods not declared
 
-class cNHoodAutomata : public cRZUnknown, public cINHoodAutomata {
+class cNHoodAutomata : public cRZUnknown, public cINHoodAutomata, public cIGZMessageTarget2 {
 public:
     cNHoodAutomata();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -94,8 +124,23 @@ public:
     virtual uint32 Release();
     static cINHoodAutomata* Create();  // guess: name
 
-    char mUnknown0c[0x70];  // guess
+    char mUnknown10[0x6c];  // guess
 };
+
+bool cNHoodAutomata::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 0x452294aa:
+            *out = static_cast<cIGZMessageTarget2*>(this);
+            AddRef();
+            return true;
+        case 0x4c9d07be:
+            *out = static_cast<cINHoodAutomata*>(this);
+            AddRef();
+            return true;
+    }
+    return cRZUnknown::QueryInterface(id, out);
+}
 
 cINHoodAutomata* cNHoodAutomata::Create() {
     return new cNHoodAutomata;
@@ -114,6 +159,17 @@ public:
     char mUnknown0c[0x130];  // guess
 };
 
+bool cLotSkirt::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 0xec439389:
+            *out = static_cast<cILotSkirt*>(this);
+            AddRef();
+            return true;
+    }
+    return cRZUnknown::QueryInterface(id, out);
+}
+
 cILotSkirt* cLotSkirt::Create() {
     return new cLotSkirt;
 }
@@ -130,6 +186,17 @@ public:
 
     char mUnknown0c[0x20];  // guess
 };
+
+bool cSeasonManager::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 0x124e335c:
+            *out = static_cast<cISeasonManager*>(this);
+            AddRef();
+            return true;
+    }
+    return cRZUnknown::QueryInterface(id, out);
+}
 
 cISeasonManager* cSeasonManager::Create() {
     return new cSeasonManager;
@@ -166,6 +233,17 @@ public:
 
     char mUnknown0c[0x8];  // guess
 };
+
+bool cLotImposter::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 0xad892b02:
+            *out = static_cast<cILotImposter*>(this);
+            AddRef();
+            return true;
+    }
+    return cRZUnknown::QueryInterface(id, out);
+}
 
 cILotImposter* cLotImposter::Create() {
     return new cLotImposter;
@@ -213,7 +291,9 @@ namespace nTSWorld {
 
 class cIWorldTerrain : public cIGZUnknown {};  // guess: methods not declared
 
-class cWorldTerrain : public cRZUnknown, public cIWorldTerrain {
+class cIWorldPersistent : public cIGZUnknown {};  // guess: methods not declared
+
+class cWorldTerrain : public cRZUnknown, public cIWorldTerrain, public cIWorldPersistent {
 public:
     cWorldTerrain();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -221,8 +301,23 @@ public:
     virtual uint32 Release();
     static cIWorldTerrain* Create();  // guess: name
 
-    char mUnknown0c[0x104];  // guess
+    char mUnknown10[0x100];  // guess
 };
+
+bool cWorldTerrain::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 0xe4fda3d4:
+            *out = static_cast<cIWorldPersistent*>(this);
+            AddRef();
+            return true;
+        case 0xeb589762:
+            *out = static_cast<cIWorldTerrain*>(this);
+            AddRef();
+            return true;
+    }
+    return cRZUnknown::QueryInterface(id, out);
+}
 
 cIWorldTerrain* cWorldTerrain::Create() {
     return new cWorldTerrain;
@@ -230,7 +325,7 @@ cIWorldTerrain* cWorldTerrain::Create() {
 
 class cIWorldRoof : public cIGZUnknown {};  // guess: methods not declared
 
-class cWorldRoof : public cRZUnknown, public cIWorldRoof {
+class cWorldRoof : public cRZUnknown, public cIWorldRoof, public cIWorldPersistent {
 public:
     cWorldRoof();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -238,8 +333,23 @@ public:
     virtual uint32 Release();
     static cIWorldRoof* Create();  // guess: name
 
-    char mUnknown0c[0x44];  // guess
+    char mUnknown10[0x40];  // guess
 };
+
+bool cWorldRoof::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 0xab9406b1:
+            *out = static_cast<cIWorldRoof*>(this);
+            AddRef();
+            return true;
+        case 0xe4fda3d4:
+            *out = static_cast<cIWorldPersistent*>(this);
+            AddRef();
+            return true;
+    }
+    return cRZUnknown::QueryInterface(id, out);
+}
 
 cIWorldRoof* cWorldRoof::Create() {
     return new cWorldRoof;
@@ -247,7 +357,7 @@ cIWorldRoof* cWorldRoof::Create() {
 
 class cIWorldPool : public cIGZUnknown {};  // guess: methods not declared
 
-class cWorldPool : public cRZUnknown, public cIWorldPool {
+class cWorldPool : public cRZUnknown, public cIWorldPool, public cIWorldPersistent {
 public:
     cWorldPool();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -255,8 +365,23 @@ public:
     virtual uint32 Release();
     static cIWorldPool* Create();  // guess: name
 
-    char mUnknown0c[0x2c];  // guess
+    char mUnknown10[0x28];  // guess
 };
+
+bool cWorldPool::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 0x2c900fe6:
+            *out = static_cast<cIWorldPool*>(this);
+            AddRef();
+            return true;
+        case 0xe4fda3d4:
+            *out = static_cast<cIWorldPersistent*>(this);
+            AddRef();
+            return true;
+    }
+    return cRZUnknown::QueryInterface(id, out);
+}
 
 cIWorldPool* cWorldPool::Create() {
     return new cWorldPool;
@@ -264,7 +389,7 @@ cIWorldPool* cWorldPool::Create() {
 
 class cIWorldCurvedPool : public cIGZUnknown {};  // guess: methods not declared
 
-class cWorldCurvedPool : public cRZUnknown, public cIWorldCurvedPool {
+class cWorldCurvedPool : public cRZUnknown, public cIWorldCurvedPool, public cIWorldPersistent {
 public:
     cWorldCurvedPool();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -272,8 +397,23 @@ public:
     virtual uint32 Release();
     static cIWorldCurvedPool* Create();  // guess: name
 
-    char mUnknown0c[0x2c];  // guess
+    char mUnknown10[0x28];  // guess
 };
+
+bool cWorldCurvedPool::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 0x916da151:
+            *out = static_cast<cIWorldCurvedPool*>(this);
+            AddRef();
+            return true;
+        case 0xe4fda3d4:
+            *out = static_cast<cIWorldPersistent*>(this);
+            AddRef();
+            return true;
+    }
+    return cRZUnknown::QueryInterface(id, out);
+}
 
 cIWorldCurvedPool* cWorldCurvedPool::Create() {
     return new cWorldCurvedPool;
@@ -291,6 +431,17 @@ public:
 
     char mUnknown0c[0x54];  // guess
 };
+
+bool cWorldOutsideSupport::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+        case 0xb21f9b25:
+            *out = static_cast<cIWorldOutsideSupport*>(this);
+            AddRef();
+            return true;
+    }
+    return cRZUnknown::QueryInterface(id, out);
+}
 
 cIWorldOutsideSupport* cWorldOutsideSupport::Create() {
     return new cWorldOutsideSupport;
