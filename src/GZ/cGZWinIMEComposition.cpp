@@ -324,13 +324,13 @@ void cGZWinIMEComposition::SetCompositionCaretPosition(cGZIMECompositionStringDa
 // Not matching yet
 bool cGZWinIMEComposition::DoMessage(cGZMessage& message) {
     switch (message.mType) {
-    case 4:
-        if (mRenderer) return Renderer()->DoMessage(message);
+    case 0x2ac44c1b:
+        SetWindowPosition();
         break;
-    case 0x2ac44c14:
+    case 0x2ac44c1a:
         SetCompositionCaretPosition((cGZIMECompositionStringData*)message.mData1);
         break;
-    case 0x2ac44c1a: {
+    case 0x2ac44c14: {
         cGZIMECompositionStringData* data = (cGZIMECompositionStringData*)message.mData1;
         SetCompositionString(data);
         if (mLanguage != data->mLanguage) {
@@ -339,8 +339,8 @@ bool cGZWinIMEComposition::DoMessage(cGZMessage& message) {
         }
         break;
     }
-    case 0x2ac44c1b:
-        SetWindowPosition();
+    case 4:
+        if (mRenderer) return Renderer()->DoMessage(message);
         break;
     }
     return cGZWin::DoMessage(message);

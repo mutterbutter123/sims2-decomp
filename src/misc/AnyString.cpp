@@ -66,9 +66,13 @@ int AnyString::Compare(const cIGZAny& other) const {
     return mString->Compare(static_cast<const AnyString&>(other).mString, 1);
 }
 
-// Not matching yet
 cIGZAny* AnyString::Clone() const {
     void* memory = ::operator new(8);
-    if (!memory) return 0;
-    return new (memory) AnyString(*this);
+    if (memory) return new (memory) AnyString(*this);
+    return 0;
+}
+
+// Not matching yet
+AnyString::~AnyString() {
+    if (mString.mPtr) mString.mPtr->Release();
 }
