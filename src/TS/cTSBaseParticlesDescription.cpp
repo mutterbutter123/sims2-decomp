@@ -18,6 +18,20 @@ void cTSBaseParticlesDescription::ParseSize(cICheatParser* parser, cICommandArgu
     }
 }
 
+// Parses the "alpha" script entry: the alpha curve, an optional "vary" amount,
+// and a scale to the 0-255 range when the text mentions "255".
+void cTSBaseParticlesDescription::ParseAlpha(cICheatParser* parser, cICommandArguments* arguments) {
+    ParseEffectCurve(mAlpha, arguments, parser, 0);
+    char** values = arguments->GetSwitchValues("vary", 1);  // guess
+    if (values) {
+        mAlphaVary = ParseFloatInRange(parser, values[0], 0.0f, 1.0f);
+    }
+    char* text = arguments->GetValue(0);  // guess
+    if (strstr(text, "255")) {
+        mAlpha.ScaleToRange(255.0f);
+    }
+}
+
 // Parses the "terrainRepel" script entry: the force/height pair plus the
 // optional "scout", "vertical" and "killHeight" switch values.
 void cTSBaseParticlesDescription::ParseTerrainRepel(cICheatParser* parser, cICommandArguments* arguments) {
