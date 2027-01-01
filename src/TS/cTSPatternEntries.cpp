@@ -11,6 +11,9 @@
 // Not matching yet
 cTSCANHEntry::cTSCANHEntry() {}  // guess
 
+// Not matching yet
+cTSFenceEntry::cTSFenceEntry() {}  // guess
+
 bool cTSCANHEntry::QueryInterface(uint32 id, void** out) {
     if (id != 0x6d619371) {
         return cTSPatternBase::QueryInterface(id, out);
