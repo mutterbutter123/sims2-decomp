@@ -248,8 +248,10 @@ public:
     cTerrainMessageRegistration mRegistration;  // guess
     bool mbIsMotive;                            // guess
     uint32 mMotiveID;                           // guess
-    cRZString mCaption;                         // guess
-    cRZString mTooltip;                         // guess
+    uint32 mUnknown2c;                          // guess
+    std::string mCaption;                       // guess
+    std::string mTooltip;                       // guess
+    uint32 mUnknown60[3];                       // guess
     cRZAutoRefCount<cIGZWin> mWindow;           // guess
     cWinPtr<cITSPerson> mPerson;                // guess
     cRZAutoRefCount<cIGZWinBar> mBar;           // guess
@@ -269,9 +271,6 @@ public:
 
 // Not matching yet
 cTSWinProcMotiveBar::cTSWinProcMotiveBar() {}  // guess: stands in for the constructor, so the vtable is emitted here
-
-// Not matching yet
-cTSWinProcMotiveBar::~cTSWinProcMotiveBar() {}
 
 bool cTSWinProcMotiveBar::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -434,6 +433,7 @@ void cTSWinProcMotiveBar::Update() {
 }
 
 void cTSWinProcMotiveBar::OnPersonChanged() {
+    // Updates the bar from the current person's motive/need value.
     if (mPerson && mBar) {
         short value;
         if (mbIsMotive)
@@ -453,22 +453,77 @@ void cTSWinProcMotiveBar::HideArrows() {
 // Not matching yet
 int cTSWinProcMotiveBar::Trend() {
     // The game checks the averages count with a 4-byte mask, i.e. count == 0.
-    if (mAveragesEnd - mAveragesBegin == 0) return 0;
-    float delta = (float)(mAveragesEnd[-1] - mAveragesBegin[0]);
-    if (0.0f <= delta)
-        delta += 1.0f;
-    else
-        delta -= 1.0f;
-    int n = (int)delta;
-    if (n == 0) return 0;
-    if (n < 0) {
-        if (n >= -2) return -1;
-        if (n >= -4) return -2;
-        return -3;
+    if (((char*)mAveragesEnd - (char*)mAveragesBegin) & 0xfffffffc) {
+        float delta = (float)(mAveragesEnd[-1] - mAveragesBegin[0]);
+        if (0.0f <= delta)
+            delta += 0.5f;
+        else
+            delta -= 0.5f;
+        int n = (int)delta;
+        if (n != 0) {
+            if (n < 0) {
+                if (n >= -2) return -1;
+                if (n >= -4) return -2;
+                return -3;
+            }
+            if (n <= 2) return 1;
+            if (n <= 4) return 2;
+            return 3;
+        }
     }
-    if (n <= 2) return 1;
-    if (n <= 4) return 2;
-    return 3;
+    return 0;
+}
+
+// Not matching yet
+void cTSWinProcMotiveBar::UpdateDeltas() {
+    // The game recomputes the trend and shows or hides the arrow rows that changed.
+    int oldTrend = mShownTrend;
+    int newTrend = Trend();
+    if (newTrend != 0) {
+        mShownTrend = newTrend;
+    } else {
+        mShownTrend = 0;  // The game zeroes the member even when it is already zero.
+        HideArrows();
+    }
+    int absOld = oldTrend < 0 ? -oldTrend : oldTrend;
+    int absNew = newTrend < 0 ? -newTrend : newTrend;
+    int diff = absNew - absOld;
+    // The game tests the sign bits of both trends at once: al is 1 when either trend is
+    // zero or the two have opposite signs.
+    int sign;
+    if (newTrend != 0 && oldTrend != 0)
+        sign = (oldTrend * newTrend) >> 31;
+    else
+        sign = 1;
+    if (diff == 0 && sign == 0) return;
+    if (sign != 0) {
+        // The trends disagree: hide the old arrows, then show the new ones.
+        for (int i = 0; i < absOld; i++) {
+            cIGZWin* arrow = oldTrend < 0 ? mArrows[i] : mArrows[i + 3];
+            arrow->HideWindow();
+        }
+        for (int i = 0; i < absNew; i++) {
+            cIGZWin* arrow = mShownTrend < 0 ? mArrows[i] : mArrows[i + 3];
+            arrow->ShowWindow(1);
+        }
+        return;
+    }
+    if (diff > 0) {
+        // More arrows than before: show the ones between the old and the new count.
+        int start = absOld > 0 ? absOld - 1 : 0;
+        if (start >= absNew) return;
+        for (int i = start; i < absNew; i++) {
+            cIGZWin* arrow = mShownTrend < 0 ? mArrows[i] : mArrows[i + 3];
+            arrow->ShowWindow(1);
+        }
+        return;
+    }
+    // Fewer arrows than before: hide the ones between the new and the old count.
+    if (absOld - 1 < absNew) return;
+    for (int i = absNew; i < absOld; i++) {
+        cIGZWin* arrow = mShownTrend < 0 ? mArrows[i] : mArrows[i + 3];
+        arrow->HideWindow();
+    }
 }
 
 bool cTSWinProcMotiveBar::DoMessage(cIGZMessage2* message) {
