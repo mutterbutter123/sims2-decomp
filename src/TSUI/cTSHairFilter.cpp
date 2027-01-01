@@ -50,7 +50,6 @@ bool cTSHairFilter::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-// Not matching yet
 cTSHairFilter::~cTSHairFilter() {}
 
 }  // namespace nTSUICAS
