@@ -16458,6 +16458,7 @@
  "?gWallCollisions@@3UcBoolValue@@A": "a108751c",
  "?gWaterEffectKeyword@@3PBDB": "a107e614",
  "?g_pfnTryEnterCriticalSection@@3P6GHPAU_RTL_CRITICAL_SECTION@@@ZA": "a10caea0",
+ "?gbDebugDisplayGrowsUp@@3_NA": "a10f4d92",
  "?gbDebugDisplayShown@@3_NA": "a10f4d91",
  "?gbLogDisabled@nGZLog@@3_NA": "a11074ba",
  "?gbSndViewManagerMissing@@3_NA": "a10fad90",
