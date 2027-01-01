@@ -112,10 +112,53 @@ public:
     virtual void RemoveChildren();  // guess
 };
 
+class cIGZMessage2Standard : public cIGZMessage2 {  // guess
+public:
+    virtual void Standard05(); virtual void Standard06(); virtual void Standard07(); virtual void Standard08();
+    virtual int GetLevel();  // guess
+    virtual void* GetObjectData();  // guess
+    virtual void Standard11(); virtual void Standard12();
+    virtual bool GetBool();  // guess
+    virtual void Standard14(); virtual void Standard15(); virtual void Standard16(); virtual void Standard17();
+    virtual void Standard18();
+    virtual int GetViewMode();  // guess
+    virtual void Standard20(); virtual void Standard21(); virtual void Standard22(); virtual void Standard23();
+    virtual int GetCutLevel();  // guess
+};
+
+struct cTilePosition {  // guess
+    int mX;
+    int mY;
+    int mLevel;
+};
+
+class cITSObject : public cIGZUnknown {  // guess
+public:
+    virtual void Object03(); virtual void Object04(); virtual void Object05(); virtual void Object06();
+    virtual void Object07(); virtual void Object08(); virtual void Object09(); virtual void Object10();
+    virtual void Object11(); virtual void Object12(); virtual void Object13(); virtual void Object14();
+    virtual void Object15(); virtual void Object16(); virtual void Object17(); virtual void Object18();
+    virtual void Object19(); virtual void Object20(); virtual void Object21(); virtual void Object22();
+    virtual void Object23(); virtual void Object24(); virtual void Object25(); virtual void Object26();
+    virtual void Object27(); virtual void Object28(); virtual void Object29(); virtual void Object30();
+    virtual void Object31(); virtual void Object32(); virtual void Object33(); virtual void Object34();
+    virtual void Object35(); virtual void Object36(); virtual void Object37(); virtual void Object38();
+    virtual void Object39(); virtual void Object40(); virtual void Object41();
+    virtual void GetTilePosition(cTilePosition& position);  // guess
+    virtual void Object43(); virtual void Object44(); virtual void Object45(); virtual void Object46();
+    virtual short GetID();  // guess
+};
+
+class cIRugNode : public cIGZUnknown {  // guess
+public:
+    virtual void AddObject(cITSObject* object);     // guess
+    virtual void RemoveObject(cITSObject* object);  // guess
+};
+
 struct cRugLevel {  // guess
     cRZAutoRefCount<cIGZUnknown> mUnknown00;
     cRZAutoRefCount<cIAwningNode> mNode;
-    cRZAutoRefCount<cIGZUnknown> mUnknown08;
+    cRZAutoRefCount<cIRugNode> mRugs;
     cRZAutoRefCount<cIGZUnknown> mUnknown0c;
     bool mDirty;
 };
@@ -148,7 +191,7 @@ public:
     void CreateLevel(int level);            // guess
 
     std::deque<cRugLevel> mLevels;                           // guess
-    std::map<int, int> mUnknown1c;                           // guess
+    std::multimap<int, cITSObject*> mPending;                // guess
     std::map<std::string, int, cStringLessNoCase> mNames;    // guess
     std::map<int, std::string> mStyles;                      // guess
     cTSMessageRegistration mRegistration;                    // guess
@@ -191,6 +234,62 @@ void cRugManager::Load() {
     for (int level = mBaseLevel; level <= world->GetTopLevel(); level++) {
         CreateLevel(level);
     }
+}
+
+bool cRugManager::DoMessage(cIGZMessage2* message) {
+    if (!message) return false;
+    cRZAutoRefCount<cIGZMessage2Standard> standard;
+    message->QueryInterface(0x65297976, (void**)standard.AsPPObj());
+    if (!standard) return false;
+    switch (standard->GetType()) {
+    case 0xcf6fb24c: {
+        cITSObject* object = (cITSObject*)standard->GetObjectData();
+        if (object) {
+            cTilePosition position;
+            object->GetTilePosition(position);
+            int level = position.mLevel - tWorldSystemPtr::Get()->GetBaseLevel();
+            mLevels[level].mRugs->RemoveObject(object);
+            mLevels[level].mRugs->AddObject(object);
+            mPending.insert(std::pair<const int, cITSObject*>(level, object));
+            std::map<int, std::string>::iterator it = mStyles.find(object->GetID());
+            if (it != mStyles.end()) {
+                mNames.erase(it->second);
+                mStyles.erase(it);
+            }
+            mLevels[level].mDirty = true;
+        }
+        break;
+    }
+    case 0xaf6129c0: {
+        cITSObject* object = (cITSObject*)standard->GetObjectData();
+        if (object) {
+            cTilePosition position;
+            object->GetTilePosition(position);
+            int level = position.mLevel - tWorldSystemPtr::Get()->GetBaseLevel();
+            mLevels[level].mRugs->RemoveObject(object);
+            std::map<int, std::string>::iterator it = mStyles.find(object->GetID());
+            if (it != mStyles.end()) {
+                mNames.erase(it->second);
+                mStyles.erase(it);
+            }
+            mLevels[level].mDirty = true;
+        }
+        break;
+    }
+    case 0xaf6129b0: {
+        cITSObject* object = (cITSObject*)standard->GetObjectData();
+        if (object) {
+            cTilePosition position;
+            object->GetTilePosition(position);
+            int level = position.mLevel - tWorldSystemPtr::Get()->GetBaseLevel();
+            mLevels[level].mRugs->AddObject(object);
+            mPending.insert(std::pair<const int, cITSObject*>(level, object));
+            mLevels[level].mDirty = true;
+        }
+        break;
+    }
+    }
+    return false;
 }
 
 }  // namespace nTSSG

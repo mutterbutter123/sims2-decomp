@@ -9,6 +9,7 @@ extern uint64 gStopwatchOverhead;    // guess
 
 class cRZStopwatch {
 public:
+    cRZStopwatch(uint32 mode);
     void Start();
     void Stop();
     void Restart();
@@ -19,6 +20,8 @@ public:
     uint64 mStart;   // guess, 0 while stopped
     uint64 mTotal;   // guess
 };
+
+cRZStopwatch::cRZStopwatch(uint32 mode) : mUnits(mode), mStart(0), mTotal(0) {}
 
 void cRZStopwatch::Restart() {
     if (mUnits == 0) ReadCycleCounter(&mStart);
