@@ -181,6 +181,10 @@ public:
     bool IntersectsBound(cIShapeRefNode* node, uint32 query, uint32 shape);    // guess
     bool FirstHitLinear(cIShapeRefNode* node, float* distance, uint32 query);  // guess
     bool HandleRequest(cIShapeRefNode* node, uint32 type, uint32 data, const nGZEvent::cIEventHeader& header);  // guess
+
+    // guess: unrecorded private helpers called from HandleRequest (game addresses a0a59340, a0a589a0)
+    void UpdateShapeStrings(cIShapeRefNode* node);  // guess
+    void BuildShapeEvent(cIShapeRefNode* node);  // guess
     void CloneInto(cIShapeRefNode* source, cIShapeRefNode* copy, cShapeRefNodeImpl* copyImpl, uint32 mode,
                    cICloneContext* context) const;  // guess
 
