@@ -217,6 +217,27 @@ public:
 
 void LoadResourceString(uint32 group, cIGZString& out, int id, int a, int language);
 
+class cTSResourceString : public cRZString {  // guess
+public:
+    cTSResourceString(uint32 table, int index, int group, int language, uint32 type);
+    int mUnknown20[5];  // guess
+};
+
+class cIGZCOM : public cIGZUnknown {  // guess
+public:
+    virtual bool GetClassObject(uint32 classID, uint32 interfaceID, void** out);  // slot 3
+    virtual void Com04();
+    virtual void Com05();
+    virtual void Com06();
+    virtual bool CreateGuid(uint32* guid);  // slot 7 (0x1c), guess
+};
+
+cIGZCOM* GetCOM();  // guess
+uint32 GetOutfitGroup();  // guess
+bool ResolveResourceName(cRZString* out, const char* name, uint32 group, uint32 type);  // guess
+
+class cITSObjectSelector;  // guess
+
 class cITSObject : public cIGZUnknown {  // guess
 public:
     virtual void Object03();
@@ -226,6 +247,48 @@ public:
     virtual void Object07();
     virtual void Object08();
     virtual bool GetSceneObject(uint32 clsid, uint32 iid, void** out);  // guess
+    virtual void Object10(); virtual void Object11(); virtual void Object12(); virtual void Object13();
+    virtual void Object14(); virtual void Object15(); virtual void Object16(); virtual void Object17();
+    virtual void Object18();
+    virtual short GetTemp(short index);  // slot 19 (0x4c), guess
+    virtual void Object20(); virtual void Object21();
+    virtual void Object22(); virtual void Object23(); virtual void Object24(); virtual void Object25();
+    virtual void Object26(); virtual void Object27(); virtual void Object28(); virtual void Object29();
+    virtual void Object30(); virtual void Object31(); virtual void Object32(); virtual void Object33();
+    virtual void Object34(); virtual void Object35(); virtual void Object36(); virtual void Object37();
+    virtual void Object38(); virtual void Object39(); virtual void Object40(); virtual void Object41();
+    virtual void Object42(); virtual void Object43(); virtual void Object44(); virtual void Object45();
+    virtual void Object46(); virtual void Object47(); virtual void Object48(); virtual void Object49();
+    virtual void Object50(); virtual void Object51(); virtual void Object52(); virtual void Object53();
+    virtual void Object54(); virtual void Object55(); virtual void Object56(); virtual void Object57();
+    virtual void Object58(); virtual void Object59(); virtual void Object60(); virtual cITSObjectSelector* GetSelector();  // slot 61 (0xf4), guess
+};
+
+class cITSObjectDefinition : public cIGZUnknown {  // guess
+public:
+    virtual void Definition03(); virtual void Definition04(); virtual void Definition05(); virtual void Definition06(); virtual void Definition07();
+    virtual void Definition08(); virtual void Definition09(); virtual void Definition10();
+    virtual uint32 GetValue();  // slot 11 (0x2c), guess
+};
+
+class cITSObjectSelector : public cIGZUnknown {  // guess
+public:
+    virtual void Selector03(); virtual void Selector04(); virtual void Selector05(); virtual void Selector06(); virtual void Selector07();
+    virtual void Selector08(); virtual void Selector09(); virtual void Selector10(); virtual void Selector11(); virtual void Selector12();
+    virtual void Selector13(); virtual void Selector14(); virtual void Selector15(); virtual void Selector16(); virtual void Selector17();
+    virtual cITSObjectDefinition* GetDefinition();  // slot 18 (0x48), guess
+    virtual void Selector19(); virtual void Selector20(); virtual void Selector21(); virtual void Selector22(); virtual void Selector23();
+    virtual void Selector24(); virtual void Selector25(); virtual void Selector26(); virtual void Selector27(); virtual void Selector28();
+    virtual void Selector29(); virtual void Selector30(); virtual void Selector31(); virtual void Selector32(); virtual void Selector33();
+    virtual void Selector34(); virtual void Selector35(); virtual void Selector36(); virtual void Selector37(); virtual void Selector38();
+    virtual void Selector39(); virtual void Selector40(); virtual void Selector41(); virtual void Selector42(); virtual void Selector43();
+    virtual void Selector44(); virtual void Selector45(); virtual void Selector46(); virtual void Selector47(); virtual void Selector48();
+    virtual void Selector49(); virtual void Selector50(); virtual void Selector51(); virtual void Selector52(); virtual void Selector53();
+    virtual void Selector54(); virtual void Selector55(); virtual void Selector56(); virtual void Selector57(); virtual void Selector58();
+    virtual void Selector59(); virtual void Selector60(); virtual void Selector61(); virtual void Selector62(); virtual void Selector63();
+    virtual void Selector64(); virtual void Selector65(); virtual void Selector66(); virtual void Selector67(); virtual void Selector68();
+    virtual void Selector69();
+    virtual cITSObjectDefinition* GetOtherDefinition();  // slot 70 (0x118), guess
 };
 
 class cISGObject : public virtual cIGZUnknown {  // guess
@@ -276,6 +339,7 @@ class cITSWinProcCustomDraftDialog : public cIGZUnknown {};  // guess
 
 class cTSWinProcCustomDraftDialog : public cTSWinProcBaseObjectDialog, public cITSWinProcCustomDraftDialog {
 public:
+    cTSWinProcCustomDraftDialog();
     virtual ~cTSWinProcCustomDraftDialog();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -293,6 +357,8 @@ public:
     bool RefreshPictures();                                             // guess
     bool SetFitMode(uint32 mode);                                       // guess
     void ReadDraft();  // guess
+    void ChooseNames();  // guess
+    void CreatePicture();  // guess
     bool ValidateDraft();  // guess
     bool PrepareDraft();  // guess
     bool CommitDraft();  // guess
@@ -335,6 +401,11 @@ bool SaveTexture(cIGZUnknown* painting, const cRZString& pictureName,
 
 cTSWinProcCustomDraftDialog::~cTSWinProcCustomDraftDialog() {}
 
+// MSVC 14.40 inlines the base constructor and omits the game's EH prologue, so the
+// constructor body cannot be reproduced here.
+// Not matching yet
+cTSWinProcCustomDraftDialog::cTSWinProcCustomDraftDialog() {}  // guess
+
 bool cTSWinProcCustomDraftDialog::PrepareDraft() {
     cWinPtr<cIGZUnknown> segment;
     GetCurrentLotSegment(segment.AsPPVoid());
@@ -363,6 +434,10 @@ bool cTSWinProcCustomDraftDialog::CommitDraft() {
         return false;
     scene->SetMaterial(mString60.ToChar(), mStringA0.ToChar(), true);
     return true;
+}
+
+bool cTSWinProcCustomDraftDialog::GetSelectedPicture(cRZString& name, bool& locked) {
+    return mGrid && mGrid->GetSelection(name, locked);
 }
 
 void cTSWinProcCustomDraftDialog::UpdatePrice() {
@@ -594,4 +669,79 @@ void cTSWinProcCustomDraftDialog::UpdateGrid() {
             if (height) mGrid->SetMaxImageHeight(height);
         }
     }
+}
+
+void cTSWinProcCustomDraftDialog::ChooseNames() {
+    if (mUnknown3c) return;
+    GetCOM()->CreateGuid(&mUnknown3c);
+    mString40.Sprintf("custom_draft_%08lx", mUnknown3c);
+    ResolveResourceName(&mString60, mString40.ToChar(), GetOutfitGroup(), 0);
+
+    cITSObject* object = mUnknown1c;
+    if (object) {
+        cITSObjectSelector* selector = object->GetSelector();
+        if (selector) {
+            uint32 group = selector->GetDefinition()->GetValue();
+            mString80 = cTSResourceString(0x88, 1, group, 1, 0x2026960b);
+            int index = (uint16)(object->GetTemp(0) + 1);
+            uint32 subGroup = group;
+            switch (object->GetTemp(1)) {
+            case 1:
+                subGroup = selector->GetOtherDefinition()->GetValue();
+                break;
+            case 2:
+                subGroup = 0x7fd46cd0;
+                break;
+            }
+            mStringA0 = cTSResourceString(0x87, index, subGroup, 1, 0x2026960b);
+        }
+    }
+}
+
+// The body is correct, but the game's old compiler places the shared width store at
+// the end of the then-block (the else-block jumps back to it), while MSVC 14.40 merges
+// the store after the if/else. Block placement only; no source spelling reproduces the
+// game's layout.
+// Not matching yet
+void cTSWinProcCustomDraftDialog::CreatePicture() {
+    cTSUIPropertyTable params;
+    params.Load(mDialog, 0x3001);
+    uint32 width = 0;
+    uint32 height = 0;
+    uint32 previewWidth;
+    uint32 previewHeight;
+    if (mPreview) {
+        previewWidth = static_cast<cIGZWinBMP*>(mPreview.mPtr)->AsIGZWin()->GetWidth();
+    } else {
+        previewWidth = 0;
+    }
+    if (mPreview) {
+        previewHeight = static_cast<cIGZWinBMP*>(mPreview.mPtr)->AsIGZWin()->GetHeight();
+    } else {
+        previewHeight = 0;
+    }
+    if (!params.IsEmpty()) {
+        params.GetInt("kPaintingWidth", width);
+        params.GetInt("kPaintingHeight", height);
+        params.GetInt("kPaintingBg", mUnknown34);
+    }
+    if (!width && !height) {
+        width = 200;
+        height = 150;
+    } else if (!width) {
+        if (previewWidth && previewHeight) {
+            width = height * previewWidth / previewHeight;
+        } else {
+            width = height * 200 / 150;
+        }
+    } else if (!height) {
+        if (previewWidth && previewHeight) {
+            height = width * previewHeight / previewWidth;
+        } else {
+            height = width * 150 / 200;
+        }
+    }
+    GetResourceFactory()->GetClassObject(0xc470d325, 0x20732180, mUnknown28.AsPPVoid());
+    cIGZBuffer* picture = static_cast<cIGZBuffer*>(mUnknown28.mPtr);
+    picture->Init(width, height, cGZGimexPixelType(9));
 }
