@@ -5349,6 +5349,7 @@
  "??_7cExtension@nGZSceneGraph@@6B?$cAbstractBehaviorTypeT@VcExtensionV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@@": "a0e694f4",
  "??_7cExtension@nGZSceneGraph@@6B@": "a0e694fc",
  "??_7cExtension@nGZSceneGraph@@6BcExtensionV@1@@": "a0e6951c",
+ "??_7cFFEnabledLights@nGZGraphic4@@6B@": "a0da023c",
  "??_7cFenceArchIDCommand@@6B@": "a0e94940",
  "??_7cFenceDataExtension@nTSSG@@6B?$cAbstractBehaviorTypeT@VcExtensionV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@@": "a0db793c",
  "??_7cFenceDataExtension@nTSSG@@6BcExtension@nGZSceneGraph@@@": "a0db7944",

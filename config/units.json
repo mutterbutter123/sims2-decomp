@@ -980,6 +980,15 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/GZ/cFFEnabledLights.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcFFEnabledLights@nGZGraphic4@@UAEPAXI@Z": "a014c8a0",
+   "?CloneInto@cFFEnabledLights@nGZGraphic4@@UAEXPAV12@@Z": "a0187130"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cFileSource.cpp": {
   "category": "game",
   "functions": {
