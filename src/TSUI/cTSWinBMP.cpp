@@ -50,6 +50,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual ~cGZWin();
 
     char mUnknown04[0x30];  // guess
     cRZRect mDrawArea;      // guess (+0x34)
@@ -76,6 +77,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual ~cGZWinBMP();
 
     cIGZBuffer* mpBuffer;  // guess (+0xfc)
     bool mbAlphaBlend;     // guess (+0x100)
@@ -87,12 +89,15 @@ public:
 
 class cTSWinBMP : public cGZWinBMP {
 public:
-    virtual ~cTSWinBMP();
+    virtual ~cTSWinBMP() throw();
     virtual bool Draw();  // guess
     virtual bool IsBufferPixelTransparent(long x, long y);  // guess
 
     cPointMask mPointMask;  // guess (+0x11c)
 };
+
+// Not matching yet
+cTSWinBMP::~cTSWinBMP() throw() {}
 
 bool cTSWinBMP::Draw() {
     if (!mpBuffer) return true;

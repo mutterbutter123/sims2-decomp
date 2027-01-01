@@ -293,32 +293,15 @@ public:
     char mData[0x10];  // guess
 };
 
-struct cAnimatedValue {  // guess
-    __forceinline void Reset(long steps, float speed) {
-        mFrom = 0;
-        mTo = 0;
-        mSteps = steps;
-        mSpeed = speed;
-        mAccel = speed * speed;
-        if (!mSet) {
-            mFrom = mTo;
-            mSet = true;
-        }
-    }
-    __forceinline void Set(long from, long to) {
-        mFrom = from;
-        mTo = to;
-        if (!mSet) {
-            mFrom = to;
-            mSet = true;
-        }
-    }
-    long mSteps;       // guess
-    float mAccel;      // guess
-    float mSpeed;      // guess
-    float mFrom;       // guess
-    float mTo;         // guess
-    bool mSet;         // guess
+struct cTSSlide {  // guess
+    uint32 mUnknown00;    // guess
+    int mSteps;           // guess
+    float mMinChangeSq;   // guess
+    float mMinChange;     // guess
+    float mCurrent;       // guess
+    float mTarget;        // guess
+    bool mStarted;        // guess
+    void Update(uint32 elapsed);  // guess
 };
 
 class cITSWinActionQueueIcon : public cIGZUnknown {  // guess
@@ -350,9 +333,11 @@ public:
     virtual bool IsEqual(cITSInteraction* action);
     virtual bool IsSubAction();
     virtual void SetHilighted(bool hilighted);
+    virtual bool OnTick(uint32 time);
+    virtual ~cTSWinActionQueueIcon();
 
     void SetHasConnectedIcon(bool value);  // guess
-    void Refresh(bool value);              // guess
+    void Update(bool value);               // guess
 
     cAutoPtr<cITSInteraction> mAction;    // 0xfc  guess
     cAutoPtr<cIGZWin> mWindow;            // 0x100  guess
@@ -370,12 +355,17 @@ public:
     bool mInitialized;                           // 0x130  guess
     bool mPositioned;                            // 0x131  guess
     bool mAnimating;                             // 0x132  guess
-    uint32 mUnknown134[2];                       // guess
-    cAnimatedValue mX;                           // 0x13c  guess
-    uint32 mUnknown154;                          // guess
-    cAnimatedValue mY;                           // 0x158  guess
+    bool mCancelled;                             // 0x133  guess
+    bool mCurrent;                               // 0x134  guess
+    bool mHovered;                               // 0x135  guess
+    bool mCancellable;                           // 0x136  guess
+    cTSSlide mX;                                 // 0x138  guess
+    cTSSlide mY;                                 // 0x154  guess
     uint32 mStartTime;                           // 0x170  guess
     long mSubActionOffset;                       // 0x174  guess
+    short mPictureObject;                        // 0x178  guess
+    uint32 mPictureGuid;                         // 0x17c  guess
+    uint32 mPictureState;                        // 0x180  guess
 };
 
 bool cTSWinActionQueueIcon::QueryInterface(uint32 id, void** out) {
@@ -436,8 +426,10 @@ bool cTSWinActionQueueIcon::Initialize() {
                 if (params.HasKey("kAnimationSteps")) steps = params.GetInt("kAnimationSteps", 0);
                 if (params.HasKey("kAnimationDelta")) delta = params.GetInt("kAnimationDelta", 0);
                 float speed = (float)delta;
-                mX.Reset(steps, speed);
-                mY.Reset(steps, speed);
+                mX.mSteps = steps;
+                mX.mMinChange = speed;
+                mY.mSteps = steps;
+                mY.mMinChange = speed;
             }
             cIGZWin* first = GetChildWindowFromID(0x100);
             if (first) {
@@ -509,7 +501,7 @@ bool cTSWinActionQueueIcon::SetAction(cITSInteraction* action) {
             SetSize(icon->GetWidth(), icon->GetHeight());
             SetHilighted(false);
             SetHasConnectedIcon(false);
-            Refresh(true);
+            Update(true);
             return true;
         }
     }
@@ -524,13 +516,15 @@ void cTSWinActionQueueIcon::Move(long x, long y) {
         return;
     }
     if (mAnimating) {
-        if (mX.mTo == x && mY.mTo == y) return;
+        if (mX.mTarget == (float)x && mY.mTarget == (float)y) return;
     } else if (GetLeft() == x && GetTop() == y) {
         return;
     }
     if (mClock) {
-        mX.Set(GetLeft(), x);
-        mY.Set(GetTop(), y);
+        mX.mCurrent = (float)GetLeft();
+        mX.mTarget = (float)x;
+        mY.mCurrent = (float)GetTop();
+        mY.mTarget = (float)y;
         mStartTime = mClock->GetTime();
         mAnimating = true;
     } else {
@@ -557,3 +551,22 @@ void cTSWinActionQueueIcon::SetHilighted(bool hilighted) {
         if (mHilite) mHilite->HideWindow();
     }
 }
+
+bool cTSWinActionQueueIcon::OnTick(uint32 time) {
+    if (IsShown()) {
+        Update(false);
+        if (mAnimating && mClock) {
+            uint32 now = mClock->GetTime();
+            mX.Update(now - mStartTime);
+            mY.Update(now - mStartTime);
+            mStartTime = now;
+            SetPosition((int)mX.mCurrent, (int)mY.mCurrent);
+            mAnimating = (int)mX.mCurrent != (int)mX.mTarget ||
+                         (int)mY.mCurrent != (int)mY.mTarget;
+        }
+    }
+    return true;
+}
+
+// Not matching yet
+cTSWinActionQueueIcon::~cTSWinActionQueueIcon() {}
