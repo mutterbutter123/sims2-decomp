@@ -5,6 +5,7 @@
 #include <vector>
 #include "cTSConfigTargets.h"
 #include "cGZWinIMEWindows.h"
+#include "cRZAutoRefCount.h"
 
 class cTSMessageRegistration {  // guess
 public:
@@ -114,13 +115,21 @@ struct cTexCoord;
 
 struct cImageGroup {  // guess
     void Blend(cImageGroup& source, float amount);  // guess
-    void Clear();                                   // guess
+    void Clear();
 
-    std::vector<cIGZImage*> mImages[4];  // guess
+    std::vector<cRZAutoRefCount<cIGZImage> > mImages[4];  // guess
 };
 
 class cILightMapManager : public cIGZUnknown {  // guess
 };
+
+// The game clears the four image vectors in the order 1, 3, 0, 2.
+void cImageGroup::Clear() {
+    mImages[1].clear();
+    mImages[3].clear();
+    mImages[0].clear();
+    mImages[2].clear();
+}
 
 class cLightMapManager : public cILightMapManager, public cIGZMessageTarget2, public cRZUnknown {
 public:
