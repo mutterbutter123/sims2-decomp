@@ -353,7 +353,9 @@ public:
     char mUnknown58[0x1c];                          // 0x58  guess
     cTSEffectCurve mSize;                           // 0x74  guess
     float mSizeVary;                                // 0x84  guess
-    char mUnknown88[0x64];                          // 0x88  guess
+    cTSEffectCurve mAspect;                         // 0x88  guess
+    float mAspectVary;                              // 0x98  guess
+    char mUnknown98[0x50];                          // 0x9c  guess
     unsigned char mAlignment;                       // 0xec  guess
     char mUnknowned[0x1b];                          // 0xed  guess
     float mTerrainRepelForce;                       // 0x108 guess
