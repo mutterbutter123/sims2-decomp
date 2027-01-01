@@ -130,6 +130,7 @@ public:
 
     void CreateResources();   // guess
     void ReleaseResources();  // guess
+    void ResetResources();    // guess
 
     bool mStarted;                                          // 0x08 guess
     int mUnknown0c;                                         // guess
@@ -182,6 +183,11 @@ void cShadowManager::ReleaseResources() {
     mImage = 0;
     mResource.Reset();
     mRenderTarget = 0;
+}
+
+void cShadowManager::ResetResources() {
+    ReleaseResources();
+    CreateResources();
 }
 
 void cShadowManager::SetOption(uint32 option, bool on) {
