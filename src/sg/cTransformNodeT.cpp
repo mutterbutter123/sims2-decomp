@@ -4,6 +4,7 @@
 #include "cAbstractBehaviorTypeT.h"
 #include "cAbstractBehaviorTypeTEntries.h"
 #include "cAttributeIDList.h"
+#include "cSGStream.h"
 #include "cRZAutoRefCount.h"
 #include "cSGResource.h"
 
@@ -81,11 +82,13 @@ public:
 class cRenderableNodeImpl : public cTransformNodeImpl {
 public:
     cRenderableNodeImpl();
+    cResourceTypeInfo GetTypeInfo();  // guess
 };
 
 class cShapeRefNodeImpl : public cRenderableNodeImpl {
 public:
     cShapeRefNodeImpl();
+    cResourceTypeInfo GetTypeInfo();  // guess
     void CloneInto(cIShapeRefNode* source, cIShapeRefNode* copy, cShapeRefNodeImpl* copyImpl, uint32 mode,
                    cICloneContext* context) const;  // guess
 
@@ -95,6 +98,7 @@ public:
 class cLightRefNodeImpl : public cRenderableNodeImpl {
 public:
     cLightRefNodeImpl();
+    cResourceTypeInfo GetTypeInfo();  // guess
     void CloneInto(cILightRefNode* source, cILightRefNode* copy, cLightRefNodeImpl* copyImpl, uint32 mode,
                    cICloneContext* context) const;  // guess
 
@@ -784,3 +788,24 @@ template nGZEvent::cAttributeInfo cCompositionTreeNodeT<cIRenderableNode, cRende
 
 }  // namespace nGZSceneGraph
 template nGZSceneGraph::cObjectGraphNodeT<nGZSceneGraph::cIObjectGraphNode,nGZSceneGraph::cObjectGraphNodeImpl>::cObjectGraphNodeT();
+
+// Type records: each class returns its name, resource ID and version.
+namespace nGZSceneGraph {
+
+cResourceTypeInfo cReferentNodeImpl::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cReferentNode"), 0, 1);
+}
+
+cResourceTypeInfo cRenderableNodeImpl::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cRenderableNode"), 0, 5);
+}
+
+cResourceTypeInfo cShapeRefNodeImpl::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cShapeRefNode"), 0x65245517, 21);
+}
+
+cResourceTypeInfo cLightRefNodeImpl::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cLightRefNode"), 0x253d2018, 10);
+}
+
+}  // namespace nGZSceneGraph
