@@ -220,7 +220,7 @@ public:
     virtual void SetDeckFoundation(const int& id, const cTSQuadrantLocation& location) = 0;
     virtual void SetAwning(const int& id, const cTSTileLocation& location) = 0;
     virtual void SetAwningPair(const cAwningTile& awning, const cTSTileLocation& location) = 0;
-    virtual void World32();
+    virtual void SetMinGrade(int grade) = 0;
     virtual void SetName(const cIGZString& name) = 0;
     virtual void World34();
     virtual void World35();
@@ -320,6 +320,7 @@ public:
     virtual unsigned short GetPatternIdB(const cTSQuadrantLocation& location);
 
     virtual void SetBounds(int minX, int minY, int maxX, int maxY);
+    virtual void SetMinGrade(int grade);
     virtual bool SetFloorPatternQuiet(const cIGZString& name, const cTSQuadrantLocation& location);
     virtual cPatternName GetEmptyPatternName();
     virtual cPatternName GetDefaultPatternName();
@@ -378,7 +379,8 @@ public:
     int mMaxX;       // guess
     int mMaxY;       // guess
     int mMaxLevel;   // guess
-    int mUnknown3C[7];  // guess
+    int mMinGrade;                  // guess
+    int mUnknown40[6];              // guess
     cRZString mName;    // guess
     bool mHasName;      // guess
     cTerrainHeights* mTerrain;  // guess
@@ -507,6 +509,10 @@ int cWorldDB::ObjectAtVertex(const cTSTileLocation& vertex) {
     if (mVertexObjects->Contains(vertex))
         return mVertexObjects->Get(vertex);
     return -1;
+}
+
+void cWorldDB::SetMinGrade(int grade) {
+    mMinGrade = grade > 4 ? grade : 4;
 }
 
 void cWorldDB::SetBounds(int minX, int minY, int maxX, int maxY) {

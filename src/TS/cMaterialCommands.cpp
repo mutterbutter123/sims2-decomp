@@ -35,6 +35,7 @@ public:
 
 class cCommand : public cICommand {  // guess
 public:
+    cCommand();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -49,15 +50,21 @@ public:
     T* mParser;  // guess
 };
 
-template <class T>
-class cMetaCommandT : public cICommand {
+class cMetaCommand : public cICommand {  // guess
 public:
+    cMetaCommand();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual void Init(void* name, cICommandParser* parser);
 
     uint32 mRefCount;  // guess
-    T* mParser;        // guess
+};
+
+template <class T>
+class cMetaCommandT : public cMetaCommand {
+public:
+    T* mParser;  // guess
 };
 
 class cBlockCommand : public cICommand {
@@ -130,7 +137,7 @@ public:
     virtual void Log29();
     virtual void Log30();
     virtual void Log31();
-    virtual bool ParseBool(const char* text);  // guess
+    virtual long ParseInt(const char* text);  // guess
 };
 
 class cParserCore : public virtual cScopeBase, public virtual cParserLog {};  // guess
@@ -285,7 +292,7 @@ public:
 struct cVertexElement {  // guess
     int mUsage;       // guess
     int mFormat;      // guess
-    bool mOptional;   // guess
+    unsigned char mOptional;  // guess
 };
 
 class cMaterialParser : public cParserPrimary, public cICommandParser, public cParserCore {
@@ -464,9 +471,9 @@ void cOutputVertexFormatCommand::Execute(cICommandArguments* arguments) {
         element.mUsage = kVertexUsages.Find(values[0]);
         element.mFormat = kVertexFormats.Find(values[1]);
         if (count == 3)
-            element.mOptional = mParser->ParseBool(values[2]);
+            element.mOptional = static_cast<unsigned char>(mParser->ParseInt(values[2]));
         else
-            element.mOptional = false;
+            element.mOptional = 0;
         mParser->mVertexFormat.push_back(element);
     }
 }
@@ -638,9 +645,15 @@ const char* cRenderClipSpaceRectCommand::GetName() {
 
 class cShaderSourceCommand : public cMetaCommandT<cMaterialParser> {
 public:
+    virtual void Init(void* name, cICommandParser* parser);
     virtual void Execute(cICommandArguments* arguments);
     virtual const char* GetName();
 };
+
+void cShaderSourceCommand::Init(void* name, cICommandParser* parser) {
+    cMetaCommand::Init(name, parser);
+    mParser = static_cast<cMaterialParser*>(parser);
+}
 
 void cShaderSourceCommand::Execute(cICommandArguments* arguments) {
     int count;
@@ -656,6 +669,28 @@ void cShaderSourceCommand::Execute(cICommandArguments* arguments) {
 
 const char* cShaderSourceCommand::GetName() {
     return "shaderSource";
+}
+
+class cBindShaderProgramConstantsCommand : public cCommandT<cMaterialParser> {
+public:
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+class cShaderProgramCommand : public cBlockCommandT<cMaterialParser> {
+public:
+    virtual void Init(void* name, cICommandParser* parser);
+    virtual void Execute(cICommandArguments* arguments);
+    virtual const char* GetName();
+};
+
+void cShaderProgramCommand::Init(void* name, cICommandParser* parser) {
+    cBlockCommand::Init(name, parser);
+    mParser = static_cast<cMaterialParser*>(parser);
+    AddCommand(new cShaderSourceCommand);
+    AddCommand(new cShaderFragmentCommand);
+    AddCommand(new cBindShaderProgramConstantsCommand);
+    mParser->mShaderSource.reserve(0x1000);
 }
 
 class cStageCommand : public cBlockCommandT<cMaterialParser> {
