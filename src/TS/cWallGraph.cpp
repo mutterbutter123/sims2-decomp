@@ -340,7 +340,7 @@ void QueueFaceSegment(cQFaceNode* a, cQFaceNode* b, cQFaceNode* c) {  // guess
 
 const float kRoofDiagScale = 0.7071067811865476f;  // guess: sqrt(2)/2
 
-// 14.40 orders the two float stores of the -45/135 cases by value-readiness,
+// 14.40 orders the two float stores of the diagonal cases by value-readiness,
 // while the game stores them in address order; no source spelling changes that
 // scheduler policy.
 // Not matching yet
@@ -408,66 +408,6 @@ void OrderRoofCorners(float* a, float* b, float* o1, float* o2, float* o3,
         *o1 = b[0];
         *o2 = b[1];
     }
-}
-
-// Roof tile classification helpers (names/signatures guessed). The first
-// parameter of RoofHipEdges is unused by the game's code; it is kept because
-// the caller passes four arguments. The game keeps an explicit "return 0"
-// block that materializes zero in a different register at each site; MSVC
-// 14.40 merges those blocks and if-converts some of them, so these cannot be
-// matched byte for byte.
-
-// Not matching yet
-unsigned char __cdecl RoofHipEdges(unsigned a, unsigned x, unsigned y, unsigned n) {  // guess
-    unsigned h = (n >> 1) < (y >> 1) ? (n >> 1) : (y >> 1);
-    if (x <= h) {
-        if (y > h) {
-            if (x == n - y - 1)
-                return 6;
-            return 0;
-        }
-        if (x == y)
-            return 10;
-        return 0;
-    }
-    int d = (int)y - (int)x;
-    if (y > h) {
-        if (n - y == (unsigned)d)
-            return 5;
-        return 0;
-    }
-    if (y == (unsigned)(d - 1))
-        return 9;
-    return 0;
-}
-
-// Not matching yet
-unsigned char __cdecl MansardHipEdges(int x, int y, int w, int h) {  // guess
-    int m = (w >> 1) < (h >> 1) ? (w >> 1) : (h >> 1);
-    m -= 1;
-    if (m > 7)
-        m = 7;
-    if (m == 0)
-        m = 1;
-    if (x > (unsigned)m) {
-        int e = w - x - 1;
-        if (y <= (unsigned)m) {
-            if (y == e)
-                return 9;
-            return 0;
-        }
-        if (e == h - y - 1)
-            return e <= 7 ? 5 : 0;
-        return 0;
-    }
-    if (y > (unsigned)m) {
-        if (x == h - y - 1)
-            return 6;
-        return 0;
-    }
-    if (x == y)
-        return 10;
-    return 0;
 }
 
 }  // namespace nTSWorld

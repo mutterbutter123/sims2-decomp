@@ -111,6 +111,11 @@ public:
     virtual void Bin04(); virtual void Bin05(); virtual void Bin06(); virtual void Bin07();
     virtual void Bin08(); virtual void Bin09(); virtual void Bin10(); virtual void Bin11();
     virtual uint32 GetTypeMask();            // guess
+    virtual void Bin13(); virtual void Bin14(); virtual void Bin15(); virtual void Bin16();
+    virtual void Bin17(); virtual void Bin18(); virtual void Bin19(); virtual void Bin20();
+    virtual void Bin21(); virtual void Bin22(); virtual void Bin23(); virtual void Bin24();
+    virtual void Bin25(); virtual void Bin26();
+    virtual uint32 GetFlags();               // guess: slot 27
 };
 
 class cIBinRecord;  // guess
@@ -163,16 +168,18 @@ public:
     virtual bool Matches(cITSBin* bin);      // guess
 };
 
-class cITSFragmentFilter {  // guess
-public:
-    virtual bool Matches();                  // guess
-};
+class cITSFragmentFilter : public cITSBinFilter {};  // guess
 
 class cTSBinTypeFilter : public cITSFragmentFilter {  // guess
 public:
     cTSBinTypeFilter(uint32 type);
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool Matches(cITSBin* bin);
 
-    uint32 mData[2];  // guess
+    uint32 mRefCount;  // guess
+    uint32 mTypes;     // guess
 };
 
 typedef std::vector<cRefHolder<cITSBin>, cRZAllocator<cRefHolder<cITSBin> > > tBinList;  // guess

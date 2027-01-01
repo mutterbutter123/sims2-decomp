@@ -7,6 +7,9 @@
 #include "IGZUnknown.h"
 #include "cAttributeIDList.h"
 
+struct cVector3;
+struct cQuaternion;
+
 namespace nGZEvent {
 struct cIEventHeader {
     virtual ~cIEventHeader() {}
@@ -84,6 +87,13 @@ public:
 // guess: the numbered methods of these interfaces are placeholders. Their counts come from the game's virtual tables.
 namespace nGZSceneGraph {
 class cICloneContext;
+struct cTransform;            // guess
+struct cBoundingBox;          // guess
+struct cViewport;             // guess
+struct cNodeChain;            // guess
+struct cNodeRange;            // guess
+struct cAttributeEntryRange;  // guess
+struct cLayerNameRange;       // guess
 
 class cIObjectGraphNode : public nGZEvent::cIAbstractBehaviorType {
 public:
@@ -97,7 +107,7 @@ public:
     virtual void ObjectGraphNode22();
     virtual void ObjectGraphNode23();
     virtual void ObjectGraphNode24();
-    virtual void ObjectGraphNode25();
+    virtual bool IsKindOf(uint32 id);  // guess
     virtual void ObjectGraphNode26();
     virtual void ObjectGraphNode27();
     virtual void ObjectGraphNode28();
@@ -206,26 +216,26 @@ public:
     virtual void CompositionTreeNode38();
     virtual void CompositionTreeNode39();
     virtual void CompositionTreeNode40();
-    virtual void CompositionTreeNode41();
-    virtual void CompositionTreeNode42();
-    virtual void CompositionTreeNode43();
-    virtual void CompositionTreeNode44();
+    virtual cNodeChain Parents();  // guess
+    virtual cNodeChain ConstParents();  // guess
+    virtual cNodeRange ConstDescendants(uint32 order, uint32 filter);  // guess
+    virtual cNodeRange Descendants(uint32 order, uint32 filter);  // guess
     virtual void CompositionTreeNode45();
     virtual void CompositionTreeNode46();
-    virtual void CompositionTreeNode47();
-    virtual void CompositionTreeNode48();
+    virtual void SetNodeData(int which, void* data);  // guess
+    virtual bool NodeFlag(int flag);  // guess
     virtual void CompositionTreeNode49();
     virtual void CompositionTreeNode50();
-    virtual void CompositionTreeNode51();
+    virtual cAttributeEntryRange AttributeEntries(uint32 kind);  // guess
     virtual void CompositionTreeNode52();
-    virtual void CompositionTreeNode53();
-    virtual void CompositionTreeNode54();
+    virtual cTransform GetTransform();  // guess
+    virtual cBoundingBox GetBounds();  // guess
     virtual void CompositionTreeNode55();
     virtual void CompositionTreeNode56();
     virtual void CompositionTreeNode57();
     virtual void CompositionTreeNode58();
     virtual void CompositionTreeNode59();
-    virtual void CompositionTreeNode60();
+    virtual void SetBounds(const cBoundingBox& bounds, uint32, uint32);  // guess
 };
 class cIResourceNode : public cICompositionTreeNode {
 public:
@@ -237,40 +247,32 @@ public:
 class cITransformNode : public cICompositionTreeNode {
 public:
     virtual void TransformNode61();
-    virtual void TransformNode62();
+    virtual void SetPlacement(const cVector3& translation, const cQuaternion& orientation);  // guess
     virtual void TransformNode63();
-    virtual void TransformNode64();
-    virtual void TransformNode65();
+    virtual void SetTranslation(const cVector3& translation);  // guess
+    virtual void SetOrientation(const cQuaternion& orientation);  // guess
 };
-class cIBoundedNode : public cITransformNode {};
+class cIBoundedNode : public cITransformNode {
+public:
+    virtual void BoundedNode66();
+    virtual void BoundedNode67();
+    virtual void BoundedNode68();
+    virtual void BoundedNode69();
+    virtual void BoundedNode70();
+    virtual cBoundingBox GetBoundBoxIn(uint32 space);           // guess
+    virtual cBoundingBox GetBoundBox();                         // guess
+    virtual bool IntersectsBound(uint32 query, uint32 shape);   // guess
+    virtual bool IntersectsLinear(uint32 query);                // guess
+    virtual bool FirstHitLinear(float* distance, uint32 query);  // guess
+};
 class cIExplicitBoundNode : public cIBoundedNode {
 public:
-    virtual void ExplicitBoundNode66();
-    virtual void ExplicitBoundNode67();
-    virtual void ExplicitBoundNode68();
-    virtual void ExplicitBoundNode69();
-    virtual void ExplicitBoundNode70();
-    virtual void ExplicitBoundNode71();
-    virtual void ExplicitBoundNode72();
-    virtual void ExplicitBoundNode73();
-    virtual void ExplicitBoundNode74();
-    virtual void ExplicitBoundNode75();
     virtual void ExplicitBoundNode76();
     virtual void ExplicitBoundNode77();
     virtual void ExplicitBoundNode78();
 };
 class cISceneNode : public cIBoundedNode {
 public:
-    virtual void SceneNode66();
-    virtual void SceneNode67();
-    virtual void SceneNode68();
-    virtual void SceneNode69();
-    virtual void SceneNode70();
-    virtual void SceneNode71();
-    virtual void SceneNode72();
-    virtual void SceneNode73();
-    virtual void SceneNode74();
-    virtual void SceneNode75();
     virtual void SceneNode76();
     virtual void SceneNode77();
     virtual void SceneNode78();
@@ -295,16 +297,6 @@ public:
 };
 class cILooseOctreePartitionNode : public cIBoundedNode {
 public:
-    virtual void LooseOctreePartitionNode66();
-    virtual void LooseOctreePartitionNode67();
-    virtual void LooseOctreePartitionNode68();
-    virtual void LooseOctreePartitionNode69();
-    virtual void LooseOctreePartitionNode70();
-    virtual void LooseOctreePartitionNode71();
-    virtual void LooseOctreePartitionNode72();
-    virtual void LooseOctreePartitionNode73();
-    virtual void LooseOctreePartitionNode74();
-    virtual void LooseOctreePartitionNode75();
     virtual void LooseOctreePartitionNode76();
     virtual void LooseOctreePartitionNode77();
     virtual void LooseOctreePartitionNode78();
@@ -321,26 +313,16 @@ public:
 };
 class cIRenderableNode : public cIBoundedNode {
 public:
-    virtual void RenderableNode66();
-    virtual void RenderableNode67();
-    virtual void RenderableNode68();
-    virtual void RenderableNode69();
-    virtual void RenderableNode70();
-    virtual void RenderableNode71();
-    virtual void RenderableNode72();
-    virtual void RenderableNode73();
-    virtual void RenderableNode74();
-    virtual void RenderableNode75();
     virtual void RenderableNode76();
     virtual void RenderableNode77();
     virtual void RenderableNode78();
     virtual void RenderableNode79();
     virtual void RenderableNode80();
     virtual void RenderableNode81();
-    virtual void RenderableNode82();
-    virtual void RenderableNode83();
+    virtual void Draw(uint32, uint32);  // guess
+    virtual void Cull(uint32, uint32);  // guess
     virtual void RenderableNode84();
-    virtual void RenderableNode85();
+    virtual cLayerNameRange LayerNames();  // guess
     virtual void RenderableNode86();
     virtual void RenderableNode87();
     virtual void RenderableNode88();
@@ -380,9 +362,9 @@ public:
     virtual void ViewerRefNode96();
     virtual void ViewerRefNode97();
     virtual void ViewerRefNode98();
-    virtual void ViewerRefNode99();
-    virtual void ViewerRefNode100();
-    virtual void ViewerRefNode101();
+    virtual void ViewerRefNode99(cIGZUnknown* object);  // guess
+    virtual void ViewerRefNode100(cIGZUnknown* object);  // guess
+    virtual void SetBoundAndPlane(uint32, uint32, uint32);  // guess
     virtual void ViewerRefNode102();
     virtual void ViewerRefNode103();
     virtual void ViewerRefNode104();
@@ -409,24 +391,24 @@ public:
     virtual void ViewerRefNode125();
     virtual void ViewerRefNode126();
     virtual void ViewerRefNode127();
-    virtual void ViewerRefNode128();
-    virtual void ViewerRefNode129();
+    virtual void SetViewport(uint32 mode, float left, float top, float right, float bottom);  // guess
+    virtual void SetSubrect(uint32 mode, float left, float top, float right, float bottom);  // guess
     virtual void ViewerRefNode130();
-    virtual void ViewerRefNode131();
-    virtual void ViewerRefNode132();
-    virtual void ViewerRefNode133();
-    virtual void ViewerRefNode134();
-    virtual void ViewerRefNode135();
+    virtual void SetPixelAspect(uint32 mode, float aspect);  // guess
+    virtual void SetPerspective(uint32 mode, float amount);  // guess
+    virtual void SetDepthRange(uint32 mode, float nearest, float farthest);  // guess
+    virtual void SetNearFar(uint32 mode, float nearest, float farthest);  // guess
+    virtual void SetOffsets(uint32 mode, float x, float y);  // guess
     virtual void ViewerRefNode136();
     virtual void ViewerRefNode137();
     virtual void ViewerRefNode138();
     virtual void ViewerRefNode139();
-    virtual void ViewerRefNode140();
-    virtual void ViewerRefNode141();
-    virtual void ViewerRefNode142();
-    virtual void ViewerRefNode143();
-    virtual void ViewerRefNode144();
-    virtual void ViewerRefNode145();
+    virtual cTransform GetView(uint32 mode);  // guess
+    virtual cViewport GetViewport(uint32 mode);  // guess
+    virtual cVector3 WorldToScreen(uint32 mode, const cVector3& point);  // guess
+    virtual cVector3 WorldToClip(uint32 mode, const cVector3& point);  // guess
+    virtual cVector3 ScreenToWorld(uint32 mode, const cVector3& point);  // guess
+    virtual cVector3 ClipToWorld(uint32 mode, const cVector3& point);  // guess
 };
 class cIViewerRefNodeRecursive : public cIViewerRefNodeBase {
 public:

@@ -780,45 +780,7 @@ void cPartitionManager::Refresh(int id) {
 
 // The helpers below are free functions of the namespace that the lot's partition
 // code uses; they are listed as open functions of this class's pull request.
-
-// guess: rotates a 2D point by one of the common right-hand angles.
-// Not matching yet
-void Rotate2D(float* point, int angle) {
-    if (!angle) return;
-    float x = point[0];
-    float y = point[1];
-    const float k = 0.70710678f;  // guess: sqrt(2) / 2, kept in the game's .rdata
-    switch (angle) {
-    case 45:
-        point[0] = (x - y) * k;
-        point[1] = (y + x) * k;
-        break;
-    case 90:
-        point[0] = -y;
-        point[1] = x;
-        break;
-    case 135:
-        point[0] = (-x - y) * k;
-        point[1] = (x - y) * k;
-        break;
-    case 180:
-        point[0] = -x;
-        point[1] = -y;
-        break;
-    case -45:
-        point[0] = (x + y) * k;
-        point[1] = (y - x) * k;
-        break;
-    case -90:
-        point[0] = y;
-        point[1] = -x;
-        break;
-    case -135:
-        point[0] = (y - x) * k;
-        point[1] = (-x - y) * k;
-        break;
-    }
-}
+// Rotate2D lives in cWallGraph.cpp with the __stdcall convention the game uses.
 
 // guess: orders two roof corners so the nearer one comes first.
 // Not matching yet
