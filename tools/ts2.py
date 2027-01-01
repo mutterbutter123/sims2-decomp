@@ -293,6 +293,8 @@ def cmd_add(args):
                 r.key for r in funcs[n].refs if r.key in copies and r.key not in ok)
             del ok[n]
     if switch and (old.keys() - ok.keys() or not ok.keys() - old.keys()):
+        for k in {**old, **given}.keys() - ok.keys():
+            print("  ", k, "-", refused.get(k, "not compiled"))
         raise SystemExit(f"{args.source} keeps its profile: with {args.profile} it loses {len(old.keys() - ok.keys())} "
                          f"recorded matches and gains {len(ok.keys() - old.keys())}. A switch may lose none and must gain some.")
     unit["functions"], unit["locals"] = ok, {k: f"{v:08x}" for k, v in locals_.items()}

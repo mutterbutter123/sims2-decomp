@@ -31,6 +31,12 @@ class TidyTest(unittest.TestCase):
         self.assertEqual(tidy.fixed("", extra + USED + CALL, []), USED + CALL)
         self.assertEqual(tidy.fixed(extra, extra + USED + CALL, []), extra + USED + CALL)
 
+    def test_empty_namespace_block_goes(self):
+        block, full = "namespace nFoo {\n\n}  // namespace nFoo\n\n", "namespace nFoo {\n\nint a;\n\n}\n"
+        self.assertEqual(tidy.fixed("", block + full, []), full)
+        self.assertEqual(len(list(tidy.messages("a.cpp", "", block + full, []))), 1)
+        self.assertEqual(tidy.fixed(block, block + full, []), block + full)  # not added by this change
+
     def test_removing_one_class_can_free_another(self):
         chain = "class cChainA {\n};\n\nclass cChainB : public cChainA {\n};\n\n"
         self.assertEqual(tidy.fixed("", chain + USED + CALL, []), USED + CALL)
