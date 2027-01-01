@@ -2153,6 +2153,7 @@
  "src/GZ/cGZDrawContextRenderToBuffer.cpp": {
   "category": "game",
   "functions": {
+   "??0cGZDrawContextRenderToBuffer@@QAE@XZ": "a08c7dc0",
    "??1cGZDrawContextRenderToBuffer@@QAE@XZ": "a08c7e10",
    "?ClearBltTiling@cGZDrawContextRenderToBuffer@@UAEXXZ": "a08c84b0",
    "?Draw@cGZDrawContextRenderToBuffer@@UAEJW4eDrawingOp@cIGZDrawContextEngine@@PBMJ@Z": "a08c86a0",
