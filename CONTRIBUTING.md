@@ -61,7 +61,7 @@ If the compiler reports that a path is too long, add `"toolchain": "C:/ts2-toolc
 
    If the function uses `fs:[0]`, it handles exceptions, so it needs `cpp`, `cpp_ob1` or `cpp_size` whatever its class.
 
-   A file recorded with `cpp` can switch to `cpp_ob1`: `python tools/ts2.py add src/file.cpp "NAME=ADDRESS" --profile cpp_ob1`. The tool refuses unless every recorded function still matches and at least one is added. No other settings of an existing file can change.
+   A file recorded with `cpp` can switch to `cpp_ob1`: `python tools/ts2.py add src/file.cpp "NAME=ADDRESS" --profile cpp_ob1`. A `cpp_size` file can switch to `cpp_size_ob1` in the same way. The tool refuses unless every recorded function still matches and at least one is added. The one exception is a standard library function that another file still records: the switch may drop that duplicate. No other settings of an existing file can change.
 6. Run `python tools/check.py`, then open a pull request.
 
 Stuck on a few bytes? See the [matching notes](docs/matching-notes.md) and
@@ -260,6 +260,7 @@ Most held pull requests miss one of these points. Maintainer rounds follow them 
 3. **Same settings:** the compiler settings of existing files stay as they are. A function that needs another profile
    goes in its own source file, with a comment saying why.
 4. **Real code only:** no helpers, file splits, identical branches, macros or forced inlining to steer the compiler.
+   A `switch` may give each value its own line even if some results repeat, when the game's code matches that form.
 5. **The game's code wins.** Keep its bugs and missing checks if the match depends on them. Add a one-line comment, for
    example `// The game doesn't check this either.`, so the reviewer knows it's deliberate.
 6. **Explain odd lines** (an unused call, a strange cast) briefly. Mark guessed names `// guess`.
