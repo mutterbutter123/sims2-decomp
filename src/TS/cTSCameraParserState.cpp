@@ -53,6 +53,7 @@ struct cCamera {  // guess
 
 class cRZUnknown : public cIGZUnknown {
 public:
+    cRZUnknown();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -64,7 +65,10 @@ public:
 namespace nGZCommandParser {
 class cState {
 public:
-    virtual void State00();  // guess
+    // Not matching yet
+    cState() : mState(0x6d1bb1b4) {}  // guess
+
+    uint32 mState;  // guess
 };
 }
 

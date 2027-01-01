@@ -141,14 +141,17 @@ public:
     cGZDirectoryWatcherData* mpData;               // 0x38  guess
 };
 
-// Not matching yet
 bool cGZPersistDirectoryWatcher::QueryInterface(uint32 id, void** out) {
-    if (out) {
-        if (id == 1 || id == 0xe953da64) {  // guess: cIGZPersistDirectoryWatcher
-            *out = this;
-            AddRef();
-            return true;
-        }
+    if (!out) return false;
+    switch (id) {
+    case 1:
+        *out = static_cast<cIGZUnknown*>(this);
+        AddRef();
+        return true;
+    case 0xe953da64:  // guess: cIGZPersistDirectoryWatcher
+        *out = this;
+        AddRef();
+        return true;
     }
     return false;
 }
