@@ -514,13 +514,6 @@ const char* cWallManager::GetPatternName(const uint32* id) {
     return 0;
 }
 
-void cWallManager::Flush() {
-    // The game calls three unnamed helpers here; the last one is a tail call.
-    ApplyPendingUpdates();
-    UpdateCutoutEntries();
-    RebuildCutoutGeometry();
-}
-
 // guess: the game's free helper at a04101f0, unnamed in symbols.json; it compares
 // two angles against a fixed threshold (0x3dc104fb, about 0.0942).
 bool WallAnglesNear(float a, float b) {

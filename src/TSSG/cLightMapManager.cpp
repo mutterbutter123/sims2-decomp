@@ -352,10 +352,10 @@ void __stdcall CutoutSubsetName(void* object) {
 
 // Not matching yet: the old MSVC scheduler preloads the arguments differently
 // than MSVC 14.40 does.
-void BindRoofMemberFunc(cRoofMemberBind* bind, void* func, int arg0c, int arg08) {
+void BindRoofMemberFunc(cRoofMemberBind* bind, void* func, int arg08, int arg0c) {
     bind->mFunc = func;
-    bind->mArg0c = arg0c;
     bind->mArg08 = arg08;
+    bind->mArg0c = arg0c;
 }
 
 // guess
