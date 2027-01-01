@@ -35576,6 +35576,7 @@
    "?QueryInterface@cTSWinProcNeighborhoodUCP@@UAE_NIPAPAX@Z": "a074b272",
    "?QueryInterface@cTSWinProcNeighborhoodUCP@@W7AE_NIPAPAX@Z": "a074b2af",
    "?QueryInterface@cTSWinProcNeighborhoodUCP@@WM@AE_NIPAPAX@Z": "a074b2b7",
+   "?SetEffectAnchorVisibility@cTSWinProcNeighborhoodUCP@@QAEX_N@Z": "a074b545",
    "?ShowWindow@cTSWinProcNeighborhoodUCP@@UAEXXZ": "a074b8a6",
    "?Shutdown@cTSWinProcNeighborhoodUCP@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a074c0b2",
    "?onCommand@cTSWinProcNeighborhoodUCP@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a074c071",
@@ -35584,6 +35585,7 @@
   "locals": {
    "__ehhandler$??1cTSWinProcNeighborhoodUCP@@UAE@XZ": "a0d36090",
    "__ehhandler$?Init@cTSWinProcNeighborhoodUCP@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d62c13",
+   "__ehhandler$?SetEffectAnchorVisibility@cTSWinProcNeighborhoodUCP@@QAEX_N@Z": "a0d1b5b4",
    "__ehhandler$?Shutdown@cTSWinProcNeighborhoodUCP@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d62ca7",
    "__ehhandler$?onUserAreaChanged@cTSWinProcNeighborhoodUCP@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d62cd2"
   },
