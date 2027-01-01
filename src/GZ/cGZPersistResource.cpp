@@ -49,7 +49,7 @@ public:
     virtual bool IsKeyIncluded(const cGZPersistResourceKey& key);
     virtual ~cGZPersistResourceKeyFilter() {}
 
-    int mRefCount;  // guess
+    uint32 mRefCount;  // guess
 };
 
 class cGZPersistResourceKeyFilterByType : public cGZPersistResourceKeyFilter {
@@ -148,4 +148,13 @@ cGZPersistResourceKeyFilterByTypes::cGZPersistResourceKeyFilterByTypes() {}  // 
 // Not matching yet
 bool cGZPersistResourceKeyFilterByTypes::IsKeyIncluded(const cGZPersistResourceKey& key) {
     return mTypes.find(key.mType) != mTypes.end();
+}
+
+uint32 cGZPersistResourceKeyFilter::Release() {
+    if (mRefCount > 1) {
+        --mRefCount;
+        return mRefCount;
+    }
+    delete this;
+    return 0;
 }
