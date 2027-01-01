@@ -25,6 +25,7 @@ public:
     cGeometryBuilder();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void Read(cSGReader& reader);
+    virtual cResourceTypeInfo GetTypeInfo();
     virtual void Write(cSGStream& stream);
 
     int mUnknown10;  // guess
@@ -57,6 +58,16 @@ void cOptimizedGeometryBuilder::Read(cSGReader& reader) {
     cResourceTypeInfo info = reader.ReadTypeInfo();
     cGeometryBuilder::Read(reader);
     mType = reader.SReadSint16();
+}
+
+void cGeometryBuilder::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cGeometryBuilder::GetTypeInfo());
+}
+
+void cOptimizedGeometryBuilder::Write(cSGStream& stream) {
+    stream.WriteTypeInfo(cOptimizedGeometryBuilder::GetTypeInfo());
+    cGeometryBuilder::Write(stream);
+    stream.SWriteSint16(mType);
 }
 
 }  // namespace nGZSceneGraph

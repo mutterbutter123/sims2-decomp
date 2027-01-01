@@ -43,7 +43,7 @@ public:
     virtual void Unknown10();  // guess
     virtual void Unknown14();  // guess
     virtual void Write(cSGStream& stream);  // guess
-    virtual bool Read(cSGStream& stream);  // guess
+    virtual void Read(cSGReader& reader);  // guess
     virtual void Unknown20();  // guess
     virtual void Unknown24();  // guess
     virtual void Unknown28();  // guess
@@ -81,7 +81,7 @@ cITSResourceFactory* GetResourceFactory();
 
 class cIGZPersistSerializable2 : public cIGZUnknown {  // guess
 public:
-    virtual bool Read(cSGStream& stream);            // guess
+    virtual void Read(cSGReader& reader);            // guess
     virtual cResourceTypeInfo GetTypeInfo();         // guess
     virtual void Write(cSGStream& stream);           // guess
 };
@@ -97,12 +97,15 @@ class cExtensionV : public virtual cIExtension {};
 class cExtension : public nGZEvent::cAbstractBehaviorTypeT<cExtensionV, nGZEvent::cRefSingleThreaded>,
                    public cIGZPersistSerializableReferent {
 public:
-    cExtension();  // guess
+    cExtension();
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual void Read(cSGReader& reader);
+    virtual cResourceTypeInfo GetTypeInfo();
     virtual void Write(cSGStream& stream);
     virtual ~cExtension();
 
-    char mUnknown10[8];  // guess
+    uint32 mUnknown10;                    // guess
+    cRZAutoRefCount<cIGZUnknown> mOwner;  // guess
 };
 
 class cIDataListExtension : public virtual cIExtension {
@@ -122,6 +125,7 @@ public:
     cDataListExtension();
     virtual ~cDataListExtension();
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();
     virtual void Write(cSGStream& stream);
     virtual void SetBool(const cIGZString& name, bool value);  // guess
@@ -156,7 +160,12 @@ cResourceTypeInfo cDataListExtension::GetTypeInfo() {
     return cResourceTypeInfo(new cRZString("cDataListExtension"), 0x6a836d56, 1);
 }
 
-// Not matching yet
+void cDataListExtension::Read(cSGReader& reader) {
+    cResourceTypeInfo info = reader.ReadTypeInfo();
+    cExtension::Read(reader);
+    mList->Read(reader);
+}
+
 void cDataListExtension::Write(cSGStream& stream) {
     stream.WriteTypeInfo(cDataListExtension::GetTypeInfo());
     cExtension::Write(stream);
