@@ -721,6 +721,21 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/GZ/cCanvasW32.cpp": {
+  "category": "game",
+  "functions": {
+   "?FillBackground@cCanvasW32@nGZGraphic4@@UAEXXZ": "a01556c0",
+   "?GetClientRect@cCanvasW32@nGZGraphic4@@UAEPAUcRZRect@@PAU3@@Z": "a0156d70",
+   "?GetMinSize@cCanvasW32@nGZGraphic4@@UAEXPAJ@Z": "a01561f0",
+   "?OnTick@cCanvasW32@nGZGraphic4@@UAE_NI@Z": "a01569b0",
+   "?Repaint@cCanvasW32@nGZGraphic4@@UAEXXZ": "a0157750",
+   "?SetPowerFlags@cCanvasW32@nGZGraphic4@@UAEII@Z": "a0157070",
+   "?SetSize@cCanvasW32@nGZGraphic4@@UAEXJJ@Z": "a0157040",
+   "?SetTopmost@cCanvasW32@nGZGraphic4@@UAEX_N@Z": "a0156f00"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cColorBrush.cpp": {
   "category": "game",
   "functions": {
@@ -1381,7 +1396,9 @@
   "category": "game",
   "functions": {
    "?GetClientRect@cGZCanvas@nGZGraphic4@@UAEPAUcRZRect@@PAU3@@Z": "a01496c0",
+   "?GetHwndCell@cGZCanvas@nGZGraphic4@@UAEPAPAXXZ": "a01496e0",
    "?PostWindowMessage@cGZCanvas@nGZGraphic4@@UAE_NPAVcIGZCanvasMessage@@@Z": "a0149d80",
+   "?SetRect@cGZCanvas@nGZGraphic4@@UAEXJJJJ@Z": "a014a210",
    "?SetTitle@cGZCanvas@nGZGraphic4@@UAEXPAVcIGZString@@@Z": "a014a240",
    "?Shutdown@cGZCanvas@nGZGraphic4@@UAE_NXZ": "a014a280"
   },
@@ -2889,8 +2906,12 @@
   "functions": {
    "?ActiveDrawBuffer@cGZGraphicSystem@nGZGraphic4@@UAEPAVcIGZBuffer@@XZ": "a0146a00",
    "?ConvertRGBToNativeAt@cGZGraphicSystem@nGZGraphic4@@UAE_NPAIIII@Z": "a0147370",
+   "?CreateBuffer@cGZGraphicSystem@nGZGraphic4@@UAE_NPAPAX@Z": "a01473c0",
+   "?CreateBufferAs@cGZGraphicSystem@nGZGraphic4@@UAE_NIPAPAX@Z": "a01473a0",
+   "?GetCanvas@cGZGraphicSystem@nGZGraphic4@@UAEPAXXZ": "a01477c0",
    "?GetScale@cGZGraphicSystem@nGZGraphic4@@UAE_NPAI0@Z": "a0147a80",
    "?GetScreenColorType@cGZGraphicSystem@nGZGraphic4@@UAEPAXPAX@Z": "a0147910",
+   "?IsFullscreen@cGZGraphicSystem@nGZGraphic4@@UAE_NXZ": "a0148060",
    "?SetSettings@cGZGraphicSystem@nGZGraphic4@@UAEXABUcGZGraphicSettings@@@Z": "a01482e0"
   },
   "locals": {},
@@ -11105,6 +11126,20 @@
   "functions": {
    "?QueryInterface@cStaticVertexIndexArrayDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a0166c10",
    "?SurvivesModeChange@cStaticVertexIndexArrayDX@nGZGraphic4@@UAE_NXZ": "a0167120"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/GZ/cTextureDX.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetHeight@cTextureDX@nGZGraphic4@@UAEII@Z": "a01636c0",
+   "?GetLOD@cTextureDX@nGZGraphic4@@UAEIXZ": "a0164140",
+   "?GetLevelBytes@cITextureBaseDX@nGZGraphic4@@UAEII@Z": "a0164010",
+   "?GetMemorySize@cTextureDX@nGZGraphic4@@UAEIXZ": "a0164480",
+   "?GetPixelFormat@cTextureDX@nGZGraphic4@@UAEPAVcIPixelFormat@2@XZ": "a01635a0",
+   "?GetVideoMemorySize@cTextureDX@nGZGraphic4@@UAEIXZ": "a0164070",
+   "?SurvivesReset@cTextureDX@nGZGraphic4@@UAE_NXZ": "a0164440"
   },
   "locals": {},
   "profile": "cpp"
@@ -22538,6 +22573,15 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSSpecialOutfitFragFilter.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSSpecialOutfitFragFilter@nTSCASCore@@UAEPAXI@Z": "a0500890",
+   "?AcceptItem@cTSSpecialOutfitFragFilter@nTSCASCore@@UAE_NPAX@Z": "a0504ee0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSStaticInstances.cpp": {
   "category": "game",
   "functions": {
@@ -26006,6 +26050,15 @@
   },
   "profile": "cpp"
  },
+ "src/TSSG/cFenceDataExtension.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcFenceDataExtension@nTSSG@@UAEPAXI@Z": "a0304de0",
+   "?QueryInterface@cFenceDataExtension@nTSSG@@UAE_NIPAPAX@Z": "a0308b70"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSSG/cHeightMapBinaryShadowLight.cpp": {
   "category": "game",
   "functions": {
@@ -26047,6 +26100,18 @@
    "?QueryInterface@cLightSettings@nTSSG@@UAE_NIPAPAX@Z": "a03c7c70"
   },
   "locals": {},
+  "profile": "cpp"
+ },
+ "src/TSSG/cNHoodOccupantExtension.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcNHoodOccupantExtension@nTSSG@@UAEPAXI@Z": "a02a5280",
+   "?QueryInterface@cNHoodOccupantExtension@nTSSG@@UAE_NIPAPAX@Z": "a02a8d50",
+   "?SetOccupant@cNHoodOccupantExtension@nTSSG@@UAEXPAVcIGZUnknown@@@Z": "a02a8fd0"
+  },
+  "locals": {
+   "__ehhandler$??_GcNHoodOccupantExtension@nTSSG@@UAEPAXI@Z": "a0d18e90"
+  },
   "profile": "cpp"
  },
  "src/TSSG/cOverlayNode.cpp": {
