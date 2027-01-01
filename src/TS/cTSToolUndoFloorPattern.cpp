@@ -1,4 +1,5 @@
 // cTSUserToolUndoableFloorPattern: the undoable step of the floor pattern tool.
+#include <cstring>
 #include <vector>
 
 #include "IGZUnknown.h"
@@ -23,8 +24,11 @@ public:
     virtual void Undoable17() = 0;
 };
 
+class cTSGameStateController;  // guess
+
 class cTSUserToolUndoable : public cITSUserToolUndoable, public cIGZMessageTarget2 {
 public:
+    cTSGameStateController* GetGameStateController();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -69,6 +73,29 @@ struct cFloorTileChange {  // guess
     uint32 mUnknown20;
 };
 
+class cTSGameStateController {  // guess
+public:
+    virtual void Controller00(); virtual void Controller01(); virtual void Controller02();
+    virtual void Controller03(); virtual void Controller04(); virtual void Controller05();
+    virtual void Controller06(); virtual void Controller07(); virtual void Controller08();
+    virtual void Controller09(); virtual void Controller10(); virtual void Controller11();
+    virtual void Controller12(); virtual void Controller13(); virtual void Controller14();
+    virtual void Controller15(); virtual void Controller16(); virtual void Controller17();
+    virtual void Controller18(); virtual void Controller19(); virtual void Controller20();
+    virtual void Controller21(); virtual void Controller22(); virtual void Controller23();
+    virtual void Controller24(); virtual void Controller25(); virtual void Controller26();
+    virtual void Controller27(); virtual void Controller28(); virtual void Controller29();
+    virtual void Controller30(); virtual void Controller31(); virtual void Controller32();
+    virtual void Controller33(); virtual void Controller34(); virtual void Controller35();
+    virtual void Controller36(); virtual void Controller37(); virtual void Controller38();
+    virtual void Controller39(); virtual void Controller40(); virtual void Controller41();
+    virtual void Controller42();
+    virtual void GetFloorPattern(long* out, cFloorTile* tile);   // guess
+    virtual uint16 GetFloorRotation(cFloorTile* tile);           // guess
+    virtual void GetCeilingPattern(long* out, cFloorTile* tile); // guess
+    virtual uint16 GetCeilingRotation(cFloorTile* tile);         // guess
+};
+
 class cTSUserToolUndoableFloorPattern : public cTSUserToolUndoable {
 public:
     cTSUserToolUndoableFloorPattern();
@@ -110,6 +137,32 @@ long cTSUserToolUndoableFloorPattern::ResetSelf() {
     SwapStateWithWorld();
     mChanges.clear();
     return 0;
+}
+
+void cTSUserToolUndoableFloorPattern::ExchangeFloor(cFloorTileChange* change) {
+    long value;
+    GetGameStateController()->GetFloorPattern(&value, &change->mTile);
+    long old = change->mTile.mData[4];
+    std::memcpy(&change->mPattern, &old, 4);
+    change->mTile.mData[4] = value;
+    uint16 newRotation = GetGameStateController()->GetFloorRotation(&change->mTile);
+    uint16 oldRotation = change->mPattern.mData[2];
+    change->mRotation = oldRotation;
+    change->mPattern.mData[2] = newRotation;
+    ChangeTileImpl(change->mTile, change->mPattern, oldRotation);
+}
+
+void cTSUserToolUndoableFloorPattern::ExchangeCeiling(cFloorTileChange* change) {
+    long value;
+    GetGameStateController()->GetCeilingPattern(&value, &change->mTile);
+    long old = change->mTile.mData[4];
+    std::memcpy(&change->mPattern, &old, 4);
+    change->mTile.mData[4] = value;
+    uint16 newRotation = GetGameStateController()->GetCeilingRotation(&change->mTile);
+    uint16 oldRotation = change->mPattern.mData[2];
+    change->mRotation = oldRotation;
+    change->mPattern.mData[2] = newRotation;
+    ErasePatternImpl(change->mTile, change->mPattern, oldRotation);
 }
 
 void cTSUserToolUndoableFloorPattern::SwapStateWithWorld() {

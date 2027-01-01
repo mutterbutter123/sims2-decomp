@@ -249,7 +249,8 @@ public:
     virtual void Unknown03();
     virtual bool Shutdown();
     virtual void SetBounds(int minX, int minY, int maxX, int maxY);  // guess
-    virtual void Unknown06(); virtual void Unknown07(); virtual void Unknown08();
+    virtual void SetLevels(int minLevel, int maxLevel);  // guess
+    virtual void Unknown07(); virtual void Unknown08();
     virtual void Unknown09();
     virtual bool Reset();                              // guess
     virtual void UpdateAll(uint32 a, uint32 b);        // guess
@@ -352,6 +353,11 @@ bool cPartitionManager::QueryInterface(uint32 id, void** out) {
     default:
         return cRZUnknown::QueryInterface(id, out);
     }
+}
+
+void cPartitionManager::SetLevels(int minLevel, int maxLevel) {
+    mMinLevel = minLevel;
+    mMaxLevel = maxLevel;
 }
 
 // Not matching yet

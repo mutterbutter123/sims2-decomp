@@ -699,6 +699,8 @@ public:
     virtual bool KeyCommand(cIGZMessage2* message, bool handled);
     virtual void StateChange(uint32 state);
     virtual uint32 GetID();
+    virtual bool OnMouseEventInternal(uint32 flags, uint32 type, const cRZPoint& point);
+    void OnMouseDown(const cRZ2DPointFloat32& position);
     virtual ~cTSUserToolPlopNeighborhoodObject();
 
     void RotateOccupant(bool clockwise);            // guess
@@ -1004,5 +1006,24 @@ void cTSUserToolPlopNeighborhoodObject::NotifyOccupantChanged() {
         message->SetType(0x4c095286);
         message->SetOccupant(mOccupant);
         GetMessageServer()->Send(message, 0);
+    }
+}
+
+bool cTSUserToolPlopNeighborhoodObject::OnMouseEventInternal(uint32 flags, uint32 type, const cRZPoint& point) {
+    cRZ2DPointFloat32 position;
+    if (!GetTerrainPosition(point.x, point.y, &position))
+        return false;
+    switch (type) {
+    case 3:
+        OnMouseMove(point, position);
+        return true;
+    case 4:
+        OnMouseDown(position);
+        return true;
+    case 5:
+        OnMouseUp(position);
+        return true;
+    default:
+        return false;
     }
 }

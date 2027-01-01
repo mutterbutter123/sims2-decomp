@@ -148,6 +148,15 @@ public:
     int mUnknownD0;                                         // guess
 };
 
+uint32 cShadowManager::Release() {
+    int count = mUnknown0c - 1;
+    mUnknown0c = count;
+    if (count != 0)
+        return count;
+    delete this;
+    return 0;
+}
+
 bool cShadowManager::Init() {
     if (!mStarted) {
         mStarted = true;

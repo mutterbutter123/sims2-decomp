@@ -56,6 +56,9 @@ public:
 // guess: stands in for the constructor, so the vtable is emitted here
 cEdithObjectFunction::cEdithObjectFunction() {}
 
+// Not matching yet
+cEdithObjectFunction::~cEdithObjectFunction() {}
+
 bool cEdithObjectFunction::QueryInterface(uint32 id, void** out) {
     if (id == 1 || id == 0x5a7716f5 || id == 0xe4fda3d4) {
         *out = this;
