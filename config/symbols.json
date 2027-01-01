@@ -14641,6 +14641,7 @@
  "?gSoundLookup@@3PAVITSSoundLookup@@A": "a10cc650",
  "?gSoundManager@@3PAVcITSSoundManager@@A": "a10cc648",
  "?gSpanFuncTable1555@nGZDrawSoftRender@@3PAY01PAP6AXPAX0UcSpanArg24@1@1UcSpanArg32@1@@ZA": "a0e4f948",
+ "?gSpanFuncTable4444@nGZDrawSoftRender@@3PAY01PAP6AXPAX0UcSpanArg24@1@1UcSpanArg32@1@@ZA": "a0e4f580",
  "?gStateKeyType@@3IB": "a0df3714",
  "?gStateRegistry@@3PAVcITSStateRegistry@@A": "a10faf74",
  "?gStateRegistryOwner@@3PAVcITSStateRegistryOwner@@A": "a10faf6c",

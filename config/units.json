@@ -11110,6 +11110,15 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/GZ/cSpanRender4444.cpp": {
+  "category": "game",
+  "functions": {
+   "?DrawTexture@cSpanRender4444@nGZDrawSoftRender@@UAEXPAX0PAUcSpanArg24@2@1PAUcSpanArg32@2@H@Z": "a08c9c60",
+   "?Fill@cSpanRender4444@nGZDrawSoftRender@@UAEXPAUcSpan@2@HPAUcSpanSurface@2@G@Z": "a08c9680"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/GZ/cStateBlockDX.cpp": {
   "category": "game",
   "functions": {
