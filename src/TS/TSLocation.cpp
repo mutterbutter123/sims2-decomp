@@ -20,6 +20,7 @@ struct cTSLocation {
 };
 struct cTSTileLocation {  // guess
     int x, y, level;
+    cTSTileLocation() : x(-1), y(-1), level(0) {}
     cTSTileLocation(int x_, int y_, int level_) : x(x_), y(y_), level(level_) {}
     cTSTileLocation(const cTSTileLocation& other) : x(other.x), y(other.y), level(other.level) {}
 };
@@ -34,15 +35,85 @@ public:
     virtual float GetHeight();   // guess
 };
 
+class cIGZServiceManager : public cIGZUnknown {  // guess
+public:
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual bool GetService(uint32 service, uint32 interfaceId, void** out);  // guess
+};
+
+cIGZServiceManager* GetServiceManager();  // guess
+
+struct cServiceRef {  // guess
+    void Release();
+
+    void* mPtr;
+};
+
+template <class T, uint32 kService, uint32 kInterface>
+class cServicePtr {  // guess
+public:
+    static T* Get() {
+        if (!sPtr) {
+            cServiceRef ref;
+            ref.mPtr = 0;
+            cIGZServiceManager* manager = GetServiceManager();
+            if (manager) manager->GetService(kService, kInterface, &ref.mPtr);
+            sPtr = (T*)ref.mPtr;
+            ref.Release();
+        }
+        return sPtr;
+    }
+
+    static T* sPtr;
+};
+
+class cITSWorldSystem : public cIGZUnknown {  // guess
+public:
+    virtual void World03(); virtual void World04(); virtual void World05(); virtual void World06();
+    virtual void World07(); virtual void World08(); virtual void World09(); virtual void World10();
+    virtual void World11(); virtual void World12(); virtual void World13(); virtual void World14();
+    virtual void World15(); virtual void World16(); virtual void World17(); virtual void World18();
+    virtual void World19(); virtual void World20(); virtual void World21(); virtual void World22();
+    virtual void World23(); virtual void World24(); virtual void World25(); virtual void World26();
+    virtual void World27(); virtual void World28(); virtual void World29(); virtual void World30();
+    virtual void World31(); virtual void World32(); virtual void World33(); virtual void World34();
+    virtual void World35(); virtual void World36(); virtual void World37(); virtual void World38();
+    virtual void World39(); virtual void World40(); virtual void World41(); virtual void World42();
+    virtual void World43(); virtual void World44(); virtual void World45(); virtual void World46();
+    virtual void World47(); virtual void World48(); virtual void World49(); virtual void World50();
+    virtual void World51(); virtual void World52(); virtual void World53(); virtual void World54();
+    virtual void World55(); virtual void World56(); virtual void World57(); virtual void World58();
+    virtual void World59(); virtual void World60(); virtual void World61(); virtual void World62();
+    virtual void World63(); virtual void World64(); virtual void World65(); virtual void World66();
+    virtual void World67(); virtual void World68(); virtual void World69(); virtual void World70();
+    virtual void World71(); virtual void World72(); virtual void World73(); virtual void World74();
+    virtual void World75(); virtual void World76(); virtual void World77(); virtual void World78();
+    virtual void World79(); virtual void World80();
+    virtual int GetFirstTileX();  // guess
+    virtual int GetFirstTileY();  // guess
+    virtual int GetLastTileX();   // guess
+    virtual int GetLastTileY();   // guess
+    virtual void World85(); virtual void World86(); virtual void World87();
+    virtual int GetFirstLevel();  // guess
+    virtual int GetLastLevel();   // guess
+};
+
+typedef cServicePtr<cITSWorldSystem, 0x4a037ee3, 0x49ff7d6f> tWorldSystemPtr;
+
 class cTSTileIterator {  // guess
 public:
+    cTSTileIterator(cITSWorldSystem* world);
+    cTSTileIterator(int level, cITSWorldSystem* world);
     bool IsDone();
     cTSTileIterator& Next();
+    cTSTileIterator& NextQuadrant();
     cTSTileLocation GetCurrent();
 
     cTSTileLocation mFirst;    // guess
     cTSTileLocation mLast;     // guess
     cTSTileLocation mCurrent;  // guess
+    signed char mQuadrant;     // guess: one bit per quarter of the tile
 };
 
 struct cLocationIterator {  // guess
@@ -105,6 +176,42 @@ cTSLocation PositionToLocation(const cVector3& position) {
 
 cVector3 LocationToPosition(const cTSLocation& location) {
     return cVector3(location.x, location.y, GetLocationHeight(location));
+}
+
+cTSTileIterator::cTSTileIterator(cITSWorldSystem* world) : mQuadrant(-1) {
+    if (!world) {
+        world = tWorldSystemPtr::Get();
+    }
+    mFirst.x = world->GetFirstTileX();
+    mFirst.y = world->GetFirstTileY();
+    mFirst.level = world->GetFirstLevel();
+    mLast.x = world->GetLastTileX();
+    mLast.y = world->GetLastTileY();
+    mLast.level = world->GetLastLevel();
+    mCurrent = mFirst;
+    mQuadrant = 1;
+}
+
+cTSTileIterator::cTSTileIterator(int level, cITSWorldSystem* world) {
+    if (!world) {
+        world = tWorldSystemPtr::Get();
+    }
+    mFirst.x = world->GetFirstTileX();
+    mFirst.y = world->GetFirstTileY();
+    mFirst.level = level;
+    mLast.x = world->GetLastTileX();
+    mLast.y = world->GetLastTileY();
+    mLast.level = level;
+    mCurrent = mFirst;
+}
+
+cTSTileIterator& cTSTileIterator::NextQuadrant() {
+    mQuadrant <<= 1;
+    if (mQuadrant > 8) {
+        mQuadrant = 1;
+        Next();
+    }
+    return *this;
 }
 
 bool cTSTileIterator::IsDone() {
