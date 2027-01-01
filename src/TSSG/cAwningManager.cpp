@@ -190,6 +190,15 @@ public:
 // Not matching yet
 cAwningManager::~cAwningManager() {}
 
+uint32 cAwningManager::Release() {
+    mUnknown3c = mUnknown3c - 1;
+    if (mUnknown3c == 0) {
+        delete this;
+        return 0;
+    }
+    return mUnknown3c;
+}
+
 bool cAwningManager::Init() {
     mRegistration.Register(this, 0);
     mStarted = true;
