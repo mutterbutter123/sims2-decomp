@@ -21041,6 +21041,7 @@
    "??0?$set@VcRZString@@U?$less@VcRZString@@@std@@V?$allocator@VcRZString@@@3@@std@@QAE@XZ": "a037f3f0",
    "??1cRZUnknown@@UAE@XZ": "a01b9096",
    "??_GcTSObjectAssetCollector@@UAEPAXI@Z": "a03802c0",
+   "?Create@cTSObjectAssetCollector@@SAPAVcIGZUnknown@@XZ": "a0384950",
    "?DoMessage@cTSObjectAssetCollector@@UAE_NPAVcIGZMessage2@@@Z": "a0384500",
    "?Init@cTSObjectAssetCollector@@UAE_NXZ": "a0385770",
    "?PrintAssetNames@cTSObjectAssetCollector@@UAEXXZ": "a0387260",
@@ -21051,6 +21052,7 @@
    "?Shutdown@cTSObjectAssetCollector@@UAE_NXZ": "a0389770"
   },
   "locals": {
+   "__ehhandler$?Create@cTSObjectAssetCollector@@SAPAVcIGZUnknown@@XZ": "a0d32ca7",
    "__ehhandler$?SetInputDirectory@cTSObjectAssetCollector@@UAEXPBD@Z": "a0d33375"
   },
   "profile": "cpp"
@@ -25000,6 +25002,7 @@
  "src/TS/cTSTextureRecipeImageData.cpp": {
   "category": "game",
   "functions": {
+   "?Create@cTSTextureRecipeImageData@@SAPAVcIGZUnknown@@XZ": "a0cc42f0",
    "?DataSize@cTSTextureRecipeImageData@@UAEIXZ": "a0cc42e0",
    "?GetTypeInfo@cTSTextureRecipeImageData@@UAE?AUcResourceTypeInfo@@XZ": "a0cc4850",
    "?Height@cTSTextureRecipeImageData@@UAEII@Z": "a0cc4370",
@@ -25009,6 +25012,7 @@
    "?Width@cTSTextureRecipeImageData@@UAEII@Z": "a0cc4930"
   },
   "locals": {
+   "__ehhandler$?Create@cTSTextureRecipeImageData@@SAPAVcIGZUnknown@@XZ": "a0d88b47",
    "__ehhandler$?GetTypeInfo@cTSTextureRecipeImageData@@UAE?AUcResourceTypeInfo@@XZ": "a0d26514"
   },
   "profile": "cpp_ob1"
