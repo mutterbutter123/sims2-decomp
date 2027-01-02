@@ -120,6 +120,7 @@ public:
 
 class cDataListExtension : public cExtension, public virtual cIDataListExtension {
 public:
+    static cIGZUnknown* Create();
     virtual uint32 AddRef();   // guess
     virtual uint32 Release();  // guess
     cDataListExtension();
@@ -145,6 +146,10 @@ cDataListExtension::cDataListExtension() {
 
 // Not matching yet
 cDataListExtension::~cDataListExtension() {}
+
+cIGZUnknown* cDataListExtension::Create() {
+    return static_cast<cIDataListExtension*>(new cDataListExtension);
+}
 
 bool cDataListExtension::QueryInterface(uint32 id, void** out) {
     if (!out)
