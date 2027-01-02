@@ -5,6 +5,7 @@
 
 #include "IGZUnknown.h"
 #include "cRZString.h"
+#include "cGZDBSegmentDirectoryFiles.h"  // cGZPersistResourceKey (shared definition)
 
 // guess: interface, member and base layout names are inferred from the casts.
 
@@ -194,14 +195,6 @@ public:
 
     void SetItemsChanged(bool value);  // guess
 };
-
-// The declared container members don't give the exact game layout, so the
-// items-changed flag is accessed by its known offset instead.
-void cTSUICASComponent::SetItemsChanged(bool value) {
-    *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x1b4) = value;
-    if (!value)
-        *reinterpret_cast<uint32*>(reinterpret_cast<char*>(this) + 0x1b8) = 0;
-}
 
 bool cTSUICASComponent::QueryInterface(uint32 id, void** out) {
     if (id != 0x4bb92321) return cTSUIWinHandler::QueryInterface(id, out);
@@ -522,4 +515,7 @@ bool cTSUICASComponentSimBin::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
+
+
 }  // namespace nTSUICAS
+
