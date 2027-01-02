@@ -1,6 +1,8 @@
-#include "cRZAutoRefCount.h"
+#include "cGZLegacyControl.h"
 #include <algorithm>
+#include <map>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include "cRZString.h"
@@ -67,6 +69,13 @@ public:
 };
 
 class cIGZWWWSystem : public cIGZUnknown {};  // guess
+
+class cRZCriticalSection {  // guess
+public:
+    cRZCriticalSection();
+    virtual ~cRZCriticalSection();
+    char mData[4];
+};
 
 class cMessageServerPtr {  // guess
 public:
@@ -144,37 +153,22 @@ unsigned long NextPosition(const cRZString& text, unsigned long position);  // g
 uint32 GetNextCharacterLength(const char* text, uint32 length, int inputType);  // guess
 bool IsSpaceCharacter(const char* text, int length);  // guess
 
-class cIHTMLDocument : public cIGZUnknown {
-public:
-    virtual ~cIHTMLDocument() {}
-    virtual cRZString& GetBaseURL() = 0;  // guess
-    virtual void SetBaseURL(const cRZString& url) = 0;
-    virtual int GetFontSizeTable(unsigned long* sizes, int count) = 0;
-    virtual void SetFontSizeTable(const unsigned long* sizes, int count) = 0;
-    virtual bool Reparse() = 0;  // guess
-    virtual void SetOriginalBaseURL(const cRZString& url) = 0;  // guess
-    virtual bool Doc10() = 0;
-    virtual bool ParseHTMLDocument() = 0;  // guess
-    virtual bool ParseTextDocument() = 0;  // guess
-    virtual void Doc13() = 0;
-    virtual cHTMLAnchor* FindAnchor(const cIGZString& name) = 0;
-    virtual void Doc15() = 0;
-    virtual void SetLayoutValid(bool valid) = 0;  // guess
-    virtual void Doc17() = 0;
-    virtual void Doc18() = 0;
-    virtual void InvalidateLayout() = 0;  // guess
-    virtual void InvalidateVisual() = 0;  // guess
-    virtual unsigned long GetColor21() = 0;  // guess
-    virtual unsigned long GetColor22() = 0;  // guess
-    virtual void Doc23() = 0;
-    virtual void Doc24() = 0;
-    virtual void Doc25() = 0;
-    virtual void GetDefaultVariableWidthFontInfo(cRZString& name, unsigned long& size) = 0;
-    virtual void GetDefaultFixedWidthFontInfo(cRZString& name, unsigned long& size) = 0;
-};
+class cIHTMLDocument : public cIGZUnknown {};  // guess
 
 class cHTMLImageSource {  // guess
     virtual void ResourceHasBeenDownloaded(const void* job) = 0;
+};
+
+class cHTMLImageTarget;  // guess
+
+struct cHTMLImageRequest {  // guess
+    void* mImage;
+    std::vector<cHTMLImageTarget*> mTargets;
+    uint32 mRequest;
+};
+
+struct cHTMLAttributeHash {  // guess
+    size_t operator()(const cRZString& name) const;
 };
 
 class cHTMLDocument : public cIHTMLDocument, public cIGZMessageTarget2, public cHTMLImageSource {
@@ -212,6 +206,7 @@ public:
     virtual void ResourceHasBeenDownloaded(const void* job);
 
     void AbortAllImageRequests();                // guess
+    void Detach();                               // guess
     bool Init(cGZWinHTML* window, cIGZWWWSystem* www, const cRZString& url,
               const cRZString& variable, const cRZString& fixed);  // guess
     void SetURL(const cRZString& url);  // guess
@@ -224,6 +219,7 @@ public:
     void ParseBody();                            // guess
     void Unload();                               // guess
     bool ParseBase();                            // guess
+    bool TakeAttribute(const char* name, cRZString& value, bool remove);  // guess
     void ParseA05303();                          // guess
     void ParseA055a5();                          // guess
     void ParseA05679(long value);                // guess
@@ -249,39 +245,47 @@ public:
     static unsigned long sColor22;  // guess
     static unsigned long sColor23;  // guess
 
-    uint32 mUnknown0c;                       // guess
-    uint32 mUnknown10;                       // guess
+    std::map<cRZString, uint32> mTagIds;     // guess
     cHTMLLayoutRoot* mRoot;                  // guess
     bool mbInitialized;                       // guess
     long mRefCount;                          // guess
-    char mUnknown20[9];                      // guess
+    uint32 mUnknown20;                       // guess
+    uint32 mUnknown24;                       // guess
+    bool mbTokenPushedBack;                  // guess
     bool mbLayoutValid;                      // guess
+    bool mbUnknown2a;                        // guess
     cGZWinHTML* mWindow;                     // guess
     cIGZWWWSystem* mWWW;  // guess
-    char mUnknown34[0xc];                   // guess
+    cRZCriticalSection mLock;                // guess
+    cIGZGraphicSystem* mGraphics;            // guess
     cRZString mVariableFontName;             // guess
     unsigned long mVariableFontSize;         // guess
     cRZString mFixedFontName;                // guess
     unsigned long mFixedFontSize;            // guess
-    char mUnknown88[0x44];                   // guess
-    std::string mTitle;                      // guess
-    char mUnknownE4[0x10];                   // guess
+    cRZString mVersion;                      // guess
+    cRZString mLanguage;                     // guess
+    cRZString mTitle;                        // guess
+    std::vector<class cHTMLElement*> mHead;  // guess
     cRZString* mParsedBaseURL;               // guess
     cRZString* mURL;                         // guess
-    char mUnknownFC[0xc];                    // guess
+    std::vector<cHTMLElement*> mElements;    // guess
     std::vector<cHTMLAnchor*> mAnchors;      // guess
-    char mUnknown114[0x20];                  // guess
+    cRZString mTagName;                      // guess
     long mDocumentType;                      // guess
-    char mUnknown138[0x24];                  // guess
-    std::string mText;                       // guess
-    char mUnknown174[0x2c];                  // guess
+    cRZString mAttributeText;                // guess
+    cRZString mText;                         // guess
+    std::unordered_map<cRZString, cRZString, cHTMLAttributeHash> mAttributes;  // guess
+    uint32 mUnknown198;                      // guess
+    uint32 mUnknown19c;                      // guess
     cHTMLTag mCurrentTag;                    // guess
     uint32 mUnknown1d4;                      // guess
     std::vector<cHTMLTag> mTagList;          // guess
-    char mUnknown1e4[0x18];                  // guess
+    std::vector<cHTMLElement*> mUnknown1e4;  // guess
+    std::vector<cHTMLElement*> mUnknown1f0;  // guess
     cRZString mBaseURL;                      // guess
     unsigned long mPosition;                 // guess
-    char mUnknown220[0xc];                   // guess
+    std::map<cRZString, cHTMLImageRequest> mImages;  // guess
+    void* mImageLoader;                       // guess
     unsigned long mFontSizes[7];             // guess
     cRZAutoRefCount<cIGZMessageServer2> mMessageServer;      // guess
 };
@@ -371,6 +375,13 @@ bool cHTMLDocument::Reparse() {
 void cHTMLDocument::SetOriginalBaseURL(const cRZString& url) {
     SetBaseURL(url);
     Reparse();
+}
+
+bool cHTMLDocument::ParseBase() {
+    cRZString href;
+    if (TakeAttribute("HREF", href, true))
+        SetBaseURLInternal(href);
+    return true;
 }
 
 bool cHTMLDocument::ParseHead() {
@@ -472,7 +483,7 @@ bool cHTMLDocument::ParseColumnGroup(long value) {
 bool cHTMLDocument::ParseTitle() {
     SetParseState(0);
     if (mDocumentType == 3)
-        mTitle = mText;
+        static_cast<std::string&>(mTitle) = mText;
     SetParseState(1);
     return mDocumentType == 11;
 }
@@ -580,9 +591,35 @@ bool cHTMLDocument::DoMessage(cIGZMessage2* message) {
     return false;
 }
 
-cHTMLDocument::cHTMLDocument() {}  // Not matching yet
+extern bool gHTMLInitialized;  // guess
+extern const unsigned long gHTMLFontSizes[7];  // guess
+void InitHTMLTagTable();  // guess
+void InitHTMLTagSets();  // guess
 
-cHTMLDocument::~cHTMLDocument() {}  // Not matching yet
+cHTMLDocument::cHTMLDocument()
+    : mRoot(nullptr), mbInitialized(false), mRefCount(0), mUnknown20(1), mUnknown24(0),
+      mbTokenPushedBack(false), mbLayoutValid(false), mbUnknown2a(false), mWindow(nullptr),
+      mWWW(nullptr), mGraphics(GetGraphicSystem()), mParsedBaseURL(nullptr), mURL(nullptr),
+      mUnknown198(0), mUnknown19c(0), mUnknown1d4(0), mImageLoader(nullptr) {
+    if (!gHTMLInitialized) {
+        gHTMLInitialized = true;
+        sDefaultColor = mGraphics->MakeColor(0, 0, 0);
+        sColor22 = mGraphics->MakeColor(100, 32, 164);
+        sColor21 = mGraphics->MakeColor(0, 0, 255);
+        sColor23 = mGraphics->MakeColor(192, 0, 255);
+        InitHTMLTagTable();
+        InitHTMLTagSets();
+    }
+    SetFontSizeTable(gHTMLFontSizes, 7);
+    mVariableFontName.assign("arial");
+    mFixedFontName.assign("courier new");
+    mFixedFontSize = mVariableFontSize = mFontSizes[3];
+}
+
+cHTMLDocument::~cHTMLDocument() {
+    if (mbInitialized)
+        Detach();
+}
 
 void cHTMLDocument::AbortAllImageRequests() {
     while (IsSpaceAt(mBaseURL, mPosition))
