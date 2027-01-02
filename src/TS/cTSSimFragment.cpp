@@ -1,5 +1,6 @@
 // cTSSimFragment: a simulation object fragment with resource keys and a product id.
 #include "IGZUnknown.h"
+#include <new>
 
 namespace nTSCASCore {
 
@@ -46,7 +47,12 @@ public:
 
 class cTSSimFragment : public cITSSimFragment {
 public:
+    // The constructor is only declared here, so that it stays an external call as in the game.
+    cTSSimFragment();  // guess
+    static cIGZUnknown* Create();  // guess
+
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
     virtual uint32 Release();
     virtual void SetObjectKey(const cGZPersistResourceKey* key);
     virtual void SetProduct(uint16 product);
@@ -69,6 +75,13 @@ public:
     uint16 mStringIndex;                     // 0x70  guess
     uint16 mPad72;                           // guess
 };
+
+cIGZUnknown* cTSSimFragment::Create() {
+    void* mem = ::operator new(sizeof(cTSSimFragment));
+    if (mem == 0)
+        return 0;
+    return new (mem) cTSSimFragment;
+}
 
 bool cTSSimFragment::QueryInterface(uint32 id, void** out) {
     switch (id) {
