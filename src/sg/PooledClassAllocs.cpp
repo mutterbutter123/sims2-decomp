@@ -72,11 +72,22 @@ void* cChannelUberOutletAttribute::PoolAlloc() {
 class cChannelUberQ {
 public:
     static void* PoolAlloc();    // guess
+    static void operator delete(void* p);  // guess
     static cRZFixedPool sPool;   // guess
 };
 
 void* cChannelUberQ::PoolAlloc() {
     return sPool.Allocate();
+}
+
+// Head of the free list of recycled cChannelUberQ blocks. // guess
+static void* s_cChannelUberQFreeList;
+
+void cChannelUberQ::operator delete(void* p) {
+    if (p) {
+        *(void**)p = s_cChannelUberQFreeList;
+        s_cChannelUberQFreeList = p;
+    }
 }
 
 class cChannelUberXYZ {

@@ -263,6 +263,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual ~cChannelUberQ();
     cChannelUberQ();
     static void* operator new(size_t size);  // allocates from the pool of this class
     static void operator delete(void* object);
@@ -270,6 +271,9 @@ public:
 
     char mUnknown04[0x160];  // guess: only the size is known
 };
+
+// Not matching yet
+cChannelUberQ::~cChannelUberQ() {}
 
 cChannelUberQ* cChannelUberQ::Create() {
     return new cChannelUberQ;
