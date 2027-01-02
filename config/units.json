@@ -11746,6 +11746,7 @@
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@IIABV?$allocator@D@1@@Z": "a0141caf",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cRZURL@@QAE@ABVcRZString@@@Z": "a0992960",
    "?GetPath@cRZURL@@QBEABVcRZString@@XZ": "a0993324",
    "?GetProtocol@cRZURL@@QBEJXZ": "a09935e1",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
@@ -42465,6 +42466,7 @@
    "??0?$cBoundedNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@QAE@XZ": "a0a53f30",
    "??0?$cBoundedNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@QAE@XZ": "a0a63fe0",
    "??0?$cBoundedNodeT@VcIViewerRefNodeRecursive@nGZSceneGraph@@VcViewerRefNodeRecursiveImpl@2@@nGZSceneGraph@@QAE@XZ": "a0a69d30",
+   "??0cTransformNodeImpl@nGZSceneGraph@@QAE@XZ": "a0a3a020",
    "??_G?$cBoundedNodeT@VcIExplicitBoundNode@nGZSceneGraph@@VcExplicitBoundNodeImpl@2@@nGZSceneGraph@@UAEPAXI@Z": "a0a4b6a0",
    "??_G?$cBoundedNodeT@VcILightRefNode@nGZSceneGraph@@VcLightRefNodeImpl@2@@nGZSceneGraph@@UAEPAXI@Z": "a0a60ff0",
    "??_G?$cBoundedNodeT@VcILooseOctreePartitionNode@nGZSceneGraph@@VcPartitionNodeImpl@2@@nGZSceneGraph@@UAEPAXI@Z": "a0a51400",
@@ -42487,6 +42489,7 @@
    "?GetTypeInfo@?$cBoundedNodeT@VcIViewerRefNodeRecursive@nGZSceneGraph@@VcViewerRefNodeRecursiveImpl@2@@nGZSceneGraph@@UAE?AUcResourceTypeInfo@@XZ": "a0a6cca0",
    "?GetTypeInfo@?$cTransformNodeT@VcIObjectV@nTSSG@@VcBoundedNodeImpl@nGZSceneGraph@@@nGZSceneGraph@@UAE?AUcResourceTypeInfo@@XZ": "a0269c10",
    "?GetTypeInfo@?$cTransformNodeT@VcIViewerRefNodeRecursive@nGZSceneGraph@@VcViewerRefNodeRecursiveImpl@2@@nGZSceneGraph@@UAE?AUcResourceTypeInfo@@XZ": "a0a6cd20",
+   "?GetTypeInfo@cTransformNodeImpl@nGZSceneGraph@@QAE?AUcResourceTypeInfo@@XZ": "a0a3ac00",
    "?IsKindOf@?$cBoundedNodeT@VcIExplicitBoundNode@nGZSceneGraph@@VcExplicitBoundNodeImpl@2@@nGZSceneGraph@@UAE_NI@Z": "a0a4c620",
    "?IsKindOf@?$cBoundedNodeT@VcIObjectV@nTSSG@@VcBoundedNodeImpl@nGZSceneGraph@@@nGZSceneGraph@@UAE_NI@Z": "a0267390",
    "?IsKindOf@?$cBoundedNodeT@VcIViewerRefNodeRecursive@nGZSceneGraph@@VcViewerRefNodeRecursiveImpl@2@@nGZSceneGraph@@UAE_NI@Z": "a0a6cbc0",
@@ -42532,7 +42535,8 @@
    "__ehhandler$??0?$cBoundedNodeT@VcISceneNode@nGZSceneGraph@@VcPartitionNodeImpl@2@@nGZSceneGraph@@QAE@XZ": "a0d722bd",
    "__ehhandler$??0?$cBoundedNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@QAE@XZ": "a0d7263d",
    "__ehhandler$??0?$cBoundedNodeT@VcIViewerRefNode@nGZSceneGraph@@VcViewerRefNodeImpl@2@@nGZSceneGraph@@QAE@XZ": "a0d732ed",
-   "__ehhandler$??0?$cBoundedNodeT@VcIViewerRefNodeRecursive@nGZSceneGraph@@VcViewerRefNodeRecursiveImpl@2@@nGZSceneGraph@@QAE@XZ": "a0d735bd"
+   "__ehhandler$??0?$cBoundedNodeT@VcIViewerRefNodeRecursive@nGZSceneGraph@@VcViewerRefNodeRecursiveImpl@2@@nGZSceneGraph@@QAE@XZ": "a0d735bd",
+   "__ehhandler$?GetTypeInfo@cTransformNodeImpl@nGZSceneGraph@@QAE?AUcResourceTypeInfo@@XZ": "a0d26514"
   },
   "profile": "cpp_ob1"
  },
@@ -43127,6 +43131,7 @@
  "src/sg/cGeometryNode.cpp": {
   "category": "game",
   "functions": {
+   "?Create@cGeometryNode@nGZSceneGraph@@SAPAVcIGZUnknown@@XZ": "a0a42590",
    "?GetName45@cGeometryNode@nGZSceneGraph@@QAEPBDI@Z": "a0a42980",
    "?GetName47@cGeometryNode@nGZSceneGraph@@QAEPBDI@Z": "a0a42800",
    "?GetName48@cGeometryNode@nGZSceneGraph@@QAEPBDI@Z": "a0a427e0",
@@ -43134,7 +43139,9 @@
    "?Render@cIGeometryRender@nGZSceneGraph@@UAEIIPAXEE@Z": "a0a435d0",
    "?SetUnknown124@cGeometryNode@nGZSceneGraph@@QAEXI@Z": "a0a43510"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?Create@cGeometryNode@nGZSceneGraph@@SAPAVcIGZUnknown@@XZ": "a0d71ba7"
+  },
   "profile": "cpp_ob1"
  },
  "src/sg/cGeometryNodeQI.cpp": {
