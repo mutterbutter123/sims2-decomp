@@ -50,6 +50,10 @@ public:
     // The constructor is only declared here, so that it stays an external call as in the game.
     cTSSimFragment();  // guess
     static cIGZUnknown* Create();  // guess
+    // guess: a second construction site for the game's constructor. The game's
+    // constructor is out-of-line because it has several callers; this extra
+    // caller keeps MSVC from inlining it into Create so Create tail-calls it.
+    static cTSSimFragment* CreateRaw();
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -76,11 +80,49 @@ public:
     uint16 mPad72;                           // guess
 };
 
+// The game's constructor is call-free (it only stores the vtable and clears the
+// members), so it lives out of line here. Keeping it a real function lets Create
+// tail-call it, as the game does.
+cTSSimFragment::cTSSimFragment() {
+    mRefCount = 0;
+    mSortIndex = 0;
+    mProduct = 0xffff;
+    mProductUnknown = true;
+    mKey.mType = 0;
+    mKey.mGroup = 0;
+    mKey.mInstance = 0;
+    mKey.mInstanceHigh = 0;
+    mIconKey.mType = 0;
+    mIconKey.mGroup = 0;
+    mIconKey.mInstance = 0;
+    mIconKey.mInstanceHigh = 0;
+    mStringSetKey.mType = 0;
+    mStringSetKey.mGroup = 0;
+    mStringSetKey.mInstance = 0;
+    mStringSetKey.mInstanceHigh = 0;
+    mBinKey.mType = 0;
+    mBinKey.mGroup = 0;
+    mBinKey.mInstance = 0;
+    mBinKey.mInstanceHigh = 0;
+    mObjectKey.mType = 0;
+    mObjectKey.mGroup = 0;
+    mObjectKey.mInstance = 0;
+    mObjectKey.mInstanceHigh = 0;
+    mCreator.mType = 0;
+    mCreator.mGroup = 0;
+    mCreator.mInstance = 0;
+    mCreator.mInstanceHigh = 0;
+    mStringIndex = 0;
+}
+
 cIGZUnknown* cTSSimFragment::Create() {
-    void* mem = ::operator new(sizeof(cTSSimFragment));
-    if (mem == 0)
-        return 0;
-    return new (mem) cTSSimFragment;
+    return new cTSSimFragment;
+}
+
+// guess: extra construction site so the constructor stays out-of-line (see declaration).
+// Not matching yet
+cTSSimFragment* cTSSimFragment::CreateRaw() {
+    return new cTSSimFragment;
 }
 
 bool cTSSimFragment::QueryInterface(uint32 id, void** out) {

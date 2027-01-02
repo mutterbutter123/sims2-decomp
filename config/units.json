@@ -25253,6 +25253,7 @@
  "src/TS/cTSSimFragment.cpp": {
   "category": "game",
   "functions": {
+   "?Create@cTSSimFragment@nTSCASCore@@SAPAVcIGZUnknown@@XZ": "a0b8b2f0",
    "?GetProduct@cTSSimFragment@nTSCASCore@@UAEGXZ": "a0b8dce0",
    "?QueryInterface@cTSSimFragment@nTSCASCore@@UAE_NIPAPAX@Z": "a0b8dd80",
    "?Release@cTSSimFragment@nTSCASCore@@UAEIXZ": "a0b8fd90",
