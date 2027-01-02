@@ -13,7 +13,7 @@ void cReferentNodeImpl::Notify(cIObjectGraphNode* node, uint32 type, uint32 data
     for (std::vector<nGZEvent::cIAbstractBehaviorType*>::iterator it = mListeners.begin();
          it != mListeners.end(); ++it)
         (*it)->Behavior03(type, data, reinterpret_cast<uint32>(&header), reinterpret_cast<uint32>(node));
-    cObjectGraphNodeImpl::Notify(node, type, data, header);
+    cObjectGraphNodeImpl::Notify(node, type, data, header);  // empty base
 }
 
 }  // namespace nGZSceneGraph
