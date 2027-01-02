@@ -319,6 +319,27 @@ progress PRs after verifying their author, ancestry and generated contents. It l
 
 You don't have to keep up with `main`: the reviewer updates your branch when it's behind, unless there is a conflict. It also starts the check for first-time contributors when only the files above changed.
 
+### Source review examples
+
+After committing, run `python tools/body_review.py` for a quick check against the upstream
+main fetched by preflight. Use `--base origin/main` if that is your upstream remote.
+It reads commits only. Submission and CI run this check too. Review hints flag things to
+inspect, including headers. They do not determine intent or replace the full build.
+
+| Finding | What to do |
+| --- | --- |
+| A second factory or empty function exists only to influence inlining | Remove the extra caller. Try the supported Ob1 profile and verify every old match. |
+| An export or noinline attribute keeps a constructor out of line | Remove the attribute. Use a declaration if no body is needed. |
+| A wrapper hides standard string methods | Use the actual string type and remove invented method aliases. |
+| An out-of-class constructor has no registration | Record the constructor if verified. Otherwise put `// Not matching yet` immediately above it. A factory registration alone does not cover the constructor. |
+| An existing registration disappeared | Compare the named file, field, symbol and address with upstream. Restore the binding and rerun verification. |
+
+A marker never makes an invented function acceptable. Leave a target out if the only match
+requires a trick. A local exception-handler entry can disappear only as redundant metadata
+when its function is absent from that unit before and after, and another unit retains
+the same function address and identical handler name and address. The rebuild must still
+verify every recorded function. Sharing an address alone is insufficient.
+
 ### When review asks for changes
 
 The GitHub `match` job checks compiled output and policy. The separate
