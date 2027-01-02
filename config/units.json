@@ -25306,7 +25306,7 @@
    "?SetProduct@cTSSimFragment@nTSCASCore@@UAEXG@Z": "a0b90900"
   },
   "locals": {},
-  "profile": "cpp"
+  "profile": "cpp_ob1"
  },
  "src/TS/cTSSimLoopProbe.cpp": {
   "category": "game",

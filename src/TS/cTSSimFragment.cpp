@@ -47,13 +47,8 @@ public:
 
 class cTSSimFragment : public cITSSimFragment {
 public:
-    // The constructor is only declared here, so that it stays an external call as in the game.
     cTSSimFragment();  // guess
     static cIGZUnknown* Create();  // guess
-    // guess: a second construction site for the game's constructor. The game's
-    // constructor is out-of-line because it has several callers; this extra
-    // caller keeps MSVC from inlining it into Create so Create tail-calls it.
-    static cTSSimFragment* CreateRaw();
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -80,9 +75,7 @@ public:
     uint16 mPad72;                           // guess
 };
 
-// The game's constructor is call-free (it only stores the vtable and clears the
-// members), so it lives out of line here. Keeping it a real function lets Create
-// tail-call it, as the game does.
+// Not matching yet
 cTSSimFragment::cTSSimFragment() {
     mRefCount = 0;
     mSortIndex = 0;
@@ -116,12 +109,6 @@ cTSSimFragment::cTSSimFragment() {
 }
 
 cIGZUnknown* cTSSimFragment::Create() {
-    return new cTSSimFragment;
-}
-
-// guess: extra construction site so the constructor stays out-of-line (see declaration).
-// Not matching yet
-cTSSimFragment* cTSSimFragment::CreateRaw() {
     return new cTSSimFragment;
 }
 
