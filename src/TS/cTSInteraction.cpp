@@ -67,6 +67,34 @@ public:
 
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
+class cITSInteractionTarget {  // guess
+public:
+    virtual void T00(); virtual void T01(); virtual void T02(); virtual void T03(); virtual void T04();
+    virtual void T05(); virtual void T06(); virtual void T07(); virtual void T08(); virtual void T09();
+    virtual void T10(); virtual void T11(); virtual void T12(); virtual void T13(); virtual void T14();
+    virtual void T15(); virtual void T16(); virtual void T17(); virtual void T18(); virtual void T19();
+    virtual void T20(); virtual void T21(); virtual void T22(); virtual void T23(); virtual void T24();
+    virtual void T25(); virtual void T26(); virtual void T27(); virtual void T28();
+    virtual void GetObject(int id);  // guess, slot 29
+    virtual void T30(); virtual void T31(); virtual void T32(); virtual void T33(); virtual void T34();
+    virtual void T35(); virtual void T36(); virtual void T37(); virtual void T38(); virtual void T39();
+    virtual void T40(); virtual void T41(); virtual void T42();
+    virtual uint16 GetLinkId();  // guess, slot 43
+};
+
+class cIGZSimManager {  // guess: only the slots used here
+public:
+    virtual void M00(); virtual void M01(); virtual void M02();
+    virtual cITSInteractionTarget* GetTarget();  // guess, slot 3
+    virtual void M04(); virtual void M05(); virtual void M06(); virtual void M07(); virtual void M08();
+    virtual void M09(); virtual void M10(); virtual void M11(); virtual void M12(); virtual void M13();
+    virtual void M14(); virtual void M15(); virtual void M16(); virtual void M17(); virtual void M18();
+    virtual void M19(); virtual void M20(); virtual void M21(); virtual void M22(); virtual void M23();
+    virtual void M24(); virtual void M25();
+    virtual cITSInteractionTarget* GetObjectManager();  // guess, slot 26
+};
+cIGZSimManager* GetSimManager();
+
 class cITSInteraction : public cIGZSerializable {
 public:
     virtual bool IsEmpty() = 0;
@@ -79,7 +107,7 @@ public:
     virtual void InteractionUnknown13();
     virtual void InteractionUnknown14();
     virtual void InteractionUnknown15();
-    virtual void InteractionUnknown16();
+    virtual void GetStackObject();  // guess
     virtual void InteractionUnknown17();
     virtual void InteractionUnknown18();
     virtual void InteractionUnknown19();
@@ -89,7 +117,7 @@ public:
     virtual void InteractionUnknown23();
     virtual void InteractionUnknown24();
     virtual void InteractionUnknown25();
-    virtual void InteractionUnknown26();
+    virtual void SetName(const cIGZString& name);  // guess
     virtual void InteractionUnknown27();
     virtual void InteractionUnknown28();
     virtual void InteractionUnknown29();
@@ -99,7 +127,7 @@ public:
     virtual void InteractionUnknown33();
     virtual void InteractionUnknown34();
     virtual void InteractionUnknown35();
-    virtual void InteractionUnknown36();
+    virtual void SetFlag14(bool value);  // guess
     virtual void InteractionUnknown37();
     virtual void InteractionUnknown38();
     virtual void InteractionUnknown39();
@@ -111,11 +139,11 @@ public:
     virtual void InteractionUnknown45();
     virtual void InteractionUnknown46();
     virtual void InteractionUnknown47();
-    virtual void InteractionUnknown48();
+    virtual void SetFlag10(bool value);  // guess
     virtual void InteractionUnknown49();
     virtual void InteractionUnknown50();
     virtual void InteractionUnknown51();
-    virtual void InteractionUnknown52();
+    virtual void MarkChanged(bool value);  // guess
     virtual void InteractionUnknown53();
     virtual void InteractionUnknown54();
     virtual void InteractionUnknown55();
@@ -126,10 +154,10 @@ public:
     virtual void InteractionUnknown60();
     virtual void InteractionUnknown61();
     virtual void InteractionUnknown62();
-    virtual void InteractionUnknown63();
+    virtual void GetGroupObject();  // guess
     virtual void InteractionUnknown64();
     virtual void InteractionUnknown65();
-    virtual void InteractionUnknown66();
+    virtual void AssignLinkId();  // guess
     virtual void InteractionUnknown67();
     virtual void InteractionUnknown68();
     virtual void InteractionUnknown69();
@@ -154,6 +182,12 @@ public:
     virtual uint32 GetGZCLSID();
     virtual bool IsEmpty();
     virtual void ClearStackVars();
+    virtual void GetStackObject();
+    virtual void SetName(const cIGZString& name);  // guess
+    virtual void SetFlag14(bool value);  // guess
+    virtual void SetFlag10(bool value);  // guess
+    virtual void GetGroupObject();
+    virtual void AssignLinkId();
     virtual ~cTSInteraction();
 
     long mRefCount;            // guess
@@ -244,4 +278,31 @@ void cTSInteraction::ClearStackVars() {
     mStackVars[1] = 0;
     mStackVars[2] = 0;
     mStackVars[3] = 0;
+}
+
+void cTSInteraction::GetStackObject() {
+    GetSimManager()->GetObjectManager()->GetObject(mStackVars[1]);
+}
+
+void cTSInteraction::GetGroupObject() {
+    GetSimManager()->GetObjectManager()->GetObject(mStackVars[2]);
+}
+
+void cTSInteraction::AssignLinkId() {
+    mFlags = GetSimManager()->GetTarget()->GetLinkId();
+}
+
+void cTSInteraction::SetName(const cIGZString& name) {
+    mName = name;
+    MarkChanged(true);
+}
+
+void cTSInteraction::SetFlag14(bool value) {
+    mTreeTabEntryIndex &= ~0x4000;
+    if (value) mTreeTabEntryIndex |= 0x4000;
+}
+
+void cTSInteraction::SetFlag10(bool value) {
+    mTreeTabEntryIndex &= ~0x400;
+    if (value) mTreeTabEntryIndex |= 0x400;
 }
