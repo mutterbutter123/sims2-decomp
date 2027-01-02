@@ -13146,6 +13146,7 @@
  "?InsertIntoGrid@cTSNHoodOccupantManager@@QAEXPAVcITSNHoodOccupant@@@Z": "a04a9c10",
  "?InsertOccupantImpl@cTSNHoodOccupantManager@@QAEXPAVcITSNHoodOccupant@@@Z": "a04a9e10",
  "?Instance@cChannelTypeF3@nGZSceneDBAnim@@SAPAVcIChannelTypeF3@2@XZ": "a09dcbc0",
+ "?Instance@cChannelTypeF4@nGZSceneDBAnim@@SAPAVcIChannelTypeF4@2@XZ": "a09dd070",
  "?Instance@cDllCOMDirector@nGZCommandParser@@SAPAV12@XZ": "a0b0a900",
  "?Instance@cDllCOMDirector@nGZCompGeom@@SAPAV12@XZ": "a018e620",
  "?Instance@cDllCOMDirector@nGZNumerics@@SAPAV12@XZ": "a098beb0",

@@ -42593,6 +42593,17 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/sg/cChannelTypeF4_Unknown.cpp": {
+  "category": "game",
+  "functions": {
+   "?CubicKeysTypeId@nGZSceneDBAnim@@YAIXZ": "a09e3e10",
+   "?FunctionHairFace2Id@nGZSceneDBAnim@@YAIXZ": "a09e6ce0",
+   "?FunctionHairTypeId@nGZSceneDBAnim@@YAIXZ": "a09e6d90",
+   "?InstanceUnknown@cChannelTypeF4@nGZSceneDBAnim@@SAPAVcIGZUnknown@@XZ": "a09dd040"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cChannelTypes.cpp": {
   "category": "game",
   "functions": {
