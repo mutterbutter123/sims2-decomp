@@ -1153,22 +1153,17 @@ void cWallManager::RebuildCutoutGeometry() {
                 kind.mMaterials->SetRoom(roomIndex, name);
                 if (i == 1) {
                     kind.mMaterials->SetMaterial(pattern, name);
+                } else {
+                    cMaterialHandle handle(GetMaterial(pattern, mask, visible, lookLevel, shadow && side != 1, 0));
+                    const char* material = GetMaterialSystem()->GetName(handle.mHandle).mText;
+                    kind.mMaterials->SetMaterial(material, name);
+                }
+                if (i == 1 || it->mSide != 0) {
                     kind.mMaterials->AddGroup("Practical", name);
                     kind.mMaterials->AddGroup("Props", name);
                     kind.mMaterials->AddGroup("WallImposter", name);
                 } else {
-                    {
-                        cMaterialHandle handle(GetMaterial(pattern, mask, visible, lookLevel, shadow && side != 1, 0));
-                        const char* material = GetMaterialSystem()->GetName(handle.mHandle).mText;
-                        kind.mMaterials->SetMaterial(material, name);
-                    }
-                    if (it->mSide == 0) {
-                        kind.mMaterials->AddGroup("Walls", name);
-                    } else {
-                        kind.mMaterials->AddGroup("Practical", name);
-                        kind.mMaterials->AddGroup("Props", name);
-                        kind.mMaterials->AddGroup("WallImposter", name);
-                    }
+                    kind.mMaterials->AddGroup("Walls", name);
                 }
                 if (shadow) kind.mMaterials->AddGroup("ShadowMap", name);
             }
