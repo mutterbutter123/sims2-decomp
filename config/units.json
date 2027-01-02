@@ -4634,7 +4634,8 @@
  "src/GZ/cGZSceneDBAnimCOMDirector.cpp": {
   "category": "game",
   "functions": {
-   "??0cDllCOMDirector@nGZSceneDBAnim@@QAE@XZ": "a09d0c60"
+   "??0cDllCOMDirector@nGZSceneDBAnim@@QAE@XZ": "a09d0c60",
+   "?InstanceUnknown@cChannelTypeF3@nGZSceneDBAnim@@SAPAVcIGZUnknown@@XZ": "a09dcb90"
   },
   "locals": {
    "__ehhandler$??0cDllCOMDirector@nGZSceneDBAnim@@QAE@XZ": "a0d1b2dd"
