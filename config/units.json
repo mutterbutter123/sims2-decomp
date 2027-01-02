@@ -42222,6 +42222,7 @@
  "src/sg/PooledClassAllocs.cpp": {
   "category": "game",
   "functions": {
+   "??3cChannelUberQ@nGZSceneDBAnim@@SAXPAX@Z": "a09ef0b0",
    "?PoolAlloc@cBlendInterval@nGZSceneDBAnim@@SAPAXXZ": "a0a1fa90",
    "?PoolAlloc@cChannelData@nGZSceneDBAnim@@SAPAXXZ": "a09e0bb0",
    "?PoolAlloc@cChannelFunction@nTSSG@@SAPAXXZ": "a02bc760",
@@ -42237,7 +42238,9 @@
    "?PoolAlloc@cPathDataCubic@nGZSceneDBAnim@@SAPAXXZ": "a09f67c0",
    "?PoolAlloc@cWayPoint@nGZSceneDBAnim@@SAPAXXZ": "a09f2da0"
   },
-  "locals": {},
+  "locals": {
+   "?s_cChannelUberQFreeList@nGZSceneDBAnim@@3PAXA": "a1064bf4"
+  },
   "profile": "cpp"
  },
  "src/sg/PooledClassDeletes.cpp": {
@@ -44433,6 +44436,7 @@
    "?Clone@cPointLight@nGZSceneGraph@@UAEXIIPAPAXPAVcICloneContext@2@@Z": "a0a47300",
    "?Clone@cShape@nGZSceneGraph@@UAEXIIPAPAXPAVcICloneContext@2@@Z": "a0a5d070",
    "?Clone@cSpotLight@nGZSceneGraph@@UAEXIIPAPAXPAVcICloneContext@2@@Z": "a0a47380",
+   "?CopyTo@cAmbientLight@nGZSceneGraph@@QAEXPAV12@I@Z": "a0a47eb0",
    "?CopyTo@cEnvironmentCubeLight@nGZSceneGraph@@QAEXPAV12@I@Z": "a0a47ef0",
    "?CopyTo@cPointLight@nGZSceneGraph@@QAEXPAV12@I@Z": "a0a47f50",
    "?CopyTo@cStandardLightBase@nGZSceneGraph@@QAEXPAV12@I@Z": "a0a47ff0",
