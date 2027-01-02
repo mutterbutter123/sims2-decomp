@@ -1,10 +1,19 @@
 #include <list>
+#include <map>
 #include "cRZAutoRefCount.h"
 #include "cGZMessage.h"
 
 typedef unsigned char uint8;
 
 struct cGZMessage;
+class cRZCallbackTimer;
+
+struct cRZRect {  // guess
+    long left;    // guess
+    long top;     // guess
+    long right;   // guess
+    long bottom;  // guess
+};
 
 union cRZColor {  // guess
     uint32 mValue;
@@ -80,7 +89,7 @@ public:
     virtual void Convert27();
     virtual void Convert28();
     virtual void Convert29();
-    virtual uint32 MakeColor(int r, int g, int b);  // guess: vtable offset 0x78
+    virtual uint32 MakeColor(uint8 r, uint8 g, uint8 b);  // guess: vtable offset 0x78
 };
 
 class cIGZWin : public cIGZMessageTarget {
@@ -102,7 +111,7 @@ public:
     virtual void Win17();
     virtual void Win18();
     virtual void Win19();
-    virtual void Win20();
+    virtual bool Win20(cIGZWin* window);  // guess
     virtual void Win21();
     virtual void Win22();
     virtual void Win23();
@@ -138,7 +147,7 @@ public:
     virtual void Win53();
     virtual void Win54();
     virtual void Win55();
-    virtual void Win56();
+    virtual cRZRect& Win56();  // guess
     virtual void Win57();
     virtual void Win58();
     virtual void Win59();
@@ -157,7 +166,7 @@ public:
     virtual void Win72();
     virtual void Win73();
     virtual void Win74();
-    virtual void Win75();
+    virtual void Win75(long& x, long& y);  // guess
     virtual void Win76();
     virtual void Win77();
     virtual void Win78();
@@ -233,6 +242,8 @@ public:
     virtual bool DispatchChildMessage(cGZMessage& message);
     virtual bool DefaultDoMessage(cGZMessage& message);
     virtual void Win150();
+    std::list<cIGZWin*>& GetChildList();  // guess
+    void EndChildList(std::list<cIGZWin*>& children);  // guess
     virtual void Win151();
     virtual void Win152();
     virtual bool Win153(cIGZWin* previous);  // guess
@@ -330,6 +341,11 @@ public:
     virtual bool Win153(cIGZWin* previous);  // guess
 
     void Refresh();
+    uint32 ColorFromRGB(uint32 color);  // guess
+    bool SetParent(cIGZWin* parent);  // guess
+    void ScreenToWindow(long& x, long& y);  // guess
+    void UpdateScreenArea();  // guess
+    bool SetProperty(cRZCallbackTimer* key, cIGZUnknown* value);  // guess
     uint32 GetWinFillColor();
     bool IsVisible();
     void SetInitializationFlag(uint32 enabled);  // guess
@@ -355,16 +371,20 @@ private:
     cIGZWinMgr* mWinMgr;  // guess
     char mUnknown08[4];
     uint32 mRefCount;  // guess
-    char mUnknown10[0x44];
+    char mUnknown10[4];
+    char mUnknown14[0x10];
+    cRZRect mScreenArea;  // guess
+    char mUnknown34[0x20];
     cGZWinChildList* mChildren;  // guess
-    char mUnknown58[4];
+    cIGZWin* mParent;  // guess
     cIGZWin* mUnknown5C;  // guess
     char mUnknown60[4];  // guess: the window's caption string pointer lives here
     char mUnknown64[0x20];
     cIGZColorConverter* mColorConverter;  // guess
     char mUnknown88[4];
     bool mbNeedsRedraw;  // guess
-    char mUnknown8D[0x13];
+    char mUnknown8D[0xb];
+    std::map<cRZCallbackTimer*, cIGZUnknown*> mProperties;  // guess
     std::list<cRZAutoRefCount<cIGZWinMessageFilter>> mMessageFilters;  // guess
     char mUnknownA8[8];
     bool mbDispatchingMessage;  // guess
@@ -556,4 +576,76 @@ void cGZWin::GetWinColor(uint8& r, uint8& g, uint8& b) {
 
 bool cGZWin::IsVisible() {
     return GetFlag(0x4000);
+}
+
+uint32 cGZWin::ColorFromRGB(uint32 color) {
+    uint8 r = color >> 16;
+    uint8 g = color >> 8;
+    uint8 b = color;
+    if (mColorConverter) {
+        return mColorConverter->MakeColor(r, g, b);
+    }
+    cIGZGraphicSystem* graphicSystem = GetGraphicSystem();
+    if (graphicSystem) {
+        return graphicSystem->MakeColor(r, g, b);
+    }
+    return 0;
+}
+
+bool cGZWin::SetParent(cIGZWin* parent) {
+    cIGZWin* oldParent = mParent;
+    if (oldParent == parent) return true;
+    if (oldParent && parent) {
+        if (!oldParent->Win20(this)) return false;
+        if (mUnknown5C == oldParent) mUnknown5C = 0;
+    }
+    if (!mUnknown5C) mUnknown5C = parent;
+    mParent = parent;
+    return true;
+}
+
+void cGZWin::ScreenToWindow(long& x, long& y) {
+    long dx = 0;
+    long dy = 0;
+    Win75(dx, dy);
+    x -= dx;
+    y -= dy;
+}
+
+void cGZWin::UpdateScreenArea() {
+    cRZRect area = Win56();
+    cIGZWin* parent = GetParent();
+    if (parent) {
+        while (parent) {
+            long y = parent->GetT();
+            long x = parent->GetL();
+            area.left += x;
+            area.right += x;
+            area.top += y;
+            area.bottom += y;
+            parent = parent->GetParent();
+        }
+    }
+    mScreenArea = area;
+    std::list<cIGZWin*>& children = GetChildList();
+    std::list<cIGZWin*>::iterator it = children.begin();
+    std::list<cIGZWin*>::iterator end = children.end();
+    while (it != end) {
+        (*it)->Win103();
+        ++it;
+    }
+    EndChildList(children);
+}
+
+bool cGZWin::SetProperty(cRZCallbackTimer* key, cIGZUnknown* value) {
+    std::map<cRZCallbackTimer*, cIGZUnknown*>::iterator it = mProperties.find(key);
+    if (it != mProperties.end()) {
+        if (it->second) it->second->Release();
+        mProperties.erase(it);
+    }
+    if (value) {
+        value->AddRef();
+        mProperties.insert(mProperties.end(), std::make_pair(key, value));
+    }
+    return true;
 }

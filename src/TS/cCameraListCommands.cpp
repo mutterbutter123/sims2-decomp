@@ -15,6 +15,8 @@ cParseError MakeParseError(const char* format, ...);  // guess
 
 uint32 HashNameHigh(const char* name, bool lowerCase);  // guess
 
+void FastFree(void* ptr);
+
 // The engine's allocator for standard containers.
 template <class T>
 class cRZAllocator {  // guess
@@ -24,7 +26,8 @@ public:
     template <class U>
     cRZAllocator(const cRZAllocator<U>&) {}
     T* allocate(size_t count, int flags = 0);
-    void deallocate(T* ptr, size_t);
+    // Not matching yet
+    void deallocate(T* ptr, size_t) { FastFree(ptr); }
     bool operator==(const cRZAllocator&) const { return true; }
     bool operator!=(const cRZAllocator&) const { return false; }
 };
@@ -87,21 +90,39 @@ public:
 
 // A list of arguments parsed from one string.
 namespace nGZCommandParser {
+struct cSwitchEntry {  // guess
+    char mData[0x10];  // guess: only the size matters here
+};
+
 class cArguments : public cICommandArguments {  // guess: the base class
 public:
     virtual char** Positional(uint32* count, uint32 minimum, uint32 maximum);
-
-    char mData[0x2c];  // guess
 };
 }  // namespace nGZCommandParser
 
 class cCommandArguments : public nGZCommandParser::cArguments {  // guess
 public:
+    typedef std::vector<char, cRZAllocator<char> > tText;
+    typedef std::vector<char*, cRZAllocator<char*> > tArgs;
+    typedef std::vector<nGZCommandParser::cSwitchEntry, cRZAllocator<nGZCommandParser::cSwitchEntry> > tSwitches;
+
     cCommandArguments();
     ~cCommandArguments();
     void Parse(const char* text, bool switches, bool trim);  // guess
     virtual int GetCount();
+
+    tText mText;               // 0x04, guess
+    uint32 mPositionalCount = 0;   // 0x10, guess
+    bool mFlag14 = false;          // 0x14, guess
+    bool mCaseSensitive = false;   // 0x15, guess
+    char mPad16[2];            // guess
+    tArgs mArgs;               // 0x18, guess
+    tSwitches mSwitches;       // 0x24, guess
 };
+
+cCommandArguments::cCommandArguments() {}
+
+cCommandArguments::~cCommandArguments() {}
 
 class cICheatParser {  // guess
 public:

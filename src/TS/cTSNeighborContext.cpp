@@ -99,7 +99,7 @@ public:
     virtual void Context31();  // guess
     virtual void Context32();  // guess
     virtual long GetRemappedId(long id);  // guess
-    virtual void Context34();  // guess
+    virtual bool AddMapC(long id, long value);  // guess
     virtual bool RemapGUID(long original, long replacement);  // guess
     virtual bool GetRemappedGUID(long guid, long& replacement);  // guess
 };
@@ -135,6 +135,7 @@ public:
     virtual void CopyResolved(std::vector<long>& ids);  // guess
     virtual void CopyAll(std::vector<long>& ids);  // guess
     virtual long GetRemappedId(long id);  // guess
+    virtual bool AddMapC(long id, long value);  // guess
     virtual bool RemapGUID(long original, long replacement);  // guess
     virtual void RemoveObject(const cITSTerrainPaintEntry* object);  // guess
     virtual bool GetRemappedGUID(long guid, long& replacement);  // guess
@@ -247,6 +248,16 @@ void cTSNeighborDataImportExportContext::AddNeighborId(long id) {
 
 bool cTSNeighborDataImportExportContext::HasExportId(long id) {
     return mNeighborIds.find(id) != mNeighborIds.end() || mFamilyIds.find(id) != mFamilyIds.end();
+}
+
+bool cTSNeighborDataImportExportContext::AddMapC(long id, long value) {
+    if (mNeighborIds.find(id) == mNeighborIds.end() &&
+        mFamilyIds.find(id) == mFamilyIds.end())
+        return false;
+    if (mRemappedIds.find(id) != mRemappedIds.end())
+        return false;
+    mRemappedIds[id] = value;
+    return true;
 }
 
 bool cTSNeighborDataImportExportContext::RemapGUID(long original, long replacement) {

@@ -407,6 +407,15 @@ void cService::SetOutputFormatter(const char* name, const char* formatterName) {
         output->SetFormatter(FindFormatter(formatterName));
 }
 
+// Searches the filter list for a filter with a case-insensitive matching name.
+cIGZLogFilter* cService::FindFilter(const char* name) {
+    for (std::vector<cRZAutoRefCount<cIGZLogFilter> >::iterator it = mFilters.begin(); it != mFilters.end(); ++it) {
+        if (_stricmp((*it)->GetName(), name) == 0)
+            return *it;
+    }
+    return NULL;
+}
+
 void cService::EnumGroups(void* context, tGroupCallback callback) {
     if (callback) {
         mNamesLock.Lock();
