@@ -16497,7 +16497,7 @@
    "?ClearMonitors@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a0229b64",
    "?ClearSounds@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a0229bd3",
    "?DoNextRayCast@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a022995a",
-   "?FindMonitor@cTSAudioTSObjectUpdateDemon@@QAEPAVcTSAudioTSObjectUpdateSound@@G@Z": "a0229aff",
+   "?FindMonitor@cTSAudioTSObjectUpdateDemon@@QAEPAVcTSAudioTSObjectUpdateMonitor@@G@Z": "a0229aff",
    "?FindSound@cTSAudioTSObjectUpdateDemon@@QAEPAVcTSAudioTSObjectUpdateSound@@I@Z": "a0229b2c",
    "?Init@cTSAudioTSObjectUpdateDemon@@UAE_NXZ": "a0229d1e",
    "?OnTick@cTSAudioTSObjectUpdateDemon@@UAE_NI@Z": "a0229e45",
