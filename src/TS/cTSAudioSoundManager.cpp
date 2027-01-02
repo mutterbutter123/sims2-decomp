@@ -1250,7 +1250,6 @@ void cTSAudioSoundManager::UpdateAllSounds(long elapsed) {
     mUpdateDepth--;
 }
 
-// Not matching yet
 void cTSAudioSoundManager::FadeMasterVolume(float volume, float time) {
     if (mQueue) {
         uint32 thread;
@@ -1845,7 +1844,6 @@ bool cTSAudioSoundManager::OnSetLowPassLevel(cITSAudioEvent* event) {
     return true;
 }
 
-// Not matching yet
 bool cTSAudioSoundManager::OnFadeMasterVolume(cITSAudioEvent* event) {
     HandleFadeMasterVolume(event->GetFloat(0x0bd63084), event->GetFloat(0x8bd63940));
     return false;
@@ -2431,7 +2429,6 @@ void cTSAudioSoundManager::Set38(long value) {
     mUnknown38 = value;
 }
 
-// Not matching yet
 bool cTSAudioSoundManager::DoEvent(cIGZSndEventStd* sndEvent) {
     switch (sndEvent->GetEventID()) {
     case 1: {
