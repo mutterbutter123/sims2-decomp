@@ -63,6 +63,8 @@ public:
     void Read(cIObjectGraphNode* node, cSGReader& reader);   // guess
     cResourceTypeInfo GetTypeInfo();                         // guess
     void Write(cIObjectGraphNode* node, cSGStream& stream);  // guess
+
+    std::vector<nGZEvent::cIAbstractBehaviorType*> mListeners;  // 0x8, guess
 };
 
 template <class I, class Impl>
@@ -132,8 +134,6 @@ public:
     virtual cResourceTypeInfo GetTypeInfo();
     virtual void Write(cSGStream& stream);
     void CopyTo(cLightT* copy, uint32 mode);  // guess
-
-    uint32 mUnknown40[3];  // guess
 };
 
 }  // namespace nGZSceneGraph
