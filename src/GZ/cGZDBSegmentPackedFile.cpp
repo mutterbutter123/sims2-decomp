@@ -265,7 +265,8 @@ uint32 GetFileTime(const cIGZString& path, int field);  // guess
 
 class cIGZDBIndex {  // guess
 public:
-    virtual void IndexUnknown00();
+    // Not matching yet
+    virtual ~cIGZDBIndex() = default;  // guess
     virtual void IndexUnknown01();
     virtual bool IsEmpty();
     virtual uint32 GetRecordCount();  // guess
@@ -332,7 +333,7 @@ public:
     virtual void DBFileUnknown02();
     virtual void DBFileUnknown03();
     virtual bool DBFileUnknown04();  // guess
-    virtual void DBFileUnknown05();
+    virtual bool Close();  // guess
     virtual uint32 DBFileUnknown06();
     virtual uint32 Length();  // guess
     virtual bool SetLength(uint32 length);  // guess
@@ -466,7 +467,7 @@ public:
     virtual bool IsOpen();
     virtual bool IsWritable();  // guess
     virtual bool Close();
-    virtual void SegmentUnknown10();
+    virtual bool FlushSegment();  // guess
     virtual void SegmentUnknown11();
     virtual void SegmentUnknown12();
     virtual void Lock();  // guess
@@ -712,7 +713,8 @@ public:
     bool TryAutoOpen();
     bool ReadCachedHeaders();                                    // guess
     uint32 GetUncompressedSize(const cGZPersistResourceKey& key);  // guess
-    bool CloseInternal(bool discard);  // guess
+    void NotifyFileChange();  // guess
+    bool CloseInternal(bool flush);  // guess
     void InitializeUseCountsFromIndex();
     void MakeIndexModifiable();
     void IncrementTypeAndGroupUse(uint32 type, uint32 group, bool increment);
@@ -1950,5 +1952,40 @@ bool cGZDBSegmentPackedFile::DeleteRecord(const cGZPersistResourceKey& key) {
             }
         }
     }
+    return result;
+}
+
+bool cGZDBSegmentPackedFile::CloseInternal(bool flush) {
+    bool result;
+    if (mFlags & 3) {
+        bool changed = false;
+        if (mFlags & 2) {
+            result = RemoveOpenRecords();
+            if (flush && result) {
+                changed = mbModified || mbHolesModified || mbHeaderModified;
+                result = FlushSegment();
+            }
+        } else {
+            result = true;
+        }
+        mFile.Close();
+        mFlags = 0;
+        if (changed)
+            NotifyFileChange();
+    } else {
+        result = true;
+    }
+    delete mpIndex;
+    mpIndex = 0;
+    if (mpTypeUseCounts) {
+        delete mpTypeUseCounts;
+        mpTypeUseCounts = 0;
+    }
+    if (mpGroupUseCounts) {
+        delete mpGroupUseCounts;
+        mpGroupUseCounts = 0;
+    }
+    mHoles.clear();
+    mPendingHoles.clear();
     return result;
 }
