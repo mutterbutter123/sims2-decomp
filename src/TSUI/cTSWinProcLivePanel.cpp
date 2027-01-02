@@ -882,7 +882,7 @@ cIGZMessageSink* GetGZMessageSink();
 extern const uint32 kPanelOpenSound;   // guess
 extern const uint32 kPanelCloseSound;  // guess
 
-bool HasExpansionPack(int pack);       // guess
+bool IsFeatureEnabled(int pack);       // guess
 void ShowControl(cIGZWin* window);     // guess
 void HideControl(cIGZWin* window);     // guess
 void UpdateThumbnailButton(cIGZWin* window, uint32 id, bool selected, uint32 flags);
@@ -912,6 +912,7 @@ public:
     virtual bool OnSeasonQuadrantChanged();                                   // guess
 
     cSubPanel& GetSubPanel(long index);              // guess
+    cIGZWin* GetCurWindow();                         // guess
     cITSWinProcUCPSubPanel* GetCurSubPanel();        // guess
     void InitSeasonProgression();                    // guess
     void UpdateSeasonProgression();                  // guess
@@ -964,9 +965,7 @@ public:
     virtual void ShowPetBackground(bool show);
 
     static uint32 GetAspirationCount();                  // guess
-    bool IsWFPanelShown() const { return mbWFPanel; }    // guess
     void CacheCurSubPanelIdx();                          // guess
-    cIGZWin* GetCurSubPanelWin();                        // guess
     uint32 GetSubPanelButtonID(long index);              // guess
     uint32 GetSubPanelTabID(long index);                 // guess
     void SelectWantsAndFearsSubPanel(bool select);       // guess
@@ -1002,7 +1001,7 @@ public:
     uint32 mUnknown20c[5];                  // guess
     cIGZWin* mScoreWindow;                  // guess
     uint32 mUnknown224[4];                  // guess
-    cIGZWin* mTabWindow;                    // guess
+    cWinPtr<cIGZWin> mTabWindow;            // guess
     cIGZWin* mButtonWindow;                 // guess
     cIGZWin* mButtonWindow2;                // guess
     uint32 mUnknown240[4];  // guess
@@ -1118,19 +1117,20 @@ bool cTSWinProcLivePanel::DoWinProcMessage(cIGZWin* window, cGZMessage& message)
     return cTSWinProcLivePanelBase::DoWinProcMessage(window, message);
 }
 
-// Not matching yet
 bool cTSWinProcLivePanel::onCommand(cIGZWin* window, const cGZMessage& message) {
     switch (message.mData1) {
         case 0x2c6b2ef8:
             if (mCurSubPanel != -1) {
-                cIGZWin* panel = GetCurSubPanelWin();
+                cIGZWin* panel = GetCurWindow();
                 if (mTabWindow && panel) {
                     mTabWindow->SetWidth(panel->GetWidth());
                     mTabWindow->SetHeight(panel->GetHeight());
-                    mTabWindow->Move(mTabWindow->GetLeft(), GetWin()->GetHeight() - mTabWindow->GetHeight());
+                    cIGZWin* live = GetWin();
+                    mTabWindow->Move(mTabWindow->GetLeft(), live->GetHeight() - mTabWindow->GetHeight());
                     panel->Move(0, 0);
-                    GetWin()->SetWidth(mTabWindow->GetRight());
                 }
+                // The original assumes an active panel always has a tab window.
+                GetWin()->SetWidth(mTabWindow->GetRight());
             }
             return true;
         case 0x287259f6:
@@ -1212,7 +1212,7 @@ void cTSWinProcLivePanel::SelectSubPanel(long index, bool show) {
             UpdateThumbnailButton(mTabWindow, GetSubPanelTabID(i), mCurSubPanel == i, 0);
         }
     }
-    cIGZWin* panel = GetCurSubPanelWin();
+    cIGZWin* panel = GetCurWindow();
     if (mTabWindow && panel) {
         mTabWindow->SetWidth(panel->GetWidth());
         mTabWindow->SetHeight(panel->GetHeight());
@@ -1228,7 +1228,6 @@ void cTSWinProcLivePanel::SelectSubPanel(long index, bool show) {
     }
 }
 
-// Not matching yet
 bool cTSWinProcLivePanel::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
     uint32 button = message.mData2;
     switch (button) {
@@ -1244,7 +1243,7 @@ bool cTSWinProcLivePanel::onBtnClickedID(cIGZWin* window, const cGZMessage& mess
         case 0xcd8b8b16:
         case 0xcd8b8b17:
         case 0xcd8b8b18:
-            if (HasExpansionPack(0x11) && GetNeighborhoodSystem()->IsInfluenceEnabled()) {
+            if (IsFeatureEnabled(0x11) && GetNeighborhoodSystem()->IsInfluenceEnabled()) {
                 if (GetNeighborhoodSystem()) {
                     cITSFamily* family = GetNeighborhoodSystem()->GetActiveFamily();
                     if (family) {
@@ -1253,17 +1252,19 @@ bool cTSWinProcLivePanel::onBtnClickedID(cIGZWin* window, const cGZMessage& mess
                             cITSInfluenceSystem* influence = GetNeighborhoodSystem()->GetInfluenceSystem();
                             if (influence) {
                                 uint32 id = static_cast<uint16>(person->GetObjectID());
-                                if (HasExpansionPack(0x10)) influence->ShowInfluence(id);
+                                if (IsFeatureEnabled(0x10)) influence->ShowInfluence(id);
                                 influence->ShowDialog(id, 0);
                             }
                         }
                     }
                 }
-                return true;
+            } else {
+                SelectWantsAndFearsSubPanel(!mbWFPanel);
             }
+            return true;
         case 0xbb0001:
         case 0xcc0001:
-            SelectWantsAndFearsSubPanel(!IsWFPanelShown());
+            SelectWantsAndFearsSubPanel(!mbWFPanel);
             return true;
         default:
             for (int i = 0; i <= 5; i++) {
