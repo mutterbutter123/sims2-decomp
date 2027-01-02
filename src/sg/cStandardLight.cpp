@@ -200,7 +200,7 @@ public:
     virtual void Behavior03(uint32 message, uint32 data1, uint32 data2, uint32 data3);  // guess
     void Update();  // guess
 
-    uint32 mUnknown40[21];  // guess
+    uint32 mUnknown40[18];  // guess
 };
 
 class cViewer_LEGACY : public cSGResource, public cObjectGraphNodeT<cIObjectGraphNode, cObjectGraphNodeImpl> {

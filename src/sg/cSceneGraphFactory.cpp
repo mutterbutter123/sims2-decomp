@@ -19,25 +19,31 @@ cITSResourceFactory* GetResourceFactory();
 
 namespace nGZSceneGraph {
 
-class cITSSceneGraphShared {  // guess
+class cITSSceneGraphShared : public cIGZUnknown {  // guess
 public:
     virtual void Shared00();  // guess
-    virtual uint32 AddRef();
 };
 
-class cITSSceneGraphFactory : public cIGZUnknown {};  // guess
+class cITSSceneGraphFactory : public virtual cITSSceneGraphShared {  // guess
+public:
+    virtual bool Factory00();  // guess
+};
 
 class cSceneGraphFactory : public cGZPersistResourceFactory,
-                           public virtual cITSSceneGraphShared,
-                           public virtual cITSSceneGraphFactory {
+                           public virtual cITSSceneGraphFactory,
+                           public virtual cITSSceneGraphShared {
 public:
     cSceneGraphFactory();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual ~cSceneGraphFactory();
     virtual bool CreateResource(uint32 classID, uint32 id, void** out);
+    static cIGZUnknown* Create();
 
-    char mUnknown[0x20];  // guess: only the size is known
+    char mUnknown[0x1c];  // guess: only the size is known
 };
+
+// guess: the lazily-created singleton factory instance.
+cSceneGraphFactory* GetSceneGraphFactoryInstance();  // guess
 
 // guess: stub, needed so that the vtable and deleting destructor are emitted
 // Not matching yet
@@ -58,6 +64,16 @@ bool cSceneGraphFactory::CreateResource(uint32 classID, uint32 id, void** out) {
         return false;
     *out = 0;
     return GetResourceFactory()->GetClassObject(classID, id, out);
+}
+
+cIGZUnknown* cSceneGraphFactory::Create() {
+    cSceneGraphFactory* factory = GetSceneGraphFactoryInstance();
+    if (!factory)
+        return 0;
+    cITSSceneGraphFactory* shared = static_cast<cITSSceneGraphFactory*>(factory);
+    if (!shared)
+        return 0;
+    return static_cast<cIGZUnknown*>(shared);
 }
 
 }  // namespace nGZSceneGraph
