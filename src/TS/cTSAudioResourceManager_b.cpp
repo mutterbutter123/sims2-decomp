@@ -93,6 +93,15 @@ struct cGZPersistResourceKey {
     uint32 mParts[4];
 };
 
+// guess: the preload-group range lives at 0xe0; the game only ever reads the
+// two pointers and walks the dwords between them with a stride of 4.
+struct sPreloadGroupRange {
+    uint32* begin() const { return mBegin; }
+    uint32* end() const { return mEnd; }
+    uint32* mBegin;
+    uint32* mEnd;
+};
+
 class cRZStopwatch {  // guess
 public:
     cRZStopwatch(uint32 units);
@@ -143,7 +152,8 @@ public:
     tPreloadList mDBRecordList;             // guess
     uint32 mUnknownD8[1];
     tPreloadList::iterator mHitListIter;    // guess
-    uint32 mUnknownE0[27];
+    sPreloadGroupRange mPreloadGroups;  // guess: at 0xe0, see above
+    uint32 mUnknownE8[25];
     sIntList mIdleList;                     // guess
     uint32 mUnknown154[18];
     uint32 mSoundDefinitionIndex;           // guess
@@ -276,6 +286,20 @@ void cTSAudioResourceManager::ContinuePreloadingDBRecords() {
         mDBRecordList.clear();
         SetPreloadState(2);
     }
+}
+
+bool cTSAudioResourceManager::ShouldPreloadDataSource(cGZPersistResourceKey& key) {
+    // The game walks the preload-group range by index and pointer together,
+    // comparing the key's second dword against each stored group id; an empty
+    // range returns false.
+    uint32* groups = mPreloadGroups.begin();
+    uint32 count = mPreloadGroups.end() - groups;
+    uint32* p = groups;
+    for (uint32 i = 0; i < count; ++i, ++p) {
+        if (*p == key.mParts[1])
+            return true;
+    }
+    return false;
 }
 
 void cTSAudioResourceManager::Update(long time) {

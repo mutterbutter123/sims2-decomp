@@ -5837,6 +5837,8 @@
  "??_7cEMDestSurfaceType@@6BcITSAudioEventModifier@@@": "a0daa444",
  "??_7cEMObjectQuality@@6BcIGZMessageTarget2@@@": "a0daa4cc",
  "??_7cEMObjectQuality@@6BcITSAudioEventModifier@@@": "a0daa4ac",
+ "??_7cEMObjectQualityEffect@@6BcIGZMessageTarget2@@@": "a0dad65c",
+ "??_7cEMObjectQualityEffect@@6BcITSAudioEventModifier@@@": "a0dad63c",
  "??_7cEMSourceFootstep@@6BcIGZMessageTarget2@@@": "a0daa500",
  "??_7cEMSourceFootstep@@6BcITSAudioEventModifier@@@": "a0daa4e0",
  "??_7cEMSourceSurfaceType@@6BcIGZMessageTarget2@@@": "a0daa498",
