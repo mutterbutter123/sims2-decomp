@@ -910,14 +910,40 @@ namespace nTSCASCore {
 class cTSSkinMaterialOverride {
 public:
     cTSSkinMaterialOverride();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Method03();  // guess
+    virtual void Method04();  // guess
+    virtual void Method05();  // guess
     virtual ~cTSSkinMaterialOverride();
 
-    char mUnknown04[0x30];  // guess
+    char mUnknown04[4];     // guess
+    std::string mUnknown08; // guess
+    char mUnknown20[0x10];  // guess
+    uint32 mRefCount;       // guess
 };
 
 // guess
 // Not matching yet
 cTSSkinMaterialOverride::cTSSkinMaterialOverride() {}
+
+bool cTSSkinMaterialOverride::QueryInterface(uint32 id, void** out) {
+    if (id == 1 || id == 0xabcf3eed) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+uint32 cTSSkinMaterialOverride::Release() {
+    if (mRefCount <= 1) {
+        delete this;
+        return 0;
+    }
+    return --mRefCount;
+}
 }
 
 namespace nTSCASCore {

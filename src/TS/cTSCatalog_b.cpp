@@ -743,6 +743,37 @@ public:
     virtual cITSProductPartition* Unknown76(uint32 index);  // guess
     virtual cITSProductPartition* Unknown77(uint32 id);  // guess
     virtual ~cTSCatalog();
+    virtual void Vf82();
+    virtual void Vf83();
+    virtual void Vf84();
+    virtual void Vf85();
+    virtual void Vf86();
+    virtual void Vf87();
+    virtual void Vf88();
+    virtual void Vf89();
+    virtual void Vf90();
+    virtual void Vf91();
+    virtual void Vf92();
+    virtual void Vf93();
+    virtual void Vf94();
+    virtual void Vf95();
+    virtual void Vf96();
+    virtual void Vf97();
+    virtual void Vf98();
+    virtual void Vf99();
+    virtual void Vf100();
+    virtual void Vf101();
+    virtual void Vf102();
+    virtual void Vf103();
+    virtual void Vf104();
+    virtual void Vf105();
+    virtual void ApplyMaterialValues();               // guess, slot 106
+    virtual void ApplyPatternMaterialValues();       // guess, slot 107
+    virtual void ApplyFenceMaterialValues();         // guess, slot 108
+    virtual void ApplyFenceArchMaterialValues();     // guess, slot 109
+    virtual void ApplyRoofPatternMaterialValues();   // guess, slot 110
+
+    static void ApplyMaterialValue(cITSProduct* product, uint32 value);  // guess
 
     typedef std::vector<tProductPtr<cITSProductObject> > tObjects;
     typedef std::vector<tProductPtr<cITSProductPartition> > tPartitions;
@@ -1325,6 +1356,48 @@ cITSProductPartition* cTSCatalog::Unknown77(uint32 id) {
     tPartitionMap::iterator it = mUnknown17C.find(id);
     if (it != mUnknown17C.end()) return it->second;
     return 0;
+}
+
+void cTSCatalog::ApplyMaterialValues() {
+    ApplyPatternMaterialValues();
+    ApplyFenceMaterialValues();
+    ApplyFenceArchMaterialValues();
+    ApplyRoofPatternMaterialValues();
+}
+
+void cTSCatalog::ApplyPatternMaterialValues() {
+    int* extra = reinterpret_cast<int*>(this);
+    for (int i = 0; i < 2; ++i) {
+        if (extra[0x6c + i] != -1) {
+            tPatterns::iterator it = mPatterns[i].begin();
+            tPatterns::iterator end = mPatterns[i].end();
+            for (; it != end; ++it) {
+                ApplyMaterialValue(*it, extra[0x6c + i]);
+            }
+        }
+    }
+}
+
+void cTSCatalog::ApplyFenceArchMaterialValues() {
+    int* extra = reinterpret_cast<int*>(this);
+    if (extra[0x6b] != -1) {
+        tFenceArches::iterator it = mFenceArches.begin();
+        tFenceArches::iterator end = mFenceArches.end();
+        for (; it != end; ++it) {
+            ApplyMaterialValue(*it, extra[0x6b]);
+        }
+    }
+}
+
+void cTSCatalog::ApplyRoofPatternMaterialValues() {
+    int* extra = reinterpret_cast<int*>(this);
+    if (extra[0x6e] != -1) {
+        tFences::iterator it = mUnknownC4.begin();
+        tFences::iterator end = mUnknownC4.end();
+        for (; it != end; ++it) {
+            ApplyMaterialValue(*it, extra[0x6e]);
+        }
+    }
 }
 
 // Not matching yet
