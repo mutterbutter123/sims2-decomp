@@ -13618,6 +13618,7 @@
  "src/TS/cEventModifierBase.cpp": {
   "category": "game",
   "functions": {
+   "??0cEventModifierBase@@QAE@XZ": "a023f359",
    "??1cEventModifierBase@@UAE@XZ": "a023f437",
    "??_GcEventModifierBase@@UAEPAXI@Z": "a0225ff1",
    "?Init@cEventModifierBase@@UAE_NXZ": "a0240684",
@@ -13626,6 +13627,7 @@
    "?Shutdown@cEventModifierBase@@UAE_NXZ": "a0241dae"
   },
   "locals": {
+   "__ehhandler$??0cEventModifierBase@@QAE@XZ": "a0d22dd6",
    "__ehhandler$??1cEventModifierBase@@UAE@XZ": "a0d18b50"
   },
   "profile": "cpp_size"
