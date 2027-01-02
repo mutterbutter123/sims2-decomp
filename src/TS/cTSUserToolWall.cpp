@@ -239,6 +239,7 @@ public:
 };
 class cTSUserToolGroundCursor : public cTSUserToolGroundBased {
 public:
+    virtual ~cTSUserToolGroundCursor();
     virtual bool Shutdown();
 
     uint32 mUnknown5C[3];

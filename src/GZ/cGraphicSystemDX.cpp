@@ -4,7 +4,9 @@
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cAbstractBehaviorTypeT.h"
+#include "cAbstractBehaviorTypeTEntries.h"
 #include "cAbstractBehaviorTypeTImpl.h"
+#include "cIDeviceDX.h"
 
 struct PALETTEENTRY;
 
@@ -194,4 +196,70 @@ bool cGraphicSystemDX::HasDirect3D(uint32 kind) {
     }
 }
 
+}
+
+namespace nGZEvent {
+template <>
+cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, cRefMultiThreaded>::tAttributeMap& cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, cRefMultiThreaded>::Attributes(
+    unsigned long id, const cAttributeInfo& info);
+
+cEventBehaviorTraits::tAttributeMap& InheritedGraphicSystemDXAttributes();  // guess
+
+extern const cAttributeInfo kGraphicSystemDXCurrentDeviceEvent;  // guess
+extern const cAttributeInfo kGraphicSystemDXCurrentDeviceRenderSceneEvent;  // guess
+extern const cAttributeInfo kGraphicSystemDXDevicesChanged;  // guess
+extern const cAttributeInfo kGraphicSystemDXCanvasEvent;  // guess
+extern const cAttributeInfo kGraphicSystemDXCanvasSizeMoveEvent;  // guess
+extern const cAttributeInfo kGraphicSystemDXDeviceEvent;  // guess
+extern const cAttributeInfo kGraphicSystemDXDeviceRenderSceneEvent;  // guess
+
+struct cGraphicSystemDXAttributes : public nGZSceneGraph::cEventAttributes {  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, cRefMultiThreaded>, 0xca7ccbbc, kGraphicSystemDXCurrentDeviceEvent> mCurrentDeviceEvent;  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, cRefMultiThreaded>, 0x2b5745f8, kGraphicSystemDXCurrentDeviceRenderSceneEvent> mCurrentDeviceRenderSceneEvent;  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, cRefMultiThreaded>, 0x1bf6e8a1, kGraphicSystemDXDevicesChanged> mDevicesChanged;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, cRefMultiThreaded>, 0x1b637474, kGraphicSystemDXCanvasEvent> mCanvasEvent;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, cRefMultiThreaded>, 0x3b6decd1, kGraphicSystemDXCanvasSizeMoveEvent> mCanvasSizeMoveEvent;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, cRefMultiThreaded>, 0x9b6c3e15, kGraphicSystemDXDeviceEvent> mDeviceEvent;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, cRefMultiThreaded>, 0xeb573db7, kGraphicSystemDXDeviceRenderSceneEvent> mDeviceRenderSceneEvent;  // guess
+};
+
+template <>
+cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, cRefMultiThreaded>::tAttributeMap& cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, cRefMultiThreaded>::Attributes(
+    unsigned long id, const cAttributeInfo& info) {
+    RegisterAttributes<cGraphicSystemDXAttributes>();
+    static tAttributeMap sAttributes(InheritedGraphicSystemDXAttributes());
+    if (id) sAttributes[id] = cAttributeInfo(info);
+    return sAttributes;
+}
+
+template uint32 cAbstractBehaviorTypeT<nGZGraphic4::cIGraphicSystemDX, cRefMultiThreaded>::NumAttributes();
+}
+
+namespace nGZEvent {
+template <>
+cAbstractBehaviorTypeT<nGZGraphic4::cIDeviceDX, cRefMultiThreaded>::tAttributeMap& cAbstractBehaviorTypeT<nGZGraphic4::cIDeviceDX, cRefMultiThreaded>::Attributes(
+    unsigned long id, const cAttributeInfo& info);
+
+cEventBehaviorTraits::tAttributeMap& InheritedDeviceDXAttributes();  // guess
+
+extern const cAttributeInfo kDeviceDXDeviceEvent;  // guess
+extern const cAttributeInfo kDeviceDXDeviceRenderSceneEvent;  // guess
+extern const cAttributeInfo kDeviceDXCanvasEvent;  // guess
+extern const cAttributeInfo kDeviceDXCanvasSizeMoveEvent;  // guess
+
+struct cDeviceDXAttributes : public nGZSceneGraph::cEventAttributes {  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cIDeviceDX, cRefMultiThreaded>, 0x9b6c3e15, kDeviceDXDeviceEvent> mDeviceEvent;  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cIDeviceDX, cRefMultiThreaded>, 0xeb573db7, kDeviceDXDeviceRenderSceneEvent> mDeviceRenderSceneEvent;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cIDeviceDX, cRefMultiThreaded>, 0x1b637474, kDeviceDXCanvasEvent> mCanvasEvent;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cIDeviceDX, cRefMultiThreaded>, 0x3b6decd1, kDeviceDXCanvasSizeMoveEvent> mCanvasSizeMoveEvent;  // guess
+};
+
+template <>
+cAbstractBehaviorTypeT<nGZGraphic4::cIDeviceDX, cRefMultiThreaded>::tAttributeMap& cAbstractBehaviorTypeT<nGZGraphic4::cIDeviceDX, cRefMultiThreaded>::Attributes(
+    unsigned long id, const cAttributeInfo& info) {
+    RegisterAttributes<cDeviceDXAttributes>();
+    static tAttributeMap sAttributes(InheritedDeviceDXAttributes());
+    if (id) sAttributes[id] = cAttributeInfo(info);
+    return sAttributes;
+}
 }

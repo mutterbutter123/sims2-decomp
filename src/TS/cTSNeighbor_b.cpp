@@ -401,13 +401,13 @@ cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
 class cTSNeighbor;
 
-class cTSAttributeWriter {  // guess
+class cTSLearnedBehaviors {
 public:
-    cTSAttributeWriter();
-    ~cTSAttributeWriter();
+    cTSLearnedBehaviors();
+    virtual ~cTSLearnedBehaviors();
     void SetNeighbor(cTSNeighbor* neighbor);  // guess
     void Run(int a, int b, int c);  // guess
-    char mUnknown[0xc];
+    char mUnknown04[8];
 };
 
 template <class T>
@@ -775,9 +775,9 @@ bool cTSNeighbor::GetRatioB(short id, float* out) {
 }
 
 void cTSNeighbor::WriteAttributes(int a, int b, int c) {
-    cTSAttributeWriter writer;
-    writer.SetNeighbor(this);
-    writer.Run(a, b, c);
+    cTSLearnedBehaviors behaviors;
+    behaviors.SetNeighbor(this);
+    behaviors.Run(a, b, c);
 }
 
 uint32 cTSNeighbor::GetNeighborVacationValue(int which) {

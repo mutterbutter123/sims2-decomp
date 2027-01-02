@@ -745,16 +745,16 @@
  },
  {
   "total": {
-   "functions": 65147,
-   "bytes": 12179054
+   "functions": 65153,
+   "bytes": 12179042
   },
   "matched": {
-   "functions": 23160,
-   "bytes": 2022727
+   "functions": 23163,
+   "bytes": 2022958
   },
   "game": {
-   "functions": 22734,
-   "bytes": 1935882
+   "functions": 22737,
+   "bytes": 1936113
   },
   "library": {
    "functions": 426,
@@ -777,24 +777,24 @@
     "from": 17,
     "to": 64,
     "total": {
-     "functions": 16931,
-     "bytes": 641197
+     "functions": 16933,
+     "bytes": 641264
     },
     "matched": {
-     "functions": 9212,
-     "bytes": 351170
+     "functions": 9214,
+     "bytes": 351248
     }
    },
    {
     "from": 65,
     "to": 256,
     "total": {
-     "functions": 19537,
-     "bytes": 2621776
+     "functions": 19541,
+     "bytes": 2621697
     },
     "matched": {
-     "functions": 8302,
-     "bytes": 1034651
+     "functions": 8303,
+     "bytes": 1034804
     }
    },
    {
@@ -835,5 +835,98 @@
    }
   ],
   "date": "2027-01-01"
+ },
+ {
+  "total": {
+   "functions": 64795,
+   "bytes": 12179042
+  },
+  "matched": {
+   "functions": 23291,
+   "bytes": 2049225
+  },
+  "game": {
+   "functions": 22865,
+   "bytes": 1962380
+  },
+  "library": {
+   "functions": 426,
+   "bytes": 86845
+  },
+  "bands": [
+   {
+    "from": 0,
+    "to": 16,
+    "total": {
+     "functions": 16512,
+     "bytes": 156435
+    },
+    "matched": {
+     "functions": 4283,
+     "bytes": 39658
+    }
+   },
+   {
+    "from": 17,
+    "to": 64,
+    "total": {
+     "functions": 16932,
+     "bytes": 641236
+    },
+    "matched": {
+     "functions": 9241,
+     "bytes": 352593
+    }
+   },
+   {
+    "from": 65,
+    "to": 256,
+    "total": {
+     "functions": 19541,
+     "bytes": 2621705
+    },
+    "matched": {
+     "functions": 8347,
+     "bytes": 1042510
+    }
+   },
+   {
+    "from": 257,
+    "to": 1024,
+    "total": {
+     "functions": 9920,
+     "bytes": 4673651
+    },
+    "matched": {
+     "functions": 1378,
+     "bytes": 541898
+    }
+   },
+   {
+    "from": 1025,
+    "to": 4096,
+    "total": {
+     "functions": 1733,
+     "bytes": 3042090
+    },
+    "matched": {
+     "functions": 41,
+     "bytes": 66866
+    }
+   },
+   {
+    "from": 4097,
+    "to": 1073741824,
+    "total": {
+     "functions": 157,
+     "bytes": 1043925
+    },
+    "matched": {
+     "functions": 1,
+     "bytes": 5700
+    }
+   }
+  ],
+  "date": "2027-01-02"
  }
 ]

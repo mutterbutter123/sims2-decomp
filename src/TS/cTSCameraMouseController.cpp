@@ -3,6 +3,7 @@
 #include <map>
 #include <vector>
 
+#include "cTSCameraAttributes.h"
 #include "cAttributeIDList.h"
 #include "IGZUnknown.h"
 #include "cRZAllocator.h"
@@ -258,10 +259,35 @@ public:
 
 nGZEvent::cAttributeInfo gDefaultMouseAttributeInfo;  // guess
 
-void RegisterMouseAttributes();                        // guess
+extern const nGZEvent::cAttributeInfo kMouseStartRotMovement;  // guess
+extern const nGZEvent::cAttributeInfo kMouseContinueRotMovement;  // guess
+extern const nGZEvent::cAttributeInfo kMouseStartTransMovement;  // guess
+extern const nGZEvent::cAttributeInfo kMouseContinueTransMovement;  // guess
+extern const nGZEvent::cAttributeInfo kMouseStartZoomMovement;  // guess
+extern const nGZEvent::cAttributeInfo kMouseContinueZoomMovement;  // guess
+extern const nGZEvent::cAttributeInfo kMouseMouseEvent;  // guess
+
+struct cMouseAttributes : public cCameraAttributes {  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraMouseController, 0x9c17e418, kMouseStartRotMovement> mStartRotMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraMouseController, 0xbc17e41c, kMouseContinueRotMovement> mContinueRotMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraMouseController, 0x5c17e3eb, kMouseStartTransMovement> mStartTransMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraMouseController, 0x1c17e40e, kMouseContinueTransMovement> mContinueTransMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraMouseController, 0xbc17e412, kMouseStartZoomMovement> mStartZoomMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraMouseController, 0x9c17e415, kMouseContinueZoomMovement> mContinueZoomMovement;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cTSCameraMouseController, 0x1b637482, kMouseMouseEvent> mMouseEvent;  // guess
+};
+
+// Creates the entries once; their constructors fill the attribute map.
+void RegisterMouseAttributes() {  // guess
+    static bool sbRegistered = false;
+    if (!sbRegistered) {
+        sbRegistered = true;
+        static cMouseAttributes* sEntries = new cMouseAttributes();
+    }
+}
+
 cTSCameraMouseController::tAttributeMap& InheritedMouseAttributes();  // guess
 
-// Not matching yet
 cTSCameraMouseController::tAttributeMap& cTSCameraMouseController::Attributes(
     unsigned long id, const nGZEvent::cAttributeInfo& info) {
     RegisterMouseAttributes();

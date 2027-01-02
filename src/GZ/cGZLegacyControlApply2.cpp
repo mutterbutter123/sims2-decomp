@@ -200,6 +200,173 @@ void cGZLegacyControl::ApplyGenAttributes(cIGZWin* window, cGZScriptAttributes* 
     }
 }
 
+void cGZLegacyControl::ApplyButtonAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create) {
+    cRZAutoRefCount<cIGZWinBtn> button;
+    if (window->QueryInterface(0x8810, reinterpret_cast<void**>(button.AsPPObj()))) {
+        if (create) {
+            {
+                uint32 value;
+                if (FindUint32Attribute(*attributes, 0xa00, value)) button->SetBtnFlag(1, value != 0);
+                if (FindUint32Attribute(*attributes, 0xa01, value)) button->SetBtnFlag(2, value != 0);
+                if (FindUint32Attribute(*attributes, 0xa02, value)) button->SetBtnFlag(4, value != 0);
+                if (FindUint32Attribute(*attributes, 0xf00d, value)) button->SetBtnFlag(0x10, value == 0);
+                if (FindUint32Attribute(*attributes, 0xa03, value)) button->SetBtnFlag(0x20, value != 0);
+                if (FindUint32Attribute(*attributes, 0xa04, value)) button->SetBtnFlag(0x40, value != 0);
+                if (FindUint32Attribute(*attributes, 0xa05, value)) button->SetBtnFlag(0x80, value != 0);
+                if (FindUint32Attribute(*attributes, 0xa06, value)) button->SetBtnFlag(0x100, value != 0);
+                if (FindUint32Attribute(*attributes, 0xa07, value)) button->SetBtnFlag(0x200, value == 0);
+                if (FindUint32Attribute(*attributes, 0xa08, value)) button->SetBtnFlag(0x400, value == 0);
+            }
+            long style = 0;
+            {
+                uint32 type;
+                if (FindUint32Attribute(*attributes, 0xf005, type)) {
+                    switch (type) {  // the game sets the style separately for each type
+                    case 0xa00: style = 3; break;
+                    case 0xa0c: style = 3; break;
+                    case 0xa0d: style = 3; break;
+                    case 0xa0e: style = 4; break;
+                    case 0xa0f: style = 4; break;
+                    case 0xa1b: style = 4; break;
+                    case 0xa09: style = 1; break;
+                    case 0xa0a: style = 2; break;
+                    case 0xa0b: style = 2; break;
+                    }
+                }
+            }
+            cRZString fontName;
+            {
+                uint32 fontID;
+                if (FindUint32Attribute(*attributes, 0xf000, fontID)) {
+                    button->SetFontStyle(fontID);
+                    SetUint32WindowProperty(window, fontID, 0);
+                } else if (FindTextAttribute(*attributes, 0xf000, fontName)) {
+                    SetTextWindowProperty(window, fontName, 0);
+                } else {
+                    cRZString name("main9");
+                    uint32 fontStyle = GZFontSys()->GetStyle(name);
+                    button->SetFont(GZFontSys()->GetFont(fontStyle));
+                }
+            }
+            {
+                uint8 red, green, blue;
+                if (FindColorAttribute(*attributes, 0xf00f, red, green, blue)) {
+                    button->SetFontColor(0, GetGraphicSystem()->MakeColor(red, green, blue));
+                }
+                if (FindColorAttribute(*attributes, 0xf010, red, green, blue)) {
+                    button->SetFontColor(4, GetGraphicSystem()->MakeColor(red, green, blue));
+                }
+                if (FindColorAttribute(*attributes, 0xf011, red, green, blue)) {
+                    button->SetFontColor(2, GetGraphicSystem()->MakeColor(red, green, blue));
+                }
+                if (FindColorAttribute(*attributes, 0xf012, red, green, blue)) {
+                    button->SetFontColor(1, GetGraphicSystem()->MakeColor(red, green, blue));
+                }
+                if (FindColorAttribute(*attributes, 0xf013, red, green, blue)) {
+                    button->SetFontColor(5, GetGraphicSystem()->MakeColor(red, green, blue));
+                }
+                if (FindColorAttribute(*attributes, 0xf014, red, green, blue)) {
+                    button->SetFontColor(3, GetGraphicSystem()->MakeColor(red, green, blue));
+                }
+            }
+            cRZString text;
+            if (FindTextAttribute(*attributes, 0xf004, text)) {
+                uint32 commas = 0;
+                uint32 length = text.Strlen();
+                for (uint32 i = 0; i < length; i++) {
+                    if (text.c_str()[i] == ',') commas++;
+                }
+                if (commas == 1) {
+                    int x, y;
+                    // The game doesn't check how many values were read here or below.
+                    sscanf(text.c_str(), "(%d,%d)", &x, &y);
+                    button->SetGutters(x, y);
+                } else if (commas == 3) {
+                    int left, top, right, bottom;
+                    sscanf(text.c_str(), "(%d,%d,%d,%d)", &left, &top, &right, &bottom);
+                    button->SetGutters(left, top, right, bottom);
+                }
+            }
+            if (FindTextAttribute(*attributes, 0xf016, text)) {
+                uint32 first, second;
+                sscanf(text.c_str(), "{%x,%x}", &first, &second);
+                uint32 group = first;
+                uint32 instance = second;
+                cRZAutoRefCount<cIGZBuffer> image;
+                image.mPtr = LoadImageResource(first, second);  // already counted
+                if (image) {
+                    cRZRect rect = image->GetArea();
+                    button->SetStyle(style, image, &rect);
+                } else {
+                    button->SetStyle(style, 0, 0);
+                }
+                SetResourceKeyProperty(window, 0x2b343bec, cGZPersistResourceKey(0x856ddbac, group, instance));
+                SetImagePairProperty(window, group, instance, 0);
+            } else {
+                button->SetStyle(style, 0, 0);
+            }
+            {
+                uint32 alignment;
+                if (FindUint32Attribute(*attributes, 0xf015, alignment)) {
+                    switch (alignment) {
+                    case 0xf006: button->SetCaptionStyle(1); break;
+                    case 0xf007: button->SetCaptionStyle(2); break;
+                    case 0xf008: button->SetCaptionStyle(0); break;
+                    }
+                }
+            }
+            cRZString tip;
+            if (FindTextAttribute(*attributes, 0xa10, tip)) button->SetTipText(tip);
+            cRZString tipID;
+            {
+                if (FindTextAttribute(*attributes, 0xa12, tipID)) {
+                    uint32 first, second;
+                    sscanf(tipID.c_str(), "{%x,%x}", &first, &second);
+                    uint32 group = first;
+                    uint32 instance = second;
+                    cRZString localTip;
+                    if (LoadLocalizedText(group, instance, localTip)) {
+                        button->SetTipText(localTip);
+                    }
+                    SetResourceKeyProperty(window, 0x2b340ffe, cGZPersistResourceKey(0x2026960b, group, instance));
+                }
+            }
+            long x, y;
+            if (FindPairAttribute(*attributes, 0xa11, x, y)) button->SetTipPlacementOffsets(x, y);
+            {
+                uint32 placement;
+                if (FindUint32Attribute(*attributes, 0xa18, placement)) {
+                    button->SetTipPlacementType(placement);
+                } else {
+                    button->SetTipPlacementType(0x1000000);
+                }
+            }
+            cRZString sound;
+            if (FindTextAttribute(*attributes, 0xa19, sound)) {
+                uint32 first, second;
+                sscanf(sound.c_str(), "{%x,%x}", &first, &second);
+                uint32 pair[2] = {first, second};
+                window->SetProperty(0xa5be39d, new cRZVariant(pair, sizeof(pair), 0x8000));
+                button->SetSoundID(0, second);
+            } else {
+                button->SetSoundID(0, 0);
+            }
+            if (FindTextAttribute(*attributes, 0xa1a, sound)) {
+                uint32 first, second;
+                sscanf(sound.c_str(), "{%x,%x}", &first, &second);
+                uint32 pair[2] = {first, second};
+                window->SetProperty(0x4a5be2f8, new cRZVariant(pair, sizeof(pair), 0x8000));
+                button->SetSoundID(1, second);
+            } else {
+                button->SetSoundID(1, 0);
+            }
+        } else {
+            uint32 value;
+            if (FindUint32Attribute(*attributes, 0xa02, value)) button->SetBtnFlag(4, value != 0);
+        }
+    }
+}
+
 void cGZLegacyControl::ApplyTextEditAttributes(cIGZWin* window, cGZScriptAttributes* attributes, bool create) {
     cRZAutoRefCount<cIGZWinTextEdit> edit;
     if (window->QueryInterface(0x231a1c57, reinterpret_cast<void**>(edit.AsPPObj()))) {

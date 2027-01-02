@@ -191,6 +191,7 @@ public:
 
 class cTSUserToolGroundCursor : public cTSUserToolObject {
 public:
+    virtual ~cTSUserToolGroundCursor();
     virtual bool Shutdown();
 };
 

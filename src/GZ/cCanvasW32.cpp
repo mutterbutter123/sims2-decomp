@@ -3,6 +3,7 @@
 
 #include "IGZUnknown.h"
 #include "cAbstractBehaviorTypeT.h"
+#include "cAbstractBehaviorTypeTEntries.h"
 #include "cRZRect.h"
 
 // guess: class, member and method names are inferred from behaviour.
@@ -221,3 +222,34 @@ void cCanvasW32::UnlockPaint() {
 }
 
 }  // namespace nGZGraphic4
+
+namespace nGZEvent {
+template <>
+cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, cRefMultiThreaded>::tAttributeMap& cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, cRefMultiThreaded>::Attributes(
+    unsigned long id, const cAttributeInfo& info);
+
+extern const cAttributeInfo kCanvasW32CanvasEvent;  // guess
+extern const cAttributeInfo kCanvasW32CanvasSizeMoveEvent;  // guess
+extern const cAttributeInfo kCanvasW32CanvasCloseEvent;  // guess
+extern const cAttributeInfo kCanvasW32MouseEvent;  // guess
+extern const cAttributeInfo kCanvasW32KeyEvent;  // guess
+extern const cAttributeInfo kCanvasW32PostedMsgEvent;  // guess
+
+struct cCanvasW32Attributes : public nGZSceneGraph::cEventAttributes {  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, cRefMultiThreaded>, 0x1b637474, kCanvasW32CanvasEvent> mCanvasEvent;  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, cRefMultiThreaded>, 0x3b6decd1, kCanvasW32CanvasSizeMoveEvent> mCanvasSizeMoveEvent;  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, cRefMultiThreaded>, 0xed016522, kCanvasW32CanvasCloseEvent> mCanvasCloseEvent;  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, cRefMultiThreaded>, 0x1b637482, kCanvasW32MouseEvent> mMouseEvent;  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, cRefMultiThreaded>, 0x5b63748b, kCanvasW32KeyEvent> mKeyEvent;  // guess
+    nGZSceneGraph::cAttributeEntry<cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, cRefMultiThreaded>, 0x278fdc1f, kCanvasW32PostedMsgEvent> mPostedMsgEvent;  // guess
+};
+
+template <>
+cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, cRefMultiThreaded>::tAttributeMap& cAbstractBehaviorTypeT<nGZGraphic4::cICanvasW32, cRefMultiThreaded>::Attributes(
+    unsigned long id, const cAttributeInfo& info) {
+    RegisterAttributes<cCanvasW32Attributes>();
+    static tAttributeMap sAttributes(cEventBehaviorTraits::Attributes());
+    if (id) sAttributes[id] = cAttributeInfo(info);
+    return sAttributes;
+}
+}

@@ -56,7 +56,6 @@ public:
     cSpotMap mMap;      // 0x80, guess
 };
 
-// Not matching yet
 cSpotLight::~cSpotLight() {}
 
 void cSpotLight::CopyTo(cSpotLight* copy, uint32 mode) {

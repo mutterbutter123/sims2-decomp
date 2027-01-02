@@ -183,6 +183,8 @@ cTSUIThumbnailFactoryObject::cTSUIThumbnailFactoryObject() {}
 
 cTSUIThumbnailFactorySimHeadShadow::cTSUIThumbnailFactorySimHeadShadow() {}
 
+cTSUIThumbnailFactorySimHeadShadow::~cTSUIThumbnailFactorySimHeadShadow() {}
+
 cITSUIThumbnailFactory* CreateTSUIThumbnailFactoryObject() {  // guess
     return new cTSUIThumbnailFactoryObject;
 }

@@ -296,7 +296,7 @@ public:
     virtual void SetLowPassLevel(float value);   // guess
     virtual void SetHighPassLevel(float value);  // guess
     virtual void SetRoomAndLevel(uint32 room, long level);  // guess
-    virtual void Snd26();
+    virtual void Snd26(bool flag);  // guess
     virtual void SetPlaylist(cIGZUnknown* playlist);  // guess
     virtual void SetDataSource(cIGZUnknown* source);  // guess
     virtual void Snd29();
@@ -1250,7 +1250,6 @@ void cTSAudioSoundManager::UpdateAllSounds(long elapsed) {
     mUpdateDepth--;
 }
 
-// Not matching yet
 void cTSAudioSoundManager::FadeMasterVolume(float volume, float time) {
     if (mQueue) {
         uint32 thread;
@@ -1689,6 +1688,20 @@ bool cTSAudioSoundManager::HandleSetSoundPosition(uint32 id, const cVector3& pos
     return true;
 }
 
+void cTSAudioSoundManager::HandlePlaceSound(uint32 id, const cVector3& position,
+                                            const cVector3& direction, uint32 room, long level,
+                                            bool flag) {
+    std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
+    if (it == mSoundMap.end()) return;
+    cAutoPtr<cIGZSnd> sound(it->second);
+    sound->SetPosition(position);
+    if (sound->TestFlag(2)) {
+        sound->SetDirection(direction);
+    }
+    sound->SetRoomAndLevel(room, level);
+    sound->Snd26(flag);
+}
+
 bool cTSAudioSoundManager::HandleSetSoundVolume(uint32 id, float volume, float time) {
     std::unordered_map<uint32, cIGZSnd*>::iterator it = mSoundMap.find(id);
     if (it == mSoundMap.end()) return false;
@@ -1831,7 +1844,6 @@ bool cTSAudioSoundManager::OnSetLowPassLevel(cITSAudioEvent* event) {
     return true;
 }
 
-// Not matching yet
 bool cTSAudioSoundManager::OnFadeMasterVolume(cITSAudioEvent* event) {
     HandleFadeMasterVolume(event->GetFloat(0x0bd63084), event->GetFloat(0x8bd63940));
     return false;
@@ -2417,7 +2429,6 @@ void cTSAudioSoundManager::Set38(long value) {
     mUnknown38 = value;
 }
 
-// Not matching yet
 bool cTSAudioSoundManager::DoEvent(cIGZSndEventStd* sndEvent) {
     switch (sndEvent->GetEventID()) {
     case 1: {
