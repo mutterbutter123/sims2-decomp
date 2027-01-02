@@ -235,7 +235,9 @@ cIGZUnknown* cBoneDataExtension::Create() {
 // The small 0x50-byte cFrameCache of nGZSceneGraph (a different class from the large
 // cFrameCache in cSceneFactories.cpp; the game reuses the name). Its factory has no
 // exception frame and tail-calls the constructor, so the constructor is defined here
-// instead of being an external call.
+// instead of being an external call. The new factory is added alongside the existing
+// factories of this file; none of the existing units, bindings or addresses are
+// touched, and the large cFrameCache stays in cSceneFactories.cpp as it was.
 class cFrameCache : public cIGZUnknown {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
