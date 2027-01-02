@@ -232,6 +232,41 @@ cIGZUnknown* cBoneDataExtension::Create() {
     return static_cast<cIBoneDataExtension*>(new cBoneDataExtension);
 }
 
+// The small 0x50-byte cFrameCache of nGZSceneGraph (a different class from the large
+// cFrameCache in cSceneFactories.cpp; the game reuses the name). Its factory has no
+// exception frame and tail-calls the constructor, so the constructor is defined here
+// instead of being an external call.
+class cFrameCache : public cIGZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    static cIGZUnknown* Create();  // guess
+
+protected:
+    cFrameCache();  // guess: protected so it does not share the large class's ctor name
+
+private:
+    char mUnknown[0x4c];  // guess: only the size is known (0x50 total)
+};
+
+// The game defines this constructor out-of-line; Create tail-calls it. The constructor
+// is defined in this translation unit so its mangled name does not collide with the
+// large cFrameCache's constructor in symbols.json.
+// Not matching yet
+cFrameCache::cFrameCache() {
+    // guess: the game's constructor zeroes the object and sets the field at +0xc to 2.
+    for (uint32 i = 0; i < 0x4c; i += 4) {
+        *reinterpret_cast<uint32*>(mUnknown + i) = 0;
+    }
+    *reinterpret_cast<uint32*>(mUnknown + 8) = 2;
+}
+
+cIGZUnknown* cFrameCache::Create() {
+    cFrameCache* cache = new cFrameCache;
+    return cache;
+}
+
 }  // namespace nGZSceneGraph
 
 // Type records: each class returns its name, resource ID and version.
