@@ -5,6 +5,7 @@
 #include <string>
 
 // Adds one effect of the group to the group that is being read.
+// Not matching yet
 void cTSEffectsParser::AddGroupEffect(cICommandArguments* arguments, const char* name, int type, uint32 flags) {
     cTSEffectComponent component;  // guess
 
