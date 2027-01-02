@@ -22,6 +22,7 @@ namespace nGZSceneGraph {
 class cAnimatedTextureMatrix {
 public:
     cAnimatedTextureMatrix();
+    static cIGZUnknown* Create();  // guess
     virtual void Apply(cMatrixApplyContext* context, float unused);
     virtual void Slot12(cMatrixApplyContext* context, float unused);
     virtual void SetRotation(float a, float b, float c, float d, uint32 e);
@@ -50,7 +51,77 @@ public:
 };
 
 // Not matching yet
-cAnimatedTextureMatrix::cAnimatedTextureMatrix() {}
+cAnimatedTextureMatrix::cAnimatedTextureMatrix() {
+    // Base-class part: the game's chain zeroes these first.
+    mPad04[0] = 0;
+    mPad04[1] = 0;
+    mPad04[2] = 0;
+    mPad04[3] = 0;
+    mPad04[4] = 0;
+    mPad04[5] = 0;
+    mPad04[6] = 0;
+    mPad04[7] = 0;
+    mPad04[8] = 0;
+    mPad04[9] = 0;
+    mPad04[10] = 0;
+    mPad04[11] = 0;
+    mUnknown10[0] = 0;
+    mUnknown10[1] = 0;
+    mUnknown10[2] = 0;
+    mUnknown10[3] = 0;
+    mUnknown10[4] = 0;
+    mUnknown10[5] = 0;
+    mUnknown10[6] = 0;
+    mUnknown10[7] = 0;
+
+    mField18 = 0.0f;
+    mField1c = 0.0f;
+    mField20 = 0.0f;
+    mField24 = 1.0f;
+    mField28 = 1;
+    mUnknown2c[0] = 0;
+    mUnknown2c[1] = 0;
+    mUnknown2c[2] = 0;
+    mUnknown2c[3] = 0;
+    mUnknown2c[4] = 0;
+    mUnknown2c[5] = 0;
+    mUnknown2c[6] = 0;
+    mUnknown2c[7] = 0;
+    mUnknown2c[8] = 0;
+    mUnknown2c[9] = 0;
+    mUnknown2c[10] = 0;
+    mUnknown2c[11] = 0;
+    mUnknown2c[12] = 0;
+    mUnknown2c[13] = 0;
+    mUnknown2c[14] = 0;
+    mUnknown2c[15] = 0;
+    mUnknown2c[16] = 0;
+    mUnknown2c[17] = 0;
+    mUnknown2c[18] = 0;
+    mUnknown2c[19] = 0;
+    mUnknown2c[20] = 0;
+    mUnknown2c[21] = 0;
+    mUnknown2c[22] = 0;
+    mUnknown2c[23] = 0;
+    mUnknown2c[24] = 0;
+    mUnknown2c[25] = 0;
+    mUnknown2c[26] = 0;
+    mUnknown2c[27] = 0;
+    mField48 = 0.0f;
+    mField4c = 0.0f;
+    mField50.x = 0.0f;
+    mField50.y = 0.0f;
+    mField58.x = 0.0f;
+    mField58.y = 0.0f;
+    mField60 = 0;
+    mField64.x = 1.0f;
+    mField64.y = 1.0f;
+}
+
+// guess: static factory
+cIGZUnknown* cAnimatedTextureMatrix::Create() {
+    return reinterpret_cast<cIGZUnknown*>(new cAnimatedTextureMatrix);
+}
 
 void cAnimatedTextureMatrix::Apply(cMatrixApplyContext* context, float unused) {
     SetTextureTransform(context->mTarget, context->mTime);
