@@ -94,3 +94,16 @@ What we have learned about turning this game's machine code back into C++ that c
 
 - `CONFLICT` means the bytes match but a name points to two addresses, so the source is still wrong. It doesn't count.
 - If two functions of the same shape both fail, check that their addresses aren't swapped.
+
+## When a match seems impossible
+
+Check these before you decide that the compiler can't produce the game's code. Over 23,000 functions already match with it.
+
+- **Wrong profile.** This is the most common cause. Try the other profiles in the [table](../CONTRIBUTING.md#match-a-function), above all `cpp_ob1` and `cpp_size_ob1`. Signs of a wrong one: a string or container helper is called in the game but inlined in yours, `__EH_prolog` appears on one side only, or whole functions use different registers.
+- **A different type.** `std::string` or a container written out by hand rarely matches. Use the real one, and check its element type. A swap or copy that differs often means another member type.
+- **A missing name.** A virtual table (`??_7`, `??_8`) or function without a recorded name doesn't prevent a match. `python tools/ts2.py add` takes the address from the game's code and records it.
+- **A name that is already taken.** If `add` says "name already used at another address", one of the two is wrong. See which virtual table the function stores and which base destructor it calls. Report a wrong recorded name in an issue.
+- **Wrong size.** If the function seems to start or end in the wrong place, report the boundary in an issue and choose another function.
+- **An old copy.** "Lost match" errors, missing files and wrong boundaries often come from an outdated checkout. Merge current upstream main first, then look again.
+
+If none of these helps after about five attempts, leave the function out. Say what differed, without copying disassembly.

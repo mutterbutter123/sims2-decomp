@@ -175,6 +175,7 @@ public:
 
 class cTSUserToolGroundCursor : public cTSUserToolGroundBased {
 public:
+    virtual ~cTSUserToolGroundCursor();
     virtual bool Shutdown();
 
     uint32 mUnknown64;

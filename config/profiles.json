@@ -4,6 +4,7 @@
  "cpp": ["/nologo", "/c", "/w", "/MT", "/O2", "/GS-", "/EHsc", "/DNDEBUG", "/D_CRT_SECURE_NO_WARNINGS"],
  "cpp_ob1": ["/nologo", "/c", "/w", "/MT", "/O2", "/Ob1", "/GS-", "/EHsc", "/DNDEBUG", "/D_CRT_SECURE_NO_WARNINGS"],
  "cpp_size": ["/nologo", "/c", "/w", "/MT", "/O1", "/Oi", "/GS-", "/EHsc", "/DNDEBUG", "/D_CRT_SECURE_NO_WARNINGS"],
+ "cpp_size_ob1": ["/nologo", "/c", "/w", "/MT", "/O1", "/Oi", "/Ob1", "/GS-", "/EHsc", "/DNDEBUG", "/D_CRT_SECURE_NO_WARNINGS"],
  "cpp_size_noeh": ["/nologo", "/c", "/w", "/MT", "/O1", "/Oi", "/GS-", "/DNDEBUG", "/D_CRT_SECURE_NO_WARNINGS"],
  "cpp_size_noeh_fp": ["/nologo", "/c", "/w", "/MT", "/O1", "/Oy-", "/GS-", "/DNDEBUG", "/D_CRT_SECURE_NO_WARNINGS"]
 }

@@ -1,5 +1,6 @@
 #include <map>
 
+#include "cTSCameraAttributes.h"
 #include "cAttributeIDList.h"
 #include "IGZUnknown.h"
 #include "cIGZMessage2.h"
@@ -208,6 +209,10 @@ public:
     virtual void SetCOI(const cVector3& coi);
     virtual void ResetCameraCOIOffset(nGZSceneGraph::cIViewerRefNode* viewer);
 
+    typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
+    static tAttributeMap& Attributes(unsigned long id = 0,
+                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
+
     cVector3 mCOIOffset;              // guess
     cVector3 mCOI;                    // guess
     int mUnknown70[5];                // guess
@@ -249,8 +254,48 @@ cTSCameraMayaController::cTSCameraMayaController() {}
 
 nGZEvent::cAttributeInfo gDefaultMayaAttributeInfo;  // guess
 
-void RegisterMayaAttributes();  // guess
-cTSCameraMayaController::tAttributeMap& InheritedMayaAttributes();  // guess
+extern const nGZEvent::cAttributeInfo kMayaStartRotMovement;  // guess
+extern const nGZEvent::cAttributeInfo kMayaContinueRotMovement;  // guess
+extern const nGZEvent::cAttributeInfo kMayaStartTransMovement;  // guess
+extern const nGZEvent::cAttributeInfo kMayaContinueTransMovement;  // guess
+extern const nGZEvent::cAttributeInfo kMayaStartZoomMovement;  // guess
+extern const nGZEvent::cAttributeInfo kMayaContinueZoomMovement;  // guess
+extern const nGZEvent::cAttributeInfo kMayaMouseEvent;  // guess
+
+extern const nGZEvent::cAttributeInfo kMayaReset;  // guess
+
+// This file has its own copy of the attributes of the mouse controller.
+struct cMayaMouseAttributes : public cCameraAttributes {  // guess
+    cMayaMouseAttributes();
+
+    nGZSceneGraph::cAttributeEntry<cTSCameraMouseController, 0x9c17e418, kMayaStartRotMovement> mStartRotMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraMouseController, 0xbc17e41c, kMayaContinueRotMovement> mContinueRotMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraMouseController, 0x5c17e3eb, kMayaStartTransMovement> mStartTransMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraMouseController, 0x1c17e40e, kMayaContinueTransMovement> mContinueTransMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraMouseController, 0xbc17e412, kMayaStartZoomMovement> mStartZoomMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraMouseController, 0x9c17e415, kMayaContinueZoomMovement> mContinueZoomMovement;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cTSCameraMouseController, 0x1b637482, kMayaMouseEvent> mMouseEvent;  // guess
+};
+
+cMayaMouseAttributes::cMayaMouseAttributes() {}
+
+struct cMayaAttributes : public cMayaMouseAttributes {  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraMayaController, 0x0afc791d, kMayaReset> mReset;  // guess
+};
+
+// Creates the entries once; their constructors fill the attribute map.
+void RegisterMayaAttributes() {  // guess
+    static bool sbRegistered = false;
+    if (!sbRegistered) {
+        sbRegistered = true;
+        static cMayaAttributes* sEntries = new cMayaAttributes();
+    }
+}
+
+// Not matching yet
+inline cTSCameraMouseController::tAttributeMap& InheritedMayaAttributes() {  // guess
+    return cTSCameraMouseController::Attributes();
+}
 
 // Not matching yet
 cTSCameraMayaController::tAttributeMap& cTSCameraMayaController::Attributes(

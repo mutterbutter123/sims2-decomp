@@ -1,5 +1,6 @@
 #include <map>
 
+#include "cTSCameraAttributes.h"
 #include "cAttributeIDList.h"
 #include "IGZUnknown.h"
 #include "cGZMessage.h"
@@ -149,9 +150,17 @@ public:
     virtual void Behavior09(uint32, uint32, uint32);
     virtual void Behavior10();
     virtual void Behavior11();
+    virtual uint32 NumAttributes();
 
     uint32 mRefCount;  // guess
 };
+
+template <class T, class Ref>
+uint32 cAbstractBehaviorTypeT<T, Ref>::NumAttributes() {
+    return cEventBehaviorTraits::Attributes().size();
+}
+
+template uint32 cAbstractBehaviorTypeT<cGenericControllerV, cRefSingleThreaded>::NumAttributes();
 }
 
 class cTSCameraGenericController
@@ -285,14 +294,54 @@ cTSCameraSmoothFirstPersonController::~cTSCameraSmoothFirstPersonController() {}
 
 nGZEvent::cAttributeInfo gDefaultSmoothFPAttributeInfo;  // guess
 
-void RegisterSmoothFPAttributes();  // guess
-cTSCameraSmoothFirstPersonController::tAttributeMap& InheritedSmoothFPAttributes();  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPMouseEvent;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPKeyEvent;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPCanvasEvent;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPAxis1;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPAxis2;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPAxis7;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPStartTransMovement;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPContinueTransMovement;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPStartRotMovement;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPContinueRotMovement;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPEndRotMovement;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPSavePosition;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPRestorePosition;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPRestorePositionWithoutInterpolation;  // guess
+extern const nGZEvent::cAttributeInfo kSmoothFPViewerUpdated;  // guess
 
-// Not matching yet
+struct cSmoothFPAttributes : public nGZSceneGraph::cEventAttributes {  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cTSCameraSmoothFirstPersonController, 0x1b637482, kSmoothFPMouseEvent> mMouseEvent;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cTSCameraSmoothFirstPersonController, 0x5b63748b, kSmoothFPKeyEvent> mKeyEvent;  // guess
+    nGZSceneGraph::cObservedAttributeEntry<cTSCameraSmoothFirstPersonController, 0x1b637474, kSmoothFPCanvasEvent> mCanvasEvent;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothFirstPersonController, 0xbb6c7808, kSmoothFPAxis1> mAxis1;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothFirstPersonController, 0x3b6c780f, kSmoothFPAxis2> mAxis2;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothFirstPersonController, 0xdb6600d0, kSmoothFPAxis7> mAxis7;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothFirstPersonController, 0x5c17e3eb, kSmoothFPStartTransMovement> mStartTransMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothFirstPersonController, 0x1c17e40e, kSmoothFPContinueTransMovement> mContinueTransMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothFirstPersonController, 0x9c17e418, kSmoothFPStartRotMovement> mStartRotMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothFirstPersonController, 0xbc17e41c, kSmoothFPContinueRotMovement> mContinueRotMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothFirstPersonController, 0xcbc63aab, kSmoothFPEndRotMovement> mEndRotMovement;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothFirstPersonController, 0xebbd1a55, kSmoothFPSavePosition> mSavePosition;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothFirstPersonController, 0x4bbd1a98, kSmoothFPRestorePosition> mRestorePosition;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothFirstPersonController, 0xedd2f89e, kSmoothFPRestorePositionWithoutInterpolation> mRestorePositionWithoutInterpolation;  // guess
+    nGZSceneGraph::cAttributeEntry<cTSCameraSmoothFirstPersonController, 0xeb0ec49a, kSmoothFPViewerUpdated> mViewerUpdated;  // guess
+};
+
+// Creates the entries once; their constructors fill the attribute map.
+void RegisterSmoothFPAttributes() {  // guess
+    static bool sbRegistered = false;
+    if (!sbRegistered) {
+        sbRegistered = true;
+        static cSmoothFPAttributes* sEntries = new cSmoothFPAttributes();
+    }
+}
+
+
 cTSCameraSmoothFirstPersonController::tAttributeMap& cTSCameraSmoothFirstPersonController::Attributes(
     unsigned long id, const nGZEvent::cAttributeInfo& info) {
     RegisterSmoothFPAttributes();
-    static tAttributeMap sAttributes(InheritedSmoothFPAttributes());
+    static tAttributeMap sAttributes(nGZEvent::cEventBehaviorTraits::Attributes());
     if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
     return sAttributes;
 }

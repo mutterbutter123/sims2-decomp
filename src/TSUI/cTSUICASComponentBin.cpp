@@ -180,7 +180,8 @@ public:
     virtual void Primary27(); virtual void Primary28(); virtual void Primary29(); virtual void Primary30();
     virtual void Primary31(); virtual void Primary32(); virtual void Primary33(); virtual void Primary34();
     virtual void Primary35(); virtual void Primary36(); virtual void Primary37(); virtual void Primary38();
-    virtual void Primary39(); virtual void Primary40(); virtual void Primary41(); virtual void Primary42();
+    virtual cIGZWin* FindChildByID(uint32 id);  // guess, slot 39
+    virtual void Primary40(); virtual void Primary41(); virtual void Primary42();
     virtual void Primary43(); virtual void Primary44(); virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess, slot 45
     virtual void Primary46();
     virtual void Primary47(); virtual void Primary48(); virtual void Primary49(); virtual void Primary50();
@@ -260,7 +261,7 @@ public:
     cViewHolder mView;  // guess, 0x2b8
     char mUnknown2bc[4];  // guess
     bool mUnknown2c0;  // guess
-    char mUnknown2c1[7];  // guess: only the total size is known
+    bool mUnknown2c1[7];  // guess: only the total size is known
 };
 
 bool cTSUICASComponentBin::Close() {
@@ -323,7 +324,34 @@ void cTSUICASComponentBin::SetShowsWholeSims(bool whole) {
     SetItemsChanged(true);
 }
 
+void cTSUICASComponentBin::UpdateAcceptButton() {
+    cIGZWin* acceptButton = FindChildByID(0x4c6ca66d);  // guess: accept button window id
+    if (acceptButton)
+        acceptButton->SetFlag(2, mUnknown2c1[0]);  // guess: flag 2 is the accept-button state
+}
+
 // Not matching yet
 cTSUICASComponentBin::~cTSUICASComponentBin() {}
+
+const char* CategoryIdToText(int id);  // guess: declared here, defined below
+
+// Not matching yet
+const char* CategoryIdToText(int id) {
+    // The game's codegen checks the ids in this exact order; keep it that way.
+    if (id == 1) return "Casual1";
+    if (id == 2) return "Casual2";
+    if (id == 4) return "Casual3";
+    if (id == 8) return "Swim";
+    if (id == 16) return "Sleep";
+    if (id == 32) return "Formal";
+    if (id == 0x40) return "Underwear";
+    if (id == 0x80) return "Naked";
+    if (id == 0x100) return "Maternity";
+    if (id == 0x200) return "Gym";
+    if (id == 0x400) return "TryOn";
+    if (id == 0x800) return "NakedOverlay";
+    if (id == 0x1000) return "Outerwear";
+    return 0;
+}
 
 }  // namespace nTSUICAS

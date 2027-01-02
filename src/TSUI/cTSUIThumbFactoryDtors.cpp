@@ -137,9 +137,15 @@ cITSUIThumbnailFactory* cTSUIThumbnailFactoryWallPattern::Create() {
 
 cTSUIThumbnailFactoryTerrainPattern::cTSUIThumbnailFactoryTerrainPattern() {}
 
+cTSUIThumbnailFactoryTerrainPattern::~cTSUIThumbnailFactoryTerrainPattern() {}
+
 cTSUIThumbnailFactoryRoofPattern::cTSUIThumbnailFactoryRoofPattern() {}
 
+cTSUIThumbnailFactoryRoofPattern::~cTSUIThumbnailFactoryRoofPattern() {}
+
 cTSUIThumbnailFactoryModularStairs::cTSUIThumbnailFactoryModularStairs() {}
+
+cTSUIThumbnailFactoryModularStairs::~cTSUIThumbnailFactoryModularStairs() {}
 
 cTSUIThumbnailFactoryFloorPattern::cTSUIThumbnailFactoryFloorPattern() {}
 
@@ -176,6 +182,8 @@ cTSUIThumbnailFactoryAwning::~cTSUIThumbnailFactoryAwning() {}
 cTSUIThumbnailFactoryObject::cTSUIThumbnailFactoryObject() {}
 
 cTSUIThumbnailFactorySimHeadShadow::cTSUIThumbnailFactorySimHeadShadow() {}
+
+cTSUIThumbnailFactorySimHeadShadow::~cTSUIThumbnailFactorySimHeadShadow() {}
 
 cITSUIThumbnailFactory* CreateTSUIThumbnailFactoryObject() {  // guess
     return new cTSUIThumbnailFactoryObject;

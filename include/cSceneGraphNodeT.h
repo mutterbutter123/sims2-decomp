@@ -223,6 +223,7 @@ public:
     void Draw(cIViewerRefNodeBase* node, uint32, uint32);           // guess
     void SetUnknowna8(cIGZUnknown* object);                         // guess
     void SetUnknowna4(cIGZUnknown* object);                         // guess
+    void SetSceneNode(cIViewerRefNodeBase* node, cIViewerRefNodeBase* sceneNode);  // guess
     void SetBoundAndPlane(cIViewerRefNodeBase* node, uint32, uint32, uint32);  // guess
 
     char mUnknown70[0x34];                    // 0x70, guess

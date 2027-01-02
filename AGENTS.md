@@ -62,6 +62,7 @@ Without it, stop and ask before the first public step.
    Check sibling source files before adding a method. Keep one definition per signature, including
    table-emission stubs and defaulted destructors. Share declarations. Never split files to prevent
    inlining. Remove unused files and address preflight warnings before pushing.
+   If a match seems impossible, go through the last section of [the matching notes](docs/matching-notes.md#when-a-match-seems-impossible) first.
    Stop after about five unsuccessful attempts on a function and leave it out.
    Report findings in words, never with instructions or bytes from the game.
 6. Before submission, merge upstream main and run `python tools/tidy.py`. It removes classes nothing uses, wrong

@@ -26,6 +26,7 @@ class cITSTextureRecipeImageData : public cIGZUnknown {};
 
 class cTSTextureRecipeImageData : public cImageData, public cITSTextureRecipeImageData {
 public:
+    cTSTextureRecipeImageData(bool);  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -35,6 +36,7 @@ public:
     virtual uint32 Pitch(uint32 level);   // guess
     virtual uint32 DataSize();            // guess
     virtual cColorARGB PixelARGB(uint32 x, uint32 y, uint32 level);  // guess
+    static cIGZUnknown* Create();  // guess
 
     uint32 mUnknown6C[11];  // guess
     uint32 mWidth;          // guess
@@ -42,7 +44,12 @@ public:
     uint32 mPitch;          // guess
     uint32 mUnknownA4[7];   // guess
     std::vector<unsigned char> mData;  // guess
+    uint32 mUnknownCC[5];              // guess
 };
+
+cIGZUnknown* cTSTextureRecipeImageData::Create() {
+    return static_cast<cImageData*>(new cTSTextureRecipeImageData(true));
+}
 
 bool cTSTextureRecipeImageData::QueryInterface(uint32 id, void** out) {
     switch (id) {

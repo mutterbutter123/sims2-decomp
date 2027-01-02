@@ -37,16 +37,16 @@ class cIEventManager;  // guess
 class cRefSingleThreaded {
 public:
     template <class N>
-    static int Add(N& count, int amount);  // guess
+    static inline int Add(N& count, int amount);  // guess
     template <class N>
-    static void SetTopBit(N& count, bool set);  // guess
+    static inline void SetTopBit(N& count, bool set);  // guess
 };
 class cRefMultiThreaded {
 public:
     template <class N>
-    static int Add(N& count, int amount);  // guess
+    static inline int Add(N& count, int amount);  // guess
     template <class N>
-    static void SetTopBit(N& count, bool set);  // guess
+    static inline void SetTopBit(N& count, bool set);  // guess
 };
 
 // Slot 5 passes an event to every listener, slot 6 asks every listener.
@@ -108,7 +108,7 @@ public:
     virtual void ObjectGraphNode23();
     virtual void ObjectGraphNode24();
     virtual bool IsKindOf(uint32 id);  // guess
-    virtual void ObjectGraphNode26();
+    virtual void ObjectGraphNode26(cIObjectGraphNode* node, uint32 flag);  // guess
     virtual void ObjectGraphNode27();
     virtual void ObjectGraphNode28();
 };

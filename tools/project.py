@@ -22,7 +22,8 @@ TOOLCHAIN = pathlib.Path(os.environ.get("TS2_TOOLCHAIN") or local("toolchain") o
 
 
 # Existing files may only move between these settings, and only if they keep every match and gain some.
-SWITCHES = {("cpp", "cpp_ob1")}
+# They may drop a standard library function that another file still records (see spare).
+SWITCHES = {("cpp", "cpp_ob1"), ("cpp_size", "cpp_size_ob1")}
 
 
 def load(name):
@@ -86,3 +87,12 @@ def compile_unit(source, unit):
 def library_name(name):
     """Standard library functions, and the engine's allocator for standard containers."""
     return "@std@@" in name or re.match(r"\?\w+@\?\$cRZAllocator@", name) is not None
+
+
+def spare(path, functions, units):
+    """The standard library functions among a file's records that another file in units still records at the same address.
+    Identical library functions share one address, so the other file may record it under another library name."""
+    # The function itself belongs to std, not just one of its arguments.
+    library = lambda name: re.search("@std@@([A-Z][AB]E|[CKSY]A)", name)
+    others = {a for p, u in units.items() if p != path for n, a in u["functions"].items() if library(n)}
+    return {n for n, a in functions.items() if library(n) and a in others}
