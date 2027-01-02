@@ -44723,6 +44723,14 @@
   },
   "profile": "cpp_ob1"
  },
+ "src/sg/cViewerRefNodeBaseImpl.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetBoundBoxIn@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAE?AUcBoundingBox@2@PAVcIViewerRefNodeBase@2@I@Z": "a0ae0db0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cViewerRefNodeT.cpp": {
   "category": "game",
   "functions": {
