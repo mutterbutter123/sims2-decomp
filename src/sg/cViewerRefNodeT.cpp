@@ -9,6 +9,10 @@ bool cViewerRefNodeBaseImpl::IsKindOf(uint32 id) {
     return id == 0xc0c0c0b || cRenderableNodeImpl::IsKindOf(id);
 }
 
+cResourceTypeInfo cViewerRefNodeImpl::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cViewerRefNode"), 0xdca76dbb, 14);
+}
+
 bool cViewerRefNodeImpl::IsKindOf(uint32 id) {
     return id == 0x5ca76db6 || cViewerRefNodeBaseImpl::IsKindOf(id);
 }
