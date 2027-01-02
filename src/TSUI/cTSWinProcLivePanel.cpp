@@ -837,6 +837,11 @@ public:
     virtual cITSWinProcPopup* AsPopup();  // guess
 };
 
+class cITSWinProcSimPopup : public cIGZUnknown {  // guess
+public:
+    virtual cITSWinProcPopup* AsPopup();  // guess
+};
+
 class cTSWinProcLTAScorePopup : public cTSWinProcPopup, public cITSWinProcLTAScorePopup {
 public:
     cTSWinProcLTAScorePopup(uint32 scriptID);
@@ -987,8 +992,14 @@ public:
     void HideMoodPopup();                                // guess
     void HideSimPopup();                                 // guess
     void UpdateAgeState();                               // guess
+    cIGZWin* ShownLeftEnd();                             // guess
+    uint32 GetSubPanelClassId(long index);               // guess
+    uint32 GetSubPanelWindowId(long index);              // guess
+    void ShowWantsFrame(bool show);                      // guess
 
-    uint32 mUnknownbc[47];                  // guess
+    uint32 mUnknownbc[42];                  // guess
+    cWinPtr<cITSWinProcSimPopup> mSimPopup;  // guess
+    uint32 mUnknown168[4];                  // guess
     cWinPtr<cITSWinProcAspirationScorePopup> mInfluencePopup;  // guess
     cWinPtr<cITSWinProcInfluenceScorePopup> mMoodPopup;        // guess
     cWinPtr<cITSWinProcLTAScorePopup> mAspirationPopup;        // guess
@@ -1479,6 +1490,79 @@ void cTSWinProcLivePanel::HideInfluencePopup() {
 
 void cTSWinProcLivePanel::HideMoodPopup() {
     if (mMoodPopup) mMoodPopup->AsPopup()->Hide();
+}
+
+void cTSWinProcLivePanel::HideSimPopup() {
+    if (mSimPopup) mSimPopup->AsPopup()->Hide();
+}
+
+cIGZWin* cTSWinProcLivePanel::ShownLeftEnd() {  // guess
+    cIGZWin** window = mbPetBackground ? &mPetBackground : &mNormalBackground;
+    return *window;
+}
+
+uint32 cTSWinProcLivePanel::GetSubPanelButtonID(long index) {
+    switch (index) {
+    case 0: return 0xd8ab291;
+    case 1: return 0x17defbf5;
+    case 2: return 0x57defbf4;
+    case 3: return 0x47defbf2;
+    case 4: return 0x8b85ba4e;
+    case 5: return 0x8b85badd;
+    }
+    return 0;
+}
+
+uint32 cTSWinProcLivePanel::GetSubPanelClassId(long index) {  // guess
+    switch (index) {
+    case 0: return 0x47e17d13;
+    case 1: return 0x47e17d0e;
+    case 2: return 0x77e17d08;
+    case 3: return 0x0da73b79;
+    case 4: return 0x0d98cf24;
+    case 5: return 0xb534225f;
+    }
+    return 0;
+}
+
+uint32 cTSWinProcLivePanel::GetSubPanelWindowId(long index) {  // guess
+    switch (index) {
+    case 0: return 0x49064905;
+    case 1: return 0x49065002;
+    case 2: return 0x49065003;
+    case 3: return 0x49064820;
+    case 4: return 0x49064800;
+    case 5: return 0xc11f0009;
+    }
+    return 0;
+}
+
+void cTSWinProcLivePanel::ShowWantsFrame(bool show) {  // guess
+    if (mWantsAndFears) {
+        if (show) {
+            if (mRewardsState > 0) {
+                mRewardsState = 4;
+                HideControl(mAspirationWindow);
+                HideControl(mScoreWindow);
+                ShowControl(mRewardsWindow);
+            } else {
+                ShowControl(mAspirationWindow);
+                ShowControl(mScoreWindow);
+                HideControl(mRewardsWindow);
+            }
+        } else {
+            if (mRewardsState > 0) {
+                mRewardsState = 4;
+            }
+            HideControl(mAspirationWindow);
+            HideControl(mScoreWindow);
+            HideControl(mRewardsWindow);
+        }
+        if (mRewardsButton) {
+            mRewardsButton->Stop();
+            mRewardsButton->AsIGZWin()->HideWindow();
+        }
+    }
 }
 
 uint32 cTSWinProcLivePanel::GetAspirationCount() {
