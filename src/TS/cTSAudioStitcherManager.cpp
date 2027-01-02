@@ -57,6 +57,16 @@ public:
     virtual uint32 GetUint32(uint32 key);
 };
 
+class cTSAudioEvent : public cITSAudioEvent {  // guess
+public:
+    static void* operator new(size_t size);
+    cTSAudioEvent(uint32 id);
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    uint32 mUnknown04[12];
+};
+
 class cIGZMessage2Standard : public cIGZMessage2 {
 public:
     virtual void Standard05();
@@ -163,6 +173,8 @@ public:
 
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
+void GetCurrentThreadID(uint32& id);  // guess
+
 class cLogStream {  // guess
 public:
     cLogStream(int level, const char* file, int line);
@@ -180,7 +192,7 @@ public:
     virtual void Sys05();
     virtual void Sys06();
     virtual void Sys07();
-    virtual void Sys08();
+    virtual void PostEvent(cTSAudioEvent* event);  // guess
     virtual void Sys09();
     virtual void Sys10();
     virtual void Sys11();
@@ -204,6 +216,12 @@ public:
     virtual void Sys29();
     virtual void Sys30();
     virtual void RemoveUpdateTarget(cIGZSndUpdateTarget* target);  // guess
+    virtual void Sys32(); virtual void Sys33(); virtual void Sys34(); virtual void Sys35();
+    virtual void Sys36(); virtual void Sys37(); virtual void Sys38(); virtual void Sys39();
+    virtual void Sys40(); virtual void Sys41(); virtual void Sys42(); virtual void Sys43();
+    virtual void Sys44(); virtual void Sys45(); virtual void Sys46(); virtual void Sys47();
+    virtual void Sys48(); virtual void Sys49(); virtual void Sys50();
+    virtual uint32 GetThreadID();  // guess
 };
 
 struct cTSMessageRegistration {  // guess
@@ -216,6 +234,8 @@ class cTSAudioSoundStitcher : public cRZUnknown {  // guess
 public:
     cRZAutoRefCount<cIGZUnknown> mSoundInstance;  // guess
     bool Stop();                                  // guess
+    bool StartSound(cITSAudioEvent* event);       // guess
+    bool StopSound(uint32 id);                    // guess
     void Update(long elapsed);                    // guess
     void StopAllSounds();                         // guess: a0243716, per-stitcher stop invoked by StopAllStitchers
 };
@@ -244,8 +264,8 @@ public:
 
     cTSAudioSoundStitcherManager();
 
-    void _StartStitcher(cITSAudioEvent* event);
-    void _StopStitcher(uint32 id);
+    bool _StartStitcher(cITSAudioEvent* event);
+    bool _StopStitcher(uint32 id);
     void StopAllStitchers();
     void _StopAllStitchers();
     void StopAllSounds();
@@ -342,6 +362,37 @@ void cTSAudioSoundStitcherManager::StopAllStitchers() {
         cRZAutoRefCount<cTSAudioSoundStitcher> stitcher(*it);
         stitcher->StopAllSounds();
     }
+}
+
+void cTSAudioSoundStitcherManager::StopAllSounds() {
+    if (!mSoundSystem) return;
+    uint32 thread;
+    GetCurrentThreadID(thread);
+    if (mSoundSystem->GetThreadID() == thread) {
+        StopAllStitchers();
+    } else {
+        cRZAutoRefCount<cTSAudioEvent> event(new cTSAudioEvent(0xef3afc9));
+        mSoundSystem->PostEvent(event);
+    }
+}
+
+bool cTSAudioSoundStitcherManager::_StartStitcher(cITSAudioEvent* event) {
+    if (!event) return false;
+    std::list<cTSAudioSoundStitcher*>::iterator it = mStitchers.begin(), end = mStitchers.end();
+    while (it != end) {
+        cRZAutoRefCount<cTSAudioSoundStitcher> stitcher(*it++);
+        if (stitcher->StartSound(event)) return true;
+    }
+    return false;
+}
+
+bool cTSAudioSoundStitcherManager::_StopStitcher(uint32 id) {
+    std::list<cTSAudioSoundStitcher*>::iterator it = mStitchers.begin(), end = mStitchers.end();
+    while (it != end) {
+        cRZAutoRefCount<cTSAudioSoundStitcher> stitcher(*it++);
+        stitcher->StopSound(id);
+    }
+    return true;
 }
 
 uint32 cTSAudioSoundStitcherManager::AddRef() {

@@ -2,6 +2,7 @@
 #include <utility>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 #include "cGZMessage.h"
 #include "cIGZMessage2.h"
 #include "cIGZWin.h"
@@ -120,7 +121,12 @@ public:
     uint32 mField44[2];     // guess
     uint32 mField4c[2];     // guess
     cRZAutoRefCount<cIGZWin> mOwner;  // guess
-    char pad58[0x108];      // guess
+    cWinPtr<cIGZWin> mLeftWindow[2];  // guess
+    cWinPtr<cIGZWin> mBottomWindow[2];  // guess
+    char pad68[8];      // guess
+    cIGZWin* mPriceWindow;  // guess
+    cIGZWin* mInfoWindow;   // guess
+    char pad78[0xe8];       // guess
 };
 
 class cUIParams {  // guess
@@ -251,10 +257,10 @@ public:
     virtual void Close();  // guess
     virtual void Hide();  // guess
     virtual void Description06();
-    virtual void Description07();
-    virtual void Description08();
+    virtual bool IsVisible();  // guess
+    virtual void SetPosition(int left, int top, int width);  // guess
     virtual void Description09();
-    virtual void Description10();
+    virtual void SetArea(const cRZRect& area);  // guess
     virtual void Description11();
     virtual void Show(int flag);  // guess
 };
@@ -289,6 +295,7 @@ public:
 };
 
 bool LoadWindow(uint32 id, int parent, cIGZUnknown* proc, cIGZUnknown** out, int flags);  // guess
+void PlayCatalogSound(int a, int b, uint32 id, int c, int d);  // guess
 
 class cITSWinProcFamilyCatalog : public cIGZUnknown {  // guess
 public:
@@ -326,6 +333,7 @@ public:
     virtual uint32 GetSliderContainerImageID();
     virtual void HideDescription();
     virtual void RefreshPanel();
+    virtual void onResize();
     virtual void SetOwner(cIGZWin* owner);
     virtual cIGZWin* GetOwner();
     virtual void SetVisible(bool visible);
@@ -463,6 +471,20 @@ uint32 cTSWinProcFamilyCatalog::GetSliderContainerImageID() {
 
 void cTSWinProcFamilyCatalog::HideDescription() {
     if (mDescription) mDescription->GetWindow()->Hide();
+}
+
+void cTSWinProcFamilyCatalog::onResize() {
+    if (mDescription && mDescription->GetWindow()->IsVisible()) {
+        mDescription->GetWindow()->SetArea(mOwner->GetScreenArea());
+        if (mBottomWindow[mViewMode] && mLeftWindow[mViewMode]) {
+            int left = (int)mLeftWindow[mViewMode]->GetScreenArea().mLeft;
+            int width = mLeftWindow[mViewMode]->GetWidth();
+            int bottom = (int)mBottomWindow[mViewMode]->GetScreenArea().mBottom;
+            mDescription->GetWindow()->SetPosition(left, bottom, width);
+        }
+    }
+    if (mOwner && mOwner->GetRoot())
+        PlayCatalogSound((int)mOwner->GetRoot(), 3, 0x2c8eb4a0, 0, 0);
 }
 
 void cTSWinProcFamilyCatalog::SetOwner(cIGZWin* owner) {

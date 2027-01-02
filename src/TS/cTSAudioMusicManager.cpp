@@ -546,4 +546,8 @@ cTSAudioMusicManager* CreateAudioMusicManager() {  // guess
     return new cTSAudioMusicManager();
 }
 
+uint32 GetAudioMusicManagerClassID() {  // guess
+    return 0x0bb90bdd;
+}
+
 cTSAudioMusicManager::cTSAudioMusicManager() {}

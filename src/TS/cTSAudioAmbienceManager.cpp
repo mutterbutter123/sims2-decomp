@@ -1,4 +1,5 @@
 #include <map>
+#include "cRZString.h"
 #include "cRZAutoRefCount.h"
 
 extern "C" long AtomicAdd(long* value, long amount);
@@ -7,12 +8,14 @@ struct Vector3 {
     float x, y, z;
 };
 
+class cIGZMessage2Standard;
+
 class cIGZSndEventStd : public cIGZUnknown {
 public:
     virtual void EventUnknown03();
     virtual uint32 GetEventID();  // guess
     virtual void EventUnknown05();
-    virtual void EventUnknown06();
+    virtual cIGZMessage2Standard* GetMessage();  // guess
 };
 
 class cITSAudioEvent : public cIGZSndEventStd {  // guess
@@ -29,6 +32,8 @@ public:
     virtual void UnknownV16();
     virtual bool GetVector3(uint32 key, Vector3& value);
     virtual void SetVector3(uint32 key, const Vector3& value);
+    virtual void UnknownV19();
+    virtual bool GetString(uint32 key, cRZString& value);  // guess
 };
 
 class cTSAudioEvent : public cITSAudioEvent {
@@ -45,11 +50,26 @@ public:
 template <class T>
 class cAutoPtr {
 public:
+    cAutoPtr() : mPtr(0) {}
     cAutoPtr(T* ptr) : mPtr(ptr) {
         if (mPtr) mPtr->AddRef();
     }
     ~cAutoPtr() {
         if (mPtr) mPtr->Release();
+    }
+    cAutoPtr& operator=(T* other);
+    cAutoPtr& operator=(const cAutoPtr& other) {
+        if (&other != this) operator=(other.mPtr);
+        return *this;
+    }
+    // Lets go of the old object before a new one is received.
+    void** AsPPVoid() {
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+        return reinterpret_cast<void**>(&mPtr);
     }
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
@@ -59,7 +79,16 @@ public:
 
 class cIGZSystemService : public cIGZUnknown {
 public:
-    virtual void Service03();
+    virtual uint32 GetServiceID();
+    virtual void SetServiceID(uint32 id);
+    virtual long GetServicePriority();
+    virtual bool IsServiceRunning();
+    virtual void SetServiceRunning(bool running);
+    virtual bool Init();
+    virtual bool Shutdown();
+    virtual bool OnTick(uint32 time);
+    virtual bool OnIdle(uint32 count);
+    virtual long GetServiceTickPriority();
 };
 
 class cIGZSndEventHandler : public cIGZUnknown {
@@ -225,10 +254,23 @@ public:
     cTSSound* mPtr;
 };
 
+struct cResourceKey {  // guess
+    uint32 mType;
+    uint32 mGroup;
+    uint32 mInstance;
+    uint32 mInstanceHigh;
+};
+
+class cIGZCOM : public cIGZUnknown {
+public:
+    virtual bool GetClassObject(uint32 classID, uint32 interfaceID, void** out);
+};
+cIGZCOM* GZCOM();
+
 // Same interface as in cFreshPlayer.cpp. Only the methods used here have their real parameters.
 class cIFreshPlayer : public cIGZUnknown {
 public:
-    virtual void Player03();
+    virtual bool Load(const cResourceKey& key);  // guess
     virtual void Player04();
     virtual void Player05();
     virtual void Player06();
@@ -257,17 +299,20 @@ public:
     virtual bool SetDivisionCenter(long x, long z);   // guess
     virtual void Player30();
     virtual void Player31();
-    virtual void Player32();
-    virtual void Player33();
+    virtual void SetDivisionEnabled(uint32 x, uint32 z, bool enabled);  // guess
+    virtual void SetDivisionPosition(uint32 x, uint32 z, long positionX, long positionY,
+                                     long positionZ);  // guess
     virtual void Player34();
     virtual void Player35();
     virtual void SetExternalSoundSystemInterface(cIExternalSoundSystem* system, long unknown);
 };
 
 struct cFreshnessScore {  // guess
+    cFreshnessScore() : mGroup(0), mInstance(0), mLowPassFilter(0), mHighPassFilter(0) {}
+
     uint32 mGroup;
     uint32 mInstance;
-    cRZAutoRefCount<cIFreshPlayer> mPlayer;
+    cAutoPtr<cIFreshPlayer> mPlayer;
     float mLowPassFilter;
     float mHighPassFilter;
 };
@@ -278,6 +323,8 @@ class cTSAudioAmbienceManager : public cITSAudioAmbienceManager,
                                 public cIExternalSoundSystem {
 public:
     cTSAudioAmbienceManager();
+    static cTSAudioAmbienceManager* Create();
+    static uint32 GetClassID();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -299,6 +346,15 @@ public:
     virtual void SetFreshnessHighPassFilter(uint32 group, uint32 instance, float value);
     virtual ~cTSAudioAmbienceManager();
 
+    virtual uint32 GetServiceID() { return mServiceID; }
+    virtual void SetServiceID(uint32 id) { mServiceID = id; }
+    virtual long GetServicePriority() { return mServicePriority; }
+    virtual bool IsServiceRunning() { return mServiceRunning; }
+    virtual void SetServiceRunning(bool running) { mServiceRunning = running; }
+    virtual bool OnTick(uint32 time) { return true; }
+    virtual bool OnIdle(uint32 count) { return true; }
+    virtual long GetServiceTickPriority() { return mServicePriority; }
+
     virtual bool DoEvent(cIGZSndEventStd* event);
 
     virtual bool StartSound(uint32 data, const char* name, uint32 group, uint32 instance,
@@ -310,7 +366,7 @@ public:
     virtual bool SetMinMaxDistance(uint32 data, uint32 key, float minDistance, float maxDistance);
     virtual bool IsPlaying(uint32 data, uint32 key);
 
-    bool _LoadFreshnessScore(uint32 group, uint32 instance, uint32 score);
+    bool _LoadFreshnessScore(uint32 group, uint32 instance, uint32 instanceHigh);
     bool _UnloadFreshnessScore(uint32 group, uint32 instance);
     bool _IsFreshnessScoreLoaded(uint32 group, uint32 instance);
     bool _PlayFreshnessScore(uint32 group, uint32 instance, bool looping);
@@ -341,16 +397,34 @@ public:
     void _HandleSetFreshnessLowPassFilter(cITSAudioEvent* event);
     void _HandleSetFreshnessHighPassFilter(cITSAudioEvent* event);
     void StopUnloadAllScores();  // guess
+    void _StopUnloadAllScores();  // guess
+    bool _AddPlayer(uint32 instance, uint32 instanceHigh, cIFreshPlayer* player);  // guess
 
     long mRefCount;                  // 0x10
     cRZAutoRefCount<cTSSound> mSound;  // 0x14
-    uint32 mUnknown18[3];
+    uint32 mServiceID;               // 0x18, guess
+    long mServicePriority;           // 0x1c, guess
+    bool mServiceRunning;            // 0x20, guess
+    bool mServiceOnTick;             // 0x21, guess
     std::map<uint32, cFreshnessScore> mScores;  // 0x24, guess
 };
 
-cTSAudioAmbienceManager::cTSAudioAmbienceManager() : mRefCount(0) {}
+cTSAudioAmbienceManager::cTSAudioAmbienceManager()
+    : mRefCount(0),
+      mServiceID(0xabb90bd5),
+      mServicePriority(0),
+      mServiceRunning(false),
+      mServiceOnTick(false) {}
 
 cTSAudioAmbienceManager::~cTSAudioAmbienceManager() {}
+
+cTSAudioAmbienceManager* cTSAudioAmbienceManager::Create() {
+    return new cTSAudioAmbienceManager;
+}
+
+uint32 cTSAudioAmbienceManager::GetClassID() {
+    return 0xebb90bd1;
+}
 
 bool cTSAudioAmbienceManager::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -574,62 +648,46 @@ void cTSAudioAmbienceManager::SetFreshnessHighPassFilter(uint32 group, uint32 in
     }
 }
 
-// Not matching yet (merge direction of the bool cases and the final EH state differ).
 bool cTSAudioAmbienceManager::DoEvent(cIGZSndEventStd* event) {
     cRZAutoRefCount<cITSAudioEvent> audioEvent;
-    bool result = false;
-    if (event && event->QueryInterface(0xbc7957d, (void**)audioEvent.AsPPObj())) {
-        switch (event->GetEventID()) {
-        case 0x8bbd0be1:
-            result = _HandleStopFreshnessScore(audioEvent);
-            break;
-        case 0x8bbd0bdc:
-            result = _HandlePlayFreshnessScore(audioEvent);
-            break;
-        case 0x6bbd0c0b:
-            _HandleSetFreshnessUnknown(audioEvent);
-            result = true;
-            break;
-        case 0x6bbd0bee:
-            _HandleSetPitchMultiplier(audioEvent);
-            result = true;
-            break;
-        case 0x4c4887ad:
-            _HandleSetFreshnessMinMaxDistances(audioEvent);
-            result = true;
-            break;
-        case 0x2bbd0bd1:
-            result = _HandleUnloadFreshnessScore(audioEvent);
-            break;
-        case 0x8bc2894d:
-            _HandleStopUnloadAllFreshnessScores(audioEvent);
-            result = true;
-            break;
-        case 0xec487275:
-            _HandleSetFreshnessPositions(audioEvent);
-            result = true;
-            break;
-        case 0xebbd0bd6:
-            result = _HandleIsFreshnessScoreLoaded(audioEvent);
-            break;
-        case 0xcbbd0be6:
-            _HandleSetFreshnessVolume(audioEvent);
-            result = true;
-            break;
-        case 0xac5b5550:
-            _HandleSetFreshnessHighPassFilter(audioEvent);
-            result = true;
-            break;
-        case 0xabbd0bca:
-            result = _HandleLoadFreshnessScore(audioEvent);
-            break;
-        case 0x8c5b5545:
-            _HandleSetFreshnessLowPassFilter(audioEvent);
-            result = true;
-            break;
-        }
+    if (!event || !event->QueryInterface(0xbc7957d, (void**)audioEvent.AsPPObj())) return false;
+    switch (event->GetEventID()) {
+    case 0xabbd0bca:
+        return _HandleLoadFreshnessScore(audioEvent);
+    case 0x2bbd0bd1:
+        return _HandleUnloadFreshnessScore(audioEvent);
+    case 0xebbd0bd6:
+        return _HandleIsFreshnessScoreLoaded(audioEvent);
+    case 0x8bbd0bdc:
+        return _HandlePlayFreshnessScore(audioEvent);
+    case 0x8bbd0be1:
+        return _HandleStopFreshnessScore(audioEvent);
+    case 0xcbbd0be6:
+        _HandleSetFreshnessVolume(audioEvent);
+        return true;
+    case 0x6bbd0bee:
+        _HandleSetPitchMultiplier(audioEvent);
+        return true;
+    case 0x6bbd0c0b:
+        _HandleSetFreshnessUnknown(audioEvent);
+        return true;
+    case 0x8bc2894d:
+        _HandleStopUnloadAllFreshnessScores(audioEvent);
+        return true;
+    case 0xec487275:
+        _HandleSetFreshnessPositions(audioEvent);
+        return true;
+    case 0x4c4887ad:
+        _HandleSetFreshnessMinMaxDistances(audioEvent);
+        return true;
+    case 0x8c5b5545:
+        _HandleSetFreshnessLowPassFilter(audioEvent);
+        return true;
+    case 0xac5b5550:
+        _HandleSetFreshnessHighPassFilter(audioEvent);
+        return true;
     }
-    return result;
+    return false;
 }
 
 bool cTSAudioAmbienceManager::StartSound(uint32 data, const char* name, uint32 group,
@@ -684,6 +742,129 @@ bool cTSAudioAmbienceManager::SetMinMaxDistance(uint32 data, uint32 key, float m
 
 bool cTSAudioAmbienceManager::IsPlaying(uint32 data, uint32 key) {
     return GetSoundManager()->IsPlaying(key);
+}
+
+bool cTSAudioAmbienceManager::_HandleLoadFreshnessScore(cITSAudioEvent* event) {
+    return _LoadFreshnessScore(event->GetUint32(0x4c3e66eb), event->GetUint32(0x4c3e66e8), event->GetUint32(0xedd1b848));
+}
+
+bool cTSAudioAmbienceManager::_HandleUnloadFreshnessScore(cITSAudioEvent* event) {
+    return _UnloadFreshnessScore(event->GetUint32(0x4c3e66e8), event->GetUint32(0xedd1b848));
+}
+
+bool cTSAudioAmbienceManager::_HandleIsFreshnessScoreLoaded(cITSAudioEvent* event) {
+    return _IsFreshnessScoreLoaded(event->GetUint32(0x4c3e66e8), event->GetUint32(0xedd1b848));
+}
+
+bool cTSAudioAmbienceManager::_HandleStopFreshnessScore(cITSAudioEvent* event) {
+    return _StopFreshnessScore(event->GetUint32(0x4c3e66e8), event->GetUint32(0xedd1b848));
+}
+
+bool cTSAudioAmbienceManager::_HandlePlayFreshnessScore(cITSAudioEvent* event) {
+    return _PlayFreshnessScore(event->GetUint32(0x4c3e66e8), event->GetUint32(0xedd1b848),
+        event->GetUint32(0x6cc65bad) != 0);
+}
+
+void cTSAudioAmbienceManager::_HandleSetFreshnessVolume(cITSAudioEvent* event) {
+    _SetFreshnessVolume(event->GetUint32(0x4c3e66e8), event->GetUint32(0xedd1b848),
+        event->GetFloat32(0x4c3e65f3));
+}
+
+void cTSAudioAmbienceManager::_HandleSetPitchMultiplier(cITSAudioEvent* event) {
+    _SetPitchMultiplier(event->GetUint32(0x4c3e66e8), event->GetUint32(0xedd1b848),
+        event->GetFloat32(0x4c3e65f3));
+}
+
+void cTSAudioAmbienceManager::_HandleSetFreshnessUnknown(cITSAudioEvent* event) {
+    _SetFreshnessUnknown(event->GetUint32(0x4c3e66e8), event->GetUint32(0xedd1b848),
+        event->GetFloat32(0x4c3e66ee));
+}
+
+void cTSAudioAmbienceManager::_HandleSetFreshnessLowPassFilter(cITSAudioEvent* event) {
+    _SetFreshnessLowPassFilter(event->GetUint32(0x4c3e66e8), event->GetUint32(0xedd1b848),
+        event->GetFloat32(0xac5b5564));
+}
+
+void cTSAudioAmbienceManager::_HandleSetFreshnessHighPassFilter(cITSAudioEvent* event) {
+    _SetFreshnessHighPassFilter(event->GetUint32(0x4c3e66e8), event->GetUint32(0xedd1b848),
+        event->GetFloat32(0xac5b5564));
+}
+
+void cTSAudioAmbienceManager::_HandleSetFreshnessMinMaxDistances(cITSAudioEvent* event) {
+    _SetFreshnessMinMaxDistances(event->GetUint32(0x4c3e66e8), event->GetUint32(0xedd1b848),
+        event->GetFloat32(0xcc488735), event->GetFloat32(0xcc48873a));
+}
+
+void cTSAudioAmbienceManager::_HandleSetFreshnessPositions(cITSAudioEvent* event) {
+    Vector3 positions[9];
+    uint32 count = event->GetUint32(0xac48771a);
+    for (uint32 i = 0; i < count; i++) event->GetVector3(0xec487263 + i, positions[i]);
+    _SetFreshnessPositions(event->GetUint32(0x4c3e66e8), event->GetUint32(0xedd1b848), positions, count);
+}
+
+void cTSAudioAmbienceManager::_HandleStopUnloadAllFreshnessScores(cITSAudioEvent* event) {
+    _StopUnloadAllScores();
+}
+
+void cTSAudioAmbienceManager::StopUnloadAllScores() {
+    if (!mSound) return;
+    uint32 thread;
+    GetCurrentThreadID(thread);
+    if (mSound->GetThreadID() == thread) {
+        _StopUnloadAllScores();
+    } else {
+        cAutoPtr<cTSAudioEvent> event(new cTSAudioEvent(0x8bc2894d));
+        mSound->PostEvent(event);
+    }
+}
+
+void cTSAudioAmbienceManager::_StopUnloadAllScores() {
+    while (!mScores.empty()) {
+        std::map<uint32, cFreshnessScore>::iterator it = mScores.begin();
+        _StopFreshnessScore(it->second.mGroup, it->second.mInstance);
+        it->second.mPlayer->Shutdown();
+        mScores.erase(it);
+    }
+}
+
+bool cTSAudioAmbienceManager::_AddPlayer(uint32 instance, uint32 instanceHigh, cIFreshPlayer* player) {
+    if (!player) return false;
+    player->Player35();
+    cFreshnessScore score;
+    score.mGroup = instance;
+    score.mInstance = instanceHigh;
+    score.mPlayer = player;
+    uint32 key = (uint32)((unsigned __int64)instanceHigh << 32 | instance);
+    mScores[key] = score;
+    return true;
+}
+
+bool cTSAudioAmbienceManager::_LoadFreshnessScore(uint32 group, uint32 instance, uint32 instanceHigh) {
+    if (_UnloadFreshnessScore(instance, instanceHigh)) return true;
+    cAutoPtr<cIFreshPlayer> player;
+    if (!GZCOM()->GetClassObject(0x3c1cf59e, 0xdc1cf595, player.AsPPVoid())) return false;
+    cResourceKey key;
+    key.mType = 0x2026960b;
+    key.mGroup = group;
+    key.mInstance = instance;
+    key.mInstanceHigh = instanceHigh;
+    if (!player->Load(key)) return false;
+    return _AddPlayer(instance, instanceHigh, player);
+}
+
+void cTSAudioAmbienceManager::_SetFreshnessPositions(uint32 group, uint32 instance,
+                                                     const Vector3* positions, uint32 count) {
+    cRZAutoRefCount<cIFreshPlayer> player;
+    if (!_GetPlayer(group, instance, player)) return;
+    uint32 i;
+    for (i = 0; i < count; i++) {
+        uint32 z = i / 3;
+        uint32 x = i % 3;
+        player->SetDivisionEnabled(x, z, true);
+        player->SetDivisionPosition(x, z, (long)positions[i].x, (long)positions[i].y,
+                                    (long)positions[i].z);
+    }
+    for (; i < 9; i++) player->SetDivisionEnabled(i % 3, i / 3, false);
 }
 
 // The recorded names of this function and _IsFreshnessScoreLoaded look swapped: this one only
