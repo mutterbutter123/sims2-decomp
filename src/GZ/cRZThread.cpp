@@ -212,6 +212,10 @@ void SleepMicroseconds(long microseconds) {
     SleepEx(static_cast<unsigned long>(microseconds + 999) / 1000, TRUE);
 }
 
+void GetCurrentThreadID(uint32& id) {
+    id = GetCurrentThreadId();
+}
+
 void cRZThread::Wake() {
     if (mpData->mHandle)
         QueueUserAPC(ThreadWakeProc, mpData->mHandle, 0);
