@@ -19447,6 +19447,16 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSEffectsParser.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddGroupEffect@cTSEffectsParser@@QAEXPAVcICommandArguments@@PBDHI@Z": "a0bcd940"
+  },
+  "locals": {
+   "__ehhandler$?AddGroupEffect@cTSEffectsParser@@QAEXPAVcICommandArguments@@PBDHI@Z": "a0d80d40"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSEffectsResource.cpp": {
   "category": "game",
   "functions": {
