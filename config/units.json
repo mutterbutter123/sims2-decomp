@@ -19900,11 +19900,14 @@
  "src/TS/cTSLearnedBehaviors.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSLearnedBehaviors@@QAE@XZ": "a055c6d0",
    "??1cTSLearnedBehaviors@@UAE@XZ": "a055c730",
    "??_GcTSLearnedBehaviors@@UAEPAXI@Z": "a055c7a0",
-   "?QueryInterface@cTSLearnedBehaviors@@UAE_NIPAPAX@Z": "a055d340"
+   "?QueryInterface@cTSLearnedBehaviors@@UAE_NIPAPAX@Z": "a055d340",
+   "?SetNeighbor@cTSLearnedBehaviors@@QAEXPAVcTSNeighbor@@@Z": "a04043a0"
   },
   "locals": {
+   "__ehhandler$??0cTSLearnedBehaviors@@QAE@XZ": "a0d221ed",
    "__ehhandler$??1cTSLearnedBehaviors@@UAE@XZ": "a0d18e90",
    "__ehhandler$??_GcTSLearnedBehaviors@@UAEPAXI@Z": "a0d18e90"
   },
@@ -27137,6 +27140,7 @@
  "src/TS/cTSUserToolGroundCursor.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSUserToolGroundCursor@@UAE@XZ": "a079b8b2",
    "??_GcTSUserToolGroundCursor@@UAEPAXI@Z": "a079b8ee",
    "?IsCursorLoaded@cTSUserToolGroundCursor@@QAE_NXZ": "a079b92a",
    "?MoveCursor@cTSUserToolGroundCursor@@QAEXPBUcPosition@@@Z": "a079b948",
@@ -27147,7 +27151,9 @@
    "?StartCursor@cTSUserToolGroundCursor@@QAEXXZ": "a079ba55",
    "?StopCursor@cTSUserToolGroundCursor@@QAEXXZ": "a079b90d"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSUserToolGroundCursor@@UAE@XZ": "a0d18d70"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSUserToolHandler.cpp": {
