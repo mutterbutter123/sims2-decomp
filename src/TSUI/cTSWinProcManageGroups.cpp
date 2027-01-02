@@ -5,6 +5,7 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cGZMessage.h"
+#include "cTSObjectDialogText.h"
 #include "cIGZWin.h"
 
 struct cRZColor {  // guess
@@ -309,7 +310,7 @@ public:
     virtual void Dialog03();
     virtual void Dialog04();
     virtual void Dialog05();
-    virtual void Dialog06();
+    virtual void Bind(void* object, void* parameter);  // guess
     virtual void Dialog07();
     virtual void Dialog08();
     virtual void Accept();  // guess
@@ -330,6 +331,7 @@ public:
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
     virtual bool onTick(cIGZWin* window);
     virtual bool Show();
+    virtual void Bind(void* object, void* parameter);  // guess
     virtual void ManageGroups_25();
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
     virtual void ManageGroups_27();
@@ -371,7 +373,8 @@ public:
     cRZAutoRefCount<cIGZWinText> mCaption;  // guess
     char mNameBuffer[0x10];  // guess
     bool mUnknown34;  // guess
-    char mUnknown35[7];
+    char mUnknown35[3];
+    cITSResultList* mResult;  // guess
     cRZAutoRefCount<cIGZWinListBox> mEligibleList;  // guess
     cRZAutoRefCount<cIGZWinListBox> mGroupsList;  // guess
     char mUnknown44[0x70 - 0x44];  // guess
@@ -699,4 +702,27 @@ void cTSWinProcManageGroups::UpdateAddAndRemoveButtons() {
             mButton84->AsIGZWin()->SetFlag(2, canRemove);
         }
     }
+}
+
+void cTSWinProcManageGroups::Bind(void* object, void* parameter) {
+    mStatus = 0;
+    cBindTarget* target = static_cast<cBindTarget*>(object);
+    if (!mResult || !target) return;
+    cIGZSimManager* sim = GetSimManager();
+    if (!sim) return;
+    mMaxMembersFormat = cRZString();
+    cBindModule* module = sim->GetBindModule();
+    if (!module) return;
+    cBindSelector* selector = module->FindSelector(target->GetSelector()->GetGUID());
+    if (!selector) return;
+    cBindDefinition* definition = selector->GetDefinition();
+    cBindInfo* info = ParamIdentity(static_cast<XPrimParam*>(parameter));
+    if (info->mFlags & 1)
+        definition = selector->GetSemiGlobalDefinition();
+    else if (info->mFlags & 0x40)
+        definition = module->GetGlobalDefinition();
+    if (!definition) return;
+    uint32 index = info->mAcceptIndex;
+    mMaxMembersFormat = cTSResourceString(0x12d, index, definition->GetValue(), 0x2026960b);
+    mResult->ExpandText(mMaxMembersFormat, static_cast<uint16>(target->GetIndex()), target, 0, 0);
 }

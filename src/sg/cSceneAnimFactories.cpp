@@ -561,4 +561,7 @@ cResourceTypeInfo cChannelUberOutletAttribute::GetTypeInfo() {
     return cResourceTypeInfo(new cRZString("cChannelUberOutletAttribute"), 0x6ce2f84c, 1);
 }
 
+// The free class-ID helpers (CubicKeysTypeId, FunctionHairFace2Id, FunctionHairTypeId)
+// live in src/sg/cChannelTypeF4_Unknown.cpp; defining them here would inline them
+// into the COM director constructor and break its recorded match.
 }  // namespace nGZSceneDBAnim

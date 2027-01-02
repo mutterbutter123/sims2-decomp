@@ -7,6 +7,16 @@ namespace nGZSceneGraph {
 // Updates the bounds of a node whose bounds are dirty.
 void UpdateBounds(cICompositionTreeNode* node);  // guess
 
+cTransformNodeImpl::cTransformNodeImpl() {
+    mUnknown1c = 0x7fffffff;
+    mTransform.mTranslation = cVector3{0.0f, 0.0f, 0.0f};
+    mTransform.mOrientation = cQuaternion{0.0f, 0.0f, 0.0f, 1.0f};
+}
+
+cResourceTypeInfo cTransformNodeImpl::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cTransformNode"), 0x65246462, 7);
+}
+
 bool cTransformNodeImpl::IsKindOf(uint32 id) {
     return id == 0xe51c10f5 || cCompositionTreeNodeImpl::IsKindOf(id);
 }

@@ -1,21 +1,9 @@
 // nTSWorld::cWorldTerrain: the ground heights and paint layers of a lot.
 #include <vector>
-#include "cRZAutoRefCount.h"
+#include "cRZAutoRefCountAssign.h"
 #include "cRZString.h"
 
 typedef unsigned char uint8;
-
-template <class T>
-// Not matching yet
-inline cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
-    if (other != mPtr) {
-        T* old = mPtr;
-        if (other) other->AddRef();
-        mPtr = other;
-        if (old) old->Release();
-    }
-    return *this;
-}
 
 class cRZUnknown : public cIGZUnknown {
 public:
@@ -185,6 +173,42 @@ public:
     virtual int IsShown();  // guess
 };
 
+class cIResourceManager : public cIGZUnknown {  // guess
+public:
+    virtual void Resource03(); virtual void Resource04(); virtual void Resource05(); virtual void Resource06();
+    virtual void Resource07(); virtual void Resource08(); virtual void Resource09(); virtual void Resource10();
+    virtual void Resource11(); virtual void Resource12(); virtual void Resource13(); virtual void Resource14();
+    virtual void Resource15(); virtual void Resource16(); virtual void Resource17(); virtual void Resource18();
+    virtual void Resource19(); virtual void Resource20(); virtual void Resource21(); virtual void Resource22();
+    virtual void Resource23(); virtual void Resource24(); virtual void Resource25(); virtual void Resource26();
+    virtual void Resource27(); virtual void Resource28(); virtual void Resource29(); virtual void Resource30();
+    virtual void Resource31(); virtual void Resource32(); virtual void Resource33(); virtual void Resource34();
+    virtual void Resource35(); virtual void Resource36(); virtual void Resource37(); virtual void Resource38();
+    virtual void Resource39(); virtual void Resource40(); virtual void Resource41(); virtual void Resource42();
+    virtual void Resource43(); virtual void Resource44(); virtual void Resource45(); virtual void Resource46();
+    virtual void Resource47(); virtual void Resource48(); virtual void Resource49(); virtual void Resource50();
+    virtual void Resource51(); virtual void Resource52(); virtual void Resource53(); virtual void Resource54();
+    virtual void Resource55(); virtual void Resource56(); virtual void Resource57(); virtual void Resource58();
+    virtual void Resource59(); virtual void Resource60(); virtual void Resource61(); virtual void Resource62();
+    virtual void Resource63(); virtual void Resource64(); virtual void Resource65(); virtual void Resource66();
+    virtual void Resource67(); virtual void Resource68(); virtual void Resource69(); virtual void Resource70();
+    virtual void Resource71();
+    virtual bool WriteResource(cIGZUnknown* object, void* segment, uint32 id);              // guess
+    virtual int ReadResource(cIGZUnknown* object, void* segment, uint32 id, uint32 flags);  // guess
+};
+
+class cResourceManagerPtr {  // guess
+public:
+    cResourceManagerPtr() : mPtr(0) {
+        cIGZServiceManager* manager = GetServiceManager();
+        if (manager) manager->GetService(0x56b906e, 0x9af5e924, reinterpret_cast<void**>(&mPtr));
+    }
+    ~cResourceManagerPtr();
+    cIResourceManager* operator->() const { return mPtr; }
+
+    cIResourceManager* mPtr;  // guess
+};
+
 namespace nTSWorld {
 
 template <class T>
@@ -196,6 +220,7 @@ public:
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
     virtual uint32 GetGZCLSID();
+    virtual ~c2DArray();
 
     void SetSize(uint32 width, uint32 height);  // guess
     T& At(int x, int y) { return mCells[mWidth * y + x]; }  // guess
@@ -214,6 +239,8 @@ struct cPaintLayer {  // guess
     cRZString mName;
     c2DArray<uint8> mWeights;
 };
+
+extern float gTerrainHeightOffset;  // guess: 1.0
 
 class cIWorldTerrain : public cIGZUnknown {
 public:
@@ -518,6 +545,54 @@ bool cWorldTerrain::Write(cIGZOStream& stream) {
     stream.SetUint32(count);
     for (uint32 i = 0; i < count; ++i) stream.SetType(&mLayers[i].mName);
     return true;
+}
+
+void cWorldTerrain::SetBounds() {
+    mMaxX = mLotWidth;
+    mMaxY = mLotHeight;
+    mMinX = 0;
+    mMinY = 0;
+    mUnknown58 = (mLotWidth + 1) * (mLotHeight + 1);
+    mSizeX = mLotWidth * 4;
+    mSizeY = mLotHeight * 4;
+    mUnknownAc[0] = mSizeX + 1;
+    mUnknownAc[1] = mSizeY + 1;
+    mUnknownAc[2] = mUnknownAc[0] * mUnknownAc[1];
+}
+
+void cWorldTerrain::ResetHeights() {
+    mHeights->SetSize(mLotWidth + 1, mLotHeight + 1);
+    for (uint32 x = mMinX; x <= mMaxX; ++x) {
+        for (uint32 y = mMinY; y <= mMaxY; ++y) {
+            float height = mWorld->GetGroundHeight(x, y);
+            mHeights->At(x, y) = height - gTerrainHeightOffset;
+        }
+    }
+}
+
+void cWorldTerrain::DropOldLotTexturePaint() {
+    if (mHasOldPaint) {
+        uint32 count = mLayers.size();
+        for (uint32 i = 0; i < count; ++i) {
+            if (mLayers[i].mName.BeginsWith("lottexture", 10, true)) RemovePaintLayer(i);
+        }
+        mName.assign("lottexture-test-01");
+        mHasOldPaint = false;
+    }
+}
+
+void cWorldTerrain::WritePaint(void* segment) {
+    cResourceManagerPtr resources;
+    int count = mLayers.size();
+    for (int i = 0; i < count; ++i) resources->WriteResource(reinterpret_cast<cIGZUnknown*>(&mLayers[i].mWeights), segment, 0x5cbc + i);
+    resources->WriteResource(reinterpret_cast<cIGZUnknown*>(&mVertices), segment, 0x5cee);
+}
+
+void cWorldTerrain::ReadPaint(void* segment) {
+    cResourceManagerPtr resources;
+    int count = mLayers.size();
+    for (int i = 0; i < count; ++i) resources->ReadResource(reinterpret_cast<cIGZUnknown*>(&mLayers[i].mWeights), segment, 0x5cbc + i, 0);
+    if (resources->ReadResource(reinterpret_cast<cIGZUnknown*>(&mVertices), segment, 0x5cee, 0)) mVertices.SetSize(mUnknownAc[0], mUnknownAc[1]);
 }
 
 }  // namespace nTSWorld
