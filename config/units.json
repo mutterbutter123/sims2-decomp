@@ -29798,6 +29798,7 @@
  "src/TSSG/cExplicitShearBoundNode.cpp": {
   "category": "game",
   "functions": {
+   "??1cExplicitShearBoundNode@nTSSG@@UAE@XZ": "a03cfff0",
    "?FirstHitLinear@cExplicitShearBoundNode@nTSSG@@UAE_NPAMPAVcIShapeQuery@nGZSceneGraph@@@Z": "a03d0290",
    "?IntersectsLinear@cExplicitShearBoundNode@nTSSG@@UAE_NPAVcIShapeQuery@nGZSceneGraph@@@Z": "a03d0200",
    "?IntersectsLinearValue@cExplicitShearBoundNode@nTSSG@@UAE_NPAVcIShapeQuery@nGZSceneGraph@@I@Z": "a03d0170"

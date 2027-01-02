@@ -31,6 +31,7 @@ public:
     cLightSettings();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void Clear();
+    virtual ~cLightSettings();  // declared but not defined: ??_G calls the external ??1
 
     typedef std::map<int, int, std::less<int>, cRZAllocator<std::pair<const int, int> > > tValueMap;
     tValueMap mValues0c;  // 0x0c, guess
