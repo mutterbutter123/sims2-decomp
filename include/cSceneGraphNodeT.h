@@ -41,20 +41,6 @@ struct cBoundingBox {  // guess
     bool mValid;    // guess
 };
 
-// The box a bounded node hands back is the 24-byte mMin/mMax part of a cBoundingBox; the
-// viewer's GetBoundBox copies those 24 bytes and never reads the validity flag.
-struct cBoundBoxCore {  // guess
-    cVector3 mMin;  // guess
-    cVector3 mMax;  // guess
-};
-
-inline cBoundBoxCore cBoundBoxCoreOf(const cBoundingBox& box) {  // guess
-    cBoundBoxCore core;
-    core.mMin = box.mMin;
-    core.mMax = box.mMax;
-    return core;
-}
-
 struct cViewport {  // guess
     float mLeft, mTop, mRight, mBottom;  // guess
 };
