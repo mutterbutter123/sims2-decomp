@@ -6,6 +6,7 @@ from check_rules import TOKEN
 from coverage_guard import addresses, git, units_at
 from project import SWITCHES, spare
 import tidy
+import registration_review
 
 BODY = re.compile(
     r"(?m)^[ \t]*(?:[\w:<>,*&~]+[ \t]+)*?"
@@ -39,13 +40,49 @@ def unrecorded_destructor(name, symbols):
     return bool(cls) and not any(symbol.startswith(f"??1{cls}@") for symbol in symbols)
 
 
+def unrecorded_constructor(name, symbols):
+    parts = name.split("::")
+    return (len(parts) >= 2 and parts[-1] == parts[-2] and "<" not in name
+            and not any(symbol.startswith("??0" + parts[-1] + "@") for symbol in symbols))
+
+
+def source_hints(path, before, after):
+    """Flag new constructs only. Intent and valid template uses still need review."""
+    rules = (
+        (r"\b__declspec\s*\(\s*(?:dllexport|noinline)\s*\)|\b__forceinline\b",
+         "Remove compiler steering. Try a supported profile and recheck all existing matches."),
+        (r"\b(?:class|struct)\s+\w+\s*:\s*(?:public\s+)?std::(?:string|basic_string|vector)\b",
+         "Check this wrapper. Use the real library type and methods, without symbol aliases."),
+        (r"\bvoid\s+\w+\s*\(\s*std::\w+\s*<[^(){};]*>\s*\w*\s*\)\s*\{\s*\}",
+         "Check that this empty function is real. Remove dummy callers used to affect inlining."),
+        (r"\b(?:\w+::)+\w+\s*\([^(){};]*\)\s*\{\s*return\s+new\s+(?P<factory>\w+)\s*;\s*\}",
+         "Check the factory against the game. Do not add a second caller to prevent inlining."),
+    )
+
+    def code(text):
+        return TOKEN.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), text)
+
+    old, new = code(before), code(after)
+    for pattern, advice in rules:
+        previous = Counter(re.sub(r"\s+", "", m.group()) for m in re.finditer(pattern, old))
+        for match in re.finditer(pattern, new):
+            key = re.sub(r"\s+", "", match.group())
+            if previous[key]:
+                previous[key] -= 1
+                continue
+            if "factory" in match.groupdict() and len(re.findall(r"\bnew\s+" + match["factory"] + r"\s*;", new)) < 2:
+                continue
+            line = new.count("\n", 0, match.start()) + 1
+            yield f"{path}:{line} {key[:70]} - {advice}"
+
+
 def diagnose(before, after, registrations):
-    prior = Counter(k for k, *_ in definitions(before))
+    prior = Counter((k, marked) for k, _, marked, _ in definitions(before))
     keys = Counter(s.split("@")[0].lstrip("?") for s in registrations)
     for key, line, marked, comment in definitions(after):
         scope, name = key
-        if prior[key]:
-            prior[key] -= 1
+        if prior[key, marked]:
+            prior[key, marked] -= 1
             continue
         if marked:
             continue
@@ -151,26 +188,36 @@ def redeclared(path, before, after, shared):
 
 def check(base, head="HEAD"):
     old, new = units_at(base), units_at(head)
-    paths = git("diff", "--no-renames", "--diff-filter=AM", "--name-only", base, head, "--", "src")
+    paths = git("diff", "--no-renames", "--diff-filter=AM", "--name-only", base, head, "--", "src", "include")
     errors = settings(old, new) if addresses(new) - addresses(old) else []
+    for path, unit in old.items():
+        if new.get(path) == unit:
+            continue
+        now = new.get(path, {})
+        dropped = set()
+        if (unit.get("profile"), now.get("profile")) in SWITCHES:
+            dropped = spare(path, unit["functions"], new) - now["functions"].keys()
+        errors.extend(registration_review.changes(old, new, path, dropped))
     previous_files, current_files = {}, {}
     symbols = {symbol for unit in new.values() for symbol in unit["functions"]}
     shared = shared_types({f"include/{name}": git("show", f"{head}:include/{name}").decode("utf8", "replace")
                            for name in SHARED if git("ls-tree", head, "--", f"include/{name}")})
     for path in paths.decode().splitlines():
-        if not path.endswith((".cpp", ".c")):
+        if not path.endswith((".cpp", ".c", ".h", ".hpp")):
             continue
         after = git("show", head+":"+path).decode("utf8", "replace")
         before = (git("show", base+":"+path).decode("utf8", "replace")
                   if git("ls-tree", base, "--", path) else "")
+        for warning in source_hints(path, before, after):
+            print("Review:", warning)
+        if path.endswith((".h", ".hpp")):
+            continue
         if path.endswith(".cpp"):
             previous_files[path], current_files[path] = before, after
             for warning in split_warnings(path, after, old, new):
                 print("Review:", warning)
             for warning in redeclared(path, before, after, shared):
                 print("Review:", warning)
-        if after.count("__forceinline") > before.count("__forceinline"):
-            print(f"Review: {path} adds __forceinline. The reviewer often holds this: remove it if the match survives.")
         previous = old.get(path, {}).get("functions", {})
         registered = new.get(path, {}).get("functions", {})
         if path.endswith(".cpp"):
@@ -183,7 +230,7 @@ def check(base, head="HEAD"):
                           for block in tidy.empty_blocks(before, after))
         for line, name, uncertain in diagnose(before, after, registered.keys()-previous.keys()):
             msg = f"{path}:{line} {name} - verify registration or put // Not matching yet directly above the definition."
-            if unrecorded_destructor(name, symbols):
+            if unrecorded_destructor(name, symbols) or unrecorded_constructor(name, registered):
                 errors.append(msg)
             elif uncertain or path not in old or path not in new:
                 print("Review:", msg)
@@ -230,3 +277,11 @@ def throws(base, head="HEAD"):
     if bad:
         raise SystemExit("throw() is only for destructors that set up exception handling in the game:\n" + "\n".join(bad)
                          + "\nRemove it. If the match needs it, use the noeh profile in another source.")
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Review committed source changes before pushing.")
+    parser.add_argument("--base", default="refs/remotes/sims2-upstream/main")
+    check(parser.parse_args().base)
