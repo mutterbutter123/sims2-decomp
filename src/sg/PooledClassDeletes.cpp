@@ -356,10 +356,59 @@ void cViewerRefAttributeNameIterator::operator delete(void* ptr) {
 
 extern cRZPagePool gShaderPool;  // guess
 
-class cShader {
+class cIShader : public cIGZUnknown {
 public:
-    static void operator delete(void* ptr);
+    virtual void vf3();  // guess
 };
+
+template <class I>
+class cShaderComponentT : public I {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 Release();
+    cShaderComponentT();
+
+    uint32 mRefCount;  // guess
+    bool mShared;      // guess
+};
+
+struct cShaderEntry {  // guess
+    void Reset();  // guess
+
+    char mUnknown[0xa4];  // guess: only the size is known
+};
+
+class cShader : public cShaderComponentT<cIShader> {
+public:
+    cShader();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual void vf3();
+    virtual uint32 AddRef();
+    static void operator delete(void* ptr);
+
+    cShaderEntry* mBegin;    // +0x0c, guess
+    cShaderEntry* mEnd;      // +0x10, guess
+};
+
+bool cShader::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+    case 0xfc17e651:
+        *out = this;
+        AddRef();
+        return true;
+    case 0xcd2e1086:
+    case 0xcd2e1781:
+        *out = this;
+        return true;
+    }
+    return cShaderComponentT<cIShader>::QueryInterface(id, out);
+}
+
+void cShader::vf3() {
+    for (cShaderEntry* it = mBegin; it != mEnd; ++it)
+        it->Reset();
+}
 
 void cShader::operator delete(void* ptr) {
     if (ptr) {

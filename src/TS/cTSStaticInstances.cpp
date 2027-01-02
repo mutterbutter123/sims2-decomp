@@ -145,16 +145,41 @@ cDllCOMDirector* cDllCOMDirector::Instance() {
     return &instance;
 }
 
-class cMaterialManager {
+class cIMaterialManager : public cIGZUnknown {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual void OnEvent(uint32 a1, uint32 a2, uint32 a3, uint32 a4);  // guess
+};
+
+class cMaterialManager : public cIMaterialManager {
 public:
     cMaterialManager();
     ~cMaterialManager();
     static cMaterialManager* Instance();  // guess: name
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void OnEvent(uint32 a1, uint32 a2, uint32 a3, uint32 a4);
+    void OnDeviceEvent(uint32 data);  // guess
 };
 
 cMaterialManager* cMaterialManager::Instance() {
     static cMaterialManager instance;
     return &instance;
+}
+
+bool cMaterialManager::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0xdbf985f7) return cIMaterialManager::QueryInterface(id, out);
+    *out = this;
+    AddRef();
+    return true;
+}
+
+void cMaterialManager::OnEvent(uint32 a1, uint32 a2, uint32 a3, uint32 a4) {
+    cIMaterialManager::OnEvent(a1, a2, a3, a4);
+    if (a1 == 0xca7ccbbc)
+        OnDeviceEvent(a3);
 }
 
 class cTextureManager {
