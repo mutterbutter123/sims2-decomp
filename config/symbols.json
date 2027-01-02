@@ -16309,6 +16309,7 @@
  "?UpdateReadout@cTSWinAnimationRecorder@@QAEXXZ": "a0776996",
  "?UpdateReciprocals@cTSPiecewiseFunction@@QAEXXZ": "a054be60",
  "?UpdateRewardsButton@cTSWinProcLivePanel@@QAEX_N@Z": "a0642e42",
+ "?UpdateRewardsButton@cTSWinProcLivePanel@@QAE_N_N@Z": "a0642e42",
  "?UpdateRoom@cWallManager@nTSSG@@QAEXF@Z": "a03034c0",
  "?UpdateRotationCursor@cTSUserToolPlaceLotBase@@QAEXJ@Z": "a07ac84a",
  "?UpdateRowHeight@cGZWinGrid@@QAEXJJJ@Z": "a094911c",
