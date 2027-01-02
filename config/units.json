@@ -42473,6 +42473,7 @@
   "functions": {
    "??_GcAnimatedTextureMatrix@nGZSceneGraph@@UAEPAXI@Z": "a0abe890",
    "?Apply@cAnimatedTextureMatrix@nGZSceneGraph@@UAEXPAUcMatrixApplyContext@@M@Z": "a0abec90",
+   "?Create@cAnimatedTextureMatrix@nGZSceneGraph@@SAPAVcIGZUnknown@@XZ": "a0ac30e0",
    "?EqualParams@cAnimatedTextureMatrix@nGZSceneGraph@@UAE_NPBV12@@Z": "a0ac51d0",
    "?HashParams@cAnimatedTextureMatrix@nGZSceneGraph@@UAEIXZ": "a0ac34d0",
    "?SetCenter@cAnimatedTextureMatrix@nGZSceneGraph@@UAEXPBUcVec2@@@Z": "a0ac63e0",
@@ -42481,7 +42482,7 @@
    "?Slot12@cAnimatedTextureMatrix@nGZSceneGraph@@UAEXPAUcMatrixApplyContext@@M@Z": "a0ac1660"
   },
   "locals": {},
-  "profile": "cpp"
+  "profile": "cpp_ob1"
  },
  "src/sg/cApplyForceDepthTestFailCondition.cpp": {
   "category": "game",
@@ -44855,6 +44856,7 @@
  "src/sg/cViewerRefNodeBaseImpl.cpp": {
   "category": "game",
   "functions": {
+   "?GetBoundBox@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAE?AUcBoundingBox@2@PAVcIViewerRefNodeBase@2@@Z": "a0ae0d60",
    "?GetBoundBoxIn@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAE?AUcBoundingBox@2@PAVcIViewerRefNodeBase@2@I@Z": "a0ae0db0"
   },
   "locals": {},
