@@ -478,4 +478,6 @@ cIGZUnknown* cChannelTypeF3::InstanceUnknown() {
                                           *reinterpret_cast<int*>(base + 4));
 }
 
+// end of file
+
 }  // namespace nGZSceneDBAnim
