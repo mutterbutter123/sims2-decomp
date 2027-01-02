@@ -108,7 +108,9 @@ public:
     uint16 mProduct;          // guess
     char mUnknown16[0x16];    // guess
     tEntryName mName;         // guess: +0x2c
-    char mUnknown44[0x34];    // guess
+    char mUnknown44[0x4];     // guess: +0x44
+    cGZPersistResourceKey mCreator;  // guess: +0x48
+    char mUnknown58[0x20];    // guess: +0x58
 };
 
 bool cTSSkinBase::QueryInterface(uint32 id, void** out) {
@@ -146,6 +148,12 @@ void cTSSkinBase::SetProduct(uint16 product) {
     if (memcmp(&creator, &zero, sizeof(cGZPersistResourceKey)) == 0)
         mProduct = product;
     else
+        mProduct = 0;
+}
+
+void cTSSkinBase::SetCreator(const cGZPersistResourceKey& creator) {
+    mCreator = creator;
+    if (memcmp(&creator, &GetZeroResourceKey(), sizeof(creator)) != 0)
         mProduct = 0;
 }
 

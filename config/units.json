@@ -25553,6 +25553,9 @@
    "?QueryInterface@cTSSkinBase@nTSCASCore@@W3AE_NIPAPAX@Z": "a0b7bc54",
    "?QueryInterface@cTSSkinBase@nTSCASCore@@W7AE_NIPAPAX@Z": "a0b7bc5c",
    "?Release@cTSSkinBase@nTSCASCore@@UAEIXZ": "a0b814e0",
+   "?Release@cTSSkinBase@nTSCASCore@@W3AEIXZ": "a0b814f7",
+   "?Release@cTSSkinBase@nTSCASCore@@W7AEIXZ": "a0b814ff",
+   "?SetCreator@cTSSkinBase@nTSCASCore@@QAEXABUcGZPersistResourceKey@@@Z": "a0b817d0",
    "?SetProduct@cTSSkinBase@nTSCASCore@@UAEXG@Z": "a0b81c10"
   },
   "locals": {
