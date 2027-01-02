@@ -42600,6 +42600,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/sg/cChannelTypeF2_Unknown.cpp": {
+  "category": "game",
+  "functions": {
+   "?InstanceUnknown@cChannelTypeF2@nGZSceneDBAnim@@SAPAVcIGZUnknown@@XZ": "a09dc6e0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cChannelTypeF4_Unknown.cpp": {
   "category": "game",
   "functions": {
