@@ -26,6 +26,12 @@ bool cViewerRefNodeBaseImpl::FirstHitLinear(float* distance, uint32 query) {
     return mSceneNode ? mSceneNode->FirstHitLinear(distance, query) : false;
 }
 
+cBoundingBox cViewerRefNodeBaseImpl::GetBoundBox(cIViewerRefNodeBase* node) {
+    // The viewer asks the scene it looks into for the bounds, or falls back to its own bounded box.
+    // The game copies the 24-byte box by value (16+8 bytes) into the hidden return slot.
+    return mSceneNode ? mSceneNode->GetBoundBox() : cBoundedNodeImpl::GetBoundBox(reinterpret_cast<cITransformNode*>(node));
+}
+
 void cViewerRefNodeBaseImpl::SetUnknowna8(cIGZUnknown* object) {
     mUnknowna8 = object;
 }
