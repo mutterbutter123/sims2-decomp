@@ -1493,7 +1493,7 @@ public:
     virtual uint32 GetGUID();  // guess
 };
 
-class cTSAttributeWriter {
+class cTSLearnedBehaviors {
 public:
     void Run(int a, int b, int c);
     bool Method161(int a);  // guess
@@ -2122,7 +2122,7 @@ public:
     short mUnknown8f8;
     short mUnknown8fa;
     int mUnknown8fc;
-    cTSAttributeWriter* mAttributeWriter;  // 900, guess
+    cTSLearnedBehaviors* mLearnedBehaviors;  // 900, guess
     uint32 mVacationUnlocks;   // guess
     uint32 mVacationUnlocks2;  // guess
 };
@@ -2344,13 +2344,13 @@ void cTSPerson::PersonalTimeHourPassed() {
     }
 }
 
-bool cTSPerson::Method161(int a) { return mAttributeWriter->Method161(a); }
+bool cTSPerson::Method161(int a) { return mLearnedBehaviors->Method161(a); }
 
-void cTSPerson::Method162(int a, int b, int c) { mAttributeWriter->Run(a, b, c); }
+void cTSPerson::Method162(int a, int b, int c) { mLearnedBehaviors->Run(a, b, c); }
 
-bool cTSPerson::Method163(int a) { return mAttributeWriter->Method163(a); }
+bool cTSPerson::Method163(int a) { return mLearnedBehaviors->Method163(a); }
 
-bool cTSPerson::Method164() { return mAttributeWriter->Method164(); }
+bool cTSPerson::Method164() { return mLearnedBehaviors->Method164(); }
 
 class cITSProperty {  // guess
 public:
