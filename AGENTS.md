@@ -67,7 +67,11 @@ Without it, stop and ask before the first public step.
    Report findings in words, never with instructions or bytes from the game.
 6. Before submission, merge upstream main and run `python tools/tidy.py`. It removes classes nothing uses, wrong
    "Not matching yet" labels and byte order marks from your sources. Commit the intended changes, then run
-   `python tools/preflight.py --submit NUMBER ...` with all task claim numbers.
+   `python tools/body_review.py` against the fetched upstream main. Review every hint,
+   including headers. A constructor stub needs a recording or a marker. Never create a
+   second caller, export a constructor, or alias a string wrapper to influence inlining.
+   Try the supported profiles instead. See [examples](CONTRIBUTING.md#source-review-examples).
+   Then run `python tools/preflight.py --submit NUMBER ...` with all task claim numbers.
    This rechecks claims, settings, additions and losses, runs source rules and rebuilds against upstream main.
    Recording can also add identical or library functions beside yours. That's fine unless someone else reserved them.
    Never hand-edit hashes, addresses or progress. Only stage `src/`, `include/`, `config/units.json` and
