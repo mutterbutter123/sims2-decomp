@@ -2,17 +2,14 @@
 // command classes can call into it.
 #include "cTSEffectCommands.h"
 
-#include <string>
+#include <string.h>
 
 // Adds one effect of the group to the group that is being read.
-// Not matching yet
 void cTSEffectsParser::AddGroupEffect(cICommandArguments* arguments, const char* name, int type, uint32 flags) {
     cTSEffectComponent component;  // guess
 
-    if (mCollection) {
-        if (!mCollection->GetDescription(name, type, 0)) {  // guess: the game passes a null description pointer
-            throw MakeParseError("No such description: '%s'", name);
-        }
+    if (mCollection && !mCollection->GetDescription(name, type, 0)) {  // guess: the game passes a null description pointer
+        throw MakeParseError("No such description: '%s'", name);
     }
 
     const char* prefix = GetNamespace();  // guess: the namespace of the effect
@@ -21,9 +18,14 @@ void cTSEffectsParser::AddGroupEffect(cICommandArguments* arguments, const char*
 
     component.mSelectGroup = mSelectGroup;
     component.mType = type;
-    SetFlag(component.mFlags, (uint32)2, mbSequence);
-    SetFlag(component.mFlags, (uint32)8, mbStates);
-    SetFlag(component.mFlags, (uint32)1, flags != 0);
+    uint32 f = component.mFlags;
+    f = !mbSequence ? f & ~2 : f | 2;
+    f = mbStates ? f | 8 : f & ~8;
+    component.mFlags = f;
+    if ((unsigned char)flags)  // The game compares only the low byte of flags.
+        component.mFlags |= 1;
+    else
+        component.mFlags &= ~1;
 
     ParseComponent(arguments, component);
 

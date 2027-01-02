@@ -227,12 +227,25 @@ public:
     virtual void Collection11() = 0;
 };
 
+// guess: mirrors the game's std::string. The layout matches the old MSVC
+// std::string the game was built with (16-byte inline buffer / heap pointer at
+// +0x00, size at +0x10, capacity at +0x14). assign and append are declared but
+// never defined here so the compiler must emit out-of-line calls, matching the
+// game's calls to std::string::assign and std::string::append. The destructor
+// stays the compiler-generated one so the inline free path is emitted, like
+// the game's.
+class cTSEffectString : public std::string {  // guess
+public:
+    cTSEffectString& assign(const char* text, unsigned long length);  // guess: out-of-line in the game
+    cTSEffectString& append(const char* text, unsigned long length);  // guess: out-of-line in the game
+};
+
 // One effect of an effect group.
 struct cTSEffectComponent {  // guess
     cTSEffectComponent();
     cTSEffectComponent(const cTSEffectComponent& other);
 
-    std::string mEffectName;  // guess
+    cTSEffectString mEffectName;  // guess
     int mType;                // 0x18  guess
     uint32 mFlags;            // 0x1c  guess
     char mUnknown20[4];       // 0x20  guess (zero)
