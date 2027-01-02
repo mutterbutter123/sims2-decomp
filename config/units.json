@@ -42479,7 +42479,7 @@
    "?Slot12@cAnimatedTextureMatrix@nGZSceneGraph@@UAEXPAUcMatrixApplyContext@@M@Z": "a0ac1660"
   },
   "locals": {},
-  "profile": "cpp"
+  "profile": "cpp_ob1"
  },
  "src/sg/cApplyForceDepthTestFailCondition.cpp": {
   "category": "game",

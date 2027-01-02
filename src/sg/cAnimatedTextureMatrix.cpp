@@ -1,6 +1,5 @@
 // Shader controller that animates a texture matrix.
 #include <string.h>
-#include <new>
 
 #include "IGZUnknown.h"
 
@@ -22,11 +21,8 @@ namespace nGZSceneGraph {
 
 class cAnimatedTextureMatrix {
 public:
-    // The game's Create() tail-jumps into this constructor, so the game
-    // built it out of line; dllexport keeps MSVC 14.40 from inlining it
-    // into Create() the way it inlines ordinary same-TU constructors.
-    __declspec(dllexport) cAnimatedTextureMatrix();
-    static cIGZUnknown* Create();
+    cAnimatedTextureMatrix();
+    static cIGZUnknown* Create();  // guess
     virtual void Apply(cMatrixApplyContext* context, float unused);
     virtual void Slot12(cMatrixApplyContext* context, float unused);
     virtual void SetRotation(float a, float b, float c, float d, uint32 e);
@@ -54,9 +50,7 @@ public:
     cVec2 mField64;    // guess
 };
 
-// The game's constructor is out of line (Create tail-jumps into it), so it
-// must not be inlined here.  A virtual destructor makes the class non-POD,
-// which is also why the game's constructor initializes every field.
+// Not matching yet
 cAnimatedTextureMatrix::cAnimatedTextureMatrix() {
     // Base-class part: the game's chain zeroes these first.
     mPad04[0] = 0;
@@ -124,6 +118,11 @@ cAnimatedTextureMatrix::cAnimatedTextureMatrix() {
     mField64.y = 1.0f;
 }
 
+// guess: static factory
+cIGZUnknown* cAnimatedTextureMatrix::Create() {
+    return reinterpret_cast<cIGZUnknown*>(new cAnimatedTextureMatrix);
+}
+
 void cAnimatedTextureMatrix::Apply(cMatrixApplyContext* context, float unused) {
     SetTextureTransform(context->mTarget, context->mTime);
 }
@@ -158,11 +157,6 @@ void cAnimatedTextureMatrix::SetCenter(const cVec2* center) {
 
 uint32 cAnimatedTextureMatrix::HashParams() {
     return HashData(&mUnknown10, 0x5c, 0);
-}
-
-// guess: static factory
-cIGZUnknown* cAnimatedTextureMatrix::Create() {
-    return reinterpret_cast<cIGZUnknown*>(new cAnimatedTextureMatrix);
 }
 
 }  // namespace nGZSceneGraph
