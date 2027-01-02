@@ -11,6 +11,7 @@ class cIEventChannel;
 class cISharedChannelCubicKeys;
 class cISharedChannel;
 class cIIKChain;
+class cIChannelTypeF3;
 
 class cSceneDBAnimSystem {
 public:
@@ -32,6 +33,7 @@ public:
 
 class cChannelTypeF3 {
 public:
+    static cIChannelTypeF3* Instance();
     static cIGZUnknown* InstanceUnknown();  // guess
     static uint32 ClassId();  // guess
 };
@@ -461,6 +463,19 @@ cDllCOMDirector::cDllCOMDirector() {
     RegisterClassObject(cChoreoQueue::ClassId(), reinterpret_cast<void (*)()>(cChoreoQueue::Create));
     RegisterClassObject(cAnimTimer::ClassId(), reinterpret_cast<void (*)()>(cAnimTimer::Create));
     RegisterClassObject(cAnimManager::ClassId(), reinterpret_cast<void (*)()>(cAnimManager::Create));
+}
+
+// guess: the game derives the cIGZUnknown interface pointer from the instance by
+// reading the adjustment entry stored behind the instance's first pointer.
+// The constructor only takes its address (reinterpret_cast<void (*)()>), so the
+// definition stays out-of-line and the constructor's calls to ClassId() remain
+// external; defining those in this translation unit would inline them away.
+cIGZUnknown* cChannelTypeF3::InstanceUnknown() {
+    cIChannelTypeF3* instance = Instance();
+    if (!instance) return 0;
+    uint32 base = *reinterpret_cast<uint32*>(instance);
+    return reinterpret_cast<cIGZUnknown*>(reinterpret_cast<uint32>(instance) +
+                                          *reinterpret_cast<int*>(base + 4));
 }
 
 }  // namespace nGZSceneDBAnim
