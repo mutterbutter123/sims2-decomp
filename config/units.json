@@ -43897,8 +43897,10 @@
  "src/sg/cSpotLight.cpp": {
   "category": "game",
   "functions": {
+   "??1cSpotLight@nGZSceneGraph@@UAE@XZ": "a0a46790",
    "??_GcSpotLight@nGZSceneGraph@@UAEPAXI@Z": "a0a46b70",
-   "?CopyTo@cSpotLight@nGZSceneGraph@@QAEXPAV12@I@Z": "a0a47f90"
+   "?CopyTo@cSpotLight@nGZSceneGraph@@QAEXPAV12@I@Z": "a0a47f90",
+   "?GetTypeInfo@cSpotLight@nGZSceneGraph@@$4PPPPPPPM@GM@AE?AUcResourceTypeInfo@@XZ": "a0a4ab9e"
   },
   "locals": {},
   "profile": "cpp_ob1"
