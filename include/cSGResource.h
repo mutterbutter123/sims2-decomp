@@ -134,8 +134,6 @@ public:
     virtual cResourceTypeInfo GetTypeInfo();
     virtual void Write(cSGStream& stream);
     void CopyTo(cLightT* copy, uint32 mode);  // guess
-
-    uint32 mUnknown40[3];  // guess
 };
 
 }  // namespace nGZSceneGraph
