@@ -16705,6 +16705,7 @@
    "?ContinuePreloadingSoundDefinitions@cTSAudioResourceManager@@QAEXXZ": "a022bcba",
    "?QueryInterface@cTSAudioResourceManager@@UAE_NIPAPAX@Z": "a022e529",
    "?Release@cTSAudioResourceManager@@UAEIXZ": "a022e5ca",
+   "?ShouldPreloadDataSource@cTSAudioResourceManager@@QAE_NAAUcGZPersistResourceKey@@@Z": "a022e6ad",
    "?Shutdown@cTSAudioResourceManager@@UAE_NXZ": "a022e6e2",
    "?Start@cTSAudioResourceManager@@UAE_NXZ": "a022e78c",
    "?Stop@cTSAudioResourceManager@@UAE_NXZ": "a022e7c4",
