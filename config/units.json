@@ -17393,9 +17393,6 @@
  "src/TS/cTSBaseParticlesDescription.cpp": {
   "category": "game",
   "functions": {
-   "??1?$vector@UcElement148@@V?$allocator@UcElement148@@@std@@@std@@QAE@XZ": "a014bf70",
-   "??1?$vector@UcElement9c@@V?$allocator@UcElement9c@@@std@@@std@@QAE@XZ": "a029b310",
-   "??1cTSBaseParticlesDescription@@UAE@XZ": "a0bfb990",
    "?ParseAlpha@cTSBaseParticlesDescription@@QAEXPAVcICheatParser@@PAVcICommandArguments@@@Z": "a0bfbb60",
    "?ParseAspect@cTSBaseParticlesDescription@@QAEXPAVcICheatParser@@PAVcICommandArguments@@@Z": "a0bfbbf0",
    "?ParseSize@cTSBaseParticlesDescription@@QAEXPAVcICheatParser@@PAVcICommandArguments@@@Z": "a0bfc150",
@@ -19038,6 +19035,10 @@
  "src/TS/cTSDeletingDtors.cpp": {
   "category": "game",
   "functions": {
+   "??1?$vector@UcEffectColor@@V?$allocator@UcEffectColor@@@std@@@std@@QAE@XZ": "a029b310",
+   "??1?$vector@UcTSParticleAttractor@@V?$allocator@UcTSParticleAttractor@@@std@@@std@@QAE@XZ": "a0bfb8b0",
+   "??1?$vector@UcTSParticlePoint@@V?$allocator@UcTSParticlePoint@@@std@@@std@@QAE@XZ": "a014bf70",
+   "??1cTSBaseParticlesDescription@@UAE@XZ": "a0bfb990",
    "??_G?$cBoundT@VcITriangleSetShape@nGZCompGeom@@@nGZCompGeom@@UAEPAXI@Z": "a0195ad0",
    "??_G?$cCompositionTreeReadOnlyTraversalT@VcICustomStatisticsTraversal@nTSCommon@@@nGZSceneGraph@@UAEPAXI@Z": "a0cc4af0",
    "??_G?$cCompositionTreeReadOnlyTraversalT@VcICustomStatisticsTraversal@nTSSG@@@nGZSceneGraph@@UAEPAXI@Z": "a02b5930",
