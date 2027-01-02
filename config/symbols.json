@@ -12626,6 +12626,7 @@
  "?GetSavedCamera@cTSCameraSmoothSims1Controller@@UAEABUtSavedCameraPosition@@XZ": "a0b48090",
  "?GetScale@cGZDrawContextRenderToHardware@@QAEMABUcRZRect@@@Z": "a08b8390",
  "?GetScene@@YAPAVcTSScene@@XZ": "a020df51",
+ "?GetSceneGraphFactoryInstance@nGZSceneGraph@@YAPAVcSceneGraphFactory@1@XZ": "a0a4d660",
  "?GetScriptStringManager@@YAPAVcScriptStringManager@@XZ": "a0b62cf0",
  "?GetScrollX@cGZWinTextEdit@@QAEJXZ": "a094f51f",
  "?GetSeason@cTSSeasonButtons@@QAE_NIPAI@Z": "a07dc5a8",

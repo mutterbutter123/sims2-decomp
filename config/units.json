@@ -43992,6 +43992,7 @@
   "category": "game",
   "functions": {
    "??_GcSceneGraphFactory@nGZSceneGraph@@UAEPAXI@Z": "a0a4d570",
+   "?Create@cSceneGraphFactory@nGZSceneGraph@@SAPAVcIGZUnknown@@XZ": "a0a4d600",
    "?CreateResource@cSceneGraphFactory@nGZSceneGraph@@UAE_NIIPAPAX@Z": "a0a4d5c0",
    "?QueryInterface@cSceneGraphFactory@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0a4d700"
   },
