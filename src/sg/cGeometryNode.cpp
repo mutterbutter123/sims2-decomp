@@ -63,6 +63,16 @@ class cGeometryNode : public cObjectGraphNodeT<cIGeometryNode, cObjectGraphNodeI
                       public cSGResource,
                       public cIGeometryRender {
 public:
+    cGeometryNode();
+    static cIGZUnknown* Create();
+    virtual cElementHeader ElementHeader(uint32 index);
+    virtual cElementRange<float> Floats(uint32 element);
+    virtual cElementRange<tVector2> Vectors2(uint32 element);
+    virtual cElementRange<tVector3> Vectors3(uint32 element);
+    virtual cElementRange<tVector4> Vectors4(uint32 element);
+    virtual cElementRange<unsigned long> Words(uint32 element);
+    virtual cElementRange<unsigned short> GroupElements(uint32 group);
+    virtual cElementRange<unsigned long> GroupIndices(uint32 group, uint32 indexSet);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -84,6 +94,7 @@ public:
     cNameSource* mNames118;                                      // 0x118, guess
     char mUnknown11c[8];                                         // guess
     uint32 mUnknown124;                                          // 0x124, guess
+    char mUnknown128[4];                                         // guess
 };
 
 class cGeometryDevice : public cIGZUnknown {  // guess
@@ -115,6 +126,10 @@ struct cGeometryRenderContext {  // guess
     cGeometryBatch* mBatch;
     cGeometryDevice* mDevice;
 };
+
+cIGZUnknown* cGeometryNode::Create() {
+    return static_cast<cIGeometryNode*>(new cGeometryNode);
+}
 
 bool cGeometryNode::QueryInterface(uint32 id, void** out) {
     if (!out)
