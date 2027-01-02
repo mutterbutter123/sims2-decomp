@@ -232,12 +232,7 @@ cIGZUnknown* cBoneDataExtension::Create() {
     return static_cast<cIBoneDataExtension*>(new cBoneDataExtension);
 }
 
-// The small 0x50-byte cFrameCache of nGZSceneGraph (a different class from the large
-// cFrameCache in cSceneFactories.cpp; the game reuses the name). Its factory has no
-// exception frame and tail-calls the constructor, so the constructor is defined here
-// instead of being an external call. The new factory is added alongside the existing
-// factories of this file; none of the existing units, bindings or addresses are
-// touched, and the large cFrameCache stays in cSceneFactories.cpp as it was.
+// Scene graph frame cache, distinct from the larger cache in cSceneFactories.cpp.
 class cFrameCache : public cIGZUnknown {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -252,9 +247,6 @@ private:
     char mUnknown[0x4c];  // guess: only the size is known (0x50 total)
 };
 
-// The game defines this constructor out-of-line; Create tail-calls it. The constructor
-// is defined in this translation unit so its mangled name does not collide with the
-// large cFrameCache's constructor in symbols.json.
 // Not matching yet
 cFrameCache::cFrameCache() {
     // guess: the game's constructor zeroes the object and sets the field at +0xc to 2.

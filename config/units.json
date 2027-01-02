@@ -44038,6 +44038,7 @@
    "__ehhandler$?Create@cBoneDataExtension@nGZSceneGraph@@SAPAVcIGZUnknown@@XZ": "a0d2eb94",
    "__ehhandler$?Create@cBoundingVolumeBuilder@nGZSceneGraph@@SAPAVcIGZUnknown@@XZ": "a0d29ac4",
    "__ehhandler$?Create@cCompactorBuilder@nGZSceneGraph@@SAPAVcIGZUnknown@@XZ": "a0d1b2a4",
+   "__ehhandler$?Create@cDataListExtension@nGZSceneGraph@@SAPAVcIGZUnknown@@XZ": "a0d30384",
    "__ehhandler$?Create@cGeometryDataContainer@nGZSceneGraph@@SAPAVcISGResource@2@XZ": "a0d73aa7",
    "__ehhandler$?Create@cIndexedMeshBuilder@nGZSceneGraph@@SAPAVcIGZUnknown@@XZ": "a0d74127",
    "__ehhandler$?Create@cLevelInfo@nGZSceneGraph@@SAPAVcISGResource@2@XZ": "a0d287b4",
