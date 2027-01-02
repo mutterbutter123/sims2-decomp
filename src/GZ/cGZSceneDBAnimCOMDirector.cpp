@@ -467,9 +467,9 @@ cDllCOMDirector::cDllCOMDirector() {
 
 // guess: the game derives the cIGZUnknown interface pointer from the instance by
 // reading the adjustment entry stored behind the instance's first pointer.
-// The constructor only takes its address (reinterpret_cast<void (*)()>), so the
-// definition stays out-of-line and the constructor's calls to ClassId() remain
-// external; defining those in this translation unit would inline them away.
+// The constructor only takes this function's address (reinterpret_cast<void (*)()>),
+// so the definition stays out-of-line; the constructor's direct calls to ClassId()
+// stay external because those are not defined in this translation unit.
 cIGZUnknown* cChannelTypeF3::InstanceUnknown() {
     cIChannelTypeF3* instance = Instance();
     if (!instance) return 0;
