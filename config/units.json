@@ -12017,6 +12017,7 @@
    "?AddFileOutput@cService@nGZLog@@UAEXPBD0JJ@Z": "a0c9caba",
    "?AddStreamOutput@cService@nGZLog@@UAEXPBDPAX@Z": "a0c9ce52",
    "?EnumGroups@cService@nGZLog@@UAEXPAXP6GX0PBD@Z@Z": "a0c9d374",
+   "?FindFilter@cService@nGZLog@@QAEPAVcIGZLogFilter@2@PBD@Z": "a0c9d2bc",
    "?Flush@cService@nGZLog@@UAEXXZ": "a0c9d04d",
    "?Init@cService@nGZLog@@UAE_NXZ": "a0c9db60",
    "?Log14@cService@nGZLog@@UAEXXZ": "a0c9e0e2",
