@@ -310,6 +310,11 @@ void cSpotLight::Write(cSGStream& stream) {
     stream.SWriteFloat32(mUnknown68);
 }
 
+void cAmbientLight::CopyTo(cAmbientLight* copy, uint32 mode) {
+    cStandardLightBase::CopyTo(copy, mode);
+    copy->mUnknown64 = mUnknown64;
+}
+
 void cStandardLightBase::CopyTo(cStandardLightBase* copy, uint32 mode) {
     cLightT<cIStandardLight, 0>::CopyTo(copy, mode);
     copy->mUnknown4c = mUnknown4c;
