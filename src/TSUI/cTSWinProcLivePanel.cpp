@@ -752,7 +752,7 @@ public:
 
 class cITSWinProcLivePanelBase : public cIGZUnknown {  // guess
 public:
-    virtual void Collapse(int mode, bool animate);  // guess
+    virtual void Collapse();  // guess
 };
 
 typedef std::pair<cRZAutoRefCount<cIGZWin>, cRZAutoRefCount<cITSWinProcUCPSubPanel> > cSubPanel;  // guess
@@ -1481,7 +1481,7 @@ public:
     virtual void Configure();
     virtual void Refresh();
     virtual void OnVisibilityChanged(bool visible);
-    virtual void Collapse(int mode, bool animate);
+    virtual void Collapse();
     virtual void EnableRewardsMode(bool enable);
     virtual void ShowPetBackground(bool show);
 
@@ -1557,7 +1557,10 @@ public:
     uint32 mUnknown2ec;                     // guess
 };
 
-cTSWinProcLivePanel::cTSWinProcLivePanel() {}  // guess
+// guess: stands in for the constructor, so the vtable is emitted here. The
+// game's real constructor (a063de93) is a large initializer that is not
+// reproduced in this unit.
+cTSWinProcLivePanel::cTSWinProcLivePanel() {}
 
 bool cTSWinProcLivePanel::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -1880,7 +1883,7 @@ void cTSWinProcLivePanel::OnVisibilityChanged(bool visible) {
     if (!visible && mCurSubPanel == 4) SelectSubPanel(-1, true);
 }
 
-void cTSWinProcLivePanel::Collapse(int mode, bool animate) {
+void cTSWinProcLivePanel::Collapse() {
     if (mbUnknown70) {
         SelectSubPanel(mLastSubPanel, false);
         SelectWantsAndFearsSubPanel(mbSavedWFPanel);
