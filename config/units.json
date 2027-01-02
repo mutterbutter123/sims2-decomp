@@ -43575,6 +43575,14 @@
   },
   "profile": "cpp_ob1"
  },
+ "src/sg/cReferentNodeImpl.cpp": {
+  "category": "game",
+  "functions": {
+   "?Notify@cReferentNodeImpl@nGZSceneGraph@@QAEXPAVcIObjectGraphNode@2@IIABUcIEventHeader@nGZEvent@@@Z": "a0a44880"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cRenderTargetTexture.cpp": {
   "category": "game",
   "functions": {
