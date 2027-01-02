@@ -118,9 +118,9 @@ class cIGZWinScrollbar : public cIGZUnknown {
 public:
     virtual cIGZWin* AsWin();  // guess
     virtual void Bar4();
-    virtual void Bar5();
+    virtual void SetPosition(long position);  // guess
     virtual long GetPosition();  // guess
-    virtual void Bar7();
+    virtual void SetRange(long minimum, long maximum);  // guess
     virtual void Bar8();
     virtual void Bar9();
     virtual void Bar10();
@@ -128,7 +128,7 @@ public:
     virtual void Bar12();
     virtual void Bar13();
     virtual void Bar14();
-    virtual void Bar15();
+    virtual void SetThumbSize(long maximum, long pages);  // guess
     virtual void Bar16();
     virtual void SetImage(const cRZRect& rect, cIGZBuffer* image, uint32 flags);  // guess
 };
@@ -138,9 +138,16 @@ public:
     virtual cIGZWin* AsWin();  // guess
     virtual void Bar4();
     virtual void Bar5();
-    virtual void Bar6();
+    virtual void SetPosition(long position, bool notify);  // guess
     virtual void Bar7();
     virtual long GetPosition();  // guess
+    virtual void SetMinimum(long value, bool notify);  // guess
+    virtual void Bar10();
+    virtual void SetMaximum(long value, bool notify);  // guess
+    virtual void Bar12();
+    virtual void SetPageSize(long size, bool notify);  // guess
+    virtual void Bar14();
+    virtual void SetStep(long value);  // guess
 };
 
 class cIGZWinTextEdit;
@@ -1894,23 +1901,15 @@ void cGZWinTextEdit::Win176(long count) {
     GetLineAndColumnFromIndex(mLine, mColumn, mIndex);
 }
 
-// Not matching yet
 bool cGZWinTextEdit::Win175() {
     if (mFlags & 0x200) {
         uint32 size = mText.size();
         if (mIndex >= size || mScrollColumn >= size) return true;
         mScrollColumn += GetNextCharacterLength(mText.c_str() + mScrollColumn, size - mScrollColumn, mInputType);
-    } else if (!mScrollbarHorizontal && !mScrollbar2Horizontal && (mFlags & 2)) {
-        return true;
     } else {
-        long scroll = mScrollPixel;
-        if (scroll > mVisibleWidth) {
-            mScrollPixel = mVisibleWidth;
-        } else {
-            scroll += mLineHeight;
-            mScrollPixel = scroll;
-            if (scroll > mVisibleWidth) mScrollPixel = mVisibleWidth;
-        }
+        if (!mScrollbarHorizontal && !mScrollbar2Horizontal && (mFlags & 2)) return true;
+        if (mScrollPixel <= mVisibleWidth) mScrollPixel += mLineHeight;
+        if (mScrollPixel > mVisibleWidth) mScrollPixel = mVisibleWidth;
         SetScrollBarValues(false);
     }
     Invalidate();
@@ -2623,4 +2622,46 @@ void cGZWinTextEdit::CalculateAllLineLengths(uint32 line) {
         if (start < end || start[-1] == '\n') SetLineStart(length, ++index);
     }
     if (index != mLineLengths.size()) mLineLengths.resize(index);
+}
+
+void cGZWinTextEdit::SetScrollBarValues(bool updateRange) {
+    if (mScrollbarVertical) {
+        if (updateRange && mVisibleLines) {
+            long maximum = GetLineCount() - mVisibleLines;
+            if (maximum < 0) maximum = 0;
+            mScrollbarVertical->SetRange(0, maximum);
+            mScrollbarVertical->SetThumbSize(maximum, GetLineCount() / mVisibleLines + 1);
+        }
+        mScrollbarVertical->SetPosition(mFirstLine);
+    }
+    if (mScrollbar2Vertical) {
+        if (updateRange && mVisibleLines) {
+            GetLineCount();
+            mScrollbar2Vertical->SetMinimum(0, false);
+            mScrollbar2Vertical->SetMaximum(GetLineCount(), false);
+            mScrollbar2Vertical->SetPageSize(mVisibleLines, false);
+            mScrollbar2Vertical->SetStep(1);
+        }
+        mScrollbar2Vertical->SetPosition(mFirstLine, false);
+    }
+    if (mScrollbarHorizontal) {
+        if (updateRange && mVisibleLines) {
+            long width = CalculateMaxLineWidth(true);
+            long maximum = width - mVisibleWidth;
+            if (maximum < 0) maximum = 0;
+            mScrollbarHorizontal->SetRange(0, maximum);
+            mScrollbarHorizontal->SetThumbSize(maximum, width / mVisibleWidth + 1);
+        }
+        mScrollbarHorizontal->SetPosition(mScrollPixel);
+    }
+    if (mScrollbar2Horizontal) {
+        if (updateRange && mVisibleLines) {
+            long width = CalculateMaxLineWidth(true);
+            mScrollbar2Horizontal->SetMinimum(0, false);
+            mScrollbar2Horizontal->SetMaximum(width, false);
+            mScrollbar2Horizontal->SetPageSize(mVisibleWidth, false);
+            mScrollbar2Horizontal->SetStep(1);
+        }
+        mScrollbar2Horizontal->SetPosition(mScrollPixel, false);
+    }
 }
