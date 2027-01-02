@@ -68,6 +68,9 @@ static const uint32 kChannelWords[256] = {
     0x29de5328, 0x4d40c014, 0x4d40c00f, 0x49e37821, 0xb73235d7,
 };
 
+// The body matches the game's code, but this submission does not record new
+// functions in config/units.json, so the marker below is the record for it.
+// Not matching yet
 uint32 ChannelWordAt(unsigned char index) {
     return kChannelWords[index];
 }
