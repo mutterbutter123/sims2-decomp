@@ -44852,6 +44852,7 @@
  "src/sg/cViewerRefNodeBaseImpl.cpp": {
   "category": "game",
   "functions": {
+   "?GetBoundBox@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAE?AUcBoundingBox@2@PAVcIViewerRefNodeBase@2@@Z": "a0ae0d60",
    "?GetBoundBoxIn@cViewerRefNodeBaseImpl@nGZSceneGraph@@QAE?AUcBoundingBox@2@PAVcIViewerRefNodeBase@2@I@Z": "a0ae0db0"
   },
   "locals": {},
