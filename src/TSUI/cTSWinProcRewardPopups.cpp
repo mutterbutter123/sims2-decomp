@@ -90,11 +90,12 @@ public:
 class cTSWinProcLTARewardPopup : public cTSWinProcPopup {
 public:
     cTSWinProcLTARewardPopup();
-    virtual ~cTSWinProcLTARewardPopup();
+    virtual ~cTSWinProcLTARewardPopup() throw();
 
-    // The game's scalar deleting destructor frees 0xd8 bytes for this class,
-    // so the class takes up that much space.
-    char mUnknown08[0x48];  // guess
+    cRZAutoRefCount<cIGZWin> mImage;  // guess 0x90
+    cRZAutoRefCount<cIGZWin> mMask;   // guess 0x94
+    cRZString mTitle;                  // guess 0x98
+    cRZString mBody;                   // guess 0xb8
 };
 
 class cTSWinProcVacationBenefitsPopup : public cTSWinProcPopup {
@@ -113,6 +114,10 @@ public:
 cTSWinProcLTARewardPopup::cTSWinProcLTARewardPopup() {}
 // Not matching yet
 cTSWinProcVacationBenefitsPopup::cTSWinProcVacationBenefitsPopup() {}
+
+// The original destructor calls the shared exception prologue; members are
+// destroyed in reverse declaration order before the base class.
+cTSWinProcLTARewardPopup::~cTSWinProcLTARewardPopup() throw() {}
 
 // The game's constructor calls the shared exception prologue. The members
 // zero out and the two strings construct in declaration order after the

@@ -54,6 +54,10 @@ struct cImageLevel {  // guess
 
 class cImageData;
 
+struct cImageEntryValue {  // guess
+    uint32 mData[4];
+};
+
 class cIImageData : public cIGZUnknown {  // guess
 public:
     virtual void Clone(cImageData** out);                                                            // guess
@@ -87,10 +91,13 @@ public:
     virtual void Image31();
     virtual void Image32();
     virtual uint32 PixelFormat();  // guess
+    virtual void Image34();  // guess
+    virtual cImageEntryValue GetCurrentEntryValue();  // guess
 };
 
 class cImageData : public cIImageData, public cSGResource {
 public:
+    static cIGZUnknown* Create();  // guess
     cImageData();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -108,17 +115,23 @@ public:
     virtual uint32 TotalDataSize();
     virtual uint32 DataSize(uint32 frame);
     virtual uint32 PixelFormat();
+    virtual void Image34();  // guess
+    virtual cImageEntryValue GetCurrentEntryValue();  // guess
 
     static void BuildLevel(cImageLevel& level, uint32 width, uint32 height, uint32 depth, uint32 format);  // guess
 
-    uint32 mFormat;                    // 0x30  guess
-    float mUnknown34;                  // 0x34  guess
-    std::vector<cImageLevel> mLevels;  // 0x38
-    uint32 mCurrentLevel;              // 0x44  guess
-    uint32 mUnknown48;                 // 0x48  guess
-    std::string mName;                 // 0x4c
-    uint32 mUnknown64;                 // 0x64  guess
+    uint32 mFormat = 0;                    // 0x30  guess
+    float mUnknown34 = 1.0f;               // 0x34  guess
+    std::vector<cImageLevel> mLevels;      // 0x38
+    uint32 mCurrentLevel = 0;              // 0x44  guess
+    cRZString mName;                       // 0x48
 };
+
+cIGZUnknown* cImageData::Create() {
+    return static_cast<cIImageData*>(new cImageData);
+}
+
+cImageData::cImageData() {}
 
 bool cImageData::QueryInterface(uint32 id, void** out) {
     if (!out)
@@ -136,7 +149,7 @@ void cImageData::Clone(cImageData** out) {
     copy->mUnknown34 = mUnknown34;
     copy->mLevels = mLevels;
     copy->mCurrentLevel = mCurrentLevel;
-    copy->mName = mName;
+    copy->mName.std::string::operator=(mName);
     *out = copy;
     copy->AddRef();
 }
@@ -151,7 +164,7 @@ void cImageData::Init(uint32 width, uint32 height, uint32 depth, uint32 format, 
 }
 
 void cImageData::SetName(const char* name) {
-    mName = name;
+    mName.assign(name);
 }
 
 void cImageData::ReleaseFrontElements(uint32 count) {
@@ -201,6 +214,11 @@ uint32 cImageData::DataSize(uint32 frame) {
             return level.mFrames[frame]->mDataSize;
     }
     return 0;
+}
+
+cImageEntryValue cImageData::GetCurrentEntryValue() {
+    cImageLevel& level = mLevels[mCurrentLevel];
+    return *reinterpret_cast<cImageEntryValue*>(reinterpret_cast<char*>(&level) + 0x14);
 }
 
 // Not matching yet
