@@ -1,4 +1,5 @@
 #include <map>
+#include "cTSCameraAttributes.h"
 #include "cAttributeIDList.h"
 #include "cRZString.h"
 #include "cIGZMessage2.h"
@@ -154,9 +155,17 @@ public:
     virtual void Behavior09(uint32, uint32, uint32);
     virtual void Behavior10();
     virtual bool Behavior11();
+    virtual uint32 NumAttributes();
 
     uint32 mRefCount;  // guess
 };
+
+template <class T, class Ref>
+uint32 cAbstractBehaviorTypeT<T, Ref>::NumAttributes() {
+    return cEventBehaviorTraits::Attributes().size();
+}
+
+template uint32 cAbstractBehaviorTypeT<cGenericControllerV, cRefSingleThreaded>::NumAttributes();
 }
 
 class cTSCameraManagerRef {  // guess
@@ -227,18 +236,27 @@ public:
 
 nGZEvent::cAttributeInfo gDefaultAttributeInfo;  // guess
 
-void RegisterCameraAttributes();                                   // guess
-cTSCameraGenericController::tAttributeMap& InheritedAttributes();  // guess
+cCameraAttributes::cCameraAttributes() {}
+
+// Creates the entries once; their constructors fill the attribute map. The game clears them first.
+// Not matching yet
+void RegisterCameraAttributes() {  // guess
+    static bool sbRegistered = false;
+    if (!sbRegistered) {
+        sbRegistered = true;
+        static cCameraAttributes* sEntries = new cCameraAttributes();
+    }
+}
+
 
 cTSCameraGenericController::cTSCameraGenericController()
     : mTranslation(kOrigin) {
 }
 
-// Not matching yet
 cTSCameraGenericController::tAttributeMap& cTSCameraGenericController::Attributes(
     unsigned long id, const nGZEvent::cAttributeInfo& info) {
     RegisterCameraAttributes();
-    static tAttributeMap sAttributes(InheritedAttributes());
+    static tAttributeMap sAttributes(nGZEvent::cEventBehaviorTraits::Attributes());
     if (id) sAttributes[id] = nGZEvent::cAttributeInfo(info);
     return sAttributes;
 }

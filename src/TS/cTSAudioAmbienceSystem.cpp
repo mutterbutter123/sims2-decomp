@@ -4,7 +4,7 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
-#include "cRZAutoRefCount.h"
+#include "cRZAutoRefCountAssign.h"
 #include "cRZString.h"
 #include "cRZAllocator.h"
 #include "cIGZMessage2.h"
@@ -26,17 +26,29 @@ public:
     std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > mName;
 };
 
-class cIGZMessage2Standard : public cIGZMessage2 {  // guess
+class cIGZMessage2Standard : public cIGZMessage2 {
 public:
     virtual void Standard05();
     virtual void Standard06();
     virtual void Standard07();
     virtual void Standard08();
     virtual uint32 GetData1();  // guess
+    virtual void Standard10();
+    virtual void Standard11();
+    virtual void Standard12();
+    virtual void Standard13();
+    virtual void Standard14();
+    virtual void Standard15();
+    virtual void Standard16();
+    virtual void Standard17();
+    virtual void Standard18();
+    virtual uint32 GetData3();  // guess
 };
 
 class cAudioCurve {  // guess
 public:
+    cAudioCurve();
+    ~cAudioCurve();
     void Parse(const cRZString& text);  // guess
 
     char mData[0x10];  // guess
@@ -81,7 +93,7 @@ public:
 class cITSAudioAmbiencePrimitive : public cIGZUnknown {  // guess
 public:
     virtual bool Init();    // guess
-    virtual void Prim04();
+    virtual bool Shutdown();  // guess
     virtual uint32 GetID();  // guess
 };
 
@@ -97,6 +109,13 @@ cITSResourceFactory* GetResourceFactory();
 class cIGZResourceManager : public cIGZUnknown {  // guess
 public:
     virtual bool GetResource(const cGZPersistResourceKey& key, uint32 riid, void** out, uint32 a, uint32 b);  // guess
+    virtual void ResourceManager04();
+    virtual void ResourceManager05();
+    virtual void ResourceManager06();
+    virtual void ResourceManager07();
+    virtual void ResourceManager08();
+    virtual void ResourceManager09();
+    virtual void FreeResource(const cGZPersistResourceKey& key);  // guess
 };
 
 class cResourceManagerPtr {  // guess
@@ -113,9 +132,9 @@ extern const unsigned long long kSceneNodeConstantsInstance64;  // guess
 class cITSAudioAmbienceSceneCache : public cIGZUnknown {  // guess
 public:
     virtual bool Init();  // guess
-    virtual void Cache04();
+    virtual bool Shutdown();  // guess
     virtual void Cache05();
-    virtual void Cache06();
+    virtual void Clear();  // guess
     virtual void Cache07();
     virtual void Cache08();
     virtual void* GetPartitionList();  // guess
@@ -131,13 +150,10 @@ public:
     uint32 mData[22];  // guess
 };
 
-class cITSAudioAmbienceLayer {  // guess
+class cITSAudioAmbienceLayer : public cIGZUnknown {  // guess
 public:
-    virtual void Layer00();
-    virtual void Layer01();
-    virtual void Layer02();
     virtual void Layer03();
-    virtual void Layer04();
+    virtual bool Shutdown();  // guess
     virtual void Update(uint32 seconds);  // guess
     virtual void Layer06();
     virtual void Layer07();
@@ -179,18 +195,22 @@ public:
     virtual long GetServicePriority();                          // guess
     virtual bool IsServiceRunning();                            // guess
     virtual cIGZSystemService* SetServiceRunning(bool running);  // guess
-    virtual bool ServiceInit();                                 // guess
-    virtual bool ServiceShutdown();                             // guess
+    virtual bool Init();                                        // guess
+    virtual bool Shutdown();                                    // guess
     virtual bool OnTick(uint32 elapsed);                        // guess
 };
 
 class cRZUnknownMT : public cIGZUnknown {
 public:
+    virtual ~cRZUnknownMT();
+
     long mRefCount;
 };
 
 class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {
 public:
+    cRZSystemService(uint32 id, uint32 priority);  // guess
+    virtual ~cRZSystemService();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -200,29 +220,38 @@ public:
 
 class cIGZFramework : public cIGZUnknown {
 public:
-    virtual void AddHook(cIGZSystemService* service);  // guess
-    virtual void Framework04();
+    virtual void AddHook(cIGZSystemService* service);     // guess
+    virtual void RemoveHook(cIGZSystemService* service);  // guess
     virtual void Framework05();
     virtual void Framework06();
     virtual void Framework07();
     virtual void Framework08();
     virtual void AddSystemService(cIGZSystemService* service);
+    virtual void RemoveSystemService(cIGZSystemService* service);
 };
 cIGZFramework* RZGetFramework();  // guess
 
 struct cTSMessageRegistration {  // guess
+    cTSMessageRegistration();
+    ~cTSMessageRegistration();
+    void NeedsNotification(uint32 id);
     void Register(cIGZMessageTarget2* target, int priority);
+    void Unregister(cIGZMessageTarget2* target, int priority);
 
     uint32 mData[2];  // guess
 };
 
 class cRZStopwatch {
 public:
+    cRZStopwatch(uint32 unknown);
+    ~cRZStopwatch();
     void Start();
     void Restart();
     uint32 GetElapsed() const;
 
-    uint32 mData[6];  // guess
+    unsigned __int64 mStart;    // guess
+    unsigned __int64 mElapsed;  // guess
+    uint32 mUnknown10[2];
 };
 
 template <class T>
@@ -244,13 +273,73 @@ public:
         return (void**)&mPtr;
     }
 
+    cRefHolder& operator=(T* other);
+    T* operator->() const { return mPtr; }
+
     T* mPtr;
+};
+
+class cITSNeighborhood : public cIGZUnknown {  // guess
+public:
+    virtual void Neighborhood03();
+    virtual void Neighborhood04();
+    virtual uint32 GetType();  // guess
+};
+
+class cITSObjectManager;
+
+class cIGZSimManager : public cIGZUnknown {
+public:
+    virtual void SimManager03();
+    virtual void SimManager04();
+    virtual void SimManager05();
+    virtual void SimManager06();
+    virtual void SimManager07();
+    virtual void SimManager08();
+    virtual void SimManager09();
+    virtual void SimManager10();
+    virtual void SimManager11();
+    virtual void SimManager12();
+    virtual void SimManager13();
+    virtual void SimManager14();
+    virtual void SimManager15();
+    virtual void SimManager16();
+    virtual void SimManager17();
+    virtual void SimManager18();
+    virtual void SimManager19();
+    virtual void SimManager20();
+    virtual void SimManager21();
+    virtual void SimManager22();
+    virtual cITSNeighborhood* GetNeighborhood();  // guess
+    virtual void SimManager24();
+    virtual void SimManager25();
+    virtual cITSObjectManager* GetObjectManager();  // guess
+};
+cIGZSimManager* GetSimManager();
+
+extern uint32 gAudioGroup2;  // guess
+
+class cICommandParser;
+
+class cCheatCommand : public cIGZUnknown {  // guess
+public:
+    virtual void Execute(void* system, cICommandParser* parser);  // guess
+
+    cCheatCommand() : mName(0), mDescription(0) {}
+    ~cCheatCommand() {}
+
+    uint32 mName;         // guess
+    uint32 mDescription;  // guess
 };
 
 class cTSAudioAmbienceSystem : public cITSAudioAmbienceSystem,
                                public cIGZMessageTarget2,
-                               public cRZSystemService {
+                               public cRZSystemService,
+                               public cCheatCommand {
 public:
+    cTSAudioAmbienceSystem();
+    virtual ~cTSAudioAmbienceSystem();
+    static cTSAudioAmbienceSystem* Create();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -286,18 +375,22 @@ public:
     bool HandleUnknownB2b2(cIGZMessage2* message);  // guess
     bool HandleUnknown4c32(cIGZMessage2* message);  // guess
     bool HandleUnknownB8d8(cIGZMessage2* message);  // guess
+    void ClearLayers();                             // guess
+    void ShutdownPrimitives();                      // guess
+    static const char* GetName();                   // guess
+    static const char* GetDescription();            // guess
+    static uint32 GetClassID();                     // guess
     void SetState(const cVector3& position, float roomScale);  // guess
 
-    uint32 mUnknown24[3];                                           // guess
     bool mEnabled;                                                  // 0x30  guess
     cTSMessageRegistration mMessages;                               // guess
     cRZAutoRefCount<cITSAudioAmbienceSceneCache> mSceneCache;       // guess
     std::list<cITSAudioAmbienceLayer*> mLayers;                     // guess
     cVector3 mPosition;                                             // 0x48  guess
     float mPositionScale;                                           // 0x54  guess
-    uint32 mUnknown58;                                              // 0x58  guess
+    float mUnknown58;                                               // 0x58  guess
     uint32 mAccumulated;                                            // guess
-    uint32 mUnknown60;                                              // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown60;                        // guess
     cRZAutoRefCount<cITSSettings> mNodeConstants;                   // guess
     std::vector<cRefHolder<cITSAudioAmbiencePrimitive> > mPrimitives;  // guess
     cRZAutoRefCount<cITSSettings> mSettings;                        // guess
@@ -305,9 +398,8 @@ public:
     cRZString mNeighborhoodCurveName;                               // guess
     cRZString mLotCurveName;                                        // guess
     cRZAutoRefCount<cIGZUnknown> mStringTable;                      // guess
-    uint32 mUnknowncc;                                              // guess
     cRZStopwatch mStopwatch;                                        // guess
-    uint32 mUnknowne8[6];                                           // guess
+    cRZStopwatch mUnknowne8;                                        // guess
     std::list<cITSAudioAmbienceLayer*>::iterator mLayerIt;          // 0x100  guess
     std::list<cITSAudioAmbienceLayer*>::iterator mLayerEnd;         // 0x104  guess
     std::list<void*>::iterator mPartitionIt;                        // 0x108  guess
@@ -315,6 +407,33 @@ public:
     float mRoomScale;                                               // guess
     std::unordered_map<uint32, uint32> mRoomSizes;                  // guess
 };
+
+cTSAudioAmbienceSystem::cTSAudioAmbienceSystem()
+    : cRZSystemService(0xc1e612a, 0xffd23940),
+      mEnabled(false),
+      mPosition{0.0f, 0.0f, 0.0f},
+      mPositionScale(0.0f),
+      mUnknown58(0.0f),
+      mAccumulated(0),
+      mStopwatch(3),
+      mUnknowne8(3),
+      mRoomScale(1.0f) {
+    mMessages.NeedsNotification(0xb6);
+    mMessages.NeedsNotification(0xb9);
+    mMessages.NeedsNotification(0xb2);
+    mMessages.NeedsNotification(0xb3);
+    mMessages.NeedsNotification(0xb4);
+    mMessages.NeedsNotification(0xb8d81d5);
+    mMessages.NeedsNotification(0x4c3220e7);
+    mMessages.NeedsNotification(0xedbeead0);
+    mMessages.NeedsNotification(0xb2b28373);
+}
+
+cTSAudioAmbienceSystem::~cTSAudioAmbienceSystem() {}
+
+cTSAudioAmbienceSystem* cTSAudioAmbienceSystem::Create() {
+    return new cTSAudioAmbienceSystem;
+}
 
 bool cTSAudioAmbienceSystem::Init() {
     cITSResourceFactory* factory = GetResourceFactory();
@@ -417,7 +536,7 @@ bool cTSAudioAmbienceSystem::DoMessage(cIGZMessage2* message) {
 bool cTSAudioAmbienceSystem::HandleUnknownB4(cIGZMessage2* message) {
     // The game doesn't inspect the message either.
     SetEnabled(false);
-    mSceneCache->Cache06();
+    mSceneCache->Clear();
     ResetLayerIterators();
     UpdateAmbienceLayers(0);
     return true;
@@ -556,3 +675,63 @@ bool cTSAudioAmbienceSystem::HandleUnknownB8d8(cIGZMessage2* message) {
 }
 
 // SetState is defined in another translation unit, so the compiler does not inline it here.
+
+const char* cTSAudioAmbienceSystem::GetName() {
+    return "ams";
+}
+
+const char* cTSAudioAmbienceSystem::GetDescription() {
+    return "ambience system cheats.";
+}
+
+uint32 cTSAudioAmbienceSystem::GetClassID() {
+    return 0x6c1a7e40;
+}
+
+void cTSAudioAmbienceSystem::SetState(const cVector3& position, float roomScale) {
+    mPosition = position;
+    mPositionScale = roomScale;
+}
+
+void cTSAudioAmbienceSystem::LoadCurve(const cRZString& name) {
+    mCurve.Parse(name);
+}
+
+bool cTSAudioAmbienceSystem::HandleUnknownB2b2(cIGZMessage2* message) {
+    Reload();
+    return true;
+}
+
+void cTSAudioAmbienceSystem::ClearLayers() {
+    while (!mLayers.empty()) {
+        cRZAutoRefCount<cITSAudioAmbienceLayer> layer(mLayers.front());
+        mLayers.pop_front();
+        layer->SetActive(false);
+        layer->Shutdown();
+    }
+}
+
+void cTSAudioAmbienceSystem::ShutdownPrimitives() {
+    for (uint32 i = 0; i < mPrimitives.size(); i++) {
+        mPrimitives[i]->Shutdown();
+        mPrimitives[i] = 0;
+    }
+    mPrimitives.clear();
+}
+
+void cTSAudioAmbienceSystem::Reload() {
+    cRZStopwatch stopwatch(3);
+    SetEnabled(false);
+    stopwatch.Restart();
+    mSceneCache->Clear();
+    cIGZSimManager* manager = GetSimManager();
+    if (manager && manager->GetNeighborhood() && manager->GetNeighborhood()->GetType() == 0xbea28c2) {
+        SetupLotPartitions();
+        AddObjectNodes();
+        AddTileNodes();
+    }
+    ResetLayerIterators();
+    SetEnabled(true);
+    cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioAmbienceSystem.cpp", 1676).Printf(
+        gAudioGroup2, 5, "Rebuilding of ambience scene cache took %d useconds.\n", stopwatch.GetElapsed());
+}

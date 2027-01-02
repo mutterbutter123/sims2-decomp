@@ -138,7 +138,7 @@ public:
     virtual void Window124();
     virtual void Window125();
     virtual void Window126();
-    virtual void Window127();
+    virtual void SetProperty(uint32 id, void* value);  // slot 127
     virtual void Window128();
     virtual void AddMessageFilter(cIGZWinMessageFilter* filter);  // slot 129
     virtual void RemoveMessageFilter(cIGZWinMessageFilter* filter);  // slot 130

@@ -151,8 +151,24 @@ class Queue(unittest.TestCase):
         self.assertTrue(switch({"g": "a0000002", "h": "a0000003"}))  # f lost
         self.assertTrue(switch({"f": "a0000009", "g": "a0000002"}))  # f moved
         self.assertTrue(switch(gained, category="other"))
+        size = {"a.cpp": dict(old["a.cpp"], profile="cpp_size")}
+        self.assertFalse(body_review.settings(size, {"a.cpp": dict(old["a.cpp"], profile="cpp_size_ob1", functions=gained)}))
         back = {"a.cpp": dict(old["a.cpp"], profile="cpp_ob1")}
         self.assertTrue(body_review.settings(back, {"a.cpp": dict(back["a.cpp"], profile="cpp", functions=gained)}))
+
+    def test_switch_drops_only_spare_library_functions(self):
+        unit = lambda profile, **functions: dict(profile=profile, category="game", functions=functions)
+        lib, own = "?f@?$vector@H@std@@QAEXXZ", "?f@cMine@@QAEXABV?$vector@H@std@@@Z"
+        for name, others, allowed in ((lib, {lib: "a0000001"}, True), (lib, {}, False), (lib, {lib: "a0000009"}, False),
+                                      (lib, {lib.replace("H", "I"): "a0000001"}, True), (lib, {own: "a0000001"}, False),
+                                      (own, {own: "a0000001"}, False)):
+            old = {"a.cpp": unit("cpp", **{name: "a0000001", "g": "a0000002"}), "b.cpp": unit("cpp", **others)}
+            new = dict(old, **{"a.cpp": unit("cpp_ob1", g="a0000002", h="a0000003")})
+            self.assertEqual(not body_review.settings(old, new), allowed)
+            new["a.cpp"] = unit("cpp_ob1", g="a0000002")  # nothing gained
+            self.assertTrue(body_review.settings(old, new))
+            moved = dict(old, **{"a.cpp": unit("cpp_ob1", **{name: "a0000007", "g": "a0000002", "h": "a0000003"})})
+            self.assertTrue(body_review.settings(old, moved))
 
     def test_release_keeps_submitted(self):
         pulls = [dict(number=4, body="Text\r\nCloses #12\r\n"), dict(number=5, body=None)]

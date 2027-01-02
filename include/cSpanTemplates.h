@@ -128,6 +128,8 @@ struct cDest8888 {  // guess
 
 struct cDest4444 {  // guess
     typedef unsigned short Pixel;
+    enum { kAlphaShift = 28 };
+    static const unsigned int kOpaque = 0xffff0000;  // guess: everything above the pixel
     // Not matching yet
     static unsigned int Get(unsigned int t, cTex4444*) { return t; }
     // Not matching yet
@@ -152,10 +154,25 @@ struct cDest4444 {  // guess
     }
     // Not matching yet
     static unsigned int Get(unsigned int t, cTexA8*) { return static_cast<unsigned char>(t & 0xf0) * 0x100 + 0xfff; }
+    // Not matching yet
+    template <class TEX>
+    static unsigned int GetOpaque(unsigned int t, TEX* texture) { return Get(t, texture) | kOpaque; }
+    // Not matching yet
+    static unsigned int GetOpaque(unsigned int t, cTexA8*) { return (((t & ~0xf) << 8) + 0xfff) | kOpaque; }
+    // The source counts as opaque; the bits above the pixel pass through unchanged.
+    // Not matching yet
+    static unsigned int Blend(unsigned int d, unsigned int c, unsigned short alpha) {
+        unsigned int a = alpha + (alpha >> 3);
+        unsigned int high = ((((c >> 4) & 0xf) | 0xf00) - ((d >> 4) & 0xf0f)) * a + 0x808 + (d & 0xf0f0);
+        unsigned int low = ((c & 0xf0f) - (d & 0xf0f)) * a + 0x808 + ((d & ~0xf0) << 4);
+        return (c & kOpaque) + (high & 0xf0f0) + ((low >> 4) & 0xf0f);
+    }
 };
 
 struct cDest1555 {  // guess
     typedef unsigned short Pixel;
+    enum { kAlphaShift = 27 };
+    static const unsigned int kOpaque = 0xffff0000;  // guess: everything above the pixel
     // Not matching yet
     static unsigned int Get(unsigned int t, cTex4444*) {
         unsigned int c = (t & 0x8000) + ((t & 0xf00) << 3) + ((t & 0xf0) << 2) + ((t & 0xf) << 1);
@@ -175,16 +192,41 @@ struct cDest1555 {  // guess
     }
     // Not matching yet
     static unsigned int Get(unsigned int t, cTexA8*) { return static_cast<unsigned char>(t & 0x80) * 0x100 + 0x7fff; }
+    // Not matching yet
+    static unsigned int Get(unsigned int t, cTex565*) {
+        unsigned short c = t >> 1;
+        return (c & 0x3e0) + (c & 0x7c00) + (t & 0x1f) + 0x8000;
+    }
+    // Not matching yet
+    template <class TEX>
+    static unsigned int GetOpaque(unsigned int t, TEX* texture) { return Get(t, texture) | kOpaque; }
+    // Not matching yet
+    static unsigned int GetOpaque(unsigned int t, cTexA8*) { return (((t & ~0x7f) << 8) + 0x7fff) | kOpaque; }
+    // The source counts as opaque; the bits above the pixel pass through unchanged.
+    // Not matching yet
+    static unsigned int Blend(unsigned int d, unsigned int c, unsigned short alpha) {
+        unsigned int a = alpha + (alpha >> 4);
+        unsigned int high = ((((c >> 5) & 0x1f) | 0x400) - ((d >> 5) & 0x41f)) * a + 0x4010 + (d & 0x83e0);
+        unsigned int low = ((c & 0x7c1f) - (d & 0x7c1f)) * a + 0x4010 + ((d & ~0x3e0) << 5);
+        return (c & kOpaque) + (high & 0x83e0) + ((low >> 5) & 0x7c1f);
+    }
 };
 
 struct cDest565 {  // guess
     typedef unsigned short Pixel;
     enum { kAlphaShift = 27 };
+    static const unsigned int kOpaque = 0xffff0000;  // guess: everything above the pixel
     // Not matching yet
     static unsigned int Get(unsigned int t, cTex4444*) {
         unsigned int g = (t & 0xf0) << 3;
         unsigned int c = ((g + (g >> 4)) & 0x7e0) + ((t & 0xf00) << 4) + ((t & 0xf) << 1);
         return c + ((c >> 4) & 0x801);
+    }
+    // The bit above red falls outside the pixel.
+    // Not matching yet
+    static unsigned int Get(unsigned int t, cTex555*) {
+        unsigned int g = (t & 0x3e0) << 1;
+        return ((g + (g >> 5)) & 0x7e0) + ((t & 0xfc00) << 1) + (t & 0x1f);
     }
     // Not matching yet
     static unsigned int Get(unsigned int t, cTex565*) { return t; }
@@ -193,20 +235,25 @@ struct cDest565 {  // guess
         return ((t >> 8) & 0xf800) + ((t >> 5) & 0x7e0) + ((t >> 3) & 0x1f);
     }
     // Not matching yet
+    static unsigned int Get(unsigned int t, cTex888*) {
+        return ((t >> 8) & 0xf800) + ((t >> 5) & 0x7e0) + ((t >> 3) & 0x1f);
+    }
+    // Not matching yet
     static unsigned int Get(unsigned char, cTexA8*) { return 0xffff; }
     // Not matching yet
     template <class TEX>
-    static unsigned int GetOpaque(unsigned int t, TEX* texture) { return Get(t, texture); }
+    static unsigned int GetOpaque(unsigned int t, TEX* texture) { return Get(t, texture) | kOpaque; }
     // Not matching yet
     static unsigned int GetOpaque(unsigned int t, cTex8888*) {
         return ((t & 0xf800f8) * 0x21 + ((t & 0xfc00) << 3)) >> 8;
     }
+    // The bits above the pixel pass through unchanged.
     // Not matching yet
-    static unsigned int Blend(unsigned int d, unsigned int c, unsigned int alpha) {
+    static unsigned int Blend(unsigned int d, unsigned int c, unsigned short alpha) {
         unsigned int a = alpha + (alpha >> 4);
         unsigned int high = (((c >> 5) & 0x3f) - ((d >> 5) & 0x3f)) * a + 0x10 + (d & 0x7e0);
         unsigned int low = ((c & 0xf81f) - (d & 0xf81f)) * a + 0x8010 + ((d & 0xf81f) << 5);
-        return (high & 0x7e0) + ((low >> 5) & 0xf81f);
+        return (c & kOpaque) + (high & 0x7e0) + ((low >> 5) & 0xf81f);
     }
 };
 

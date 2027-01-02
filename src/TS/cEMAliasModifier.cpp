@@ -66,6 +66,36 @@ public:
     cRZAutoRefCount<cIGZPropertySet> mAliases;  // guess
 };
 
+// The other modifiers that have no members of their own.
+class cEMDestSurfaceType : public cEventModifierBase {
+public:
+    cEMDestSurfaceType();
+    virtual bool ModifyEvent(cITSAudioEvent* event, uint32& value);
+};
+
+class cEMObjectQuality : public cEventModifierBase {
+public:
+    cEMObjectQuality();
+    virtual bool ModifyEvent(cITSAudioEvent* event, uint32& value);
+};
+
+class cEMSourceSurfaceType : public cEventModifierBase {
+public:
+    cEMSourceSurfaceType();
+    virtual bool ModifyEvent(cITSAudioEvent* event, uint32& value);
+};
+
+class cEMVoxModifier : public cEventModifierBase {
+public:
+    cEMVoxModifier();
+    virtual bool ModifyEvent(cITSAudioEvent* event, uint32& value);
+};
+
+cEMDestSurfaceType::cEMDestSurfaceType() {}
+cEMObjectQuality::cEMObjectQuality() {}
+cEMSourceSurfaceType::cEMSourceSurfaceType() {}
+cEMVoxModifier::cEMVoxModifier() {}
+
 // guess: stands in for the constructor, so the vtables are emitted here
 cEMAliasModifier::cEMAliasModifier() {}
 

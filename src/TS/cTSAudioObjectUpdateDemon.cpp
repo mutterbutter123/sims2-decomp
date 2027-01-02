@@ -96,18 +96,26 @@ public:
     uint32 mData[6];  // guess, 0x18 bytes
 };
 
+class cTSAudioTSObjectUpdateMonitor : public cIGZUnknown {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);  // guess
+    virtual uint32 AddRef();                             // guess
+    virtual uint32 Release();                            // guess
+    uint16 GetObject() const;                            // guess, field at 0x2c
+    void Update();                                       // guess
+    void DoRayCast();                                    // guess
+    bool Detach();                                       // guess
+};
+
 class cTSAudioTSObjectUpdateSound : public cIGZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);  // guess
     virtual uint32 AddRef();                             // guess
     virtual uint32 Release();                            // guess
     uint32 GetId() const;                                // guess, field at 0x14
-    uint16 GetObject() const;                           // guess, field at 0x2c
-    void Update();                                       // guess
     void UpdateMonitor();                                // guess
-    void DoRayCast();                                   // guess
-    void Detach();                                      // guess
-    void DetachMonitor();                               // guess
+    void Update();                                       // guess
+    bool Detach();                                       // guess
 };
 
 class cTSAudioTSObjectUpdateDemon : public cITSAudioTSObjectUpdateDemon,
@@ -135,13 +143,13 @@ public:
     void ClearMonitors();   // guess
     void ClearSounds();     // guess
     bool ClearAll();        // guess
-    cTSAudioTSObjectUpdateSound* FindMonitor(uint16 object);  // guess
+    cTSAudioTSObjectUpdateMonitor* FindMonitor(uint16 object);  // guess
     cTSAudioTSObjectUpdateSound* FindSound(uint32 id);         // guess
     void UpdateAllMonitors();
 
     cTSMessageRegistration mMessages;                        // 0x24, guess
     std::list<cTSAudioTSObjectUpdateSound*> mSoundList;      // 0x2c, guess
-    std::list<cTSAudioTSObjectUpdateSound*> mPlayingSounds;  // 0x34, guess
+    std::list<cTSAudioTSObjectUpdateMonitor*> mMonitors;     // 0x34, guess
     uint32 mUnknown3c;                                       // guess
     cRZStopwatch mStopwatch;                                 // 0x40, guess
     uint32 mUnknown58;                                       // guess
@@ -236,7 +244,7 @@ bool cTSAudioTSObjectUpdateDemon::OnTick(uint32 elapsed) {
 
 void cTSAudioTSObjectUpdateDemon::UpdatePlayingSounds() {
     // The end iterator is kept in a local: Update() may change the list.
-    for (std::list<cTSAudioTSObjectUpdateSound*>::iterator it = mPlayingSounds.begin(), end = mPlayingSounds.end();
+    for (std::list<cTSAudioTSObjectUpdateMonitor*>::iterator it = mMonitors.begin(), end = mMonitors.end();
          it != end; ++it) {
         (*it)->Update();
     }
@@ -250,8 +258,8 @@ void cTSAudioTSObjectUpdateDemon::UpdateAllMonitors() {
 }
 
 void cTSAudioTSObjectUpdateDemon::DoNextRayCast() {
-    if (mPlayingSounds.size() == 0) return;
-    cRZAutoRefCount<cTSAudioTSObjectUpdateSound> monitor(mPlayingSounds.front());
+    if (mMonitors.size() == 0) return;
+    cRZAutoRefCount<cTSAudioTSObjectUpdateMonitor> monitor(mMonitors.front());
     // The game doesn't check this either.
     monitor->DoRayCast();
     RotateMonitors();
@@ -259,8 +267,8 @@ void cTSAudioTSObjectUpdateDemon::DoNextRayCast() {
 
 void cTSAudioTSObjectUpdateDemon::RotateMonitors() {
     // Move the monitor at the front of the list to the back (rotate).
-    mPlayingSounds.push_back(mPlayingSounds.front());
-    mPlayingSounds.pop_front();
+    mMonitors.push_back(mMonitors.front());
+    mMonitors.pop_front();
 }
 
 uint32 cTSAudioTSObjectUpdateDemon::Seconds() {
@@ -274,10 +282,10 @@ bool cTSAudioTSObjectUpdateDemon::ClearAll() {
 }
 
 void cTSAudioTSObjectUpdateDemon::ClearMonitors() {
-    while (!mPlayingSounds.empty()) {
-        cRZAutoRefCount<cTSAudioTSObjectUpdateSound> monitor(mPlayingSounds.front());
-        mPlayingSounds.pop_front();
-        monitor->DetachMonitor();
+    while (!mMonitors.empty()) {
+        cRZAutoRefCount<cTSAudioTSObjectUpdateMonitor> monitor(mMonitors.front());
+        mMonitors.pop_front();
+        monitor->Detach();
     }
 }
 
@@ -289,11 +297,11 @@ void cTSAudioTSObjectUpdateDemon::ClearSounds() {
     }
 }
 
-cTSAudioTSObjectUpdateSound* cTSAudioTSObjectUpdateDemon::FindMonitor(uint16 object) {
-    std::list<cTSAudioTSObjectUpdateSound*>::iterator it = mPlayingSounds.begin();
-    std::list<cTSAudioTSObjectUpdateSound*>::iterator end = mPlayingSounds.end();
+cTSAudioTSObjectUpdateMonitor* cTSAudioTSObjectUpdateDemon::FindMonitor(uint16 object) {
+    std::list<cTSAudioTSObjectUpdateMonitor*>::iterator it = mMonitors.begin();
+    std::list<cTSAudioTSObjectUpdateMonitor*>::iterator end = mMonitors.end();
     for (; it != end; ++it) {
-        cTSAudioTSObjectUpdateSound* elem = *it;
+        cTSAudioTSObjectUpdateMonitor* elem = *it;
         if (elem->GetObject() == object) return elem;
     }
     return 0;

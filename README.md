@@ -21,10 +21,10 @@ For documentation fixes, skip the claim and game setup.
 <!-- progress -->
 | | Matched | Total | Progress |
 |---|---:|---:|---:|
-| Code (bytes) | 1,966,053 | 12,179,054 | **16.14%** |
-| Functions | 22,940 | 65,147 | 35.21% |
+| Code (bytes) | 2,055,078 | 12,179,042 | **16.87%** |
+| Functions | 23,349 | 64,795 | 36.04% |
 
-Functions matched from contributor source: 22,514. Public library source: 426 functions.
+Functions matched from contributor source: 22,923. Public library source: 426 functions.
 <!-- /progress -->
 
 The [progress page](https://mutterbutter123.github.io/sims2-decomp/) updates after a successful build on `main`. If these totals change, a checked pull request synchronizes the table and progress history. That update can take a few minutes or wait until the maintainer's reviewer is online.
@@ -44,6 +44,7 @@ Early, but the compiler and its settings are confirmed on real gameplay, interfa
 | `cpp_ob1` | `/O2 /Ob1 /EHsc` | Scene graph, animation and other gameplay code. Only functions marked `inline` or written in the class are inlined |
 | `cpp_size` | `/O1 /Oi /EHsc` | Much of the game's interface code, some gameplay |
 | `cpp_noeh` | `/O2`, no exceptions | Speed-optimised engine classes (`cGZ*`, `cRZ*`) |
+| `cpp_size_ob1` | `/O1 /Oi /Ob1 /EHsc` | Files like the audio sound manager, where only functions marked `inline` are merged into their callers |
 | `cpp_size_noeh` | `/O1 /Oi`, no exceptions | Most other engine classes, including the window controls |
 | `cpp_size_noeh_fp` | `/O1 /Oy-`, no exceptions | Web, HTML and some sound classes, which keep frame pointers |
 | `c` | `/O2` | Lua 5.0, built from its public source |

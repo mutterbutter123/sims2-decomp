@@ -6,11 +6,17 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZMessage2.h"
 
+class cIGZSystemService;
+
 class cIGZServiceManager : public cIGZUnknown {  // guess
 public:
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void Manager03();
+    virtual void Manager04();
     virtual bool GetService(uint32 service, uint32 interfaceId, void** out);  // guess
+    virtual void Manager06();
+    virtual void Manager07();
+    virtual void Manager08();
+    virtual void AddService(cIGZSystemService* service);  // guess
 };
 
 cIGZServiceManager* GetServiceManager();  // guess
@@ -56,6 +62,7 @@ class cTSMessageRegistration {  // guess
 public:
     cTSMessageRegistration();  // guess
     ~cTSMessageRegistration();
+    bool Add(unsigned int id);  // guess
     void Register(cIGZMessageTarget2* target, int flags);    // guess
     void Unregister(cIGZMessageTarget2* target, int flags);  // guess
 
@@ -102,7 +109,8 @@ class cIGZMessage2Standard : public cIGZMessage2 {  // guess
 public:
     virtual void Standard05(); virtual void Standard06(); virtual void Standard07(); virtual void Standard08();
     virtual int GetLevel();  // guess
-    virtual void Standard10(); virtual void Standard11(); virtual void Standard12();
+    virtual void* GetObjectData();  // guess
+    virtual void Standard11(); virtual void Standard12();
     virtual bool GetBool();  // guess
     virtual void Standard14(); virtual void Standard15(); virtual void Standard16(); virtual void Standard17();
     virtual void Standard18();
@@ -134,6 +142,12 @@ public:
 };
 
 struct cAwningLevel {  // guess
+    // Not matching yet
+    cAwningLevel() : mUnknown00(0), mNode(0), mShape(0), mUnknown0c(0), mDirty(false) {}
+    // Not matching yet
+    cAwningLevel(const cAwningLevel& other)
+        : mUnknown00(other.mUnknown00.mPtr), mNode(other.mNode.mPtr), mShape(other.mShape.mPtr), mUnknown0c(other.mUnknown0c.mPtr), mDirty(other.mDirty) {}
+
     cRZAutoRefCount<cIGZUnknown> mUnknown00;
     cRZAutoRefCount<cIAwningNode> mNode;
     cRZAutoRefCount<cIAwningShape> mShape;
@@ -146,6 +160,8 @@ struct cAwningStyle {  // guess
     int mUnknown04;
     cRZAutoRefCount<cIGZUnknown> mMaterial;
 };
+
+void SomeGlobalUpdate();  // guess
 
 namespace nTSSG {
 
@@ -160,7 +176,7 @@ public:
     virtual bool Shutdown();  // guess
     virtual void Clear();     // guess
     virtual void Update();    // guess
-    virtual void Slot07();
+    virtual void SetLevels(int baseLevel, int topLevel);  // guess
     virtual void Load();      // guess
     virtual void UpdateLevel(uint32 level, const std::vector<cAwningTile>& tiles);  // guess
     virtual void Slot10();
@@ -229,6 +245,39 @@ void cAwningManager::Update() {
                 mLevels[i].mDirty = false;
             }
         }
+    }
+}
+
+void cAwningManager::SetLevels(int baseLevel, int topLevel) {
+    int count = mLevels.size();
+    int first = mBaseLevel;
+    int last = first + count - 1;
+    int end = last + 1;
+    if (last == topLevel && first == baseLevel) return;
+    mBaseLevel = baseLevel;
+    int baseDelta = baseLevel - first;
+    int topDelta = topLevel - last;
+    SomeGlobalUpdate();
+    if (end > first && topLevel >= first && baseLevel <= end - 1) {
+        if (baseDelta < 0) {
+            baseDelta = -baseDelta;
+            for (int i = 0; i < baseDelta; i++) mLevels.push_front(cAwningLevel());
+            for (int i = 0; i < baseDelta; i++) CreateLevel(first - 1 - i);
+        } else {
+            for (int i = 0; i < baseDelta; i++) mLevels.pop_front();
+        }
+        if (topDelta > 0) {
+            for (int i = 0; i < topDelta; i++) mLevels.push_back(cAwningLevel());
+            for (int i = 0; i < topDelta; i++) CreateLevel(end + i);
+        } else if (topDelta < 0) {
+            topDelta = -topDelta;
+            for (int i = 0; i < topDelta; i++) mLevels.pop_back();
+        }
+    } else {
+        DropLevels();
+        count = topLevel - baseLevel + 1;
+        mLevels.resize(count);
+        for (int i = 0; i < count; i++) CreateLevel(baseLevel + i);
     }
 }
 

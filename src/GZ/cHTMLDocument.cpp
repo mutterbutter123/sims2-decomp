@@ -223,7 +223,7 @@ public:
     bool ParseHead();                            // guess
     void ParseBody();                            // guess
     void Unload();                               // guess
-    void ParseA03c24();                          // guess
+    bool ParseBase();                            // guess
     void ParseA05303();                          // guess
     void ParseA055a5();                          // guess
     void ParseA05679(long value);                // guess
@@ -384,7 +384,7 @@ bool cHTMLDocument::ParseHead() {
             ParseTitle();
             break;
         case 12:
-            ParseA03c24();
+            ParseBase();
             break;
         case 13:
             ParseA060e1();

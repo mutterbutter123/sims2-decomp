@@ -100,17 +100,10 @@ public:
 
 class cBodyListener;  // guess
 
-struct cRegionNode {  // guess
-    cRegionNode* mLeft;   // +0x00
-    cRegionNode* mRight;  // +0x04
-    cRegionNode* mParent; // +0x08
-};
-
-struct cRegionTree {  // guess
-    cRegionNode* mHead;  // +0x00
-    uint32 mCount;       // +0x04
-
-    void Clear(cRegionTree* self, cRegionNode* node);  // guess
+struct cRegionEntry {  // guess
+    cRZString mName;               // +0x00, guess
+    uint32 mUnknown1c[10];         // guess
+    std::vector<uint32> mIndices;  // +0x44, guess
 };
 
 class cITSCASBodyPartSystem : public cIGZUnknown {  // guess
@@ -238,7 +231,7 @@ public:
     std::map<uint32, std::map<uint32, std::set<uint32>>>* mRegionMasks;                      // +0x14, guess
     std::vector<cMorphRecord>* mRedoStack;             // +0x18, guess
     std::vector<cMorphRecord>* mUndoStack;             // +0x1c, guess
-    cRegionTree* mRegionTree;                          // +0x20, guess
+    std::map<uint32, std::map<uint32, cRegionEntry>>* mRegions;  // +0x20, guess
     uint32 mUnknown24;                                 // guess
     std::map<long, cBodySnapshot>* mSnapshots;         // +0x28, guess
     uint32 mUnknown4c;                                 // guess
@@ -248,12 +241,7 @@ public:
     uint32 mUnknown7c[6];                              // guess
     std::vector<cBodyListener*> mListeners;            // +0x78, guess
     uint32 mUnknowna0[6];                              // +0x84, guess
-    union {                                            // +0x9c, guess
-        char mRegionBuf[16];                           // inline buffer while the cap fits
-        char* mRegionHeap;                             // heap buffer once the cap exceeds 15
-    } mRegionName;
-    uint32 mRegionLen;                                 // +0xac, guess
-    uint32 mRegionCap;                                 // +0xb0, guess
+    std::string mRegionName;                           // +0x9c, guess
     uint32 mUnknownb4;                                 // guess
     cGZPersistResourceKey mKeyA;                       // +0xb8, guess
     cGZPersistResourceKey mKeyB;                       // +0xc8, guess
@@ -281,24 +269,8 @@ bool cTSCASBodyPartSystem::IsAllowed(int index) {
 }
 
 void cTSCASBodyPartSystem::RemoveAll() {
-    cRegionTree* tree = mRegionTree;
-    cRegionNode* head = tree->mHead;
-    tree->Clear(tree, head->mRight);
-    head->mRight = head;
-    head->mLeft = head;
-    head->mParent = head;
-    tree->mCount = 0;
-    // The game zeroes the length before testing the capacity. The capacity sits right
-    // after the length in memory, so reaching it through the length pointer keeps the
-    // store ordered ahead of the compare, matching the game's codegen.
-    uint32* regionLen = &mRegionLen;
-    uint32* regionCap = regionLen + 1;
-    *regionLen = 0;
-    if (*regionCap > 0xf) {
-        *mRegionName.mRegionHeap = 0;
-    } else {
-        mRegionName.mRegionBuf[0] = 0;
-    }
+    mRegions->clear();
+    mRegionName.clear();
 }
 
 void cTSCASBodyPartSystem::ClearRegionMasks() {
