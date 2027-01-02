@@ -211,13 +211,15 @@ public:
 
 class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
 public:
+    virtual ~cTSUserToolGroundBased();  // guess
+
     int mUnknown50[5];
 };
 
 class cTSUserToolGroundCursor : public cTSUserToolGroundBased {
 public:
     cTSUserToolGroundCursor();  // guess: stub, emits the vtable and deleting destructor
-    virtual ~cTSUserToolGroundCursor();
+    virtual ~cTSUserToolGroundCursor() throw();
     virtual bool Shutdown();
     void StartCursor();  // guess
     void StopCursor();  // guess
@@ -233,6 +235,8 @@ public:
 // guess
 // Not matching yet
 cTSUserToolGroundCursor::cTSUserToolGroundCursor() {}
+
+cTSUserToolGroundCursor::~cTSUserToolGroundCursor() throw() {}
 
 void cTSUserToolGroundCursor::StartCursor() {  // guess
     if (mCursor) {
