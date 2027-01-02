@@ -7991,10 +7991,16 @@
    "??0cGZWinSlider@@QAE@XZ": "a0957b0e",
    "?GetValue@cGZWinSlider@@UAEJXZ": "a0957fa3",
    "?Init@cGZWinSlider@@UAE_NXZ": "a0957fc5",
+   "?OnMouseDown@cGZWinSlider@@UAE_NJJJ@Z": "a0957e02",
+   "?OnMouseMove@cGZWinSlider@@UAE_NJJJ@Z": "a0957e49",
+   "?OnMouseUp@cGZWinSlider@@UAE_NJJJ@Z": "a0957e90",
    "?QueryInterface@cGZWinSlider@@UAE_NIPAPAX@Z": "a0957fe3",
+   "?SetMax@cGZWinSlider@@UAEXJ@Z": "a095818e",
    "?SetMinimumValue@cGZWinSlider@@UAEXJ@Z": "a09581b4",
+   "?SetPosition@cGZWinSlider@@UAE_NM@Z": "a09581da",
    "?SetValue@cGZWinSlider@@UAE_NJ@Z": "a0958268",
-   "?Shutdown@cGZWinSlider@@UAE_NXZ": "a0958308"
+   "?Shutdown@cGZWinSlider@@UAE_NXZ": "a0958308",
+   "?UpdateTrack@cGZWinSlider@@UAEXXZ": "a0957bbc"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -22494,6 +22500,7 @@
    "?Release@cTSObject@@WHE@AEIXZ": "a053cc78",
    "?SetAttr@cTSObject@@UAEXFF@Z": "a053d6b0",
    "?SetData@cTSObject@@UAEXFF@Z": "a053d6f0",
+   "?SetDefaultDataWords@cTSObject@@QAEXXZ": "a0533f60",
    "?SetLevel@cTSObject@@UAEXF@Z": "a05456b0",
    "?SetMiscFlag@cTSObject@@UAEXI_N@Z": "a053d7d0",
    "?SetMiscFlags@cTSObject@@UAEXI@Z": "a053d800",
@@ -25538,6 +25545,7 @@
    "??_GcTSLuaCustomerData@cTSLuaBusinessInfo@nTSSimulatorLua@@UAEPAXI@Z": "a055e200",
    "??_GcTSLuaEmployeeData@cTSLuaBusinessInfo@nTSSimulatorLua@@UAEPAXI@Z": "a055e270",
    "??_GcTSLuaFamily@nTSSimulatorLua@@UAEPAXI@Z": "a055e2e0",
+   "??_GcTSLuaInventory@nTSSimulatorLua@@UAEPAXI@Z": "a055e350",
    "??_GcTSLuaInventoryToken@cTSLuaInventory@nTSSimulatorLua@@UAEPAXI@Z": "a055e3d0",
    "??_GcTSLuaLightingManager@nTSSimulatorLua@@UAEPAXI@Z": "a055e440",
    "??_GcTSLuaNeighbor@nTSSimulatorLua@@UAEPAXI@Z": "a055e4b0",
@@ -25545,13 +25553,15 @@
    "??_GcTSLuaPerson@nTSSimulatorLua@@UAEPAXI@Z": "a055e850",
    "??_GcTSLuaProfitandLossData@cTSLuaBusinessInfo@nTSSimulatorLua@@UAEPAXI@Z": "a055e8c0",
    "??_GcTSLuaWeatherInfo@nTSSimulatorLua@@UAEPAXI@Z": "a055e930",
-   "??_GcTSLuaWrapper@nTSLua@@UAEPAXI@Z": "a0b65870"
+   "??_GcTSLuaWrapper@nTSLua@@UAEPAXI@Z": "a0b65870",
+   "?Shutdown@cTSLuaNeighborhood@nTSSimulatorLua@@UAE_NPAX@Z": "a0572970"
   },
   "locals": {
    "__ehhandler$??_GcTSLuaBusinessInfo@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
    "__ehhandler$??_GcTSLuaCustomerData@cTSLuaBusinessInfo@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
    "__ehhandler$??_GcTSLuaEmployeeData@cTSLuaBusinessInfo@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
    "__ehhandler$??_GcTSLuaFamily@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
+   "__ehhandler$??_GcTSLuaInventory@nTSSimulatorLua@@UAEPAXI@Z": "a0d18b50",
    "__ehhandler$??_GcTSLuaInventoryToken@cTSLuaInventory@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
    "__ehhandler$??_GcTSLuaLightingManager@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
    "__ehhandler$??_GcTSLuaNeighbor@nTSSimulatorLua@@UAEPAXI@Z": "a0d18e90",
@@ -43689,6 +43699,7 @@
    "?GetTypeInfo@?$cRenderableNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@UAE?AUcResourceTypeInfo@@XZ": "a0a58960",
    "?GetTypeInfo@?$cRenderableNodeT@VcIViewerRefNodeRecursive@nGZSceneGraph@@VcViewerRefNodeRecursiveImpl@2@@nGZSceneGraph@@UAE?AUcResourceTypeInfo@@XZ": "a0a6cd00",
    "?GetTypeInfo@?$cShapeRefNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@UAE?AUcResourceTypeInfo@@XZ": "a0a58980",
+   "?GetTypeInfo@cPartitionNodeImpl@nGZSceneGraph@@QAE?AUcResourceTypeInfo@@XZ": "a0adfe60",
    "?HandleRequest@?$cShapeRefNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@UAE_NKKABUcIEventHeader@nGZEvent@@@Z": "a0a553b0",
    "?IntersectsBound@?$cLightRefNodeT@VcILightRefNode@nGZSceneGraph@@VcLightRefNodeImpl@2@@nGZSceneGraph@@UAE_NII@Z": "a0a63260",
    "?IntersectsBound@?$cShapeRefNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@UAE_NII@Z": "a0a57de0",
@@ -43716,7 +43727,8 @@
   },
   "locals": {
    "__ehhandler$??0?$cLightRefNodeT@VcILightRefNode@nGZSceneGraph@@VcLightRefNodeImpl@2@@nGZSceneGraph@@QAE@XZ": "a0d7304d",
-   "__ehhandler$??0?$cShapeRefNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@QAE@XZ": "a0d7269d"
+   "__ehhandler$??0?$cShapeRefNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@QAE@XZ": "a0d7269d",
+   "__ehhandler$?GetTypeInfo@cPartitionNodeImpl@nGZSceneGraph@@QAE?AUcResourceTypeInfo@@XZ": "a0d26514"
   },
   "profile": "cpp_ob1"
  },
@@ -43892,6 +43904,7 @@
  "src/sg/cSceneFactories.cpp": {
   "category": "game",
   "functions": {
+   "??_GcChannelUberQ@nGZSceneDBAnim@@UAEPAXI@Z": "a09ef0d0",
    "?Create@cAttributeColorScalar@nGZSceneGraph@@SAPAV12@XZ": "a0ac31a0",
    "?Create@cChannelUberAttribute@nGZSceneDBAnim@@SAPAV12@XZ": "a09f0c00",
    "?Create@cChannelUberQ@nGZSceneDBAnim@@SAPAV12@XZ": "a09efca0",
@@ -43937,6 +43950,7 @@
    "?QueryInterface@cShaderInit@nGZSceneGraph@@UAE_NIPAPAX@Z": "a0aa8430"
   },
   "locals": {
+   "?__global_delete@@YAXPAXI@Z": "a0140fe0",
    "__ehhandler$?Create@cAttributeColorScalar@nGZSceneGraph@@SAPAV12@XZ": "a0d2e774",
    "__ehhandler$?Create@cChannelUberAttribute@nGZSceneDBAnim@@SAPAV12@XZ": "a0d6fa60",
    "__ehhandler$?Create@cChannelUberQ@nGZSceneDBAnim@@SAPAV12@XZ": "a0d6f9c0",

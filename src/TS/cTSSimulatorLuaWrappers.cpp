@@ -1,5 +1,6 @@
 // Lua wrappers of simulator objects: deleting destructors.
 #include "cRZAutoRefCount.h"
+#include "cRZAutoRefCountAssign.h"
 
 // guess: class layouts and member names are inferred from behaviour.
 
@@ -88,10 +89,30 @@ public:
     cRZAutoRefCount<cIGZUnknown> mObject;  // guess
 };
 
-class cTSLuaInventory {
+class cTSLuaNeighborhood : public nTSLua::cTSLuaWrapper {
+public:
+    virtual bool Shutdown(void* state);  // guess
+
+    cRZAutoRefCount<cIGZUnknown> mUnknown08;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown0c;  // guess
+};
+
+class cTSLuaInventory : public nTSLua::cTSLuaWrapper {
 public:
     class cTSLuaInventoryToken;
+    cTSLuaInventory();
+    // Not matching yet
+    virtual ~cTSLuaInventory() {}
+
+    cRZAutoRefCount<cIGZUnknown> mUnknown08;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown0c;  // guess
 };
+
+bool cTSLuaNeighborhood::Shutdown(void*) {
+    mUnknown08 = 0;
+    mUnknown0c = 0;
+    return true;
+}
 
 class cTSLuaBusinessInfo::cTSLuaCustomerData : public nTSLua::cTSLuaWrapper {
 public:
@@ -162,6 +183,9 @@ cTSLuaBusinessInfo::cTSLuaEmployeeData::cTSLuaEmployeeData() {}
 
 // Not matching yet
 cTSLuaBusinessInfo::cTSLuaProfitandLossData::cTSLuaProfitandLossData() {}
+
+// Not matching yet
+cTSLuaInventory::cTSLuaInventory() {}
 
 // Not matching yet
 cTSLuaInventory::cTSLuaInventoryToken::cTSLuaInventoryToken() {}

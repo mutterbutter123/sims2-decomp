@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "IGZUnknown.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
@@ -19,8 +20,8 @@ public:
     virtual void Win034(); virtual void Win035(); virtual void Win036(); virtual void Win037();
     virtual void Win038(); virtual void Win039(); virtual void Win040(); virtual void Win041();
     virtual void Win042(); virtual void Win043(); virtual void Win044(); virtual void Win045();
-    virtual void Win046(); virtual void Win047(); virtual void Win048(); virtual void Win049();
-    virtual void Win050(); virtual void Win051(); virtual void Win052(); virtual void Win053();
+    virtual void Win046(); virtual void Win047(); virtual void Win048(); virtual long Win049();
+    virtual long Win050(); virtual void Win051(); virtual void Win052(); virtual void Win053();
     virtual void Win054(); virtual void Win055(); virtual void Win056(); virtual void Win057();
     virtual void Win058(); virtual void Win059(); virtual void Win060(); virtual void Win061();
     virtual void Win062(); virtual void Win063(); virtual void Win064(); virtual void Win065();
@@ -48,8 +49,9 @@ public:
     virtual void Win142(); virtual void Win143(); virtual void Win144(); virtual void Win145();
     virtual void Win146(); virtual void Win147(); virtual void Win148(); virtual void Win149();
     virtual void Win150(); virtual void Win151(); virtual void Win152(); virtual void Win153();
-    virtual void Win154(); virtual void Win155(); virtual void Win156(); virtual void Win157();
-    virtual void Win158(); virtual void Win159(); virtual void Win160(); virtual void Win161();
+    virtual void Win154(); virtual bool OnMouseDown(long a, long b, long c); virtual void Win156();
+    virtual bool OnMouseUp(long a, long b, long c); virtual void Win158();
+    virtual bool OnMouseMove(long a, long b, long c); virtual void Win160(); virtual void Win161();
     virtual void Win162(); virtual void Win163(); virtual void Win164(); virtual void Win165();
     virtual void SendNotification(long id, long type, uint32 message, uint32 data);  // guess
     virtual void Win167(); virtual void Win168(); virtual void Win169(); virtual void Win170();
@@ -67,6 +69,9 @@ public:
     virtual bool Shutdown();
 
     bool IsVisible();
+    bool BringToTop();
+    bool IsOnTop();
+    void SendToBottom();
     void SetArea(long left, long top, long right, long bottom);  // guess: defined elsewhere (the game builds it at 0xa0932914)
 
     char mUnknown04[0x58];  // guess
@@ -82,6 +87,8 @@ public:
     virtual long GetValue();  // guess
     virtual bool SetValue(long value);  // guess
     virtual void SetMinimumValue(long value);  // guess
+    virtual void Slider07();  // guess
+    virtual void SetMax(long value);  // guess
 };
 
 class cGZWinSlider : public cGZWin, public cIGZWinSlider {
@@ -96,10 +103,18 @@ public:
     virtual long GetValue();
     virtual bool SetValue(long value);
     virtual void SetMinimumValue(long value);
+    virtual void SetMax(long value);
 
-    virtual void Slider173();                // guess
-    virtual void CalculateThumbPosition();   // guess
-    virtual void CalculateAllMetrics();      // guess
+    virtual bool OnMouseDown(long a, long b, long c);  // guess
+    virtual bool OnMouseUp(long a, long b, long c);    // guess
+    virtual bool OnMouseMove(long a, long b, long c);  // guess
+
+    virtual bool Slider173(float* out, long a, long b);  // guess
+    virtual void CalculateThumbPosition();               // guess
+    virtual void UpdateTrack();                          // guess
+    virtual long Slider176();                            // guess
+    virtual long Slider177();                            // guess
+    virtual bool SetPosition(float position);            // guess
 
     void SetArea(long left, long top, long right, long bottom);  // guess
 
@@ -150,7 +165,7 @@ bool cGZWinSlider::QueryInterface(uint32 id, void** out) {
 
 bool cGZWinSlider::Init() {
     if (!IsVisible())
-        CalculateAllMetrics();
+        UpdateTrack();
     return cGZWin::Init();
 }
 
@@ -186,6 +201,71 @@ bool cGZWinSlider::SetValue(long value) {
 
 void cGZWinSlider::SetMinimumValue(long value) {
     mMinimum = value;
-    CalculateAllMetrics();
+    UpdateTrack();
     Invalidate();
+}
+
+void cGZWinSlider::SetMax(long value) {
+    mMaximum = value;
+    UpdateTrack();
+    Invalidate();
+}
+
+bool cGZWinSlider::OnMouseDown(long a, long b, long c) {
+    if (!BringToTop()) return false;
+    {
+        float position;
+        if (!Slider173(&position, a, b)) return false;
+        SetPosition(position);
+    }
+    return true;
+}
+
+bool cGZWinSlider::OnMouseUp(long a, long b, long c) {
+    if (!IsOnTop()) return false;
+    SendToBottom();
+    float position;
+    if (!Slider173(&position, a, b)) return false;
+    SetPosition(position);
+    SendNotification(mID, 3, 0x887113a4, GetNotificationData(0));
+    return true;
+}
+
+bool cGZWinSlider::OnMouseMove(long a, long b, long c) {
+    if (!IsOnTop()) return false;
+    {
+        float position;
+        if (!Slider173(&position, a, b)) return false;
+        SetPosition(position);
+    }
+    return true;
+}
+
+void cGZWinSlider::UpdateTrack() {
+    if (mOrientation == 1) {
+        mTrackStart = mTrackMargin;
+        mTrackEnd = Win049() - mTrackMargin - Slider176();
+    } else {
+        mTrackStart = Win050() - mTrackMargin - Slider177();
+        mTrackEnd = mTrackMargin;
+    }
+    CalculateThumbPosition();
+    Invalidate();
+}
+
+bool cGZWinSlider::SetPosition(float position) {
+    if (mbSettingValue) return false;
+    mbSettingValue = true;
+    if (position == mPercentage) {
+        mbSettingValue = false;
+        return false;
+    }
+    if (position < 0.0f) position = 0.0f;
+    if (position > 1.0f) position = 1.0f;
+    mPercentage = position;
+    CalculateThumbPosition();
+    SendNotification(mID, 3, 0x887113a3, GetNotificationData(0));
+    mbSettingValue = false;
+    Invalidate();
+    return true;
 }
