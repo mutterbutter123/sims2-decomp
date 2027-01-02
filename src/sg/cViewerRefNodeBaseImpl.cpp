@@ -4,7 +4,7 @@
 // contains an ODR violation: in the translation unit behind this function cBoundingBox is the
 // 24-byte mMin/mMax pair, while other translation units (cBoundedNodeT.cpp) see a 28-byte box
 // with an extra validity flag. The game's GetBoundBox here copies exactly 24 bytes (movups +
-// movq) and never reads or writes a flag, so this file defines a local 24-byte stand-in. The
+// movq) and never reads or writes a flag, so this file defines a local 24-byte version of the box. The
 // mangled name encodes only the name, not the layout, so both versions mangle identically.
 #include "cAbstractBehaviorTypeT.h"
 #include "cVector3.h"
@@ -17,7 +17,7 @@ struct cBoundingBox {  // guess
 };
 
 // The bounded-node base of the viewer impl. Only the member the fallback call needs is
-// declared; the layout stands in for the real one so that the base call compiles.
+// declared; the layout mimics the real one so that the base call compiles.
 class cBoundedNodeImpl {  // guess
 public:
     cBoundingBox GetBoundBox(cITransformNode* node);  // guess
