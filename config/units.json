@@ -44378,6 +44378,7 @@
  "src/sg/cStandardLight.cpp": {
   "category": "game",
   "functions": {
+   "??1cAmbientLight@nGZSceneGraph@@UAE@XZ": "a0a465f0",
    "?Behavior03@cShape@nGZSceneGraph@@UAEXIIII@Z": "a0a5d710",
    "?Clone@cAmbientLight@nGZSceneGraph@@UAEXIIPAPAXPAVcICloneContext@2@@Z": "a0a47080",
    "?Clone@cDirectionalLight@nGZSceneGraph@@UAEXIIPAPAXPAVcICloneContext@2@@Z": "a0a47100",
@@ -44402,6 +44403,7 @@
    "?Create@cViewer_LEGACY@nGZSceneGraph@@SAPAXXZ": "a0a66010",
    "?GetTypeInfo@?$cLightT@VcIStandardLight@nGZSceneGraph@@$0A@@nGZSceneGraph@@UAE?AUcResourceTypeInfo@@XZ": "a0a4a610",
    "?GetTypeInfo@?$cLightT@VcITextureLight@nGZSceneGraph@@$0DOI@@nGZSceneGraph@@UAE?AUcResourceTypeInfo@@XZ": "a0a4a610",
+   "?GetTypeInfo@cAmbientLight@nGZSceneGraph@@$4PPPPPPPM@DI@AE?AUcResourceTypeInfo@@XZ": "a0a4a6b9",
    "?GetTypeInfo@cAmbientLight@nGZSceneGraph@@UAE?AUcResourceTypeInfo@@XZ": "a0a4a6d0",
    "?GetTypeInfo@cDirectionalLight@nGZSceneGraph@@UAE?AUcResourceTypeInfo@@XZ": "a0a4a790",
    "?GetTypeInfo@cDrawStateLight@nGZSceneGraph@@UAE?AUcResourceTypeInfo@@XZ": "a0a4a870",
@@ -44415,6 +44417,7 @@
    "?Read@?$cLightT@VcILinearFogLight@nGZSceneGraph@@$0HNA@@nGZSceneGraph@@UAEXAAVcSGReader@@@Z": "a03a5c30",
    "?Read@?$cReferentNodeT@VcIDrawStateLight@nGZSceneGraph@@VcReferentNodeImpl@2@@nGZSceneGraph@@UAEXAAVcSGReader@@@Z": "a03a5cc0",
    "?Read@?$cReferentNodeT@VcILinearFogLight@nGZSceneGraph@@VcReferentNodeImpl@2@@nGZSceneGraph@@UAEXAAVcSGReader@@@Z": "a03a5cc0",
+   "?Read@cAmbientLight@nGZSceneGraph@@$4PPPPPPPM@DI@AEXAAVcSGReader@@@Z": "a0a48cc7",
    "?Read@cAmbientLight@nGZSceneGraph@@UAEXAAVcSGReader@@@Z": "a0a48ce0",
    "?Read@cDirectionalLight@nGZSceneGraph@@UAEXAAVcSGReader@@@Z": "a0a48ce0",
    "?Read@cDrawStateLight@nGZSceneGraph@@UAEXAAVcSGReader@@@Z": "a0a48d50",

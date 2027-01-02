@@ -82,6 +82,7 @@ public:
 class cAmbientLight : public cStandardLightBase {
 public:
     cAmbientLight();
+    virtual ~cAmbientLight();
     virtual void Read(cSGReader& reader);
     virtual cResourceTypeInfo GetTypeInfo();  // guess
     static void* Create();  // guess
@@ -351,6 +352,8 @@ void cShape::Behavior03(uint32 message, uint32 data1, uint32 data2, uint32 data3
         break;
     }
 }
+
+cAmbientLight::~cAmbientLight() {}
 
 void* cAmbientLight::Create() {
     return static_cast<cIObjectGraphNode*>(new cAmbientLight);
