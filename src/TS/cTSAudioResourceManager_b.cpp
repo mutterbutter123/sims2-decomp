@@ -89,8 +89,30 @@ struct sIntList {
     uint32 mData[2];
 };
 
+struct cGZPersistResourceKey {
+    uint32 mParts[4];
+};
+
+// guess: the preload-group range lives at 0xe0; the game only ever reads the
+// two pointers and walks the dwords between them with a stride of 4.
+struct sPreloadGroupRange {
+    uint32* begin() const { return mBegin; }
+    uint32* end() const { return mEnd; }
+    uint32* mBegin;
+    uint32* mEnd;
+};
+
+class cRZStopwatch {  // guess
+public:
+    cRZStopwatch(uint32 units);
+    ~cRZStopwatch();
+    void Start();
+    uint32 GetElapsed() const;
+    char mData[0x18];
+};
+
 // guess: the preload queues are std::list instances walked with an iterator.
-typedef std::list<int> tPreloadList;  // guess
+typedef std::list<cGZPersistResourceKey> tPreloadList;  // guess
 
 class cTSAudioResourceManager : public cITSAudioResourceManager,
                                 public cIGZSndEventHandler,
@@ -115,19 +137,26 @@ public:
     void ContinuePreloadingHitLists();          // guess
     void BeginPreloadDBRecords();               // guess
     void ContinuePreloadingDBRecords();         // guess
+    void PreloadHitList(cGZPersistResourceKey& key);         // guess
+    void PreloadSoundDefinition(cGZPersistResourceKey& key); // guess
+    void PreloadDataSource(cGZPersistResourceKey& key);      // guess
+    bool ShouldPreloadDataSource(cGZPersistResourceKey& key); // guess
 
     cRZAutoRefCount<cIGZUnknown> mPersist;  // guess
     bool mbInitialized;                     // guess
     bool mbStarted;                         // guess
     cTSMessageRegistration mMessages;       // guess
-    uint32 mUnknown3c[35];
+    uint32 mUnknown3c[33];
+    tPreloadList mSoundDefinitions;         // guess
     tPreloadList mHitLists;                 // guess
     tPreloadList mDBRecordList;             // guess
     uint32 mUnknownD8[1];
     tPreloadList::iterator mHitListIter;    // guess
-    uint32 mUnknownE0[27];
+    sPreloadGroupRange mPreloadGroups;  // guess: at 0xe0, see above
+    uint32 mUnknownE8[25];
     sIntList mIdleList;                     // guess
-    uint32 mUnknown154[19];
+    uint32 mUnknown154[18];
+    uint32 mSoundDefinitionIndex;           // guess
     uint32 mPreloadIndex;                   // guess
     uint32 mDBRecordIndex;                  // guess
     uint32 mConfigPropertySet;              // guess
@@ -204,6 +233,73 @@ void cTSAudioResourceManager::BeginPreloadDBRecords() {
     mDBRecordIndex = 0;
     mHitListIter = mDBRecordList.begin();
     SetPreloadState(8);
+}
+
+void cTSAudioResourceManager::BeginPreloadSoundDefinitions() {
+    mSoundDefinitionIndex = 0;
+    mHitListIter = mSoundDefinitions.begin();
+    SetPreloadState(4);
+}
+
+void cTSAudioResourceManager::ContinuePreloadingSoundDefinitions() {
+    cRZStopwatch stopwatch(3);
+    stopwatch.Start();
+    while (stopwatch.GetElapsed() < 0xfa0) {
+        if (mHitListIter == mSoundDefinitions.end())
+            break;
+        PreloadSoundDefinition(*mHitListIter);
+        ++mHitListIter;
+    }
+    if (mHitListIter == mSoundDefinitions.end()) {
+        mSoundDefinitions.clear();
+        SetPreloadState(5);
+    }
+}
+
+void cTSAudioResourceManager::ContinuePreloadingHitLists() {
+    cRZStopwatch stopwatch(3);
+    stopwatch.Start();
+    while (stopwatch.GetElapsed() < 0xfa0) {
+        if (mHitListIter == mHitLists.end())
+            break;
+        PreloadHitList(*mHitListIter);
+        ++mHitListIter;
+    }
+    if (mHitListIter == mHitLists.end()) {
+        mHitLists.clear();
+        SetPreloadState(7);
+    }
+}
+
+void cTSAudioResourceManager::ContinuePreloadingDBRecords() {
+    cRZStopwatch stopwatch(3);
+    stopwatch.Start();
+    while (stopwatch.GetElapsed() < 0xfa0) {
+        if (mHitListIter == mDBRecordList.end())
+            break;
+        cGZPersistResourceKey& key = *mHitListIter;
+        if (ShouldPreloadDataSource(key))
+            PreloadDataSource(key);
+        ++mHitListIter;
+    }
+    if (mHitListIter == mDBRecordList.end()) {
+        mDBRecordList.clear();
+        SetPreloadState(2);
+    }
+}
+
+bool cTSAudioResourceManager::ShouldPreloadDataSource(cGZPersistResourceKey& key) {
+    // The game walks the preload-group range by index and pointer together,
+    // comparing the key's second dword against each stored group id; an empty
+    // range returns false.
+    uint32* groups = mPreloadGroups.begin();
+    uint32 count = mPreloadGroups.end() - groups;
+    uint32* p = groups;
+    for (uint32 i = 0; i < count; ++i, ++p) {
+        if (*p == key.mParts[1])
+            return true;
+    }
+    return false;
 }
 
 void cTSAudioResourceManager::Update(long time) {

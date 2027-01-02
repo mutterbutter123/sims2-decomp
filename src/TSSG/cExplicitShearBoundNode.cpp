@@ -78,6 +78,8 @@ public:
 
 class cPartitionNodeBase {
 public:
+    // declared but not defined: the derived ??1 tail-calls the external base ??1
+    virtual ~cPartitionNodeBase();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -163,6 +165,7 @@ using nGZSceneGraph::cIShapeQuery;
 
 class cExplicitShearBoundNode : public nGZSceneGraph::cPartitionNodeBase, public nGZSceneGraph::cExplicitBoundNodeBase {
 public:
+    virtual ~cExplicitShearBoundNode();  // guess
     virtual cBoundingBox* GetBoundBox(cBoundingBox* out);                   // guess
     virtual bool IntersectsLinearValue(cIShapeQuery* query, uint32 value);  // guess
     virtual bool IntersectsLinear(cIShapeQuery* query);                     // guess
@@ -170,6 +173,8 @@ public:
 
     static void ShearRigid(const cBoundingBox& bounds, float shear, cBoxTransform& box);  // guess
 };
+
+cExplicitShearBoundNode::~cExplicitShearBoundNode() { }  // guess
 
 bool cExplicitShearBoundNode::IntersectsLinearValue(cIShapeQuery* query, uint32 value) {
     cBoxTransform box;

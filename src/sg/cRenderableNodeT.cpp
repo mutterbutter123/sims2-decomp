@@ -11,6 +11,10 @@ bool cPartitionNodeImpl::IsKindOf(uint32 id) {
     return id == 0x1c8e36aa || cBoundedNodeImpl::IsKindOf(id);
 }
 
+cResourceTypeInfo cPartitionNodeImpl::GetTypeInfo() {
+    return cResourceTypeInfo(new cRZString("cPartitionNode"), 0, 3);
+}
+
 bool cRenderableNodeImpl::IsKindOf(uint32 id) {
     return id == 0x1c585e30 || cBoundedNodeImpl::IsKindOf(id);
 }

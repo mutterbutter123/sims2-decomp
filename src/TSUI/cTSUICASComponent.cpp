@@ -5,6 +5,7 @@
 
 #include "IGZUnknown.h"
 #include "cRZString.h"
+#include "cGZDBSegmentDirectoryFiles.h"  // cGZPersistResourceKey (shared definition)
 
 // guess: interface, member and base layout names are inferred from the casts.
 
@@ -514,4 +515,7 @@ bool cTSUICASComponentSimBin::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
+
+
 }  // namespace nTSUICAS
+

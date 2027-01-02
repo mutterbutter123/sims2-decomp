@@ -974,6 +974,7 @@ public:
     int ReadStateByID(cITSStateStream* stream, int id);  // guess
     unsigned char Part214();  // guess
     void SetPart213(int value);  // guess
+    void SetDefaultDataWords();
     void Part5456c0(int value);  // guess
     cIEdithObject& AsEdithRef() { return *this; }  // guess
     cTSObject();  // guess
@@ -1184,6 +1185,17 @@ void cTSObject::Unknown316() { Unknown325(); }
 unsigned char cTSObject::Part214() { return m2E8; }
 
 void cTSObject::SetPart213(int value) { m2E8 = value; }
+
+void cTSObject::SetDefaultDataWords() {
+    mData[4] |= 1;
+    mData[42] |= 3;
+    mData[43] |= 0xa;
+    mData[23] = 2;
+    mData[30] = 0;
+    mData[40] |= 0x2020;
+    mData[49] = 1;
+    mData[78] = 5;
+}
 
 void cTSObject::Part5456c0(int value) { m293 = value; }
 
