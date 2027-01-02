@@ -218,7 +218,7 @@ public:
     virtual void UpdateAll();                                     // guess, slot 13
     virtual void UpdateTiles(const cTSFloorTile& tile, int flags);  // guess, slot 14
     virtual void Flush();                                         // guess, slot 15
-    virtual void SetHighlight(const cFloorLocation& location);    // guess, slot 16
+    virtual void SetWaterOffset(const cFloorLocation& location);  // guess, slot 16
     virtual void ClearHighlight();                                // guess, slot 17
     virtual void Floor18();
     virtual cIFloorLevel* GetLevel(int level);  // guess, slot 19
@@ -361,15 +361,13 @@ void cFloorManager::Flush() {
     }
 }
 
-// Not matching yet
-void cFloorManager::SetHighlight(const cFloorLocation& location) {
+void cFloorManager::SetWaterOffset(const cFloorLocation& location) {
     if (mHighlightShown && location.level != mHighlightLevel) ClearHighlight();
     cIFloorLevel* floor = GetLevel(location.level);
-    if (floor) {
-        floor->SetHighlight(location.x, location.y);
-        mHighlightLevel = location.level;
-        mHighlightShown = true;
-    }
+    // The game updates the stored offset even when no level was found.
+    if (floor) floor->SetHighlight(location.x, location.y);
+    mHighlightLevel = location.level;
+    mHighlightShown = true;
 }
 
 void cFloorManager::ClearHighlight() {

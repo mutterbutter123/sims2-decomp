@@ -18497,6 +18497,10 @@
    "?AddObjectProduct@cTSCatalog@@UAE_NPAVcITSObjectSelector@@@Z": "a0c0f2b2",
    "?AddPatternProduct@cTSCatalog@@UAEXW4tProductPatternType@@PAVcITSProductPattern@@@Z": "a0c0f414",
    "?AddProductsInSegment@cTSCatalog@@UAEXPAVcIGZPersistDBSegment@@@Z": "a0c0f5d8",
+   "?ApplyFenceArchMaterialValues@cTSCatalog@@UAEXXZ": "a0c0ff36",
+   "?ApplyMaterialValues@cTSCatalog@@UAEXXZ": "a0c0ff0c",
+   "?ApplyPatternMaterialValues@cTSCatalog@@UAEXXZ": "a0c0ffcc",
+   "?ApplyRoofPatternMaterialValues@cTSCatalog@@UAEXXZ": "a0c1002f",
    "?AwningProduct@cTSCatalog@@UAEPAVcITSProductAwning@@I@Z": "a0c10084",
    "?AwningProductAtIndex@cTSCatalog@@UAEPAVcITSProductAwning@@J@Z": "a0c100a6",
    "?AwningProductOfStyle@cTSCatalog@@UAEPAVcITSProductAwning@@I@Z": "a0c100b3",
@@ -19152,11 +19156,13 @@
    "?QueryInterface@cTSPartNeutralEntry@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7bb40",
    "?QueryInterface@cTSPartRegionMaskEntry@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7bb90",
    "?QueryInterface@cTSSkinEntry@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7bcc0",
+   "?QueryInterface@cTSSkinMaterialOverride@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7bd40",
    "?QueryInterface@cTSSkinToneEntry@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7bd70",
    "?QueryInterface@cTSTextureOverlayEntry@nTSCASCore@@UAE_NIPAPAX@Z": "a0b7bdc0",
    "?QueryInterface@cTerrainOverlayGeometryBase@nTSSG@@UAE_NIPAPAX@Z": "a03af660",
    "?QueryInterface@cVertexDeclarationsManagerDX@nGZGraphic4@@UAE_NIPAPAX@Z": "a016e860",
-   "?QueryInterface@cWallLayer@nTSWorld@@UAE_NIPAPAX@Z": "a08200d0"
+   "?QueryInterface@cWallLayer@nTSWorld@@UAE_NIPAPAX@Z": "a08200d0",
+   "?Release@cTSSkinMaterialOverride@nTSCASCore@@UAEIXZ": "a0b81510"
   },
   "locals": {},
   "profile": "cpp"
@@ -20073,11 +20079,17 @@
  "src/TS/cTSInteraction.cpp": {
   "category": "game",
   "functions": {
+   "?AssignLinkId@cTSInteraction@@UAEXXZ": "a0450520",
    "?ClearStackVars@cTSInteraction@@UAEXXZ": "a0451d90",
    "?GetGZCLSID@cTSInteraction@@UAEIXZ": "a0450b50",
+   "?GetGroupObject@cTSInteraction@@UAEXXZ": "a0450f50",
+   "?GetStackObject@cTSInteraction@@UAEXXZ": "a0450f10",
    "?IsEmpty@cTSInteraction@@UAE_NXZ": "a04514c0",
    "?QueryInterface@cTSInteraction@@UAE_NIPAPAX@Z": "a0451560",
    "?Release@cTSInteraction@@UAEIXZ": "a0451990",
+   "?SetFlag10@cTSInteraction@@UAEX_N@Z": "a0451c90",
+   "?SetFlag14@cTSInteraction@@UAEX_N@Z": "a0451bc0",
+   "?SetName@cTSInteraction@@UAEXABVcIGZString@@@Z": "a0451be0",
    "?Write@cTSInteraction@@UAE_NAAVcIGZOStream@@@Z": "a0452540"
   },
   "locals": {},
@@ -29885,9 +29897,11 @@
    "?SetActiveGridLevel@cFloorManager@nTSSG@@UAEXH@Z": "a0310870",
    "?SetCeiling@cFloorManager@nTSSG@@UAEXABIABUcTSFloorTile@2@G@Z": "a03103f0",
    "?SetFloor@cFloorManager@nTSSG@@UAEXABIABUcTSFloorTile@2@G@Z": "a03104b0",
+   "?SetWaterOffset@cFloorManager@nTSSG@@UAEXABUcFloorLocation@2@@Z": "a0310450",
    "?ShowGrid@cFloorManager@nTSSG@@UAEX_N0M@Z": "a0310ba0",
    "?Shutdown@cFloorManager@nTSSG@@UAEXXZ": "a0310ef0",
-   "?UpdateAll@cFloorManager@nTSSG@@UAEXXZ": "a030ff50"
+   "?UpdateAll@cFloorManager@nTSSG@@UAEXXZ": "a030ff50",
+   "?_Tidy@?$deque@V?$cAutoRef@VcIFloorLevel@nTSSG@@@@V?$allocator@V?$cAutoRef@VcIFloorLevel@nTSSG@@@@@std@@@std@@AAEXXZ": "a01d48f0"
   },
   "locals": {
    "__ehhandler$?UpdateAll@cFloorManager@nTSSG@@UAEXXZ": "a0d2ce6d",
@@ -44437,6 +44451,7 @@
    "?Clone@cPointLight@nGZSceneGraph@@UAEXIIPAPAXPAVcICloneContext@2@@Z": "a0a47300",
    "?Clone@cShape@nGZSceneGraph@@UAEXIIPAPAXPAVcICloneContext@2@@Z": "a0a5d070",
    "?Clone@cSpotLight@nGZSceneGraph@@UAEXIIPAPAXPAVcICloneContext@2@@Z": "a0a47380",
+   "?CopyTo@cAmbientLight@nGZSceneGraph@@QAEXPAV12@I@Z": "a0a47eb0",
    "?CopyTo@cEnvironmentCubeLight@nGZSceneGraph@@QAEXPAV12@I@Z": "a0a47ef0",
    "?CopyTo@cPointLight@nGZSceneGraph@@QAEXPAV12@I@Z": "a0a47f50",
    "?CopyTo@cStandardLightBase@nGZSceneGraph@@QAEXPAV12@I@Z": "a0a47ff0",

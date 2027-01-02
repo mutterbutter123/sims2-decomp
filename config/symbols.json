@@ -10548,6 +10548,7 @@
  "?ApplyLineInputAttributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a08688a3",
  "?ApplyListBoxAttributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a0868e93",
  "?ApplyMaterialChanges@cTSWinProcProductCustomizationDialog@@QAEXXZ": "a06eaf21",
+ "?ApplyMaterialValue@cTSCatalog@@SAXPAVcITSProduct@@I@Z": "a0c146e7",
  "?ApplyOptionGroupAttributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a086942b",
  "?ApplyOutlineAttributes@cGZLegacyControl@@SAXPAVcIGZWin@@PAV?$vector@UcGZScriptAttribute@@V?$allocator@UcGZScriptAttribute@@@std@@@std@@_N@Z": "a086a2a5",
  "?ApplyPainting@cTSWinProcCustomPaintingDialog@@QAEXXZ": "a06f8756",
