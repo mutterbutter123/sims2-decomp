@@ -4,5 +4,5 @@
 #include "cMarkerNode.h"
 
 void SetNodeName(cMarkerNode* node, const char* name) {
-    node->Marker19(name);  // guess: the game calls vtable slot 0x4c (Marker19)
+    node->Marker19(name);  // guess: the game calls vtable slot 0x4c, which is Marker19
 }
