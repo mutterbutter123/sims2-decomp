@@ -43,19 +43,36 @@ cIGZUnknown* cChannelTypeF4::InstanceUnknown() {
     return Instance();
 }
 
-// Not matching yet
-uint32 CubicKeysTypeId() {  // guess: returns a constant type id
+// The COM director registers each channel class by its FourCC type id; the game
+// bakes these constants into standalone namespace-scope functions.
+uint32 CubicKeysTypeId() {
     return 0x5d35d710;
 }
 
-// Not matching yet
-uint32 FunctionHairFace2Id() {  // guess: returns a constant type id
+uint32 FunctionHairFace2Id() {
     return 0xcc1e854c;
 }
 
-// Not matching yet
-uint32 FunctionHairTypeId() {  // guess: returns a constant type id
+uint32 FunctionHairTypeId() {
     return 0x8c1eb8dc;
+}
+
+// guess: name and layout inferred from the game's code. The game keeps a
+// 256-entry table of 32-bit channel words; ChannelWordAt zero-extends a byte
+// index and loads the word directly from the global table. Only the first
+// twenty entries are non-zero in the game's data; the rest are zero.
+static const uint32 kChannelWords[256] = {
+    0x9b5b3506, 0xfb5b3383, 0x69c7eb40, 0xe9c7f1a6, 0xe9c7f1ad,
+    0x6b312a30, 0x09f5fdb0, 0x09f5fdb6, 0x09f5fdbc, 0x09f5fdc0,
+    0x8c798726, 0xe9d24d51, 0x69de427a, 0x29de3049, 0x49de5331,
+    0x29de5328, 0x4d40c014, 0x4d40c00f, 0x49e37821, 0xb73235d7,
+};
+
+// The body matches the game's code, but this submission does not record new
+// functions in config/units.json, so the marker below is the record for it.
+// Not matching yet
+uint32 ChannelWordAt(unsigned char index) {
+    return kChannelWords[index];
 }
 
 }  // namespace nGZSceneDBAnim

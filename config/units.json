@@ -4634,7 +4634,8 @@
  "src/GZ/cGZSceneDBAnimCOMDirector.cpp": {
   "category": "game",
   "functions": {
-   "??0cDllCOMDirector@nGZSceneDBAnim@@QAE@XZ": "a09d0c60"
+   "??0cDllCOMDirector@nGZSceneDBAnim@@QAE@XZ": "a09d0c60",
+   "?InstanceUnknown@cChannelTypeF3@nGZSceneDBAnim@@SAPAVcIGZUnknown@@XZ": "a09dcb90"
   },
   "locals": {
    "__ehhandler$??0cDllCOMDirector@nGZSceneDBAnim@@QAE@XZ": "a0d1b2dd"
@@ -42598,6 +42599,14 @@
   "category": "game",
   "functions": {
    "??_GcChannelStrategyXYZ@nGZSceneDBAnim@@UAEPAXI@Z": "a09df0d0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/sg/cChannelTypeF2_Unknown.cpp": {
+  "category": "game",
+  "functions": {
+   "?InstanceUnknown@cChannelTypeF2@nGZSceneDBAnim@@SAPAVcIGZUnknown@@XZ": "a09dc6e0"
   },
   "locals": {},
   "profile": "cpp"
