@@ -623,10 +623,51 @@ bool cEventChannelConstProxy::QueryInterface(uint32 id, void** out) {
     return false;
 }
 
+class cIAnimTargetItem : public cIGZUnknown {  // guess
+public:
+    virtual void Item03(); virtual void Item04(); virtual void Item05(); virtual void Item06();
+    virtual void Item07(); virtual void Item08(); virtual void Item09(); virtual void Item10();
+    virtual void Item11(); virtual void Item12(); virtual void Item13(); virtual void Item14();
+    virtual void Item15();
+    virtual uint32 GetType();  // guess
+    virtual void Item17(); virtual void Item18(); virtual void Item19(); virtual void Item20();
+    virtual uint32 GetGroup();  // guess
+    virtual void Item22(); virtual void Item23(); virtual void Item24(); virtual void Item25();
+    virtual void Item26(); virtual void Item27(); virtual void Item28(); virtual void Item29();
+    virtual void Item30(); virtual void Item31(); virtual void Item32(); virtual void Item33();
+    virtual void Item34();
+    virtual uint32 GetID();  // guess
+    virtual void Item36(); virtual void Item37(); virtual void Item38(); virtual void Item39();
+    virtual void Item40(); virtual void Item41(); virtual void Item42(); virtual void Item43();
+    virtual void Item44(); virtual void Item45(); virtual void Item46(); virtual void Item47();
+    virtual void Item48(); virtual void Item49();
+    virtual bool Matches(uint32 id);  // guess
+};
+
 class cAnimTargetConstProxy : public cIGZUnknown {
 public:
     virtual cResourceTypeInfo GetTypeInfo();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual void Proxy04(); virtual void Proxy05(); virtual void Proxy06(); virtual void Proxy07();
+    virtual void Proxy08(); virtual void Proxy09(); virtual void Proxy10(); virtual void Proxy11();
+    virtual cIAnimTargetItem* GetTimer(uint32 index);   // guess
+    virtual cIAnimTargetItem* GetTimerB(uint32 index);  // guess
+    virtual void Proxy14(); virtual void Proxy15();
+    virtual cIAnimTargetItem* FindTimer(uint32 group, uint32 type);   // guess
+    virtual cIAnimTargetItem* FindTimerB(uint32 group, uint32 type);  // guess
+    virtual void Proxy18(); virtual void Proxy19();
+    virtual cIAnimTargetItem* GetManager(uint32 index);   // guess
+    virtual cIAnimTargetItem* GetManagerB(uint32 index);  // guess
+    virtual void Proxy22(); virtual void Proxy23();
+    virtual cIAnimTargetItem* FindManager(uint32 id);   // guess
+    virtual cIAnimTargetItem* FindManagerB(uint32 id);  // guess
+    virtual void Proxy26(); virtual void Proxy27(); virtual void Proxy28(); virtual void Proxy29();
+    virtual void Proxy30();
+    virtual int GetTimerCount();  // guess
+    virtual void Proxy32(); virtual void Proxy33();
+    virtual bool HasManager(uint32 id);              // guess
+    virtual int IndexOfManager(cIAnimTargetItem* item);  // guess
+    virtual int GetManagerCount();  // guess
 };
 
 bool cAnimTargetConstProxy::QueryInterface(uint32 id, void** out) {
@@ -641,6 +682,54 @@ bool cAnimTargetConstProxy::QueryInterface(uint32 id, void** out) {
         return true;
     }
     return false;
+}
+
+cIAnimTargetItem* cAnimTargetConstProxy::FindTimer(uint32 group, uint32 type) {
+    int count = GetTimerCount();
+    for (int i = 0; i < count; i++) {
+        if (GetTimer(i)->GetGroup() == group && GetTimer(i)->GetType() == type) return GetTimer(i);
+    }
+    return 0;
+}
+
+cIAnimTargetItem* cAnimTargetConstProxy::FindTimerB(uint32 group, uint32 type) {
+    int count = GetTimerCount();
+    for (int i = 0; i < count; i++) {
+        if (GetTimerB(i)->GetGroup() == group && GetTimerB(i)->GetType() == type) return GetTimerB(i);
+    }
+    return 0;
+}
+
+cIAnimTargetItem* cAnimTargetConstProxy::FindManager(uint32 id) {
+    int count = GetManagerCount();
+    for (int i = 0; i < count; i++) {
+        if (GetManager(i)->GetID() == id) return GetManager(i);
+    }
+    return 0;
+}
+
+cIAnimTargetItem* cAnimTargetConstProxy::FindManagerB(uint32 id) {
+    int count = GetManagerCount();
+    for (int i = 0; i < count; i++) {
+        if (GetManagerB(i)->GetID() == id) return GetManagerB(i);
+    }
+    return 0;
+}
+
+bool cAnimTargetConstProxy::HasManager(uint32 id) {
+    uint32 count = GetManagerCount();
+    for (uint32 i = 0; i < count; i++) {
+        if (GetManager(i)->Matches(id)) return true;
+    }
+    return false;
+}
+
+int cAnimTargetConstProxy::IndexOfManager(cIAnimTargetItem* item) {
+    int count = GetManagerCount();
+    for (int i = 0; i < count; i++) {
+        if (GetManager(i) == item) return i;
+    }
+    return -1;
 }
 
 class cIKTargetConstProxy : public cIGZUnknown {
