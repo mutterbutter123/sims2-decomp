@@ -10,6 +10,98 @@
 cIGZServiceManager* GetServiceManager();  // guess
 bool StringContains(const char* text, const char* pattern, bool matchCase);
 
+// The log service drives its output thread with the engine's thread primitives.
+// There is no shared header for them, so their declarations are duplicated here
+// (the same pattern cRZThread_b.cpp uses).
+class cRZCriticalSection {  // guess
+public:
+    cRZCriticalSection();
+    ~cRZCriticalSection();
+    virtual void Unknown00();
+    virtual void Lock();    // guess
+    virtual void Unlock();  // guess
+
+    void* mUnknown04;  // guess
+};
+
+class cIGZThread;
+
+class cIGZThreadStartable {
+public:
+    virtual uint32 Run(cIGZThread* thread) = 0;  // guess
+};
+
+typedef uint32 (__stdcall* tThreadFunction)(void*);  // guess
+
+// overloads get their slots in reverse declaration order
+class cIGZThread {
+public:
+    virtual uint32 Release() = 0;
+    virtual int Begin(tThreadFunction function, void* argument) = 0;
+    virtual int Begin(cIGZThreadStartable* startable) = 0;
+    virtual void End(uint32 exitCode) = 0;
+    virtual void Suspend() = 0;
+    virtual void Resume() = 0;
+    virtual void Sleep(uint32 microseconds) = 0;
+    virtual void Wake() = 0;
+    virtual int Join(uint32 timeout) = 0;
+    virtual int GetPriority() = 0;
+    virtual int SetPriority(uint32 priority) = 0;
+    virtual int IsValid() = 0;
+    virtual bool SetThreadName(char* name) = 0;
+};
+
+class cRZThreadData;  // guess
+
+class cRZThread : public cIGZThread {
+public:
+    cRZThread();
+    virtual uint32 Release();
+    virtual int Begin(tThreadFunction function, void* argument);
+    virtual int Begin(cIGZThreadStartable* startable);
+    virtual void End(uint32 exitCode);
+    virtual void Suspend();
+    virtual void Resume();
+    virtual void Sleep(uint32 microseconds);
+    virtual void Wake();
+    virtual int Join(uint32 timeout);
+    virtual int GetPriority();
+    virtual int SetPriority(uint32 priority);
+    virtual int IsValid();
+    virtual bool SetThreadName(char* name);
+    virtual ~cRZThread();
+    virtual int GetExitStatus(uint32& status);      // guess
+    virtual int GetThreadId(uint32& threadId);      // guess
+    virtual int GetThreadHandle(void* handle);      // guess
+
+    cRZThreadData* mpData;  // 0x04  guess
+};
+
+class cRZThreadSignalData;  // guess
+
+class cIGZThreadSignal {
+public:
+    virtual uint32 Release() = 0;
+    virtual int Signal() = 0;
+    virtual int Broadcast() = 0;                    // guess
+    virtual int TimedWait(unsigned long time) = 0;
+    virtual int IsValid() = 0;
+};
+
+class cRZThreadSignal : public cIGZThreadSignal {
+public:
+    virtual uint32 Release();
+    virtual int Signal();
+    virtual int Broadcast();
+    virtual int TimedWait(unsigned long time);
+    virtual int IsValid();
+    virtual ~cRZThreadSignal();
+    virtual int Unsignal();
+    virtual int GetEventHandle(void* handle);
+
+    cRZThreadSignalData* mpData;  // 0x04  guess
+};
+
 // guess: class, member and method names are inferred from behaviour.
 namespace nGZLog {
 
@@ -206,7 +298,13 @@ public:
     std::vector<cRZAutoRefCount<cIGZLogFormatter> > mFormatters;          // guess
     char mUnknown84[0xc];                                                 // guess
     cLogLock mLock;                                                       // guess
-    char mUnknown98[0x3c];                                                // guess
+    char mUnknown98[4];                                                  // guess
+    unsigned mOutputThreadId;                                            // guess: the worker stores its id here
+    cRZCriticalSection mOutputLock;                                     // guess
+    cRZThreadSignal mOutputSignal;                                      // guess
+    cRZThread mOutputThread;                                            // guess
+    bool mbOutputRunning;                                               // guess: the worker loops on this flag
+    char mUnknownB9[27];                                                // guess
     long mTimeStamp;                                                      // guess
     char mUnknownD8[0x1c];                                                // guess
     bool mbRecordGroups;                                                  // guess
@@ -241,6 +339,15 @@ bool cService::Shutdown() {
     mFormatters.clear();
     mLock.Unlock();
     return true;
+}
+
+void cService::StopOutputThread() {
+    // Wake the output thread, let it finish, then flush and release the service.
+    mbOutputRunning = false;  // guess: the worker loop tests this flag
+    mOutputSignal.Signal();
+    mOutputThread.Join(-1);
+    static_cast<cIGZLogService&>(*this).Flush();
+    Release();
 }
 
 void cService::Log14() {

@@ -12007,6 +12007,7 @@
    "?SetOutputValue14@cService@nGZLog@@UAEXPBDJ@Z": "a0c9e7f2",
    "?SetOutputValue16@cService@nGZLog@@UAEXPBDJ@Z": "a0c9e669",
    "?Shutdown@cService@nGZLog@@UAE_NXZ": "a0c9e82f",
+   "?StopOutputThread@cService@nGZLog@@QAEXXZ": "a0c9e8b9",
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
