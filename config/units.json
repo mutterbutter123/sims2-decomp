@@ -32135,6 +32135,14 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSUICASComponentItems.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetItemsChanged@cTSUICASComponent@nTSUICAS@@QAEX_N@Z": "a07592b5"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUICASComponentModifiers.cpp": {
   "category": "game",
   "copies": {
