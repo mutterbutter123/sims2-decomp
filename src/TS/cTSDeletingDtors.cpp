@@ -1,8 +1,9 @@
-// Classes whose only function here is the deleting destructor the compiler builds for them.
+// Classes with compiler-generated deleting destructors.
 #include <vector>
 #include <string>
 #include "IGZUnknown.h"
 #include "cIGZMessage2.h"
+#include "cTSEffectCommands.h"
 
 // guess: class layouts are inferred from the object sizes; member names are placeholders.
 // guess: the constructors are stubs that only make the compiler emit each vtable.
@@ -52,18 +53,11 @@ public:
 // guess
 cTSSliceImposterCreator::cTSSliceImposterCreator() {}
 
-class cTSBaseParticlesDescription {
-public:
-    cTSBaseParticlesDescription();
-    virtual ~cTSBaseParticlesDescription();
-
-    float mUnknown04;   // guess
-    float mUnknown08;   // guess
-    char mUnknown0C[0x14c];  // guess
-};
-
-// guess
+// Not matching yet
 cTSBaseParticlesDescription::cTSBaseParticlesDescription() {}
+
+// The vectors in the shared description own the particle data.
+cTSBaseParticlesDescription::~cTSBaseParticlesDescription() {}
 
 class cTSParticlesDescription : public cTSBaseParticlesDescription {
 public:

@@ -322,12 +322,16 @@ struct cTSParticleAttractor {
     char mUnknown2c[8];          // guess
 };
 
+struct cTSParticlePoint {  // guess
+    char mData[0x1c];  // guess
+};
+
 // The way that particles follow.
 struct cTSParticlePath {  // guess
     cTSParticlePath();
     void Clear();  // guess
 
-    std::vector<float> mPoints;  // guess
+    std::vector<cTSParticlePoint> mPoints;  // guess
     uint32 mFlags;               // guess
 };
 
@@ -356,12 +360,15 @@ public:
     float mSizeVary;                                // 0x84  guess
     cTSEffectCurve mAspect;                         // 0x88  guess
     float mAspectVary;                              // 0x98  guess
-    char mUnknown9c[0x18];                          // 0x9c  guess
+    std::vector<cEffectColor> mColors;  // 0x9c guess
+    char mUnknowna8[0xc];                          // 0xa8  guess
     cTSEffectCurve mAlpha;                          // 0xb4  guess
     float mAlphaVary;                               // 0xc4  guess
     char mUnknownc8[0x24];                          // 0xc8  guess
     unsigned char mAlignment;                       // 0xec  guess
-    char mUnknowned[0x1b];                          // 0xed  guess
+    char mUnknowned[7];  // guess
+    std::vector<cTSParticlePoint> mPoints;  // 0xf4 guess
+    char mUnknown100[8];                           // 0x100  guess
     float mTerrainRepelForce;                       // 0x108 guess
     float mTerrainRepelHeight;                      // 0x10c guess
     float mTerrainRepelScout;                       // 0x110 guess
