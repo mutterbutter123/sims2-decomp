@@ -232,6 +232,33 @@ cIGZUnknown* cBoneDataExtension::Create() {
     return static_cast<cIBoneDataExtension*>(new cBoneDataExtension);
 }
 
+// Scene graph frame cache, distinct from the larger cache in cSceneFactories.cpp.
+class cSmallFrameCache : public cIGZUnknown {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    static cIGZUnknown* Create();  // guess
+    cSmallFrameCache();  // guess
+
+private:
+    char mUnknown[0x4c];  // guess: only the size is known (0x50 total)
+};
+
+// Not matching yet
+cSmallFrameCache::cSmallFrameCache() {
+    // guess: the game's constructor zeroes the object and sets the field at +0xc to 2.
+    for (uint32 i = 0; i < 0x4c; i += 4) {
+        *reinterpret_cast<uint32*>(mUnknown + i) = 0;
+    }
+    *reinterpret_cast<uint32*>(mUnknown + 8) = 2;
+}
+
+cIGZUnknown* cSmallFrameCache::Create() {
+    cSmallFrameCache* cache = new cSmallFrameCache;
+    return cache;
+}
+
 }  // namespace nGZSceneGraph
 
 // Type records: each class returns its name, resource ID and version.

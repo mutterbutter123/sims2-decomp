@@ -44021,6 +44021,7 @@
    "?Create@cLevelInfo@nGZSceneGraph@@SAPAVcISGResource@2@XZ": "a0ab15f0",
    "?Create@cOptimizedGeometryBuilder@nGZSceneGraph@@SAPAVcIGZUnknown@@XZ": "a0a93ee0",
    "?Create@cSkinExtension@nGZSceneGraph@@SAPAVcIGZUnknown@@XZ": "a0a97720",
+   "?Create@cSmallFrameCache@nGZSceneGraph@@SAPAVcIGZUnknown@@XZ": "a0aa0e60",
    "?Create@cTagExtension@nGZSceneGraph@@SAPAVcIGZUnknown@@XZ": "a0a964b0",
    "?Create@cTangentSpaceBuilder@nGZSceneGraph@@SAPAVcIGZUnknown@@XZ": "a0a86bf0",
    "?GetTypeInfo@cBoneDataExtension@nGZSceneGraph@@UAE?AUcResourceTypeInfo@@XZ": "a0a98670",
