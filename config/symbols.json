@@ -2399,6 +2399,7 @@
  "??0cAnimScene@nGZSceneDBAnim@@QAE@XZ": "a0a1b460",
  "??0cAnimTimer@nGZSceneDBAnim@@QAE@XZ": "a0a24cf0",
  "??0cAnimatable@nTSSG@@QAE@XZ": "a026b9d0",
+ "??0cAnimatedTextureMatrix@nGZSceneGraph@@QAE@XZ": "a0abd650",
  "??0cAnimationRecorder@nTSSG@@QAE@XZ": "a037adb0",
  "??0cApplyUserLightState@@QAE@HI@Z": "a03a4060",
  "??0cAttributeColorScalar@nGZSceneGraph@@QAE@XZ": "a0abd810",
